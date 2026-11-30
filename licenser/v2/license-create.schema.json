@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/licenser/v2/license-create.schema.json",
+  "title": "license create",
+  "description": "What nw-licenser license create answers with -o json, on envelope/v2, once it has signed a license of elderlygate/mankit/license/v2 and written it to a new file: the file and the license it signed, so the owner sees what was signed and where it went before passing the file on (ADR-L7, L8, L10). Printed only after the file is written; a refusal writes nothing and is a Problem instead. licenser/v1's LicenseCreate is the answer before it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "$ref": "key-list.schema.json#/allOf/1/properties/apiVersion"
+        },
+        "kind": {
+          "$ref": "../v1/license-create.schema.json#/allOf/1/properties/kind"
+        },
+        "source": {
+          "$ref": "key-list.schema.json#/allOf/1/properties/source"
+        },
+        "data": {
+          "description": "The file written and the license signed into it: file, then the payload's own fields, each meaning what mankit/v3's license-payload.schema.json says (their one home), with its rules, such as until or lines, never both (ADR-L10). No other field. A field added to the payload reaches LicenseCreate through the $ref; what such a change needs is the payload description's and CT-RULE-1's to say.",
+          "type": "object",
+          "required": [
+            "file"
+          ],
+          "allOf": [
+            {
+              "$ref": "../../mankit/v3/license-payload.schema.json"
+            }
+          ],
+          "properties": {
+            "file": {
+              "$ref": "../v1/license-create.schema.json#/allOf/1/properties/data/properties/file"
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      }
+    }
+  ]
+}
