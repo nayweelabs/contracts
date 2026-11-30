@@ -1,0 +1,7 @@
+{
+  "apiVersion": "elderlygate/contracts/problem/v1",
+  "kind": "Problem",
+  "type": "refused",
+  "reason": "feature_locked",
+  "detail": "the switch for the feature reports would open a feature the license on build-01 keeps closed, so nothing was asked"
+}
