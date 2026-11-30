@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/feature-list.schema.json",
+  "title": "feature list",
+  "description": "What <app> feature list answers with -o json, on envelope/v2: the app's switchable features and whether each is on on this machine. <app> feature enable <id> and <app> feature disable <id> print the whole list again once the switch is kept, so they answer it too. mankit's features package makes it for every app, so every app answers it alike and a board reads it to close what is switched off. designer/v2's FeatureList is the same answer fixed to designer.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always FeatureList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "FeatureList"
+        },
+        "data": {
+          "description": "Every feature of the app, in the order the app lists them; each row is mankit's feature state (mankit/v1 defs featureState), the one home of a feature's fields.",
+          "type": "array",
+          "items": {
+            "$ref": "../v1/defs.schema.json#/$defs/featureState"
+          }
+        }
+      }
+    }
+  ]
+}

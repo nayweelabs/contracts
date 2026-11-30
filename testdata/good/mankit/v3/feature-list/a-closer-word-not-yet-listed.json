@@ -1,0 +1,20 @@
+{
+  "apiVersion": "elderlygate/example/app/v3",
+  "kind": "FeatureList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "id": "share",
+      "title": "Share a design",
+      "covers": "sharing with others",
+      "on": false,
+      "by": "public_mode"
+    }
+  ],
+  "errors": []
+}

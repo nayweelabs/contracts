@@ -1,0 +1,56 @@
+{
+  "apiVersion": "elderlygate/example/app/v3",
+  "kind": "FeatureList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "id": "edit",
+      "title": "Change a design",
+      "covers": "creating and changing the app's files",
+      "tier": "free",
+      "on": true
+    },
+    {
+      "id": "export",
+      "title": "Export and import",
+      "covers": "export, import and PDF",
+      "on": false,
+      "by": "switch"
+    },
+    {
+      "id": "events",
+      "title": "Live events",
+      "covers": "the /api/events stream",
+      "tier": "enterprise",
+      "startsOff": true,
+      "on": false,
+      "by": "license"
+    },
+    {
+      "id": "telemetry",
+      "title": "Send telemetry",
+      "covers": "traces and metrics sent to a collector",
+      "tier": "enterprise",
+      "startsOff": true,
+      "on": true,
+      "needs": [
+        {
+          "name": "EXAMPLE_OTEL_ENDPOINT",
+          "purpose": "where traces and metrics are sent"
+        }
+      ],
+      "missing": [
+        {
+          "name": "EXAMPLE_OTEL_ENDPOINT",
+          "purpose": "where traces and metrics are sent"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
