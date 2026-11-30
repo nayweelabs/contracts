@@ -1,0 +1,29 @@
+{
+  "apiVersion": "elderlygate/licenser/app/v2",
+  "kind": "LicenseCreate",
+  "source": {
+    "name": "licenser",
+    "app": "licenser",
+    "version": "2.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "file": "acme.license",
+    "id": "lic-20261106-acme",
+    "kind": "license",
+    "for": "Acme Ltd",
+    "products": {
+      "acme-app": [
+        "events",
+        "share"
+      ],
+      "acme-board": [
+        "sync"
+      ]
+    },
+    "issued": "2026-11-06",
+    "until": "2027-11-06",
+    "keyId": "test-2026"
+  },
+  "errors": []
+}
