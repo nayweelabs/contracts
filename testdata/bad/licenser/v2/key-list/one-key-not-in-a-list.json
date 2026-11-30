@@ -1,0 +1,16 @@
+{
+  "apiVersion": "elderlygate/licenser/app/v2",
+  "kind": "KeyList",
+  "source": {
+    "name": "licenser",
+    "app": "licenser",
+    "version": "2.1.0",
+    "contract": "v2"
+  },
+  "data": {
+    "id": "test-2026",
+    "publicKey": "MXwMNVD+eoKdIoXea6uVQ7iVQhg00STa1fXCmVmXgx8=",
+    "signer": "keychain"
+  },
+  "errors": []
+}

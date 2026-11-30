@@ -1,0 +1,24 @@
+{
+  "apiVersion": "elderlygate/licenser/app/v2",
+  "kind": "LicenseCreate",
+  "source": {
+    "name": "licenser",
+    "app": "licenser",
+    "version": "2.1.0",
+    "contract": "v2"
+  },
+  "data": {
+    "file": "ada.license",
+    "id": "lic-20261201-ada",
+    "kind": "license",
+    "for": "ada@acme.example",
+    "lines": {
+      "acme-app": [
+        1
+      ]
+    },
+    "issued": "2026-12-01",
+    "keyId": "test-2026"
+  },
+  "errors": []
+}

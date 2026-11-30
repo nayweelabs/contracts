@@ -215,6 +215,56 @@ func UpgradeLicenseShow(v2 []byte) ([]byte, error) {
 }
 
 const (
+	licenserV1 = "elderlygate/licenser/app/v1"
+	licenserV2 = "elderlygate/licenser/app/v2"
+)
+
+// licenseKindV2 is the kind licenser/v2 signs for each licenser/v1 kind it has one for; a trial or release-trial is not a license in mankit/v3 (ADR-L9), so it has none.
+var licenseKindV2 = map[string]string{"org": "license", "product": "license"}
+
+// UpgradeLicenser is the step from licenser/app/v1 to v2: the envelope step, then the app's own form and contract, and for LicenseCreate the license kind (licenseKindV2).
+// A trial or release-trial is refused, and so is a license mankit/v3's payload refuses, such as a feature id not in G-STACK-17's form, rather than guessed.
+func UpgradeLicenser(v1 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v1, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != licenserV1 {
+		return nil, fmt.Errorf("not a licenser/app/v1 answer: apiVersion is %q", head.APIVersion)
+	}
+	if err := Validate(LicenserSchema("v1", head.Kind), v1); err != nil {
+		return nil, fmt.Errorf("not a licenser/app/v1 %s: %w", head.Kind, err)
+	}
+	enveloped, err := UpgradeEnvelope(v1)
+	if err != nil {
+		return nil, err
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(enveloped, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = licenserV2
+	doc["source"].(map[string]any)["contract"] = "v2"
+	if head.Kind == "LicenseCreate" {
+		data := doc["data"].(map[string]any)
+		kind, ok := licenseKindV2[data["kind"].(string)]
+		if !ok {
+			return nil, fmt.Errorf("a %s has no licenser/app/v2 form: it signs only the license kind", data["kind"])
+		}
+		data["kind"] = kind
+	}
+	return encodeChecked(doc, LicenserSchema("v2", head.Kind))
+}
+
+// LicenserSchema is the schema of a licenser answer kind.
+func LicenserSchema(version, kind string) string {
+	return "licenser/" + version + "/" + schemaFile(kind)
+}
+
+const (
 	designerV1   = "elderlygate/designer/app/v1"
 	designerV2   = "elderlygate/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"
