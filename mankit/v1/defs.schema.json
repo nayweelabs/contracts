@@ -49,7 +49,7 @@
           "const": true
         },
         "tier": {
-          "description": "The feature's tier, so a reader knows whether a license can lock it (ADR-L2). free: it never needs a license; enterprise: it is locked until a valid license or a trial key opens it (ADR-L2, L9). Absent means free, so an answer made before tiers stays valid.",
+          "description": "The feature's tier, so a reader knows whether a license can lock it (ADR-L2). free: it never needs a license; enterprise: it is locked unless a valid license names it or the trial runs (ADR-L2, L9). Absent means free, so an answer made before tiers stays valid.",
           "enum": [
             "free",
             "enterprise"
@@ -60,7 +60,7 @@
           "type": "boolean"
         },
         "by": {
-          "description": "What closed it; absent while it is on. An open word, so a later closer (public mode) needs no new contract, and a reader shows the words for any other. Known words: switch: the owner switched it off; default: it starts off and nobody switched it on; license: an enterprise feature that no valid license or trial key names (ADR-L2, L9).",
+          "description": "What closed it; absent while it is on. An open word, so a later closer (public mode) needs no new contract, and a reader shows the words for any other. Known words: switch: the owner switched it off; default: it starts off and nobody switched it on; license: an enterprise feature that no valid license names, while no trial runs (ADR-L2, L9).",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },
