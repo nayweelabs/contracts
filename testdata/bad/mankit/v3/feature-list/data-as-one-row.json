@@ -1,0 +1,18 @@
+{
+  "apiVersion": "elderlygate/example/app/v3",
+  "kind": "FeatureList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "id": "edit",
+    "title": "Change a design",
+    "covers": "creating and changing the app's files",
+    "tier": "free",
+    "on": true
+  },
+  "errors": []
+}
