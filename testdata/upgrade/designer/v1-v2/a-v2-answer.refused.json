@@ -9,14 +9,15 @@
   },
   "data": {
     "kind": "Block",
-    "id": "CMP-LOCKS",
-    "path": "block/CMP-LOCKS.yml",
-    "text": "apiVersion: elderlygate/designer/design/v2\nkind: Block\nmetadata:\n  id: CMP-LOCKS\n  title: The lock controller\nspec:\n  place:\n    group: GRP-CORE\n    role: handler\n  state:\n    status: open\n  code:\n    service: locker.locks\n    implements: internal/locks/controller.go#Controller\n  description: |\n    Opens one door at a time and refuses to open a second while the first is\n    still ajar.\n\n    The refusal is the interesting half. A door that will not open is a\n    complaint somebody makes; a bank of doors all open at once is a story in\n    the local paper.\n",
+    "id": "44c9b2e1a64cccba976ea3dbdcece900",
+    "path": "block/44c9b2e1a64cccba976ea3dbdcece900.yml",
+    "text": "apiVersion: naywee/designer/design/v3\nkind: Block\nmetadata:\n  id: 44c9b2e1a64cccba976ea3dbdcece900\n  name: CMP-LOCKS\n  title: The lock controller\nspec:\n  place:\n    group: GRP-CORE\n    role: handler\n  state:\n    status: open\n  code:\n    service: locker.locks\n    implements: internal/locks/controller.go#Controller\n  description: |\n    Opens one door at a time and refuses to open a second while the first is\n    still ajar.\n\n    The refusal is the interesting half. A door that will not open is a\n    complaint somebody makes; a bank of doors all open at once is a story in\n    the local paper.\n",
     "document": {
-      "apiVersion": "elderlygate/designer/design/v3",
+      "apiVersion": "naywee/designer/design/v3",
       "kind": "Block",
       "metadata": {
-        "id": "CMP-LOCKS",
+        "id": "44c9b2e1a64cccba976ea3dbdcece900",
+        "name": "CMP-LOCKS",
         "title": "The lock controller"
       },
       "spec": {

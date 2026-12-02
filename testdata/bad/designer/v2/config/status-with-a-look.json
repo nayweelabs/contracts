@@ -380,7 +380,7 @@
       "default": "reference",
       "notSet": "reference (not set)"
     },
-    "apiVersion": "elderlygate/designer/design/v3",
+    "apiVersion": "naywee/designer/design/v3",
     "origins": {
       "Adr": "built-in",
       "Block": "built-in",
@@ -462,7 +462,7 @@
         "description": "The kitchen group stands out.",
         "given": {
           "kind": "Group",
-          "group": "GRP-KITCHEN"
+          "group": "43d4795cd52f4470b1c9358c4c136e5e"
         },
         "when": "*",
         "then": {

@@ -9,15 +9,16 @@
   },
   "data": [
     {
-      "apiVersion": "elderlygate/designer/design/v3",
+      "apiVersion": "naywee/designer/design/v3",
       "kind": "Block",
       "metadata": {
-        "id": "CMP-INTERIOR-COMMENT",
+        "id": "81f66f907c1842e2885e39818b2c91f8",
+        "name": "CMP-INTERIOR-COMMENT",
         "title": "A comment in the middle of the document"
       },
       "spec": {
         "place": {
-          "group": "GRP-CORE",
+          "group": "92935535ab65450eca537189d86e8979",
           "role": "handler"
         },
         "state": {
@@ -26,15 +27,16 @@
       }
     },
     {
-      "apiVersion": "elderlygate/designer/design/v3",
+      "apiVersion": "naywee/designer/design/v3",
       "kind": "Block",
       "metadata": {
-        "id": "CMP-LOCKS",
+        "id": "44c9b2e1a64cccba976ea3dbdcece900",
+        "name": "CMP-LOCKS",
         "title": "The lock controller"
       },
       "spec": {
         "place": {
-          "group": "GRP-CORE",
+          "group": "92935535ab65450eca537189d86e8979",
           "role": "handler"
         },
         "state": {

@@ -17,7 +17,7 @@
           "status"
         ],
         "flows": [
-          "drop-a-parcel"
+          "32556cd899089c4ccaa04e5833ec3b4d"
         ],
         "message": "a flow writes status into CMP-STORE and its block does not say so. The journey knows something the block does not."
       }
@@ -31,7 +31,7 @@
       "unknown": 0
     },
     "flows": [
-      "drop-a-parcel"
+      "32556cd899089c4ccaa04e5833ec3b4d"
     ]
   },
   "errors": []

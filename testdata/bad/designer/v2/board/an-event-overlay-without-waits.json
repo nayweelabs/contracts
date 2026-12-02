@@ -13,14 +13,15 @@
         "Adr": [
           {
             "kind": "Adr",
-            "id": "ADR-001",
-            "path": "adr/ADR-001.yml",
+            "id": "ccd0c1a9a1fd118b6b43a1359a5a9f20",
+            "path": "adr/ccd0c1a9a1fd118b6b43a1359a5a9f20.yml",
             "changedAt": 1794566861440,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Adr",
               "metadata": {
-                "id": "ADR-001",
+                "id": "ccd0c1a9a1fd118b6b43a1359a5a9f20",
+                "name": "ADR-001",
                 "title": "The ledger is a file, not a database"
               },
               "spec": {
@@ -41,19 +42,20 @@
         "Block": [
           {
             "kind": "Block",
-            "id": "CMP-INTERIOR-COMMENT",
-            "path": "block/CMP-INTERIOR-COMMENT.yml",
+            "id": "81f66f907c1842e2885e39818b2c91f8",
+            "path": "block/81f66f907c1842e2885e39818b2c91f8.yml",
             "changedAt": 1794566861446,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Block",
               "metadata": {
-                "id": "CMP-INTERIOR-COMMENT",
+                "id": "81f66f907c1842e2885e39818b2c91f8",
+                "name": "CMP-INTERIOR-COMMENT",
                 "title": "A comment in the middle of the document"
               },
               "spec": {
                 "place": {
-                  "group": "GRP-CORE",
+                  "group": "92935535ab65450eca537189d86e8979",
                   "role": "handler"
                 },
                 "state": {
@@ -64,14 +66,15 @@
           },
           {
             "kind": "Block",
-            "id": "CMP-KIOSK",
-            "path": "block/CMP-KIOSK.yml",
+            "id": "f66a32b5234c46eb408ce45e62ab6d43",
+            "path": "block/f66a32b5234c46eb408ce45e62ab6d43.yml",
             "changedAt": 1794566861446,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Block",
               "metadata": {
-                "id": "CMP-KIOSK",
+                "id": "f66a32b5234c46eb408ce45e62ab6d43",
+                "name": "CMP-KIOSK",
                 "title": "The kiosk",
                 "tags": [
                   "edge",
@@ -80,7 +83,7 @@
               },
               "spec": {
                 "place": {
-                  "group": "GRP-EDGE",
+                  "group": "fb69409b91401fe946337d62e762ce91",
                   "role": "adapter"
                 },
                 "state": {
@@ -101,14 +104,15 @@
           },
           {
             "kind": "Block",
-            "id": "CMP-LEDGER",
-            "path": "block/CMP-LEDGER.yml",
+            "id": "43da773104009297164d6c799af8c731",
+            "path": "block/43da773104009297164d6c799af8c731.yml",
             "changedAt": 1794566861445,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Block",
               "metadata": {
-                "id": "CMP-LEDGER",
+                "id": "43da773104009297164d6c799af8c731",
+                "name": "CMP-LEDGER",
                 "title": "The ledger",
                 "tags": [
                   "append-only"
@@ -116,7 +120,7 @@
               },
               "spec": {
                 "place": {
-                  "group": "GRP-CORE",
+                  "group": "92935535ab65450eca537189d86e8979",
                   "role": "handler"
                 },
                 "state": {
@@ -132,19 +136,20 @@
           },
           {
             "kind": "Block",
-            "id": "CMP-LOCKS",
-            "path": "block/CMP-LOCKS.yml",
+            "id": "44c9b2e1a64cccba976ea3dbdcece900",
+            "path": "block/44c9b2e1a64cccba976ea3dbdcece900.yml",
             "changedAt": 1794566861445,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Block",
               "metadata": {
-                "id": "CMP-LOCKS",
+                "id": "44c9b2e1a64cccba976ea3dbdcece900",
+                "name": "CMP-LOCKS",
                 "title": "The lock controller"
               },
               "spec": {
                 "place": {
-                  "group": "GRP-CORE",
+                  "group": "92935535ab65450eca537189d86e8979",
                   "role": "handler"
                 },
                 "state": {
@@ -162,14 +167,15 @@
         "Contradiction": [
           {
             "kind": "Contradiction",
-            "id": "CTR-001",
-            "path": "contradiction/CTR-001.yml",
+            "id": "a5cb2ee88ef577404d8d66e8ebb4f3c4",
+            "path": "contradiction/a5cb2ee88ef577404d8d66e8ebb4f3c4.yml",
             "changedAt": 1794566861443,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Contradiction",
               "metadata": {
-                "id": "CTR-001",
+                "id": "a5cb2ee88ef577404d8d66e8ebb4f3c4",
+                "name": "CTR-001",
                 "title": "*Doors are dumb* (the controller decides) vs *doors are smart* (each door holds its own timer)"
               },
               "spec": {
@@ -189,7 +195,7 @@
             "path": "definitions.yml",
             "changedAt": 1794566861440,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Definitions",
               "metadata": {
                 "id": "definitions"
@@ -238,7 +244,7 @@
             "path": "design.yml",
             "changedAt": 1794566861444,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Design",
               "metadata": {
                 "id": "default",
@@ -256,14 +262,15 @@
         "Flow": [
           {
             "kind": "Flow",
-            "id": "drop-a-parcel",
-            "path": "flow/drop-a-parcel.yml",
+            "id": "32556cd899089c4ccaa04e5833ec3b4d",
+            "path": "flow/32556cd899089c4ccaa04e5833ec3b4d.yml",
             "changedAt": 1794566861446,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Flow",
               "metadata": {
-                "id": "drop-a-parcel",
+                "id": "32556cd899089c4ccaa04e5833ec3b4d",
+                "name": "drop-a-parcel",
                 "title": "Drop a parcel"
               },
               "spec": {
@@ -272,44 +279,44 @@
                   "path": "/v1/parcels"
                 },
                 "before": {
-                  "CMP-LOCKS": {
+                  "44c9b2e1a64cccba976ea3dbdcece900": {
                     "doors.open": 0
                   },
-                  "CMP-LEDGER": {
+                  "43da773104009297164d6c799af8c731": {
                     "rows": 0
                   }
                 },
                 "steps": [
                   {
                     "id": "person",
-                    "at": "CMP-KIOSK",
+                    "at": "f66a32b5234c46eb408ce45e62ab6d43",
                     "phase": "caller",
                     "label": "Somebody scans a barcode",
                     "note": "The only actor. Everything after this is the locker answering one question — which door."
                   },
                   {
                     "id": "pick",
-                    "at": "CMP-LOCKS",
+                    "at": "44c9b2e1a64cccba976ea3dbdcece900",
                     "phase": "execute",
                     "label": "Choose a free door",
                     "budgetMs": 50,
                     "components": {
-                      "CMP-LOCKS": {
+                      "44c9b2e1a64cccba976ea3dbdcece900": {
                         "doors.open": 1
                       }
                     },
                     "findings": {
-                      "RSK-001": "The step that picks one door is the step a fail-open would turn into all of them."
+                      "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
                     }
                   },
                   {
                     "id": "write",
-                    "at": "CMP-LEDGER",
+                    "at": "43da773104009297164d6c799af8c731",
                     "phase": "execute",
                     "label": "Append the row",
                     "budgetMs": 10,
                     "components": {
-                      "CMP-LEDGER": {
+                      "43da773104009297164d6c799af8c731": {
                         "rows": 1
                       }
                     },
@@ -317,7 +324,7 @@
                   },
                   {
                     "id": "open",
-                    "at": "CMP-LOCKS",
+                    "at": "44c9b2e1a64cccba976ea3dbdcece900",
                     "phase": "return",
                     "label": "The door opens"
                   }
@@ -329,14 +336,15 @@
         "Group": [
           {
             "kind": "Group",
-            "id": "GRP-CORE",
-            "path": "group/GRP-CORE.yml",
+            "id": "92935535ab65450eca537189d86e8979",
+            "path": "group/92935535ab65450eca537189d86e8979.yml",
             "changedAt": 1794566861442,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Group",
               "metadata": {
-                "id": "GRP-CORE",
+                "id": "92935535ab65450eca537189d86e8979",
+                "name": "GRP-CORE",
                 "title": "The core"
               },
               "spec": {
@@ -346,14 +354,15 @@
           },
           {
             "kind": "Group",
-            "id": "GRP-EDGE",
-            "path": "group/GRP-EDGE.yml",
+            "id": "fb69409b91401fe946337d62e762ce91",
+            "path": "group/fb69409b91401fe946337d62e762ce91.yml",
             "changedAt": 1794566861441,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Group",
               "metadata": {
-                "id": "GRP-EDGE",
+                "id": "fb69409b91401fe946337d62e762ce91",
+                "name": "GRP-EDGE",
                 "title": "The edge"
               },
               "spec": {
@@ -373,51 +382,51 @@
               "views": {
                 "structure": {
                   "boxes": {
-                    "ADR-001": {
+                    "ccd0c1a9a1fd118b6b43a1359a5a9f20": {
                       "x": -31,
                       "y": 408
                     },
-                    "CMP-INTERIOR-COMMENT": {
+                    "81f66f907c1842e2885e39818b2c91f8": {
                       "x": 840,
                       "y": -33
                     },
-                    "CMP-KIOSK": {
+                    "f66a32b5234c46eb408ce45e62ab6d43": {
                       "x": 0,
                       "y": -120
                     },
-                    "CMP-LEDGER": {
+                    "43da773104009297164d6c799af8c731": {
                       "x": 1260,
                       "y": -120
                     },
-                    "CMP-LOCKS": {
+                    "44c9b2e1a64cccba976ea3dbdcece900": {
                       "x": 840,
                       "y": -120
                     },
-                    "CTR-001": {
+                    "a5cb2ee88ef577404d8d66e8ebb4f3c4": {
                       "x": 291,
                       "y": 408
                     },
-                    "GRP-CORE": {
+                    "92935535ab65450eca537189d86e8979": {
                       "x": 420,
                       "y": -238
                     },
-                    "GRP-EDGE": {
+                    "fb69409b91401fe946337d62e762ce91": {
                       "x": -31,
                       "y": -238
                     },
-                    "OPN-001": {
+                    "e695cc7ff8075666b54cce5ef96214ba": {
                       "x": 613,
                       "y": 408
                     },
-                    "QST-001": {
+                    "829463fce962c748facdaf5bd699881b": {
                       "x": 935,
                       "y": 408
                     },
-                    "RSK-001": {
+                    "c3487aed56b667157239816f21379180": {
                       "x": 1257,
                       "y": 408
                     },
-                    "SUG-001": {
+                    "dab3c0f564a50388819b241f19fd52de": {
                       "x": 1579,
                       "y": 408
                     }
@@ -430,54 +439,57 @@
         "Link": [
           {
             "kind": "Link",
-            "id": "CMP-KIOSK--calls--CMP-LOCKS",
-            "path": "link/CMP-KIOSK--calls--CMP-LOCKS.yml",
+            "id": "918878621d86ffa139d743ee248c5cb0",
+            "path": "link/918878621d86ffa139d743ee248c5cb0.yml",
             "changedAt": 1794566861443,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Link",
               "metadata": {
-                "id": "CMP-KIOSK--calls--CMP-LOCKS"
+                "id": "918878621d86ffa139d743ee248c5cb0",
+                "name": "CMP-KIOSK--calls--CMP-LOCKS"
               },
               "spec": {
-                "from": "CMP-KIOSK",
-                "to": "CMP-LOCKS",
+                "from": "f66a32b5234c46eb408ce45e62ab6d43",
+                "to": "44c9b2e1a64cccba976ea3dbdcece900",
                 "label": "calls"
               }
             }
           },
           {
             "kind": "Link",
-            "id": "CMP-KIOSK--related--CMP-LEDGER",
-            "path": "link/CMP-KIOSK--related--CMP-LEDGER.yml",
+            "id": "24fc44e82d05d355b46959ce56da8ead",
+            "path": "link/24fc44e82d05d355b46959ce56da8ead.yml",
             "changedAt": 1794566861442,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Link",
               "metadata": {
-                "id": "CMP-KIOSK--related--CMP-LEDGER"
+                "id": "24fc44e82d05d355b46959ce56da8ead",
+                "name": "CMP-KIOSK--related--CMP-LEDGER"
               },
               "spec": {
-                "from": "CMP-KIOSK",
-                "to": "CMP-LEDGER",
+                "from": "f66a32b5234c46eb408ce45e62ab6d43",
+                "to": "43da773104009297164d6c799af8c731",
                 "label": "related"
               }
             }
           },
           {
             "kind": "Link",
-            "id": "CMP-LOCKS--calls--CMP-LEDGER",
-            "path": "link/CMP-LOCKS--calls--CMP-LEDGER.yml",
+            "id": "821bec057626f8e306a4bcbd7a4e277d",
+            "path": "link/821bec057626f8e306a4bcbd7a4e277d.yml",
             "changedAt": 1794566861443,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Link",
               "metadata": {
-                "id": "CMP-LOCKS--calls--CMP-LEDGER"
+                "id": "821bec057626f8e306a4bcbd7a4e277d",
+                "name": "CMP-LOCKS--calls--CMP-LEDGER"
               },
               "spec": {
-                "from": "CMP-LOCKS",
-                "to": "CMP-LEDGER",
+                "from": "44c9b2e1a64cccba976ea3dbdcece900",
+                "to": "43da773104009297164d6c799af8c731",
                 "label": "calls"
               }
             }
@@ -486,14 +498,15 @@
         "Open": [
           {
             "kind": "Open",
-            "id": "OPN-001",
-            "path": "open/OPN-001.yml",
+            "id": "e695cc7ff8075666b54cce5ef96214ba",
+            "path": "open/e695cc7ff8075666b54cce5ef96214ba.yml",
             "changedAt": 1794566861445,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Open",
               "metadata": {
-                "id": "OPN-001",
+                "id": "e695cc7ff8075666b54cce5ef96214ba",
+                "name": "OPN-001",
                 "title": "Who owns a parcel nobody collects: the sender or the locker?",
                 "tags": [
                   "custody"
@@ -516,14 +529,15 @@
         "Question": [
           {
             "kind": "Question",
-            "id": "QST-001",
-            "path": "question/QST-001.yml",
+            "id": "829463fce962c748facdaf5bd699881b",
+            "path": "question/829463fce962c748facdaf5bd699881b.yml",
             "changedAt": 1794566861442,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Question",
               "metadata": {
-                "id": "QST-001",
+                "id": "829463fce962c748facdaf5bd699881b",
+                "name": "QST-001",
                 "title": "How long is a door held before the parcel is called abandoned?",
                 "tags": [
                   "custody",
@@ -545,14 +559,15 @@
         "Request": [
           {
             "kind": "Request",
-            "id": "drop",
-            "path": "request/drop.yml",
+            "id": "768d174570030be2adb7abdf482706ed",
+            "path": "request/768d174570030be2adb7abdf482706ed.yml",
             "changedAt": 1794566861444,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Request",
               "metadata": {
-                "id": "drop",
+                "id": "768d174570030be2adb7abdf482706ed",
+                "name": "drop",
                 "title": "Drop a parcel"
               },
               "spec": {
@@ -584,14 +599,15 @@
         "Risk": [
           {
             "kind": "Risk",
-            "id": "RSK-001",
-            "path": "risk/RSK-001.yml",
+            "id": "c3487aed56b667157239816f21379180",
+            "path": "risk/c3487aed56b667157239816f21379180.yml",
             "changedAt": 1794566861445,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Risk",
               "metadata": {
-                "id": "RSK-001",
+                "id": "c3487aed56b667157239816f21379180",
+                "name": "RSK-001",
                 "title": "**Open-on-failure** applied to the lock bank = \"every door open at 3am\"",
                 "tags": [
                   "safety"
@@ -611,14 +627,15 @@
         "Suggestion": [
           {
             "kind": "Suggestion",
-            "id": "SUG-001",
-            "path": "suggestion/SUG-001.yml",
+            "id": "dab3c0f564a50388819b241f19fd52de",
+            "path": "suggestion/dab3c0f564a50388819b241f19fd52de.yml",
             "changedAt": 1794566861441,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Suggestion",
               "metadata": {
-                "id": "SUG-001",
+                "id": "dab3c0f564a50388819b241f19fd52de",
+                "name": "SUG-001",
                 "title": "Write the ledger before the kiosk, not after",
                 "tags": [
                   "sequencing"
@@ -637,21 +654,22 @@
         "Suite": [
           {
             "kind": "Suite",
-            "id": "a-full-bank-refuses",
-            "path": "suite/a-full-bank-refuses.yml",
+            "id": "0c0385e2a609aae71ec988484f491708",
+            "path": "suite/0c0385e2a609aae71ec988484f491708.yml",
             "changedAt": 1794566861444,
             "document": {
-              "apiVersion": "elderlygate/designer/design/v3",
+              "apiVersion": "naywee/designer/design/v3",
               "kind": "Suite",
               "metadata": {
-                "id": "a-full-bank-refuses",
+                "id": "0c0385e2a609aae71ec988484f491708",
+                "name": "a-full-bank-refuses",
                 "title": "A full bank refuses rather than picking a door twice"
               },
               "spec": {
                 "note": "Three drops against a bank of two. The third is the test; the first two only get it there.",
                 "steps": [
                   {
-                    "request": "drop",
+                    "request": "768d174570030be2adb7abdf482706ed",
                     "expect": [
                       {
                         "status": 201
@@ -659,7 +677,7 @@
                     ]
                   },
                   {
-                    "request": "drop",
+                    "request": "768d174570030be2adb7abdf482706ed",
                     "expect": [
                       {
                         "status": 201
@@ -667,7 +685,7 @@
                     ]
                   },
                   {
-                    "request": "drop",
+                    "request": "768d174570030be2adb7abdf482706ed",
                     "expect": [
                       {
                         "status": 409
@@ -736,7 +754,7 @@
     },
     "styles": {
       "structure": {
-        "GRP-CORE": {
+        "92935535ab65450eca537189d86e8979": {
           "style": {
             "fill": "bg",
             "border-color": "line",
@@ -764,7 +782,7 @@
             }
           ]
         },
-        "GRP-EDGE": {
+        "fb69409b91401fe946337d62e762ce91": {
           "style": {
             "fill": "lagoon-soft",
             "border-color": "lagoon",
@@ -799,7 +817,7 @@
             }
           ]
         },
-        "CMP-KIOSK": {
+        "f66a32b5234c46eb408ce45e62ab6d43": {
           "style": {
             "fill": "panel",
             "border-color": "ink",
@@ -845,7 +863,7 @@
             }
           ]
         },
-        "CMP-LOCKS": {
+        "44c9b2e1a64cccba976ea3dbdcece900": {
           "style": {
             "fill": "panel",
             "border-color": "ink",
@@ -882,7 +900,7 @@
             }
           ]
         },
-        "CMP-LEDGER": {
+        "43da773104009297164d6c799af8c731": {
           "style": {
             "fill": "panel",
             "border-color": "ink",
@@ -929,7 +947,7 @@
             }
           ]
         },
-        "CMP-KIOSK--calls--CMP-LOCKS": {
+        "918878621d86ffa139d743ee248c5cb0": {
           "style": {
             "line-color": "ink",
             "line-width": "normal",
@@ -946,7 +964,7 @@
           ],
           "rules": []
         },
-        "CMP-LOCKS--calls--CMP-LEDGER": {
+        "821bec057626f8e306a4bcbd7a4e277d": {
           "style": {
             "line-color": "ink",
             "line-width": "normal",
@@ -972,7 +990,7 @@
           ],
           "rules": []
         },
-        "CMP-KIOSK--related--CMP-LEDGER": {
+        "24fc44e82d05d355b46959ce56da8ead": {
           "style": {
             "line-color": "muted",
             "line-width": "normal",
@@ -1001,7 +1019,7 @@
       },
       "context": {},
       "runtime": {
-        "CMP-KIOSK": {
+        "f66a32b5234c46eb408ce45e62ab6d43": {
           "style": {
             "fill": "panel",
             "border-color": "ink",
@@ -1047,7 +1065,7 @@
             }
           ]
         },
-        "CMP-LOCKS": {
+        "44c9b2e1a64cccba976ea3dbdcece900": {
           "style": {
             "fill": "panel",
             "border-color": "ink",
@@ -1105,22 +1123,22 @@
     "groupMembers": {
       "structure": {
         "": {
-          "GRP-CORE": [
-            "CMP-LOCKS",
-            "CMP-LEDGER",
-            "CMP-INTERIOR-COMMENT"
+          "92935535ab65450eca537189d86e8979": [
+            "44c9b2e1a64cccba976ea3dbdcece900",
+            "43da773104009297164d6c799af8c731",
+            "81f66f907c1842e2885e39818b2c91f8"
           ],
-          "GRP-EDGE": [
-            "CMP-KIOSK"
+          "fb69409b91401fe946337d62e762ce91": [
+            "f66a32b5234c46eb408ce45e62ab6d43"
           ]
         },
-        "drop-a-parcel": {
-          "GRP-CORE": [
-            "CMP-LOCKS",
-            "CMP-LEDGER"
+        "32556cd899089c4ccaa04e5833ec3b4d": {
+          "92935535ab65450eca537189d86e8979": [
+            "44c9b2e1a64cccba976ea3dbdcece900",
+            "43da773104009297164d6c799af8c731"
           ],
-          "GRP-EDGE": [
-            "CMP-KIOSK"
+          "fb69409b91401fe946337d62e762ce91": [
+            "f66a32b5234c46eb408ce45e62ab6d43"
           ]
         }
       },
@@ -1136,7 +1154,7 @@
     },
     "flows": [
       {
-        "id": "drop-a-parcel",
+        "id": "32556cd899089c4ccaa04e5833ec3b4d",
         "name": "Drop a parcel",
         "source": "",
         "entry": {
@@ -1147,7 +1165,7 @@
         "steps": [
           {
             "id": "person",
-            "at": "CMP-KIOSK",
+            "at": "f66a32b5234c46eb408ce45e62ab6d43",
             "phase": "caller",
             "source": "",
             "label": "Somebody scans a barcode",
@@ -1155,47 +1173,47 @@
           },
           {
             "id": "pick",
-            "at": "CMP-LOCKS",
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
             "phase": "execute",
             "source": "",
             "budgetMs": 50,
             "label": "Choose a free door",
             "components": {
-              "CMP-LOCKS": {
+              "44c9b2e1a64cccba976ea3dbdcece900": {
                 "doors.open": 1
               }
             },
             "findings": {
-              "RSK-001": "The step that picks one door is the step a fail-open would turn into all of them."
+              "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
             }
           },
           {
             "id": "write",
-            "at": "CMP-LEDGER",
+            "at": "43da773104009297164d6c799af8c731",
             "phase": "execute",
             "source": "",
             "budgetMs": 10,
             "label": "Append the row",
             "note": "Written before the door opens: a row with no parcel behind it is recoverable, a parcel with no row is not.",
             "components": {
-              "CMP-LEDGER": {
+              "43da773104009297164d6c799af8c731": {
                 "rows": 1
               }
             }
           },
           {
             "id": "open",
-            "at": "CMP-LOCKS",
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
             "phase": "return",
             "source": "",
             "label": "The door opens"
           }
         ],
         "before": {
-          "CMP-LOCKS": {
+          "44c9b2e1a64cccba976ea3dbdcece900": {
             "doors.open": 0
           },
-          "CMP-LEDGER": {
+          "43da773104009297164d6c799af8c731": {
             "rows": 0
           }
         }
@@ -1204,48 +1222,48 @@
     "blockRoles": {
       "CMP-API": {
         "visitedBy": [
-          "drop-a-parcel"
+          "32556cd899089c4ccaa04e5833ec3b4d"
         ],
         "touchedBy": []
       },
       "CMP-STORE": {
         "visitedBy": [],
         "touchedBy": [
-          "drop-a-parcel"
+          "32556cd899089c4ccaa04e5833ec3b4d"
         ]
       }
     },
     "journeys": {
-      "drop-a-parcel": {
+      "32556cd899089c4ccaa04e5833ec3b4d": {
         "CMP-API": 0,
         "CMP-STORE": 0.5
       }
     },
     "legs": {
-      "drop-a-parcel": [
+      "32556cd899089c4ccaa04e5833ec3b4d": [
         {
           "step": 2,
-          "from": "CMP-KIOSK",
-          "to": "CMP-LOCKS",
-          "link": "CMP-KIOSK--calls--CMP-LOCKS"
+          "from": "f66a32b5234c46eb408ce45e62ab6d43",
+          "to": "44c9b2e1a64cccba976ea3dbdcece900",
+          "link": "918878621d86ffa139d743ee248c5cb0"
         },
         {
           "step": 3,
-          "from": "CMP-LOCKS",
-          "to": "CMP-LEDGER",
-          "link": "CMP-LOCKS--calls--CMP-LEDGER"
+          "from": "44c9b2e1a64cccba976ea3dbdcece900",
+          "to": "43da773104009297164d6c799af8c731",
+          "link": "821bec057626f8e306a4bcbd7a4e277d"
         },
         {
           "step": 4,
-          "from": "CMP-LEDGER",
-          "to": "CMP-LOCKS",
-          "link": "CMP-LOCKS--calls--CMP-LEDGER"
+          "from": "43da773104009297164d6c799af8c731",
+          "to": "44c9b2e1a64cccba976ea3dbdcece900",
+          "link": "821bec057626f8e306a4bcbd7a4e277d"
         }
       ]
     },
     "requests": [
       {
-        "id": "drop",
+        "id": "768d174570030be2adb7abdf482706ed",
         "label": "Drop a parcel",
         "type": {
           "capability": "parcels",
@@ -1272,12 +1290,12 @@
     ],
     "suites": [
       {
-        "id": "a-full-bank-refuses",
+        "id": "0c0385e2a609aae71ec988484f491708",
         "label": "A full bank refuses rather than picking a door twice",
         "note": "Three drops against a bank of two. The third is the test; the first two only get it there.",
         "steps": [
           {
-            "request": "drop",
+            "request": "768d174570030be2adb7abdf482706ed",
             "expect": [
               {
                 "kind": "status",
@@ -1286,7 +1304,7 @@
             ]
           },
           {
-            "request": "drop",
+            "request": "768d174570030be2adb7abdf482706ed",
             "expect": [
               {
                 "kind": "status",
@@ -1295,7 +1313,7 @@
             ]
           },
           {
-            "request": "drop",
+            "request": "768d174570030be2adb7abdf482706ed",
             "expect": [
               {
                 "kind": "status",
@@ -1311,15 +1329,15 @@
       }
     ],
     "bindings": {
-      "drop": {
+      "768d174570030be2adb7abdf482706ed": {
         "kind": "bound",
-        "flow": "drop-a-parcel"
+        "flow": "32556cd899089c4ccaa04e5833ec3b4d"
       }
     },
     "findings": {
-      "CMP-KIOSK": {
+      "f66a32b5234c46eb408ce45e62ab6d43": {
         "attached": [
-          "CMP-LEDGER"
+          "43da773104009297164d6c799af8c731"
         ],
         "open": []
       }

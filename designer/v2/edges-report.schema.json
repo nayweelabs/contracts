@@ -42,7 +42,7 @@
                 "type": "object",
                 "properties": {
                   "rule": {
-                    "description": "What is wrong, an open word. Known words: dangling: an end names nothing on the board, or nothing at all; not_a_component: an end names something that is not a component; unread: a label no selector names, so no check reads its links.",
+                    "description": "What is wrong, an open word. Known words: dangling: an end names nothing on the board; not_a_component: an end names something that is not a component; unread: a label no selector names, so no check reads its links.",
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9_]*$"
                   },

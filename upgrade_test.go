@@ -148,7 +148,7 @@ func TestEveryUpgradeSampleHasItsPartner(t *testing.T) {
 	}
 }
 
-// What a step must refuse: an answer that is not of the version it reads.
+// What a step must refuse, and why: each <case>.refused.json beside <case>.refused.txt, the words its error must hold, so a sample refused for another reason fails.
 func TestUpgradeStepsRefuseWhatIsNotTheirs(t *testing.T) {
 	refused, err := filepath.Glob("testdata/upgrade/*/*/*.refused.json")
 	if err != nil || len(refused) == 0 {
@@ -157,8 +157,13 @@ func TestUpgradeStepsRefuseWhatIsNotTheirs(t *testing.T) {
 	for _, path := range refused {
 		t.Run(path, func(t *testing.T) {
 			step, _, _ := stepOf(t, path)
-			if out, err := step(readFile(t, path)); err == nil {
+			want := strings.TrimSpace(string(readFile(t, strings.TrimSuffix(path, ".json")+".txt")))
+			out, err := step(readFile(t, path))
+			if err == nil {
 				t.Fatalf("the step took it and gave\n%s", out)
+			}
+			if !strings.Contains(err.Error(), want) {
+				t.Fatalf("refused for another reason: %v\nwant it to say %q", err, want)
 			}
 		})
 	}
