@@ -3,35 +3,24 @@
   "$id": "https://github.com/ElderlyGate/contracts/designer/v2/app-config.schema.json",
   "title": "app config",
   "description": "Designer's config.yaml in the form naywee/designer/config/v1: mankit/v3 app-config, with Designer's own keys beside mankit's and nothing else, so a typo in a key is refused. mankit moves a bare config.yaml into it once, by itself.",
-  "type": "object",
-  "required": [
-    "apiVersion",
-    "kind",
-    "metadata",
-    "spec"
+  "allOf": [
+    {
+      "$ref": "../../mankit/v3/app-config.schema.json"
+    }
   ],
   "properties": {
     "apiVersion": {
       "description": "Always naywee/designer/config/v1, the form of Designer's config file (apiversion/v1/forms.yaml).",
       "const": "naywee/designer/config/v1"
     },
-    "kind": {
-      "description": "Always Config, the kind of this file.",
-      "const": "Config"
-    },
     "metadata": {
-      "description": "What names the file.",
-      "type": "object",
-      "required": [
-        "id"
-      ],
+      "description": "What names the file, as mankit/v3 app-config's metadata, its id narrowed to Designer's.",
       "properties": {
         "id": {
           "description": "Always designer, Designer's product ID, so the file is never taken for another app's config.",
           "const": "designer"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "spec": {
       "description": "mankit's keys (mankit/v3 app-config $defs.spec) and Designer's own: the features switched and the projects added on this machine.",
@@ -80,6 +69,7 @@
             ],
             "properties": {
               "name": {
+                "description": "The project's name, what project list and every route name it by; its form is designer/v2 defs projectName.",
                 "$ref": "defs.schema.json#/$defs/projectName"
               },
               "path": {
@@ -99,6 +89,5 @@
       },
       "unevaluatedProperties": false
     }
-  },
-  "additionalProperties": false
+  }
 }

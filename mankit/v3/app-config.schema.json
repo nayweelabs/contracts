@@ -70,12 +70,7 @@
             "pattern": "^[a-z][a-z-]*$"
           },
           "additionalProperties": {
-            "description": "How a change of this type asks: name (type the name of what changes), yes-no (answer y/N) or never (does not ask).",
-            "enum": [
-              "name",
-              "yes-no",
-              "never"
-            ]
+            "$ref": "confirm-list.schema.json#/$defs/confirmStyle"
           }
         },
         "commands": {
@@ -85,28 +80,21 @@
             "$ref": "#/$defs/command"
           }
         },
-        "queue": {
-          "description": "How long a change to a served thing waits for its turn and may hold it (ADR-S14); mankit/v1 queue-settings shows the values in use.",
-          "type": "object",
-          "properties": {
-            "wait": {
-              "description": "How long a change waits for its turn before it gives up, as a Go duration of hours, minutes and seconds such as 45s, never zero or below a second.",
-              "type": "string",
-              "pattern": "^([0-9]+(\\.[0-9]+)?(h|m|s))+$",
-              "not": {
-                "pattern": "^(0+(\\.0+)?(h|m|s))+$"
-              }
-            },
-            "limit": {
-              "description": "How long a change may hold its turn before it is stopped, in the same form.",
-              "type": "string",
-              "pattern": "^([0-9]+(\\.[0-9]+)?(h|m|s))+$",
-              "not": {
-                "pattern": "^(0+(\\.0+)?(h|m|s))+$"
-              }
-            }
-          },
-          "additionalProperties": false
+        "queue.wait": {
+          "description": "How long a change to a served thing waits for its turn before it gives up (ADR-S14), a key written flat, dot and all, as config set queue.wait takes it: a Go duration such as 45s or 2m0s, never zero; mankit takes whole seconds of at least one and refuses the rest. mankit/v1 queue-settings shows the value in use.",
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "^(0+(\\.0+)?(ns|us|\u00b5s|ms|s|m|h))+$"
+          }
+        },
+        "queue.limit": {
+          "description": "How long a change may hold its turn before it is stopped, written flat like queue.wait and in the same form, never zero.",
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "^(0+(\\.0+)?(ns|us|\u00b5s|ms|s|m|h))+$"
+          }
         }
       }
     },

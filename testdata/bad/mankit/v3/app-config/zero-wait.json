@@ -20,10 +20,7 @@
         "ask": "to whom?"
       }
     ],
-    "queue": {
-      "wait": "0s",
-      "limit": "2m0s"
-    },
-    "token": "<an app key of example's own>"
+    "token": "<an app key of example's own>",
+    "queue.wait": "0s"
   }
 }
