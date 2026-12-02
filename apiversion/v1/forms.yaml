@@ -21,6 +21,10 @@ forms:
     app: designer
     kinds: [DesignList, BlockList, ResourceList, Block, Resource, ProjectList, Config, ConfigConfirm, ConfigPath, ConfigPaths, RawFile, DesignContents, Views, Board, Revision, Meta, Changed, Changes, Apply, FocusSet, FocusClear, Focus, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow, Check, Coverage, ConformanceReport, ContractReport, EdgesReport, HexagonReport, RoundtripReport, Export, Template, Where, Validate, FormatCheck, Explain]
     note: "Answers and events of nw-designer, contract v2, on envelope/v2 with Problems, for naywee/designer/design/v3. Its version answer is contracts version/v1, its help answer mankit/v2's Help and its feature list mankit/v3's FeatureList. The step from app/v1 (contracts UpgradeDesigner) refuses an answer that names resources by their old ids, such as a non-empty Block, BlockList, Resource, Board or DesignContents: only the design's upgrade gives the new ids (ADR-ID-3)"
+  - new: naywee/designer/config/v1
+    app: designer
+    kinds: [Config]
+    note: "Designer's config.yaml as a Resource (designer/v2 app-config.schema.json, on mankit/v3 app-config): mankit's keys and Designer's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
   - new: naywee/designer/agent/v1
     app: designer
     kinds: [AgentInstructions]
