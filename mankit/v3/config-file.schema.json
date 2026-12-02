@@ -14,7 +14,7 @@
           "const": "ConfigFile"
         },
         "data": {
-          "description": "The config file as the config door shows it.",
+          "description": "The config file as the config door shows it, so a person can read and edit the one file of the app they keep by hand from Settings, without a terminal (ADR-S04).",
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -30,11 +30,11 @@
               "pattern": "^/.*config\\.yaml$"
             },
             "text": {
-              "description": "The whole text of the file, byte for byte but for each secret value, which is replaced by hidden in place; empty when there is no file yet. The page edits it and sends it back whole, so nothing the person did not touch changes.",
+              "description": "The whole text of the file, byte for byte but for each secret value, which is replaced by hidden in place, or the whole file written anew when a secret cannot be hidden in place, such as a block; empty when there is no file yet. The page edits it and sends it back whole, so nothing the person did not touch changes.",
               "type": "string"
             },
             "version": {
-              "description": "The version of the file as it is on disk: sha256: and the hex of its bytes, or empty when there is no file. A PUT sends it back and is refused with reason changed when the file no longer has it, so a change made meanwhile is never written over and the page can offer to reload.",
+              "description": "The version of the file, made by the server from the shown text (sha256: and a hex), so it gives no secret away; it changes whenever that text changes, and is empty when there is no file. A PUT sends it back and is refused with reason changed when the file no longer has it, so a change made meanwhile is never written over and the page can offer to reload.",
               "type": "string",
               "pattern": "^(sha256:[0-9a-f]{64})?$"
             },
