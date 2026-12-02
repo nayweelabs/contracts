@@ -43,7 +43,7 @@
               }
             },
             "id": {
-              "description": "The resource's id. An id is unique only within a kind, so kind and id together name it.",
+              "description": "The resource's id, unique in the design, so the id alone names it (ADR-ID-1).",
               "type": "string",
               "minLength": 1
             },

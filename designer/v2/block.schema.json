@@ -46,7 +46,7 @@
               "const": "Block"
             },
             "id": {
-              "description": "The block's id. An id is unique only within a kind, so kind and id together name the block.",
+              "description": "The block's id, unique in the design, so the id alone names the block (ADR-ID-1).",
               "type": "string",
               "minLength": 1
             },
@@ -70,56 +70,21 @@
   ],
   "$defs": {
     "document": {
-      "description": "One Block resource as a design's file holds it. get blocks and describe share it, so a block reads the same in both.",
-      "type": "object",
-      "required": [
-        "apiVersion",
-        "kind",
-        "metadata",
-        "spec"
+      "description": "One Block resource as a design's file holds it, in the one shape of a design's file (defs.schema.json document). get blocks and describe share it, so a block reads the same in both.",
+      "allOf": [
+        {
+          "$ref": "defs.schema.json#/$defs/document"
+        }
       ],
       "properties": {
-        "apiVersion": {
-          "description": "Always elderlygate/designer/design/v3, the form a design's files are written in at this contract, whatever their kind (apiversion/v1/forms.yaml). A reader that meets another form knows the file is not one this contract reads (ADR-S16).",
-          "const": "elderlygate/designer/design/v3"
-        },
         "kind": {
           "description": "Always Block, the kind of resource.",
           "const": "Block"
-        },
-        "metadata": {
-          "description": "What names the block, apart from what it says.",
-          "type": "object",
-          "required": [
-            "id"
-          ],
-          "properties": {
-            "id": {
-              "description": "The block's id, unique among the design's Blocks. Links and other resources point to the block by it.",
-              "type": "string",
-              "minLength": 1
-            },
-            "title": {
-              "description": "The block's name for people, shown on its card on the board.",
-              "type": "string"
-            },
-            "tags": {
-              "description": "Labels the design's user puts on the block.",
-              "type": "array",
-              "items": {
-                "description": "One label on the block.",
-                "type": "string"
-              }
-            }
-          },
-          "additionalProperties": false
-        },
-        "spec": {
-          "description": "What the block says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4).",
-          "type": "object"
         }
       },
-      "additionalProperties": false
+      "required": [
+        "spec"
+      ]
     }
   }
 }

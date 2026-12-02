@@ -4,10 +4,11 @@
     "says": "layout is not a word the board knows"
   },
   "document": {
-    "apiVersion": "elderlygate/designer/design/v3",
+    "apiVersion": "naywee/designer/design/v3",
     "kind": "Flow",
     "metadata": {
-      "id": "drop-a-parcel",
+      "id": "32556cd899089c4ccaa04e5833ec3b4d",
+      "name": "drop-a-parcel",
       "title": "Drop a parcel"
     },
     "spec": {
@@ -16,44 +17,44 @@
         "path": "/v1/parcels"
       },
       "before": {
-        "CMP-LOCKS": {
+        "44c9b2e1a64cccba976ea3dbdcece900": {
           "doors.open": 0
         },
-        "CMP-LEDGER": {
+        "43da773104009297164d6c799af8c731": {
           "rows": 0
         }
       },
       "steps": [
         {
           "id": "person",
-          "at": "CMP-KIOSK",
+          "at": "f66a32b5234c46eb408ce45e62ab6d43",
           "phase": "caller",
           "label": "Somebody scans a barcode",
           "note": "The only actor. Everything after this is the locker answering one question — which door."
         },
         {
           "id": "pick",
-          "at": "CMP-LOCKS",
+          "at": "44c9b2e1a64cccba976ea3dbdcece900",
           "phase": "execute",
           "label": "Choose a free door",
           "budgetMs": 50,
           "components": {
-            "CMP-LOCKS": {
+            "44c9b2e1a64cccba976ea3dbdcece900": {
               "doors.open": 1
             }
           },
           "findings": {
-            "RSK-001": "The step that picks one door is the step a fail-open would turn into all of them."
+            "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
           }
         },
         {
           "id": "write",
-          "at": "CMP-LEDGER",
+          "at": "43da773104009297164d6c799af8c731",
           "phase": "execute",
           "label": "Append the row",
           "budgetMs": 10,
           "components": {
-            "CMP-LEDGER": {
+            "43da773104009297164d6c799af8c731": {
               "rows": 1
             }
           },
@@ -61,7 +62,7 @@
         },
         {
           "id": "open",
-          "at": "CMP-LOCKS",
+          "at": "44c9b2e1a64cccba976ea3dbdcece900",
           "phase": "return",
           "label": "The door opens"
         }
@@ -71,7 +72,7 @@
   "actionType": "edit",
   "style": "yes-no",
   "flow": {
-    "id": "drop-a-parcel",
+    "id": "32556cd899089c4ccaa04e5833ec3b4d",
     "name": "Drop a parcel",
     "source": "",
     "entry": {
@@ -82,7 +83,7 @@
     "steps": [
       {
         "id": "person",
-        "at": "CMP-KIOSK",
+        "at": "f66a32b5234c46eb408ce45e62ab6d43",
         "phase": "caller",
         "source": "",
         "label": "Somebody scans a barcode",
@@ -90,53 +91,53 @@
       },
       {
         "id": "pick",
-        "at": "CMP-LOCKS",
+        "at": "44c9b2e1a64cccba976ea3dbdcece900",
         "phase": "execute",
         "source": "",
         "budgetMs": 50,
         "label": "Choose a free door",
         "components": {
-          "CMP-LOCKS": {
+          "44c9b2e1a64cccba976ea3dbdcece900": {
             "doors.open": 1
           }
         },
         "findings": {
-          "RSK-001": "The step that picks one door is the step a fail-open would turn into all of them."
+          "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
         }
       },
       {
         "id": "write",
-        "at": "CMP-LEDGER",
+        "at": "43da773104009297164d6c799af8c731",
         "phase": "execute",
         "source": "",
         "budgetMs": 10,
         "label": "Append the row",
         "note": "Written before the door opens: a row with no parcel behind it is recoverable, a parcel with no row is not.",
         "components": {
-          "CMP-LEDGER": {
+          "43da773104009297164d6c799af8c731": {
             "rows": 1
           }
         }
       },
       {
         "id": "open",
-        "at": "CMP-LOCKS",
+        "at": "44c9b2e1a64cccba976ea3dbdcece900",
         "phase": "return",
         "source": "",
         "label": "The door opens"
       }
     ],
     "before": {
-      "CMP-LOCKS": {
+      "44c9b2e1a64cccba976ea3dbdcece900": {
         "doors.open": 0
       },
-      "CMP-LEDGER": {
+      "43da773104009297164d6c799af8c731": {
         "rows": 0
       }
     }
   },
   "request": {
-    "id": "drop",
+    "id": "768d174570030be2adb7abdf482706ed",
     "label": "Drop a parcel",
     "type": {
       "capability": "parcels",
@@ -161,12 +162,12 @@
     }
   },
   "suite": {
-    "id": "a-full-bank-refuses",
+    "id": "0c0385e2a609aae71ec988484f491708",
     "label": "A full bank refuses rather than picking a door twice",
     "note": "Three drops against a bank of two. The third is the test; the first two only get it there.",
     "steps": [
       {
-        "request": "drop",
+        "request": "768d174570030be2adb7abdf482706ed",
         "expect": [
           {
             "kind": "status",
@@ -175,7 +176,7 @@
         ]
       },
       {
-        "request": "drop",
+        "request": "768d174570030be2adb7abdf482706ed",
         "expect": [
           {
             "kind": "status",
@@ -184,7 +185,7 @@
         ]
       },
       {
-        "request": "drop",
+        "request": "768d174570030be2adb7abdf482706ed",
         "expect": [
           {
             "kind": "status",
@@ -200,7 +201,7 @@
   },
   "binding": {
     "kind": "bound",
-    "flow": "drop-a-parcel"
+    "flow": "32556cd899089c4ccaa04e5833ec3b4d"
   },
   "scalar": 50,
   "when": "around",
@@ -209,14 +210,14 @@
       "header.authorization"
     ],
     "components": {
-      "CMP-LOCKS": [
+      "44c9b2e1a64cccba976ea3dbdcece900": [
         "doors.open"
       ]
     }
   },
   "boardProblem": {
     "code": "undeclared_style",
-    "at": "block/CMP-KIOSK.yml: spec.ui-design.styles",
+    "at": "block/f66a32b5234c46eb408ce45e62ab6d43.yml: spec.ui-design.styles",
     "says": "ui-design.styles: glass is not a style this design declares"
   },
   "refusal": {
@@ -226,11 +227,11 @@
   },
   "blockFindings": {
     "attached": [
-      "RSK-001",
-      "ADR-001"
+      "c3487aed56b667157239816f21379180",
+      "ccd0c1a9a1fd118b6b43a1359a5a9f20"
     ],
     "open": [
-      "RSK-001"
+      "c3487aed56b667157239816f21379180"
     ]
   },
   "written": {
@@ -321,7 +322,7 @@
     "view": "runtime"
   },
   "visitedBy": [
-    "drop-a-parcel"
+    "32556cd899089c4ccaa04e5833ec3b4d"
   ],
   "touchedBy": [
     "pick-up"

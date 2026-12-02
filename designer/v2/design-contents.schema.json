@@ -173,7 +173,7 @@
                         "type": "string"
                       },
                       "kind": {
-                        "description": "Its kind, Block or Group, since an id is unique only within a kind.",
+                        "description": "Its kind, Block or Group, so a reader draws it as one; its id alone names it (ADR-ID-1).",
                         "type": "string"
                       },
                       "title": {

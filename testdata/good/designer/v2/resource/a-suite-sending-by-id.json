@@ -1,0 +1,37 @@
+{
+  "apiVersion": "elderlygate/designer/app/v2",
+  "kind": "Resource",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "kind": "Suite",
+    "id": "0c0385e2a609aae71ec988484f491708",
+    "path": "suite/0c0385e2a609aae71ec988484f491708.yml",
+    "text": "apiVersion: naywee/designer/design/v3\nkind: Suite\nmetadata:\n  id: 0c0385e2a609aae71ec988484f491708\n  name: a-full-bank-refuses\nspec:\n  steps:\n    - request: 768d174570030be2adb7abdf482706ed\n      expect:\n        - status: 201\n",
+    "document": {
+      "apiVersion": "naywee/designer/design/v3",
+      "kind": "Suite",
+      "metadata": {
+        "id": "0c0385e2a609aae71ec988484f491708",
+        "name": "a-full-bank-refuses"
+      },
+      "spec": {
+        "steps": [
+          {
+            "request": "768d174570030be2adb7abdf482706ed",
+            "expect": [
+              {
+                "status": 201
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "errors": []
+}
