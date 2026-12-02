@@ -1156,7 +1156,8 @@
     "flows": [
       {
         "id": "32556cd899089c4ccaa04e5833ec3b4d",
-        "name": "Drop a parcel",
+        "name": "drop-a-parcel",
+        "title": "Drop a parcel",
         "source": "",
         "entry": {
           "method": "POST",
@@ -1221,13 +1222,13 @@
       }
     ],
     "blockRoles": {
-      "CMP-API": {
+      "1684a71719b86a3f63ec6a9006ac0f27": {
         "visitedBy": [
           "32556cd899089c4ccaa04e5833ec3b4d"
         ],
         "touchedBy": []
       },
-      "CMP-STORE": {
+      "a555d67d6bd04d4cfbfd068444908856": {
         "visitedBy": [],
         "touchedBy": [
           "32556cd899089c4ccaa04e5833ec3b4d"
@@ -1236,8 +1237,8 @@
     },
     "journeys": {
       "32556cd899089c4ccaa04e5833ec3b4d": {
-        "CMP-API": 0,
-        "CMP-STORE": 0.5
+        "1684a71719b86a3f63ec6a9006ac0f27": 0,
+        "a555d67d6bd04d4cfbfd068444908856": 0.5
       }
     },
     "legs": {
@@ -1265,7 +1266,8 @@
     "requests": [
       {
         "id": "768d174570030be2adb7abdf482706ed",
-        "label": "Drop a parcel",
+        "name": "drop",
+        "title": "Drop a parcel",
         "type": {
           "capability": "parcels",
           "delivery": "unary",
@@ -1292,7 +1294,8 @@
     "suites": [
       {
         "id": "0c0385e2a609aae71ec988484f491708",
-        "label": "A full bank refuses rather than picking a door twice",
+        "name": "a-full-bank-refuses",
+        "title": "A full bank refuses rather than picking a door twice",
         "note": "Three drops against a bank of two. The third is the test; the first two only get it there.",
         "steps": [
           {

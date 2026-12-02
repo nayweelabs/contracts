@@ -73,7 +73,8 @@
   "style": "yes-no",
   "flow": {
     "id": "32556cd899089c4ccaa04e5833ec3b4d",
-    "name": "Drop a parcel",
+    "name": "drop-a-parcel",
+    "title": "Drop a parcel",
     "source": "",
     "entry": {
       "method": "POST",
@@ -138,7 +139,8 @@
   },
   "request": {
     "id": "768d174570030be2adb7abdf482706ed",
-    "label": "Drop a parcel",
+    "name": "drop",
+    "title": "Drop a parcel",
     "type": {
       "capability": "parcels",
       "delivery": "unary",
@@ -163,7 +165,8 @@
   },
   "suite": {
     "id": "0c0385e2a609aae71ec988484f491708",
-    "label": "A full bank refuses rather than picking a door twice",
+    "name": "a-full-bank-refuses",
+    "title": "A full bank refuses rather than picking a door twice",
     "note": "Three drops against a bank of two. The third is the test; the first two only get it there.",
     "steps": [
       {
@@ -247,7 +250,7 @@
     "y": 0
   },
   "layoutMove": {
-    "id": "CMP-API",
+    "id": "1684a71719b86a3f63ec6a9006ac0f27",
     "what": "place",
     "from": {
       "x": 300,
@@ -259,7 +262,7 @@
     }
   },
   "sideChange": {
-    "id": "CMP-API--calls--CMP-DB",
+    "id": "d95b85c68bbca1999bb26c11e0c97a54",
     "from": "r",
     "to": "l"
   },
@@ -268,14 +271,14 @@
     "lines": 3,
     "sides": [
       {
-        "id": "CMP-API--calls--CMP-DB",
+        "id": "d95b85c68bbca1999bb26c11e0c97a54",
         "from": "r",
         "to": "l"
       }
     ],
     "moves": [
       {
-        "id": "CMP-API--calls--CMP-DB",
+        "id": "d95b85c68bbca1999bb26c11e0c97a54",
         "what": "badge",
         "from": {
           "x": 410,
@@ -325,7 +328,7 @@
     "32556cd899089c4ccaa04e5833ec3b4d"
   ],
   "touchedBy": [
-    "pick-up"
+    "55af1d35ab23adc10d2c79d4797ddb7e"
   ],
   "defaultViews": [
     {

@@ -11,9 +11,9 @@
     "findings": [
       {
         "rule": "dangling",
-        "link": "CMP-API--calls--CMP-GONE",
+        "link": "4ac19889f47991810054893e3e17662d",
         "end": "to",
-        "id": "CMP-GONE",
+        "id": "f6ad56517fbe3bd0f960d7f3c960cfdc",
         "message": "CMP-API--calls--CMP-GONE points to at CMP-GONE, which is not on the board"
       },
       {

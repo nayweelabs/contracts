@@ -48,9 +48,9 @@
           {
             "view": "runtime",
             "boxes": [
-              "CMP-DESK",
-              "CMP-SHELF",
-              "GRP-LIBRARY"
+              "0e26162d7dca515e3238f80e7eea946f",
+              "9bcccaab5ee86bc6d675cf9ca5e710a4",
+              "b77b22b5cf22ce27dbe31a36b30f4577"
             ],
             "hexagon": []
           }

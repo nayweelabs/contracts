@@ -12,14 +12,14 @@
     "lines": 3,
     "sides": [
       {
-        "id": "CMP-API--calls--CMP-DB",
+        "id": "d95b85c68bbca1999bb26c11e0c97a54",
         "from": "r",
         "to": "l"
       }
     ],
     "moves": [
       {
-        "id": "CMP-API--calls--CMP-DB",
+        "id": "d95b85c68bbca1999bb26c11e0c97a54",
         "what": "badge",
         "from": {
           "x": 410,

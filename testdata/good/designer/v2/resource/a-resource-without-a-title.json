@@ -10,6 +10,7 @@
   "data": {
     "kind": "Question",
     "id": "829463fce962c748facdaf5bd699881b",
+    "name": "QST-001",
     "path": "question/829463fce962c748facdaf5bd699881b.yml",
     "text": "apiVersion: naywee/designer/design/v3\nkind: Question\nmetadata:\n  id: 829463fce962c748facdaf5bd699881b\n  name: QST-1\nspec:\n  description: Who may open a held door?\n",
     "document": {

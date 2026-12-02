@@ -11,7 +11,9 @@
     {
       "name": "My Shop",
       "path": "/home/ada/src/my-shop",
-      "designs": ["default"]
+      "designs": [
+        "default"
+      ]
     }
   ],
   "errors": []

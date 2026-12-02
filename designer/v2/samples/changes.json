@@ -10,17 +10,19 @@
   "data": [
     {
       "event": "deleted",
-      "file": ".designer/releases/block/CMP-NEW.yml",
+      "file": ".designer/releases/block/aa6bcec7911c5e60a1c1fc87312eb5d0.yml",
       "kind": "Block",
-      "id": "CMP-NEW",
+      "id": "aa6bcec7911c5e60a1c1fc87312eb5d0",
+      "name": "CMP-NEW",
       "before": "8888888888888888888888888888888888888888888888888888888888888888",
       "after": null
     },
     {
       "event": "deleted",
-      "file": ".designer/releases/link/CMP-NEW--calls--CMP-SIDECAR.yml",
+      "file": ".designer/releases/link/2d5dedc29e964eb5079aae47935803d3.yml",
       "kind": "Link",
-      "id": "CMP-NEW--calls--CMP-SIDECAR",
+      "id": "2d5dedc29e964eb5079aae47935803d3",
+      "name": "CMP-NEW--calls--CMP-SIDECAR",
       "before": "5555555555555555555555555555555555555555555555555555555555555555",
       "after": null
     }

@@ -14,7 +14,8 @@
     "at": 1763280000000,
     "blocks": [
       {
-        "id": "CMP-STORE",
+        "id": "a555d67d6bd04d4cfbfd068444908856",
+        "name": "CMP-STORE",
         "title": "Store",
         "state": "present",
         "summary": "src/store.ts Store has the 3 members the board expects",
@@ -29,7 +30,8 @@
         ]
       },
       {
-        "id": "CMP-API",
+        "id": "1684a71719b86a3f63ec6a9006ac0f27",
+        "name": "CMP-API",
         "title": "API",
         "state": "unbound",
         "summary": "binds no code",
