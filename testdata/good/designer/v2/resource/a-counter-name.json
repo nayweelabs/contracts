@@ -9,14 +9,14 @@
   },
   "data": {
     "kind": "Risk",
-    "id": "c3487aed56b667157239816f21379180",
-    "path": "risk/c3487aed56b667157239816f21379180.yml",
-    "text": "apiVersion: naywee/designer/design/v3\nkind: Risk\nmetadata:\n  id: c3487aed56b667157239816f21379180\n  name: RSK-7\n  title: A door left ajar\nspec:\n  severity: high\n",
+    "id": "23eca7a4f0d83b988a54758af203b88d",
+    "path": "risk/23eca7a4f0d83b988a54758af203b88d.yml",
+    "text": "apiVersion: naywee/designer/design/v3\nkind: Risk\nmetadata:\n  id: 23eca7a4f0d83b988a54758af203b88d\n  name: RSK-7\n  title: A door left ajar\nspec:\n  severity: high\n",
     "document": {
       "apiVersion": "naywee/designer/design/v3",
       "kind": "Risk",
       "metadata": {
-        "id": "c3487aed56b667157239816f21379180",
+        "id": "23eca7a4f0d83b988a54758af203b88d",
         "name": "RSK-7",
         "title": "A door left ajar"
       },
