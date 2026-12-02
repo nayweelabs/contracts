@@ -59,6 +59,10 @@ forms:
     kinds: [Card, Epic, Feature, Story, Task, Bug]
     note: The cards of a board, read by control-room
     upgrade: hubman product migrate kanban <folder>
+  - new: naywee/kanban/app/v1
+    app: kanban
+    kinds: [Help]
+    note: "Answers of nw-kanban, contract v1, on envelope/v2 with Problems, from mankit v5 on. Its help answer is mankit/v2's Help; its other answers have no schema of their own yet"
   - new: elderlygate/work-records/log/v1
     old: [org/work-record/v1]
     app: work-records
