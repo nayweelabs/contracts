@@ -6,12 +6,16 @@ metadata:
   created_at: 2026-11-17T20:35:00.073Z
   created_by: Tugbay Atilla <tugbayatilla@gmail.com>
 spec:
-  column: backlog
-  order: 0.9375
+  column: in-progress
+  order: 0.5
   summary: 'ADR-S03: every contract lives in contracts, one folder per product ID'
   tags: [feature, 'epic:same-shape-contracts', 'feature:contracts-tool-contracts', 'product:contracts', 'product:hubman']
   work:
     agent: claude-opus-5-5
-  description: "#feature #epic:same-shape-contracts #feature:contracts-tool-contracts #product:contracts #product:hubman\n\n# hubman/v1 answers in contracts\n\nADR-S03: every contract lives in contracts, one folder per product ID.\n\nSource: 9370 (contracts board) (20261101-9370).\nPlan: https://claude.ai/artifact/K1aK1QXU6PYzhyfcjiE2oS"
+    branch: feat/hubman-v1/contracts-tool-contracts
+  description: "#feature #epic:same-shape-contracts #feature:contracts-tool-contracts #product:contracts #product:hubman\n\n# hubman/v1 answers in contracts\n\n## Why\nADR-S03: every contract lives in contracts, one folder per product ID. hubman's answers and files get written down once, so hubman, control-room and every CLAUDE.md that runs `path constitution` test against the same files. Owner decision Q5: written whole in one PR. Plan approved by the owner on 2 Dec 2026.\n\n## What\n`hubman/v1/`, on envelope/v2, modelled on control-room/v1; every field described (CT-RULE-5), no extra fields (CT-RULE-4), a sample per schema taken from a real hubman v1.2.0 run, paths made generic.\n\nAnswers, apiVersion `elderlygate/hubman/app/v1`:\n- `ProductList` (`product list`; control-room reads it)\n- `Product` (`product show`)\n- `ProductPath` (`product path`; control-room and every CLAUDE.md read it)\n- `ProductCheck` (`product check`: clauses C1-C11, each ok, failed or n/a, with why)\n- `ProductChanges` (`product install|update|uninstall`, `self-update`: from and to per product)\n- `ReleaseList` (`release list`)\n- `TokenShow` (`token show`)\n- `Doctor` (`doctor`)\n- Reused, not rewritten: `version/v1`; mankit's `Help` and config, location and confirm answers where mankit/v2 has them.\n\nFiles as Resources (contract side of hubman 9cda):\n- `elderlygate/hubman/catalog/v1` kind `Catalog` (catalog.yaml, `old_binary` included)\n- `elderlygate/hubman/installed/v1` kind `Installed` (installed.json; a product's record stays open, as two hubman versions read it at once, CT-RULE-4)\n- `elderlygate/hubman/config/v1` kind `Config` (config.yaml)\n- Not here: update-check.json and favorites (cache and dashboard state).\n\nAlso: rows in `apiversion/v1/forms.yaml`; README's list names hubman/v1. No upgrade step: the first version; today's bare `--json` answers are no version and go in one release with control-room's reader (Q2).\n\n## Done when\n- [ ] Every kind above has a schema and at least one sample; `go test ./...` passes.\n- [ ] forms.yaml lists the four hubman forms.\n- [ ] hubman 9370 and 9cda can be built against it without a contract change.\n\n## Open\nnone\n"
   links:
     related: [20261101-9370]
+  lifecycle:
+    active_at: 2026-12-02T11:38:13.712Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
