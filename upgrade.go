@@ -437,7 +437,7 @@ func DesignerSchema(version, kind string) string {
 		return own
 	}
 	for _, m := range mankitOf[version] {
-		if inFS(MankitSchema(m, kind)) {
+		if mankitAnswerIn(m, kind) {
 			return MankitSchema(m, kind)
 		}
 	}
@@ -447,6 +447,26 @@ func DesignerSchema(version, kind string) string {
 // mankitAnswer is whether kind is an answer mankit gives every app: mankit/v2 holds only the answers, so it alone is the list.
 func mankitAnswer(kind string) bool {
 	return inFS(MankitSchema("v2", kind))
+}
+
+// mankitAnswerIn is whether mankit version m gives kind as an answer every app gives: listed in mankit/v2 (mankitAnswer), or a mankit/v3 answer on the envelope, as mankit/v3 also holds files such as the license file.
+func mankitAnswerIn(m, kind string) bool {
+	if !inFS(MankitSchema(m, kind)) {
+		return false
+	}
+	if mankitAnswer(kind) {
+		return true
+	}
+	raw, err := fs.ReadFile(FS, MankitSchema(m, kind))
+	if err != nil {
+		return false
+	}
+	var schema struct {
+		AllOf []struct {
+			Ref string `json:"$ref"`
+		} `json:"allOf"`
+	}
+	return json.Unmarshal(raw, &schema) == nil && len(schema.AllOf) > 0 && strings.Contains(schema.AllOf[0].Ref, "/envelope/")
 }
 
 // MankitSchema is the schema of an answer kind mankit gives every app.
