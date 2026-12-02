@@ -30,7 +30,7 @@
               "pattern": "^/.*config\\.yaml$"
             },
             "text": {
-              "description": "The whole text of the file, byte for byte but for each secret value, which is replaced by hidden in place, or the whole file written anew when a secret cannot be hidden in place, such as a block; empty when there is no file yet. The page edits it and sends it back whole, so nothing the person did not touch changes.",
+              "description": "The whole text of the file, byte for byte but for each secret value, which is replaced by hidden in place, or the whole file written anew when a secret cannot be hidden in place, such as a block; empty when there is no file yet. The page edits it and sends it back whole, so nothing the person did not touch changes. Since mankit v5 it is the file in its Resource form (mankit/v3 app-config); a bare text sent back by PUT is moved into spec before it is checked, as the file itself is.",
               "type": "string"
             },
             "version": {

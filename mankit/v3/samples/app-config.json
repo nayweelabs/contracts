@@ -1,0 +1,29 @@
+{
+  "apiVersion": "naywee/example/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "example"
+  },
+  "spec": {
+    "theme": "nord",
+    "background": "auto",
+    "confirm": {
+      "delete": "name",
+      "edit": "never"
+    },
+    "commands": [
+      {
+        "id": "hello",
+        "key": "h",
+        "label": "say hello",
+        "run": "echo hello {input}",
+        "ask": "to whom?"
+      }
+    ],
+    "queue": {
+      "wait": "45s",
+      "limit": "2m0s"
+    },
+    "token": "<an app key of example's own>"
+  }
+}
