@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "RoundtripReport",
   "source": {
     "name": "default",
@@ -11,10 +11,12 @@
     "flows": [
       {
         "id": "32556cd899089c4ccaa04e5833ec3b4d",
+        "name": "drop-a-parcel",
         "ok": true
       },
       {
-        "id": "pick-up",
+        "id": "55af1d35ab23adc10d2c79d4797ddb7e",
+        "name": "pick-up",
         "ok": false,
         "says": "came back different from what was written",
         "reason": "changed"

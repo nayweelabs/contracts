@@ -10,8 +10,8 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always Config, the kind of this answer, so a reader knows which schema its data meets.",
@@ -523,6 +523,13 @@
                 ]
               }
             },
+            "kinds": {
+              "description": "Every kind the design declares, by kind, resolved (defs kindResolved).",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/kindResolved"
+              }
+            },
             "unavailable": {
               "description": "Every feature the design cannot offer, because it does not declare a kind the feature requires, and how to show it; a feature not listed is on offer. e-designer judges it, so a reader only draws the answer.",
               "type": "object",
@@ -578,7 +585,8 @@
             "purposes",
             "apiVersion",
             "origins",
-            "unavailable"
+            "unavailable",
+            "kinds"
           ],
           "additionalProperties": false
         }

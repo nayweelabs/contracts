@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "data": {
     "apiVersion": "naywee/designer/design/v3",
     "colors": {},
@@ -369,7 +369,8 @@
       "components": {
         "state": "invisible"
       }
-    }
+    },
+    "kinds": {}
   },
   "errors": [],
   "kind": "Config",

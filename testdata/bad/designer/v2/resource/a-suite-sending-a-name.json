@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "Resource",
   "source": {
     "name": "default",
@@ -10,6 +10,7 @@
   "data": {
     "kind": "Suite",
     "id": "0c0385e2a609aae71ec988484f491708",
+    "name": "a-full-bank-refuses",
     "path": "suite/0c0385e2a609aae71ec988484f491708.yml",
     "text": "apiVersion: naywee/designer/design/v3\nkind: Suite\nmetadata:\n  id: 0c0385e2a609aae71ec988484f491708\n  name: a-full-bank-refuses\nspec:\n  steps:\n    - request: 768d174570030be2adb7abdf482706ed\n      expect:\n        - status: 201\n",
     "document": {

@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "Block",
   "source": {
     "name": "designer",
@@ -10,6 +10,7 @@
   "data": {
     "kind": "Block",
     "id": "44c9b2e1a64cccba976ea3dbdcece900",
+    "name": "CMP-LOCKS",
     "path": "block/44c9b2e1a64cccba976ea3dbdcece900.yml",
     "text": "apiVersion: naywee/designer/design/v3\nkind: Block\nmetadata:\n  id: 44c9b2e1a64cccba976ea3dbdcece900\n  name: CMP-LOCKS\n  title: The lock controller\nspec:\n  place:\n    group: 92935535ab65450eca537189d86e8979\n    role: handler\n  state:\n    status: open\n  code:\n    service: locker.locks\n    implements: internal/locks/controller.go#Controller\n  description: |\n    Opens one door at a time and refuses to open a second while the first is\n    still ajar.\n\n    The refusal is the interesting half. A door that will not open is a\n    complaint somebody makes; a bank of doors all open at once is a story in\n    the local paper.\n",
     "document": {

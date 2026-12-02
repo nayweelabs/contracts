@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "Resource",
   "source": {
     "name": "lending",
@@ -10,6 +10,7 @@
   "data": {
     "kind": "Risk",
     "id": "23eca7a4f0d83b988a54758af203b88d",
+    "name": "RSK-7",
     "path": "risk/23eca7a4f0d83b988a54758af203b88d.yml",
     "text": "apiVersion: naywee/designer/design/v3\nkind: Risk\nmetadata:\n  id: 23eca7a4f0d83b988a54758af203b88d\n  name: RSK-7\n  title: A door left ajar\nspec:\n  severity: high\n",
     "document": {

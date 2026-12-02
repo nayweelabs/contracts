@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "Config",
   "source": {
     "name": "default",
@@ -385,6 +385,90 @@
       "Block": "built-in",
       "Contradiction": "built-in",
       "Design": "built-in"
+    },
+    "kinds": {
+      "Block": {
+        "label": "Block",
+        "namePrefix": "BLK",
+        "order": 0,
+        "finding": false,
+        "properties": [
+          {
+            "key": "place.group",
+            "path": [
+              "place",
+              "group"
+            ],
+            "label": "Group",
+            "type": "text",
+            "widget": "group",
+            "section": "where-it-sits",
+            "sectionLabel": "Where it sits"
+          },
+          {
+            "key": "place.role",
+            "path": [
+              "place",
+              "role"
+            ],
+            "label": "Role",
+            "type": "enum",
+            "widget": "combo",
+            "values": [
+              "actor",
+              "interface",
+              "adapter",
+              "handler"
+            ]
+          },
+          {
+            "key": "description",
+            "path": [
+              "description"
+            ],
+            "label": "Description",
+            "type": "markdown",
+            "widget": "markdown",
+            "empty": "nothing said yet"
+          }
+        ]
+      },
+      "Risk": {
+        "label": "Risk",
+        "namePrefix": "RSK",
+        "order": 5,
+        "finding": true,
+        "properties": [
+          {
+            "key": "state.severity",
+            "path": [
+              "state",
+              "severity"
+            ],
+            "label": "Severity",
+            "type": "enum",
+            "widget": "combo",
+            "values": [
+              "blocker",
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "required": true
+          },
+          {
+            "key": "tags",
+            "path": [
+              "tags"
+            ],
+            "label": "Tags",
+            "type": "list",
+            "widget": "multi-select",
+            "suggestFrom": "tags"
+          }
+        ]
+      }
     },
     "unavailable": {
       "code": {

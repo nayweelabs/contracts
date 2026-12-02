@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/agent/v1",
+  "apiVersion": "naywee/designer/agent/v1",
   "kind": "AgentInstructions",
   "metadata": {
     "name": "sample-shop"

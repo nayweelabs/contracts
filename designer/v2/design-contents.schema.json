@@ -10,8 +10,8 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always DesignContents, the kind of this answer, so a reader knows which schema its data meets.",
@@ -49,8 +49,12 @@
                       "type": "string"
                     },
                     "id": {
-                      "description": "The document's id, empty for layout.yml, which has none, so a reader can find the document by kind and id.",
+                      "description": "The document's id: a resource's id, design.yml's the design's id, definitions.yml's the word definitions, and empty for layout.yml, so a reader can find the document by its id.",
                       "type": "string"
+                    },
+                    "name": {
+                      "description": "The resource's name, so a reader lists it without opening the document; absent for design.yml, definitions.yml and layout.yml.",
+                      "$ref": "defs.schema.json#/$defs/resourceName"
                     },
                     "path": {
                       "description": "The file it is in, relative to the design.",
@@ -154,63 +158,7 @@
             },
             "focus": {
               "description": "What the design is focused on now, the blocks and groups marked with a star.",
-              "type": "object",
-              "properties": {
-                "items": {
-                  "description": "The focused items, in order.",
-                  "type": "array",
-                  "items": {
-                    "description": "One focused block or group.",
-                    "type": "object",
-                    "properties": {
-                      "order": {
-                        "description": "Its place in the focus, counted from 1, as the board numbers the stars.",
-                        "type": "integer",
-                        "minimum": 1
-                      },
-                      "id": {
-                        "description": "Its id, so a reader marks the right box.",
-                        "type": "string"
-                      },
-                      "kind": {
-                        "description": "Its kind, Block or Group, so a reader draws it as one; its id alone names it (ADR-ID-1).",
-                        "type": "string"
-                      },
-                      "title": {
-                        "description": "Its title, empty when it has none, so a reader can list the focus without the documents.",
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "order",
-                      "id",
-                      "kind",
-                      "title"
-                    ],
-                    "additionalProperties": false
-                  }
-                },
-                "note": {
-                  "description": "Why the design is focused so, in the user's words; absent when nothing is said.",
-                  "type": "string"
-                },
-                "since": {
-                  "description": "Since when, as the user wrote it; absent when nothing is said.",
-                  "type": "string"
-                },
-                "problems": {
-                  "description": "Every focus entry that names nothing the design holds, so a reader shows the stale entry instead of dropping it.",
-                  "type": "array",
-                  "items": {
-                    "$ref": "defs.schema.json#/$defs/problem"
-                  }
-                }
-              },
-              "required": [
-                "items",
-                "problems"
-              ],
-              "additionalProperties": false
+              "$ref": "defs.schema.json#/$defs/focus"
             },
             "purpose": {
               "description": "What the design counts as, read as get design reads it; null when design.yml cannot be read.",
