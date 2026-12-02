@@ -46,7 +46,7 @@
               "const": "Block"
             },
             "id": {
-              "description": "The block's id. An id is unique only within a kind, so kind and id together name the block.",
+              "description": "The block's id, unique in the design, so the id alone names the block (ADR-ID-1).",
               "type": "string",
               "minLength": 1
             },
