@@ -11,6 +11,12 @@
     "document": {
       "$ref": "#/$defs/document"
     },
+    "resourceId": {
+      "$ref": "#/$defs/resourceId"
+    },
+    "resourceName": {
+      "$ref": "#/$defs/resourceName"
+    },
     "actionType": {
       "$ref": "#/$defs/actionType"
     },
@@ -115,28 +121,32 @@
       "additionalProperties": false
     },
     "document": {
-      "description": "One resource as its file holds it, in the form this contract reads.",
+      "description": "One file of a design as it holds it, in the form this contract reads: design.yml (kind Design), definitions.yml (kind Definitions), or a resource of any other kind, filed as <kind>/<id>.yml (ADR-ID-2).",
       "type": "object",
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/design/v3, the form a design's files are written in at this contract (apiversion/v1/forms.yaml).",
-          "const": "elderlygate/designer/design/v3"
+          "description": "Always naywee/designer/design/v3, the form a design's files are written in at this contract (apiversion/v1/forms.yaml).",
+          "const": "naywee/designer/design/v3"
         },
         "kind": {
           "description": "The resource's kind, a built-in kind or one the design declares.",
           "type": "string"
         },
         "metadata": {
-          "description": "What names the resource, apart from what it says.",
+          "description": "What names the file: for a resource its id, name and title (ADR-ID-1); design.yml and definitions.yml keep the id they have always had and take no name, as neither is a resource in the design.",
           "type": "object",
           "properties": {
             "id": {
-              "description": "The resource's id, unique within its kind; other resources point to it by it.",
+              "description": "A resource's id (resourceId), which everything that points at it holds (ADR-ID-2). design.yml's is the design's id, its folder's name; definitions.yml's is the word definitions.",
               "type": "string",
               "minLength": 1
             },
+            "name": {
+              "description": "A resource's name (resourceName), shown and typed instead of its id; design.yml and definitions.yml have none.",
+              "$ref": "#/$defs/resourceName"
+            },
             "title": {
-              "description": "The resource's name for people, shown on its card on the board.",
+              "description": "The resource's title for people, shown on its card on the board: free text that may repeat and never finds a resource (ADR-ID-1).",
               "type": "string"
             },
             "tags": {
@@ -154,7 +164,7 @@
           "additionalProperties": false
         },
         "spec": {
-          "description": "What the resource says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4).",
+          "description": "What the resource says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4). The fields that point at another resource hold its id (ADR-ID-2): a Link's from and to, and place.group, which this contract checks.",
           "type": "object"
         }
       },
@@ -163,7 +173,114 @@
         "kind",
         "metadata"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "design.yml and definitions.yml keep their own ids and take no name; every other kind is a resource, with an id and a name (ADR-ID-1).",
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "Design",
+                  "Definitions"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "metadata": {
+                "not": {
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "metadata": {
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/resourceId"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A Link joins two resources by their ids (ADR-ID-2).",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "Link"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "spec"
+            ],
+            "properties": {
+              "spec": {
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "from": {
+                    "description": "The id of the resource the link leaves.",
+                    "$ref": "#/$defs/resourceId"
+                  },
+                  "to": {
+                    "description": "The id of the resource the link reaches.",
+                    "$ref": "#/$defs/resourceId"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A resource sits in a group by the group's id (ADR-ID-2).",
+          "properties": {
+            "spec": {
+              "properties": {
+                "place": {
+                  "properties": {
+                    "group": {
+                      "description": "The id of the Group the resource sits in.",
+                      "$ref": "#/$defs/resourceId"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resourceId": {
+      "description": "A resource's id: 128 random bits as 32 lowercase hex characters, given when the resource is made and never changed (ADR-ID-1), so everything that points at the resource holds it and a rename changes one file (ADR-ID-2).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "resourceName": {
+      "description": "A resource's name: unique in the design and renamable (ADR-ID-1), what the CLI and the board show and a person types. A counter per kind, such as BLK-7, when nobody gives one; after the upgrade from design/v2, the id the resource had before (ADR-ID-3). Nothing points at a resource by its name.",
+      "type": "string",
+      "minLength": 1
     },
     "actionType": {
       "description": "One type of change, the words every product of the org shares (G-STACK-13), so a reader names a change as every product does.",
@@ -887,7 +1004,7 @@
           "pattern": "^[a-z][a-z0-9_]*$"
         },
         "at": {
-          "description": "Where: the file relative to the design, then the path in it, such as block/CMP-KIOSK.yml: spec.ui-design.styles.",
+          "description": "Where: the file relative to the design, then the path in it, such as block/f66a32b5234c46eb408ce45e62ab6d43.yml: spec.ui-design.styles.",
           "type": "string",
           "minLength": 1
         },
@@ -977,7 +1094,7 @@
           ]
         },
         "file": {
-          "description": "The file, as a path inside the project folder the write ran in: the folder holding .designer/, else the folder holding the designs, such as .designer/default/block/CMP-API.yml; so the same write reads the same on every machine and over HTTP as in the CLI (ADR-S02, ADR-S21). Never a machine path, so it has no leading slash or backslash, no drive letter or scheme such as file:, no leading ~ or space, and no .. step.",
+          "description": "The file, as a path inside the project folder the write ran in: the folder holding .designer/, else the folder holding the designs, such as .designer/default/block/3f9a0c2e7b1d4a5e8c6f2b9d0e1a7c4b.yml; so the same write reads the same on every machine and over HTTP as in the CLI (ADR-S02, ADR-S21). Never a machine path, so it has no leading slash or backslash, no drive letter or scheme such as file:, no leading ~ or space, and no .. step.",
           "$ref": "../../problem/v1/problem.schema.json#/$defs/place/properties/file"
         },
         "kind": {

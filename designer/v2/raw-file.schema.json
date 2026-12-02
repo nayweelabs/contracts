@@ -39,7 +39,7 @@
               "type": "string"
             },
             "path": {
-              "description": "The file's path in the design, with / between folders, such as design.yml or block/CMP-STORE.yml: never absolute, no drive letter, no backslash or colon, and never . or .. as a step, so a reader names the same file back and no folder of the machine it ran on is given away.",
+              "description": "The file's path in the design, with / between folders, such as design.yml or block/9d2e4b7a1c3f5e8a0b6d2c4f7e9a1b3d.yml: never absolute, no drive letter, no backslash or colon, and never . or .. as a step, so a reader names the same file back and no folder of the machine it ran on is given away.",
               "type": "string",
               "pattern": "^(?:[^/\\\\:.][^/\\\\:]*|\\.[^/\\\\:.][^/\\\\:]*|\\.\\.[^/\\\\:]+)(?:/(?:[^/\\\\:.][^/\\\\:]*|\\.[^/\\\\:.][^/\\\\:]*|\\.\\.[^/\\\\:]+))*$"
             },
