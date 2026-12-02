@@ -383,12 +383,14 @@ var namesNoResource = map[string]bool{
 	"FeatureList": true, "AgentInstructionsShow": true, "Views": true, "Revision": true, "Help": true,
 }
 
-// focusesSomething is whether a DesignList names a design whose design.yml focuses on resources, by the ids they had before design/v3.
+// focusesSomething is whether a DesignList names a design whose design.yml focuses on resources, its focus.items holding the ids they had before design/v3.
 func focusesSomething(data json.RawMessage) bool {
 	var list []struct {
 		Design struct {
 			Spec struct {
-				Focus json.RawMessage `json:"focus"`
+				Focus struct {
+					Items []json.RawMessage `json:"items"`
+				} `json:"focus"`
 			} `json:"spec"`
 		} `json:"design"`
 	}
@@ -396,7 +398,7 @@ func focusesSomething(data json.RawMessage) bool {
 		return false
 	}
 	for _, d := range list {
-		if len(d.Design.Spec.Focus) > 0 && !emptyData(d.Design.Spec.Focus) {
+		if len(d.Design.Spec.Focus.Items) > 0 {
 			return true
 		}
 	}
