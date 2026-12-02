@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/validate.schema.json",
+  "title": "validate",
+  "description": "What design check found: how many files it checked and its warnings. Each problem is an error of the envelope and makes the exit code non-zero, so a reader decides by the errors and shows the warnings.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
+        },
+        "kind": {
+          "description": "Always Validate, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Validate"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "How many files were checked, and what stops nothing but should be said.",
+          "type": "object",
+          "properties": {
+            "files": {
+              "description": "How many files were checked, so a person sees the check covered the design.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "warnings": {
+              "description": "Each warning, in words for people, the lines the text form prints; a warning stops nothing and leaves the exit code alone, so it sits here and not with the errors.",
+              "type": "array",
+              "items": {
+                "description": "One warning.",
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "files",
+            "warnings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
