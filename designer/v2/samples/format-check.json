@@ -1,0 +1,26 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "FormatCheck",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "folder": "/home/ada/shop/.designer",
+    "forms": [
+      {
+        "form": "naywee/designer/design/v3",
+        "state": "current",
+        "documents": 18
+      },
+      {
+        "form": "elderlygate/designer/design/v2",
+        "state": "old",
+        "documents": 2
+      }
+    ]
+  },
+  "errors": []
+}
