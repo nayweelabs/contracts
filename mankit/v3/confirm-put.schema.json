@@ -19,12 +19,14 @@
         "pattern": "^[a-z][a-z-]*$"
       },
       "additionalProperties": {
-        "description": "How the type asks from now on: name, yes-no or never (confirm-list's confirmStyle), or default for its default.",
-        "enum": [
-          "name",
-          "yes-no",
-          "never",
-          "default"
+        "description": "How the type asks from now on: a confirmStyle (confirm-list.schema.json), or default for its default way of asking.",
+        "anyOf": [
+          {
+            "$ref": "confirm-list.schema.json#/$defs/confirmStyle"
+          },
+          {
+            "const": "default"
+          }
         ]
       }
     }
