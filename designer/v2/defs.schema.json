@@ -164,7 +164,7 @@
           "additionalProperties": false
         },
         "spec": {
-          "description": "What the resource says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4). The fields that point at another resource hold its id (ADR-ID-2): a Link's from and to, and place.group, which this contract checks.",
+          "description": "What the resource says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4). Every field that points at another resource holds its id (ADR-ID-2), and this contract checks each: a Link's from and to, place.group, a Flow's blocks, a Suite's requests and design.yml's focus.",
           "type": "object"
         }
       },
@@ -269,6 +269,167 @@
               }
             }
           }
+        },
+        {
+          "description": "A Flow names its blocks and findings by id (ADR-ID-2).",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "Flow"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "spec": {
+                "properties": {
+                  "before": {
+                    "description": "What each block holds before the request arrives, keyed by block id (ADR-ID-2).",
+                    "type": "object",
+                    "propertyNames": {
+                      "description": "A block's id.",
+                      "$ref": "#/$defs/resourceId"
+                    }
+                  },
+                  "throughout": {
+                    "description": "The blocks that run with the steps rather than as one of them, keyed by block id (ADR-ID-2).",
+                    "type": "object",
+                    "propertyNames": {
+                      "description": "A block's id.",
+                      "$ref": "#/$defs/resourceId"
+                    }
+                  },
+                  "steps": {
+                    "description": "The steps, in order.",
+                    "type": "array",
+                    "items": {
+                      "description": "One step.",
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "description": "The id of the block the step happens at.",
+                          "$ref": "#/$defs/resourceId"
+                        },
+                        "components": {
+                          "description": "What the step writes into each block's own state, keyed by block id (ADR-ID-2).",
+                          "type": "object",
+                          "propertyNames": {
+                            "description": "A block's id.",
+                            "$ref": "#/$defs/resourceId"
+                          }
+                        },
+                        "findings": {
+                          "description": "The findings on this step, keyed by the finding's id (ADR-ID-2).",
+                          "type": "object",
+                          "propertyNames": {
+                            "description": "A finding's id.",
+                            "$ref": "#/$defs/resourceId"
+                          }
+                        },
+                        "emits": {
+                          "description": "Work forked here that does not hold the request.",
+                          "type": "array",
+                          "items": {
+                            "description": "One emission.",
+                            "type": "object",
+                            "properties": {
+                              "to": {
+                                "description": "Where it travels, in order.",
+                                "type": "array",
+                                "items": {
+                                  "description": "One leg.",
+                                  "type": "object",
+                                  "properties": {
+                                    "at": {
+                                      "description": "The id of the block the emission arrives at on this leg.",
+                                      "$ref": "#/$defs/resourceId"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A Suite sends its requests by id (ADR-ID-2).",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "Suite"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "spec": {
+                "properties": {
+                  "steps": {
+                    "description": "The steps, in order.",
+                    "type": "array",
+                    "items": {
+                      "description": "One step.",
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "description": "The id of the Request the step sends.",
+                          "$ref": "#/$defs/resourceId"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "design.yml focuses on blocks and groups by id (ADR-ID-2).",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "Design"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "spec": {
+                "properties": {
+                  "focus": {
+                    "description": "What the design focuses on now.",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "description": "The focused blocks and groups, most important first.",
+                        "type": "array",
+                        "items": {
+                          "description": "A block's or group's id.",
+                          "$ref": "#/$defs/resourceId"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -278,9 +439,13 @@
       "pattern": "^[0-9a-f]{32}$"
     },
     "resourceName": {
-      "description": "A resource's name: unique in the design and renamable (ADR-ID-1), what the CLI and the board show and a person types. A counter per kind, such as BLK-7, when nobody gives one; after the upgrade from design/v2, the id the resource had before (ADR-ID-3). Nothing points at a resource by its name.",
+      "description": "A resource's name: unique in the design and renamable (ADR-ID-1), what the CLI and the board show and a person types. A counter per kind, such as BLK-7, when nobody gives one; after the upgrade from design/v2, the id the resource had before (ADR-ID-3). Never 8 or more lowercase hex characters, the form of an id's prefix, so a command given a name or a prefix knows which it is. Nothing points at a resource by its name.",
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "not": {
+        "description": "An id's prefix: 8 or more lowercase hex characters.",
+        "pattern": "^[0-9a-f]{8,}$"
+      }
     },
     "actionType": {
       "description": "One type of change, the words every product of the org shares (G-STACK-13), so a reader names a change as every product does.",
@@ -1713,28 +1878,23 @@
               ]
             },
             "group": {
-              "description": "The id of the group the thing sits in.",
+              "description": "The id of the group the thing sits in (ADR-ID-2).",
               "oneOf": [
                 {
                   "description": "Every value.",
                   "const": "*"
                 },
                 {
-                  "description": "One value, as the design writes it; \"*\" is every value, the branch before.",
-                  "type": "string",
-                  "minLength": 1,
-                  "not": {
-                    "const": "*"
-                  }
+                  "description": "One group's id.",
+                  "$ref": "#/$defs/resourceId"
                 },
                 {
                   "description": "Any of these values.",
                   "type": "array",
                   "minItems": 1,
                   "items": {
-                    "description": "One value, as the design writes it.",
-                    "type": "string",
-                    "minLength": 1
+                    "description": "One group's id.",
+                    "$ref": "#/$defs/resourceId"
                   }
                 }
               ]
