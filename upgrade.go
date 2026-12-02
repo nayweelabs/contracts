@@ -271,7 +271,7 @@ const (
 	designFormV3 = "naywee/designer/design/v3"
 )
 
-// UpgradeDesigner is the step from designer/app/v1 to v2: the envelope step, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours and rules v1 never had, given empty.
+// UpgradeDesigner is the step from designer/app/v1 to v2: the envelope step, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, rules and kinds v1 never had, given empty. A Board is refused, as v2's resolved board and components are e-designer's to work out.
 // A v1 Version answer has no v2 kind: every app's version answer is contracts version/v1.
 // An answer holding a resource's file is refused rather than guessed: design/v3 gives every resource a new id when its design is upgraded (ADR-ID-3), which a v1 answer cannot know.
 func UpgradeDesigner(v1 []byte) ([]byte, error) {
@@ -287,6 +287,9 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	}
 	if head.Kind == "Version" {
 		return nil, fmt.Errorf("designer/app/v2 has no Version: the version answer is contracts version/v1")
+	}
+	if head.Kind == "Board" {
+		return nil, fmt.Errorf("a designer/app/v2 Board holds the board resolved and every component as read, which only e-designer works out")
 	}
 	if err := Validate(DesignerSchema("v1", head.Kind), v1); err != nil {
 		return nil, fmt.Errorf("not a designer/app/v1 %s: %w", head.Kind, err)
@@ -309,16 +312,13 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	doc["apiVersion"] = designerV2
 	doc["source"].(map[string]any)["contract"] = "v2"
 	doc["data"] = swapForm(doc["data"], designFormV2, designFormV3)
-	switch head.Kind {
-	case "Config":
+	if head.Kind == "Config" {
 		upConfig(doc["data"].(map[string]any))
-	case "Board":
-		upBoard(doc["data"].(map[string]any))
 	}
 	return encodeChecked(doc, DesignerSchema("v2", head.Kind))
 }
 
-// upConfig gives the readings designer/app/v2 has, its statuses read from the list the status property names in the definitions as v1 gave them, and the styles, colours and rules a v1 answer never said as empty, never guessed.
+// upConfig gives the readings designer/app/v2 has, its statuses read from the list the status property names in the definitions as v1 gave them, and the styles, colours, rules and resolved kinds a v1 answer never said as empty, never guessed.
 func upConfig(data map[string]any) {
 	if readings, ok := data["readings"].(map[string]any); ok {
 		readings["statuses"] = statusesOf(data["definitions"])
@@ -326,13 +326,7 @@ func upConfig(data map[string]any) {
 	data["styles"] = map[string]any{}
 	data["colors"] = map[string]any{}
 	data["rules"] = []any{}
-}
-
-// upBoard gives what a v1 Board never said (each thing's style, the colours, the groups' members) as empty, never guessed.
-func upBoard(data map[string]any) {
-	data["styles"] = map[string]any{}
-	data["colors"] = map[string]any{}
-	data["groupMembers"] = map[string]any{}
+	data["kinds"] = map[string]any{}
 }
 
 // statusesOf is each status of the list the property at state.status names, in lower case and once, with what it means; empty when the definitions name none.
