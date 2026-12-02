@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v1/product-path.schema.json",
+  "title": "product path",
+  "description": "Where hubman placed a product, as `nw-hubman product path <product> -o json` gives it: its first command, else its live clone, else its checkout, else its folder. control-room and every CLAUDE.md that runs `path constitution` read it, so they find each other's files on a machine without knowing hubman's layout (ADR-S09). A product not installed, or whose path is gone, is an error, never an empty path.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/hubman/app/v1: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "naywee/hubman/app/v1"
+        },
+        "kind": {
+          "description": "Always ProductPath, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProductPath"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The one path a product is reached by.",
+          "type": "object",
+          "required": [
+            "product",
+            "path",
+            "version"
+          ],
+          "properties": {
+            "product": {
+              "$ref": "defs.schema.json#/$defs/productId"
+            },
+            "path": {
+              "description": "The absolute path, which exists when hubman answers, so a reader uses it as it is.",
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "description": "The version installed there, so a reader knows which rules or which command it reaches.",
+              "$ref": "defs.schema.json#/$defs/version"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

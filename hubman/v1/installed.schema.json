@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v1/installed.schema.json",
+  "title": "installed",
+  "description": "hubman's installed.json in the form installed/v1: a Resource (ADR-S15) recording what hubman installed on this machine and every path it placed, so update, uninstall, doctor and path work from it, never from guessing. It sits in hubman's config folder (nw-hubman location list), is written whole through a temporary file and a rename while holding hubman.lock, and is read by two hubman versions at once (a self-update, an old hubman beside a new one), so its spec, each product's record and every shape in it stay open: an older hubman keeps the fields a newer one adds (CT-RULE-4). The bare installed.json before it carried version: 1 and no apiVersion; hubman's format command moves it to this form.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "version",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v1/forms.yaml). It never changes within v1, as two hubman versions read the file at once.",
+      "const": "naywee/hubman/installed/v1"
+    },
+    "kind": {
+      "description": "Always Installed, the kind of this file.",
+      "const": "Installed"
+    },
+    "version": {
+      "description": "Always 2, the version of the file's layout, beside apiVersion. hubman v1.x reads the bare file's version: 1 and refuses a version above 1 with \"upgrade hubman\", so an old hubman stops instead of reading this form as an empty record and writing over it.",
+      "const": 2
+    },
+    "metadata": {
+      "description": "What names the file.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "Always hubman, the product whose record it is, so the file is never taken for another app's.",
+          "const": "hubman"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "What is installed. Open, like every record in it: two hubman versions read installed.json at once (ADR-S15), so an older one accepts and keeps fields a newer one adds here (CT-RULE-4's exception for a record two app versions share).",
+      "type": "object",
+      "required": [
+        "products"
+      ],
+      "properties": {
+        "products": {
+          "description": "Every product hubman installed, by its product ID; one hubman no longer has in its catalog stays until it is uninstalled. Empty when nothing is installed.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "defs.schema.json#/$defs/productId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/record"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "record": {
+      "description": "One installed product. Open, with every shape under it: two hubman versions read installed.json at once (ADR-S15), so an older one accepts and keeps the fields a newer one adds (CT-RULE-4's exception for a record two app versions share).",
+      "type": "object",
+      "required": [
+        "version",
+        "source",
+        "kind",
+        "placed",
+        "installed_at"
+      ],
+      "properties": {
+        "version": {
+          "description": "The version installed, which update compares with the latest release.",
+          "$ref": "defs.schema.json#/$defs/version"
+        },
+        "source": {
+          "$ref": "defs.schema.json#/$defs/installSource"
+        },
+        "kind": {
+          "description": "The kind it was installed with, so uninstall removes it the same way even after the catalog changes its kind.",
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*$"
+        },
+        "checkout": {
+          "description": "The checkout a local build was made from (--local), an absolute path; left out for a release.",
+          "type": "string",
+          "minLength": 1
+        },
+        "placed": {
+          "description": "Every path hubman placed for it, which uninstall removes (but a live clone, which holds data) and doctor checks.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/placed"
+          }
+        },
+        "resources": {
+          "description": "What the install made outside the file system, such as docker images, which uninstall removes through its kind; left out when none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "links": {
+          "description": "The links hubman made outside its own folders, by the folder they are in (Claude Code's skills folder, one per profile), so it removes only its own; left out when none.",
+          "type": "object",
+          "propertyNames": {
+            "description": "The absolute path of the folder the links are in.",
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "description": "The links in that folder.",
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/link"
+            }
+          }
+        },
+        "installed_at": {
+          "description": "When this version was installed, so a person sees how old an install is.",
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": true
+    },
+    "placed": {
+      "description": "One path hubman wrote when it installed a product, so uninstall removes exactly it and doctor checks it is still there. Open, as the record it sits in: two hubman versions read installed.json at once (ADR-S15), so an older one accepts and keeps fields a newer one adds (CT-RULE-4's exception for a record two app versions share).",
+      "type": "object",
+      "required": [
+        "role",
+        "path"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "defs.schema.json#/$defs/placed/properties/role"
+        },
+        "path": {
+          "$ref": "defs.schema.json#/$defs/placed/properties/path"
+        },
+        "sha256": {
+          "$ref": "defs.schema.json#/$defs/placed/properties/sha256"
+        }
+      },
+      "additionalProperties": true
+    },
+    "link": {
+      "description": "A symlink hubman made outside its own folders, such as a Claude Code skill, so uninstall removes only the links it made. Open, as the record it sits in: two hubman versions read installed.json at once (ADR-S15), so an older one accepts and keeps fields a newer one adds (CT-RULE-4's exception for a record two app versions share).",
+      "type": "object",
+      "required": [
+        "path",
+        "target"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "defs.schema.json#/$defs/link/properties/path"
+        },
+        "target": {
+          "$ref": "defs.schema.json#/$defs/link/properties/target"
+        }
+      },
+      "additionalProperties": true
+    },
+    "resource": {
+      "description": "Something an install made outside the file system, such as a docker image, so uninstall can remove it too. Open, as the record it sits in: two hubman versions read installed.json at once (ADR-S15), so an older one accepts and keeps fields a newer one adds (CT-RULE-4's exception for a record two app versions share).",
+      "type": "object",
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "defs.schema.json#/$defs/resource/properties/kind"
+        },
+        "ref": {
+          "$ref": "defs.schema.json#/$defs/resource/properties/ref"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

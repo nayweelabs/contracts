@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v1/token-show.schema.json",
+  "title": "token show",
+  "description": "How hubman reaches GitHub, as `nw-hubman token show -o json` gives it: which token it uses and where that comes from, whose it is, what it reaches, and the SSH key when git or ssh needs one. It never holds a token, only a masked hint of it. A token GitHub refused, or a key whose fingerprint cannot be read, is a Problem in errors, with what was found still given.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/hubman/app/v1: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "naywee/hubman/app/v1"
+        },
+        "kind": {
+          "description": "Always TokenShow, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "TokenShow"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "How hubman reaches GitHub.",
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "description": "How hubman reaches GitHub: token, with the token below; public, with no token, so only public repos install; ssh, config.yaml says github: ssh, so no token is used and git reaches GitHub over SSH.",
+              "type": "string",
+              "enum": [
+                "token",
+                "public",
+                "ssh"
+              ]
+            },
+            "source": {
+              "description": "Where the token comes from, first found wins, an open word (CT-RULE-1): a reader shows a word it does not know as it is. Known words: HUBMAN_GITHUB_TOKEN, the variable for hubman only; GITHUB_TOKEN, the usual variable; saved, the file nw-hubman token set wrote, readable only by the user; gh auth token, the GitHub CLI's login. Left out without a token.",
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_ ]*$"
+            },
+            "where": {
+              "description": "Where the token is kept, for people: the saved file's path, the variable, or gh; left out without a token.",
+              "type": "string",
+              "minLength": 1
+            },
+            "masked": {
+              "description": "Enough of the token to tell two apart, as hubman masks it: a known prefix (github_pat_, ghp_, gho_, ghu_, ghs_, ghr_) or else its first four characters, then … and its last four, or eight dots for a token of 12 characters or fewer; never the token itself. Left out without a token.",
+              "type": "string",
+              "pattern": "^(•{8}|(github_pat_|gh[pousr]_|[^\\s…]{4})…[^\\s…]{4})$"
+            },
+            "user": {
+              "description": "The GitHub login the token (or over SSH, the key) belongs to, as GitHub said; left out when GitHub was not reached or refused it.",
+              "type": "string",
+              "minLength": 1
+            },
+            "expires_at": {
+              "description": "When the token expires, as GitHub said, so the owner renews it in time; left out when it does not expire or GitHub did not say.",
+              "type": "string",
+              "format": "date-time"
+            },
+            "scopes": {
+              "description": "A classic token's scopes, as GitHub lists them; left out for a fine-grained token, which lists none.",
+              "type": "array",
+              "items": {
+                "description": "One scope, such as repo.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "repos": {
+              "description": "Each repo of the installable catalog products and whether the token sees it, in catalog order; left out without a token.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/repoAccess"
+              }
+            },
+            "ssh_key": {
+              "description": "The SSH key file git and ssh offer GitHub (config.yaml's ssh_key), when github: ssh or a product cloned over SSH needs it; left out otherwise.",
+              "type": "string",
+              "minLength": 1
+            },
+            "fingerprint": {
+              "description": "The fingerprint of the key's .pub, as ssh-keygen -lf prints it, so a person matches it with the key GitHub holds; left out when there is no key or it cannot be read.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "apiVersion": "naywee/hubman/installed/v1",
+  "kind": "Installed",
+  "version": 2,
+  "metadata": {
+    "id": "hubman"
+  },
+  "spec": {
+    "products": {
+      "hubman": {
+        "version": "v1.2.0",
+        "source": "release",
+        "kind": "github-release",
+        "placed": [
+          {
+            "role": "bin",
+            "path": "/home/user/.local/bin/nw-hubman",
+            "sha256": "0f3c2a9d8e7b6c5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a"
+          },
+          {
+            "role": "bin",
+            "path": "/home/user/.local/bin/hubman",
+            "sha256": "0f3c2a9d8e7b6c5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a"
+          }
+        ],
+        "installed_at": "2026-12-02T11:18:42.387508Z",
+        "pinned": "v1.2.0"
+      },
+      "work-records": {
+        "version": "4c2a9e1d7b30",
+        "source": "release",
+        "kind": "data-checkout",
+        "placed": [
+          {
+            "role": "clone",
+            "path": "/home/user/.local/share/elderlygate/work-records"
+          }
+        ],
+        "links": {
+          "/home/user/.claude/skills": [
+            {
+              "path": "/home/user/.claude/skills/work-record",
+              "target": "/home/user/.local/share/elderlygate/work-records/.claude/skills/work-record"
+            }
+          ]
+        },
+        "installed_at": "2026-11-16T10:47:49.014973Z"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "apiVersion": "naywee/hubman/app/v1",
+  "kind": "ProductPath",
+  "source": {
+    "name": "constitution",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v1"
+  },
+  "data": {
+    "product": "constitution",
+    "path": "/home/user/.local/share/elderlygate/constitution",
+    "version": "4c2a9e1d7b30"
+  },
+  "errors": []
+}
