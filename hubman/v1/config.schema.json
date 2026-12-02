@@ -34,7 +34,7 @@
       "additionalProperties": false
     },
     "spec": {
-      "description": "The settings that are set; a key left out is at its default.",
+      "description": "The settings that are set; a key left out is at its default. Open: old and new hubman read one config.yaml (ADR-S15), and the same file holds keys a person writes by hand and mankit's commands: block, so a key not listed here is accepted and kept (CT-RULE-4's exception for a record two app versions share). The listed keys are hubman's and mankit's theme keys.",
       "type": "object",
       "properties": {
         "theme": {
@@ -78,7 +78,7 @@
           "minLength": 1
         }
       },
-      "additionalProperties": false
+      "additionalProperties": true
     }
   },
   "additionalProperties": false

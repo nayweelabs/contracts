@@ -57,7 +57,7 @@
   "additionalProperties": false,
   "$defs": {
     "record": {
-      "description": "One installed product. Open: a newer hubman may add fields here, and an older one reading the file accepts and keeps them (CT-RULE-4).",
+      "description": "One installed product. Open, with every shape under it: two hubman versions read installed.json at once (ADR-S15), so an older one accepts and keeps the fields a newer one adds (CT-RULE-4's exception for a record two app versions share).",
       "type": "object",
       "required": [
         "version",
@@ -88,14 +88,14 @@
           "description": "Every path hubman placed for it, which uninstall removes (but a live clone, which holds data) and doctor checks.",
           "type": "array",
           "items": {
-            "$ref": "defs.schema.json#/$defs/placed"
+            "$ref": "#/$defs/placed"
           }
         },
         "resources": {
           "description": "What the install made outside the file system, such as docker images, which uninstall removes through its kind; left out when none.",
           "type": "array",
           "items": {
-            "$ref": "defs.schema.json#/$defs/resource"
+            "$ref": "#/$defs/resource"
           }
         },
         "links": {
@@ -109,7 +109,7 @@
             "description": "The links in that folder.",
             "type": "array",
             "items": {
-              "$ref": "defs.schema.json#/$defs/link"
+              "$ref": "#/$defs/link"
             }
           }
         },
@@ -117,6 +117,60 @@
           "description": "When this version was installed, so a person sees how old an install is.",
           "type": "string",
           "format": "date-time"
+        }
+      },
+      "additionalProperties": true
+    },
+    "placed": {
+      "description": "One path hubman wrote when it installed a product, so uninstall removes exactly it and doctor checks it is still there. Open, as the record it sits in: two hubman versions read installed.json at once (ADR-S15), so an older one accepts and keeps fields a newer one adds (CT-RULE-4's exception for a record two app versions share).",
+      "type": "object",
+      "required": [
+        "role",
+        "path"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "defs.schema.json#/$defs/placed/properties/role"
+        },
+        "path": {
+          "$ref": "defs.schema.json#/$defs/placed/properties/path"
+        },
+        "sha256": {
+          "$ref": "defs.schema.json#/$defs/placed/properties/sha256"
+        }
+      },
+      "additionalProperties": true
+    },
+    "link": {
+      "description": "A symlink hubman made outside its own folders, such as a Claude Code skill, so uninstall removes only the links it made. Open, as the record it sits in: two hubman versions read installed.json at once (ADR-S15), so an older one accepts and keeps fields a newer one adds (CT-RULE-4's exception for a record two app versions share).",
+      "type": "object",
+      "required": [
+        "path",
+        "target"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "defs.schema.json#/$defs/link/properties/path"
+        },
+        "target": {
+          "$ref": "defs.schema.json#/$defs/link/properties/target"
+        }
+      },
+      "additionalProperties": true
+    },
+    "resource": {
+      "description": "Something an install made outside the file system, such as a docker image, so uninstall can remove it too. Open, as the record it sits in: two hubman versions read installed.json at once (ADR-S15), so an older one accepts and keeps fields a newer one adds (CT-RULE-4's exception for a record two app versions share).",
+      "type": "object",
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "defs.schema.json#/$defs/resource/properties/kind"
+        },
+        "ref": {
+          "$ref": "defs.schema.json#/$defs/resource/properties/ref"
         }
       },
       "additionalProperties": true
