@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/product-migrate.schema.json",
+  "title": "product migrate",
+  "description": "What `nw-hubman product migrate <app> <folder> -o json` did: the files of one app in one folder brought up one level, from one apiVersion form to the next, by the app's own format command (ADR-S16), as the upgrade column of apiversion/v1/forms.yaml names it. One run moves one level; a folder two levels behind takes two runs. A file the app could not migrate is failed, with its Problem, and the other files are still given; a run that could not start, such as an app that is not installed or has no format command, is a Problem in errors.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "naywee/hubman/app/v2"
+        },
+        "kind": {
+          "description": "Always ProductMigrate, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProductMigrate"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The app, the folder, the level moved, and what became of each file.",
+          "type": "object",
+          "required": [
+            "product",
+            "folder",
+            "to",
+            "files"
+          ],
+          "properties": {
+            "product": {
+              "description": "The app whose files were migrated, by its product ID, whose format command did the work.",
+              "$ref": "defs.schema.json#/$defs/productId"
+            },
+            "folder": {
+              "description": "The folder migrated, absolute, so a person knows which copy of the files changed.",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^/"
+            },
+            "from": {
+              "description": "The form the run moved files from, the old form in the table's row; left out when that form is a bare file with no apiVersion, such as a bare config.yaml.",
+              "$ref": "defs.schema.json#/$defs/form"
+            },
+            "to": {
+              "description": "The form the run moved files to, one level up, the new form in the table's row.",
+              "$ref": "defs.schema.json#/$defs/form"
+            },
+            "files": {
+              "description": "Every file of the app's the run looked at, in the order the format command went through them; empty when the folder holds none.",
+              "type": "array",
+              "items": {
+                "description": "One file and what the run did to it.",
+                "type": "object",
+                "required": [
+                  "path",
+                  "to",
+                  "result"
+                ],
+                "properties": {
+                  "path": {
+                    "description": "The file, as a path inside the folder, so the answer reads the same on every machine; never a machine path, as problem/v1's place file.",
+                    "type": "string",
+                    "minLength": 1,
+                    "not": {
+                      "anyOf": [
+                        {
+                          "pattern": "^[/\\\\]"
+                        },
+                        {
+                          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+                        },
+                        {
+                          "pattern": "^~"
+                        },
+                        {
+                          "pattern": "^\\s"
+                        },
+                        {
+                          "pattern": "(^|[/\\\\])\\.\\.([/\\\\]|$)"
+                        }
+                      ]
+                    }
+                  },
+                  "from": {
+                    "description": "The form the file was in; left out when it was a bare file with no apiVersion.",
+                    "$ref": "defs.schema.json#/$defs/form"
+                  },
+                  "to": {
+                    "description": "The form the file is in now: the run's to when migrated, its own from when unchanged, and when failed the form it was to reach, the file left as it was.",
+                    "$ref": "defs.schema.json#/$defs/form"
+                  },
+                  "result": {
+                    "description": "What became of the file, an open word (CT-RULE-1): a reader shows a word it does not know as it is. Known words: migrated, rewritten in the new form; unchanged, already in it; failed, left as it was, and problem says why.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z-]*$"
+                  },
+                  "problem": {
+                    "description": "Why the file failed (problem/v1), so a reader decides by its type and reason; left out otherwise.",
+                    "$ref": "../../problem/v1/problem.schema.json"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

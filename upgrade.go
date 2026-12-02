@@ -265,6 +265,41 @@ func LicenserSchema(version, kind string) string {
 }
 
 const (
+	hubmanV1 = "naywee/hubman/app/v1"
+	hubmanV2 = "naywee/hubman/app/v2"
+)
+
+// UpgradeHubman is the step from hubman/app/v1 to v2 for every answer kind of v1: both are on envelope/v2 and v2 carries each v1 kind over unchanged, so the step is the app's own form and contract.
+// hubman's files keep their forms (naywee/hubman/catalog/v1, installed/v1), so a Catalog or Installed is not an answer and is refused, as is anything that is not a v1 answer.
+func UpgradeHubman(v1 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v1, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != hubmanV1 {
+		return nil, fmt.Errorf("not a hubman/app/v1 answer: apiVersion is %q", head.APIVersion)
+	}
+	if err := Validate(HubmanSchema("v1", head.Kind), v1); err != nil {
+		return nil, fmt.Errorf("not a hubman/app/v1 %s: %w", head.Kind, err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v1, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = hubmanV2
+	doc["source"].(map[string]any)["contract"] = "v2"
+	return encodeChecked(doc, HubmanSchema("v2", head.Kind))
+}
+
+// HubmanSchema is the schema of a hubman answer kind.
+func HubmanSchema(version, kind string) string {
+	return "hubman/" + version + "/" + schemaFile(kind)
+}
+
+const (
 	designerV1   = "elderlygate/designer/app/v1"
 	designerV2   = "elderlygate/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"

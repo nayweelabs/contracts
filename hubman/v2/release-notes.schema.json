@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/release-notes.schema.json",
+  "title": "release notes",
+  "description": "What changed in a product, release by release, as `nw-hubman release notes <product> [--from <version>] [--to <version>] -o json` gives it: each release's notes as GitHub's release holds them, newest first, so a person or agent reads what an update brings before running it. Pre-releases are in it only with --pre, as in release list. A release whose notes could not be read is a Problem in errors naming its version, and that release is left out of releases rather than given without notes; the other releases are still given.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "naywee/hubman/app/v2"
+        },
+        "kind": {
+          "description": "Always ReleaseNotes, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ReleaseNotes"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The product, the range of releases asked for, and each release's notes in it.",
+          "type": "object",
+          "required": [
+            "product",
+            "releases"
+          ],
+          "properties": {
+            "product": {
+              "$ref": "defs.schema.json#/$defs/productId"
+            },
+            "installed": {
+              "description": "The version hubman installed, so a reader marks where the person is; left out when it is not installed.",
+              "$ref": "defs.schema.json#/$defs/version"
+            },
+            "from": {
+              "description": "The release the range starts after: --from, else the installed version, whose own notes are not given, as the person already has it. Left out when neither was given, so the range starts at the product's first release.",
+              "$ref": "defs.schema.json#/$defs/version"
+            },
+            "to": {
+              "description": "The newest release in the range, whose notes are given: --to, else the latest stable release (with --pre, the newest release). Left out when the product has no releases yet.",
+              "$ref": "defs.schema.json#/$defs/version"
+            },
+            "releases": {
+              "description": "Every release in the range whose notes were read, newest first; empty when the range holds none, such as when the installed version is already the latest.",
+              "type": "array",
+              "items": {
+                "description": "One release and its notes.",
+                "type": "object",
+                "required": [
+                  "version",
+                  "url",
+                  "notes"
+                ],
+                "properties": {
+                  "version": {
+                    "description": "The release's tag, vX.Y.Z or vX.Y.Z-rc.N (V-1, V-8), as release list names it, so a person installs it with nw-hubman product install <product>@<version>.",
+                    "type": "string",
+                    "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+                  },
+                  "date": {
+                    "description": "When it was released, as GitHub's release says; left out when GitHub gave no date.",
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "url": {
+                    "description": "The release's page on GitHub (https://github.com/<repo>/releases/tag/<version>), so a person opens the notes as GitHub shows them, with their links and assets.",
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "notes": {
+                    "description": "The release's notes, markdown as GitHub gives them, unchanged, so a reader renders them as it likes; empty when the release has none.",
+                    "type": "string"
+                  },
+                  "headings": {
+                    "description": "The headings of the notes' sections, in order, without their # marks, as hubman folds the notes in a terminal, so a reader shows a release in short before its whole notes; left out when the notes have no headings.",
+                    "type": "array",
+                    "items": {
+                      "description": "One heading's text.",
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

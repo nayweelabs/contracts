@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/doctor.schema.json",
+  "title": "doctor",
+  "description": "What `nw-hubman doctor [<product>...] -o json` found: the platform and PATH, then each installed product's files, the tools it needs and other copies of its commands, then how git and ssh reach GitHub when they are used. Any error finding makes the command exit 1.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "naywee/hubman/app/v2"
+        },
+        "kind": {
+          "description": "Always Doctor, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Doctor"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "One row per finding, in the order doctor checks: the machine first, then products in catalog order, then GitHub.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/finding"
+          }
+        }
+      }
+    }
+  ]
+}

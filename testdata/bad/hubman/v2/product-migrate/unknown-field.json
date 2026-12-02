@@ -1,0 +1,50 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "ProductMigrate",
+  "source": {
+    "name": "kanban",
+    "app": "hubman",
+    "version": "v2.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "product": "kanban",
+    "folder": "/home/user/src/shop/.kanban",
+    "from": "app/kanban/v1",
+    "to": "elderlygate/kanban/board/v1",
+    "files": [
+      {
+        "path": "cards/KBN-20261201-a1b2.yml",
+        "from": "app/kanban/v1",
+        "to": "elderlygate/kanban/board/v1",
+        "result": "migrated",
+        "level": 1
+      },
+      {
+        "path": "cards/KBN-20261202-c3d4.yml",
+        "from": "elderlygate/kanban/board/v1",
+        "to": "elderlygate/kanban/board/v1",
+        "result": "unchanged"
+      },
+      {
+        "path": "cards/KBN-20261202-e5f6.yml",
+        "from": "app/kanban/v1",
+        "to": "elderlygate/kanban/board/v1",
+        "result": "failed",
+        "problem": {
+          "apiVersion": "elderlygate/contracts/problem/v1",
+          "kind": "Problem",
+          "type": "unread",
+          "detail": "the card is not YAML: a tab on line 4",
+          "at": [
+            {
+              "file": "cards/KBN-20261202-e5f6.yml",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "errors": []
+}
