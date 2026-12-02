@@ -1334,33 +1334,43 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "A resource's file names its resource by id and name (ADR-ID-1); design.yml, definitions.yml and layout.yml keep the design's id and have no name.",
           "if": {
+            "required": [
+              "kind"
+            ],
             "properties": {
-              "event": {
-                "const": "created"
+              "kind": {
+                "enum": [
+                  "Design",
+                  "Definitions",
+                  "Layout"
+                ]
               }
             }
           },
           "then": {
-            "properties": {
-              "before": {
-                "type": "null"
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "event": {
-                "const": "deleted"
-              }
+            "not": {
+              "required": [
+                "name"
+              ]
             }
           },
-          "then": {
-            "properties": {
-              "after": {
-                "type": "null"
+          "else": {
+            "if": {
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/resourceId"
+                }
               }
             }
           }
