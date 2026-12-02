@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/hubman/installed/v1",
+  "apiVersion": "naywee/hubman/installed/v1",
   "kind": "Installed",
   "version": 2,
   "metadata": {

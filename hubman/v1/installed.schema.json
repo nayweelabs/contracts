@@ -14,7 +14,7 @@
   "properties": {
     "apiVersion": {
       "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v1/forms.yaml). It never changes within v1, as two hubman versions read the file at once.",
-      "const": "elderlygate/hubman/installed/v1"
+      "const": "naywee/hubman/installed/v1"
     },
     "kind": {
       "description": "Always Installed, the kind of this file.",

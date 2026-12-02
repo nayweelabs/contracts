@@ -13,7 +13,7 @@
   "properties": {
     "apiVersion": {
       "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v1/forms.yaml).",
-      "const": "elderlygate/hubman/catalog/v1"
+      "const": "naywee/hubman/catalog/v1"
     },
     "kind": {
       "description": "Always Catalog, the kind of this file.",

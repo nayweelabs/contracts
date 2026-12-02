@@ -10,8 +10,8 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/hubman/app/v1: the form of hubman's answers (apiversion/v1/forms.yaml).",
-          "const": "elderlygate/hubman/app/v1"
+          "description": "Always naywee/hubman/app/v1: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "naywee/hubman/app/v1"
         },
         "kind": {
           "description": "Always ReleaseList, the kind of this answer, so a reader knows which schema its data meets.",

@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/hubman/app/v1",
+  "apiVersion": "naywee/hubman/app/v1",
   "kind": "Product",
   "source": {
     "name": "hubman",
