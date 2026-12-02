@@ -1,0 +1,19 @@
+{
+  "apiVersion": "elderlygate/example/app/v3",
+  "kind": "CliOnlyList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "commands": [
+      "config apply"
+    ],
+    "variables": [
+      "NW_EXAMPLE_CONFIG_APPLY_CLI_ONLY"
+    ]
+  },
+  "errors": []
+}
