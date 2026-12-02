@@ -464,7 +464,7 @@
         "description": "The kitchen group stands out.",
         "given": {
           "kind": "Group",
-          "group": "GRP-KITCHEN"
+          "group": "43d4795cd52f4470b1c9358c4c136e5e"
         },
         "when": "*",
         "then": {

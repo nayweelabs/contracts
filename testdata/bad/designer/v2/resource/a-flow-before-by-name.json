@@ -1,0 +1,86 @@
+{
+  "apiVersion": "elderlygate/designer/app/v2",
+  "kind": "Resource",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.3.0",
+    "contract": "v2"
+  },
+  "data": {
+    "kind": "Flow",
+    "id": "32556cd899089c4ccaa04e5833ec3b4d",
+    "path": "flow/32556cd899089c4ccaa04e5833ec3b4d.yml",
+    "text": "# One flow: what happens between a person and a ledger row.\n#\n# `before` is the state each block is in when the flow starts, and the\n# `components` map on a step is what that step changed. A step that changes\n# nothing says nothing.\n\napiVersion: naywee/designer/design/v3\nkind: Flow\nmetadata:\n  id: 32556cd899089c4ccaa04e5833ec3b4d\n  name: drop-a-parcel\n  title: Drop a parcel\nspec:\n  entry:\n    method: POST\n    path: /v1/parcels\n  before:\n    44c9b2e1a64cccba976ea3dbdcece900:\n      doors.open: 0\n    43da773104009297164d6c799af8c731:\n      rows: 0\n  steps:\n    - id: person\n      at: f66a32b5234c46eb408ce45e62ab6d43\n      phase: caller\n      label: Somebody scans a barcode\n      note: The only actor. Everything after this is the locker answering one question — which door.\n    - id: pick\n      at: 44c9b2e1a64cccba976ea3dbdcece900\n      phase: execute\n      label: Choose a free door\n      budgetMs: 50\n      components:\n        44c9b2e1a64cccba976ea3dbdcece900:\n          doors.open: 1\n      findings:\n        c3487aed56b667157239816f21379180: The step that picks one door is the step a fail-open would turn into all of them.\n    - id: write\n      at: 43da773104009297164d6c799af8c731\n      phase: execute\n      label: Append the row\n      budgetMs: 10\n      components:\n        43da773104009297164d6c799af8c731:\n          rows: 1\n      note: \"Written before the door opens: a row with no parcel behind it is recoverable, a parcel with no row is not.\"\n    - id: open\n      at: 44c9b2e1a64cccba976ea3dbdcece900\n      phase: return\n      label: The door opens\n",
+    "document": {
+      "apiVersion": "naywee/designer/design/v3",
+      "kind": "Flow",
+      "metadata": {
+        "id": "32556cd899089c4ccaa04e5833ec3b4d",
+        "name": "drop-a-parcel",
+        "title": "Drop a parcel"
+      },
+      "spec": {
+        "entry": {
+          "method": "POST",
+          "path": "/v1/parcels"
+        },
+        "before": {
+          "44c9b2e1a64cccba976ea3dbdcece900": {
+            "doors.open": 0
+          },
+          "43da773104009297164d6c799af8c731": {
+            "rows": 0
+          },
+          "CMP-LOCKS": {
+            "doors.open": 0
+          }
+        },
+        "steps": [
+          {
+            "id": "person",
+            "at": "f66a32b5234c46eb408ce45e62ab6d43",
+            "phase": "caller",
+            "label": "Somebody scans a barcode",
+            "note": "The only actor. Everything after this is the locker answering one question — which door."
+          },
+          {
+            "id": "pick",
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
+            "phase": "execute",
+            "label": "Choose a free door",
+            "budgetMs": 50,
+            "components": {
+              "44c9b2e1a64cccba976ea3dbdcece900": {
+                "doors.open": 1
+              }
+            },
+            "findings": {
+              "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
+            }
+          },
+          {
+            "id": "write",
+            "at": "43da773104009297164d6c799af8c731",
+            "phase": "execute",
+            "label": "Append the row",
+            "budgetMs": 10,
+            "components": {
+              "43da773104009297164d6c799af8c731": {
+                "rows": 1
+              }
+            },
+            "note": "Written before the door opens: a row with no parcel behind it is recoverable, a parcel with no row is not."
+          },
+          {
+            "id": "open",
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
+            "phase": "return",
+            "label": "The door opens"
+          }
+        ]
+      }
+    }
+  },
+  "errors": []
+}
