@@ -14,13 +14,19 @@
           "const": "CliOnlyList"
         },
         "data": {
-          "description": "The CLI-only commands of this server, so a page marks each of their actions as CLI only and does not offer to run them (ADR-S04). The variables are not in config.yaml, so the page shows them and never switches them off.",
+          "description": "The CLI-only commands of this server, so a page marks each of their actions as CLI only, does not offer to run them, and says how to run them in a terminal (ADR-S04). The variables are not in config.yaml, so the page shows them and never switches them off.",
           "type": "object",
           "additionalProperties": false,
           "required": [
+            "command",
             "commands"
           ],
           "properties": {
+            "command": {
+              "description": "The app's CLI command, such as nw-example, which runs each of commands in a terminal: a page says run `<command> <one of commands>` without knowing the app's command itself, so the server stays its one home.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
             "commands": {
               "description": "Every command this server refuses as CLI only, each as its thing-first command, sorted and each once, so a page finds an action by the command it runs; empty when none is.",
               "type": "array",

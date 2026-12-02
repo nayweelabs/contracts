@@ -8,6 +8,7 @@
     "contract": "v3"
   },
   "data": {
+    "command": "nw-example",
     "commands": [
       "Config apply"
     ]
