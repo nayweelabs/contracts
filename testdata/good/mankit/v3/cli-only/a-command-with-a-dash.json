@@ -10,7 +10,7 @@
   "data": {
     "commands": [
       "store unfinished remove",
-      "server token-renew"
+      "widget re-index"
     ]
   },
   "errors": []

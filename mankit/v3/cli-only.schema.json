@@ -22,7 +22,7 @@
           ],
           "properties": {
             "commands": {
-              "description": "Every command this server refuses as CLI only, each as its thing-first command, so a page finds an action by the command it runs; empty when none is.",
+              "description": "Every command this server refuses as CLI only, each as its thing-first command, sorted and each once, so a page finds an action by the command it runs; empty when none is.",
               "type": "array",
               "uniqueItems": true,
               "items": {
