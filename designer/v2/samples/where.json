@@ -1,0 +1,24 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Where",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "dir": "/home/ada/shop/.designer/shop",
+    "root": "/home/ada/shop/.designer",
+    "project": {
+      "name": "shop",
+      "folder": "/home/ada/shop"
+    },
+    "design": "shop",
+    "storage": "distributed",
+    "storedAt": "/home/ada/shop/.designer/shop",
+    "reach": "/home/ada/shop",
+    "found": "design shop, named after the folder holding /home/ada/shop/.designer"
+  },
+  "errors": []
+}

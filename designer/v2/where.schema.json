@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/where.schema.json",
+  "title": "where",
+  "description": "Which design the flags, the environment and the current folder pick, where it is kept and how it was found, from design path. It only reads, so a script learns the design's folder without parsing the sentence other commands print.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
+        },
+        "kind": {
+          "description": "Always Where, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Where"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The design picked and its places. Paths are the machine's, as this answer is the CLI's on the machine it runs on.",
+          "type": "object",
+          "properties": {
+            "dir": {
+              "description": "The design's folder.",
+              "type": "string"
+            },
+            "root": {
+              "description": "The root folder of designs the design was found in; absent when --dir named the design's folder outright, as no root was looked at.",
+              "type": "string"
+            },
+            "project": {
+              "description": "The project around the root: the folder holding it and that folder's name, which a board names in its header; absent with root.",
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The project's name, its folder's name.",
+                  "type": "string"
+                },
+                "folder": {
+                  "description": "The folder holding the root.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "folder"
+              ],
+              "additionalProperties": false
+            },
+            "design": {
+              "description": "The design's id, its folder's name.",
+              "type": "string",
+              "minLength": 1
+            },
+            "storage": {
+              "description": "How the design is kept: distributed, a file per resource, or single, the whole design in one file beside layout.yml.",
+              "enum": [
+                "distributed",
+                "single"
+              ]
+            },
+            "storedAt": {
+              "description": "The folder the design is kept in, or the one file that holds it when it is single.",
+              "type": "string"
+            },
+            "reach": {
+              "description": "The checkout around the design, the folder its code checks may read; the design's folder when it sits in none.",
+              "type": "string"
+            },
+            "found": {
+              "description": "How the design was found, the sentence the other commands print on standard error, for people.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "dir",
+            "design",
+            "storage",
+            "storedAt",
+            "reach",
+            "found"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
