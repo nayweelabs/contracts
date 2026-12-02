@@ -1,0 +1,31 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Changes",
+  "source": {
+    "name": "releases",
+    "app": "designer",
+    "version": "6.10.0",
+    "contract": "v2"
+  },
+  "data": [
+    {
+      "event": "deleted",
+      "file": ".designer/releases/block/aa6bcec7911c5e60a1c1fc87312eb5d0.yml",
+      "kind": "Block",
+      "id": "aa6bcec7911c5e60a1c1fc87312eb5d0",
+      "name": "CMP-NEW",
+      "before": "9999999999999999999999999999999999999999999999999999999999999999",
+      "after": "8888888888888888888888888888888888888888888888888888888888888888"
+    },
+    {
+      "event": "deleted",
+      "file": ".designer/releases/link/2d5dedc29e964eb5079aae47935803d3.yml",
+      "kind": "Link",
+      "id": "2d5dedc29e964eb5079aae47935803d3",
+      "name": "CMP-NEW--calls--CMP-SIDECAR",
+      "before": "5555555555555555555555555555555555555555555555555555555555555555",
+      "after": null
+    }
+  ],
+  "errors": []
+}

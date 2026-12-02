@@ -169,12 +169,13 @@ func TestUpgradeStepsRefuseWhatIsNotTheirs(t *testing.T) {
 	}
 }
 
-// designer/app/v2 gives mankit's answers rather than copies: FeatureList is mankit/v3's, Help mankit/v2's, and its own kinds stay its own.
+// designer/app/v2 gives mankit's answers rather than copies: FeatureList is mankit/v3's, Help mankit/v2's, its own kinds stay its own, and a mankit file that is no answer, such as the license file, is never one of its answers.
 func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 	for kind, want := range map[string]string{
 		"FeatureList": "mankit/v3/feature-list.schema.json",
 		"Help":        "mankit/v2/help.schema.json",
 		"Board":       "designer/v2/board.schema.json",
+		"LicenseFile": "designer/v2/license-file.schema.json",
 	} {
 		if got := contracts.DesignerSchema("v2", kind); got != want {
 			t.Errorf("%s: %s, want %s", kind, got, want)

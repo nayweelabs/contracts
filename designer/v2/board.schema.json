@@ -107,6 +107,18 @@
                     "description": "A group's id.",
                     "$ref": "defs.schema.json#/$defs/resourceId"
                   }
+                },
+                "propertyNames": {
+                  "description": "A walked flow's id, or '' for no flow walked.",
+                  "anyOf": [
+                    {
+                      "description": "No flow walked.",
+                      "const": ""
+                    },
+                    {
+                      "$ref": "defs.schema.json#/$defs/resourceId"
+                    }
+                  ]
                 }
               }
             },
