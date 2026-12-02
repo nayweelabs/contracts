@@ -1873,7 +1873,7 @@
       ]
     },
     "ruleGiven": {
-      "description": "What a rule is about: \"*\" is everything; otherwise every condition written must hold, and an empty map matches nothing. A value is \"*\", one value, or a list meaning any of.",
+      "description": "What a rule is about, by kind, group, role and view: \"*\" is everything; otherwise every condition written must hold, and an empty map matches nothing. A value is \"*\", one value, or a list meaning any of.",
       "oneOf": [
         {
           "description": "Everything.",
@@ -1928,6 +1928,33 @@
                   "items": {
                     "description": "One group's id.",
                     "$ref": "#/$defs/resourceId"
+                  }
+                }
+              ]
+            },
+            "role": {
+              "description": "The role of the block, its place.role: one of the role words, actor, interface, adapter or handler. Colouring by role is a built-in rule of this kind, which a project switches off with then: {}.",
+              "oneOf": [
+                {
+                  "description": "Every value.",
+                  "const": "*"
+                },
+                {
+                  "description": "One role word; \"*\" is every value, the branch before.",
+                  "type": "string",
+                  "minLength": 1,
+                  "not": {
+                    "const": "*"
+                  }
+                },
+                {
+                  "description": "Any of these values.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "description": "One role word.",
+                    "type": "string",
+                    "minLength": 1
                   }
                 }
               ]
