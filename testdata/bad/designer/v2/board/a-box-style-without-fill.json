@@ -765,7 +765,6 @@
         "node": {
           "default": {
             "parts": [
-              "severityBar",
               "severity",
               "status",
               "title",
@@ -774,7 +773,6 @@
           },
           "block": {
             "parts": [
-              "severityBar",
               "kindBadge",
               "start",
               "trace",
