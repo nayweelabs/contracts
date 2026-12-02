@@ -5,7 +5,7 @@ forms:
     old: [elderlygate/designer/design/v2, core/design/v2, core/system/v1]
     app: designer
     kinds: [Design, Definitions, "*"]
-    note: "The files of a design. Kinds are open, the built-in ones (Block, Group, Flow, Link, Adr, Question, Risk, Suite, Request, Open, Contradiction, Suggestion) and the ones a project declares share this apiVersion; every product's design uses it. Since v3 every resource has an id (32 lowercase hex, never changed), a unique name that may change and a free title, and a resource's file is <kind>/<id>.yml (ADR-ID-1). Every reference holds an id (ADR-ID-2): a Link's from and to, place.group, a flow step's at and send targets, a rule's given.group, a suite's requests, design.yml's focus and layout.yml's keys. A name is never 8 or more lowercase hex characters, an id's prefix. The upgrade gives each resource a new id and makes its old id its name (ADR-ID-3); it refuses a design with an old id of 8 or more lowercase hex characters, naming the resource, to be renamed on design/v2 first. Since v3 a design's looks are styles, colours and rules in its definitions, and an element names its own in ui-design.styles; v2's look, border-style and line-style lists, status mark, color, recede and badge, spec.board.links and an element's ui-design look, background, border, borderStyle, color and style are gone"
+    note: "The files of a design. Kinds are open, the built-in ones (Block, Group, Flow, Link, Adr, Question, Risk, Suite, Request, Open, Contradiction, Suggestion) and the ones a project declares share this apiVersion; every product's design uses it. Since v3 every resource has an id (32 lowercase hex, never changed), a unique name that may change and a free title (ADR-ID-1); a resource's file is <kind>/<id>.yml and every reference holds an id, the fields designer/v2 defs.schema.json document lists (ADR-ID-2). A name is never 8 or more lowercase hex characters, an id's prefix. The upgrade gives each resource a new id and makes its old id its name (ADR-ID-3); it refuses a design with an old id of 8 or more lowercase hex characters, naming the resource, to be renamed on design/v2 first. Since v3 a design's looks are styles, colours and rules in its definitions, and an element names its own in ui-design.styles; v2's look, border-style and line-style lists, status mark, color, recede and badge, spec.board.links and an element's ui-design look, background, border, borderStyle, color and style are gone"
     upgrade: hubman product migrate designer <folder>
   - new: naywee/designer/layout/v2
     old: [elderlygate/designer/layout/v1]
@@ -20,7 +20,7 @@ forms:
   - new: elderlygate/designer/app/v2
     app: designer
     kinds: [DesignList, BlockList, Block, ProjectList, Config, ConfigConfirm, ConfigPaths, RawFile, DesignContents, Views, Resource, Board, Revision, FeatureList, Changes, Apply, FocusSet, FocusClear, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow]
-    note: Answers and events of designer, contract v2, on envelope/v2 with Problems, for design/v3; the version answer is contracts version/v1
+    note: "Answers and events of designer, contract v2, on envelope/v2 with Problems, for design/v3; the version answer is contracts version/v1. The step from app/v1 (contracts UpgradeDesigner) refuses an answer that names resources by their old ids, such as a non-empty Block, BlockList, Resource, Board or DesignContents: only the design's upgrade gives the new ids (ADR-ID-3)"
   - new: elderlygate/designer/agent/v1
     app: designer
     kinds: [AgentInstructions]
