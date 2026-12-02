@@ -12,6 +12,7 @@
     "moves": [
       {
         "id": "1684a71719b86a3f63ec6a9006ac0f27",
+        "name": "CMP-API",
         "what": "place",
         "from": {
           "x": 300,
@@ -24,6 +25,7 @@
       },
       {
         "id": "92935535ab65450eca537189d86e8979",
+        "name": "GRP-CORE",
         "what": "size",
         "from": {
           "x": 0,

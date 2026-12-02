@@ -13,6 +13,7 @@
     "sides": [
       {
         "id": "d95b85c68bbca1999bb26c11e0c97a54",
+        "name": "CMP-API--calls--CMP-DB",
         "from": "r",
         "to": "l"
       }
@@ -20,6 +21,7 @@
     "moves": [
       {
         "id": "d95b85c68bbca1999bb26c11e0c97a54",
+        "name": "CMP-API--calls--CMP-DB",
         "what": "badge",
         "from": {
           "x": 410,
