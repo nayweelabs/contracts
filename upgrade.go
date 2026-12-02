@@ -266,7 +266,7 @@ func LicenserSchema(version, kind string) string {
 
 const (
 	designerV1   = "elderlygate/designer/app/v1"
-	designerV2   = "elderlygate/designer/app/v2"
+	designerV2   = "naywee/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"
 	designFormV3 = "naywee/designer/design/v3"
 )
@@ -379,12 +379,14 @@ var namesNoResource = map[string]bool{
 	"FeatureList": true, "AgentInstructionsShow": true, "Views": true, "Revision": true, "Help": true,
 }
 
-// focusesSomething is whether a DesignList names a design whose design.yml focuses on resources, by the ids they had before design/v3.
+// focusesSomething is whether a DesignList names a design whose design.yml focuses on resources, its focus.items holding the ids they had before design/v3.
 func focusesSomething(data json.RawMessage) bool {
 	var list []struct {
 		Design struct {
 			Spec struct {
-				Focus json.RawMessage `json:"focus"`
+				Focus struct {
+					Items []json.RawMessage `json:"items"`
+				} `json:"focus"`
 			} `json:"spec"`
 		} `json:"design"`
 	}
@@ -392,7 +394,7 @@ func focusesSomething(data json.RawMessage) bool {
 		return false
 	}
 	for _, d := range list {
-		if len(d.Design.Spec.Focus) > 0 && !emptyData(d.Design.Spec.Focus) {
+		if len(d.Design.Spec.Focus.Items) > 0 {
 			return true
 		}
 	}
@@ -427,11 +429,19 @@ func swapForm(v any, from, to string) any {
 	return v
 }
 
-// DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's of the same version, as designer/app/v1 and v2 are on the envelopes of mankit/v1 and v2.
+// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2 on envelope/v2 with mankit/v3's answers and mankit/v2's where v3 has none.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v3", "v2"}}
+
+// DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's, of the newest mankit version the designer version takes it from.
 func DesignerSchema(version, kind string) string {
 	own := "designer/" + version + "/" + schemaFile(kind)
-	if !inFS(own) && mankitAnswer(kind) {
-		return MankitSchema(version, kind)
+	if inFS(own) {
+		return own
+	}
+	for _, m := range mankitOf[version] {
+		if mankitAnswerIn(m, kind) {
+			return MankitSchema(m, kind)
+		}
 	}
 	return own
 }
@@ -439,6 +449,26 @@ func DesignerSchema(version, kind string) string {
 // mankitAnswer is whether kind is an answer mankit gives every app: mankit/v2 holds only the answers, so it alone is the list.
 func mankitAnswer(kind string) bool {
 	return inFS(MankitSchema("v2", kind))
+}
+
+// mankitAnswerIn is whether mankit version m gives kind as an answer every app gives: listed in mankit/v2 (mankitAnswer), or a mankit/v3 answer on the envelope, as mankit/v3 also holds files such as the license file.
+func mankitAnswerIn(m, kind string) bool {
+	if !inFS(MankitSchema(m, kind)) {
+		return false
+	}
+	if mankitAnswer(kind) {
+		return true
+	}
+	raw, err := fs.ReadFile(FS, MankitSchema(m, kind))
+	if err != nil {
+		return false
+	}
+	var schema struct {
+		AllOf []struct {
+			Ref string `json:"$ref"`
+		} `json:"allOf"`
+	}
+	return json.Unmarshal(raw, &schema) == nil && len(schema.AllOf) > 0 && strings.Contains(schema.AllOf[0].Ref, "/envelope/")
 }
 
 // MankitSchema is the schema of an answer kind mankit gives every app.

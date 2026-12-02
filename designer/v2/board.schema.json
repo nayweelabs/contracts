@@ -10,8 +10,8 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always Board, the kind of this answer, so a reader knows which schema its data meets.",
@@ -68,6 +68,10 @@
                 "type": "object",
                 "additionalProperties": {
                   "$ref": "defs.schema.json#/$defs/elementStyle"
+                },
+                "propertyNames": {
+                  "description": "A block's, group's or Link's id.",
+                  "$ref": "defs.schema.json#/$defs/resourceId"
                 }
               }
             },
@@ -95,11 +99,26 @@
                     "type": "array",
                     "uniqueItems": true,
                     "items": {
-                      "description": "A block id.",
-                      "type": "string",
-                      "minLength": 1
+                      "description": "A block's id.",
+                      "$ref": "defs.schema.json#/$defs/resourceId"
                     }
+                  },
+                  "propertyNames": {
+                    "description": "A group's id.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
                   }
+                },
+                "propertyNames": {
+                  "description": "A walked flow's id, or '' for no flow walked.",
+                  "anyOf": [
+                    {
+                      "description": "No flow walked.",
+                      "const": ""
+                    },
+                    {
+                      "$ref": "defs.schema.json#/$defs/resourceId"
+                    }
+                  ]
                 }
               }
             },
@@ -115,7 +134,7 @@
               "type": "object",
               "propertyNames": {
                 "description": "An id a flow names.",
-                "minLength": 1
+                "$ref": "defs.schema.json#/$defs/resourceId"
               },
               "additionalProperties": {
                 "description": "One id's part.",
@@ -140,14 +159,14 @@
               "type": "object",
               "propertyNames": {
                 "description": "A flow's id.",
-                "minLength": 1
+                "$ref": "defs.schema.json#/$defs/resourceId"
               },
               "additionalProperties": {
                 "description": "One flow's journey, by the ids it names.",
                 "type": "object",
                 "propertyNames": {
                   "description": "An id the flow names.",
-                  "minLength": 1
+                  "$ref": "defs.schema.json#/$defs/resourceId"
                 },
                 "additionalProperties": {
                   "description": "Where the id first comes: the place of the first step standing on it, from 0; an id a step only sends to comes half a step after the step whose emitted object first lands on it, the first leg of the send. A step with no at places nothing.",
@@ -161,7 +180,7 @@
               "type": "object",
               "propertyNames": {
                 "description": "A flow's id.",
-                "minLength": 1
+                "$ref": "defs.schema.json#/$defs/resourceId"
               },
               "additionalProperties": {
                 "description": "One flow's legs, in step order: one for each step whose step before it and itself both stand on a block (at); a step either of the two leaves without at has no leg.",
@@ -190,6 +209,10 @@
               "type": "object",
               "additionalProperties": {
                 "$ref": "defs.schema.json#/$defs/binding"
+              },
+              "propertyNames": {
+                "description": "A request's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
               }
             },
             "findings": {
@@ -197,6 +220,10 @@
               "type": "object",
               "additionalProperties": {
                 "$ref": "defs.schema.json#/$defs/blockFindings"
+              },
+              "propertyNames": {
+                "description": "A block's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
               }
             },
             "refused": {

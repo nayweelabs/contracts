@@ -10,8 +10,8 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always ConformanceReport, the kind of this answer, so a reader knows which schema its data meets.",
@@ -73,8 +73,11 @@
                 "properties": {
                   "id": {
                     "description": "The block's id.",
-                    "type": "string",
-                    "minLength": 1
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  },
+                  "name": {
+                    "description": "The block's name, as the CLI shows it.",
+                    "$ref": "defs.schema.json#/$defs/resourceName"
                   },
                   "title": {
                     "description": "Its title.",
@@ -137,6 +140,7 @@
                 },
                 "required": [
                   "id",
+                  "name",
                   "title",
                   "state",
                   "summary",

@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "ProjectList",
   "source": {
     "name": "designer",
@@ -11,7 +11,9 @@
     {
       "name": "My Shop",
       "path": "/home/ada/src/my-shop",
-      "designs": ["default"]
+      "designs": [
+        "default"
+      ]
     }
   ],
   "errors": []

@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "Coverage",
   "source": {
     "name": "default",
@@ -10,7 +10,8 @@
   "data": {
     "blocks": [
       {
-        "id": "CMP-API",
+        "id": "1684a71719b86a3f63ec6a9006ac0f27",
+        "name": "CMP-API",
         "title": "API",
         "group": "Service",
         "bucket": "visited",
@@ -22,7 +23,8 @@
         "actor": false
       },
       {
-        "id": "CMP-LOG",
+        "id": "c892102d0be51baa2414e4ea502ade04",
+        "name": "CMP-LOG",
         "title": "Log",
         "bucket": "dark",
         "visitedBy": [],

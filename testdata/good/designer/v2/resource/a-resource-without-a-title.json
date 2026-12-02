@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "Resource",
   "source": {
     "name": "lending",
@@ -10,6 +10,7 @@
   "data": {
     "kind": "Question",
     "id": "ac22a3a583c14da4788cc9874fa8a0ab",
+    "name": "QST-1",
     "path": "question/ac22a3a583c14da4788cc9874fa8a0ab.yml",
     "text": "apiVersion: naywee/designer/design/v3\nkind: Question\nmetadata:\n  id: ac22a3a583c14da4788cc9874fa8a0ab\n  name: QST-1\nspec:\n  description: Who may open a held door?\n",
     "document": {

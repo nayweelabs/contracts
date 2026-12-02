@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "ContractReport",
   "source": {
     "name": "default",
@@ -11,7 +11,8 @@
     "findings": [
       {
         "rule": "undeclared",
-        "block": "CMP-STORE",
+        "block": "a555d67d6bd04d4cfbfd068444908856",
+        "name": "CMP-STORE",
         "title": "Store",
         "fields": [
           "status"

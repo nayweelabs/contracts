@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "Resource",
   "source": {
     "name": "lending",
@@ -10,6 +10,7 @@
   "data": {
     "kind": "Group",
     "id": "b77b22b5cf22ce27dbe31a36b30f4577",
+    "name": "GRP-LIBRARY",
     "path": "group/b77b22b5cf22ce27dbe31a36b30f4577.yml",
     "text": "apiVersion: naywee/designer/design/v3\nkind: Group\nmetadata:\n  id: b77b22b5cf22ce27dbe31a36b30f4577\n  name: GRP-LIBRARY\n  title: The library\nspec:\n",
     "document": {

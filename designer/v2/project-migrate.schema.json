@@ -10,8 +10,8 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always ProjectMigrate, the kind of this answer, so a reader knows which schema its data meets.",
@@ -72,17 +72,33 @@
                       ],
                       "properties": {
                         "from": {
-                          "description": "The file in design/v2, by its path inside the design's folder.",
+                          "description": "The file in design/v2, by its path inside the design's folder: <kind>/<old id>.yml, or design.yml or definitions.yml.",
                           "type": "string",
                           "minLength": 1
                         },
                         "to": {
-                          "description": "The file in design/v3, by its path inside the design's folder; always the same path, as the step rewrites each file where it stands.",
+                          "description": "The file in design/v3, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml and definitions.yml stay where they are.",
                           "type": "string",
                           "minLength": 1
+                        },
+                        "id": {
+                          "description": "The resource's new id (ADR-ID-3); absent for design.yml and definitions.yml, which keep theirs.",
+                          "$ref": "defs.schema.json#/$defs/resourceId"
+                        },
+                        "name": {
+                          "description": "The resource's name, its id in design/v2 (ADR-ID-3); absent for design.yml and definitions.yml.",
+                          "$ref": "defs.schema.json#/$defs/resourceName"
                         }
                       },
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "dependentRequired": {
+                        "id": [
+                          "name"
+                        ],
+                        "name": [
+                          "id"
+                        ]
+                      }
                     }
                   },
                   "steps": {
@@ -141,7 +157,7 @@
                           "minLength": 1
                         },
                         "to": {
-                          "description": "The file after the step, by its path inside the design's folder; the same path when the file is rewritten where it stands.",
+                          "description": "The file after the step, by its path inside the design's folder: link/<id>.yml for a Connection that becomes a Link, under the Link's new id (ADR-ID-2); the same path when the file is rewritten where it stands, as definitions.yml and design.yml are.",
                           "type": "string",
                           "minLength": 1
                         },
@@ -219,18 +235,16 @@
                           "description": "The boxes and groups placed in the view's rows, by id, in id order, so a person sees which got a place.",
                           "type": "array",
                           "items": {
-                            "description": "A resource id.",
-                            "type": "string",
-                            "minLength": 1
+                            "description": "A box's or group's id.",
+                            "$ref": "defs.schema.json#/$defs/resourceId"
                           }
                         },
                         "hexagon": {
                           "description": "The blocks placed on the view's hexagon, by id, in id order; always empty when the view draws no hexagon.",
                           "type": "array",
                           "items": {
-                            "description": "A resource id.",
-                            "type": "string",
-                            "minLength": 1
+                            "description": "A block's id.",
+                            "$ref": "defs.schema.json#/$defs/resourceId"
                           }
                         }
                       },
