@@ -363,8 +363,8 @@ func TestApiVersionFormsListEveryFormOnce(t *testing.T) {
 			t.Errorf("form %s is listed twice", row.New)
 		}
 		current[row.New] = true
-		if slices.Contains(row.Kinds, "*") && row.New != "elderlygate/designer/design/v3" {
-			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to elderlygate/designer/design/v3", row.New)
+		if slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v3" {
+			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to naywee/designer/design/v3", row.New)
 		}
 		if len(row.Old) == 0 {
 			continue
