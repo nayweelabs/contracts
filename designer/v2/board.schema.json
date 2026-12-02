@@ -38,6 +38,21 @@
               "description": "The design as read, the same data describe design answers, so the board answer holds the documents once.",
               "$ref": "design-contents.schema.json#/allOf/1/properties/data"
             },
+            "resolved": {
+              "description": "design.yml's spec.board resolved, every default filled (defs boardResolved).",
+              "$ref": "defs.schema.json#/$defs/boardResolved"
+            },
+            "components": {
+              "description": "Every component of the design as read, by id (defs component); when two files claim one id, the kind first in config readings.components wins and the other is a refused file.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A component's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/component"
+              }
+            },
             "layoutSha256": {
               "description": "The sha256 of layout.yml's bytes on disk, in lower-case hex, or of no bytes when the design has no layout.yml, the sum --replaces takes, so a layout write names the file it changes and one changed since is refused. Absent only when layout.yml is in contents.broken, version 1 or unreadable, and then no layout write is allowed.",
               "type": "string",
@@ -231,6 +246,8 @@
           },
           "required": [
             "contents",
+            "resolved",
+            "components",
             "openView",
             "layoutPages",
             "styles",

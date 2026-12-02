@@ -523,6 +523,13 @@
                 ]
               }
             },
+            "kinds": {
+              "description": "Every kind the design declares, by kind, resolved (defs kindResolved).",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/kindResolved"
+              }
+            },
             "unavailable": {
               "description": "Every feature the design cannot offer, because it does not declare a kind the feature requires, and how to show it; a feature not listed is on offer. e-designer judges it, so a reader only draws the answer.",
               "type": "object",
@@ -578,7 +585,8 @@
             "purposes",
             "apiVersion",
             "origins",
-            "unavailable"
+            "unavailable",
+            "kinds"
           ],
           "additionalProperties": false
         }
