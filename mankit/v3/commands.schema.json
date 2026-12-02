@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/commands.schema.json",
+  "title": "commands",
+  "description": "What GET /api/commands answers, on envelope/v2: every command this server serves over HTTP, and which of them the machine made CLI only with NW_{PRODUCT}_{COMMAND}_CLI_ONLY=true (ADR-S04). A page reads it once to know which actions it can run and to show a CLI-only one as such before it is clicked, instead of learning it from a refusal. mankit serve makes it for every app from the commands its routes name and the variables it read when it started, so it changes only when the server restarts. A request to a CLI-only command is answered with problem/v1: refused with reason cli_only.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always CommandList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "CommandList"
+        },
+        "data": {
+          "description": "The commands of this server over HTTP, so a page knows what it can run here, marks a CLI-only action as such, does not offer to run it, and says how to run it in a terminal (ADR-S04). The variables are not in config.yaml, so the page shows them and never switches them off.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "command",
+            "commands"
+          ],
+          "properties": {
+            "command": {
+              "description": "The app's CLI command, such as nw-example, which runs each of commands in a terminal: a page says run `<command> <name>` without knowing the app's command itself, so the server stays its one home.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "commands": {
+              "description": "Every command this server serves over HTTP, as each of its routes names it, sorted by name and each once, so a page finds an action by the command it runs; a route that names no command is not here. Empty when no route names one.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "description": "One command this server serves over HTTP, and whether this machine made it CLI only.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "cliOnly"
+                ],
+                "properties": {
+                  "name": {
+                    "description": "The thing-first command, in small letters with one space between words, such as config apply: the words the CLI takes, and the words its CLI-only variable is built from.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*( [a-z][a-z0-9-]*)*$"
+                  },
+                  "cliOnly": {
+                    "description": "True when this machine set the command's NW_{PRODUCT}_{COMMAND}_CLI_ONLY=true before the server started: its HTTP route then refuses with reason cli_only and the CLI still runs it, so a page shows it as CLI only and does not offer to run it. False otherwise.",
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

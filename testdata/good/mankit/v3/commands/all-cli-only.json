@@ -1,6 +1,6 @@
 {
   "apiVersion": "elderlygate/example/app/v3",
-  "kind": "CliOnlyList",
+  "kind": "CommandList",
   "source": {
     "name": "example",
     "app": "example",
@@ -10,7 +10,14 @@
   "data": {
     "command": "nw-example",
     "commands": [
-      "Config apply"
+      {
+        "name": "config apply",
+        "cliOnly": true
+      },
+      {
+        "name": "store unfinished remove",
+        "cliOnly": true
+      }
     ]
   },
   "errors": []

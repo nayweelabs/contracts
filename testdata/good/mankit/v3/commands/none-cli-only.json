@@ -1,6 +1,6 @@
 {
   "apiVersion": "elderlygate/example/app/v3",
-  "kind": "CliOnlyList",
+  "kind": "CommandList",
   "source": {
     "name": "example",
     "app": "example",
@@ -10,8 +10,14 @@
   "data": {
     "command": "nw-example",
     "commands": [
-      "config apply",
-      "config apply"
+      {
+        "name": "feature list",
+        "cliOnly": false
+      },
+      {
+        "name": "widget re-index",
+        "cliOnly": false
+      }
     ]
   },
   "errors": []
