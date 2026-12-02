@@ -1,0 +1,29 @@
+{
+  "apiVersion": "elderlygate/designer/app/v2",
+  "kind": "Resource",
+  "source": {
+    "name": "lending",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "kind": "Risk",
+    "id": "c3487aed56b667157239816f21379180",
+    "path": "risk/c3487aed56b667157239816f21379180.yml",
+    "text": "apiVersion: naywee/designer/design/v3\nkind: Risk\nmetadata:\n  id: c3487aed56b667157239816f21379180\n  name: RSK-7\n  title: A door left ajar\nspec:\n  severity: high\n",
+    "document": {
+      "apiVersion": "naywee/designer/design/v3",
+      "kind": "Risk",
+      "metadata": {
+        "id": "c3487aed56b667157239816f21379180",
+        "name": "RSK-7",
+        "title": "A door left ajar"
+      },
+      "spec": {
+        "severity": "high"
+      }
+    }
+  },
+  "errors": []
+}
