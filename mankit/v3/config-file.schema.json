@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/config-file.schema.json",
+  "title": "config file",
+  "description": "What GET /api/config answers, on envelope/v2: the app's own config.yaml as text, for the config tab in every app's Settings (ADR-S04). PUT /api/config answers it too once the text sent (config-file-put.schema.json) is written, so a page shows what the file holds now. mankit's settings package makes it for every app, so every app answers it alike. A PUT the door refuses is answered with problem/v1: refused with at[].line for text it cannot take, and refused with reason changed (HTTP 409) when the file moved on since it was read.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always ConfigFile, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ConfigFile"
+        },
+        "data": {
+          "description": "The config file as the config door shows it, so a person can read and edit the one file of the app they keep by hand from Settings, without a terminal (ADR-S04).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "text",
+            "version",
+            "hidden"
+          ],
+          "properties": {
+            "path": {
+              "description": "The config.yaml this is, as <app> location list names it, so a person sees which file they edit.",
+              "type": "string",
+              "pattern": "^/.*config\\.yaml$"
+            },
+            "text": {
+              "description": "The whole text of the file, byte for byte but for each secret value, which is replaced by hidden in place, or the whole file written anew when a secret cannot be hidden in place, such as a block; empty when there is no file yet. The page edits it and sends it back whole, so nothing the person did not touch changes.",
+              "type": "string"
+            },
+            "version": {
+              "description": "The version of the file, made by the server from the shown text (sha256: and a hex), so it gives no secret away; it changes whenever that text changes, and is empty when there is no file. A PUT sends it back and is refused with reason changed when the file no longer has it, so a change made meanwhile is never written over and the page can offer to reload.",
+              "type": "string",
+              "pattern": "^(sha256:[0-9a-f]{64})?$"
+            },
+            "hidden": {
+              "description": "The placeholder text shows in place of a secret value, so a secret never leaves the machine through the page; a PUT that sends it back in a secret's place keeps that value as it is.",
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

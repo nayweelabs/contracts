@@ -1,0 +1,3 @@
+{
+  "text": "theme: dracula\nconfirm:\n  delete: name\ntoken: <hidden> # the sync token\n"
+}
