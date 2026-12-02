@@ -36,12 +36,8 @@
                     "pattern": "^[a-z][a-z-]*$"
                   },
                   "style": {
-                    "description": "The style in use for this type now: the app's config's pick, else the default. How a change of this type asks: name (type the name of what changes), yes-no (answer y/N) or never (does not ask), the words G-STACK-13 gives every product.",
-                    "enum": [
-                      "name",
-                      "yes-no",
-                      "never"
-                    ]
+                    "description": "The style in use for this type now: the app's config's pick, else the default.",
+                    "$ref": "#/$defs/confirmStyle"
                   },
                   "source": {
                     "description": "Where the style in use comes from: product when the app's config picks it, default when nobody did, so a page shows which ones the user set.",
@@ -51,20 +47,12 @@
                     ]
                   },
                   "default": {
-                    "description": "The style this type asks in when nobody picks one, so a page can offer to put it back. How a change of this type asks: name (type the name of what changes), yes-no (answer y/N) or never (does not ask), the words G-STACK-13 gives every product.",
-                    "enum": [
-                      "name",
-                      "yes-no",
-                      "never"
-                    ]
+                    "description": "The style this type asks in when nobody picks one, so a page can offer to put it back.",
+                    "$ref": "#/$defs/confirmStyle"
                   },
                   "system": {
-                    "description": "The style a change of this type to the system itself asks in now, such as deleting a design, which also deletes its board; absent for a type none of whose verbs change the system itself. The user's never does not silence it, and its answer is never remembered (G-STACK-6). How a change of this type asks: name (type the name of what changes), yes-no (answer y/N) or never (does not ask), the words G-STACK-13 gives every product.",
-                    "enum": [
-                      "name",
-                      "yes-no",
-                      "never"
-                    ]
+                    "description": "The style a change of this type to the system itself asks in now, such as deleting a design, which also deletes its board; absent for a type none of whose verbs change the system itself. The user's never does not silence it, and its answer is never remembered (G-STACK-6).",
+                    "$ref": "#/$defs/confirmStyle"
                   },
                   "note": {
                     "description": "What a person should know about this type's style, as the table shows it beside the style, such as that a change to the system itself still asks for the name; absent when there is nothing to say.",
@@ -90,5 +78,15 @@
         }
       }
     }
-  ]
+  ],
+  "$defs": {
+    "confirmStyle": {
+      "description": "How a change of this type asks: name (type the name of what changes), yes-no (answer y/N) or never (does not ask), the words G-STACK-13 gives every product.",
+      "enum": [
+        "name",
+        "yes-no",
+        "never"
+      ]
+    }
+  }
 }
