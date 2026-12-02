@@ -25,6 +25,7 @@
             "$ref": "confirm-list.schema.json#/$defs/confirmStyle"
           },
           {
+            "description": "default puts the type back to its default way of asking, taking its style out of the config.",
             "const": "default"
           }
         ]
