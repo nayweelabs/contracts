@@ -157,7 +157,7 @@
                           "minLength": 1
                         },
                         "to": {
-                          "description": "The file after the step, by its path inside the design's folder; the same path when the file is rewritten where it stands.",
+                          "description": "The file after the step, by its path inside the design's folder: link/<id>.yml for a Connection that becomes a Link, under the Link's new id (ADR-ID-2); the same path when the file is rewritten where it stands, as definitions.yml and design.yml are.",
                           "type": "string",
                           "minLength": 1
                         },
