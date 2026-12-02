@@ -21,6 +21,14 @@
             "path": "/home/user/.local/bin/gitman",
             "sha256": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809"
           }
+        ],
+        "warnings": [
+          {
+            "apiVersion": "elderlygate/contracts/problem/v1",
+            "kind": "Problem",
+            "type": "failed",
+            "detail": "post_install gitman commands init exited 1"
+          }
         ]
       },
       {

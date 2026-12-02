@@ -65,10 +65,8 @@
               "minLength": 1
             },
             "repo": {
-              "description": "Its repository's web address, so a person can read its code and releases.",
-              "type": "string",
-              "minLength": 1,
-              "format": "uri"
+              "description": "Its GitHub repo as owner/name, so a reader reaches its code and releases; left out for a planned product, which has none yet.",
+              "$ref": "defs.schema.json#/$defs/repo"
             },
             "help": {
               "description": "The command that prints its help, as the catalog names it (default: <command> help), no shell; empty when it has none, such as a library or infrastructure that places no command.",

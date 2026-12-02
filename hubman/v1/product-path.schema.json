@@ -34,12 +34,12 @@
           "description": "The one path a product is reached by.",
           "type": "object",
           "required": [
-            "id",
+            "product",
             "path",
             "version"
           ],
           "properties": {
-            "id": {
+            "product": {
               "$ref": "defs.schema.json#/$defs/productId"
             },
             "path": {

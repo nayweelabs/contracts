@@ -14,7 +14,7 @@
     "status": "installed",
     "version": "v1.2.0",
     "bin": "/home/user/.local/bin/nw-hubman",
-    "repo": "https://github.com/nayweelabs/hubman",
+    "repo": "nayweelabs/hubman",
     "help": [
       "nw-hubman",
       "help"

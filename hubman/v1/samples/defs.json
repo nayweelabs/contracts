@@ -1,5 +1,6 @@
 {
   "productId": "gitman",
+  "repo": "nayweelabs/gitman",
   "version": "v2.1.0",
   "role": "bin",
   "installSource": "release",
@@ -55,7 +56,8 @@
     "level": "warn",
     "subject": "gitman",
     "message": "its command gitman is not placed",
-    "fix": "nw-hubman product update gitman"
+    "fix": "nw-hubman product update gitman",
+    "product": "gitman"
   },
   "change": {
     "product": "work-records",
@@ -63,6 +65,14 @@
     "from": "4c2a9e1d7b30",
     "kept": [
       "/home/user/.local/share/elderlygate/work-records"
+    ],
+    "warnings": [
+      {
+        "apiVersion": "elderlygate/contracts/problem/v1",
+        "kind": "Problem",
+        "type": "failed",
+        "detail": "couldn't remove the previous version: permission denied"
+      }
     ]
   },
   "repoAccess": {

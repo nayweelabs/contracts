@@ -21,24 +21,28 @@
     {
       "level": "ok",
       "subject": "hubman",
-      "message": "v1.2.0 installed (release)"
+      "message": "v1.2.0 installed (release)",
+      "product": "hubman"
     },
     {
       "level": "ok",
       "subject": "gitman",
-      "message": "git 2.54.0 found"
+      "message": "git 2.54.0 found",
+      "product": "gitman"
     },
     {
       "level": "warn",
       "subject": "dcman",
       "message": "~/.local/bin/dcman changed since hubman installed it",
-      "fix": "nw-hubman product install --force dcman"
+      "fix": "nw-hubman product install --force dcman",
+      "product": "dcman"
     },
     {
       "level": "error",
       "subject": "checkman",
       "message": "~/.local/bin/checkman is missing",
-      "fix": "nw-hubman product install checkman, or forget it with: nw-hubman product uninstall checkman"
+      "fix": "nw-hubman product install checkman, or forget it with: nw-hubman product uninstall checkman",
+      "product": "checkman"
     }
   ],
   "errors": []

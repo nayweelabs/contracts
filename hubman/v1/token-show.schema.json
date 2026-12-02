@@ -47,14 +47,9 @@
               ]
             },
             "source": {
-              "description": "Where the token comes from, first found wins: HUBMAN_GITHUB_TOKEN, GITHUB_TOKEN, saved (by nw-hubman token set) or gh auth token; left out without a token.",
+              "description": "Where the token comes from, first found wins, an open word (CT-RULE-1): a reader shows a word it does not know as it is. Known words: HUBMAN_GITHUB_TOKEN, the variable for hubman only; GITHUB_TOKEN, the usual variable; saved, the file nw-hubman token set wrote, readable only by the user; gh auth token, the GitHub CLI's login. Left out without a token.",
               "type": "string",
-              "enum": [
-                "HUBMAN_GITHUB_TOKEN",
-                "GITHUB_TOKEN",
-                "saved",
-                "gh auth token"
-              ]
+              "pattern": "^[A-Za-z_][A-Za-z0-9_ ]*$"
             },
             "where": {
               "description": "Where the token is kept, for people: the saved file's path, the variable, or gh; left out without a token.",
@@ -62,9 +57,9 @@
               "minLength": 1
             },
             "masked": {
-              "description": "Enough of the token to tell two apart: its prefix and last four characters, or eight dots for a short one, never the token itself; left out without a token.",
+              "description": "Enough of the token to tell two apart, as hubman masks it: a known prefix (github_pat_, ghp_, gho_, ghu_, ghs_, ghr_) or else its first four characters, then … and its last four, or eight dots for a token of 12 characters or fewer; never the token itself. Left out without a token.",
               "type": "string",
-              "pattern": "^(•{8}|[^\\s…]{1,11}…[^\\s…]{4})$"
+              "pattern": "^(•{8}|(github_pat_|gh[pousr]_|[^\\s…]{4})…[^\\s…]{4})$"
             },
             "user": {
               "description": "The GitHub login the token (or over SSH, the key) belongs to, as GitHub said; left out when GitHub was not reached or refused it.",

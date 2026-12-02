@@ -18,9 +18,7 @@
       "mankit": {
         "description": "The library the apps share"
       },
-      "fleet": {
-        "description": "Fleet"
-      },
+      "fleet": {},
       "infrastructure": {
         "description": "What every product shares"
       }

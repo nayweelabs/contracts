@@ -37,12 +37,12 @@
             "description": "One product and how it stands here.",
             "type": "object",
             "required": [
-              "name",
+              "product",
               "group",
               "status"
             ],
             "properties": {
-              "name": {
+              "product": {
                 "$ref": "defs.schema.json#/$defs/productId"
               },
               "group": {
@@ -53,6 +53,10 @@
                 "description": "Its kind in the catalog, which picks how hubman installs it (github-release, go-source, docker-checkout, data-checkout, docs-checkout, library); left out for a planned product, which has none yet.",
                 "type": "string",
                 "minLength": 1
+              },
+              "repo": {
+                "description": "Its GitHub repo as owner/name, so a reader reaches its code and releases; left out for a planned product, which has none yet.",
+                "$ref": "defs.schema.json#/$defs/repo"
               },
               "description": {
                 "description": "What it is, in a line, as the catalog says.",

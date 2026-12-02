@@ -1,6 +1,7 @@
 {
   "apiVersion": "elderlygate/hubman/installed/v1",
   "kind": "Installed",
+  "version": 2,
   "metadata": {
     "id": "hubman"
   },

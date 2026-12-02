@@ -8,6 +8,9 @@
     "productId": {
       "$ref": "#/$defs/productId"
     },
+    "repo": {
+      "$ref": "#/$defs/repo"
+    },
     "version": {
       "$ref": "#/$defs/version"
     },
@@ -61,6 +64,11 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
     },
+    "repo": {
+      "description": "A GitHub repo as owner/name, as the catalog names it, so a reader reaches its code and releases (https://github.com/<repo>) without asking hubman again.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
     "version": {
       "description": "A version of a product as hubman records it: a release tag (vX.Y.Z, V-1), the commit a data checkout holds, or what a local build is stamped with (git describe). It is a string and never parsed by a reader, as the three differ.",
       "type": "string",
@@ -72,12 +80,9 @@
       "pattern": "^[a-z][a-z-]*$"
     },
     "installSource": {
-      "description": "Where an installed version came from: release, a release or tag hubman fetched; local, a checkout built with --local, which update leaves alone unless forced.",
+      "description": "Where an installed version came from, an open word (CT-RULE-1): a reader shows a word it does not know as it is. Known words: release, a release or tag hubman fetched; local, a checkout built with --local, which update leaves alone unless forced.",
       "type": "string",
-      "enum": [
-        "release",
-        "local"
-      ]
+      "pattern": "^[a-z][a-z-]*$"
     },
     "status": {
       "description": "A product's state on this machine, so a reader tells what it may install, update or reach. installed: hubman installed it and its files are there; missing: hubman recorded it but a placed file is gone; unmanaged: a command of it is on disk that hubman did not place (found says where); not-installed: nothing of it is here; planned: listed, not installable yet; library: listed, imported by other products, never installed. An open word (CT-RULE-1).",
@@ -299,9 +304,13 @@
           ]
         },
         "subject": {
-          "description": "What was checked: platform, PATH, ssh key, github: ssh, or a product's id, so a reader groups findings by it.",
+          "description": "What was checked: platform, PATH, ssh key, github: ssh, or a product's id, for people; a program groups findings by product instead.",
           "type": "string",
           "minLength": 1
+        },
+        "product": {
+          "description": "The product the finding is about, when it is about one, so a reader groups findings by product without parsing subject; left out for findings about the machine or GitHub.",
+          "$ref": "#/$defs/productId"
         },
         "message": {
           "description": "What was found, in plain words for a person.",
@@ -362,6 +371,13 @@
         "problem": {
           "description": "Why the product was skipped, refused or failed (problem/v1), so a reader decides by its type and reason; left out otherwise.",
           "$ref": "../../problem/v1/problem.schema.json"
+        },
+        "warnings": {
+          "description": "What went wrong but did not stop the change, one Problem each (problem/v1): a post_install hook that failed, a copy hubman did not place that it adopted, a previous version it could not remove; left out when none.",
+          "type": "array",
+          "items": {
+            "$ref": "../../problem/v1/problem.schema.json"
+          }
         }
       },
       "additionalProperties": false
@@ -375,9 +391,7 @@
       ],
       "properties": {
         "repo": {
-          "description": "The repo as owner/name, as the catalog names it.",
-          "type": "string",
-          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          "$ref": "#/$defs/repo"
         },
         "ok": {
           "description": "Whether the token can read it, so a person sees which installs will fail before running them.",

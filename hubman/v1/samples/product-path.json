@@ -8,7 +8,7 @@
     "contract": "v1"
   },
   "data": {
-    "id": "constitution",
+    "product": "constitution",
     "path": "/home/user/.local/share/elderlygate/constitution",
     "version": "4c2a9e1d7b30"
   },

@@ -50,12 +50,9 @@
           "additionalProperties": {
             "description": "One group.",
             "type": "object",
-            "required": [
-              "description"
-            ],
             "properties": {
               "description": {
-                "description": "What the group holds, in a line, as a list shows it.",
+                "description": "What the group holds, in a line, as a list shows it; left out when the catalog says nothing of it.",
                 "type": "string",
                 "minLength": 1
               }
@@ -156,8 +153,7 @@
         },
         "repo": {
           "description": "Its GitHub repo as owner/name; every kind but a planned product's needs it.",
-          "type": "string",
-          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          "$ref": "defs.schema.json#/$defs/repo"
         },
         "binary": {
           "description": "github-release, go-source: the command it places, a plain file name; left out for the product's name.",

@@ -32,7 +32,7 @@ forms:
   - new: elderlygate/hubman/app/v1
     app: hubman
     kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ReleaseList, TokenShow, Doctor]
-    note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; answer kinds not listed here (config list, location list, confirm list) are in the envelope only for now"
+    note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; answer kinds not listed here (config list and set, location list, confirm list) are in the envelope only for now"
   - new: elderlygate/hubman/catalog/v1
     app: hubman
     kinds: [Catalog]
@@ -40,11 +40,7 @@ forms:
   - new: elderlygate/hubman/installed/v1
     app: hubman
     kinds: [Installed]
-    note: "hubman's installed.json as a Resource (hubman/v1 installed.schema.json): what it installed and every path it placed; two hubman versions read it at once, so a product's record and every shape under it stay open. The bare installed.json before it carried version: 1 and no apiVersion"
-  - new: elderlygate/hubman/config/v1
-    app: hubman
-    kinds: [Config]
-    note: "hubman's config.yaml as a Resource (hubman/v1 config.schema.json): the settings nw-hubman config set changes; its spec stays open, as old and new hubman read one file and it holds hand-written keys and mankit's commands: block. The bare config.yaml before it held the keys at the top, with no apiVersion"
+    note: "hubman's installed.json as a Resource (hubman/v1 installed.schema.json): what it installed and every path it placed; two hubman versions read it at once, so its spec, each product's record and every shape under it stay open; it carries version: 2, which hubman v1.x refuses. The bare installed.json before it carried version: 1 and no apiVersion"
   - new: elderlygate/licenser/app/v1
     app: licenser
     kinds: [KeyList, LicenseCreate]
