@@ -273,7 +273,7 @@ const (
 
 // UpgradeDesigner is the step from designer/app/v1 to v2: the envelope step, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours and rules v1 never had, given empty.
 // A v1 Version answer has no v2 kind: every app's version answer is contracts version/v1.
-// An answer that names a resource, by its id or its file's path, is refused rather than guessed: design/v3 gives every resource a new id when its design is upgraded (ADR-ID-3), which a v1 answer cannot know. Only the kinds in namesNoResource, and an answer whose data is empty, are taken.
+// An answer that names a resource, by its id or its file's path, is refused rather than guessed: design/v3 gives every resource a new id when its design is upgraded (ADR-ID-3), which a v1 answer cannot know. Only the kinds in namesNoResource, and an answer whose data is empty, are taken; a DesignList whose design.yml has a focus names resources too.
 func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	var head struct {
 		APIVersion string `json:"apiVersion"`
@@ -297,7 +297,7 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	if err := json.Unmarshal(v1, &body); err != nil {
 		return nil, err
 	}
-	if !namesNoResource[head.Kind] && !emptyData(body.Data) {
+	if (!namesNoResource[head.Kind] && !emptyData(body.Data)) || (head.Kind == "DesignList" && focusesSomething(body.Data)) {
 		return nil, fmt.Errorf("a designer/app/v1 %s names resources by the ids they had before design/v3, whose new ids only the design's upgrade gives (ADR-ID-3)", head.Kind)
 	}
 	enveloped, err := UpgradeEnvelope(v1)
@@ -311,11 +311,8 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	doc["apiVersion"] = designerV2
 	doc["source"].(map[string]any)["contract"] = "v2"
 	doc["data"] = swapForm(doc["data"], designFormV2, designFormV3)
-	switch head.Kind {
-	case "Config":
+	if head.Kind == "Config" {
 		upConfig(doc["data"].(map[string]any))
-	case "Board":
-		upBoard(doc["data"].(map[string]any))
 	}
 	return encodeChecked(doc, DesignerSchema("v2", head.Kind))
 }
@@ -328,13 +325,6 @@ func upConfig(data map[string]any) {
 	data["styles"] = map[string]any{}
 	data["colors"] = map[string]any{}
 	data["rules"] = []any{}
-}
-
-// upBoard gives what a v1 Board never said (each thing's style, the colours, the groups' members) as empty, never guessed.
-func upBoard(data map[string]any) {
-	data["styles"] = map[string]any{}
-	data["colors"] = map[string]any{}
-	data["groupMembers"] = map[string]any{}
 }
 
 // statusesOf is each status of the list the property at state.status names, in lower case and once, with what it means; empty when the definitions name none.
@@ -387,6 +377,26 @@ func statusesOf(definitions any) []any {
 var namesNoResource = map[string]bool{
 	"DesignList": true, "ProjectList": true, "Config": true, "ConfigConfirm": true, "ConfigPath": true, "ConfigPaths": true,
 	"FeatureList": true, "AgentInstructionsShow": true, "Views": true, "Revision": true, "Help": true,
+}
+
+// focusesSomething is whether a DesignList names a design whose design.yml focuses on resources, by the ids they had before design/v3.
+func focusesSomething(data json.RawMessage) bool {
+	var list []struct {
+		Design struct {
+			Spec struct {
+				Focus json.RawMessage `json:"focus"`
+			} `json:"spec"`
+		} `json:"design"`
+	}
+	if json.Unmarshal(data, &list) != nil {
+		return false
+	}
+	for _, d := range list {
+		if len(d.Design.Spec.Focus) > 0 && !emptyData(d.Design.Spec.Focus) {
+			return true
+		}
+	}
+	return false
 }
 
 // emptyData is whether an answer's data says nothing, as an answer that only carries errors, so it names no resource.
