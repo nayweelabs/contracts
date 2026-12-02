@@ -7,16 +7,7 @@
     "version": "6.10.0",
     "contract": "v1"
   },
-  "data": [
-    {
-      "event": "created",
-      "file": ".designer/releases/block/CMP-NEW.yml",
-      "kind": "Block",
-      "id": "CMP-NEW",
-      "before": null,
-      "after": "8888888888888888888888888888888888888888888888888888888888888888"
-    }
-  ],
+  "data": [],
   "errors": [
     {
       "apiVersion": "elderlygate/contracts/error/v1",

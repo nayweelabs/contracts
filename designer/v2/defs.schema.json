@@ -176,7 +176,7 @@
           "additionalProperties": false
         },
         "spec": {
-          "description": "What the resource says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4). Every field that points at another resource holds its id (ADR-ID-2), and this contract checks each: a Link's from and to, place.group, a Flow's blocks, a Suite's requests and design.yml's focus.",
+          "description": "What the resource says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4). Every field that points at another resource holds its id (ADR-ID-2), and this contract checks each; this is the one list of them: a Link's from and to; place.group; a Flow step's at, each emission leg's at, and the keys of its before, throughout, components and findings; a Suite step's request; design.yml's focus.items; and, in their own shapes, a rule's given.group (ruleGiven) and layout.yml's keys (layout-file.schema.json).",
           "type": "object"
         }
       },
@@ -276,7 +276,8 @@
                       "description": "The id of the Group the resource sits in.",
                       "$ref": "#/$defs/resourceId"
                     }
-                  }
+                  },
+                  "description": "Where the resource sits: its group, role, release, views and start; written by the design's user, so only group is checked here."
                 }
               }
             }
@@ -1345,33 +1346,43 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "A resource's file names its resource by id and name (ADR-ID-1); design.yml, definitions.yml and layout.yml keep the design's id and have no name.",
           "if": {
+            "required": [
+              "kind"
+            ],
             "properties": {
-              "event": {
-                "const": "created"
+              "kind": {
+                "enum": [
+                  "Design",
+                  "Definitions",
+                  "Layout"
+                ]
               }
             }
           },
           "then": {
-            "properties": {
-              "before": {
-                "type": "null"
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "event": {
-                "const": "deleted"
-              }
+            "not": {
+              "required": [
+                "name"
+              ]
             }
           },
-          "then": {
-            "properties": {
-              "after": {
-                "type": "null"
+          "else": {
+            "if": {
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/resourceId"
+                }
               }
             }
           }
@@ -2604,7 +2615,7 @@
                 "$ref": "#/$defs/resourceName"
               },
               "kind": {
-                "description": "Its kind, Block or Group, so a reader draws it as one.",
+                "description": "Its kind, Block or Group, so a reader draws it as one; its id alone names it (ADR-ID-1).",
                 "type": "string"
               },
               "title": {
