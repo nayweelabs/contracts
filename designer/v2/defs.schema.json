@@ -97,6 +97,9 @@
     },
     "defaultViews": {
       "$ref": "#/$defs/defaultViews"
+    },
+    "focus": {
+      "$ref": "#/$defs/focus"
     }
   },
   "additionalProperties": false,
@@ -2564,6 +2567,71 @@
         "line-style",
         "line-width",
         "fade"
+      ],
+      "additionalProperties": false
+    },
+    "focus": {
+      "description": "What the design is focused on now, the blocks and groups marked with a star.",
+      "type": "object",
+      "properties": {
+        "items": {
+          "description": "The focused items, in order.",
+          "type": "array",
+          "items": {
+            "description": "One focused block or group.",
+            "type": "object",
+            "properties": {
+              "order": {
+                "description": "Its place in the focus, counted from 1, as the board numbers the stars.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "id": {
+                "description": "Its id, so a reader marks the right box.",
+                "$ref": "#/$defs/resourceId"
+              },
+              "name": {
+                "description": "Its name, so a reader lists the focus without the documents.",
+                "$ref": "#/$defs/resourceName"
+              },
+              "kind": {
+                "description": "Its kind, Block or Group, so a reader draws it as one.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title, else its name, so a reader can list the focus without the documents.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "order",
+              "id",
+              "name",
+              "kind",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "note": {
+          "description": "Why the design is focused so, in the user's words; absent when nothing is said.",
+          "type": "string"
+        },
+        "since": {
+          "description": "Since when, as the user wrote it; absent when nothing is said.",
+          "type": "string"
+        },
+        "problems": {
+          "description": "Every focus entry that names nothing the design holds, so a reader shows the stale entry instead of dropping it.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/problem"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "problems"
       ],
       "additionalProperties": false
     }
