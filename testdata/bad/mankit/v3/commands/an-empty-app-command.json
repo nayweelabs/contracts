@@ -1,0 +1,15 @@
+{
+  "apiVersion": "elderlygate/example/app/v3",
+  "kind": "CommandList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "command": "",
+    "commands": []
+  },
+  "errors": []
+}
