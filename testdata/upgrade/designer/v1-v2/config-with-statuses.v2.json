@@ -403,7 +403,8 @@
       "components": {
         "state": "invisible"
       }
-    }
+    },
+    "kinds": {}
   },
   "errors": [],
   "kind": "Config",
