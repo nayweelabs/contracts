@@ -43,7 +43,7 @@
               }
             },
             "id": {
-              "description": "The resource's id, unique in the design (ADR-ID-1).",
+              "description": "The resource's id, unique in the design, so the id alone names it (ADR-ID-1).",
               "$ref": "defs.schema.json#/$defs/resourceId"
             },
             "name": {

@@ -47,7 +47,7 @@
               "const": "Block"
             },
             "id": {
-              "description": "The block's id, unique in the design (ADR-ID-1).",
+              "description": "The block's id, unique in the design, so the id alone names the block (ADR-ID-1).",
               "$ref": "defs.schema.json#/$defs/resourceId"
             },
             "name": {

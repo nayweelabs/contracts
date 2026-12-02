@@ -1,15 +1,6 @@
 {
   "apiVersion": "naywee/designer/app/v2",
-  "data": [
-    {
-      "after": "8888888888888888888888888888888888888888888888888888888888888888",
-      "before": null,
-      "event": "created",
-      "file": ".designer/releases/block/CMP-NEW.yml",
-      "id": "CMP-NEW",
-      "kind": "Block"
-    }
-  ],
+  "data": [],
   "errors": [
     {
       "apiVersion": "elderlygate/contracts/problem/v1",
