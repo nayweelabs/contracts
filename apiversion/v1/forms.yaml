@@ -17,11 +17,11 @@ forms:
     app: designer
     kinds: [Version, DesignList, BlockList, Block, ProjectList, Config, ConfigConfirm, ConfigPaths, RawFile, DesignContents, Views, Resource, Board, Revision, FeatureList, Changes, Apply, FocusSet, FocusClear, TidyLayout, TidyLines, ArrangeLayout, MigrateLayout, AgentInstructionsShow]
     note: Answers and events of designer, contract v1. Answer kinds not listed here are in the envelope only for now, with no schema of their own yet
-  - new: elderlygate/designer/app/v2
+  - new: naywee/designer/app/v2
     app: designer
-    kinds: [DesignList, BlockList, Block, ProjectList, Config, ConfigConfirm, ConfigPaths, RawFile, DesignContents, Views, Resource, Board, Revision, FeatureList, Changes, Apply, FocusSet, FocusClear, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow]
-    note: Answers and events of designer, contract v2, on envelope/v2 with Problems, for design/v3; the version answer is contracts version/v1
-  - new: elderlygate/designer/agent/v1
+    kinds: [DesignList, BlockList, Block, ProjectList, Config, ConfigConfirm, ConfigPaths, RawFile, DesignContents, Views, Resource, Board, Revision, Changes, Apply, FocusSet, FocusClear, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow]
+    note: "Answers and events of nw-designer, contract v2, on envelope/v2 with Problems, for naywee/designer/design/v3. Its version answer is contracts version/v1, its help answer mankit/v2's Help and its feature list mankit/v3's FeatureList"
+  - new: naywee/designer/agent/v1
     app: designer
     kinds: [AgentInstructions]
     note: The rules designer gives an AI agent, one document per level (built-in, machine, project), merged by rule id; its schema is designer/v2's agent-instructions

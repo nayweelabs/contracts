@@ -266,7 +266,7 @@ func LicenserSchema(version, kind string) string {
 
 const (
 	designerV1   = "elderlygate/designer/app/v1"
-	designerV2   = "elderlygate/designer/app/v2"
+	designerV2   = "naywee/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"
 	designFormV3 = "naywee/designer/design/v3"
 )
@@ -422,11 +422,19 @@ func swapForm(v any, from, to string) any {
 	return v
 }
 
-// DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's of the same version, as designer/app/v1 and v2 are on the envelopes of mankit/v1 and v2.
+// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2 on envelope/v2 with mankit/v3's answers and mankit/v2's where v3 has none.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v3", "v2"}}
+
+// DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's, of the newest mankit version the designer version takes it from.
 func DesignerSchema(version, kind string) string {
 	own := "designer/" + version + "/" + schemaFile(kind)
-	if !inFS(own) && mankitAnswer(kind) {
-		return MankitSchema(version, kind)
+	if inFS(own) {
+		return own
+	}
+	for _, m := range mankitOf[version] {
+		if inFS(MankitSchema(m, kind)) {
+			return MankitSchema(m, kind)
+		}
 	}
 	return own
 }
