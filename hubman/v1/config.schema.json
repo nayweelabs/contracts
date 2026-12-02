@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v1/config.schema.json",
+  "title": "config",
+  "description": "hubman's config.yaml in the form config/v1: a Resource (ADR-S15) holding the settings a person changes with nw-hubman config set, each left out while it is at its default (nw-hubman config list shows the defaults). It sits in hubman's config folder (nw-hubman location list); a set keeps every other key and the comments. The bare config.yaml before it held the keys at the top, with no apiVersion; hubman's format command moves them under spec.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v1/forms.yaml).",
+      "const": "elderlygate/hubman/config/v1"
+    },
+    "kind": {
+      "description": "Always Config, the kind of this file.",
+      "const": "Config"
+    },
+    "metadata": {
+      "description": "What names the file.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "Always hubman, the product whose settings these are, so another app's config is never read as hubman's.",
+          "const": "hubman"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "The settings that are set; a key left out is at its default.",
+      "type": "object",
+      "properties": {
+        "theme": {
+          "description": "The dashboard's colours, read by mankit's theme (--theme wins): default, nord, gruvbox, solarized, high-contrast or mono, as mankit names its themes. Default: default.",
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*$"
+        },
+        "background": {
+          "description": "Which variant of the theme the dashboard draws: auto follows the terminal. Default: auto.",
+          "type": "string",
+          "enum": [
+            "auto",
+            "dark",
+            "light"
+          ]
+        },
+        "prefix": {
+          "description": "The install root: commands go to <prefix>/bin. --prefix remembers one here; $PREFIX applies while it is unset. Default: ~/.local.",
+          "type": "string",
+          "minLength": 1
+        },
+        "check_updates": {
+          "description": "Whether hubman says after a command that new releases are out: daily looks once a day, never does not look. Default: daily.",
+          "type": "string",
+          "enum": [
+            "daily",
+            "never"
+          ]
+        },
+        "github": {
+          "description": "How hubman reaches GitHub: https downloads releases, with a token for private repos; ssh builds tags over the SSH key, with no token. Default: https.",
+          "type": "string",
+          "enum": [
+            "https",
+            "ssh"
+          ]
+        },
+        "ssh_key": {
+          "description": "The private key git and ssh offer GitHub, and no other, as written (a leading ~ is the home folder); hubman checks it is a key before saving it. Needed with github: ssh. No default.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

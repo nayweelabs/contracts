@@ -1,0 +1,40 @@
+{
+  "apiVersion": "elderlygate/hubman/app/v1",
+  "kind": "ReleaseList",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v1"
+  },
+  "data": {
+    "product": "hubman",
+    "installed": "v1.1.0",
+    "latest": "v1.2.0",
+    "dates": true,
+    "versions": [
+      {
+        "version": "v1.2.0",
+        "date": "2026-12-02T11:17:32Z",
+        "prerelease": false,
+        "installed": false,
+        "latest": true
+      },
+      {
+        "version": "v1.1.0",
+        "date": "2026-11-30T20:05:56Z",
+        "prerelease": false,
+        "installed": true,
+        "latest": false
+      },
+      {
+        "version": "v1.0.0",
+        "date": "2026-11-25T20:49:18Z",
+        "prerelease": false,
+        "installed": false,
+        "latest": false
+      }
+    ]
+  },
+  "errors": []
+}

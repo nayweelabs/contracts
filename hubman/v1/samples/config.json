@@ -1,0 +1,11 @@
+{
+  "apiVersion": "elderlygate/hubman/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "hubman"
+  },
+  "spec": {
+    "github": "ssh",
+    "ssh_key": "~/.ssh/id_ed25519"
+  }
+}

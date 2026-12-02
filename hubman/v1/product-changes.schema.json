@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v1/product-changes.schema.json",
+  "title": "product changes",
+  "description": "What `nw-hubman product install`, `product update`, `product uninstall` and `self-update` did, one row per product, so a reader sees each product's outcome, from and to which version, without reading progress lines. Any failed row makes the command exit 1, any refused one exit 3 (failed wins).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always elderlygate/hubman/app/v1: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "elderlygate/hubman/app/v1"
+        },
+        "kind": {
+          "description": "Always ProductChanges, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProductChanges"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The changes made, or that would be made.",
+          "type": "object",
+          "required": [
+            "products"
+          ],
+          "properties": {
+            "dry_run": {
+              "description": "Whether the command ran with --dry-run: then nothing changed and each row says what would have been done; left out when false.",
+              "type": "boolean"
+            },
+            "products": {
+              "description": "One row per product the command took, in the order it took them; products skipped by --all come last.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/change"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "apiVersion": "elderlygate/hubman/app/v1",
+  "kind": "ProductList",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v1"
+  },
+  "data": [
+    {
+      "name": "hubman",
+      "group": "hubman",
+      "kind": "github-release",
+      "description": "Installs, updates and removes these products",
+      "status": "installed",
+      "version": "v1.2.0",
+      "source": "release",
+      "available": "v1.2.0",
+      "placed": [
+        {
+          "role": "bin",
+          "path": "/home/user/.local/bin/nw-hubman",
+          "sha256": "0f3c2a9d8e7b6c5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a"
+        },
+        {
+          "role": "bin",
+          "path": "/home/user/.local/bin/hubman",
+          "sha256": "0f3c2a9d8e7b6c5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a"
+        }
+      ]
+    },
+    {
+      "name": "gitman",
+      "group": "x-man",
+      "kind": "github-release",
+      "description": "Git dashboard: status, staging, branches, log",
+      "status": "installed",
+      "version": "v2.0.0",
+      "source": "release",
+      "available": "v2.1.0",
+      "placed": [
+        {
+          "role": "bin",
+          "path": "/home/user/.local/bin/gitman",
+          "sha256": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809"
+        }
+      ]
+    },
+    {
+      "name": "dcman",
+      "group": "x-man",
+      "kind": "github-release",
+      "description": "Docker Compose dashboard: services, logs, restart",
+      "status": "unmanaged",
+      "found": "/home/user/.local/bin/dcman"
+    },
+    {
+      "name": "checkman",
+      "group": "x-man",
+      "kind": "github-release",
+      "description": "Checklist runner with templates",
+      "status": "not-installed"
+    },
+    {
+      "name": "mankit",
+      "group": "mankit",
+      "kind": "library",
+      "description": "Shared Go library: settings, help output, widgets, colours",
+      "status": "library"
+    },
+    {
+      "name": "fleet",
+      "group": "fleet",
+      "description": "Isolated development setups for every user (v2 in design)",
+      "status": "planned"
+    },
+    {
+      "name": "constitution",
+      "group": "infrastructure",
+      "kind": "data-checkout",
+      "description": "The org's shared rules, a live checkout of main",
+      "status": "installed",
+      "version": "4c2a9e1d7b30",
+      "source": "release",
+      "placed": [
+        {
+          "role": "clone",
+          "path": "/home/user/.local/share/elderlygate/constitution"
+        }
+      ],
+      "infrastructure": true
+    }
+  ],
+  "errors": []
+}

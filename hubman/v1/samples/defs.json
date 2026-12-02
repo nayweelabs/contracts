@@ -1,0 +1,72 @@
+{
+  "productId": "gitman",
+  "version": "v2.1.0",
+  "role": "bin",
+  "installSource": "release",
+  "status": "installed",
+  "placed": {
+    "role": "bin",
+    "path": "/home/user/.local/bin/gitman",
+    "sha256": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809"
+  },
+  "link": {
+    "path": "/home/user/.claude/skills/work-record",
+    "target": "/home/user/.local/share/elderlygate/work-records/.claude/skills/work-record"
+  },
+  "resource": {
+    "kind": "docker-image",
+    "ref": "ghcr.io/example/tool:v1.0.0"
+  },
+  "requirement": {
+    "tool": "docker",
+    "min": ">= 24",
+    "version_arg": [
+      "version",
+      "--format",
+      "{{.Client.Version}}"
+    ],
+    "hint": "install docker with the compose plugin"
+  },
+  "hook": {
+    "run": [
+      "{bin:gitman}",
+      "commands",
+      "init"
+    ]
+  },
+  "command": [
+    "nw-hubman",
+    "help"
+  ],
+  "release": {
+    "version": "v2.1.0",
+    "date": "2026-11-03T22:00:00Z",
+    "prerelease": false,
+    "installed": true,
+    "latest": true
+  },
+  "clause": {
+    "id": "C5",
+    "requirement": "release stamps the tag",
+    "result": "ok",
+    "reason": "gitman v2.1.0"
+  },
+  "finding": {
+    "level": "warn",
+    "subject": "gitman",
+    "message": "its command gitman is not placed",
+    "fix": "nw-hubman product update gitman"
+  },
+  "change": {
+    "product": "work-records",
+    "action": "removed",
+    "from": "4c2a9e1d7b30",
+    "kept": [
+      "/home/user/.local/share/elderlygate/work-records"
+    ]
+  },
+  "repoAccess": {
+    "repo": "nayweelabs/hubman",
+    "ok": true
+  }
+}

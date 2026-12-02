@@ -29,6 +29,22 @@ forms:
     app: control-room
     kinds: [Snapshot, EpicList, Epic, EpicDesign, OutlawList, WorkList, Activity, Usage, RecordReport, SettingList, Product, Card]
     note: Answers of control-room, contract v1, on envelope/v2. Snapshot, SettingList, OutlawList and WorkList have schemas; the other kinds are in the envelope only for now, with no schema of their own yet
+  - new: elderlygate/hubman/app/v1
+    app: hubman
+    kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ReleaseList, TokenShow, Doctor]
+    note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; answer kinds not listed here (config list, location list, confirm list) are in the envelope only for now"
+  - new: elderlygate/hubman/catalog/v1
+    app: hubman
+    kinds: [Catalog]
+    note: "hubman's catalog.yaml as a Resource (hubman/v1 catalog.schema.json): the groups and products it knows and how each is installed. The bare catalog.yaml before it carried version: 1 and no apiVersion"
+  - new: elderlygate/hubman/installed/v1
+    app: hubman
+    kinds: [Installed]
+    note: "hubman's installed.json as a Resource (hubman/v1 installed.schema.json): what it installed and every path it placed; two hubman versions read it at once, so a product's record stays open. The bare installed.json before it carried version: 1 and no apiVersion"
+  - new: elderlygate/hubman/config/v1
+    app: hubman
+    kinds: [Config]
+    note: "hubman's config.yaml as a Resource (hubman/v1 config.schema.json): the settings nw-hubman config set changes. The bare config.yaml before it held the keys at the top, with no apiVersion"
   - new: elderlygate/licenser/app/v1
     app: licenser
     kinds: [KeyList, LicenseCreate]
