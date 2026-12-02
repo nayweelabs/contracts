@@ -64,7 +64,13 @@
       "kind": "github-release",
       "repo": "nayweelabs/checkman",
       "description": "Checklist runner with templates",
-      "status": "not-installed"
+      "status": "not-installed",
+      "problem": {
+        "apiVersion": "elderlygate/contracts/problem/v1",
+        "kind": "Problem",
+        "type": "unread",
+        "detail": "the latest release of checkman could not be looked up: GitHub answered 403"
+      }
     },
     {
       "product": "mankit",

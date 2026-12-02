@@ -269,7 +269,9 @@ const (
 	hubmanV2 = "naywee/hubman/app/v2"
 )
 
-// UpgradeHubman is the step from hubman/app/v1 to v2 for every answer kind of v1: both are on envelope/v2 and v2 carries each v1 kind over unchanged, so the step is the app's own form and contract.
+// UpgradeHubman is the step from hubman/app/v1 to v2 for every answer kind of v1: both are on envelope/v2 and every field of a v1 answer means the same in v2, so the step is the app's own form and contract.
+// A v1 Error, the answer of a failed run, has no hubman/v1 schema, so it is checked against envelope/v2 and passed through the same way.
+// A v1 answer's errors stay where they are: v1 gives a problem it worked around (a latest release not looked up, a failed help command) in errors, and the step cannot tell which row or field it belongs to.
 // hubman's files keep their forms (naywee/hubman/catalog/v1, installed/v1), so a Catalog or Installed is not an answer and is refused, as is anything that is not a v1 answer.
 func UpgradeHubman(v1 []byte) ([]byte, error) {
 	var head struct {
@@ -282,7 +284,11 @@ func UpgradeHubman(v1 []byte) ([]byte, error) {
 	if head.APIVersion != hubmanV1 {
 		return nil, fmt.Errorf("not a hubman/app/v1 answer: apiVersion is %q", head.APIVersion)
 	}
-	if err := Validate(HubmanSchema("v1", head.Kind), v1); err != nil {
+	from := HubmanSchema("v1", head.Kind)
+	if head.Kind == "Error" {
+		from = "envelope/v2/envelope.schema.json"
+	}
+	if err := Validate(from, v1); err != nil {
 		return nil, fmt.Errorf("not a hubman/app/v1 %s: %w", head.Kind, err)
 	}
 	var doc map[string]any

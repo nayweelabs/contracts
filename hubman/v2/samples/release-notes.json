@@ -10,14 +10,20 @@
   "data": {
     "product": "gitman",
     "installed": "v2.0.0",
+    "pre": false,
     "from": "v2.0.0",
     "to": "v2.2.0",
+    "notes": true,
     "releases": [
       {
         "version": "v2.2.0",
+        "prerelease": false,
+        "installed": false,
+        "latest": true,
+        "name": "Branch list",
         "date": "2026-12-01T09:12:40Z",
         "url": "https://github.com/nayweelabs/gitman/releases/tag/v2.2.0",
-        "notes": "## Features\n\n- `gitman branch list` shows each branch's last commit.\n\n## Fixes\n\n- A worktree on a removed branch is listed once.\n",
+        "notes": "## Features\n\n- `gitman branch list` shows each branch's last commit.\n\n### Branch list\n\nOne row per branch.\n\n## Fixes\n\n- A worktree on a removed branch is listed once.\n",
         "headings": [
           "Features",
           "Fixes"
@@ -25,9 +31,17 @@
       },
       {
         "version": "v2.1.0",
+        "prerelease": false,
+        "installed": false,
+        "latest": false,
         "date": "2026-11-28T16:40:03Z",
         "url": "https://github.com/nayweelabs/gitman/releases/tag/v2.1.0",
-        "notes": "Commands answer -o json in gitman/v2.\n"
+        "problem": {
+          "apiVersion": "elderlygate/contracts/problem/v1",
+          "kind": "Problem",
+          "type": "unread",
+          "detail": "GitHub answered 502 for the release's notes; try again later"
+        }
       }
     ]
   },

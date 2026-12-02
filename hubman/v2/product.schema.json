@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/product.schema.json",
   "title": "product",
-  "description": "One product as `nw-hubman product show <product> -o json` gives it: its version, where its command is, and the help it prints, run with the command hubman placed (no shell, no terminal, stopped after 10 seconds). A help command that failed or timed out is a Problem in errors, with what it printed kept in output.",
+  "description": "One product as `nw-hubman product show <product> -o json` gives it: its version, where its command is, and the help it prints, run with the command hubman placed (no shell, no terminal, stopped after 10 seconds). A help command that failed or timed out is help_problem, with what it printed kept in output; errors is only for a run that failed, such as a product not in the catalog, and then data is not given (kind Error).",
   "allOf": [
     {
       "$ref": "../../envelope/v2/envelope.schema.json"
@@ -93,6 +93,10 @@
               "description": "Why its help was not run and what to do instead: planned, a library to import, infrastructure with nothing to run, or not installed and how to install it; left out when it ran.",
               "type": "string",
               "minLength": 1
+            },
+            "help_problem": {
+              "description": "Why its help command failed or timed out (problem/v1), so a reader shows what it printed in output and says why it is short; left out when it ran fine or was not run.",
+              "$ref": "../../problem/v1/problem.schema.json"
             }
           },
           "additionalProperties": false

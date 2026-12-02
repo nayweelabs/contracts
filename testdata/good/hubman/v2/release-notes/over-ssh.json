@@ -1,0 +1,27 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "ReleaseNotes",
+  "source": {
+    "name": "gitman",
+    "app": "hubman",
+    "version": "v2.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "product": "gitman",
+    "installed": "v2.0.0",
+    "pre": false,
+    "from": "v2.0.0",
+    "to": "v2.1.0",
+    "notes": false,
+    "releases": [
+      {
+        "version": "v2.1.0",
+        "prerelease": false,
+        "installed": false,
+        "latest": true
+      }
+    ]
+  },
+  "errors": []
+}

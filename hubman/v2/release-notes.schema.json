@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/release-notes.schema.json",
   "title": "release notes",
-  "description": "What changed in a product, release by release, as `nw-hubman release notes <product> [--from <version>] [--to <version>] -o json` gives it: each release's notes as GitHub's release holds them, newest first, so a person or agent reads what an update brings before running it. Pre-releases are in it only with --pre, as in release list. A release whose notes could not be read is a Problem in errors naming its version, and that release is left out of releases rather than given without notes; the other releases are still given.",
+  "description": "What changed in a product, release by release, as `nw-hubman release notes <product> [--from <version>] [--to <version>] [--pre] -o json` gives it: each release's notes as GitHub's release holds them, newest first, so a person or agent reads what an update brings before running it. Pre-releases are in it only with --pre, as in release list. A release whose notes could not be read stays in releases, without notes and with its problem. errors is only for a run that failed, and then data is not given (kind Error): a library or planned product, which has no releases, is refused; --from newer than --to is refused; a --from or --to that names no release of the product is not_found.",
   "allOf": [
     {
       "$ref": "../../envelope/v2/envelope.schema.json"
@@ -31,10 +31,12 @@
           }
         },
         "data": {
-          "description": "The product, the range of releases asked for, and each release's notes in it.",
+          "description": "The product, the range of releases asked for, and each release in it with its notes.",
           "type": "object",
           "required": [
             "product",
+            "pre",
+            "notes",
             "releases"
           ],
           "properties": {
@@ -45,24 +47,35 @@
               "description": "The version hubman installed, so a reader marks where the person is; left out when it is not installed.",
               "$ref": "defs.schema.json#/$defs/version"
             },
+            "pre": {
+              "description": "Whether the command ran with --pre, so a reader knows whether pre-releases were left out or there were none.",
+              "type": "boolean"
+            },
             "from": {
-              "description": "The release the range starts after: --from, else the installed version, whose own notes are not given, as the person already has it. Left out when neither was given, so the range starts at the product's first release.",
-              "$ref": "defs.schema.json#/$defs/version"
+              "description": "The release tag the range starts after; the range does not include it, so its own notes are not given, as the person already has it. It is --from, else the installed version. When the installed version is not a release tag (a checkout's commit or a local build), the range starts after the newest release tag at or below it, and from is that tag; when there is none, or nothing is installed and --from was not given, from is left out and the range starts at the product's first release.",
+              "type": "string",
+              "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
             },
             "to": {
-              "description": "The newest release in the range, whose notes are given: --to, else the latest stable release (with --pre, the newest release). Left out when the product has no releases yet.",
-              "$ref": "defs.schema.json#/$defs/version"
+              "description": "The release tag the range ends at; the range includes it, so its notes are given. It is --to, else the latest stable release (with --pre, the newest release). Left out when the product has no releases yet.",
+              "type": "string",
+              "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+            },
+            "notes": {
+              "description": "Whether notes can be read here at all: false over github: ssh, where hubman reaches no GitHub release, and then releases carries versions only, with no notes, name, date or url; so a reader says why notes are missing instead of showing none.",
+              "type": "boolean"
             },
             "releases": {
-              "description": "Every release in the range whose notes were read, newest first; empty when the range holds none, such as when the installed version is already the latest.",
+              "description": "Every release in the range, newest first; empty when the range holds none, such as when the installed version is already the latest.",
               "type": "array",
               "items": {
                 "description": "One release and its notes.",
                 "type": "object",
                 "required": [
                   "version",
-                  "url",
-                  "notes"
+                  "prerelease",
+                  "installed",
+                  "latest"
                 ],
                 "properties": {
                   "version": {
@@ -70,29 +83,50 @@
                     "type": "string",
                     "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
                   },
+                  "prerelease": {
+                    "description": "Whether it is a pre-release (vX.Y.Z-rc.N), which is never the latest and shows only with --pre.",
+                    "type": "boolean"
+                  },
+                  "installed": {
+                    "description": "Whether it is the version hubman installed, so a person sees where they are.",
+                    "type": "boolean"
+                  },
+                  "latest": {
+                    "description": "Whether it is the highest stable version, the one an update installs.",
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "description": "The release's title as GitHub's release gives it, for people; left out when the release has none or notes is false.",
+                    "type": "string",
+                    "minLength": 1
+                  },
                   "date": {
-                    "description": "When it was released, as GitHub's release says; left out when GitHub gave no date.",
+                    "description": "When it was released, as GitHub's release says; left out when GitHub gave no date or notes is false.",
                     "type": "string",
                     "format": "date-time"
                   },
                   "url": {
-                    "description": "The release's page on GitHub (https://github.com/<repo>/releases/tag/<version>), so a person opens the notes as GitHub shows them, with their links and assets.",
+                    "description": "The release's page on GitHub (https://github.com/<repo>/releases/tag/<version>), so a person opens the notes as GitHub shows them, with their links and assets; left out when notes is false.",
                     "type": "string",
                     "format": "uri",
                     "pattern": "^https://"
                   },
                   "notes": {
-                    "description": "The release's notes, markdown as GitHub gives them, unchanged, so a reader renders them as it likes; empty when the release has none.",
+                    "description": "The release's notes, markdown as GitHub gives them, whole and unchanged, never cut short, so a reader renders them as it likes; empty when the release has none. Left out when they could not be read (problem says why) or notes is false.",
                     "type": "string"
                   },
                   "headings": {
-                    "description": "The headings of the notes' sections, in order, without their # marks, as hubman folds the notes in a terminal, so a reader shows a release in short before its whole notes; left out when the notes have no headings.",
+                    "description": "The notes' headings at the shallowest level the notes use (## when they use ## and ###), in order, without their # marks, as hubman folds the notes in a terminal, so a reader shows a release in short before its whole notes; left out when the notes have no headings or were not read.",
                     "type": "array",
                     "items": {
                       "description": "One heading's text.",
                       "type": "string",
                       "minLength": 1
                     }
+                  },
+                  "problem": {
+                    "description": "Why this release's notes could not be read (problem/v1), so a reader shows the release and says why its notes are missing; left out when they were read.",
+                    "$ref": "../../problem/v1/problem.schema.json"
                   }
                 },
                 "additionalProperties": false

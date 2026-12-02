@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/product-migrate.schema.json",
   "title": "product migrate",
-  "description": "What `nw-hubman product migrate <app> <folder> -o json` did: the files of one app in one folder brought up one level, from one apiVersion form to the next, by the app's own format command (ADR-S16), as the upgrade column of apiversion/v1/forms.yaml names it. One run moves one level; a folder two levels behind takes two runs. A file the app could not migrate is failed, with its Problem, and the other files are still given; a run that could not start, such as an app that is not installed or has no format command, is a Problem in errors.",
+  "description": "What `nw-hubman product migrate <app> <folder> [--dry-run] -o json` did: the files of one app in one folder brought up one level, from one apiVersion form to the next, by the app's own migrate command (`<app> <thing> migrate [--dry-run]`, ADR-S16), as the upgrade column of apiversion/v1/forms.yaml names it. One run moves one level; a folder two levels behind takes two runs. When the app refuses the run, nothing is written (ADR-S16): written is false and each file says why. A run that could not start, such as an app that is not installed or has no migrate command, is a Problem in errors, and then data is not given (kind Error).",
   "allOf": [
     {
       "$ref": "../../envelope/v2/envelope.schema.json"
@@ -31,24 +31,39 @@
           }
         },
         "data": {
-          "description": "The app, the folder, the level moved, and what became of each file.",
+          "description": "The app, the folder, the command run, the level moved, and what became of each file.",
           "type": "object",
           "required": [
             "product",
+            "version",
             "folder",
+            "command",
             "to",
+            "written",
             "files"
           ],
           "properties": {
             "product": {
-              "description": "The app whose files were migrated, by its product ID, whose format command did the work.",
+              "description": "The app whose files were migrated, by its product ID, whose migrate command did the work.",
               "$ref": "defs.schema.json#/$defs/productId"
+            },
+            "version": {
+              "description": "The app's installed version, whose migrate command ran, so a reader knows which forms it writes.",
+              "$ref": "defs.schema.json#/$defs/version"
             },
             "folder": {
               "description": "The folder migrated, absolute, so a person knows which copy of the files changed.",
               "type": "string",
               "minLength": 1,
               "pattern": "^/"
+            },
+            "command": {
+              "description": "The app's migrate command hubman ran, as a list of words with no shell, the placed command's path first, so a person runs it again by hand.",
+              "$ref": "defs.schema.json#/$defs/command"
+            },
+            "dry_run": {
+              "description": "Whether the command ran with --dry-run: then nothing changed and each row says what would have been done; left out when false.",
+              "type": "boolean"
             },
             "from": {
               "description": "The form the run moved files from, the old form in the table's row; left out when that form is a bare file with no apiVersion, such as a bare config.yaml.",
@@ -58,8 +73,12 @@
               "description": "The form the run moved files to, one level up, the new form in the table's row.",
               "$ref": "defs.schema.json#/$defs/form"
             },
+            "written": {
+              "description": "Whether the run wrote anything: false when the app refused the whole run, so nothing was written (ADR-S16), and with dry_run; true otherwise.",
+              "type": "boolean"
+            },
             "files": {
-              "description": "Every file of the app's the run looked at, in the order the format command went through them; empty when the folder holds none.",
+              "description": "Every file of the app's the run looked at, in the order the app's migrate command went through them; empty when the folder holds none.",
               "type": "array",
               "items": {
                 "description": "One file and what the run did to it.",
@@ -94,25 +113,77 @@
                       ]
                     }
                   },
+                  "moved_to": {
+                    "description": "Where the file is now, as a path inside the folder, when the migration moved it, such as a Connection file moved to link/; left out when it stayed where it was.",
+                    "type": "string",
+                    "minLength": 1,
+                    "not": {
+                      "anyOf": [
+                        {
+                          "pattern": "^[/\\\\]"
+                        },
+                        {
+                          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+                        },
+                        {
+                          "pattern": "^~"
+                        },
+                        {
+                          "pattern": "^\\s"
+                        },
+                        {
+                          "pattern": "(^|[/\\\\])\\.\\.([/\\\\]|$)"
+                        }
+                      ]
+                    }
+                  },
                   "from": {
                     "description": "The form the file was in; left out when it was a bare file with no apiVersion.",
                     "$ref": "defs.schema.json#/$defs/form"
                   },
                   "to": {
-                    "description": "The form the file is in now: the run's to when migrated, its own from when unchanged, and when failed the form it was to reach, the file left as it was.",
+                    "description": "The form the file is in after the run: the run's to when migrated or moved, its own from when unchanged, and when refused or failed the form it was to reach, the file left as it was.",
                     "$ref": "defs.schema.json#/$defs/form"
                   },
                   "result": {
-                    "description": "What became of the file, an open word (CT-RULE-1): a reader shows a word it does not know as it is. Known words: migrated, rewritten in the new form; unchanged, already in it; failed, left as it was, and problem says why.",
+                    "description": "What became of the file, an open word (CT-RULE-1): a reader shows a word it does not know as it is. Known words: migrated, rewritten in the new form where it stands; unchanged, already in it; moved, rewritten and moved to moved_to; dropped, removed, as the new form has no place for it; refused, left as it was because the app refused the run, and problem says why; failed, left as it was, and problem says why. With dry_run, the result is what would have been done.",
                     "type": "string",
                     "pattern": "^[a-z][a-z-]*$"
                   },
                   "problem": {
-                    "description": "Why the file failed (problem/v1), so a reader decides by its type and reason; left out otherwise.",
+                    "description": "Why the file was refused or failed (problem/v1), so a reader decides by its type and reason; left out otherwise.",
                     "$ref": "../../problem/v1/problem.schema.json"
                   }
                 },
                 "additionalProperties": false
+              }
+            },
+            "answer": {
+              "description": "The app's own migrate answer, as its -o json gave it, word for word, so a reader that knows the app reads everything it said; the rest of its envelope, such as source, is kept as it is, as the shape is the app's, not hubman's. Its data meets that kind's schema where the app's contract has one. Left out when the app gave none that hubman could read.",
+              "type": "object",
+              "required": [
+                "apiVersion",
+                "kind",
+                "data",
+                "errors"
+              ],
+              "properties": {
+                "apiVersion": {
+                  "description": "The form of the app's answer, so a reader finds its schema.",
+                  "$ref": "defs.schema.json#/$defs/form"
+                },
+                "kind": {
+                  "description": "The kind of the app's answer, such as ProjectMigrate.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "data": {
+                  "description": "The app's answer's data, as that app answers it; open here, as each app's contract writes it."
+                },
+                "errors": {
+                  "description": "Why the app refused, as its own answer says it; empty when it did what was asked. Open here, as an app on envelope/v1 gives error/v1 and one on envelope/v2 Problems.",
+                  "type": "array"
+                }
               }
             }
           },

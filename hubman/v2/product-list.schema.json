@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/product-list.schema.json",
   "title": "product list",
-  "description": "Every product in hubman's catalog and how it stands on this machine, as `nw-hubman product list -o json` gives it: control-room reads it to show what is installed and what an update would bring. A latest release that could not be looked up is a Problem in errors, and the rows are still given.",
+  "description": "Every product in hubman's catalog and how it stands on this machine, as `nw-hubman product list -o json` gives it: control-room reads it to show what is installed and what an update would bring. A latest release that could not be looked up is that row's problem, and the rows are still given; errors is only for a run that failed, and then data is not given (kind Error).",
   "allOf": [
     {
       "$ref": "../../envelope/v2/envelope.schema.json"
@@ -92,6 +92,10 @@
               "infrastructure": {
                 "description": "Whether it is the org's own infrastructure (the constitution, work-records) rather than a product: installed and updated like one, listed apart; left out when false.",
                 "type": "boolean"
+              },
+              "problem": {
+                "description": "Why the latest release of this product could not be looked up (problem/v1), so a reader shows the row and says why available is missing; left out when it was looked up, or not asked for (--offline).",
+                "$ref": "../../problem/v1/problem.schema.json"
               }
             },
             "additionalProperties": false

@@ -38,8 +38,14 @@ func licenserSchema(version string) func(string) string {
 	return func(kind string) string { return contracts.LicenserSchema(version, kind) }
 }
 
+// hubmanSchema is the schema of a hubman answer kind; hubman/v1 has no Error schema, so a v1 Error meets the envelope.
 func hubmanSchema(version string) func(string) string {
-	return func(kind string) string { return contracts.HubmanSchema(version, kind) }
+	return func(kind string) string {
+		if version == "v1" && kind == "Error" {
+			return "envelope/v2/envelope.schema.json"
+		}
+		return contracts.HubmanSchema(version, kind)
+	}
 }
 
 // stepOf is the step of a file in testdata/upgrade/<dir>/<from>-<to>/, or a failure naming the folder with no step.

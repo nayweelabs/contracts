@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/token-show.schema.json",
   "title": "token show",
-  "description": "How hubman reaches GitHub, as `nw-hubman token show -o json` gives it: which token it uses and where that comes from, whose it is, what it reaches, and the SSH key when git or ssh needs one. It never holds a token, only a masked hint of it. A token GitHub refused, or a key whose fingerprint cannot be read, is a Problem in errors, with what was found still given.",
+  "description": "How hubman reaches GitHub, as `nw-hubman token show -o json` gives it: which token it uses and where that comes from, whose it is, what it reaches, and the SSH key when git or ssh needs one. It never holds a token, only a masked hint of it. A token GitHub refused, or a key whose fingerprint cannot be read, is a Problem in errors, with what was found still given. A repo the token cannot see is that row's problem in repos, and never in errors too.",
   "allOf": [
     {
       "$ref": "../../envelope/v2/envelope.schema.json"
