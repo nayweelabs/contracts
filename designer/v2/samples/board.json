@@ -717,6 +717,313 @@
       },
       "storage": "distributed"
     },
+    "resolved": {
+      "display": {
+        "groupsOpen": true,
+        "allFindings": false,
+        "findingRail": true,
+        "focus": false,
+        "follow": true,
+        "layout": "rows",
+        "hexagon": [
+          {
+            "label": "Core",
+            "roles": [
+              "handler"
+            ],
+            "arc": "full"
+          },
+          {
+            "label": "Ports",
+            "roles": [
+              "interface"
+            ],
+            "arc": "full"
+          },
+          {
+            "label": "Adapters",
+            "roles": [
+              "adapter"
+            ],
+            "arc": "full"
+          }
+        ],
+        "spacing": {
+          "members": 1,
+          "groups": 1,
+          "rings": 1,
+          "components": 2,
+          "tidy": 1
+        }
+      },
+      "canvas": {
+        "routing": "square",
+        "boxes": "diagram",
+        "releaseLanes": "rows"
+      },
+      "ui": {
+        "node": {
+          "default": {
+            "parts": [
+              "severityBar",
+              "severity",
+              "status",
+              "title",
+              "tags"
+            ]
+          },
+          "block": {
+            "parts": [
+              "severityBar",
+              "kindBadge",
+              "start",
+              "trace",
+              "severity",
+              "status",
+              "title",
+              "caption",
+              "group",
+              "code",
+              "findings"
+            ]
+          }
+        },
+        "inspector": {
+          "default": [
+            "values",
+            "tags",
+            "links",
+            "source"
+          ],
+          "block": [
+            "values",
+            "contract",
+            "tags",
+            "flows",
+            "code",
+            "links",
+            "source"
+          ]
+        }
+      }
+    },
+    "components": {
+      "ccd0c1a9a1fd118b6b43a1359a5a9f20": {
+        "id": "ccd0c1a9a1fd118b6b43a1359a5a9f20",
+        "name": "ADR-001",
+        "kind": "Adr",
+        "title": "The ledger is a file, not a database",
+        "status": "decided",
+        "tags": [],
+        "where": [
+          "test/fixtures/design/README.md#the-ledger"
+        ],
+        "body": "One locker bank writes a few hundred rows a day. A file that can be read\nwith `less` beats a database nobody has credentials for at 3am, and the\nappend-only rule is enforced by the filesystem rather than by a trigger\nsomebody can drop.\n",
+        "links": [],
+        "outside": false,
+        "writable": false
+      },
+      "81f66f907c1842e2885e39818b2c91f8": {
+        "id": "81f66f907c1842e2885e39818b2c91f8",
+        "name": "CMP-INTERIOR-COMMENT",
+        "kind": "Block",
+        "title": "A comment in the middle of the document",
+        "role": "handler",
+        "status": "open",
+        "tags": [],
+        "where": [],
+        "group": "92935535ab65450eca537189d86e8979",
+        "groupTitle": "The core",
+        "body": "",
+        "links": [],
+        "outside": false,
+        "writable": true,
+        "calls": {
+          "out": [],
+          "in": []
+        }
+      },
+      "f66a32b5234c46eb408ce45e62ab6d43": {
+        "id": "f66a32b5234c46eb408ce45e62ab6d43",
+        "name": "CMP-KIOSK",
+        "kind": "Block",
+        "title": "The kiosk",
+        "role": "adapter",
+        "status": "decided",
+        "tags": [
+          "edge",
+          "touched-by-a-person"
+        ],
+        "where": [
+          "test/fixtures/design/README.md#the-edge"
+        ],
+        "group": "fb69409b91401fe946337d62e762ce91",
+        "groupTitle": "The edge",
+        "implements": "kiosk/main.go",
+        "service": "locker.kiosk",
+        "body": "The only block a person touches. It knows a door number and a parcel\nbarcode, and nothing else — no addresses, no names, no ledger.\n\n🟢 That narrowness is the point: the kiosk is the block most likely to\nbe replaced, and the one with least to carry over when it is.\n",
+        "links": [
+          {
+            "id": "918878621d86ffa139d743ee248c5cb0",
+            "name": "CMP-KIOSK--calls--CMP-LOCKS",
+            "to": "44c9b2e1a64cccba976ea3dbdcece900",
+            "label": "calls"
+          },
+          {
+            "id": "24fc44e82d05d355b46959ce56da8ead",
+            "name": "CMP-KIOSK--related--CMP-LEDGER",
+            "to": "43da773104009297164d6c799af8c731",
+            "label": "related"
+          }
+        ],
+        "outside": false,
+        "writable": false,
+        "calls": {
+          "out": [
+            "44c9b2e1a64cccba976ea3dbdcece900"
+          ],
+          "in": []
+        }
+      },
+      "43da773104009297164d6c799af8c731": {
+        "id": "43da773104009297164d6c799af8c731",
+        "name": "CMP-LEDGER",
+        "kind": "Block",
+        "title": "The ledger",
+        "role": "handler",
+        "status": "decided",
+        "tags": [
+          "append-only"
+        ],
+        "where": [],
+        "group": "92935535ab65450eca537189d86e8979",
+        "groupTitle": "The core",
+        "implements": "internal/ledger/log.go#Log",
+        "service": "locker.ledger",
+        "body": "Append-only. A parcel that went in and never came out is a row that has no\npartner, and finding those is the whole reason the ledger exists rather\nthan a `parcels` table with a `collected` column.\n",
+        "links": [],
+        "outside": false,
+        "writable": true,
+        "calls": {
+          "out": [],
+          "in": [
+            "44c9b2e1a64cccba976ea3dbdcece900"
+          ]
+        }
+      },
+      "44c9b2e1a64cccba976ea3dbdcece900": {
+        "id": "44c9b2e1a64cccba976ea3dbdcece900",
+        "name": "CMP-LOCKS",
+        "kind": "Block",
+        "title": "The lock controller",
+        "role": "handler",
+        "status": "open",
+        "tags": [],
+        "where": [],
+        "group": "92935535ab65450eca537189d86e8979",
+        "groupTitle": "The core",
+        "implements": "internal/locks/controller.go#Controller",
+        "service": "locker.locks",
+        "body": "Opens one door at a time and refuses to open a second while the first is\nstill ajar.\n\nThe refusal is the interesting half. A door that will not open is a\ncomplaint somebody makes; a bank of doors all open at once is a story in\nthe local paper.\n",
+        "links": [
+          {
+            "id": "821bec057626f8e306a4bcbd7a4e277d",
+            "name": "CMP-LOCKS--calls--CMP-LEDGER",
+            "to": "43da773104009297164d6c799af8c731",
+            "label": "calls"
+          }
+        ],
+        "outside": false,
+        "writable": true,
+        "calls": {
+          "out": [
+            "43da773104009297164d6c799af8c731"
+          ],
+          "in": [
+            "f66a32b5234c46eb408ce45e62ab6d43"
+          ]
+        }
+      },
+      "a5cb2ee88ef577404d8d66e8ebb4f3c4": {
+        "id": "a5cb2ee88ef577404d8d66e8ebb4f3c4",
+        "name": "CTR-001",
+        "kind": "Contradiction",
+        "title": "*Doors are dumb* (the controller decides) vs *doors are smart* (each door holds its own timer)",
+        "severity": "blocker",
+        "status": "open",
+        "tags": [],
+        "where": [],
+        "body": "Two designs for the same hardware. Which one is true decides whether\n`CMP-LOCKS` is a service or a router.\n",
+        "links": [],
+        "outside": false,
+        "writable": false
+      },
+      "e695cc7ff8075666b54cce5ef96214ba": {
+        "id": "e695cc7ff8075666b54cce5ef96214ba",
+        "name": "OPN-001",
+        "kind": "Open",
+        "title": "Who owns a parcel nobody collects: the sender or the locker?",
+        "status": "open",
+        "tags": [
+          "custody"
+        ],
+        "where": [
+          "test/fixtures/design/README.md#custody"
+        ],
+        "body": "Blocks 🔵 `QST-001`, because the answer decides who the ledger is written\nfor.\n",
+        "links": [],
+        "outside": false,
+        "writable": false
+      },
+      "829463fce962c748facdaf5bd699881b": {
+        "id": "829463fce962c748facdaf5bd699881b",
+        "name": "QST-001",
+        "kind": "Question",
+        "title": "How long is a door held before the parcel is called abandoned?",
+        "status": "open",
+        "tags": [
+          "custody",
+          "policy"
+        ],
+        "where": [],
+        "body": "**Recommendation:** seven days, then the parcel moves to the depot and the\ndoor frees. Not a technical number — a contractual one — so it belongs in\n`design.yml`, not in `internal/locks`.\n",
+        "links": [],
+        "outside": false,
+        "writable": false
+      },
+      "c3487aed56b667157239816f21379180": {
+        "id": "c3487aed56b667157239816f21379180",
+        "name": "RSK-001",
+        "kind": "Risk",
+        "title": "**Open-on-failure** applied to the lock bank = \"every door open at 3am\"",
+        "severity": "critical",
+        "status": "open",
+        "tags": [
+          "safety"
+        ],
+        "where": [],
+        "body": "Fail-open is right for the display and wrong for the doors, and the two\nlive in one binary today.\n",
+        "links": [],
+        "outside": false,
+        "writable": false
+      },
+      "dab3c0f564a50388819b241f19fd52de": {
+        "id": "dab3c0f564a50388819b241f19fd52de",
+        "name": "SUG-001",
+        "kind": "Suggestion",
+        "title": "Write the ledger before the kiosk, not after",
+        "severity": "major",
+        "status": "open",
+        "tags": [
+          "sequencing"
+        ],
+        "where": [],
+        "body": "Everything else can be re-run from an append-only log. Nothing can be\nre-run from a kiosk.\n",
+        "links": [],
+        "outside": false,
+        "writable": false
+      }
+    },
     "layoutSha256": "63b06e46a6ff444ea921888236ab2026f6fb880f8610bf55ae0855bf26f0bb25",
     "defaultViews": [
       {
