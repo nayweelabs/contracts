@@ -1206,7 +1206,7 @@
       "type": "object",
       "properties": {
         "code": {
-          "description": "What is wrong, as a stable word a program decides by, never says; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: old_link_word: a line still goes by a word from before Link, so it is not drawn until nw-designer project migrate moves it; group_size_left: a Group file still holds a size, which only layout.yml holds now, and nw-designer project migrate takes it out; suite_step_unread: a suite step names no request, so the suite runs without it; expectation_unread: a suite step's expectation is not one the runner reads, so the step is checked without it; emission_unread: part of a step's emission cannot be read, so the step is kept without that part; request_field_unread: a request field cannot be read, so the request is kept without it; flow_field_unread: a flow's name or source, or a step's source, is not text, so the flow is kept without it; suite_field_unread: a suite's label or note is not text, or a step's capture or one of its entries cannot be read, so the suite is kept without it; old_layout_version: layout.yml is older than layout/v1 (no version key), which nw-designer does not read, so the board places nothing from it and names hubman product migrate designer <folder>, which brings it up; contents.broken says the same file. layout_form_old: layout.yml is in the form before layout/v2 (apiversion/v1/forms.yaml names it and its upgrade), or is empty or missing beside components, so boxes without a place are drawn at their group's place. undeclared_style: a rule or an element names a style nothing declares, so it is drawn without it; style_field_unread: a style says a property or a value the board does not draw, so the style is used without it; rule_field_unread: a rule writes a part or a condition that cannot be read, so the rule is used without it; undeclared_<thing>: a rule names a kind, group, view, status, label, severity or release the design does not have (such as undeclared_status), so that condition matches nothing; old_style_field: a design/v3 file still writes a look the way design/v2 did (a look, border-style or line-style list, a status mark, color, recede or badge, spec.board.links, an element's ui-design look, background, border, borderStyle, color or style); it is not read, and the problem says its new home, as nw-designer project migrate would have moved it. matches_nothing: a rule names only values the design has, yet nothing in it has them all, so the rule draws nothing (a rule switched off with then: {} is not one); undeclared_<thing> is for a value the design does not have at all.",
+          "description": "What is wrong, as a stable word a program decides by, never says; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: old_link_word: a line still goes by a word from before Link, so it is not drawn until nw-designer project migrate moves it; group_size_left: a Group file still holds a size, which only layout.yml holds now, and nw-designer project migrate takes it out; suite_step_unread: a suite step names no request, so the suite runs without it; expectation_unread: a suite step's expectation is not one the runner reads, so the step is checked without it; emission_unread: part of a step's emission cannot be read, so the step is kept without that part; request_field_unread: a request field cannot be read, so the request is kept without it; flow_field_unread: a flow's name or source, or a step's source, is not text, so the flow is kept without it; suite_field_unread: a suite's label or note is not text, or a step's capture or one of its entries cannot be read, so the suite is kept without it; old_layout_version: layout.yml is older than layout/v1 (no version key), which nw-designer does not read, so the board places nothing from it and names hubman product migrate designer <folder>, which brings it up; contents.broken says the same file. layout_form_old: layout.yml is in the form before layout/v2 (apiversion/v1/forms.yaml names it and its upgrade), or is empty or missing beside components, so boxes without a place are drawn at their group's place. undeclared_style: a rule or an element names a style nothing declares, so it is drawn without it; style_field_unread: a style says a property or a value the board does not draw, so the style is used without it; rule_field_unread: a rule writes a part or a condition that cannot be read, so the rule is used without it; undeclared_<thing>: a rule names a kind, group, role, view, status, label, severity or release the design does not have (such as undeclared_status), so that condition matches nothing; old_style_field: a design/v3 file still writes a look the way design/v2 did (a look, border-style or line-style list, a status mark, color, recede or badge, spec.board.links, an element's ui-design look, background, border, borderStyle, color or style); it is not read, and the problem says its new home, as nw-designer project migrate would have moved it. matches_nothing: a rule names only values the design has, yet nothing in it has them all, so the rule draws nothing (a rule switched off with then: {} is not one); undeclared_<thing> is for a value the design does not have at all. link_sides_unread: a Link's sides are not <from>-<to> with l, r, t or b at each end, so its line takes the sides the board works out; badge_unread: a Link's badge has no text, or is not a mapping, so the line is drawn without it; inspector_section_unknown: design.yml's board ui.inspector names a section the inspector does not draw, so the kind's inspector goes without it.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },
@@ -2696,7 +2696,7 @@
       "additionalProperties": false
     },
     "boardResolved": {
-      "description": "design.yml's spec.board with every default filled in by e-designer, so the page holds no default and draws a design that says nothing as one that says every default (card 68be). Looks are not here: styles, rules and colours are their one home (ADR-STYLE-1), the severity bar a built-in rule on severity, colouring by role a built-in rule on role.",
+      "description": "design.yml's spec.board with every default filled in by e-designer, so the page holds no default of its own and draws a design that says nothing as one that says every default. Looks are not here: styles, rules and colours are their one home (ADR-STYLE-1); the severity bar is a built-in rule on severity, which draws the style's mark, and colouring by role a built-in rule on role.",
       "type": "object",
       "properties": {
         "display": {
@@ -2868,12 +2868,11 @@
                 "type": "object",
                 "properties": {
                   "parts": {
-                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1).",
+                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1), and the bar down its edge is the mark the built-in severity rule draws, so neither is a part.",
                     "type": "array",
                     "items": {
                       "description": "One part.",
                       "enum": [
-                        "severityBar",
                         "kindBadge",
                         "start",
                         "trace",
@@ -2899,7 +2898,7 @@
               "description": "Each kind's inspector sections, by kind in lower case, in order.",
               "type": "object",
               "additionalProperties": {
-                "description": "The sections, in order; an unknown section is refused as a board problem.",
+                "description": "The sections, in order; a section the inspector does not draw is left out and said as the board problem inspector_section_unknown.",
                 "type": "array",
                 "items": {
                   "description": "One section.",
@@ -2937,7 +2936,7 @@
       "additionalProperties": false
     },
     "kindResolved": {
-      "description": "One kind as e-designer resolves it from the schema, presentation, property and vocabulary chain, so the inspector, completion, help and template read one answer and the page resolves no kind (card e662).",
+      "description": "One kind as e-designer resolves it from the schema, presentation, property and vocabulary chain, so the inspector, completion, help and the template read one answer and the page walks no chain of its own.",
       "type": "object",
       "properties": {
         "label": {
@@ -3063,7 +3062,7 @@
       "additionalProperties": false
     },
     "component": {
-      "description": "One component as e-designer reads it from its file, the one reader the checks, the board and the layout engine share, so the page reads no document (card de39). Looks are not here: the board's styles give them.",
+      "description": "One component as e-designer reads it from its file, the one reader the checks, the board and the layout engine share, so the page reads no document and no field is read two ways. Looks are not here: the board's styles give them.",
       "type": "object",
       "properties": {
         "id": {
@@ -3203,7 +3202,7 @@
                 "$ref": "#/$defs/resourceId"
               },
               "label": {
-                "description": "Its label, the one meaning it has (card 17df).",
+                "description": "Its label; a label has one meaning, so it either traverses or annotates and is read one way everywhere.",
                 "type": "string"
               },
               "sides": {
@@ -3249,7 +3248,7 @@
           "type": "boolean"
         },
         "calls": {
-          "description": "A block's calls, the Links whose label traverses (features.edges.traverses), each way, so the hexagon check, edges and the page read one call graph (card cfb7); absent for a component that is not a block.",
+          "description": "A block's calls, the Links whose label traverses (features.edges.traverses), each way, so the hexagon check, the edges check and the page read one call graph; absent for a component that is not a block.",
           "type": "object",
           "properties": {
             "out": {

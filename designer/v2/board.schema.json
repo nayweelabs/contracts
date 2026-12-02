@@ -43,7 +43,7 @@
               "$ref": "defs.schema.json#/$defs/boardResolved"
             },
             "components": {
-              "description": "Every component of the design as read, by id (defs component); when two files claim one id, the kind first in config readings.components wins and the other is a refused file.",
+              "description": "Every component of the design as read, by id (defs component); when two files claim one id, config readings.components says which wins, and the other is a refused file.",
               "type": "object",
               "propertyNames": {
                 "description": "A component's id.",
