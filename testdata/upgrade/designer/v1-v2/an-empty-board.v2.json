@@ -1,0 +1,186 @@
+{
+  "apiVersion": "elderlygate/designer/app/v2",
+  "data": {
+    "bindings": {},
+    "blockRoles": {},
+    "colors": {},
+    "contents": {
+      "board": {
+        "problems": [],
+        "section": {
+          "links": {
+            "calls": {
+              "color": "#7d8794",
+              "dashed": false
+            },
+            "related": {
+              "color": "#a1668a",
+              "dashed": true
+            }
+          }
+        }
+      },
+      "broken": [],
+      "focus": {
+        "items": [],
+        "problems": []
+      },
+      "kinds": {
+        "Definitions": [
+          {
+            "changedAt": 1794566861440,
+            "document": {
+              "apiVersion": "naywee/designer/design/v3",
+              "kind": "Definitions",
+              "metadata": {
+                "id": "definitions"
+              },
+              "spec": {
+                "properties": {
+                  "answered": {
+                    "label": "Answered",
+                    "type": "date"
+                  },
+                  "decided": {
+                    "label": "Decided",
+                    "type": "date"
+                  },
+                  "holdDays": {
+                    "hint": "days a door is held before the parcel moves to the depot",
+                    "label": "Hold",
+                    "type": "number"
+                  },
+                  "reviewed": {
+                    "label": "Reviewed",
+                    "type": "flag"
+                  },
+                  "slaLabel": {
+                    "hint": "hours, as the contract writes it",
+                    "label": "SLA",
+                    "type": "text"
+                  }
+                },
+                "vocabulary": {
+                  "door-state": [
+                    "free",
+                    "held",
+                    "ajar",
+                    "faulty"
+                  ]
+                }
+              }
+            },
+            "id": "definitions",
+            "kind": "Definitions",
+            "path": "definitions.yml"
+          }
+        ],
+        "Design": [
+          {
+            "changedAt": 1794566861444,
+            "document": {
+              "apiVersion": "naywee/designer/design/v3",
+              "kind": "Design",
+              "metadata": {
+                "id": "default",
+                "title": "A parcel locker"
+              },
+              "spec": {
+                "board": {
+                  "links": {
+                    "calls": {
+                      "color": "#7d8794",
+                      "dashed": false
+                    },
+                    "related": {
+                      "color": "#a1668a",
+                      "dashed": true
+                    }
+                  }
+                },
+                "description": "**A worked example, small enough to read in one sitting.**\n\nThree blocks, one flow, one saved request and one suite — a person\ndrops a parcel into a locker and the ledger learns about it.\n\nNothing here is a real system. What is real is the *shape*: every file in\nthis design is byte-for-byte what the emitter renders, which is what makes\nthe directory usable as a fixture as well as an example.\n",
+                "implementation": {
+                  "root": "."
+                }
+              }
+            },
+            "id": "default",
+            "kind": "Design",
+            "path": "design.yml"
+          }
+        ],
+        "Layout": [
+          {
+            "changedAt": 1794566861442,
+            "document": {
+              "version": 3,
+              "views": {}
+            },
+            "id": "",
+            "kind": "Layout",
+            "path": "layout.yml"
+          }
+        ]
+      },
+      "purpose": {
+        "label": "reference (not set)",
+        "purpose": "reference",
+        "set": false
+      },
+      "storage": "distributed"
+    },
+    "defaultViews": [
+      {
+        "name": "structure",
+        "question": "What are the parts, and what calls what?",
+        "title": "Building Blocks View"
+      },
+      {
+        "draws": [],
+        "name": "context",
+        "question": "What is the system, who uses it, and what does it talk to?",
+        "title": "Context View"
+      },
+      {
+        "draws": [
+          "Flow"
+        ],
+        "name": "runtime",
+        "question": "What happens, in order, when the system does its job?",
+        "title": "Runtime View"
+      },
+      {
+        "draws": [],
+        "name": "deployment",
+        "question": "What is installed where?",
+        "title": "Deployment View"
+      }
+    ],
+    "findings": {},
+    "flows": [],
+    "groupMembers": {},
+    "journeys": {},
+    "layoutPages": {
+      "context": "context",
+      "deployment": "deployment",
+      "runtime": "runtime",
+      "structure": "structure"
+    },
+    "layoutSha256": "63b06e46a6ff444ea921888236ab2026f6fb880f8610bf55ae0855bf26f0bb25",
+    "legs": {},
+    "openView": "structure",
+    "problems": [],
+    "refused": [],
+    "requests": [],
+    "styles": {},
+    "suites": []
+  },
+  "errors": [],
+  "kind": "Board",
+  "source": {
+    "app": "designer",
+    "contract": "v2",
+    "name": "default",
+    "version": "6.5.0"
+  }
+}

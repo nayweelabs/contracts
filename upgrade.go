@@ -268,11 +268,12 @@ const (
 	designerV1   = "elderlygate/designer/app/v1"
 	designerV2   = "elderlygate/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"
-	designFormV3 = "elderlygate/designer/design/v3"
+	designFormV3 = "naywee/designer/design/v3"
 )
 
 // UpgradeDesigner is the step from designer/app/v1 to v2: the envelope step, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours and rules v1 never had, given empty.
 // A v1 Version answer has no v2 kind: every app's version answer is contracts version/v1.
+// An answer holding a resource's file is refused rather than guessed: design/v3 gives every resource a new id when its design is upgraded (ADR-ID-3), which a v1 answer cannot know.
 func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	var head struct {
 		APIVersion string `json:"apiVersion"`
@@ -289,6 +290,13 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	}
 	if err := Validate(DesignerSchema("v1", head.Kind), v1); err != nil {
 		return nil, fmt.Errorf("not a designer/app/v1 %s: %w", head.Kind, err)
+	}
+	var whole any
+	if err := json.Unmarshal(v1, &whole); err != nil {
+		return nil, err
+	}
+	if holdsResource(whole) {
+		return nil, fmt.Errorf("a designer/app/v1 %s holds a resource's file, whose design/v3 id only the design's upgrade gives (ADR-ID-3)", head.Kind)
 	}
 	enveloped, err := UpgradeEnvelope(v1)
 	if err != nil {
@@ -371,6 +379,28 @@ func statusesOf(definitions any) []any {
 		out = append(out, s)
 	}
 	return out
+}
+
+// holdsResource is whether v holds a resource's file in the form design/v2: a document, with its metadata, of any kind but design.yml's and definitions.yml's, which keep their ids in design/v3.
+func holdsResource(v any) bool {
+	switch t := v.(type) {
+	case map[string]any:
+		if _, file := t["metadata"]; file && t["apiVersion"] == designFormV2 && t["kind"] != "Design" && t["kind"] != "Definitions" {
+			return true
+		}
+		for _, x := range t {
+			if holdsResource(x) {
+				return true
+			}
+		}
+	case []any:
+		for _, x := range t {
+			if holdsResource(x) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // swapForm changes every apiVersion in the data that names the design form from to the form to, as a design file inside an answer is written in its contract's form.
