@@ -2,51 +2,51 @@
   "apiVersion": "naywee/hubman/app/v2",
   "kind": "ProductMigrate",
   "source": {
-    "name": "kanban",
+    "name": "example-app",
     "app": "hubman",
     "version": "v2.0.0",
     "contract": "v2"
   },
   "data": {
-    "product": "kanban",
-    "version": "v2.1.0",
-    "folder": "/home/user/src/shop/.kanban",
+    "product": "example-app",
+    "version": "v1.4.0",
+    "folder": "/home/user/src/shop/.example-app",
     "command": [
-      "/home/user/.local/bin/nw-kanban",
-      "board",
+      "/home/user/.local/bin/example-app",
+      "notes",
       "migrate",
       "-o",
       "json"
     ],
-    "from": "app/kanban/v1",
-    "to": "elderlygate/kanban/board/v1",
+    "from": "naywee/example-app/notes/v1",
+    "to": "naywee/example-app/notes/v2",
     "written": false,
     "files": [
       {
-        "path": "cards/KBN-20261201-a1b2.yml",
-        "from": "app/kanban/v1",
-        "to": "elderlygate/kanban/board/v1",
+        "path": "notes/first.yml",
+        "from": "naywee/example-app/notes/v1",
+        "to": "naywee/example-app/notes/v2",
         "result": "refused",
         "problem": {
           "apiVersion": "elderlygate/contracts/problem/v1",
           "kind": "Problem",
           "type": "refused",
-          "detail": "another card is not YAML, so no card was written"
+          "detail": "another note is not YAML, so no note was written"
         }
       },
       {
-        "path": "cards/KBN-20261202-e5f6.yml",
-        "from": "app/kanban/v1",
-        "to": "elderlygate/kanban/board/v1",
+        "path": "notes/second.yml",
+        "from": "naywee/example-app/notes/v1",
+        "to": "naywee/example-app/notes/v2",
         "result": "refused",
         "problem": {
           "apiVersion": "elderlygate/contracts/problem/v1",
           "kind": "Problem",
           "type": "unread",
-          "detail": "the card is not YAML: a tab on line 4",
+          "detail": "the note is not YAML: a tab on line 4",
           "at": [
             {
-              "file": "cards/KBN-20261202-e5f6.yml",
+              "file": "notes/second.yml",
               "line": 4
             }
           ]
