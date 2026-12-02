@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/config-file-put.schema.json",
+  "title": "config file put",
+  "description": "The body of PUT /api/config, the HTTP door of <app> config apply (ADR-S04): the new config.yaml, whole, and the version it was read at. Only these two fields, so a misspelt one is refused, never left out. The answer is a ConfigFile (config-file.schema.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "text",
+    "version"
+  ],
+  "properties": {
+    "text": {
+      "description": "The whole new text of the file, which replaces it. A secret left as ConfigFile's hidden keeps the value the file holds; the text is checked before anything is asked or written, and a refusal names its line in at[].line.",
+      "type": "string"
+    },
+    "version": {
+      "description": "ConfigFile's version of the file this text was made from, empty when there was no file. The write is refused with reason changed when the file no longer has it, so a change made since it was read is never written over.",
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64})?$"
+    }
+  }
+}

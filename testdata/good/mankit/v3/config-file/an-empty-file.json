@@ -1,0 +1,17 @@
+{
+  "apiVersion": "elderlygate/example/app/v3",
+  "kind": "ConfigFile",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "path": "/home/ada/.config/example/config.yaml",
+    "text": "",
+    "version": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hidden": "<hidden>"
+  },
+  "errors": []
+}

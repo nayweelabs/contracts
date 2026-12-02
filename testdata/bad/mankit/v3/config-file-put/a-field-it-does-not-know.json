@@ -1,0 +1,5 @@
+{
+  "text": "theme: dracula\nconfirm:\n  delete: name\ntoken: <hidden> # the sync token\n",
+  "version": "sha256:3b5d5c3712955042212316173ccf37be800b2f4a5f0d7e2f1c8d2a3f9e6b1c40",
+  "path": "/home/ada/.config/example/config.yaml"
+}
