@@ -1,0 +1,7 @@
+{
+  "styles": {
+    "delete": "name",
+    "edit": "never",
+    "move": "default"
+  }
+}

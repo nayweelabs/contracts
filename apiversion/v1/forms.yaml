@@ -32,7 +32,7 @@ forms:
   - new: naywee/hubman/app/v1
     app: hubman
     kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ReleaseList, TokenShow, Doctor]
-    note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; answer kinds not listed here (config list and set, location list, confirm list) are in the envelope only for now"
+    note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; its config list and set, location list and confirm list answers are mankit's ConfigList, LocationList and ConfirmList (mankit/v3)"
   - new: naywee/hubman/catalog/v1
     app: hubman
     kinds: [Catalog]
@@ -80,7 +80,7 @@ forms:
   - new: elderlygate/mankit/license/v2
     app: mankit
     kinds: [License]
-    note: "A signed license file (mankit/v3 license-file, ADR-L1, L8, L10): nw-licenser writes it. A license/v1 file is never upgraded, as its signature covers its bytes; mankit still reads it for one release"
+    note: "A signed license file (mankit/v3 license-file, ADR-L1, L8, L10): nw-licenser writes it. A license/v1 file is never upgraded, as its signature covers its bytes; since mankit v5 it is refused, saying to ask for a new license file"
   - new: elderlygate/mankit/trial/v1
     app: mankit
     kinds: [TrialStarted]
