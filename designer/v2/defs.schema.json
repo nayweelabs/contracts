@@ -1232,7 +1232,7 @@
       "type": "object",
       "properties": {
         "code": {
-          "description": "Why the file is not taken, as a stable word a program decides by, never message; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: not_a_slug: the flow, request or suite's id, its file name, is not a slug, so nothing can name it; flow_refused: the file does not form a flow, and message names the field; request_refused: the file does not form a request, and message names the field; suite_refused: the file does not form a suite, and message names the field.",
+          "description": "Why the file is not taken, as a stable word a program decides by, never message; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: not_an_id: the flow, request or suite's id, its file name, is not an id (ADR-ID-1), so nothing can name it; flow_refused: the file does not form a flow, and message names the field; request_refused: the file does not form a request, and message names the field; suite_refused: the file does not form a suite, and message names the field.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },
@@ -1346,6 +1346,38 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "created"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "before": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "deleted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "after": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
           "description": "A resource's file names its resource by id and name (ADR-ID-1); design.yml, definitions.yml and layout.yml keep the design's id and have no name.",
           "if": {
             "required": [
@@ -1423,12 +1455,17 @@
         "id",
         "what",
         "from",
-        "to"
+        "to",
+        "name"
       ],
       "properties": {
         "id": {
           "description": "The box, group or line that moved, by its resource's id; a line by its Link's id.",
           "$ref": "#/$defs/resourceId"
+        },
+        "name": {
+          "description": "The name of the resource whose box, group or line moved, so a person reads which one.",
+          "$ref": "#/$defs/resourceName"
         },
         "what": {
           "description": "What changed: place (a box or group moved), size (it grew), bends (a line was routed anew) or badge (a line's label slid).",
@@ -1456,12 +1493,17 @@
       "required": [
         "id",
         "from",
-        "to"
+        "to",
+        "name"
       ],
       "properties": {
         "id": {
           "description": "The line, by its Link's id.",
           "$ref": "#/$defs/resourceId"
+        },
+        "name": {
+          "description": "The name of the Link whose line got other sides, so a person reads which one.",
+          "$ref": "#/$defs/resourceName"
         },
         "from": {
           "description": "The side of the box it leaves: l, r, t or b.",
@@ -1664,8 +1706,7 @@
       "type": "array",
       "items": {
         "description": "A flow's id.",
-        "type": "string",
-        "minLength": 1
+        "$ref": "#/$defs/resourceId"
       }
     },
     "touchedBy": {
@@ -1673,8 +1714,7 @@
       "type": "array",
       "items": {
         "description": "A flow's id.",
-        "type": "string",
-        "minLength": 1
+        "$ref": "#/$defs/resourceId"
       }
     },
     "defaultViews": {

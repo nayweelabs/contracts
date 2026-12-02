@@ -251,6 +251,7 @@
   },
   "layoutMove": {
     "id": "1684a71719b86a3f63ec6a9006ac0f27",
+    "name": "CMP-API",
     "what": "place",
     "from": {
       "x": 300,
@@ -263,6 +264,7 @@
   },
   "sideChange": {
     "id": "d95b85c68bbca1999bb26c11e0c97a54",
+    "name": "CMP-API--calls--CMP-DB",
     "from": "r",
     "to": "l"
   },
@@ -272,6 +274,7 @@
     "sides": [
       {
         "id": "d95b85c68bbca1999bb26c11e0c97a54",
+        "name": "CMP-API--calls--CMP-DB",
         "from": "r",
         "to": "l"
       }
@@ -279,6 +282,7 @@
     "moves": [
       {
         "id": "d95b85c68bbca1999bb26c11e0c97a54",
+        "name": "CMP-API--calls--CMP-DB",
         "what": "badge",
         "from": {
           "x": 410,
