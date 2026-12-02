@@ -50,8 +50,8 @@
                   "description": "The ids of resources in the design now whose text differs from their text at the ref, or that the ref does not hold, sorted; a resource removed since the ref is not named. Empty when none differs.",
                   "type": "array",
                   "items": {
-                    "type": "string",
-                    "minLength": 1
+                    "description": "A resource's id.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
                   },
                   "uniqueItems": true
                 }

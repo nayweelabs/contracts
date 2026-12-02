@@ -474,11 +474,14 @@
       "properties": {
         "id": {
           "description": "The flow's id, its file name, so the board and a run name the same flow.",
-          "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          "$ref": "#/$defs/resourceId"
         },
         "name": {
-          "description": "The flow's name for people; its id when the file gives none.",
+          "description": "The flow's name, shown and typed instead of its id.",
+          "$ref": "#/$defs/resourceName"
+        },
+        "title": {
+          "description": "The flow's title for people; its name when the file gives none.",
           "type": "string"
         },
         "source": {
@@ -522,6 +525,10 @@
             "additionalProperties": {
               "$ref": "#/$defs/scalar"
             }
+          },
+          "propertyNames": {
+            "description": "A block's id.",
+            "$ref": "#/$defs/resourceId"
           }
         },
         "example": {
@@ -559,6 +566,10 @@
                 "additionalProperties": false
               }
             ]
+          },
+          "propertyNames": {
+            "description": "A block's id.",
+            "$ref": "#/$defs/resourceId"
           }
         },
         "steps": {
@@ -574,9 +585,8 @@
                 "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
               },
               "at": {
-                "description": "The block the step happens at.",
-                "type": "string",
-                "minLength": 1
+                "description": "The id of the block the step happens at.",
+                "$ref": "#/$defs/resourceId"
               },
               "phase": {
                 "description": "Where the step sits in a request's life, one of the phases the design declares.",
@@ -603,6 +613,10 @@
                     "$ref": "#/$defs/scalar"
                   },
                   "minProperties": 1
+                },
+                "propertyNames": {
+                  "description": "A block's id.",
+                  "$ref": "#/$defs/resourceId"
                 }
               },
               "example": {
@@ -658,9 +672,8 @@
                         "type": "object",
                         "properties": {
                           "at": {
-                            "description": "The block the object arrives at on this leg.",
-                            "type": "string",
-                            "minLength": 1
+                            "description": "The id of the block the object arrives at on this leg.",
+                            "$ref": "#/$defs/resourceId"
                           },
                           "state": {
                             "description": "The object's own state once it arrives; absent when the flow does not say.",
@@ -725,6 +738,10 @@
                     "string",
                     "null"
                   ]
+                },
+                "propertyNames": {
+                  "description": "A finding's id.",
+                  "$ref": "#/$defs/resourceId"
                 }
               },
               "onFail": {
@@ -753,6 +770,7 @@
       "required": [
         "id",
         "name",
+        "title",
         "source",
         "entry",
         "request",
@@ -766,11 +784,14 @@
       "properties": {
         "id": {
           "description": "The request's id, its file name, so a suite and the tracer name the same request.",
-          "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          "$ref": "#/$defs/resourceId"
         },
-        "label": {
-          "description": "Its name for people; its id when the file gives none.",
+        "name": {
+          "description": "The request's name, shown and typed instead of its id.",
+          "$ref": "#/$defs/resourceName"
+        },
+        "title": {
+          "description": "Its title for people; its name when the file gives none.",
           "type": "string"
         },
         "note": {
@@ -849,7 +870,8 @@
       },
       "required": [
         "id",
-        "label",
+        "name",
+        "title",
         "type",
         "initial"
       ],
@@ -861,11 +883,14 @@
       "properties": {
         "id": {
           "description": "The suite's id, its file name.",
-          "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          "$ref": "#/$defs/resourceId"
         },
-        "label": {
-          "description": "Its name for people; its id when the file gives none.",
+        "name": {
+          "description": "The suite's name, shown and typed instead of its id.",
+          "$ref": "#/$defs/resourceName"
+        },
+        "title": {
+          "description": "Its title for people; its name when the file gives none.",
           "type": "string"
         },
         "note": {
@@ -882,8 +907,7 @@
             "properties": {
               "request": {
                 "description": "The id of the request it sends.",
-                "type": "string",
-                "minLength": 1
+                "$ref": "#/$defs/resourceId"
               },
               "capture": {
                 "description": "Values lifted out of the response for later steps, name to path.",
@@ -1003,7 +1027,8 @@
       },
       "required": [
         "id",
-        "label",
+        "name",
+        "title",
         "steps"
       ],
       "additionalProperties": false
@@ -1021,7 +1046,7 @@
             },
             "flow": {
               "description": "The id of the flow it enters.",
-              "type": "string"
+              "$ref": "#/$defs/resourceId"
             }
           },
           "required": [
@@ -1080,8 +1105,8 @@
               "description": "The ids of every flow that matches.",
               "type": "array",
               "items": {
-                "description": "One flow id.",
-                "type": "string"
+                "description": "A flow's id.",
+                "$ref": "#/$defs/resourceId"
               }
             },
             "method": {
@@ -1152,6 +1177,10 @@
                   "description": "One field of the block.",
                   "type": "string"
                 }
+              },
+              "propertyNames": {
+                "description": "A block's id.",
+                "$ref": "#/$defs/resourceId"
               }
             }
           },
@@ -1220,16 +1249,16 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "description": "One component's id.",
-            "type": "string"
+            "description": "A component's id.",
+            "$ref": "#/$defs/resourceId"
           }
         },
         "open": {
           "description": "The attached components whose status is not settled, by id in the same order; one with no status is open, since unstated is not settled.",
           "type": "array",
           "items": {
-            "description": "One component's id.",
-            "type": "string"
+            "description": "A component's id.",
+            "$ref": "#/$defs/resourceId"
           }
         }
       },
@@ -1271,6 +1300,10 @@
           "description": "The id of the resource the file holds, or the design's id for design.yml, definitions.yml and layout.yml; absent with kind.",
           "type": "string",
           "minLength": 1
+        },
+        "name": {
+          "description": "The name of the resource the file holds, so a person reads which one, and a create says the name it gave; absent for design.yml, definitions.yml and layout.yml, and with kind.",
+          "$ref": "#/$defs/resourceName"
         },
         "before": {
           "description": "The sha256 of the file before, 64 lower-case hex characters; null when it was not there.",
@@ -1371,9 +1404,8 @@
       ],
       "properties": {
         "id": {
-          "description": "The box, group or line that moved: a resource id, or a line's link id.",
-          "type": "string",
-          "minLength": 1
+          "description": "The box, group or line that moved, by its resource's id; a line by its Link's id.",
+          "$ref": "#/$defs/resourceId"
         },
         "what": {
           "description": "What changed: place (a box or group moved), size (it grew), bends (a line was routed anew) or badge (a line's label slid).",
@@ -1405,9 +1437,8 @@
       ],
       "properties": {
         "id": {
-          "description": "The line, by its link id.",
-          "type": "string",
-          "minLength": 1
+          "description": "The line, by its Link's id.",
+          "$ref": "#/$defs/resourceId"
         },
         "from": {
           "description": "The side of the box it leaves: l, r, t or b.",
@@ -1552,9 +1583,8 @@
           "type": "array",
           "uniqueItems": true,
           "items": {
-            "description": "One id, as the design writes it.",
-            "type": "string",
-            "minLength": 1
+            "description": "A resource's id.",
+            "$ref": "#/$defs/resourceId"
           }
         }
       },
@@ -1675,21 +1705,24 @@
         },
         "from": {
           "description": "The id the step before stands on (its at): where the request is when this step begins, so the board knows which end of the line the step leaves from.",
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/resourceId"
         },
         "to": {
           "description": "The id this step stands on (its at): where the request is when this step ends, the end of the line the step arrives at. The same as from when the step stays on one block; such a leg has link null unless the design holds a traversing Link from that block to itself.",
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/resourceId"
         },
         "link": {
           "description": "The id of the Link the leg rides: one whose label the definitions name in features.edges.traverses and whose own from and to are this leg's from and to, either way. Only a Link drawn directly between the two ids counts; one ending on a group or frame that holds either of them does not. When several count, one drawn from from to to wins over one drawn the other way, then the id first in byte order. Null when none counts, and the board draws the leg without a link.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "minLength": 1
+          "oneOf": [
+            {
+              "description": "The Link's id.",
+              "$ref": "#/$defs/resourceId"
+            },
+            {
+              "description": "No Link: the step stays on its block, or no Link joins the two.",
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [

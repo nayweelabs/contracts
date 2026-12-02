@@ -47,9 +47,12 @@
                     "pattern": "^[a-z][a-z0-9_]*$"
                   },
                   "block": {
-                    "description": "The block it is about, or the id no block carries.",
-                    "type": "string",
-                    "minLength": 1
+                    "description": "The id of the block it is about, or the id a flow writes into that no block carries.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  },
+                  "name": {
+                    "description": "The block's name; absent when no block carries the id.",
+                    "$ref": "defs.schema.json#/$defs/resourceName"
                   },
                   "title": {
                     "description": "The block's title; (no block) for unknown.",
@@ -109,8 +112,8 @@
               "description": "The ids of the flows read.",
               "type": "array",
               "items": {
-                "type": "string",
-                "minLength": 1
+                "description": "A flow's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
               }
             }
           },

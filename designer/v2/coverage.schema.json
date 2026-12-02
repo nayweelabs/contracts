@@ -43,15 +43,18 @@
                 "properties": {
                   "id": {
                     "description": "The block's id.",
-                    "type": "string",
-                    "minLength": 1
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  },
+                  "name": {
+                    "description": "The block's name, as the CLI shows it.",
+                    "$ref": "defs.schema.json#/$defs/resourceName"
                   },
                   "title": {
                     "description": "Its title.",
                     "type": "string"
                   },
                   "group": {
-                    "description": "The title of the group it sits in, else the group's id; absent outside any group.",
+                    "description": "The title of the group it sits in, else the group's name; absent outside any group.",
                     "type": "string",
                     "minLength": 1
                   },
@@ -80,6 +83,7 @@
                 },
                 "required": [
                   "id",
+                  "name",
                   "title",
                   "bucket",
                   "visitedBy",
@@ -133,8 +137,8 @@
               "description": "The ids of the flows read: every flow, or the one asked for.",
               "type": "array",
               "items": {
-                "type": "string",
-                "minLength": 1
+                "description": "A flow's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
               }
             }
           },

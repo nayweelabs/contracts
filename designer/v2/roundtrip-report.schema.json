@@ -43,8 +43,11 @@
                 "properties": {
                   "id": {
                     "description": "The flow's id.",
-                    "type": "string",
-                    "minLength": 1
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  },
+                  "name": {
+                    "description": "The flow's name, as the CLI shows it.",
+                    "$ref": "defs.schema.json#/$defs/resourceName"
                   },
                   "ok": {
                     "description": "It came back the same.",
@@ -63,6 +66,7 @@
                 },
                 "required": [
                   "id",
+                  "name",
                   "ok"
                 ],
                 "additionalProperties": false,

@@ -36,6 +36,7 @@
           "required": [
             "kind",
             "id",
+            "name",
             "path",
             "text",
             "document"
@@ -46,9 +47,12 @@
               "const": "Block"
             },
             "id": {
-              "description": "The block's id. An id is unique only within a kind, so kind and id together name the block.",
-              "type": "string",
-              "minLength": 1
+              "description": "The block's id, unique in the design (ADR-ID-1).",
+              "$ref": "defs.schema.json#/$defs/resourceId"
+            },
+            "name": {
+              "description": "The block's name, shown and typed instead of its id.",
+              "$ref": "defs.schema.json#/$defs/resourceName"
             },
             "path": {
               "description": "The file, relative to the design, so a reader can open it or point to it.",

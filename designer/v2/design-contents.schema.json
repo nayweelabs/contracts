@@ -49,8 +49,12 @@
                       "type": "string"
                     },
                     "id": {
-                      "description": "The document's id, empty for layout.yml, which has none, so a reader can find the document by kind and id.",
+                      "description": "The document's id: a resource's id, design.yml's the design's id, definitions.yml's the word definitions, and empty for layout.yml, so a reader can find the document by its id.",
                       "type": "string"
+                    },
+                    "name": {
+                      "description": "The resource's name, so a reader lists it without opening the document; absent for design.yml, definitions.yml and layout.yml.",
+                      "$ref": "defs.schema.json#/$defs/resourceName"
                     },
                     "path": {
                       "description": "The file it is in, relative to the design.",
@@ -170,20 +174,25 @@
                       },
                       "id": {
                         "description": "Its id, so a reader marks the right box.",
-                        "type": "string"
+                        "$ref": "defs.schema.json#/$defs/resourceId"
+                      },
+                      "name": {
+                        "description": "Its name, so a reader lists the focus without the documents.",
+                        "$ref": "defs.schema.json#/$defs/resourceName"
                       },
                       "kind": {
-                        "description": "Its kind, Block or Group, since an id is unique only within a kind.",
+                        "description": "Its kind, Block or Group, so a reader draws it as one.",
                         "type": "string"
                       },
                       "title": {
-                        "description": "Its title, empty when it has none, so a reader can list the focus without the documents.",
+                        "description": "Its title, else its name, so a reader can list the focus without the documents.",
                         "type": "string"
                       }
                     },
                     "required": [
                       "order",
                       "id",
+                      "name",
                       "kind",
                       "title"
                     ],

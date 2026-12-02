@@ -47,9 +47,8 @@
                     "pattern": "^[a-z][a-z0-9_]*$"
                   },
                   "flow": {
-                    "description": "The flow it was found in; absent when it is about the declaration.",
-                    "type": "string",
-                    "minLength": 1
+                    "description": "The id of the flow it was found in; absent when it is about the declaration.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
                   },
                   "step": {
                     "description": "The step that carries it, when one does.",
@@ -60,8 +59,8 @@
                     "description": "The blocks involved, so a board can light them.",
                     "type": "array",
                     "items": {
-                      "type": "string",
-                      "minLength": 1
+                      "description": "A block's id.",
+                      "$ref": "defs.schema.json#/$defs/resourceId"
                     }
                   },
                   "message": {
@@ -87,8 +86,8 @@
               "description": "The ids of the flows read.",
               "type": "array",
               "items": {
-                "type": "string",
-                "minLength": 1
+                "description": "A flow's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
               }
             }
           },

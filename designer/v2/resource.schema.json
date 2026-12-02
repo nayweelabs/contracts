@@ -43,9 +43,12 @@
               }
             },
             "id": {
-              "description": "The resource's id. An id is unique only within a kind, so kind and id together name it.",
-              "type": "string",
-              "minLength": 1
+              "description": "The resource's id, unique in the design (ADR-ID-1).",
+              "$ref": "defs.schema.json#/$defs/resourceId"
+            },
+            "name": {
+              "description": "The resource's name, shown and typed instead of its id.",
+              "$ref": "defs.schema.json#/$defs/resourceName"
             },
             "path": {
               "description": "The file, relative to the design, so a reader can open it or point to it.",
@@ -63,6 +66,7 @@
           "required": [
             "kind",
             "id",
+            "name",
             "path",
             "text",
             "document"
