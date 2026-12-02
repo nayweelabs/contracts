@@ -23,40 +23,13 @@
       }
     },
     "spec": {
-      "description": "mankit's keys (mankit/v3 app-config $defs.spec) and Designer's own: the features switched and the projects added on this machine.",
+      "description": "mankit's keys (mankit/v3 app-config $defs.spec) and Designer's own: the projects added on this machine.",
       "allOf": [
         {
           "$ref": "../../mankit/v3/app-config.schema.json#/$defs/spec"
         }
       ],
       "properties": {
-        "features": {
-          "description": "The features switched on this machine, each by its id as feature list shows it (mankit/v3 feature-list): a feature not named is as it starts.",
-          "type": "object",
-          "properties": {
-            "off": {
-              "description": "The features switched off here.",
-              "type": "array",
-              "items": {
-                "description": "A feature's id.",
-                "type": "string",
-                "minLength": 1
-              },
-              "uniqueItems": true
-            },
-            "on": {
-              "description": "The features that start off and were switched on here.",
-              "type": "array",
-              "items": {
-                "description": "A feature's id.",
-                "type": "string",
-                "minLength": 1
-              },
-              "uniqueItems": true
-            }
-          },
-          "additionalProperties": false
-        },
         "projects": {
           "description": "The projects added on this machine, in the order project list shows them; the board serves each.",
           "type": "array",

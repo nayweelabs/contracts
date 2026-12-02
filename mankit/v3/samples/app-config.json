@@ -22,6 +22,14 @@
     ],
     "token": "<an app key of example's own>",
     "queue.wait": "45s",
-    "queue.limit": "2m0s"
+    "queue.limit": "2m0s",
+    "features": {
+      "off": [
+        "export"
+      ],
+      "on": [
+        "telemetry"
+      ]
+    }
   }
 }

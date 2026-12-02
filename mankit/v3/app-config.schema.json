@@ -97,6 +97,33 @@
             "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
           },
           "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "features": {
+          "description": "The features switched on this machine, each by its id as feature list shows it (mankit/v3 feature-list): a feature not named is as it starts. mankit's features package keeps it for every app.",
+          "type": "object",
+          "properties": {
+            "off": {
+              "description": "The features switched off here.",
+              "type": "array",
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "on": {
+              "description": "The features that start off and were switched on here.",
+              "type": "array",
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
         }
       }
     },
