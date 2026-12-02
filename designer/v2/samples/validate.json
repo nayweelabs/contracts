@@ -1,0 +1,17 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Validate",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "files": 20,
+    "warnings": [
+      "design.yml: spec.purpose is missing, so the design counts as reference"
+    ]
+  },
+  "errors": []
+}

@@ -19,7 +19,7 @@ forms:
     note: Answers and events of designer, contract v1. Answer kinds not listed here are in the envelope only for now, with no schema of their own yet
   - new: naywee/designer/app/v2
     app: designer
-    kinds: [DesignList, BlockList, Block, ProjectList, Config, ConfigConfirm, ConfigPaths, RawFile, DesignContents, Views, Resource, Board, Revision, Changes, Apply, FocusSet, FocusClear, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow]
+    kinds: [DesignList, BlockList, ResourceList, Block, Resource, ProjectList, Config, ConfigConfirm, ConfigPath, ConfigPaths, RawFile, DesignContents, Views, Board, Revision, Meta, Changed, Changes, Apply, FocusSet, FocusClear, Focus, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow, Check, Coverage, ConformanceReport, ContractReport, EdgesReport, HexagonReport, RoundtripReport, Export, Template, Where, Validate, FormatCheck, Explain]
     note: "Answers and events of nw-designer, contract v2, on envelope/v2 with Problems, for naywee/designer/design/v3. Its version answer is contracts version/v1, its help answer mankit/v2's Help and its feature list mankit/v3's FeatureList. The step from app/v1 (contracts UpgradeDesigner) refuses an answer that names resources by their old ids, such as a non-empty Block, BlockList, Resource, Board or DesignContents: only the design's upgrade gives the new ids (ADR-ID-3)"
   - new: naywee/designer/agent/v1
     app: designer
