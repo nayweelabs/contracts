@@ -1,0 +1,19 @@
+{
+  "apiVersion": "naywee/hubman/app/v1",
+  "kind": "Error",
+  "source": {
+    "name": "fleet",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v1"
+  },
+  "data": null,
+  "errors": [
+    {
+      "apiVersion": "elderlygate/contracts/problem/v1",
+      "kind": "Problem",
+      "type": "refused",
+      "detail": "fleet is planned and has no releases yet"
+    }
+  ]
+}

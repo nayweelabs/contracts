@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/product-list.schema.json",
+  "title": "product list",
+  "description": "Every product in hubman's catalog and how it stands on this machine, as `nw-hubman product list -o json` gives it: control-room reads it to show what is installed and what an update would bring. A latest release that could not be looked up is that row's problem, and the rows are still given; errors is only for a run that failed, and then data is not given (kind Error).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "naywee/hubman/app/v2"
+        },
+        "kind": {
+          "description": "Always ProductList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProductList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "One row per catalog product, in catalog order, so a reader shows them grouped as the catalog groups them.",
+          "type": "array",
+          "items": {
+            "description": "One product and how it stands here.",
+            "type": "object",
+            "required": [
+              "product",
+              "group",
+              "status"
+            ],
+            "properties": {
+              "product": {
+                "$ref": "defs.schema.json#/$defs/productId"
+              },
+              "group": {
+                "description": "The catalog group it belongs to, so @<group> installs it with the others and a list shows it under its group.",
+                "$ref": "defs.schema.json#/$defs/productId"
+              },
+              "kind": {
+                "description": "Its kind in the catalog, which picks how hubman installs it (github-release, go-source, docker-checkout, data-checkout, docs-checkout, library); left out for a planned product, which has none yet.",
+                "type": "string",
+                "minLength": 1
+              },
+              "repo": {
+                "description": "Its GitHub repo as owner/name, so a reader reaches its code and releases; left out for a planned product, which has none yet.",
+                "$ref": "defs.schema.json#/$defs/repo"
+              },
+              "description": {
+                "description": "What it is, in a line, as the catalog says.",
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "$ref": "defs.schema.json#/$defs/status"
+              },
+              "version": {
+                "description": "The version hubman installed; left out unless status is installed or missing.",
+                "$ref": "defs.schema.json#/$defs/version"
+              },
+              "source": {
+                "$ref": "defs.schema.json#/$defs/installSource"
+              },
+              "available": {
+                "description": "The latest release, when it was looked up and found (not with --offline), so a reader sees an update waiting; left out otherwise.",
+                "$ref": "defs.schema.json#/$defs/version"
+              },
+              "placed": {
+                "description": "Every path hubman placed for it, so a reader reaches its command or checkout; left out when hubman placed nothing.",
+                "type": "array",
+                "items": {
+                  "$ref": "defs.schema.json#/$defs/placed"
+                }
+              },
+              "found": {
+                "description": "Where the copy hubman did not place is, when status is unmanaged, so a person sees what install would adopt; hubman never runs it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "infrastructure": {
+                "description": "Whether it is the org's own infrastructure (the constitution, work-records) rather than a product: installed and updated like one, listed apart; left out when false.",
+                "type": "boolean"
+              },
+              "problem": {
+                "description": "Why the latest release of this product could not be looked up (problem/v1), so a reader shows the row and says why available is missing; left out when it was looked up, or not asked for (--offline).",
+                "$ref": "../../problem/v1/problem.schema.json"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

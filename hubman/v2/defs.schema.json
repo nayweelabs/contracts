@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/defs.schema.json",
+  "title": "hubman shapes",
+  "description": "The shapes hubman's answers share: a product's id, a placed file, a release, a finding, an apiVersion form and the rest, each written once so every answer that holds one means the same by it (G-GIT-12). hubman's files (catalog.yaml, installed.json) keep hubman/v1's shapes, as their forms did not change. The document itself takes one of each, so its sample shows them.",
+  "type": "object",
+  "properties": {
+    "productId": {
+      "$ref": "#/$defs/productId"
+    },
+    "repo": {
+      "$ref": "#/$defs/repo"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "role": {
+      "$ref": "#/$defs/role"
+    },
+    "installSource": {
+      "$ref": "#/$defs/installSource"
+    },
+    "status": {
+      "$ref": "#/$defs/status"
+    },
+    "placed": {
+      "$ref": "#/$defs/placed"
+    },
+    "link": {
+      "$ref": "#/$defs/link"
+    },
+    "resource": {
+      "$ref": "#/$defs/resource"
+    },
+    "requirement": {
+      "$ref": "#/$defs/requirement"
+    },
+    "hook": {
+      "$ref": "#/$defs/hook"
+    },
+    "command": {
+      "$ref": "#/$defs/command"
+    },
+    "release": {
+      "$ref": "#/$defs/release"
+    },
+    "clause": {
+      "$ref": "#/$defs/clause"
+    },
+    "finding": {
+      "$ref": "#/$defs/finding"
+    },
+    "change": {
+      "$ref": "#/$defs/change"
+    },
+    "repoAccess": {
+      "$ref": "#/$defs/repoAccess"
+    },
+    "form": {
+      "$ref": "#/$defs/form"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "productId": {
+      "description": "A product's name in the catalog (catalog.yaml's key), lowercase letters, digits and -, as hubman's catalog accepts it; every command and file names a product by it.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "repo": {
+      "description": "A GitHub repo as owner/name, as the catalog names it, so a reader reaches its code and releases (https://github.com/<repo>) without asking hubman again.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "version": {
+      "description": "A version of a product as hubman records it: a release tag (vX.Y.Z, V-1), the commit a data checkout holds, or what a local build is stamped with (git describe). It is a string and never parsed by a reader, as the three differ.",
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "description": "What a placed file is for, so a reader knows where hubman put it and why: bin, a command on PATH; lib, anything else the product needs, in its product folder; data, a folder it runs from, like a checkout, in hubman's data folder; clone, a live clone in the product's own data folder, changed in place and never removed; desktop-app, an app bundle; service, a user service. An open word (CT-RULE-1): a reader shows a word it does not know as it is.",
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    },
+    "installSource": {
+      "description": "Where an installed version came from, an open word (CT-RULE-1): a reader shows a word it does not know as it is. Known words: release, a release or tag hubman fetched; local, a checkout built with --local, which update leaves alone unless forced.",
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    },
+    "status": {
+      "description": "A product's state on this machine, so a reader tells what it may install, update or reach. installed: hubman installed it and its files are there; missing: hubman recorded it but a placed file is gone; unmanaged: a command of it is on disk that hubman did not place (found says where); not-installed: nothing of it is here; planned: listed, not installable yet; library: listed, imported by other products, never installed. An open word (CT-RULE-1).",
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    },
+    "placed": {
+      "description": "One path hubman wrote when it installed a product, so uninstall removes exactly it and doctor checks it is still there.",
+      "type": "object",
+      "required": [
+        "role",
+        "path"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/role"
+        },
+        "path": {
+          "description": "The absolute path hubman wrote, so a reader reaches the file or folder without working it out.",
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "description": "The SHA-256 of a single placed binary, in hex, as hubman wrote it, so doctor tells a binary changed since; left out for folders.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "link": {
+      "description": "A symlink hubman made outside its own folders, such as a Claude Code skill, so uninstall removes only the links it made.",
+      "type": "object",
+      "required": [
+        "path",
+        "target"
+      ],
+      "properties": {
+        "path": {
+          "description": "Where the link is, an absolute path.",
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "description": "What the link points to, an absolute path inside what hubman placed, so a link that points elsewhere is not taken as hubman's.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "resource": {
+      "description": "Something an install made outside the file system, such as a docker image, so uninstall can remove it too.",
+      "type": "object",
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "properties": {
+        "kind": {
+          "description": "What it is, an open word naming the kind of thing, such as docker-image, so the product's kind knows how to remove it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "description": "Which one it is, as its kind names it (an image reference for docker-image).",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "requirement": {
+      "description": "A tool a product needs on PATH, so hubman checks it before an install and doctor checks it after.",
+      "type": "object",
+      "required": [
+        "tool"
+      ],
+      "properties": {
+        "tool": {
+          "description": "The command that must be on PATH.",
+          "type": "string",
+          "minLength": 1
+        },
+        "min": {
+          "description": "The lowest version that will do, written as >= <version>; left out when any version will.",
+          "type": "string",
+          "minLength": 1
+        },
+        "version_arg": {
+          "description": "The arguments that make the tool print its version; left out for --version.",
+          "type": "array",
+          "items": {
+            "description": "One argument, passed as is, with no shell.",
+            "type": "string"
+          }
+        },
+        "hint": {
+          "description": "How to get the tool, shown when it is missing, so a person can fix it without searching.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "hook": {
+      "description": "A command run after an install or before an uninstall, so a product sets itself up or cleans up.",
+      "type": "object",
+      "required": [
+        "run"
+      ],
+      "properties": {
+        "run": {
+          "description": "The command as a list of words, with no shell: {bin:<name>} is the placed command's path and {dir} the product folder.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "One word of the command.",
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "command": {
+      "description": "A command as a list of words, with no shell, such as a build step or a help command.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "description": "One word of the command.",
+        "type": "string"
+      }
+    },
+    "release": {
+      "description": "One release tag of a product, as release list shows it.",
+      "type": "object",
+      "required": [
+        "version",
+        "prerelease",
+        "installed",
+        "latest"
+      ],
+      "properties": {
+        "version": {
+          "description": "The tag, vX.Y.Z or vX.Y.Z-rc.N (V-1, V-8), so a person installs it with nw-hubman product install <product>@<version>.",
+          "type": "string",
+          "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+        },
+        "date": {
+          "description": "When it was released, as GitHub's release says; left out over github: ssh, where tags carry no date.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "prerelease": {
+          "description": "Whether it is a pre-release (vX.Y.Z-rc.N), which is never the latest and shows only with --pre.",
+          "type": "boolean"
+        },
+        "installed": {
+          "description": "Whether it is the version hubman installed, so a person sees where they are.",
+          "type": "boolean"
+        },
+        "latest": {
+          "description": "Whether it is the highest stable version, the one an update installs.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "clause": {
+      "description": "One requirement of the product contract (hubman's docs/product-contract.md) and how a product met it.",
+      "type": "object",
+      "required": [
+        "id",
+        "requirement",
+        "result"
+      ],
+      "properties": {
+        "id": {
+          "description": "The requirement's number as the contract page numbers it, such as C6, so a reader looks it up there. One number may hold several rows of the page.",
+          "type": "string",
+          "pattern": "^C[0-9]+$"
+        },
+        "requirement": {
+          "description": "The requirement in a few words, for people.",
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "description": "How the product met it: ok, met; failed, not met, which makes check exit 1; n/a, it does not apply or could not be checked, and the reason says which.",
+          "type": "string",
+          "enum": [
+            "ok",
+            "failed",
+            "n/a"
+          ]
+        },
+        "reason": {
+          "description": "What was found: why it failed, why it does not apply, or what passed, in plain words; it may run over several lines.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "finding": {
+      "description": "One result of doctor: something checked on this machine and how it stands.",
+      "type": "object",
+      "required": [
+        "level",
+        "subject",
+        "message"
+      ],
+      "properties": {
+        "level": {
+          "description": "How it stands: ok, fine; warn, works but needs a look; error, broken, which makes doctor exit 1.",
+          "type": "string",
+          "enum": [
+            "ok",
+            "warn",
+            "error"
+          ]
+        },
+        "subject": {
+          "description": "What was checked: platform, PATH, ssh key, github: ssh, or a product's id, for people; a program groups findings by product instead.",
+          "type": "string",
+          "minLength": 1
+        },
+        "product": {
+          "description": "The product the finding is about, when it is about one, so a reader groups findings by product without parsing subject; left out for findings about the machine or GitHub.",
+          "$ref": "#/$defs/productId"
+        },
+        "message": {
+          "description": "What was found, in plain words for a person.",
+          "type": "string",
+          "minLength": 1
+        },
+        "fix": {
+          "description": "The command or step that fixes it; left out when there is nothing to fix or no known fix.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "change": {
+      "description": "What one command did to one product, so a reader sees each product's outcome without reading progress lines.",
+      "type": "object",
+      "required": [
+        "product",
+        "action"
+      ],
+      "properties": {
+        "product": {
+          "$ref": "#/$defs/productId"
+        },
+        "action": {
+          "description": "What happened to it: installed, placed where nothing was; updated, from one version to another (also a reinstall with --force); removed, uninstalled; unchanged, already at the version asked for; kept, a local build update leaves alone; skipped, not installable here (planned, a library, or not ready on this machine), and problem says why; refused, left as it was after a no to its question; failed, the change did not happen, and problem says why. With dry_run, the action is what would have been done. An open word (CT-RULE-1).",
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*$"
+        },
+        "from": {
+          "description": "The version installed before; left out when there was none.",
+          "$ref": "#/$defs/version"
+        },
+        "to": {
+          "description": "The version installed now; left out when the product was removed or the change failed.",
+          "$ref": "#/$defs/version"
+        },
+        "source": {
+          "$ref": "#/$defs/installSource"
+        },
+        "placed": {
+          "description": "Every path the change placed, so a reader reaches the new files without asking again; left out when nothing was placed.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/placed"
+          }
+        },
+        "kept": {
+          "description": "Paths an uninstall left where they are on purpose, as they hold data or the product's own config, so a person knows what is still on disk.",
+          "type": "array",
+          "items": {
+            "description": "An absolute path left in place.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "problem": {
+          "description": "Why the product was skipped, refused or failed (problem/v1), so a reader decides by its type and reason; left out otherwise.",
+          "$ref": "../../problem/v1/problem.schema.json"
+        },
+        "warnings": {
+          "description": "What went wrong but did not stop the change, one Problem each (problem/v1): a post_install hook that failed, a copy hubman did not place that it adopted, a previous version it could not remove; left out when none.",
+          "type": "array",
+          "items": {
+            "$ref": "../../problem/v1/problem.schema.json"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "repoAccess": {
+      "description": "One catalog repo and whether the token in use can see it.",
+      "type": "object",
+      "required": [
+        "repo",
+        "ok"
+      ],
+      "properties": {
+        "repo": {
+          "$ref": "#/$defs/repo"
+        },
+        "ok": {
+          "description": "Whether the token can read it, so a person sees which installs will fail before running them.",
+          "type": "boolean"
+        },
+        "problem": {
+          "description": "Why it cannot, in plain words with what to do, such as giving the token read access to Contents; left out when ok.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "form": {
+      "description": "An apiVersion form as a file or answer names its own: <org>/<app>/<family>/v<n>, or an old form of three parts as written before the org form, such as app/kanban/v1 (apiversion/v1/forms.yaml), so a reader finds its row and schema without parsing it.",
+      "type": "string",
+      "pattern": "^([a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+    }
+  }
+}

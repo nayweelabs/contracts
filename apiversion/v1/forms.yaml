@@ -33,6 +33,14 @@ forms:
     app: hubman
     kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ReleaseList, TokenShow, Doctor]
     note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; answer kinds not listed here (config list and set, location list, confirm list) are in the envelope only for now"
+  - new: naywee/hubman/app/v2
+    app: hubman
+    kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ProductMigrate, ReleaseList, ReleaseNotes, TokenShow, Doctor, Error, FeatureList, ConfigList, LocationList, ConfirmList]
+    note: "Answers of nw-hubman, contract v2, on envelope/v2 with Problems (hubman/v2): every kind of app/v1, a problem worked around given in data and errors only for a failed run (kind Error), and ReleaseNotes and ProductMigrate. Its feature list is mankit/v3's FeatureList and its config list and set, location list and confirm list and set answers are mankit's ConfigList, LocationList and ConfirmList (mankit/v3, from mankit v5), with no hubman copy; its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1. hubman v2 answers only v2, so --contract v1 gets unsupported_contract. The step from app/v1 is contracts UpgradeHubman"
+  - new: naywee/hubman/config/v1
+    app: hubman
+    kinds: [Config]
+    note: "hubman's config.yaml as a Resource (hubman/v2 config.schema.json, to mankit v5's agreed shape for every app's config): mankit's keys and hubman's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by hubman itself, so it has no upgrade step"
   - new: naywee/hubman/catalog/v1
     app: hubman
     kinds: [Catalog]

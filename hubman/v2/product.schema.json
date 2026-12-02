@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/product.schema.json",
+  "title": "product",
+  "description": "One product as `nw-hubman product show <product> -o json` gives it: its version, where its command is, and the help it prints, run with the command hubman placed (no shell, no terminal, stopped after 10 seconds). A help command that failed or timed out is help_problem, with what it printed kept in output; errors is only for a run that failed, such as a product not in the catalog, and then data is not given (kind Error).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "naywee/hubman/app/v2"
+        },
+        "kind": {
+          "description": "Always Product, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Product"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The product and its own help.",
+          "type": "object",
+          "required": [
+            "product",
+            "group",
+            "status",
+            "help"
+          ],
+          "properties": {
+            "product": {
+              "$ref": "defs.schema.json#/$defs/productId"
+            },
+            "group": {
+              "description": "The catalog group it belongs to.",
+              "$ref": "defs.schema.json#/$defs/productId"
+            },
+            "kind": {
+              "description": "Its kind in the catalog; left out for a planned product.",
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "$ref": "defs.schema.json#/$defs/status"
+            },
+            "version": {
+              "description": "The version installed, as its own command reports it when it ran, else as hubman recorded it; left out when it is not installed.",
+              "$ref": "defs.schema.json#/$defs/version"
+            },
+            "bin": {
+              "description": "The absolute path of the command hubman placed and ran for its help; left out when it places no command or is not installed.",
+              "type": "string",
+              "minLength": 1
+            },
+            "repo": {
+              "description": "Its GitHub repo as owner/name, so a reader reaches its code and releases; left out for a planned product, which has none yet.",
+              "$ref": "defs.schema.json#/$defs/repo"
+            },
+            "help": {
+              "description": "The command that prints its help, as the catalog names it (default: <command> help), no shell; empty when it has none, such as a library or infrastructure that places no command.",
+              "type": "array",
+              "items": {
+                "description": "One word of the command.",
+                "type": "string"
+              }
+            },
+            "skills": {
+              "description": "The Claude Code skill links hubman made for it, so a person sees what it added to Claude Code; left out when none.",
+              "type": "array",
+              "items": {
+                "description": "An absolute path of one link.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "output": {
+              "description": "What its help command printed, so a person or agent reads the product's own help through hubman; left out when it was not run.",
+              "type": "string"
+            },
+            "note": {
+              "description": "Why its help was not run and what to do instead: planned, a library to import, infrastructure with nothing to run, or not installed and how to install it; left out when it ran.",
+              "type": "string",
+              "minLength": 1
+            },
+            "help_problem": {
+              "description": "Why its help command failed or timed out (problem/v1), so a reader shows what it printed in output and says why it is short; left out when it ran fine or was not run.",
+              "$ref": "../../problem/v1/problem.schema.json"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

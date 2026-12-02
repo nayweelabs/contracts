@@ -1,0 +1,21 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "TokenShow",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v2.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "mode": "ssh",
+    "ssh_key": "/home/user/.ssh/id_ed25519",
+    "fingerprint_problem": {
+      "apiVersion": "elderlygate/contracts/problem/v1",
+      "kind": "Problem",
+      "type": "unread",
+      "detail": "no id_ed25519.pub beside the key, so its fingerprint cannot be read"
+    }
+  },
+  "errors": []
+}

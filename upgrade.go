@@ -265,6 +265,47 @@ func LicenserSchema(version, kind string) string {
 }
 
 const (
+	hubmanV1 = "naywee/hubman/app/v1"
+	hubmanV2 = "naywee/hubman/app/v2"
+)
+
+// UpgradeHubman is the step from hubman/app/v1 to v2 for every answer kind of v1: both are on envelope/v2 and every field of a v1 answer means the same in v2, so the step is the app's own form and contract.
+// A v1 Error, the answer of a failed run, has no hubman/v1 schema, so it is checked against envelope/v2 and passed through the same way.
+// A v1 answer's errors stay where they are: v1 gives a problem it worked around (a latest release not looked up, a failed help command) in errors, and the step cannot tell which row or field it belongs to.
+// hubman's files keep their forms (naywee/hubman/catalog/v1, installed/v1), so a Catalog or Installed is not an answer and is refused, as is anything that is not a v1 answer.
+func UpgradeHubman(v1 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v1, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != hubmanV1 {
+		return nil, fmt.Errorf("not a hubman/app/v1 answer: apiVersion is %q", head.APIVersion)
+	}
+	from := HubmanSchema("v1", head.Kind)
+	if head.Kind == "Error" {
+		from = "envelope/v2/envelope.schema.json"
+	}
+	if err := Validate(from, v1); err != nil {
+		return nil, fmt.Errorf("not a hubman/app/v1 %s: %w", head.Kind, err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v1, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = hubmanV2
+	doc["source"].(map[string]any)["contract"] = "v2"
+	return encodeChecked(doc, HubmanSchema("v2", head.Kind))
+}
+
+// HubmanSchema is the schema of a hubman answer kind.
+func HubmanSchema(version, kind string) string {
+	return "hubman/" + version + "/" + schemaFile(kind)
+}
+
+const (
 	designerV1   = "elderlygate/designer/app/v1"
 	designerV2   = "elderlygate/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"

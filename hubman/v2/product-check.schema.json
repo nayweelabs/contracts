@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/product-check.schema.json",
+  "title": "product check",
+  "description": "A product checked against the product contract (hubman's docs/product-contract.md), as `nw-hubman product check <product> -o json` gives it: its catalog entry, its tags, a fresh clone of its highest tag (or the checkout --dir names) built as an install builds it, its release, and the built command's --version, help and post-install hooks. Any failed requirement makes the command exit 1.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "const": "naywee/hubman/app/v2"
+        },
+        "kind": {
+          "description": "Always ProductCheck, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProductCheck"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "What was checked and how each requirement stands.",
+          "type": "object",
+          "required": [
+            "product",
+            "clauses"
+          ],
+          "properties": {
+            "product": {
+              "$ref": "defs.schema.json#/$defs/productId"
+            },
+            "kind": {
+              "description": "Its kind in the catalog, which picks which requirements apply; left out for a planned product.",
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "description": "The tag checked, or what the checkout is stamped with; left out when nothing was cloned or built.",
+              "$ref": "defs.schema.json#/$defs/version"
+            },
+            "source": {
+              "description": "What was checked, such as a fresh clone of the tag or a checkout, so a person knows whether the result holds for the release.",
+              "type": "string",
+              "minLength": 1
+            },
+            "clauses": {
+              "description": "Every requirement checked, in the contract page's order.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/clause"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

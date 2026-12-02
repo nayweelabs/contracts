@@ -21,6 +21,7 @@ var steps = map[string]struct {
 	"mankit/v1-v2":   {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":   {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"licenser/v1-v2": {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
+	"hubman/v1-v2":   {contracts.UpgradeHubman, hubmanSchema("v1"), hubmanSchema("v2")},
 }
 
 func fixed(schema string) func(string) string { return func(string) string { return schema } }
@@ -35,6 +36,16 @@ func mankitSchema(version string) func(string) string {
 
 func licenserSchema(version string) func(string) string {
 	return func(kind string) string { return contracts.LicenserSchema(version, kind) }
+}
+
+// hubmanSchema is the schema of a hubman answer kind; hubman/v1 has no Error schema, so a v1 Error meets the envelope.
+func hubmanSchema(version string) func(string) string {
+	return func(kind string) string {
+		if version == "v1" && kind == "Error" {
+			return "envelope/v2/envelope.schema.json"
+		}
+		return contracts.HubmanSchema(version, kind)
+	}
 }
 
 // stepOf is the step of a file in testdata/upgrade/<dir>/<from>-<to>/, or a failure naming the folder with no step.

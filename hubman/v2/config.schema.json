@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/config.schema.json",
+  "title": "config",
+  "description": "hubman's config.yaml in the form naywee/hubman/config/v1: a Resource (ADR-S15) whose spec holds the keys a person sets on this machine, mankit's keys every app shares and hubman's own, and nothing else, so a typo in a key is refused. spec is closed (CT-RULE-4) because hubman v1 and v2 never share this file: v2 keeps it in the naywee folders, where v1 never looks. hubman v2 reads and writes it, and moves a bare config.yaml, the form before it with the same keys at the top and no apiVersion, into spec once, by itself, saying so; a bare file holding a key this schema does not list is refused, naming the file and the key, and left as it was (G-CODE-6). It is written to the shape mankit v5 agreed for every app's config (mankit board 20261202-1131, B4, wrapper revision ac40b4f: apiVersion naywee/<app>/config/v1, kind Config, metadata.id the product ID, spec the keys that were at the top); mankit's shared keys are written out here. Once mankit's wrapper (mankit/v3 app-config) is in contracts, this schema refs it only where it is identical to what is here; a key mankit adds later is a new hubman config form.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/hubman/config/v1, the form of hubman's config file (apiversion/v1/forms.yaml), so a reader knows which schema it meets.",
+      "const": "naywee/hubman/config/v1"
+    },
+    "kind": {
+      "description": "Always Config, the kind of this file.",
+      "const": "Config"
+    },
+    "metadata": {
+      "description": "What names the file.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "Always hubman, hubman's product ID, so a config copied into another app's folder is refused rather than read as that app's.",
+          "const": "hubman"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "The keys a person sets: mankit's first (theme, background, confirm, commands, queue.wait, queue.limit, features), then hubman's (prefix, check_updates, github, ssh_key). Every key may be left out: a key not set takes its default, as nw-hubman config list shows it.",
+      "type": "object",
+      "properties": {
+        "theme": {
+          "description": "mankit's: the colour theme of hubman's terminal views, an open word as palettes may be added; --theme overrides it and NO_COLOR forces mono. Known words: default, nord, gruvbox, solarized, high-contrast, mono.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "background": {
+          "description": "mankit's: which variant of the theme: auto asks the terminal, dark or light picks one.",
+          "enum": [
+            "auto",
+            "dark",
+            "light"
+          ]
+        },
+        "confirm": {
+          "description": "mankit's: how each type of change asks on this machine, a style per type; a type not listed asks in its default way (G-STACK-13), and nw-hubman confirm list shows them.",
+          "type": "object",
+          "propertyNames": {
+            "description": "A type of change, an open word as types may be added. Known words: create, edit, move, focus, archive, close, delete, settings, connect, run.",
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*$"
+          },
+          "additionalProperties": {
+            "description": "How a change of this type asks: name (type the name of what changes), yes-no (answer y/N) or never (does not ask), the words G-STACK-13 gives every product.",
+            "enum": [
+              "name",
+              "yes-no",
+              "never"
+            ]
+          }
+        },
+        "commands": {
+          "description": "mankit's: the person's own palette commands, each with a palette entry, a key when it is free, and a shell line run with the selection filled in. Every app's config may hold it, as mankit reads it for every app; hubman's views offer no palette yet, so it does nothing in hubman today.",
+          "type": "array",
+          "items": {
+            "description": "One palette command.",
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "run"
+            ],
+            "properties": {
+              "id": {
+                "description": "The command's id, unique in the file, with no space; the favorites file names it by this.",
+                "type": "string",
+                "pattern": "^\\S+$"
+              },
+              "key": {
+                "description": "The key that runs it in a view, when it is free there: one character, ctrl+<letter>, alt+<character> or a named key (f1 to f12, home, end, pgup and the like); a key the terminal or the app keeps is refused, and the command stays in the palette only.",
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "description": "What the palette and the footer show for it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "view": {
+                "description": "Where it works: all, or one view of the app, as the app names its views; left out is all.",
+                "type": "string",
+                "minLength": 1
+              },
+              "run": {
+                "description": "The shell line it runs; {name} placeholders the app lists are filled with shell-quoted values, so they are written unquoted; {input} is the answer to ask.",
+                "type": "string",
+                "minLength": 1
+              },
+              "ask": {
+                "description": "A question asked before it runs, whose answer fills {input}.",
+                "type": "string",
+                "minLength": 1
+              },
+              "confirm": {
+                "description": "Whether it asks 'run …?' before running; left out is false.",
+                "type": "boolean"
+              },
+              "terminal": {
+                "description": "Whether it is handed the terminal, for an interactive command; left out is false.",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "queue.wait": {
+          "description": "mankit's: how long a change to a served thing waits for its turn before it gives up (ADR-S14), a key written flat, dot and all, as config set queue.wait takes it: a Go duration such as 45s or 2m0s, never zero.",
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
+          },
+          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "queue.limit": {
+          "description": "mankit's: how long a change may hold its turn before it is stopped, written flat like queue.wait and in the same form, never zero.",
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
+          },
+          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "features": {
+          "description": "mankit's, shared by every app through mankit's features package: the features switched on this machine, each by its id as nw-hubman feature list shows it (mankit/v3 feature-list); a feature not named is as it starts.",
+          "type": "object",
+          "properties": {
+            "off": {
+              "description": "The features switched off here.",
+              "type": "array",
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "on": {
+              "description": "The features that start off and were switched on here.",
+              "type": "array",
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "prefix": {
+          "description": "hubman's: the install root hubman places products under; --prefix remembers one, and $PREFIX applies when it is unset. Its default is ~/.local; a leading ~ is the home folder.",
+          "type": "string",
+          "minLength": 1
+        },
+        "check_updates": {
+          "description": "hubman's: whether hubman says after a command that new releases are out: daily looks for them once a day, never does not look. Its default is daily.",
+          "enum": [
+            "daily",
+            "never"
+          ]
+        },
+        "github": {
+          "description": "hubman's: how hubman reaches GitHub: https downloads releases, with a token for private repos; ssh builds tags over the person's SSH key and uses no token (nw-hubman token show says which is in use). Its default is https.",
+          "enum": [
+            "https",
+            "ssh"
+          ]
+        },
+        "ssh_key": {
+          "description": "hubman's: the private key file git and ssh offer GitHub, and no other, for github: ssh and products cloned over SSH; a leading ~ is the home folder. hubman refuses a file that is not a usable private key. Left out, git and ssh choose as they would.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

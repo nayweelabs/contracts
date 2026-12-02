@@ -1,0 +1,58 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "ProductMigrate",
+  "source": {
+    "name": "example-app",
+    "app": "hubman",
+    "version": "v2.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "product": "example-app",
+    "version": "v1.4.0",
+    "folder": "/home/user/src/shop/.example-app",
+    "command": [
+      "/home/user/.local/bin/example-app",
+      "notes",
+      "migrate",
+      "-o",
+      "json"
+    ],
+    "from": "naywee/example-app/notes/v1",
+    "to": "naywee/example-app/notes/v2",
+    "written": false,
+    "files": [
+      {
+        "path": "notes/first.yml",
+        "from": "naywee/example-app/notes/v1",
+        "to": "naywee/example-app/notes/v2",
+        "result": "refused",
+        "problem": {
+          "apiVersion": "elderlygate/contracts/problem/v1",
+          "kind": "Problem",
+          "type": "refused",
+          "detail": "another note is not YAML, so no note was written"
+        }
+      },
+      {
+        "path": "notes/second.yml",
+        "from": "naywee/example-app/notes/v1",
+        "to": "naywee/example-app/notes/v2",
+        "result": "refused",
+        "problem": {
+          "apiVersion": "elderlygate/contracts/problem/v1",
+          "kind": "Problem",
+          "type": "unread",
+          "detail": "the note is not YAML: a tab on line 4",
+          "at": [
+            {
+              "file": "notes/second.yml",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "errors": []
+}
