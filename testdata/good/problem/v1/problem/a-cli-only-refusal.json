@@ -1,0 +1,7 @@
+{
+  "apiVersion": "elderlygate/contracts/problem/v1",
+  "kind": "Problem",
+  "type": "refused",
+  "reason": "cli_only",
+  "detail": "config apply is CLI only on this machine, as NW_EXAMPLE_CONFIG_APPLY_CLI_ONLY=true says: run nw-example config apply in a terminal; unset NW_EXAMPLE_CONFIG_APPLY_CLI_ONLY and restart the server to run it here"
+}
