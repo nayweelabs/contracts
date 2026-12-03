@@ -1,0 +1,8 @@
+{
+  "apiVersion": "naywee/designer/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "designer"
+  },
+  "spec": {}
+}

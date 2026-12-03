@@ -1,0 +1,15 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Focus",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "items": [],
+    "problems": []
+  },
+  "errors": []
+}

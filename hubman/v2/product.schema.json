@@ -5,12 +5,12 @@
   "description": "One product as `nw-hubman product show <product> -o json` gives it: its version, where its command is, and the help it prints, run with the command hubman placed (no shell, no terminal, stopped after 10 seconds). A help command that failed or timed out is help_problem, with what it printed kept in output; errors is only for a run that failed, such as a product not in the catalog, and then data is not given (kind Error).",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v2/forms.yaml).",
           "const": "naywee/hubman/app/v2"
         },
         "kind": {
@@ -95,8 +95,8 @@
               "minLength": 1
             },
             "help_problem": {
-              "description": "Why its help command failed or timed out (problem/v1), so a reader shows what it printed in output and says why it is short; left out when it ran fine or was not run.",
-              "$ref": "../../problem/v1/problem.schema.json"
+              "description": "Why its help command failed or timed out (problem/v2), so a reader shows what it printed in output and says why it is short; left out when it ran fine or was not run.",
+              "$ref": "../../problem/v2/problem.schema.json"
             }
           },
           "additionalProperties": false

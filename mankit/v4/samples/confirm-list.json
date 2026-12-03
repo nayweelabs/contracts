@@ -1,0 +1,42 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "ConfirmList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "/home/ada/.config/naywee/example/config.yaml",
+    "rows": [
+      {
+        "type": "create",
+        "style": "yes-no",
+        "source": "default",
+        "default": "yes-no"
+      },
+      {
+        "type": "edit",
+        "style": "never",
+        "source": "product",
+        "default": "yes-no"
+      },
+      {
+        "type": "delete",
+        "style": "yes-no",
+        "source": "default",
+        "default": "yes-no",
+        "system": "name",
+        "note": "a change to the system itself asks for the name"
+      },
+      {
+        "type": "settings",
+        "style": "name",
+        "source": "product",
+        "default": "yes-no"
+      }
+    ]
+  },
+  "errors": []
+}

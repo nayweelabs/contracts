@@ -1,0 +1,32 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "Product",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v2"
+  },
+  "data": {
+    "product": "hubman",
+    "group": "hubman",
+    "kind": "github-release",
+    "status": "installed",
+    "version": "v1.2.0",
+    "bin": "/home/user/.local/bin/nw-hubman",
+    "repo": "nayweelabs/hubman",
+    "help": [
+      "nw-hubman",
+      "help"
+    ],
+    "output": "nw-hubman: installs, updates and removes my products\n\nStart:\n  nw-hubman                          the dashboard on a terminal; the list otherwise\n  nw-hubman product install @x-man   install a group\n  nw-hubman product show gitman      a product's version, place and own help\n\nCommands:\n  doctor        Check the platform, PATH, required tools, files and other copies\n  product       Install, update, remove and look up products\n  release       A product's releases\n  token         Manage the GitHub token hubman uses for private repos\n\nMore: https://github.com/nayweelabs/hubman"
+  },
+  "errors": [
+    {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "kind": "Problem",
+      "type": "failed",
+      "detail": "nw-hubman help did not answer within 10 seconds"
+    }
+  ]
+}

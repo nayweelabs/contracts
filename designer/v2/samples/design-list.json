@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "DesignList",
   "source": {
     "name": "designer",
@@ -10,7 +10,7 @@
   "data": [
     {
       "design": {
-        "apiVersion": "elderlygate/designer/design/v3",
+        "apiVersion": "naywee/designer/design/v3",
         "kind": "Design",
         "metadata": {
           "id": "default",
@@ -28,7 +28,7 @@
     },
     {
       "design": {
-        "apiVersion": "elderlygate/designer/design/v3",
+        "apiVersion": "naywee/designer/design/v3",
         "kind": "Design",
         "metadata": {
           "id": "half-typed"

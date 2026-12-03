@@ -12,7 +12,7 @@
   },
   "link": {
     "path": "/home/user/.claude/skills/work-record",
-    "target": "/home/user/.local/share/elderlygate/work-records/.claude/skills/work-record"
+    "target": "/home/user/.local/share/naywee/work-records/.claude/skills/work-record"
   },
   "resource": {
     "kind": "docker-image",
@@ -64,11 +64,11 @@
     "action": "removed",
     "from": "4c2a9e1d7b30",
     "kept": [
-      "/home/user/.local/share/elderlygate/work-records"
+      "/home/user/.local/share/naywee/work-records"
     ],
     "warnings": [
       {
-        "apiVersion": "elderlygate/contracts/problem/v1",
+        "apiVersion": "naywee/contracts/problem/v2",
         "kind": "Problem",
         "type": "failed",
         "detail": "couldn't remove the previous version: permission denied"

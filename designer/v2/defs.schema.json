@@ -11,6 +11,12 @@
     "document": {
       "$ref": "#/$defs/document"
     },
+    "resourceId": {
+      "$ref": "#/$defs/resourceId"
+    },
+    "resourceName": {
+      "$ref": "#/$defs/resourceName"
+    },
     "actionType": {
       "$ref": "#/$defs/actionType"
     },
@@ -91,6 +97,18 @@
     },
     "defaultViews": {
       "$ref": "#/$defs/defaultViews"
+    },
+    "focus": {
+      "$ref": "#/$defs/focus"
+    },
+    "boardResolved": {
+      "$ref": "#/$defs/boardResolved"
+    },
+    "kindResolved": {
+      "$ref": "#/$defs/kindResolved"
+    },
+    "component": {
+      "$ref": "#/$defs/component"
     }
   },
   "additionalProperties": false,
@@ -115,28 +133,32 @@
       "additionalProperties": false
     },
     "document": {
-      "description": "One resource as its file holds it, in the form this contract reads.",
+      "description": "One file of a design as it holds it, in the form this contract reads: design.yml (kind Design), definitions.yml (kind Definitions), or a resource of any other kind, filed as <kind>/<id>.yml (ADR-ID-2).",
       "type": "object",
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/design/v3, the form a design's files are written in at this contract (apiversion/v1/forms.yaml).",
-          "const": "elderlygate/designer/design/v3"
+          "description": "Always naywee/designer/design/v3, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+          "const": "naywee/designer/design/v3"
         },
         "kind": {
           "description": "The resource's kind, a built-in kind or one the design declares.",
           "type": "string"
         },
         "metadata": {
-          "description": "What names the resource, apart from what it says.",
+          "description": "What names the file: for a resource its id, name and title (ADR-ID-1); design.yml and definitions.yml keep the id they have always had and take no name, as neither is a resource in the design.",
           "type": "object",
           "properties": {
             "id": {
-              "description": "The resource's id, unique within its kind; other resources point to it by it.",
+              "description": "A resource's id (resourceId), which everything that points at it holds (ADR-ID-2). design.yml's is the design's id, its folder's name; definitions.yml's is the word definitions.",
               "type": "string",
               "minLength": 1
             },
+            "name": {
+              "description": "A resource's name (resourceName), shown and typed instead of its id; design.yml and definitions.yml have none.",
+              "$ref": "#/$defs/resourceName"
+            },
             "title": {
-              "description": "The resource's name for people, shown on its card on the board.",
+              "description": "The resource's title for people, shown on its card on the board: free text that may repeat and never finds a resource (ADR-ID-1).",
               "type": "string"
             },
             "tags": {
@@ -154,7 +176,7 @@
           "additionalProperties": false
         },
         "spec": {
-          "description": "What the resource says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4).",
+          "description": "What the resource says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4). Every field that points at another resource holds its id (ADR-ID-2), and this contract checks each; this is the one list of them: a Link's from and to; place.group; a Flow step's at, each emission leg's at, and the keys of its before, throughout, components and findings; a Suite step's request; design.yml's focus.items; and, in their own shapes, a rule's given.group (ruleGiven) and layout.yml's keys (layout-file.schema.json).",
           "type": "object"
         }
       },
@@ -163,7 +185,280 @@
         "kind",
         "metadata"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "design.yml and definitions.yml keep their own ids and take no name; every other kind is a resource, with an id and a name (ADR-ID-1).",
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "Design",
+                  "Definitions"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "metadata": {
+                "not": {
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "metadata": {
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/resourceId"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A Link joins two resources by their ids (ADR-ID-2).",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "Link"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "spec"
+            ],
+            "properties": {
+              "spec": {
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "from": {
+                    "description": "The id of the resource the link leaves.",
+                    "$ref": "#/$defs/resourceId"
+                  },
+                  "to": {
+                    "description": "The id of the resource the link reaches.",
+                    "$ref": "#/$defs/resourceId"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A resource sits in a group by the group's id (ADR-ID-2).",
+          "properties": {
+            "spec": {
+              "properties": {
+                "place": {
+                  "properties": {
+                    "group": {
+                      "description": "The id of the Group the resource sits in.",
+                      "$ref": "#/$defs/resourceId"
+                    }
+                  },
+                  "description": "Where the resource sits: its group, role, release, views and start; written by the design's user, so only group is checked here."
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A Flow names its blocks and findings by id (ADR-ID-2).",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "Flow"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "spec": {
+                "properties": {
+                  "before": {
+                    "description": "What each block holds before the request arrives, keyed by block id (ADR-ID-2).",
+                    "type": "object",
+                    "propertyNames": {
+                      "description": "A block's id.",
+                      "$ref": "#/$defs/resourceId"
+                    }
+                  },
+                  "throughout": {
+                    "description": "The blocks that run with the steps rather than as one of them, keyed by block id (ADR-ID-2).",
+                    "type": "object",
+                    "propertyNames": {
+                      "description": "A block's id.",
+                      "$ref": "#/$defs/resourceId"
+                    }
+                  },
+                  "steps": {
+                    "description": "The steps, in order.",
+                    "type": "array",
+                    "items": {
+                      "description": "One step.",
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "description": "The id of the block the step happens at.",
+                          "$ref": "#/$defs/resourceId"
+                        },
+                        "components": {
+                          "description": "What the step writes into each block's own state, keyed by block id (ADR-ID-2).",
+                          "type": "object",
+                          "propertyNames": {
+                            "description": "A block's id.",
+                            "$ref": "#/$defs/resourceId"
+                          }
+                        },
+                        "findings": {
+                          "description": "The findings on this step, keyed by the finding's id (ADR-ID-2).",
+                          "type": "object",
+                          "propertyNames": {
+                            "description": "A finding's id.",
+                            "$ref": "#/$defs/resourceId"
+                          }
+                        },
+                        "emits": {
+                          "description": "Work forked here that does not hold the request.",
+                          "type": "array",
+                          "items": {
+                            "description": "One emission.",
+                            "type": "object",
+                            "properties": {
+                              "to": {
+                                "description": "Where it travels, in order.",
+                                "type": "array",
+                                "items": {
+                                  "description": "One leg.",
+                                  "type": "object",
+                                  "properties": {
+                                    "at": {
+                                      "description": "The id of the block the emission arrives at on this leg.",
+                                      "$ref": "#/$defs/resourceId"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A Suite sends its requests by id (ADR-ID-2).",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "Suite"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "spec": {
+                "properties": {
+                  "steps": {
+                    "description": "The steps, in order.",
+                    "type": "array",
+                    "items": {
+                      "description": "One step.",
+                      "type": "object",
+                      "properties": {
+                        "request": {
+                          "description": "The id of the Request the step sends.",
+                          "$ref": "#/$defs/resourceId"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "design.yml focuses on blocks and groups by id (ADR-ID-2).",
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "Design"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "spec": {
+                "properties": {
+                  "focus": {
+                    "description": "What the design focuses on now.",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "description": "The focused blocks and groups, most important first.",
+                        "type": "array",
+                        "items": {
+                          "description": "A block's or group's id.",
+                          "$ref": "#/$defs/resourceId"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resourceId": {
+      "description": "A resource's id: 128 random bits as 32 lowercase hex characters, given when the resource is made and never changed (ADR-ID-1), so everything that points at the resource holds it and a rename changes one file (ADR-ID-2).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "resourceName": {
+      "description": "A resource's name: unique in the design and renamable (ADR-ID-1), what the CLI and the board show and a person types. A counter per kind, such as BLK-7, when nobody gives one; after the upgrade from design/v2, the id the resource had before (ADR-ID-3). Never 8 or more lowercase hex characters, the form of an id's prefix, so a command given a name or a prefix knows which it is. Nothing points at a resource by its name.",
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "description": "An id's prefix: 8 or more lowercase hex characters.",
+        "pattern": "^[0-9a-f]{8,}$"
+      }
     },
     "actionType": {
       "description": "One type of change, the words every product of the org shares (G-STACK-13), so a reader names a change as every product does.",
@@ -192,11 +487,14 @@
       "properties": {
         "id": {
           "description": "The flow's id, its file name, so the board and a run name the same flow.",
-          "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          "$ref": "#/$defs/resourceId"
         },
         "name": {
-          "description": "The flow's name for people; its id when the file gives none.",
+          "description": "The flow's name, shown and typed instead of its id.",
+          "$ref": "#/$defs/resourceName"
+        },
+        "title": {
+          "description": "The flow's title for people; its name when the file gives none.",
           "type": "string"
         },
         "source": {
@@ -240,6 +538,10 @@
             "additionalProperties": {
               "$ref": "#/$defs/scalar"
             }
+          },
+          "propertyNames": {
+            "description": "A block's id.",
+            "$ref": "#/$defs/resourceId"
           }
         },
         "example": {
@@ -277,6 +579,10 @@
                 "additionalProperties": false
               }
             ]
+          },
+          "propertyNames": {
+            "description": "A block's id.",
+            "$ref": "#/$defs/resourceId"
           }
         },
         "steps": {
@@ -292,9 +598,8 @@
                 "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
               },
               "at": {
-                "description": "The block the step happens at.",
-                "type": "string",
-                "minLength": 1
+                "description": "The id of the block the step happens at.",
+                "$ref": "#/$defs/resourceId"
               },
               "phase": {
                 "description": "Where the step sits in a request's life, one of the phases the design declares.",
@@ -321,6 +626,10 @@
                     "$ref": "#/$defs/scalar"
                   },
                   "minProperties": 1
+                },
+                "propertyNames": {
+                  "description": "A block's id.",
+                  "$ref": "#/$defs/resourceId"
                 }
               },
               "example": {
@@ -376,9 +685,8 @@
                         "type": "object",
                         "properties": {
                           "at": {
-                            "description": "The block the object arrives at on this leg.",
-                            "type": "string",
-                            "minLength": 1
+                            "description": "The id of the block the object arrives at on this leg.",
+                            "$ref": "#/$defs/resourceId"
                           },
                           "state": {
                             "description": "The object's own state once it arrives; absent when the flow does not say.",
@@ -443,6 +751,10 @@
                     "string",
                     "null"
                   ]
+                },
+                "propertyNames": {
+                  "description": "A finding's id.",
+                  "$ref": "#/$defs/resourceId"
                 }
               },
               "onFail": {
@@ -471,6 +783,7 @@
       "required": [
         "id",
         "name",
+        "title",
         "source",
         "entry",
         "request",
@@ -484,11 +797,14 @@
       "properties": {
         "id": {
           "description": "The request's id, its file name, so a suite and the tracer name the same request.",
-          "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          "$ref": "#/$defs/resourceId"
         },
-        "label": {
-          "description": "Its name for people; its id when the file gives none.",
+        "name": {
+          "description": "The request's name, shown and typed instead of its id.",
+          "$ref": "#/$defs/resourceName"
+        },
+        "title": {
+          "description": "Its title for people; its name when the file gives none.",
           "type": "string"
         },
         "note": {
@@ -567,7 +883,8 @@
       },
       "required": [
         "id",
-        "label",
+        "name",
+        "title",
         "type",
         "initial"
       ],
@@ -579,11 +896,14 @@
       "properties": {
         "id": {
           "description": "The suite's id, its file name.",
-          "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          "$ref": "#/$defs/resourceId"
         },
-        "label": {
-          "description": "Its name for people; its id when the file gives none.",
+        "name": {
+          "description": "The suite's name, shown and typed instead of its id.",
+          "$ref": "#/$defs/resourceName"
+        },
+        "title": {
+          "description": "Its title for people; its name when the file gives none.",
           "type": "string"
         },
         "note": {
@@ -600,8 +920,7 @@
             "properties": {
               "request": {
                 "description": "The id of the request it sends.",
-                "type": "string",
-                "minLength": 1
+                "$ref": "#/$defs/resourceId"
               },
               "capture": {
                 "description": "Values lifted out of the response for later steps, name to path.",
@@ -721,7 +1040,8 @@
       },
       "required": [
         "id",
-        "label",
+        "name",
+        "title",
         "steps"
       ],
       "additionalProperties": false
@@ -739,7 +1059,7 @@
             },
             "flow": {
               "description": "The id of the flow it enters.",
-              "type": "string"
+              "$ref": "#/$defs/resourceId"
             }
           },
           "required": [
@@ -798,8 +1118,8 @@
               "description": "The ids of every flow that matches.",
               "type": "array",
               "items": {
-                "description": "One flow id.",
-                "type": "string"
+                "description": "A flow's id.",
+                "$ref": "#/$defs/resourceId"
               }
             },
             "method": {
@@ -870,6 +1190,10 @@
                   "description": "One field of the block.",
                   "type": "string"
                 }
+              },
+              "propertyNames": {
+                "description": "A block's id.",
+                "$ref": "#/$defs/resourceId"
               }
             }
           },
@@ -882,12 +1206,12 @@
       "type": "object",
       "properties": {
         "code": {
-          "description": "What is wrong, as a stable word a program decides by, never says; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: old_link_word: a line still goes by a word from before Link, so it is not drawn until nw-designer project migrate moves it; group_size_left: a Group file still holds a size, which only layout.yml holds now, and nw-designer project migrate takes it out; suite_step_unread: a suite step names no request, so the suite runs without it; expectation_unread: a suite step's expectation is not one the runner reads, so the step is checked without it; emission_unread: part of a step's emission cannot be read, so the step is kept without that part; request_field_unread: a request field cannot be read, so the request is kept without it; flow_field_unread: a flow's name or source, or a step's source, is not text, so the flow is kept without it; suite_field_unread: a suite's label or note is not text, or a step's capture or one of its entries cannot be read, so the suite is kept without it; old_layout_version: layout.yml is older than layout/v1 (no version key), which nw-designer does not read, so the board places nothing from it and names hubman product migrate designer <folder>, which brings it up; contents.broken says the same file. layout_form_old: layout.yml is in the form before layout/v2 (apiversion/v1/forms.yaml names it and its upgrade), or is empty or missing beside components, so boxes without a place are drawn at their group's place. undeclared_style: a rule or an element names a style nothing declares, so it is drawn without it; style_field_unread: a style says a property or a value the board does not draw, so the style is used without it; rule_field_unread: a rule writes a part or a condition that cannot be read, so the rule is used without it; undeclared_<thing>: a rule names a kind, group, view, status, label, severity or release the design does not have (such as undeclared_status), so that condition matches nothing; old_style_field: a design/v3 file still writes a look the way design/v2 did (a look, border-style or line-style list, a status mark, color, recede or badge, spec.board.links, an element's ui-design look, background, border, borderStyle, color or style); it is not read, and the problem says its new home, as nw-designer project migrate would have moved it. matches_nothing: a rule names only values the design has, yet nothing in it has them all, so the rule draws nothing (a rule switched off with then: {} is not one); undeclared_<thing> is for a value the design does not have at all.",
+          "description": "What is wrong, as a stable word a program decides by, never says; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: old_link_word: a line still goes by a word from before Link, so it is not drawn until nw-designer project migrate moves it; group_size_left: a Group file still holds a size, which only layout.yml holds now, and nw-designer project migrate takes it out; suite_step_unread: a suite step names no request, so the suite runs without it; expectation_unread: a suite step's expectation is not one the runner reads, so the step is checked without it; emission_unread: part of a step's emission cannot be read, so the step is kept without that part; request_field_unread: a request field cannot be read, so the request is kept without it; flow_field_unread: a flow's name or source, or a step's source, is not text, so the flow is kept without it; suite_field_unread: a suite's label or note is not text, or a step's capture or one of its entries cannot be read, so the suite is kept without it; old_layout_version: layout.yml is older than layout/v1 (no version key), which nw-designer does not read, so the board places nothing from it and names hubman product migrate designer <folder>, which brings it up; contents.broken says the same file. layout_form_old: layout.yml is in the form before layout/v2 (apiversion/v2/forms.yaml names it and its upgrade), or is empty or missing beside components, so boxes without a place are drawn at their group's place. undeclared_style: a rule or an element names a style nothing declares, so it is drawn without it; style_field_unread: a style says a property or a value the board does not draw, so the style is used without it; rule_field_unread: a rule writes a part or a condition that cannot be read, so the rule is used without it; undeclared_<thing>: a rule names a kind, group, role, view, status, label, severity or release the design does not have (such as undeclared_status), so that condition matches nothing; old_style_field: a design/v3 file still writes a look the way design/v2 did (a look, border-style or line-style list, a status mark, color, recede or badge, spec.board.links, an element's ui-design look, background, border, borderStyle, color or style); it is not read, and the problem says its new home, as nw-designer project migrate would have moved it. matches_nothing: a rule names only values the design has, yet nothing in it has them all, so the rule draws nothing (a rule switched off with then: {} is not one); undeclared_<thing> is for a value the design does not have at all. link_sides_unread: a Link's sides are not <from>-<to> with l, r, t or b at each end, so its line takes the sides the board works out; badge_unread: a Link's badge has no text, or is not a mapping, so the line is drawn without it; inspector_section_unknown: design.yml's board ui.inspector names a section the inspector does not draw, so the kind's inspector goes without it.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },
         "at": {
-          "description": "Where: the file relative to the design, then the path in it, such as block/CMP-KIOSK.yml: spec.ui-design.styles.",
+          "description": "Where: the file relative to the design, then the path in it, such as block/f66a32b5234c46eb408ce45e62ab6d43.yml: spec.ui-design.styles.",
           "type": "string",
           "minLength": 1
         },
@@ -908,7 +1232,7 @@
       "type": "object",
       "properties": {
         "code": {
-          "description": "Why the file is not taken, as a stable word a program decides by, never message; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: not_a_slug: the flow, request or suite's id, its file name, is not a slug, so nothing can name it; flow_refused: the file does not form a flow, and message names the field; request_refused: the file does not form a request, and message names the field; suite_refused: the file does not form a suite, and message names the field.",
+          "description": "Why the file is not taken, as a stable word a program decides by, never message; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: not_an_id: the flow, request or suite's id, its file name, is not an id (ADR-ID-1), so nothing can name it; flow_refused: the file does not form a flow, and message names the field; request_refused: the file does not form a request, and message names the field; suite_refused: the file does not form a suite, and message names the field.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },
@@ -938,16 +1262,16 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "description": "One component's id.",
-            "type": "string"
+            "description": "A component's id.",
+            "$ref": "#/$defs/resourceId"
           }
         },
         "open": {
           "description": "The attached components whose status is not settled, by id in the same order; one with no status is open, since unstated is not settled.",
           "type": "array",
           "items": {
-            "description": "One component's id.",
-            "type": "string"
+            "description": "A component's id.",
+            "$ref": "#/$defs/resourceId"
           }
         }
       },
@@ -977,8 +1301,8 @@
           ]
         },
         "file": {
-          "description": "The file, as a path inside the project folder the write ran in: the folder holding .designer/, else the folder holding the designs, such as .designer/default/block/CMP-API.yml; so the same write reads the same on every machine and over HTTP as in the CLI (ADR-S02, ADR-S21). Never a machine path, so it has no leading slash or backslash, no drive letter or scheme such as file:, no leading ~ or space, and no .. step.",
-          "$ref": "../../problem/v1/problem.schema.json#/$defs/place/properties/file"
+          "description": "The file, as a path inside the project folder the write ran in: the folder holding .designer/, else the folder holding the designs, such as .designer/default/block/3f9a0c2e7b1d4a5e8c6f2b9d0e1a7c4b.yml; so the same write reads the same on every machine and over HTTP as in the CLI (ADR-S02, ADR-S21). Never a machine path, so it has no leading slash or backslash, no drive letter or scheme such as file:, no leading ~ or space, and no .. step.",
+          "$ref": "../../problem/v2/problem.schema.json#/$defs/place/properties/file"
         },
         "kind": {
           "description": "The kind of resource the file holds, such as Block, Link, Design, Definitions or Layout, by where it lies in the design; absent when its place says nothing.",
@@ -989,6 +1313,10 @@
           "description": "The id of the resource the file holds, or the design's id for design.yml, definitions.yml and layout.yml; absent with kind.",
           "type": "string",
           "minLength": 1
+        },
+        "name": {
+          "description": "The name of the resource the file holds, so a person reads which one, and a create says the name it gave; absent for design.yml, definitions.yml and layout.yml, and with kind.",
+          "$ref": "#/$defs/resourceName"
         },
         "before": {
           "description": "The sha256 of the file before, 64 lower-case hex characters; null when it was not there.",
@@ -1048,6 +1376,48 @@
               }
             }
           }
+        },
+        {
+          "description": "A resource's file names its resource by id and name (ADR-ID-1); design.yml, definitions.yml and layout.yml keep the design's id and have no name.",
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "Design",
+                  "Definitions",
+                  "Layout"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "else": {
+            "if": {
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/resourceId"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -1085,13 +1455,17 @@
         "id",
         "what",
         "from",
-        "to"
+        "to",
+        "name"
       ],
       "properties": {
         "id": {
-          "description": "The box, group or line that moved: a resource id, or a line's link id.",
-          "type": "string",
-          "minLength": 1
+          "description": "The box, group or line that moved, by its resource's id; a line by its Link's id.",
+          "$ref": "#/$defs/resourceId"
+        },
+        "name": {
+          "description": "The name of the resource whose box, group or line moved, so a person reads which one.",
+          "$ref": "#/$defs/resourceName"
         },
         "what": {
           "description": "What changed: place (a box or group moved), size (it grew), bends (a line was routed anew) or badge (a line's label slid).",
@@ -1119,13 +1493,17 @@
       "required": [
         "id",
         "from",
-        "to"
+        "to",
+        "name"
       ],
       "properties": {
         "id": {
-          "description": "The line, by its link id.",
-          "type": "string",
-          "minLength": 1
+          "description": "The line, by its Link's id.",
+          "$ref": "#/$defs/resourceId"
+        },
+        "name": {
+          "description": "The name of the Link whose line got other sides, so a person reads which one.",
+          "$ref": "#/$defs/resourceName"
         },
         "from": {
           "description": "The side of the box it leaves: l, r, t or b.",
@@ -1270,9 +1648,8 @@
           "type": "array",
           "uniqueItems": true,
           "items": {
-            "description": "One id, as the design writes it.",
-            "type": "string",
-            "minLength": 1
+            "description": "A resource's id.",
+            "$ref": "#/$defs/resourceId"
           }
         }
       },
@@ -1329,8 +1706,7 @@
       "type": "array",
       "items": {
         "description": "A flow's id.",
-        "type": "string",
-        "minLength": 1
+        "$ref": "#/$defs/resourceId"
       }
     },
     "touchedBy": {
@@ -1338,8 +1714,7 @@
       "type": "array",
       "items": {
         "description": "A flow's id.",
-        "type": "string",
-        "minLength": 1
+        "$ref": "#/$defs/resourceId"
       }
     },
     "defaultViews": {
@@ -1393,21 +1768,24 @@
         },
         "from": {
           "description": "The id the step before stands on (its at): where the request is when this step begins, so the board knows which end of the line the step leaves from.",
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/resourceId"
         },
         "to": {
           "description": "The id this step stands on (its at): where the request is when this step ends, the end of the line the step arrives at. The same as from when the step stays on one block; such a leg has link null unless the design holds a traversing Link from that block to itself.",
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/resourceId"
         },
         "link": {
           "description": "The id of the Link the leg rides: one whose label the definitions name in features.edges.traverses and whose own from and to are this leg's from and to, either way. Only a Link drawn directly between the two ids counts; one ending on a group or frame that holds either of them does not. When several count, one drawn from from to to wins over one drawn the other way, then the id first in byte order. Null when none counts, and the board draws the leg without a link.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "minLength": 1
+          "oneOf": [
+            {
+              "description": "The Link's id.",
+              "$ref": "#/$defs/resourceId"
+            },
+            {
+              "description": "No Link: the step stays on its block, or no Link joins the two.",
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -1558,7 +1936,7 @@
       ]
     },
     "ruleGiven": {
-      "description": "What a rule is about: \"*\" is everything; otherwise every condition written must hold, and an empty map matches nothing. A value is \"*\", one value, or a list meaning any of.",
+      "description": "What a rule is about, by kind, group, role and view: \"*\" is everything; otherwise every condition written must hold, and an empty map matches nothing. A value is \"*\", one value, or a list meaning any of.",
       "oneOf": [
         {
           "description": "Everything.",
@@ -1596,14 +1974,36 @@
               ]
             },
             "group": {
-              "description": "The id of the group the thing sits in.",
+              "description": "The id of the group the thing sits in (ADR-ID-2).",
               "oneOf": [
                 {
                   "description": "Every value.",
                   "const": "*"
                 },
                 {
-                  "description": "One value, as the design writes it; \"*\" is every value, the branch before.",
+                  "description": "One group's id.",
+                  "$ref": "#/$defs/resourceId"
+                },
+                {
+                  "description": "Any of these values.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "description": "One group's id.",
+                    "$ref": "#/$defs/resourceId"
+                  }
+                }
+              ]
+            },
+            "role": {
+              "description": "The role of the block, its place.role: one of the role words, actor, interface, adapter or handler. Colouring by role is a built-in rule of this kind, which a project switches off with then: {}.",
+              "oneOf": [
+                {
+                  "description": "Every value.",
+                  "const": "*"
+                },
+                {
+                  "description": "One role word; \"*\" is every value, the branch before.",
                   "type": "string",
                   "minLength": 1,
                   "not": {
@@ -1615,7 +2015,7 @@
                   "type": "array",
                   "minItems": 1,
                   "items": {
-                    "description": "One value, as the design writes it.",
+                    "description": "One role word.",
                     "type": "string",
                     "minLength": 1
                   }
@@ -2227,6 +2627,673 @@
         "line-style",
         "line-width",
         "fade"
+      ],
+      "additionalProperties": false
+    },
+    "focus": {
+      "description": "What the design is focused on now, the blocks and groups marked with a star.",
+      "type": "object",
+      "properties": {
+        "items": {
+          "description": "The focused items, in order.",
+          "type": "array",
+          "items": {
+            "description": "One focused block or group.",
+            "type": "object",
+            "properties": {
+              "order": {
+                "description": "Its place in the focus, counted from 1, as the board numbers the stars.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "id": {
+                "description": "Its id, so a reader marks the right box.",
+                "$ref": "#/$defs/resourceId"
+              },
+              "name": {
+                "description": "Its name, so a reader lists the focus without the documents.",
+                "$ref": "#/$defs/resourceName"
+              },
+              "kind": {
+                "description": "Its kind, Block or Group, so a reader draws it as one; its id alone names it (ADR-ID-1).",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title, else its name, so a reader can list the focus without the documents.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "order",
+              "id",
+              "name",
+              "kind",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "note": {
+          "description": "Why the design is focused so, in the user's words; absent when nothing is said.",
+          "type": "string"
+        },
+        "since": {
+          "description": "Since when, as the user wrote it; absent when nothing is said.",
+          "type": "string"
+        },
+        "problems": {
+          "description": "Every focus entry that names nothing the design holds, so a reader shows the stale entry instead of dropping it.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/problem"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "problems"
+      ],
+      "additionalProperties": false
+    },
+    "boardResolved": {
+      "description": "design.yml's spec.board with every default filled in by e-designer, so the page holds no default of its own and draws a design that says nothing as one that says every default. Looks are not here: styles, rules and colours are their one home (ADR-STYLE-1); the severity bar is a built-in rule on severity, which draws the style's mark, and colouring by role a built-in rule on role.",
+      "type": "object",
+      "properties": {
+        "display": {
+          "description": "How the board opens: opinions that travel with the design, each still a toggle afterwards.",
+          "type": "object",
+          "properties": {
+            "groupsOpen": {
+              "description": "Whether groups start open, since a closed box says nothing.",
+              "type": "boolean"
+            },
+            "allFindings": {
+              "description": "Whether every finding is shown, not only those of the opened block.",
+              "type": "boolean"
+            },
+            "findingRail": {
+              "description": "Whether an opened block's findings are listed in a rail beside the board rather than around it.",
+              "type": "boolean"
+            },
+            "focus": {
+              "description": "Whether the board starts in the design's focus.",
+              "type": "boolean"
+            },
+            "follow": {
+              "description": "Whether the board follows a played flow's current step.",
+              "type": "boolean"
+            },
+            "layout": {
+              "description": "How the board is arranged: rows of boxes, or the hexagon of ports and adapters.",
+              "enum": [
+                "rows",
+                "hexagon"
+              ]
+            },
+            "hexagon": {
+              "description": "The hexagon's bands, innermost first; empty when no hexagon is drawn. Built in: Core (handler), Ports (interface), Adapters (adapter); actor stands outside every band.",
+              "type": "array",
+              "items": {
+                "description": "One band, whose place in the list is its identity.",
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "description": "What the band is called.",
+                    "type": "string"
+                  },
+                  "roles": {
+                    "description": "The roles that stand in the band, as written even when nothing declares them.",
+                    "type": "array",
+                    "items": {
+                      "description": "One role word.",
+                      "type": "string"
+                    }
+                  },
+                  "arc": {
+                    "description": "How much of the circle the band uses.",
+                    "enum": [
+                      "full",
+                      "top",
+                      "bottom"
+                    ]
+                  }
+                },
+                "required": [
+                  "label",
+                  "roles",
+                  "arc"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "spacing": {
+              "description": "How far apart the board puts things: each dial multiplies one gap and is never a pixel count.",
+              "type": "object",
+              "properties": {
+                "members": {
+                  "description": "The space inside a group, between its members and to its wall.",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "groups": {
+                  "description": "The space between two groups side by side.",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "rings": {
+                  "description": "Both hexagon spaces, band to band and block to block.",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "components": {
+                  "description": "The space between two components in a lane, or in the band of components in no group.",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "tidy": {
+                  "description": "The least space tidying leaves between two boxes.",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "members",
+                "groups",
+                "rings",
+                "components",
+                "tidy"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "groupsOpen",
+            "allFindings",
+            "findingRail",
+            "focus",
+            "follow",
+            "layout",
+            "hexagon",
+            "spacing"
+          ],
+          "additionalProperties": false
+        },
+        "canvas": {
+          "description": "How the canvas draws what is not a look.",
+          "type": "object",
+          "properties": {
+            "routing": {
+              "description": "How a line finds its way.",
+              "enum": [
+                "square",
+                "curve"
+              ]
+            },
+            "boxes": {
+              "description": "How a block draws when nothing else says: a diagram box or a component box.",
+              "enum": [
+                "diagram",
+                "components"
+              ]
+            },
+            "releaseLanes": {
+              "description": "How release lanes lie: rows stacked down the board, or columns across it.",
+              "enum": [
+                "rows",
+                "columns"
+              ]
+            },
+            "requestAxis": {
+              "description": "Which request axis a traced request's token wears; absent when the design names none, as only the design knows its axes.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "routing",
+            "boxes",
+            "releaseLanes"
+          ],
+          "additionalProperties": false
+        },
+        "ui": {
+          "description": "What each kind's box and inspector show, for every kind the design declares, by its kind in lower case, with the default kind's filled in where the design says nothing; only what is shown, never behaviour.",
+          "type": "object",
+          "properties": {
+            "node": {
+              "description": "Each kind's box, by kind in lower case.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "One kind's box.",
+                "type": "object",
+                "properties": {
+                  "parts": {
+                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1), and the bar down its edge is the mark the built-in severity rule draws, so neither is a part.",
+                    "type": "array",
+                    "items": {
+                      "description": "One part.",
+                      "enum": [
+                        "kindBadge",
+                        "start",
+                        "trace",
+                        "severity",
+                        "status",
+                        "title",
+                        "caption",
+                        "group",
+                        "code",
+                        "findings",
+                        "tags"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "parts"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "inspector": {
+              "description": "Each kind's inspector sections, by kind in lower case, in order.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "The sections, in order; a section the inspector does not draw is left out and said as the board problem inspector_section_unknown.",
+                "type": "array",
+                "items": {
+                  "description": "One section.",
+                  "enum": [
+                    "values",
+                    "status",
+                    "severity",
+                    "kind",
+                    "start",
+                    "contract",
+                    "tags",
+                    "flows",
+                    "code",
+                    "where",
+                    "links",
+                    "source",
+                    "body"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "node",
+            "inspector"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "display",
+        "canvas",
+        "ui"
+      ],
+      "additionalProperties": false
+    },
+    "kindResolved": {
+      "description": "One kind as e-designer resolves it from the schema, presentation, property and vocabulary chain, so the inspector, completion, help and the template read one answer and the page walks no chain of its own.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "description": "What the kind is called for people; the kind itself when its schema says nothing.",
+          "type": "string"
+        },
+        "namePrefix": {
+          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1).",
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*$"
+        },
+        "order": {
+          "description": "Where the kind sorts among the kinds, its schema's order else its place in the declarations.",
+          "type": "integer"
+        },
+        "finding": {
+          "description": "Whether the kind is a finding, a document class kind, attached to the blocks it points at.",
+          "type": "boolean"
+        },
+        "properties": {
+          "description": "What the kind draws, in its schema's order, each fully resolved; a broken reference yields no entry.",
+          "type": "array",
+          "items": {
+            "description": "One property, resolved.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "description": "The key a resource's spec writes, which may be dotted into a group, such as place.group.",
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "description": "The key's parts, the groups it sits in and then its own name.",
+                "type": "array",
+                "items": {
+                  "description": "One part.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "label": {
+                "description": "What the property is called for people: the presentation's label, else the property's.",
+                "type": "string"
+              },
+              "type": {
+                "description": "What the value is.",
+                "enum": [
+                  "text",
+                  "enum",
+                  "list",
+                  "markdown",
+                  "code",
+                  "flag",
+                  "number",
+                  "date"
+                ]
+              },
+              "widget": {
+                "description": "How the value is asked for. group: one of the design's groups, shown by name and written by id (ADR-ID-2).",
+                "enum": [
+                  "combo",
+                  "multi-select",
+                  "text",
+                  "label",
+                  "flag",
+                  "markdown",
+                  "date",
+                  "number",
+                  "group"
+                ]
+              },
+              "hint": {
+                "description": "What the value is for, in words for people; absent when the property says nothing.",
+                "type": "string"
+              },
+              "section": {
+                "description": "The definitions section the value is read under; absent when the property names none.",
+                "type": "string"
+              },
+              "sectionLabel": {
+                "description": "That section's label; absent when the section names nothing.",
+                "type": "string"
+              },
+              "values": {
+                "description": "The words an enum or list may take, resolved from the vocabulary; absent when the property names no list.",
+                "type": "array",
+                "items": {
+                  "description": "One word.",
+                  "type": "string"
+                }
+              },
+              "empty": {
+                "description": "How absence reads on screen; it never supplies a value.",
+                "type": "string"
+              },
+              "required": {
+                "description": "Whether a resource of the kind must write it; absent stays absent.",
+                "type": "boolean"
+              },
+              "suggestFrom": {
+                "description": "Where values already used in the design are offered from; a suggestion, never a check.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "path",
+              "label",
+              "type",
+              "widget"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "label",
+        "namePrefix",
+        "order",
+        "finding",
+        "properties"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "description": "One component as e-designer reads it from its file, the one reader the checks, the board and the layout engine share, so the page reads no document and no field is read two ways. Looks are not here: the board's styles give them.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The component's id.",
+          "$ref": "#/$defs/resourceId"
+        },
+        "name": {
+          "description": "The component's name, shown instead of its id.",
+          "$ref": "#/$defs/resourceName"
+        },
+        "kind": {
+          "description": "The component's kind, such as Block or Risk.",
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "description": "Its title, else its name.",
+          "type": "string"
+        },
+        "role": {
+          "description": "A block's role, its place.role, as written; absent when unstated.",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Its state.severity; absent when unstated.",
+          "type": "string"
+        },
+        "status": {
+          "description": "Its state.status; absent when unstated, as unstated differs from open.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Its metadata.tags.",
+          "type": "array",
+          "items": {
+            "description": "One tag.",
+            "type": "string"
+          }
+        },
+        "caption": {
+          "description": "Its caption lines; absent when it has none.",
+          "type": "array",
+          "items": {
+            "description": "One line.",
+            "type": "string"
+          }
+        },
+        "views": {
+          "description": "The views it is drawn in, its place.views; absent when unstated, which draws it in every view that draws its kind.",
+          "type": "array",
+          "items": {
+            "description": "One view's name.",
+            "type": "string"
+          }
+        },
+        "where": {
+          "description": "Where it is described, its source.where.",
+          "type": "array",
+          "items": {
+            "description": "One place.",
+            "type": "string"
+          }
+        },
+        "group": {
+          "description": "The id of the group it sits in; absent outside any group.",
+          "$ref": "#/$defs/resourceId"
+        },
+        "groupTitle": {
+          "description": "That group's title, else its name; absent with group.",
+          "type": "string"
+        },
+        "release": {
+          "description": "A block's release, its place.release; absent when unstated.",
+          "type": "string"
+        },
+        "start": {
+          "description": "Present and true on a block where reading begins.",
+          "const": true
+        },
+        "implements": {
+          "description": "Where its code is, its code.implements.",
+          "type": "string"
+        },
+        "operations": {
+          "description": "What a block must expose, its contract.operations.",
+          "type": "array",
+          "items": {
+            "description": "One operation.",
+            "type": "string"
+          }
+        },
+        "reads": {
+          "description": "The fields a handler consumes, its contract.reads.",
+          "type": "array",
+          "items": {
+            "description": "One field.",
+            "type": "string"
+          }
+        },
+        "writes": {
+          "description": "The fields a handler changes, its contract.writes.",
+          "type": "array",
+          "items": {
+            "description": "One field.",
+            "type": "string"
+          }
+        },
+        "probe": {
+          "description": "A command that proves the block works, its code.probe; run only when asked.",
+          "type": "string"
+        },
+        "service": {
+          "description": "The service name matched against a trace's spans, its code.service.",
+          "type": "string"
+        },
+        "body": {
+          "description": "Its description, as written; empty when it has none.",
+          "type": "string"
+        },
+        "links": {
+          "description": "The Links that leave it, each with where it goes.",
+          "type": "array",
+          "items": {
+            "description": "One Link.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "The Link's id.",
+                "$ref": "#/$defs/resourceId"
+              },
+              "name": {
+                "description": "The Link's name.",
+                "$ref": "#/$defs/resourceName"
+              },
+              "to": {
+                "description": "The id of the resource it reaches.",
+                "$ref": "#/$defs/resourceId"
+              },
+              "label": {
+                "description": "Its label; a label has one meaning, so it either traverses or annotates and is read one way everywhere.",
+                "type": "string"
+              },
+              "sides": {
+                "description": "The sides it leaves and reaches its boxes by, as <from>-<to>, when someone set them.",
+                "type": "string",
+                "pattern": "^[lrtb]-[lrtb]$"
+              },
+              "badge": {
+                "description": "The Link's badge, when its file writes one with text.",
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "description": "The badge's text.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "description": "What the badge means, for people.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "to",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "outside": {
+          "description": "Whether its role is one the design casts as outside the system (features.hexagon), so a reader offers it no contract.",
+          "type": "boolean"
+        },
+        "writable": {
+          "description": "Whether flows may write into it, as its role is one the design names for that, so a reader offers reads and writes.",
+          "type": "boolean"
+        },
+        "calls": {
+          "description": "A block's calls, the Links whose label traverses (features.edges.traverses), each way, so the hexagon check, the edges check and the page read one call graph; absent for a component that is not a block.",
+          "type": "object",
+          "properties": {
+            "out": {
+              "description": "The ids of the blocks it calls.",
+              "type": "array",
+              "items": {
+                "description": "A block's id.",
+                "$ref": "#/$defs/resourceId"
+              }
+            },
+            "in": {
+              "description": "The ids of the blocks that call it.",
+              "type": "array",
+              "items": {
+                "description": "A block's id.",
+                "$ref": "#/$defs/resourceId"
+              }
+            }
+          },
+          "required": [
+            "out",
+            "in"
+          ],
+          "additionalProperties": false
+        },
+        "notes": {
+          "description": "What the reader could not place on it, in words for people, so an unknown value is said and not dropped; absent when nothing.",
+          "type": "array",
+          "items": {
+            "description": "One note.",
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "title",
+        "tags",
+        "where",
+        "body",
+        "links",
+        "outside",
+        "writable"
       ],
       "additionalProperties": false
     }

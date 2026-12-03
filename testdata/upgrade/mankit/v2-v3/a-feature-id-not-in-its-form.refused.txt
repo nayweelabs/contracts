@@ -1,0 +1,1 @@
+the step does not give a mankit/v3/license-show.schema.json answer

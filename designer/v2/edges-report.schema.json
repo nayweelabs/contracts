@@ -5,13 +5,13 @@
   "description": "What check edges finds, from check edges -o json: every link that does not land on a component, then the labels no check reads. A link that lands nowhere fails the check; an unread label does not.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always EdgesReport, the kind of this answer, so a reader knows which schema its data meets.",
@@ -42,14 +42,13 @@
                 "type": "object",
                 "properties": {
                   "rule": {
-                    "description": "What is wrong, an open word. Known words: dangling: an end names nothing on the board, or nothing at all; not_a_component: an end names something that is not a component; unread: a label no selector names, so no check reads its links.",
+                    "description": "What is wrong, an open word. Known words: dangling: an end names nothing on the board; not_a_component: an end names something that is not a component; unread: a label no selector names, so no check reads its links.",
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9_]*$"
                   },
                   "link": {
                     "description": "The link's id; absent for unread, which is about a label.",
-                    "type": "string",
-                    "minLength": 1
+                    "$ref": "defs.schema.json#/$defs/resourceId"
                   },
                   "end": {
                     "description": "Which end: from or to; absent for unread.",

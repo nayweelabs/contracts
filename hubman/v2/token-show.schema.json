@@ -5,12 +5,12 @@
   "description": "How hubman reaches GitHub, as `nw-hubman token show -o json` gives it: which token it uses and where that comes from, whose it is, what it reaches, and the SSH key when git or ssh needs one. It never holds a token, only a masked hint of it. A token GitHub refused or that has expired is token_problem, and a key whose fingerprint cannot be read is fingerprint_problem, with what was found still given; errors is only for a run that failed, and then data is not given (kind Error). A repo the token cannot see is that row's problem in repos, and never in errors too.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v2/forms.yaml).",
           "const": "naywee/hubman/app/v2"
         },
         "kind": {
@@ -98,12 +98,12 @@
               "minLength": 1
             },
             "token_problem": {
-              "description": "Why the token in use does not work (problem/v1): GitHub refused it or it has expired, so a person renews or replaces it; left out when it works or there is no token.",
-              "$ref": "../../problem/v1/problem.schema.json"
+              "description": "Why the token in use does not work (problem/v2): GitHub refused it or it has expired, so a person renews or replaces it; left out when it works or there is no token.",
+              "$ref": "../../problem/v2/problem.schema.json"
             },
             "fingerprint_problem": {
-              "description": "Why the SSH key's fingerprint could not be read (problem/v1), such as a missing or unreadable .pub, so a person sees why fingerprint is left out; left out when it was read or there is no key.",
-              "$ref": "../../problem/v1/problem.schema.json"
+              "description": "Why the SSH key's fingerprint could not be read (problem/v2), such as a missing or unreadable .pub, so a person sees why fingerprint is left out; left out when it was read or there is no key.",
+              "$ref": "../../problem/v2/problem.schema.json"
             }
           },
           "additionalProperties": false

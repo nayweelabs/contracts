@@ -22,6 +22,14 @@ var steps = map[string]struct {
 	"mankit/v2-v3":   {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"licenser/v1-v2": {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
 	"hubman/v1-v2":   {contracts.UpgradeHubman, hubmanSchema("v1"), hubmanSchema("v2")},
+	"envelope/v2-v3": {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
+	"problem/v1-v2":  {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
+	"question/v1-v2": {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
+	"version/v1-v2":  {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
+	"mankit/v3-v4":   {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
+	// A released mankit file form and its naywee next version, each kind in the set it was released in.
+	"mankit-file/v1-v2": {contracts.UpgradeMankitFile, contracts.MankitFileSchema, mankitSchema("v4")},
+	"apiversion/v1-v2":  {contracts.UpgradeForms, fixed("apiversion/v1/forms.schema.json"), fixed("apiversion/v2/forms.schema.json")},
 }
 
 func fixed(schema string) func(string) string { return func(string) string { return schema } }
@@ -159,7 +167,7 @@ func TestEveryUpgradeSampleHasItsPartner(t *testing.T) {
 	}
 }
 
-// What a step must refuse: an answer that is not of the version it reads.
+// What a step must refuse, and why: each <case>.refused.json beside <case>.refused.txt, the words its error must hold, so a sample refused for another reason fails.
 func TestUpgradeStepsRefuseWhatIsNotTheirs(t *testing.T) {
 	refused, err := filepath.Glob("testdata/upgrade/*/*/*.refused.json")
 	if err != nil || len(refused) == 0 {
@@ -168,9 +176,44 @@ func TestUpgradeStepsRefuseWhatIsNotTheirs(t *testing.T) {
 	for _, path := range refused {
 		t.Run(path, func(t *testing.T) {
 			step, _, _ := stepOf(t, path)
-			if out, err := step(readFile(t, path)); err == nil {
+			want := strings.TrimSpace(string(readFile(t, strings.TrimSuffix(path, ".json")+".txt")))
+			out, err := step(readFile(t, path))
+			if err == nil {
 				t.Fatalf("the step took it and gave\n%s", out)
 			}
+			if !strings.Contains(err.Error(), want) {
+				t.Fatalf("refused for another reason: %v\nwant it to say %q", err, want)
+			}
 		})
+	}
+}
+
+// designer/app/v2 gives mankit's answers rather than copies, on envelope/v3 as mankit/v4's; its own kinds stay its own, and a mankit file that is no answer, such as the license file or a server record, is never one of its answers.
+func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
+	for kind, want := range map[string]string{
+		"FeatureList": "mankit/v4/feature-list.schema.json",
+		"Help":        "mankit/v4/help.schema.json",
+		"Server":      "designer/v2/server.schema.json",
+		"Board":       "designer/v2/board.schema.json",
+		"LicenseFile": "designer/v2/license-file.schema.json",
+	} {
+		if got := contracts.DesignerSchema("v2", kind); got != want {
+			t.Errorf("%s: %s, want %s", kind, got, want)
+		}
+	}
+}
+
+// A released mankit file kind private to one app is read by the set it was released in: the trial note by mankit/v3, the server record and store journal by mankit/v1; the shared queue files and the license are none.
+func TestMankitFileKindsAreReadInTheirReleasedSet(t *testing.T) {
+	for kind, want := range map[string]string{
+		"TrialStarted": "mankit/v3/trial-started.schema.json",
+		"Server":       "mankit/v1/server.schema.json",
+		"QueueBackend": "",
+		"StoreJournal": "mankit/v1/store-journal.schema.json",
+		"License":      "",
+	} {
+		if got := contracts.MankitFileSchema(kind); got != want {
+			t.Errorf("%s: %q, want %q", kind, got, want)
+		}
 	}
 }

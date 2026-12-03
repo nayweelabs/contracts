@@ -5,12 +5,12 @@
   "description": "What `nw-hubman product install`, `product update`, `product uninstall` and `self-update` did, one row per product, so a reader sees each product's outcome, from and to which version, without reading progress lines. Any failed row makes the command exit 1, any refused one exit 3 (failed wins).",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v2/forms.yaml).",
           "const": "naywee/hubman/app/v2"
         },
         "kind": {

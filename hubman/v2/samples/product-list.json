@@ -66,7 +66,7 @@
       "description": "Checklist runner with templates",
       "status": "not-installed",
       "problem": {
-        "apiVersion": "elderlygate/contracts/problem/v1",
+        "apiVersion": "naywee/contracts/problem/v2",
         "kind": "Problem",
         "type": "unread",
         "detail": "the latest release of checkman could not be looked up: GitHub answered 403"
@@ -98,7 +98,7 @@
       "placed": [
         {
           "role": "clone",
-          "path": "/home/user/.local/share/elderlygate/constitution"
+          "path": "/home/user/.local/share/naywee/constitution"
         }
       ],
       "infrastructure": true

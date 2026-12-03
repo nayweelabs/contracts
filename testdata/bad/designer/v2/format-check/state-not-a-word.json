@@ -1,0 +1,21 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "FormatCheck",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "folder": "/home/ada/shop/.designer",
+    "forms": [
+      {
+        "form": "naywee/designer/design/v3",
+        "state": "fine",
+        "documents": 1
+      }
+    ]
+  },
+  "errors": []
+}

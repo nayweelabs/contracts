@@ -5,12 +5,12 @@
   "description": "Where hubman placed a product, as `nw-hubman product path <product> -o json` gives it: its first command, else its live clone, else its checkout, else its folder. control-room and every CLAUDE.md that runs `path constitution` read it, so they find each other's files on a machine without knowing hubman's layout (ADR-S09). A product not installed, or whose path is gone, is an error, never an empty path.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v2/forms.yaml).",
           "const": "naywee/hubman/app/v2"
         },
         "kind": {

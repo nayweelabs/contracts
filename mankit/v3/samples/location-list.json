@@ -1,0 +1,29 @@
+{
+  "apiVersion": "elderlygate/example/app/v3",
+  "kind": "LocationList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "key": "config",
+      "label": "This app's config",
+      "path": "/home/ada/.config/naywee/example/config.yaml"
+    },
+    {
+      "key": "data",
+      "label": "This app's data",
+      "path": "/home/ada/.local/share/naywee/example"
+    },
+    {
+      "key": "token",
+      "label": "The server's token",
+      "path": "/home/ada/.local/share/naywee/example/servers/token",
+      "note": "its path only; the link signs a browser in"
+    }
+  ],
+  "errors": []
+}

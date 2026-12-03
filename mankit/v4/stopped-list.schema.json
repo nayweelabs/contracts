@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/stopped-list.schema.json",
+  "title": "stopped list",
+  "description": "The StoppedList answer on envelope/v3. What it answers, and its data, are mankit/v1's stopped-list.schema.json, the one home of both.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "../v1/stopped-list.schema.json#/$defs/kind"
+        },
+        "data": {
+          "$ref": "../v1/stopped-list.schema.json#/$defs/data"
+        }
+      }
+    }
+  ]
+}

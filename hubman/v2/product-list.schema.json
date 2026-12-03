@@ -5,12 +5,12 @@
   "description": "Every product in hubman's catalog and how it stands on this machine, as `nw-hubman product list -o json` gives it: control-room reads it to show what is installed and what an update would bring. A latest release that could not be looked up is that row's problem, and the rows are still given; errors is only for a run that failed, and then data is not given (kind Error).",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v2/forms.yaml).",
           "const": "naywee/hubman/app/v2"
         },
         "kind": {
@@ -94,8 +94,8 @@
                 "type": "boolean"
               },
               "problem": {
-                "description": "Why the latest release of this product could not be looked up (problem/v1), so a reader shows the row and says why available is missing; left out when it was looked up, or not asked for (--offline).",
-                "$ref": "../../problem/v1/problem.schema.json"
+                "description": "Why the latest release of this product could not be looked up (problem/v2), so a reader shows the row and says why available is missing; left out when it was looked up, or not asked for (--offline).",
+                "$ref": "../../problem/v2/problem.schema.json"
               }
             },
             "additionalProperties": false

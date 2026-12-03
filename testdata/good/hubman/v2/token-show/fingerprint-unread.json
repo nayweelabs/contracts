@@ -11,7 +11,7 @@
     "mode": "ssh",
     "ssh_key": "/home/user/.ssh/id_ed25519",
     "fingerprint_problem": {
-      "apiVersion": "elderlygate/contracts/problem/v1",
+      "apiVersion": "naywee/contracts/problem/v2",
       "kind": "Problem",
       "type": "unread",
       "detail": "no id_ed25519.pub beside the key, so its fingerprint cannot be read"

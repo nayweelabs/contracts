@@ -1,0 +1,183 @@
+{
+  "apiVersion": "elderlygate/designer/app/v1",
+  "kind": "Board",
+  "ran": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.5.0",
+    "contract": "v1"
+  },
+  "data": {
+    "contents": {
+      "kinds": {
+        "Definitions": [
+          {
+            "kind": "Definitions",
+            "id": "definitions",
+            "path": "definitions.yml",
+            "changedAt": 1794566861440,
+            "document": {
+              "apiVersion": "elderlygate/designer/design/v2",
+              "kind": "Definitions",
+              "metadata": {
+                "id": "definitions"
+              },
+              "spec": {
+                "vocabulary": {
+                  "door-state": [
+                    "free",
+                    "held",
+                    "ajar",
+                    "faulty"
+                  ]
+                },
+                "properties": {
+                  "holdDays": {
+                    "label": "Hold",
+                    "type": "number",
+                    "hint": "days a door is held before the parcel moves to the depot"
+                  },
+                  "reviewed": {
+                    "label": "Reviewed",
+                    "type": "flag"
+                  },
+                  "slaLabel": {
+                    "label": "SLA",
+                    "type": "text",
+                    "hint": "hours, as the contract writes it"
+                  },
+                  "answered": {
+                    "label": "Answered",
+                    "type": "date"
+                  },
+                  "decided": {
+                    "label": "Decided",
+                    "type": "date"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "Design": [
+          {
+            "kind": "Design",
+            "id": "default",
+            "path": "design.yml",
+            "changedAt": 1794566861444,
+            "document": {
+              "apiVersion": "elderlygate/designer/design/v2",
+              "kind": "Design",
+              "metadata": {
+                "id": "default",
+                "title": "A parcel locker"
+              },
+              "spec": {
+                "description": "**A worked example, small enough to read in one sitting.**\n\nThree blocks, one flow, one saved request and one suite — a person\ndrops a parcel into a locker and the ledger learns about it.\n\nNothing here is a real system. What is real is the *shape*: every file in\nthis design is byte-for-byte what the emitter renders, which is what makes\nthe directory usable as a fixture as well as an example.\n",
+                "board": {
+                  "links": {
+                    "calls": {
+                      "color": "#7d8794",
+                      "dashed": false
+                    },
+                    "related": {
+                      "color": "#a1668a",
+                      "dashed": true
+                    }
+                  }
+                },
+                "implementation": {
+                  "root": "."
+                }
+              }
+            }
+          }
+        ],
+        "Layout": [
+          {
+            "kind": "Layout",
+            "id": "",
+            "path": "layout.yml",
+            "changedAt": 1794566861442,
+            "document": {
+              "version": 3,
+              "views": {}
+            }
+          }
+        ]
+      },
+      "broken": [],
+      "board": {
+        "section": {
+          "links": {
+            "calls": {
+              "color": "#7d8794",
+              "dashed": false
+            },
+            "related": {
+              "color": "#a1668a",
+              "dashed": true
+            }
+          }
+        },
+        "problems": []
+      },
+      "focus": {
+        "items": [],
+        "problems": []
+      },
+      "purpose": {
+        "purpose": "reference",
+        "set": false,
+        "label": "reference (not set)"
+      },
+      "storage": "distributed"
+    },
+    "layoutSha256": "63b06e46a6ff444ea921888236ab2026f6fb880f8610bf55ae0855bf26f0bb25",
+    "defaultViews": [
+      {
+        "name": "structure",
+        "title": "Building Blocks View",
+        "question": "What are the parts, and what calls what?"
+      },
+      {
+        "name": "context",
+        "title": "Context View",
+        "question": "What is the system, who uses it, and what does it talk to?",
+        "draws": []
+      },
+      {
+        "name": "runtime",
+        "title": "Runtime View",
+        "question": "What happens, in order, when the system does its job?",
+        "draws": [
+          "Flow"
+        ]
+      },
+      {
+        "name": "deployment",
+        "title": "Deployment View",
+        "question": "What is installed where?",
+        "draws": []
+      }
+    ],
+    "openView": "structure",
+    "layoutPages": {
+      "structure": "structure",
+      "context": "context",
+      "runtime": "runtime",
+      "deployment": "deployment"
+    },
+    "flows": [],
+    "blockRoles": {},
+    "journeys": {},
+    "legs": {},
+    "requests": [],
+    "suites": [],
+    "bindings": {},
+    "findings": {},
+    "refused": [],
+    "problems": []
+  },
+  "errors": []
+}
