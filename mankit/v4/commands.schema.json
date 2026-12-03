@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/commands.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/commands.schema.json",
   "title": "commands",
   "description": "The Commands answer on envelope/v3: what GET /api/commands answers, every command this server serves over HTTP, and which of them the machine made CLI only with NW_{PRODUCT}_COMMAND_{COMMAND}_CLI_ONLY=true (ADR-S04). Its kind is mankit/v3's; its data is its own, since mankit/v3's names the released variable, without COMMAND_. A page reads it once to know which actions it can run and to show a CLI-only one as such before it is clicked, instead of learning it from a refusal. mankit serve makes it for every app from the commands its routes name and the variables it read when it started, so it changes only when the server restarts. A request to a CLI-only command is refused with reason cli_only.",
   "allOf": [
@@ -10,7 +10,7 @@
     {
       "properties": {
         "kind": {
-          "$ref": "../v3/commands.schema.json#/allOf/1/properties/kind"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/commands.schema.json#/allOf/1/properties/kind"
         },
         "data": {
           "description": "The commands of this server over HTTP, so a page knows what it can run here, marks a CLI-only action as such, does not offer to run it, and says how to run it in a terminal (ADR-S04). The variables are not in config.yaml, so the page shows them and never switches them off.",

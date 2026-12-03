@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/validate.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/validate.schema.json",
   "title": "validate",
   "description": "What design check found: how many files it checked and its warnings. Each problem is an error of the envelope and makes the exit code non-zero, so a reader decides by the errors and shows the warnings.",
   "allOf": [

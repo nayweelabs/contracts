@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/layout-file.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/layout-file.schema.json",
   "title": "layout file",
   "description": "A design's layout.yml in the form naywee/designer/layout/v2, as nw-designer writes it: a Resource (ADR-S15) holding, for each view the design draws, the place of every box it draws and, for a view drawn as a hexagon, of every block on it, so the board draws what is kept and works out no place. Every box, line and hexagon place is kept under its resource's id (ADR-ID-2), so a rename leaves layout.yml as it is. A place nobody gave is worked out once, by nw-designer, when a write leaves a box without one. The form before it and its upgrade: apiversion/v2/forms.yaml. Not a design change: no resource file holds a place.",
   "type": "object",

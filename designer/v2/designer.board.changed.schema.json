@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/designer.board.changed.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/designer.board.changed.schema.json",
   "title": "board changed",
   "description": "Something the board draws moved: a file of the design, the definitions that feed it, or the machine config, so a board reads the design again. Sent while live events are on, from the revision's own fingerprint of the part (card 5f31 in e-designer).",
   "allOf": [
     {
-      "$ref": "../../event/v1/event.schema.json"
+      "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
     },
     {
       "properties": {

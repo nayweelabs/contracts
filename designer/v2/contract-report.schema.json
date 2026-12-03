@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/contract-report.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/contract-report.schema.json",
   "title": "contract report",
   "description": "What check contract finds, from check contract -o json: where a block that holds state and the flows disagree on the fields it writes. A finding never fails the check, since either side may be the wrong one.",
   "allOf": [

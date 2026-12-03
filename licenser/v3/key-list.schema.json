@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/licenser/v3/key-list.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/licenser/v3/key-list.schema.json",
   "title": "key list",
   "description": "The KeyList answer on envelope/v3, for a reader that asks nw-licenser for contract v3. What it answers, and each key, are licenser/v1's key-list.schema.json, the one home of both.",
   "allOf": [
@@ -14,13 +14,13 @@
           "const": "naywee/licenser/app/v3"
         },
         "kind": {
-          "$ref": "../v1/key-list.schema.json#/allOf/1/properties/kind"
+          "$ref": "https://github.com/ElderlyGate/contracts/licenser/v1/key-list.schema.json#/allOf/1/properties/kind"
         },
         "source": {
           "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
           "properties": {
             "app": {
-              "$ref": "../v1/key-list.schema.json#/allOf/1/properties/ran/properties/app"
+              "$ref": "https://github.com/ElderlyGate/contracts/licenser/v1/key-list.schema.json#/allOf/1/properties/ran/properties/app"
             },
             "contract": {
               "description": "Always v3, the contract version this schema belongs to.",
@@ -29,7 +29,7 @@
           }
         },
         "data": {
-          "$ref": "../v1/key-list.schema.json#/allOf/1/properties/data"
+          "$ref": "https://github.com/ElderlyGate/contracts/licenser/v1/key-list.schema.json#/allOf/1/properties/data"
         }
       }
     }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/project-migrate.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/project-migrate.schema.json",
   "title": "project migrate",
   "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written.",
   "allOf": [

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/config.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/config.schema.json",
   "title": "config",
   "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers.",
   "allOf": [

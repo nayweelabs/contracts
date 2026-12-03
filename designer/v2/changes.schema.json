@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/changes.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/changes.schema.json",
   "title": "changes",
   "description": "What a write answers when it has no answer of its own: every file it touched, each with the id and name of the resource it holds, so one reader reads them all and a create says the id and name it gave. These writes answer it: resource create, edit, delete and move; link create, delete and sides unset; design create, edit, rename, move and delete; layout box set and unset, layout line set and layout view set; view set; vocabulary add, edit, move, remove and rename; flow step edit; config apply; format write. A write with an answer of its own gives that instead: apply (Apply), focus set and unset (FocusSet, FocusClear), layout tidy, line tidy and arrange (TidyLayout, TidyLines, ArrangeLayout), project add, create, rename, move and remove (ProjectList), project migrate (ProjectMigrate), and mankit's for features, licenses, the queue, the store and the servers.",
   "allOf": [

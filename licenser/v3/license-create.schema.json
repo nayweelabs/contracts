@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/licenser/v3/license-create.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/licenser/v3/license-create.schema.json",
   "title": "license create",
   "description": "What nw-licenser license create answers with -o json, on envelope/v3, once it has signed a license of naywee/mankit/license/v3 (mankit/v4's license-file.schema.json) and written it to a new file. What it answers, and its data, are licenser/v2's license-create.schema.json, the one home of both; licenser/v2's LicenseCreate is the answer before it.",
   "allOf": [
@@ -13,13 +13,13 @@
           "$ref": "key-list.schema.json#/allOf/1/properties/apiVersion"
         },
         "kind": {
-          "$ref": "../v1/license-create.schema.json#/allOf/1/properties/kind"
+          "$ref": "https://github.com/ElderlyGate/contracts/licenser/v1/license-create.schema.json#/allOf/1/properties/kind"
         },
         "source": {
           "$ref": "key-list.schema.json#/allOf/1/properties/source"
         },
         "data": {
-          "$ref": "../v2/license-create.schema.json#/allOf/1/properties/data"
+          "$ref": "https://github.com/ElderlyGate/contracts/licenser/v2/license-create.schema.json#/allOf/1/properties/data"
         }
       }
     }

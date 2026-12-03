@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/roundtrip-report.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/roundtrip-report.schema.json",
   "title": "roundtrip report",
   "description": "What check roundtrip finds, from check roundtrip -o json: whether each flow comes back the same after e-designer writes it and reads it again. A flow that does not fails the check.",
   "allOf": [

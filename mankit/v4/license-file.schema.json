@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/license-file.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/license-file.schema.json",
   "title": "license file",
   "description": "A license file of naywee/mankit/license/v3 on disk: mankit/v3's license-file.schema.json under the org word naywee, the same shape, its payload and signature meaning what that schema says (their one home). nw-licenser writes it from mankit v5 on. A license signed as v3 opens only apps on mankit v5 and later; an app on mankit v4 reads only license/v2 and refuses it. mankit reads elderlygate/mankit/license/v2 as well, for good, and never rewrites it: an issued license is signed bytes, passed on and kept as it was (ADR-S15). A file that is neither this shape nor license/v2's is refused as unreadable.",
   "type": "object",
@@ -16,13 +16,13 @@
       "const": "naywee/mankit/license/v3"
     },
     "kind": {
-      "$ref": "../v3/license-file.schema.json#/properties/kind"
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-file.schema.json#/properties/kind"
     },
     "metadata": {
-      "$ref": "../v3/license-file.schema.json#/properties/metadata"
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-file.schema.json#/properties/metadata"
     },
     "spec": {
-      "$ref": "../v3/license-file.schema.json#/properties/spec"
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-file.schema.json#/properties/spec"
     }
   },
   "additionalProperties": false

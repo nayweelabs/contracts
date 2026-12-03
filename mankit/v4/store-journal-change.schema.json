@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/store-journal-change.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/store-journal-change.schema.json",
   "title": "store journal change",
   "description": "One line after a store journal's first: one write of the change, logged before it is made, so putting the change back undoes it (ADR-S22). How the lines of a journal follow each other is in the StoreJournal schema. apiVersion, kind and metadata never change; spec may grow (ADR-S15).",
   "type": "object",
@@ -42,7 +42,7 @@
       "properties": {
         "key": {
           "description": "The thing written, by its key (a store key, defs.schema.json), so putting it back never reaches outside the scope.",
-          "$ref": "../v1/defs.schema.json#/$defs/storeKey"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/storeKey"
         },
         "before": {
           "description": "What the file held before the write, so putting it back writes it again. The content, base64 in the standard alphabet with padding (RFC 4648 §4), as a file may hold any bytes; an empty file is the empty string. Left out where there was no file, so putting it back removes the one the write made; never null.",
@@ -62,7 +62,7 @@
         },
         "from": {
           "description": "The key the folder at key was moved from, whole, so putting it back is one move back. Only with dir, never with gone.",
-          "$ref": "../v1/defs.schema.json#/$defs/storeKey"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/storeKey"
         }
       },
       "dependentSchemas": {

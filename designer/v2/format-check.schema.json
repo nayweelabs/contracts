@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/format-check.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/format-check.schema.json",
   "title": "format check",
   "description": "How many design files are in each apiVersion form, from format check, so a person or a script knows whether format write has anything to upgrade (ADR-S16). format check exits non-zero when a form is old or unknown.",
   "allOf": [

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/defs.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/defs.schema.json",
   "title": "shared shapes",
   "description": "The shapes several designer answers share, written once and referenced with $ref, so each is described in one place. The document itself takes one of each, so its sample shows them.",
   "type": "object",
@@ -1619,7 +1619,7 @@
           "description": "Why the step refused, empty when it did what was asked, as the step's own envelope says it.",
           "type": "array",
           "items": {
-            "$ref": "../../error/v1/error.schema.json"
+            "$ref": "https://github.com/ElderlyGate/contracts/error/v1/error.schema.json"
           }
         }
       },
