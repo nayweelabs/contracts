@@ -12,7 +12,7 @@
   ],
   "properties": {
     "apiVersion": {
-      "description": "The form the document is in, so a reader knows which schema it meets (apiversion/v1/forms.yaml). The same at every level, so one reader reads all three.",
+      "description": "The form the document is in, so a reader knows which schema it meets (apiversion/v2/forms.yaml). The same at every level, so one reader reads all three.",
       "const": "naywee/designer/agent/v1"
     },
     "kind": {

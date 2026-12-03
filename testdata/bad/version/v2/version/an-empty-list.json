@@ -1,0 +1,14 @@
+{
+  "apiVersion": "naywee/contracts/version/v2",
+  "kind": "Version",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "2.3.0",
+    "contract": "v2"
+  },
+  "data": {
+    "supportedContracts": []
+  },
+  "errors": []
+}

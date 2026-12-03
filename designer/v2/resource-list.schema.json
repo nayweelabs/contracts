@@ -5,12 +5,12 @@
   "description": "The resources of a design, from resource list: of one kind, or every kind when none is named, each as its file holds it. Blocks alone answer BlockList (block-list.schema.json); every other kind, and no kind, answers this.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
           "const": "naywee/designer/app/v2"
         },
         "kind": {

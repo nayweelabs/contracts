@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/queue-list.schema.json",
+  "title": "queue list",
+  "description": "The QueueList answer on envelope/v3. What it answers, and its data, are mankit/v1's queue-list.schema.json, the one home of both: the tickets stay in their released form, as the queue's files are shared by app versions (forms/v2 row elderlygate/mankit/queue/v1).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "../v1/queue-list.schema.json#/$defs/kind"
+        },
+        "data": {
+          "$ref": "../v1/queue-list.schema.json#/$defs/data"
+        }
+      }
+    }
+  ]
+}

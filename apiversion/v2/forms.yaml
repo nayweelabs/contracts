@@ -1,0 +1,121 @@
+apiVersion: naywee/contracts/forms/v2
+kind: ApiVersionForms
+forms:
+  - new: naywee/contracts/forms/v2
+    old: [elderlygate/contracts/app/v1]
+    app: contracts
+    kinds: [ApiVersionForms]
+    note: "This table (apiversion/v2): every form, its old forms and its kinds. apiversion/v1/forms.yaml is the same table as released, kept frozen and never updated; contracts UpgradeForms moves a v1 table. mankit's answers every app gives come with the app's own form and are not rows: an app answers them by the mankit set of its contract's envelope, mankit/v4 on envelope/v3, mankit/v3 (or mankit/v2 where v3 has none) on envelope/v2, mankit/v1 on envelope/v1"
+  - new: naywee/designer/design/v3
+    old: [elderlygate/designer/design/v2, core/design/v2, core/system/v1]
+    app: designer
+    kinds: [Design, Definitions, "*"]
+    note: "The files of a design. Kinds are open, the built-in ones (Block, Group, Flow, Link, Adr, Question, Risk, Suite, Request, Open, Contradiction, Suggestion) and the ones a project declares share this apiVersion; every product's design uses it. Since v3 every resource has an id (32 lowercase hex, never changed), a unique name that may change and a free title (ADR-ID-1); a resource's file is <kind>/<id>.yml and every reference holds an id, the fields designer/v2 defs.schema.json document lists (ADR-ID-2). A name is never 8 or more lowercase hex characters, an id's prefix. The upgrade gives each resource a new id and makes its old id its name (ADR-ID-3); it refuses a design with an old id of 8 or more lowercase hex characters, naming the resource, to be renamed on design/v2 first. Since v3 a design's looks are styles, colours and rules in its definitions, and an element names its own in ui-design.styles; v2's look, border-style and line-style lists, status mark, color, recede and badge, spec.board.links, a kind's schemas palette, and an element's ui-design look, background, border, borderStyle, color and style are gone. A raw hex or rgb() colour in a v2 look is refused (raw_color) and the upgrade stops until it is a theme colour or one declared in colors"
+    upgrade: hubman product migrate designer <folder>
+  - new: naywee/designer/layout/v2
+    old: [elderlygate/designer/layout/v1]
+    app: designer
+    kinds: [Layout]
+    note: "A design's layout.yml as a Resource holding every drawn box's place, each under its resource's id (designer/v2 layout-file.schema.json, ADR-ID-2); it is upgraded with the design's files, in the same step, as its keys follow their new ids (ADR-ID-3). layout/v1 is the bare layout.yml before it, with no apiVersion line (its shape: the layout/v1 branch of designer/v2 design-contents.schema.json)"
+    upgrade: hubman product migrate designer <folder>
+  - new: elderlygate/designer/app/v1
+    app: designer
+    kinds: [Version, DesignList, BlockList, Block, ProjectList, Config, ConfigConfirm, ConfigPaths, RawFile, DesignContents, Views, Resource, Board, Revision, FeatureList, Changes, Apply, FocusSet, FocusClear, TidyLayout, TidyLines, ArrangeLayout, MigrateLayout, AgentInstructionsShow]
+    note: Answers and events of designer, contract v1. Answer kinds not listed here are in the envelope only for now, with no schema of their own yet
+  - new: naywee/designer/app/v2
+    app: designer
+    kinds: [DesignList, BlockList, ResourceList, Block, Resource, ProjectList, Config, ConfigConfirm, ConfigPath, ConfigPaths, RawFile, DesignContents, Views, Board, Revision, Meta, Changed, Changes, Apply, FocusSet, FocusClear, Focus, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow, Check, Coverage, ConformanceReport, ContractReport, EdgesReport, HexagonReport, RoundtripReport, Export, Template, Where, Validate, FormatCheck, Explain]
+    note: "Answers and events of nw-designer, contract v2, on envelope/v3 with problem/v2, for naywee/designer/design/v3. Its version answer is contracts version/v2, a change waiting for a yes question/v2, and mankit's answers, such as Help and FeatureList, mankit/v4's. The step from app/v1 (contracts UpgradeDesigner) refuses an answer that names resources by their old ids, such as a non-empty Block, BlockList, Resource, Board or DesignContents: only the design's upgrade gives the new ids (ADR-ID-3)"
+  - new: naywee/designer/config/v1
+    app: designer
+    kinds: [Config]
+    note: "Designer's config.yaml as a Resource (designer/v2 app-config.schema.json, on mankit/v3 app-config): mankit's keys and Designer's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
+  - new: naywee/designer/agent/v1
+    app: designer
+    kinds: [AgentInstructions]
+    note: The rules designer gives an AI agent, one document per level (built-in, machine, project), merged by rule id; its schema is designer/v2's agent-instructions
+  - new: elderlygate/control-room/app/v1
+    app: control-room
+    kinds: [Snapshot, EpicList, Epic, EpicDesign, OutlawList, WorkList, Activity, Usage, RecordReport, SettingList, Product, Card]
+    note: Answers of control-room, contract v1, on envelope/v2. Snapshot, SettingList, OutlawList and WorkList have schemas; the other kinds are in the envelope only for now, with no schema of their own yet
+  - new: naywee/hubman/app/v1
+    app: hubman
+    kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ReleaseList, TokenShow, Doctor]
+    note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; its config list and set, location list and confirm list answers are mankit's ConfigList, LocationList and ConfirmList (mankit/v3)"
+  - new: naywee/hubman/catalog/v1
+    app: hubman
+    kinds: [Catalog]
+    note: "hubman's catalog.yaml as a Resource (hubman/v1 catalog.schema.json): the groups and products it knows and how each is installed. The bare catalog.yaml before it carried version: 1 and no apiVersion"
+  - new: naywee/hubman/installed/v1
+    app: hubman
+    kinds: [Installed]
+    note: "hubman's installed.json as a Resource (hubman/v1 installed.schema.json): what it installed and every path it placed; two hubman versions read it at once, so its spec, each product's record and every shape under it stay open; it carries version: 2, which hubman v1.x refuses. The bare installed.json before it carried version: 1 and no apiVersion"
+  - new: elderlygate/licenser/app/v1
+    app: licenser
+    kinds: [KeyList, LicenseCreate]
+    note: Answers of nw-licenser, contract v1 (ADR-L7). The license file it writes is mankit's, elderlygate/mankit/license/v1. Answer kinds not listed here (key create) are in the envelope only for now
+  - new: elderlygate/licenser/app/v2
+    app: licenser
+    kinds: [KeyList, LicenseCreate]
+    note: "Answers of nw-licenser, contract v2, on envelope/v2 with Problems (ADR-L7). The license file it writes is mankit's, elderlygate/mankit/license/v2, of the one kind license (ADR-L8). Its help answer is mankit/v2's Help; answer kinds not listed here (key create) are in the envelope only for now"
+  - new: elderlygate/kanban/board/v1
+    old: [app/kanban/v1]
+    app: kanban
+    kinds: [Card, Epic, Feature, Story, Task, Bug]
+    note: The cards of a board, read by control-room
+    upgrade: hubman product migrate kanban <folder>
+  - new: naywee/kanban/app/v1
+    app: kanban
+    kinds: [Help]
+    note: "Answers of nw-kanban, contract v1, on envelope/v3 with problem/v2, from mankit v5 on. Its version answer is contracts version/v2 and its help answer mankit/v4's Help; its other answers have no schema of their own yet"
+  - new: elderlygate/work-records/log/v1
+    old: [org/work-record/v1]
+    app: work-records
+    kinds: [WorkRecord]
+    note: Work records the org skill writes and control-room reads
+    upgrade: hubman product migrate work-records <folder>
+  - new: naywee/mankit/server/v2
+    old: [elderlygate/mankit/server/v1]
+    app: mankit
+    kinds: [Server]
+    note: "The record a detached serve writes for every app (mankit serve, mankit/v4 server). A record lives only while its server runs, so mankit reads a v1 record and never rewrites it"
+  - new: elderlygate/mankit/queue/v1
+    app: mankit
+    kinds: [QueueTicket, QueueBackend]
+    note: "The change queue's files in a served folder's .queue/ (mankit queue, mankit/v1): QueueTicket, a change waiting its turn; QueueBackend, the marker naming how every writer takes turns. App versions share a served folder, so these signal files keep their released form until mankit's next major (ADR-S15)"
+  - new: elderlygate/mankit/store/v1
+    app: mankit
+    kinds: [StoreUnfinished]
+    note: "The store's unfinished mark in a served folder's .queue/ (mankit store, ADR-S22, mankit/v1): a change not yet finished. Shared by app versions like the queue's files, so it keeps its released form until mankit's next major (ADR-S15); a journal of this form, as mankit v4 wrote it, is read and never rewritten (naywee/mankit/store/v2)"
+  - new: naywee/mankit/store/v2
+    app: mankit
+    kinds: [StoreJournal, StoreJournalChange]
+    note: "The store's journal (mankit store, ADR-S22, mankit/v4): StoreJournal, its first line naming its writer and scope, and StoreJournalChange, each write after it, JSON lines in the user's own data folder. A journal in elderlygate/mankit/store/v1 lives only until its change is put back and the next run may be another version, so mankit reads it and never rewrites it"
+  - new: elderlygate/mankit/license/v1
+    app: mankit
+    kinds: [License]
+    note: "A signed license file (mankit licenses, ADR-L1, L8): nw-licenser writes it, every app reads it from the org's or its own place"
+  - new: elderlygate/mankit/license/v2
+    app: mankit
+    kinds: [License]
+    note: "A signed license file (mankit/v3 license-file, ADR-L1, L8, L10): nw-licenser writes it. A license/v1 file is never upgraded, as its signature covers its bytes; since mankit v5 it is refused, saying to ask for a new license file"
+  - new: naywee/mankit/trial/v2
+    old: [elderlygate/mankit/trial/v1]
+    app: mankit
+    kinds: [TrialStarted]
+    note: "The plain, unsigned note in an app's own folder saying when and on which install its trial started (mankit/v4 trial-started, ADR-L9); the trial is a rule in mankit, not a license. mankit rewrites a v1 note once"
+  - new: naywee/contracts/problem/v2
+    old: [elderlygate/contracts/problem/v1]
+    app: contracts
+    kinds: [Problem]
+    note: "The one Problem shape for every app's errors and problems (ADR-S21), on envelope/v3; a contract on envelope/v2 keeps problem/v1, and error/v1 stays on envelope/v1 until each app moves. contracts UpgradeEnvelopeV3 moves an answer"
+  - new: naywee/contracts/question/v2
+    old: [elderlygate/contracts/question/v1]
+    app: contracts
+    kinds: [Question]
+    note: "The one answer for a change waiting for a yes, in every app (ADR-S04), for a contract on envelope/v3; a contract on envelope/v1 or v2 keeps question/v1. contracts UpgradeQuestion moves one"
+  - new: naywee/contracts/version/v2
+    old: [elderlygate/contracts/version/v1]
+    app: contracts
+    kinds: [Version]
+    note: "The one version answer (ADR-S03) for a contract on envelope/v3; a contract on envelope/v1 or v2 keeps version/v1, and designer/v1 Version stays until each app moves. contracts UpgradeVersion moves one"

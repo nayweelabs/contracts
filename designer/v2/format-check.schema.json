@@ -5,12 +5,12 @@
   "description": "How many design files are in each apiVersion form, from format check, so a person or a script knows whether format write has anything to upgrade (ADR-S16). format check exits non-zero when a form is old or unknown.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
           "const": "naywee/designer/app/v2"
         },
         "kind": {
@@ -50,7 +50,7 @@
                     "type": "string"
                   },
                   "state": {
-                    "description": "current: this version's own form; old: the form before it, which format write upgrades (apiversion/v1/forms.yaml); unknown: a form this version does not read; newer: a form of a later version, never written over.",
+                    "description": "current: this version's own form; old: the form before it, which format write upgrades (apiversion/v2/forms.yaml); unknown: a form this version does not read; newer: a form of a later version, never written over.",
                     "enum": [
                       "current",
                       "old",

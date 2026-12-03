@@ -1,31 +1,27 @@
 apiVersion: elderlygate/contracts/app/v1
 kind: ApiVersionForms
 forms:
-  - new: naywee/designer/design/v3
+  - new: elderlygate/designer/design/v3
     old: [elderlygate/designer/design/v2, core/design/v2, core/system/v1]
     app: designer
     kinds: [Design, Definitions, "*"]
-    note: "The files of a design. Kinds are open, the built-in ones (Block, Group, Flow, Link, Adr, Question, Risk, Suite, Request, Open, Contradiction, Suggestion) and the ones a project declares share this apiVersion; every product's design uses it. Since v3 every resource has an id (32 lowercase hex, never changed), a unique name that may change and a free title (ADR-ID-1); a resource's file is <kind>/<id>.yml and every reference holds an id, the fields designer/v2 defs.schema.json document lists (ADR-ID-2). A name is never 8 or more lowercase hex characters, an id's prefix. The upgrade gives each resource a new id and makes its old id its name (ADR-ID-3); it refuses a design with an old id of 8 or more lowercase hex characters, naming the resource, to be renamed on design/v2 first. Since v3 a design's looks are styles, colours and rules in its definitions, and an element names its own in ui-design.styles; v2's look, border-style and line-style lists, status mark, color, recede and badge, spec.board.links, a kind's schemas palette, and an element's ui-design look, background, border, borderStyle, color and style are gone. A raw hex or rgb() colour in a v2 look is refused (raw_color) and the upgrade stops until it is a theme colour or one declared in colors"
+    note: The files of a design. Kinds are open, the built-in ones (Block, Group, Flow, Link, Adr, Question, Risk, Suite, Request, Open, Contradiction, Suggestion) and the ones a project declares share this apiVersion; every product's design uses it. Since v3 a design's looks are styles, colours and rules in its definitions, and an element names its own in ui-design.styles; v2's look, border-style and line-style lists, status mark, color, recede and badge, spec.board.links and an element's ui-design look, background, border, borderStyle, color and style are gone
     upgrade: hubman product migrate designer <folder>
-  - new: naywee/designer/layout/v2
+  - new: elderlygate/designer/layout/v2
     old: [elderlygate/designer/layout/v1]
     app: designer
     kinds: [Layout]
-    note: "A design's layout.yml as a Resource holding every drawn box's place, each under its resource's id (designer/v2 layout-file.schema.json, ADR-ID-2); it is upgraded with the design's files, in the same step, as its keys follow their new ids (ADR-ID-3). layout/v1 is the bare layout.yml before it, with no apiVersion line (its shape: the layout/v1 branch of designer/v2 design-contents.schema.json)"
+    note: "A design's layout.yml as a Resource holding every drawn box's place (designer/v2 layout-file.schema.json). layout/v1 is the bare layout.yml before it, with no apiVersion line (its shape: the layout/v1 branch of designer/v2 design-contents.schema.json)"
     upgrade: hubman product migrate designer <folder>
   - new: elderlygate/designer/app/v1
     app: designer
     kinds: [Version, DesignList, BlockList, Block, ProjectList, Config, ConfigConfirm, ConfigPaths, RawFile, DesignContents, Views, Resource, Board, Revision, FeatureList, Changes, Apply, FocusSet, FocusClear, TidyLayout, TidyLines, ArrangeLayout, MigrateLayout, AgentInstructionsShow]
     note: Answers and events of designer, contract v1. Answer kinds not listed here are in the envelope only for now, with no schema of their own yet
-  - new: naywee/designer/app/v2
+  - new: elderlygate/designer/app/v2
     app: designer
-    kinds: [DesignList, BlockList, ResourceList, Block, Resource, ProjectList, Config, ConfigConfirm, ConfigPath, ConfigPaths, RawFile, DesignContents, Views, Board, Revision, Meta, Changed, Changes, Apply, FocusSet, FocusClear, Focus, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow, Check, Coverage, ConformanceReport, ContractReport, EdgesReport, HexagonReport, RoundtripReport, Export, Template, Where, Validate, FormatCheck, Explain]
-    note: "Answers and events of nw-designer, contract v2, on envelope/v2 with Problems, for naywee/designer/design/v3. Its version answer is contracts version/v1, its help answer mankit/v2's Help and its feature list mankit/v3's FeatureList. The step from app/v1 (contracts UpgradeDesigner) refuses an answer that names resources by their old ids, such as a non-empty Block, BlockList, Resource, Board or DesignContents: only the design's upgrade gives the new ids (ADR-ID-3)"
-  - new: naywee/designer/config/v1
-    app: designer
-    kinds: [Config]
-    note: "Designer's config.yaml as a Resource (designer/v2 app-config.schema.json, on mankit/v3 app-config): mankit's keys and Designer's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
-  - new: naywee/designer/agent/v1
+    kinds: [DesignList, BlockList, Block, ProjectList, Config, ConfigConfirm, ConfigPaths, RawFile, DesignContents, Views, Resource, Board, Revision, FeatureList, Changes, Apply, FocusSet, FocusClear, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow]
+    note: Answers and events of designer, contract v2, on envelope/v2 with Problems, for design/v3; the version answer is contracts version/v1
+  - new: elderlygate/designer/agent/v1
     app: designer
     kinds: [AgentInstructions]
     note: The rules designer gives an AI agent, one document per level (built-in, machine, project), merged by rule id; its schema is designer/v2's agent-instructions
@@ -36,7 +32,7 @@ forms:
   - new: naywee/hubman/app/v1
     app: hubman
     kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ReleaseList, TokenShow, Doctor]
-    note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; its config list and set, location list and confirm list answers are mankit's ConfigList, LocationList and ConfirmList (mankit/v3)"
+    note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; answer kinds not listed here (config list and set, location list, confirm list) are in the envelope only for now"
   - new: naywee/hubman/catalog/v1
     app: hubman
     kinds: [Catalog]
@@ -59,10 +55,6 @@ forms:
     kinds: [Card, Epic, Feature, Story, Task, Bug]
     note: The cards of a board, read by control-room
     upgrade: hubman product migrate kanban <folder>
-  - new: naywee/kanban/app/v1
-    app: kanban
-    kinds: [Help]
-    note: "Answers of nw-kanban, contract v1, on envelope/v2 with Problems, from mankit v5 on. Its help answer is mankit/v2's Help; its other answers have no schema of their own yet"
   - new: elderlygate/work-records/log/v1
     old: [org/work-record/v1]
     app: work-records
@@ -88,7 +80,7 @@ forms:
   - new: elderlygate/mankit/license/v2
     app: mankit
     kinds: [License]
-    note: "A signed license file (mankit/v3 license-file, ADR-L1, L8, L10): nw-licenser writes it. A license/v1 file is never upgraded, as its signature covers its bytes; since mankit v5 it is refused, saying to ask for a new license file"
+    note: "A signed license file (mankit/v3 license-file, ADR-L1, L8, L10): nw-licenser writes it. A license/v1 file is never upgraded, as its signature covers its bytes; mankit still reads it for one release"
   - new: elderlygate/mankit/trial/v1
     app: mankit
     kinds: [TrialStarted]

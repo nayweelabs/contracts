@@ -1,0 +1,13 @@
+{
+  "apiVersion": "naywee/mankit/store/v2",
+  "kind": "StoreJournalChange",
+  "metadata": {
+    "id": 1
+  },
+  "spec": {
+    "key": "archive",
+    "dir": true,
+    "gone": true,
+    "from": "drafts"
+  }
+}
