@@ -28,7 +28,7 @@
         "to": "naywee/example-app/notes/v2",
         "result": "refused",
         "problem": {
-          "apiVersion": "elderlygate/contracts/problem/v1",
+          "apiVersion": "naywee/contracts/problem/v2",
           "kind": "Problem",
           "type": "refused",
           "detail": "another note is not YAML, so no note was written"
@@ -40,7 +40,7 @@
         "to": "naywee/example-app/notes/v2",
         "result": "refused",
         "problem": {
-          "apiVersion": "elderlygate/contracts/problem/v1",
+          "apiVersion": "naywee/contracts/problem/v2",
           "kind": "Problem",
           "type": "unread",
           "detail": "the note is not YAML: a tab on line 4",

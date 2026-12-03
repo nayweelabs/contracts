@@ -5,12 +5,12 @@
   "description": "What changed in a product, release by release, as `nw-hubman release notes <product> [--from <version>] [--to <version>] [--pre] -o json` gives it: each release's notes as GitHub's release holds them, newest first, so a person or agent reads what an update brings before running it. Pre-releases are in it only with --pre, as in release list. A release whose notes could not be read stays in releases, without notes and with its problem. errors is only for a run that failed, and then data is not given (kind Error): a library or planned product, which has no releases, is refused; --from newer than --to is refused; a --from or --to that names no release of the product is not_found.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v2/forms.yaml).",
           "const": "naywee/hubman/app/v2"
         },
         "kind": {
@@ -125,8 +125,8 @@
                     }
                   },
                   "problem": {
-                    "description": "Why this release's notes could not be read (problem/v1), so a reader shows the release and says why its notes are missing; left out when they were read.",
-                    "$ref": "../../problem/v1/problem.schema.json"
+                    "description": "Why this release's notes could not be read (problem/v2), so a reader shows the release and says why its notes are missing; left out when they were read.",
+                    "$ref": "../../problem/v2/problem.schema.json"
                   }
                 },
                 "additionalProperties": false

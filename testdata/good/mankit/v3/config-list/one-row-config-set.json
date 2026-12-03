@@ -1,0 +1,29 @@
+{
+  "apiVersion": "elderlygate/example/app/v3",
+  "kind": "ConfigList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "/home/ada/.config/naywee/example/config.yaml",
+    "rows": [
+      {
+        "key": "confirm.delete",
+        "value": "name",
+        "set": true,
+        "default": "yes-no",
+        "values": [
+          "name",
+          "yes-no",
+          "never"
+        ],
+        "readOnly": false,
+        "help": "how a delete asks"
+      }
+    ]
+  },
+  "errors": []
+}

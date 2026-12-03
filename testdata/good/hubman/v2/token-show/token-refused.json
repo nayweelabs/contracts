@@ -13,7 +13,7 @@
     "where": "from `gh auth token`",
     "masked": "gho_…k3Qz",
     "token_problem": {
-      "apiVersion": "elderlygate/contracts/problem/v1",
+      "apiVersion": "naywee/contracts/problem/v2",
       "kind": "Problem",
       "type": "refused",
       "reason": "token",

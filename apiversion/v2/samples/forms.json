@@ -1,0 +1,34 @@
+{
+  "apiVersion": "naywee/contracts/forms/v2",
+  "kind": "ApiVersionForms",
+  "forms": [
+    {
+      "new": "elderlygate/kanban/board/v1",
+      "old": [
+        "app/kanban/v1"
+      ],
+      "app": "kanban",
+      "kinds": [
+        "Card",
+        "Epic",
+        "Feature",
+        "Story",
+        "Task",
+        "Bug"
+      ],
+      "note": "The cards of a board",
+      "upgrade": "hubman product migrate kanban <folder>"
+    },
+    {
+      "new": "naywee/mankit/server/v2",
+      "old": [
+        "elderlygate/mankit/server/v1"
+      ],
+      "app": "mankit",
+      "kinds": [
+        "Server"
+      ],
+      "note": "The record a detached serve writes; mankit reads a v1 record and writes v2"
+    }
+  ]
+}

@@ -5,13 +5,13 @@
   "description": "A file of the design exactly as it is on disk, from describe --raw, with the sum a write over it names, so a reader can show or edit the bytes on disk and write them back over that version only. A layout.yml still at version 1 is refused with old_form, saying to run nw-designer project migrate.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always RawFile, the kind of this answer, so a reader knows which schema its data meets.",
@@ -39,7 +39,7 @@
               "type": "string"
             },
             "path": {
-              "description": "The file's path in the design, with / between folders, such as design.yml or block/CMP-STORE.yml: never absolute, no drive letter, no backslash or colon, and never . or .. as a step, so a reader names the same file back and no folder of the machine it ran on is given away.",
+              "description": "The file's path in the design, with / between folders, such as design.yml or block/9d2e4b7a1c3f5e8a0b6d2c4f7e9a1b3d.yml: never absolute, no drive letter, no backslash or colon, and never . or .. as a step, so a reader names the same file back and no folder of the machine it ran on is given away.",
               "type": "string",
               "pattern": "^(?:[^/\\\\:.][^/\\\\:]*|\\.[^/\\\\:.][^/\\\\:]*|\\.\\.[^/\\\\:]+)(?:/(?:[^/\\\\:.][^/\\\\:]*|\\.[^/\\\\:.][^/\\\\:]*|\\.\\.[^/\\\\:]+))*$"
             },

@@ -5,12 +5,12 @@
   "description": "What `nw-hubman doctor [<product>...] -o json` found: the platform and PATH, then each installed product's files, the tools it needs and other copies of its commands, then how git and ssh reach GitHub when they are used. Any error finding makes the command exit 1.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v2/forms.yaml).",
           "const": "naywee/hubman/app/v2"
         },
         "kind": {

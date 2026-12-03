@@ -5,12 +5,12 @@
   "description": "What any nw-hubman command answers with -o json when it failed: no data, and why in errors, so a reader tells a failed run from a good one by kind alone, whatever command it ran. A command that did its work answers its own kind, and a problem it worked around is in that kind's data, never here.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v1/forms.yaml).",
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v2/forms.yaml).",
           "const": "naywee/hubman/app/v2"
         },
         "kind": {
@@ -35,7 +35,7 @@
           "type": "null"
         },
         "errors": {
-          "description": "Why the run failed, at least one Problem (problem/v1), so a reader decides by each one's type and reason.",
+          "description": "Why the run failed, at least one Problem (problem/v2), so a reader decides by each one's type and reason.",
           "minItems": 1
         }
       }

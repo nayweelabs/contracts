@@ -1,0 +1,31 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Resource",
+  "source": {
+    "name": "lending",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "kind": "Link",
+    "id": "55f4bb0accb0a1dff6431cd9a48a9e6d",
+    "name": "CMP-DESK--calls--CMP-SHELF",
+    "path": "link/55f4bb0accb0a1dff6431cd9a48a9e6d.yml",
+    "text": "apiVersion: naywee/designer/design/v3\nkind: Link\nmetadata:\n  id: 55f4bb0accb0a1dff6431cd9a48a9e6d\n  name: CMP-DESK--calls--CMP-SHELF\nspec:\n  from: 0e26162d7dca515e3238f80e7eea946f\n  to: 9bcccaab5ee86bc6d675cf9ca5e710a4\n  label: calls\n",
+    "document": {
+      "apiVersion": "naywee/designer/design/v3",
+      "kind": "Link",
+      "metadata": {
+        "id": "55f4bb0accb0a1dff6431cd9a48a9e6",
+        "name": "CMP-DESK--calls--CMP-SHELF"
+      },
+      "spec": {
+        "from": "0e26162d7dca515e3238f80e7eea946f",
+        "to": "9bcccaab5ee86bc6d675cf9ca5e710a4",
+        "label": "calls"
+      }
+    }
+  },
+  "errors": []
+}

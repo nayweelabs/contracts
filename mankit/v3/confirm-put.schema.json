@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/confirm-put.schema.json",
+  "title": "confirm put",
+  "description": "The body of PUT /api/confirm, the HTTP door of <app> config set confirm.<type> <style> for several types at once: one change, asked once, as a page saves the styles a person picked. A body not of this shape, a type the app does not use or a style that is not one is refused (problem/v1 refused, out_of_range) before anything is asked or written. The answer is a ConfirmList (confirm-list.schema.json). PUT /api/confirm/<type>/<style> sets one type with no body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "styles"
+  ],
+  "properties": {
+    "styles": {
+      "description": "The style to set for each type, by the type's name; default puts the type back to its default way of asking. At least one, so a save that changes nothing asks nothing.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "description": "A type of change the app uses, as confirm list names it.",
+        "type": "string",
+        "pattern": "^[a-z][a-z-]*$"
+      },
+      "additionalProperties": {
+        "description": "How the type asks from now on: a confirmStyle (confirm-list.schema.json), or default for its default way of asking.",
+        "anyOf": [
+          {
+            "$ref": "confirm-list.schema.json#/$defs/confirmStyle"
+          },
+          {
+            "description": "default puts the type back to its default way of asking, taking its style out of the config.",
+            "const": "default"
+          }
+        ]
+      }
+    }
+  }
+}

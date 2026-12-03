@@ -36,7 +36,7 @@
         "date": "2026-11-28T16:40:03Z",
         "url": "https://github.com/nayweelabs/gitman/releases/tag/v2.1.0",
         "problem": {
-          "apiVersion": "elderlygate/contracts/problem/v1",
+          "apiVersion": "naywee/contracts/problem/v2",
           "kind": "Problem",
           "type": "unread",
           "detail": "GitHub answered 502 for the release's notes; try again later"

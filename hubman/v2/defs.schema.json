@@ -372,14 +372,14 @@
           }
         },
         "problem": {
-          "description": "Why the product was skipped, refused or failed (problem/v1), so a reader decides by its type and reason; left out otherwise.",
-          "$ref": "../../problem/v1/problem.schema.json"
+          "description": "Why the product was skipped, refused or failed (problem/v2), so a reader decides by its type and reason; left out otherwise.",
+          "$ref": "../../problem/v2/problem.schema.json"
         },
         "warnings": {
-          "description": "What went wrong but did not stop the change, one Problem each (problem/v1): a post_install hook that failed, a copy hubman did not place that it adopted, a previous version it could not remove; left out when none.",
+          "description": "What went wrong but did not stop the change, one Problem each (problem/v2): a post_install hook that failed, a copy hubman did not place that it adopted, a previous version it could not remove; left out when none.",
           "type": "array",
           "items": {
-            "$ref": "../../problem/v1/problem.schema.json"
+            "$ref": "../../problem/v2/problem.schema.json"
           }
         }
       },
@@ -409,7 +409,7 @@
       "additionalProperties": false
     },
     "form": {
-      "description": "An apiVersion form as a file or answer names its own: <org>/<app>/<family>/v<n>, or an old form of three parts as written before the org form, such as app/kanban/v1 (apiversion/v1/forms.yaml), so a reader finds its row and schema without parsing it.",
+      "description": "An apiVersion form as a file or answer names its own: <org>/<app>/<family>/v<n>, or an old form of three parts as written before the org form, such as app/kanban/v1 (apiversion/v2/forms.yaml), so a reader finds its row and schema without parsing it.",
       "type": "string",
       "pattern": "^([a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
     }

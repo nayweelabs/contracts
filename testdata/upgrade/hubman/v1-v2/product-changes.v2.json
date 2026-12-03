@@ -24,7 +24,7 @@
         ],
         "warnings": [
           {
-            "apiVersion": "elderlygate/contracts/problem/v1",
+            "apiVersion": "naywee/contracts/problem/v2",
             "kind": "Problem",
             "type": "failed",
             "detail": "post_install gitman commands init exited 1"
@@ -55,7 +55,7 @@
         "action": "failed",
         "from": "v2.0.0",
         "problem": {
-          "apiVersion": "elderlygate/contracts/problem/v1",
+          "apiVersion": "naywee/contracts/problem/v2",
           "kind": "Problem",
           "type": "failed",
           "detail": "the new build reports version v2.0.9, not v2.1.0; nothing changed"
@@ -65,7 +65,7 @@
         "product": "fleet",
         "action": "skipped",
         "problem": {
-          "apiVersion": "elderlygate/contracts/problem/v1",
+          "apiVersion": "naywee/contracts/problem/v2",
           "kind": "Problem",
           "type": "refused",
           "detail": "fleet is planned and can't be installed yet"

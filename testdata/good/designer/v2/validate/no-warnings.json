@@ -1,0 +1,15 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Validate",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "files": 3,
+    "warnings": []
+  },
+  "errors": []
+}

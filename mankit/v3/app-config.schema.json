@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json",
+  "title": "app config",
+  "description": "An app's config.yaml in its form <org>/<app>/config/v1: a Resource (ADR-S15) whose spec holds the keys a person sets on this machine, the one file of each app a person edits (<app folder>/config.yaml). mankit reads and writes it for every app on mankit v5 and later, and moves a bare config.yaml, the form before it with the same keys at the top and no apiVersion, into spec once, by itself, saying so; the config door (GET and PUT /api/config, mankit/v3 config-file) and config apply take this form and move a bare text the same way. This schema is the part every app shares: the header and mankit's own keys, with spec open to the app's keys; each app's own schema (such as designer/v2 app-config) refs $defs.spec and closes spec with its keys.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the file is in, naywee/<app>/config/v1, one per app so each app versions its own keys (apiversion/v1/forms.yaml), so a reader knows which schema it meets.",
+      "type": "string",
+      "pattern": "^naywee/[a-z][a-z0-9-]*/config/v1$"
+    },
+    "kind": {
+      "description": "Always Config, the kind of this file.",
+      "const": "Config"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "spec": {
+      "$ref": "#/$defs/spec"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "metadata": {
+      "description": "What names the file.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "The product ID of the app whose config it is, such as designer, so a config copied into another app's folder is refused rather than read as that app's.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "mankit's own keys, which every app has; an app's schema refs this from its spec, adds its own keys and closes spec. Every key may be left out: a key not set takes its default, as config list shows it (mankit/v3 config-list).",
+      "type": "object",
+      "properties": {
+        "theme": {
+          "description": "The colour theme of the app's terminal views, an open word as palettes may be added; --theme overrides it and NO_COLOR forces mono. Known words: default, nord, gruvbox, solarized, high-contrast, mono.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "background": {
+          "description": "Which variant of the theme: auto asks the terminal, dark or light picks one.",
+          "enum": [
+            "auto",
+            "dark",
+            "light"
+          ]
+        },
+        "confirm": {
+          "description": "How each type of change asks on this machine, a style per type; a type not listed asks in its default way (G-STACK-13), and confirm list shows them (mankit/v3 confirm-list).",
+          "type": "object",
+          "propertyNames": {
+            "description": "A type of change, an open word as types may be added. Known words: create, edit, move, focus, archive, close, delete, settings, connect, run.",
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "confirm-list.schema.json#/$defs/confirmStyle"
+          }
+        },
+        "commands": {
+          "description": "The person's own palette commands, each with a palette entry, a key when it is free, and a shell line run with the selection filled in; <app> command check says what each adds.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/command"
+          }
+        },
+        "queue.wait": {
+          "description": "How long a change to a served thing waits for its turn before it gives up (ADR-S14), a key written flat, dot and all, as config set queue.wait takes it: a Go duration such as 45s or 2m0s, never zero; mankit takes whole seconds of at least one and refuses the rest. mankit/v1 queue-settings shows the value in use.",
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
+          },
+          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "queue.limit": {
+          "description": "How long a change may hold its turn before it is stopped, written flat like queue.wait and in the same form, never zero.",
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
+          },
+          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "features": {
+          "description": "The features switched on this machine, each by its id as feature list shows it (mankit/v3 feature-list): a feature not named is as it starts. mankit's features package keeps it for every app.",
+          "type": "object",
+          "properties": {
+            "off": {
+              "description": "The features switched off here.",
+              "type": "array",
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "on": {
+              "description": "The features that start off and were switched on here.",
+              "type": "array",
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "command": {
+      "description": "One palette command.",
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "run"
+      ],
+      "properties": {
+        "id": {
+          "description": "The command's id, unique in the file, with no space; the favorites file names it by this.",
+          "type": "string",
+          "pattern": "^\\S+$"
+        },
+        "key": {
+          "description": "The key that runs it in a view, when it is free there: one character, ctrl+<letter>, alt+<character> or a named key (f1 to f12, home, end, pgup and the like). Keys the terminal or the app keeps (ctrl+c, ctrl+i, ctrl+m, ctrl+[, ctrl+s, ctrl+q, ctrl+b, and a built-in command's key in that view) are refused, and the command stays in the palette only.",
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "description": "What the palette and the footer show for it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "description": "Where it works: all, or one view of the app, as the app names its views; left out is all.",
+          "type": "string",
+          "minLength": 1
+        },
+        "run": {
+          "description": "The shell line it runs; {name} placeholders the app lists are filled with shell-quoted values, so they are written unquoted; {input} is the answer to ask.",
+          "type": "string",
+          "minLength": 1
+        },
+        "ask": {
+          "description": "A question asked before it runs, whose answer fills {input}.",
+          "type": "string",
+          "minLength": 1
+        },
+        "confirm": {
+          "description": "Whether it asks 'run …?' before running; left out is false.",
+          "type": "boolean"
+        },
+        "terminal": {
+          "description": "Whether it is handed the terminal, for an interactive command; left out is false.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

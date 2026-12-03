@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "ConfigPath",
   "source": {
     "name": "designer",
@@ -11,18 +11,18 @@
     {
       "key": "config",
       "label": "This app's config",
-      "path": "/home/u/.config/elderlygate/e-designer/config.yaml",
+      "path": "/home/u/.config/naywee/designer/config.yaml",
       "note": "how each type of change asks in e-designer, and the projects on this machine"
     },
     {
       "key": "data",
       "label": "This app's data",
-      "path": "/home/u/.local/share/elderlygate/e-designer"
+      "path": "/home/u/.local/share/naywee/designer"
     },
     {
       "key": "token",
       "label": "This machine's token",
-      "path": "/home/u/.local/share/elderlygate/e-designer/servers/token",
+      "path": "/home/u/.local/share/naywee/designer/servers/token",
       "note": "the board's token, which `e-designer serve` makes; `e-designer servers token renew` replaces it"
     },
     {

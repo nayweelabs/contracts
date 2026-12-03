@@ -12,7 +12,7 @@
   ],
   "properties": {
     "apiVersion": {
-      "description": "Always naywee/hubman/config/v1, the form of hubman's config file (apiversion/v1/forms.yaml), so a reader knows which schema it meets.",
+      "description": "Always naywee/hubman/config/v1, the form of hubman's config file (apiversion/v2/forms.yaml), so a reader knows which schema it meets.",
       "const": "naywee/hubman/config/v1"
     },
     "kind": {
@@ -140,7 +140,7 @@
           "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
         },
         "features": {
-          "description": "mankit's, shared by every app through mankit's features package: the features switched on this machine, each by its id as nw-hubman feature list shows it (mankit/v3 feature-list); a feature not named is as it starts.",
+          "description": "mankit's, shared by every app through mankit's features package: the features switched on this machine, each by its id as nw-hubman feature list shows it (mankit/v4 feature-list); a feature not named is as it starts.",
           "type": "object",
           "properties": {
             "off": {

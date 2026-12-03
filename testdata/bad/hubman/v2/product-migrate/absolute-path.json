@@ -19,24 +19,24 @@
       "json"
     ],
     "from": "elderlygate/designer/design/v2",
-    "to": "elderlygate/designer/design/v3",
+    "to": "naywee/designer/design/v3",
     "written": true,
     "files": [
       {
         "path": "/home/user/src/shop/.designer/shop/blocks.yml",
         "from": "elderlygate/designer/design/v2",
-        "to": "elderlygate/designer/design/v3",
+        "to": "naywee/designer/design/v3",
         "result": "migrated"
       },
       {
         "path": ".designer/shop/definitions.yml",
         "from": "elderlygate/designer/design/v2",
-        "to": "elderlygate/designer/design/v3",
+        "to": "naywee/designer/design/v3",
         "result": "migrated"
       }
     ],
     "answer": {
-      "apiVersion": "elderlygate/designer/app/v2",
+      "apiVersion": "naywee/designer/app/v2",
       "kind": "ProjectMigrate",
       "source": {
         "name": "shop",
