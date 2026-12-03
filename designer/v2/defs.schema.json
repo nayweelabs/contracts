@@ -2944,7 +2944,7 @@
           "type": "string"
         },
         "namePrefix": {
-          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1).",
+          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1): the namePrefix the kind's schema in the definitions names. Every kind a design declares names one, and check refuses a kind without it, as no name could be generated for it. design/v2's idPrefix, such as CMP-, is what the upgrade moves here, without its dash.",
           "type": "string",
           "pattern": "^[A-Z][A-Z0-9]*$"
         },
