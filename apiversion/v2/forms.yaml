@@ -83,7 +83,7 @@ forms:
     old: [elderlygate/mankit/queue/v1]
     app: mankit
     kinds: [QueueTicket, QueueBackend]
-    note: "The change queue's files in a served folder's .queue/ (mankit queue, mankit/v4): QueueTicket, a change waiting its turn, read in v1 and never rewritten, as it lives for one change; QueueBackend, the marker naming how every writer takes turns, which mankit rewrites once from v1"
+    note: "The change queue's files in a served folder's .queue/ (mankit queue, mankit/v4): QueueTicket, a change waiting its turn; QueueBackend, the marker naming how every writer takes turns. An app on mankit v4 may share the folder, so mankit reads both in v1 and never rewrites them"
   - new: naywee/mankit/store/v2
     old: [elderlygate/mankit/store/v1]
     app: mankit
