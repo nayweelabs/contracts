@@ -1,0 +1,31 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261203-5b29
+  title: 'mankit/v4: the answers name the variable'
+  created_at: 2026-12-03T14:55:36.343Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: commands and featureState carry the variable mankit builds, so a page prints it
+  tags: [feature, 'epic:ids', 'feature:v11-naywee', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/env-variable/v11-naywee
+  description: |
+    # mankit/v4: the answers name the variable
+
+    Epic "Designer v11 and mankit v5" (e-designer KBN-20261201-0898), step D: a Settings page shows a feature switched off by its variable, and a CLI-only command, saying the variable that holds it. The name is built once, in mankit serve; the answer carries it, so no page builds it again.
+
+    - mankit/v4 commands: each command gains `variable`, its NW_{PRODUCT}_COMMAND_{COMMAND}_CLI_ONLY.
+    - mankit/v4 defs (new): featureState with `variable`, its NW_{PRODUCT}_FEATURE_{FEATURE}_OFF, given exactly when `by` is env. mankit/v1 defs stays as released (CT-RULE-1).
+    - mankit/v4 feature-list and license-show own their data so their features are v4's.
+
+    ## Done when
+    - [x] The schemas, samples and good/bad testdata say it; go test ./... passes (3 Dec).
+  lifecycle:
+    active_at: 2026-12-03T14:57:53.587Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-03T14:57:53.806Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
