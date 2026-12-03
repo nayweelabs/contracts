@@ -1,0 +1,20 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "FeatureList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "id": "export",
+      "title": "Export and import",
+      "covers": "export, import and PDF",
+      "on": false,
+      "by": "ENV"
+    }
+  ],
+  "errors": []
+}

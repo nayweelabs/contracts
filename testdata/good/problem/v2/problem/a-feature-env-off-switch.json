@@ -1,0 +1,7 @@
+{
+  "apiVersion": "naywee/contracts/problem/v2",
+  "kind": "Problem",
+  "type": "refused",
+  "reason": "feature_env_off",
+  "detail": "the feature export is off on this machine, as NW_EXAMPLE_FEATURE_EXPORT_OFF=true says: switching it on would change nothing; unset NW_EXAMPLE_FEATURE_EXPORT_OFF and restart the server to switch it on"
+}
