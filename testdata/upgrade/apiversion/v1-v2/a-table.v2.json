@@ -17,7 +17,7 @@
         "Bug"
       ],
       "note": "The cards of a board",
-      "upgrade": "hubman product migrate kanban <folder>"
+      "upgrade": "nw-hubman product migrate kanban <folder>"
     }
   ]
 }
