@@ -16,16 +16,18 @@ var steps = map[string]struct {
 	step     func([]byte) ([]byte, error)
 	from, to func(kind string) string
 }{
-	"envelope/v1-v2": {contracts.UpgradeEnvelope, fixed("envelope/v1/envelope.schema.json"), fixed("envelope/v2/envelope.schema.json")},
-	"designer/v1-v2": {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
-	"mankit/v1-v2":   {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
-	"mankit/v2-v3":   {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
-	"licenser/v1-v2": {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
-	"envelope/v2-v3": {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
-	"problem/v1-v2":  {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
-	"question/v1-v2": {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
-	"version/v1-v2":  {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
-	"mankit/v3-v4":   {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
+	"envelope/v1-v2":     {contracts.UpgradeEnvelope, fixed("envelope/v1/envelope.schema.json"), fixed("envelope/v2/envelope.schema.json")},
+	"designer/v1-v2":     {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
+	"mankit/v1-v2":       {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
+	"mankit/v2-v3":       {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
+	"licenser/v1-v2":     {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
+	"licenser/v2-v3":     {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
+	"license-file/v2-v3": {contracts.UpgradeLicenseFile, fixed("mankit/v3/license-file.schema.json"), fixed("mankit/v4/license-file.schema.json")},
+	"envelope/v2-v3":     {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
+	"problem/v1-v2":      {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
+	"question/v1-v2":     {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
+	"version/v1-v2":      {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
+	"mankit/v3-v4":       {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
 	// A released mankit file form and its naywee next version, each kind in the set it was released in.
 	"mankit-file/v1-v2": {contracts.UpgradeMankitFile, contracts.MankitFileSchema, mankitSchema("v4")},
 	"apiversion/v1-v2":  {contracts.UpgradeForms, fixed("apiversion/v1/forms.schema.json"), fixed("apiversion/v2/forms.schema.json")},

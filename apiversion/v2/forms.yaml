@@ -58,6 +58,14 @@ forms:
     app: licenser
     kinds: [KeyList, LicenseCreate]
     note: "Answers of nw-licenser, contract v2, on envelope/v2 with Problems (ADR-L7). The license file it writes is mankit's, elderlygate/mankit/license/v2, of the one kind license (ADR-L8). Its help answer is mankit/v2's Help; answer kinds not listed here (key create) are in the envelope only for now"
+  - new: naywee/licenser/app/v3
+    app: licenser
+    kinds: [KeyList, LicenseCreate]
+    note: "Answers of nw-licenser, contract v3, on envelope/v3 with problem/v2 (ADR-L7), from mankit v5 on. The license file it writes is mankit's, naywee/mankit/license/v3. Its version answer is contracts version/v2, a change waiting for a yes question/v2, and its help answer mankit/v4's Help; answer kinds not listed here (key create) are in the envelope only for now. contracts UpgradeLicenserV3 moves a v2 answer"
+  - new: naywee/licenser/config/v1
+    app: licenser
+    kinds: [Config]
+    note: "nw-licenser's config.yaml as a Resource (licenser/v3 app-config.schema.json, on mankit/v3 app-config): mankit's keys and the signer in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
   - new: elderlygate/kanban/board/v1
     old: [app/kanban/v1]
     app: kanban
@@ -95,10 +103,11 @@ forms:
     app: mankit
     kinds: [License]
     note: "A signed license file (mankit licenses, ADR-L1, L8): nw-licenser writes it, every app reads it from the org's or its own place"
-  - new: elderlygate/mankit/license/v2
+  - new: naywee/mankit/license/v3
+    old: [elderlygate/mankit/license/v2]
     app: mankit
     kinds: [License]
-    note: "A signed license file (mankit/v3 license-file, ADR-L1, L8, L10): nw-licenser writes it. A license/v1 file is never upgraded, as its signature covers its bytes; since mankit v5 it is refused, saying to ask for a new license file"
+    note: "A signed license file (mankit/v4 license-file, ADR-L1, L8, L10): license/v2 under the org word naywee, the same shape. Who writes it, which apps open a v3 license and why mankit still reads license/v2 are in that schema's description. contracts UpgradeLicenseFile moves a copy, its signature still good, as it covers the payload alone. A license/v1 file is never upgraded, as its payload changed; since mankit v5 it is refused, saying to ask for a new license file"
   - new: naywee/mankit/trial/v2
     old: [elderlygate/mankit/trial/v1]
     app: mankit

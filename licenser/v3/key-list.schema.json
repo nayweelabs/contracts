@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/licenser/v3/key-list.schema.json",
+  "title": "key list",
+  "description": "The KeyList answer on envelope/v3, for a reader that asks nw-licenser for contract v3. What it answers, and each key, are licenser/v1's key-list.schema.json, the one home of both.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/licenser/app/v3: the form of nw-licenser's answers in contract v3, under the org word naywee. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the license files they describe.",
+          "const": "naywee/licenser/app/v3"
+        },
+        "kind": {
+          "$ref": "../v1/key-list.schema.json#/allOf/1/properties/kind"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "$ref": "../v1/key-list.schema.json#/allOf/1/properties/ran/properties/app"
+            },
+            "contract": {
+              "description": "Always v3, the contract version this schema belongs to.",
+              "const": "v3"
+            }
+          }
+        },
+        "data": {
+          "$ref": "../v1/key-list.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}

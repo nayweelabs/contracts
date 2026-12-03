@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/license-list.schema.json",
   "title": "license list",
-  "description": "The LicenseList answer on envelope/v3. What it answers, and its data, are mankit/v3's license-list.schema.json, the one home of both.",
+  "description": "The LicenseList answer on envelope/v3. What it answers, and its data, are mankit/v3's license-list.schema.json, the one home of both. Its licenses come from license files of naywee/mankit/license/v3 and elderlygate/mankit/license/v2 alike (mankit/v4 license-file).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
