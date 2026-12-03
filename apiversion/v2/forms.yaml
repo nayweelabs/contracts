@@ -79,16 +79,18 @@ forms:
     app: mankit
     kinds: [Server]
     note: "The record a detached serve writes for every app (mankit serve, mankit/v4 server). A record lives only while its server runs, so mankit reads a v1 record and never rewrites it"
-  - new: naywee/mankit/queue/v2
-    old: [elderlygate/mankit/queue/v1]
+  - new: elderlygate/mankit/queue/v1
     app: mankit
     kinds: [QueueTicket, QueueBackend]
-    note: "The change queue's files in a served folder's .queue/ (mankit queue, mankit/v4): QueueTicket, a change waiting its turn; QueueBackend, the marker naming how every writer takes turns. An app on mankit v4 may share the folder, so mankit reads both in v1 and never rewrites them"
-  - new: naywee/mankit/store/v2
-    old: [elderlygate/mankit/store/v1]
+    note: "The change queue's files in a served folder's .queue/ (mankit queue, mankit/v1): QueueTicket, a change waiting its turn; QueueBackend, the marker naming how every writer takes turns. App versions share a served folder, so these signal files keep their released form until mankit's next major (ADR-S15)"
+  - new: elderlygate/mankit/store/v1
     app: mankit
-    kinds: [StoreJournal, StoreJournalChange, StoreUnfinished]
-    note: "The store's own files (mankit store, ADR-S22, mankit/v4): StoreJournal, a journal's first line naming its writer and scope, and StoreJournalChange, each write after it, JSON lines in the user's own data folder; StoreUnfinished, the mark in a served folder's .queue/ of a change not yet finished. Each lives only until its change is put back and the next run may be another version, so mankit reads them in v1 and never rewrites them"
+    kinds: [StoreUnfinished]
+    note: "The store's unfinished mark in a served folder's .queue/ (mankit store, ADR-S22, mankit/v1): a change not yet finished. Shared by app versions like the queue's files, so it keeps its released form until mankit's next major (ADR-S15); a journal of this form, as mankit v4 wrote it, is read and never rewritten (naywee/mankit/store/v2)"
+  - new: naywee/mankit/store/v2
+    app: mankit
+    kinds: [StoreJournal, StoreJournalChange]
+    note: "The store's journal (mankit store, ADR-S22, mankit/v4): StoreJournal, its first line naming its writer and scope, and StoreJournalChange, each write after it, JSON lines in the user's own data folder. A journal in elderlygate/mankit/store/v1 lives only until its change is put back and the next run may be another version, so mankit reads it and never rewrites it"
   - new: elderlygate/mankit/license/v1
     app: mankit
     kinds: [License]

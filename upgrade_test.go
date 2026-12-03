@@ -192,12 +192,12 @@ func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 	}
 }
 
-// A released mankit file kind is read by the set it was released in: the trial note by mankit/v3, the server, queue and store files by mankit/v1, and nothing else is one.
+// A released mankit file kind private to one app is read by the set it was released in: the trial note by mankit/v3, the server record and store journal by mankit/v1; the shared queue files and the license are none.
 func TestMankitFileKindsAreReadInTheirReleasedSet(t *testing.T) {
 	for kind, want := range map[string]string{
 		"TrialStarted": "mankit/v3/trial-started.schema.json",
 		"Server":       "mankit/v1/server.schema.json",
-		"QueueBackend": "mankit/v1/queue-backend.schema.json",
+		"QueueBackend": "",
 		"StoreJournal": "mankit/v1/store-journal.schema.json",
 		"License":      "",
 	} {

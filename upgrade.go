@@ -526,16 +526,14 @@ const (
 	formsV2    = "naywee/contracts/forms/v2"
 )
 
-// mankitFileV2 is each mankit file form's naywee next version, and mankitFileHome the schema set its released kinds are in.
+// mankitFileV2 is the naywee next version of each mankit file form private to one app, and mankitFileHome the schema set its released kinds are in. The queue's files and the store's unfinished mark are shared by app versions in a served folder, so they keep their released forms (ADR-S15) and have no step.
 var (
 	mankitFileV2 = map[string]string{
 		"elderlygate/mankit/server/v1": "naywee/mankit/server/v2",
-		"elderlygate/mankit/queue/v1":  "naywee/mankit/queue/v2",
 		"elderlygate/mankit/store/v1":  "naywee/mankit/store/v2",
 		"elderlygate/mankit/trial/v1":  "naywee/mankit/trial/v2",
 	}
-	mankitFileHome = map[string]string{"Server": "v1", "QueueTicket": "v1", "QueueBackend": "v1", "StoreJournal": "v1",
-		"StoreJournalChange": "v1", "StoreUnfinished": "v1", "TrialStarted": "v3"}
+	mankitFileHome = map[string]string{"Server": "v1", "StoreJournal": "v1", "StoreJournalChange": "v1", "TrialStarted": "v3"}
 )
 
 // UpgradeEnvelopeV3 is the step from envelope/v2 to envelope/v3: each Problem in errors becomes problem/v2, the same Problem under naywee. The app's own apiVersion, kind, source and data are untouched: they name its contract, not the envelope.
@@ -605,7 +603,7 @@ func upContractsAnswer(v1 []byte, fromSchema, fromForm, toForm, toSchema string)
 	return encodeChecked(doc, toSchema)
 }
 
-// UpgradeMankitV4 is the step to mankit/v4 for an answer mankit gives every app on envelope/v2 (mankit/v3's, or mankit/v2's where v3 has none): the envelope step to v3; a ServerList's records and a QueueList's tickets, as they hold the files themselves, take their naywee form. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+// UpgradeMankitV4 is the step to mankit/v4 for an answer mankit gives every app on envelope/v2 (mankit/v3's, or mankit/v2's where v3 has none): the envelope step to v3; a ServerList's records, as it holds the files themselves, take their naywee form. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
 func UpgradeMankitV4(older []byte) ([]byte, error) {
 	var head struct {
 		Kind string `json:"kind"`
@@ -642,7 +640,7 @@ func MankitV3Schema(kind string) string {
 	return ""
 }
 
-// UpgradeMankitFile is the step from a released mankit file form to its naywee next version (mankit/v4): server, queue, store and trial files keep their shape and take their new apiVersion.
+// UpgradeMankitFile is the step from a released mankit file form private to one app to its naywee next version (mankit/v4): a server record, a store journal's lines and the trial note keep their shape and take their new apiVersion.
 func UpgradeMankitFile(v1 []byte) ([]byte, error) {
 	var head struct {
 		APIVersion string `json:"apiVersion"`

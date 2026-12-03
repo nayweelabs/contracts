@@ -1,8 +1,0 @@
-{
-  "apiVersion": "naywee/mankit/queue/v2",
-  "kind": "QueueBackend",
-  "spec": {
-    "type": "lock-service",
-    "address": "127.0.0.1:7600"
-  }
-}
