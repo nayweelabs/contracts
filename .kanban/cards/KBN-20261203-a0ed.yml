@@ -8,20 +8,16 @@ metadata:
 spec:
   column: done
   order: 0.5
-  summary: new schemas under github.com/nayweelabs/contracts; released keep their $id
+  summary: unreleased schemas (incl. designer/v2) under github.com/nayweelabs/contracts; released keep their $id
   tags: [feature, 'epic:ids', 'feature:no-elderlygate', 'product:contracts']
   work:
     agent: claude-opus-5-5
     branch: fix/schema-id-base/no-elderlygate
   description: |
-    #feature #epic:ids #feature:no-elderlygate #product:contracts
-
-    # Unreleased schemas take the nayweelabs $id base
-
     Step E of the epic "Designer v11 and mankit v5" (epic card 0898 on e-designer's board).
 
-    - A schema whose path is not in tag v2.7.0 has `$id` under `https://github.com/nayweelabs/contracts/`; a released one keeps its `$id` (frozen).
-    - A `$ref` that would resolve to the wrong base after that (a relative ref between a released and an unreleased schema) is written as the target's absolute `$id`.
+    - An $id stays only where an app has released that version (CT-RULE-1): schemas absent from tag v2.7.0, and the whole designer/v2 folder (no app has released it), take `https://github.com/nayweelabs/contracts/`; everything else keeps its `$id`.
+    - A `$ref` between the two bases names the target's absolute `$id`.
   lifecycle:
     done_at: 2026-12-03T21:24:01.166Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
