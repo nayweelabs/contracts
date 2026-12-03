@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/edges-report.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/edges-report.schema.json",
   "title": "edges report",
   "description": "What check edges finds, from check edges -o json: every link that does not land on a component, then the labels no check reads. A link that lands nowhere fails the check; an unread label does not.",
   "allOf": [
     {
-      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

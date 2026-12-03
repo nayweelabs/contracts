@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/defs.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/defs.schema.json",
   "title": "shared shapes",
   "description": "The shapes several designer answers share, written once and referenced with $ref, so each is described in one place. The document itself takes one of each, so its sample shows them.",
   "type": "object",
@@ -1302,7 +1302,7 @@
         },
         "file": {
           "description": "The file, as a path inside the project folder the write ran in: the folder holding .designer/, else the folder holding the designs, such as .designer/default/block/3f9a0c2e7b1d4a5e8c6f2b9d0e1a7c4b.yml; so the same write reads the same on every machine and over HTTP as in the CLI (ADR-S02, ADR-S21). Never a machine path, so it has no leading slash or backslash, no drive letter or scheme such as file:, no leading ~ or space, and no .. step.",
-          "$ref": "https://github.com/nayweelabs/contracts/problem/v2/problem.schema.json#/$defs/place/properties/file"
+          "$ref": "../../problem/v2/problem.schema.json#/$defs/place/properties/file"
         },
         "kind": {
           "description": "The kind of resource the file holds, such as Block, Link, Design, Definitions or Layout, by where it lies in the design; absent when its place says nothing.",
@@ -1619,7 +1619,7 @@
           "description": "Why the step refused, empty when it did what was asked, as the step's own envelope says it.",
           "type": "array",
           "items": {
-            "$ref": "../../error/v1/error.schema.json"
+            "$ref": "https://github.com/ElderlyGate/contracts/error/v1/error.schema.json"
           }
         }
       },

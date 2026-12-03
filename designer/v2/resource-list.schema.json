@@ -34,7 +34,7 @@
           "description": "Every resource asked for, in kind and then id order, each as its file holds it (defs.schema.json document).",
           "type": "array",
           "items": {
-            "$ref": "https://github.com/ElderlyGate/contracts/designer/v2/defs.schema.json#/$defs/document"
+            "$ref": "defs.schema.json#/$defs/document"
           }
         }
       }

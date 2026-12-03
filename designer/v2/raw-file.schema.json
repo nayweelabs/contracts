@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/raw-file.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/raw-file.schema.json",
   "title": "raw file",
   "description": "A file of the design exactly as it is on disk, from describe --raw, with the sum a write over it names, so a reader can show or edit the bytes on disk and write them back over that version only. A layout.yml still at version 1 is refused with old_form, saying to run nw-designer project migrate.",
   "allOf": [
     {
-      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

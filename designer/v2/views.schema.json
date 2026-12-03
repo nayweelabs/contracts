@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/views.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/views.schema.json",
   "title": "views",
   "description": "The views design.yml declares, from describe views, as a form edits them, so a reader can change a view and write back only what it changed.",
   "allOf": [
     {
-      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

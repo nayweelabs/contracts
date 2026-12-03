@@ -43,7 +43,7 @@
             "properties": {
               "name": {
                 "description": "The project's name, what project list and every route name it by; its form is designer/v2 defs projectName.",
-                "$ref": "https://github.com/ElderlyGate/contracts/designer/v2/defs.schema.json#/$defs/projectName"
+                "$ref": "defs.schema.json#/$defs/projectName"
               },
               "path": {
                 "description": "The project's folder on this machine, absolute, where its .designer/ folder is.",

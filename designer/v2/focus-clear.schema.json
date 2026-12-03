@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/focus-clear.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/focus-clear.schema.json",
   "title": "focus-clear",
   "description": "What focus clear answers: design.yml, where the focus was kept.",
   "allOf": [
     {
-      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

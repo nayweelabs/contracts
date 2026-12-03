@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/focus-set.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/focus-set.schema.json",
   "title": "focus-set",
   "description": "What focus set answers: design.yml, where the focus is kept.",
   "allOf": [
     {
-      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
