@@ -143,9 +143,12 @@ func TestATicketTakesNewSpecFieldsButNoNewHeader(t *testing.T) {
 }
 
 // licenseFileVersions is every mankit folder with a license file schema.
-var licenseFileVersions = []string{"v1", "v3"}
+var licenseFileVersions = []string{"v1", "v3", "v4"}
 
-// licenseFileProblem checks what the license file schema of mankit/<version> cannot say, as the payload sits inside the signed base64: the payload meets its schema and names the file's id. In v1 only a release-trial's file has spec.started, its day never after the payload's until; in v3 until is never before issued, and a license's lines name exactly the products that products names.
+// licensePayloadOf is the mankit folder of the payload schema each license file folder's payload meets: mankit/v4's file holds mankit/v3's payload.
+var licensePayloadOf = map[string]string{"v1": "v1", "v3": "v3", "v4": "v3"}
+
+// licenseFileProblem checks what the license file schema of mankit/<version> cannot say, as the payload sits inside the signed base64: the payload meets its schema and names the file's id. In v1 only a release-trial's file has spec.started, its day never after the payload's until; from v3 on until is never before issued, and a license's lines name exactly the products that products names.
 func licenseFileProblem(version string, raw []byte) error {
 	var file struct {
 		Metadata struct {
@@ -161,7 +164,7 @@ func licenseFileProblem(version string, raw []byte) error {
 	if err := json.Unmarshal(raw, &file); err != nil {
 		return err
 	}
-	if err := contracts.Validate("mankit/"+version+"/license-payload.schema.json", file.Spec.Payload); err != nil {
+	if err := contracts.Validate("mankit/"+licensePayloadOf[version]+"/license-payload.schema.json", file.Spec.Payload); err != nil {
 		return fmt.Errorf("its payload: %w", err)
 	}
 	var payload struct {
@@ -178,7 +181,7 @@ func licenseFileProblem(version string, raw []byte) error {
 	if payload.ID != file.Metadata.ID {
 		return fmt.Errorf("metadata.id %q is not the payload's id %q", file.Metadata.ID, payload.ID)
 	}
-	if version == "v3" && payload.Until != "" && payload.Until < payload.Issued {
+	if version != "v1" && payload.Until != "" && payload.Until < payload.Issued {
 		return fmt.Errorf("until %s is before issued %s", payload.Until, payload.Issued)
 	}
 	if payload.Kind == "license" && payload.Lines != nil {
