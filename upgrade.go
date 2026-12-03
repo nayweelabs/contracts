@@ -217,6 +217,7 @@ func UpgradeLicenseShow(v2 []byte) ([]byte, error) {
 const (
 	licenserV1 = "elderlygate/licenser/app/v1"
 	licenserV2 = "elderlygate/licenser/app/v2"
+	licenserV3 = "naywee/licenser/app/v3"
 )
 
 // licenseKindV2 is the kind licenser/v2 signs for each licenser/v1 kind it has one for; a trial or release-trial is not a license in mankit/v3 (ADR-L9), so it has none.
@@ -257,6 +258,34 @@ func UpgradeLicenser(v1 []byte) ([]byte, error) {
 		data["kind"] = kind
 	}
 	return encodeChecked(doc, LicenserSchema("v2", head.Kind))
+}
+
+// UpgradeLicenserV3 is the step from licenser/app/v2 to v3: the envelope step to envelope/v3, then the app's own form, naywee/licenser/app/v3, and contract. The data is the same in both.
+func UpgradeLicenserV3(v2 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v2, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != licenserV2 {
+		return nil, fmt.Errorf("not a licenser/app/v2 answer: apiVersion is %q", head.APIVersion)
+	}
+	if err := Validate(LicenserSchema("v2", head.Kind), v2); err != nil {
+		return nil, fmt.Errorf("not a licenser/app/v2 %s: %w", head.Kind, err)
+	}
+	up, err := UpgradeEnvelopeV3(v2)
+	if err != nil {
+		return nil, err
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(up, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = licenserV3
+	doc["source"].(map[string]any)["contract"] = "v3"
+	return encodeChecked(doc, LicenserSchema("v3", head.Kind))
 }
 
 // LicenserSchema is the schema of a licenser answer kind.
@@ -672,6 +701,22 @@ func MankitFileSchema(kind string) string {
 	}
 	return ""
 }
+
+// UpgradeLicenseFile is the step from a license file of elderlygate/mankit/license/v2 to naywee/mankit/license/v3: the same shape under naywee, so only its apiVersion changes. The signature covers the payload alone, so the file still checks against the same key. mankit reads a v2 file as it is and never rewrites it, as a file passed on stays as it was.
+func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
+	if err := Validate("mankit/v3/license-file.schema.json", v2); err != nil {
+		return nil, fmt.Errorf("not an elderlygate/mankit/license/v2 file: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v2, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = licenseFileV3
+	return encodeChecked(doc, "mankit/v4/license-file.schema.json")
+}
+
+// licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
+const licenseFileV3 = "naywee/mankit/license/v3"
 
 // UpgradeForms is the step from the apiVersion forms table apiversion/v1 to v2: its own apiVersion takes naywee; every row is the same.
 func UpgradeForms(v1 []byte) ([]byte, error) {

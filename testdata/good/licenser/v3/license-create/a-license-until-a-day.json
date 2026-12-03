@@ -1,0 +1,26 @@
+{
+  "apiVersion": "naywee/licenser/app/v3",
+  "kind": "LicenseCreate",
+  "source": {
+    "name": "licenser",
+    "app": "licenser",
+    "version": "2.1.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "ada.license",
+    "id": "lic-20261201-ada",
+    "kind": "license",
+    "for": "ada@acme.example",
+    "products": {
+      "acme-app": [
+        "events",
+        "share"
+      ]
+    },
+    "issued": "2026-12-01",
+    "keyId": "test-2026",
+    "until": "2027-11-30"
+  },
+  "errors": []
+}

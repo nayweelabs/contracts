@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/license-file.schema.json",
+  "title": "license file",
+  "description": "A license file of naywee/mankit/license/v3 on disk: mankit/v3's license-file.schema.json under the org word naywee, the same shape, its payload and signature meaning what that schema says (their one home). nw-licenser writes it from mankit v5 on; mankit v5 reads it and still reads elderlygate/mankit/license/v2, as a file already passed on stays as it was (ADR-S15). A file that is not this shape, nor license/v2's, is refused as unreadable.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v2/forms.yaml). elderlygate/mankit/license/v2 is mankit/v3's license-file.",
+      "const": "naywee/mankit/license/v3"
+    },
+    "kind": {
+      "$ref": "../v3/license-file.schema.json#/properties/kind"
+    },
+    "metadata": {
+      "$ref": "../v3/license-file.schema.json#/properties/metadata"
+    },
+    "spec": {
+      "$ref": "../v3/license-file.schema.json#/properties/spec"
+    }
+  },
+  "additionalProperties": false
+}
