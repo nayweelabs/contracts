@@ -88,7 +88,7 @@ forms:
     old: [elderlygate/mankit/store/v1]
     app: mankit
     kinds: [StoreJournal, StoreJournalChange, StoreUnfinished]
-    note: "The store's own files (mankit store, ADR-S22, mankit/v4): StoreJournal, a journal's first line naming its writer and scope, and StoreJournalChange, each write after it, JSON lines in the user's own data folder, which mankit rewrites once from v1; StoreUnfinished, the mark in a served folder's .queue/ of a change not yet finished, read in v1 and never rewritten, as it lives until the change is put back"
+    note: "The store's own files (mankit store, ADR-S22, mankit/v4): StoreJournal, a journal's first line naming its writer and scope, and StoreJournalChange, each write after it, JSON lines in the user's own data folder; StoreUnfinished, the mark in a served folder's .queue/ of a change not yet finished. Both live only until their change is put back and the next run may be another version, so mankit reads them in v1 and never rewrites them"
   - new: elderlygate/mankit/license/v1
     app: mankit
     kinds: [License]
