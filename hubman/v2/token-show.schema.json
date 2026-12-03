@@ -102,7 +102,7 @@
               "$ref": "../../problem/v2/problem.schema.json"
             },
             "fingerprint_problem": {
-              "description": "Why the SSH key's fingerprint could not be read (problem/v2), such as a missing or unreadable .pub, so a person sees why fingerprint is left out; left out when it was read or there is no key.",
+              "description": "Why the SSH key hubman needs cannot be used (problem/v2): none is set (ssh_key) while github: ssh needs one, or its fingerprint could not be read, such as a missing or unreadable .pub, so a person sees why fingerprint is left out; left out when it was read or no key is needed.",
               "$ref": "../../problem/v2/problem.schema.json"
             }
           },

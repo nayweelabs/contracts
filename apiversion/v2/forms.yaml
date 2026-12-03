@@ -49,7 +49,7 @@ forms:
   - new: naywee/hubman/config/v1
     app: hubman
     kinds: [Config]
-    note: "hubman's config.yaml as a Resource (hubman/v2 config.schema.json, to mankit v5's agreed shape for every app's config): mankit's keys and hubman's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by hubman itself, so it has no upgrade step"
+    note: "hubman's config.yaml as a Resource (hubman/v2 config.schema.json, on mankit/v3 app-config): mankit's keys and hubman's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
   - new: naywee/hubman/catalog/v1
     app: hubman
     kinds: [Catalog]
