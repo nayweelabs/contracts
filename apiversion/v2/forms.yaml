@@ -62,6 +62,10 @@ forms:
     app: licenser
     kinds: [KeyList, LicenseCreate]
     note: "Answers of nw-licenser, contract v3, on envelope/v3 with problem/v2 (ADR-L7), from mankit v5 on. The license file it writes is mankit's, naywee/mankit/license/v3. Its version answer is contracts version/v2, a change waiting for a yes question/v2, and its help answer mankit/v4's Help; answer kinds not listed here (key create) are in the envelope only for now. contracts UpgradeLicenserV3 moves a v2 answer"
+  - new: naywee/licenser/config/v1
+    app: licenser
+    kinds: [Config]
+    note: "nw-licenser's config.yaml as a Resource (licenser/v3 app-config.schema.json, on mankit/v3 app-config): mankit's keys and the signer in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
   - new: elderlygate/kanban/board/v1
     old: [app/kanban/v1]
     app: kanban
@@ -103,7 +107,7 @@ forms:
     old: [elderlygate/mankit/license/v2]
     app: mankit
     kinds: [License]
-    note: "A signed license file (mankit/v4 license-file, ADR-L1, L8, L10): license/v2 under the org word naywee, the same shape; nw-licenser writes it from mankit v5 on. mankit v5 reads a license/v2 file as it is and never rewrites it, as a file passed on stays as it was; contracts UpgradeLicenseFile moves one, its signature still good, as it covers the payload alone. A license/v1 file is never upgraded, as its payload changed; since mankit v5 it is refused, saying to ask for a new license file"
+    note: "A signed license file (mankit/v4 license-file, ADR-L1, L8, L10): license/v2 under the org word naywee, the same shape; nw-licenser writes it from mankit v5 on. A license signed as v3 opens only apps on mankit v5 and later; an app on mankit v4 refuses it. mankit reads license/v2 for good and never rewrites it: an issued license is signed bytes. contracts UpgradeLicenseFile moves a copy, its signature still good, as it covers the payload alone. A license/v1 file is never upgraded, as its payload changed; since mankit v5 it is refused, saying to ask for a new license file"
   - new: naywee/mankit/trial/v2
     old: [elderlygate/mankit/trial/v1]
     app: mankit

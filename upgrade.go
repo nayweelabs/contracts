@@ -702,7 +702,7 @@ func MankitFileSchema(kind string) string {
 	return ""
 }
 
-// UpgradeLicenseFile is the step from a license file of elderlygate/mankit/license/v2 to naywee/mankit/license/v3: the same shape under naywee, so only its apiVersion changes. The signature covers the payload alone, so the file still checks against the same key. mankit reads a v2 file as it is and never rewrites it, as a file passed on stays as it was.
+// UpgradeLicenseFile is the step from a license file of elderlygate/mankit/license/v2 to naywee/mankit/license/v3: the same shape under naywee, so only its apiVersion changes. The signature covers the payload alone, so the file still checks against the same key. mankit reads a v2 file as it is (mankit/v4 license-file says why).
 func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 	if err := Validate("mankit/v3/license-file.schema.json", v2); err != nil {
 		return nil, fmt.Errorf("not an elderlygate/mankit/license/v2 file: %w", err)

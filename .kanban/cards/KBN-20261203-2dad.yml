@@ -21,6 +21,8 @@ spec:
 
     - `naywee/mankit/license/v3`: the license file under naywee, mankit/v4 `license-file.schema.json`, the same shape as license/v2; forms row with license/v2 as its old form. `UpgradeLicenseFile` moves a v2 file (only apiVersion; the signature covers the payload alone).
     - `naywee/licenser/app/v3`: nw-licenser's answers on envelope/v3 with problem/v2 (`licenser/v3/`), forms row; `UpgradeLicenserV3` from v2.
+    - naywee/licenser/config/v1: nw-licenser's config.yaml as a Resource (licenser/v3 app-config), the form mankit v5 writes.
+    - A license signed as v3 opens only apps on mankit v5; mankit reads license/v2 for good (signed bytes, never rewritten).
     - Samples, good and bad testdata, upgrade pairs (CT-RULE-2, CT-RULE-3).
 
     Branch: feat/license-v3/v11-license
