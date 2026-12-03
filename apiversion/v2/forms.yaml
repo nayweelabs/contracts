@@ -107,7 +107,7 @@ forms:
     old: [elderlygate/mankit/license/v2]
     app: mankit
     kinds: [License]
-    note: "A signed license file (mankit/v4 license-file, ADR-L1, L8, L10): license/v2 under the org word naywee, the same shape; nw-licenser writes it from mankit v5 on. A license signed as v3 opens only apps on mankit v5 and later; an app on mankit v4 refuses it. mankit reads license/v2 for good and never rewrites it: an issued license is signed bytes. contracts UpgradeLicenseFile moves a copy, its signature still good, as it covers the payload alone. A license/v1 file is never upgraded, as its payload changed; since mankit v5 it is refused, saying to ask for a new license file"
+    note: "A signed license file (mankit/v4 license-file, ADR-L1, L8, L10): license/v2 under the org word naywee, the same shape; nw-licenser writes it from mankit v5 on. Which apps open a v3 license, and why mankit still reads license/v2, are in that schema's description. contracts UpgradeLicenseFile moves a copy, its signature still good, as it covers the payload alone. A license/v1 file is never upgraded, as its payload changed; since mankit v5 it is refused, saying to ask for a new license file"
   - new: naywee/mankit/trial/v2
     old: [elderlygate/mankit/trial/v1]
     app: mankit
