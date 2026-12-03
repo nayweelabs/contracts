@@ -5,7 +5,7 @@
   "description": "What focus clear answers: design.yml, where the focus was kept.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

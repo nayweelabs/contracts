@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/mankit/v3/app-config.schema.json",
   "title": "app config",
   "description": "An app's config.yaml in its form <org>/<app>/config/v1: a Resource (ADR-S15) whose spec holds the keys a person sets on this machine, the one file of each app a person edits (<app folder>/config.yaml). mankit reads and writes it for every app on mankit v5 and later, and moves a bare config.yaml, the form before it with the same keys at the top and no apiVersion, into spec once, by itself, saying so; the config door (GET and PUT /api/config, mankit/v3 config-file) and config apply take this form and move a bare text the same way. This schema is the part every app shares: the header and mankit's own keys, with spec open to the app's keys; each app's own schema (such as designer/v2 app-config) refs $defs.spec and closes spec with its keys.",
   "type": "object",

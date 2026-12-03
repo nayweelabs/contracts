@@ -5,7 +5,7 @@
   "description": "What check conformance finds, from check conformance -o json: each block that binds code, checked against that code. A block not built yet is a fact, not a fault, so a finding never fails the check. Paths are the machine's, shown on purpose behind the token, as the board names its project's folder (ED-RUN-2). Probes stay closed until the flows-and-tracing talk.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

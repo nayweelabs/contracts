@@ -5,7 +5,7 @@
   "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

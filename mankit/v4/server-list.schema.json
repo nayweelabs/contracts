@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/server-list.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/server-list.schema.json",
   "title": "server list",
   "description": "The ServerList answer on envelope/v3. What it answers is mankit/v1's server-list.schema.json; its data is v1's, each record in its naywee form (server.schema.json here).",
   "allOf": [
@@ -10,7 +10,7 @@
     {
       "properties": {
         "kind": {
-          "$ref": "../v1/server-list.schema.json#/$defs/kind"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/server-list.schema.json#/$defs/kind"
         },
         "data": {
           "$ref": "#/$defs/data"

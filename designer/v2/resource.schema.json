@@ -5,7 +5,7 @@
   "description": "One resource in full, from describe, for any kind but Block, which has its own schema: where it is, the file as written and the resource as read, so a reader can show the resource or the file it comes from. The answer's kind is always Resource and data.kind says which kind the resource is, so a design kind named like an answer never points a reader to the wrong schema.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/explain.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/explain.schema.json",
   "title": "explain",
   "description": "How the definitions refer to each other around one name, from definition explain <name>: for each place the name is declared, the chain from the most basic definition to the most concrete, with the name marked, so a person sees what a field or a kind draws from.",
   "allOf": [

@@ -5,7 +5,7 @@
   "description": "What the board says about itself, from describe meta: the tool's version and running build, which decides the preview banner, and the git checkout the design sits in, with when the design last changed. A reader asks it again when the revision's meta or board part moves.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

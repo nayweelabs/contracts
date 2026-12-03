@@ -5,7 +5,7 @@
   "description": "What changed since a git ref, from describe changed --since <ref>: the resources whose file differs from the ref, for the board's history view, which dims the rest.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

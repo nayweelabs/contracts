@@ -5,7 +5,7 @@
   "description": "The rules e-designer gives an AI agent, merged from the three levels of AgentInstructions documents (built-in, machine, project; their merge is that schema's to say), from agent show; the Settings page reads the same answer over HTTP. Each rule names the level it came from, and the answer lists the levels read, so a person sees where a rule came from and which file to change.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

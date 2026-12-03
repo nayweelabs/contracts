@@ -5,7 +5,7 @@
   "description": "How each type of change asks on this machine, from config confirm, so a reader asks the user the same way the CLI does (G-STACK-13).",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

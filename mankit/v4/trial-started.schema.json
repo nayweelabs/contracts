@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/trial-started.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/trial-started.schema.json",
   "title": "trial started",
   "description": "The note an app writes in its own folder on its first start with no license, so its trial, a rule in mankit and not a license, knows when it started and on which install (ADR-L9): a Resource (ADR-S15), plain and unsigned. mankit's license check writes and reads it for every app. A rule no schema can say, as it needs today's date and the binary on disk: a missing, broken or future-dated note counts as none, as does one whose binary or fileTime differs from the running binary, so the app starts a fresh trial and writes a new note (ADR-L9). Several app versions read it at once: apiVersion, kind and metadata never change; spec may grow (ADR-S15).",
   "type": "object",
@@ -28,7 +28,7 @@
       "properties": {
         "id": {
           "description": "The product id of the app whose trial this is, so a note copied into another app's folder is not taken as that app's.",
-          "$ref": "../v3/license-payload.schema.json#/$defs/productId"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/$defs/productId"
         }
       },
       "additionalProperties": false

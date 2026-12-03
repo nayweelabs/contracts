@@ -5,7 +5,7 @@
   "description": "The designs in the root, from get design. A reader lists every design with what it is for, how big it is and how it is kept.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

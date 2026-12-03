@@ -5,7 +5,7 @@
   "description": "Which checks ran, from check -o json with no check named: each one's exit and whether that is ok. Each named check answers its own report instead, with its findings.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

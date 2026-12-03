@@ -5,7 +5,7 @@
   "description": "One block in full, from describe: where it is, the file as written and the block as read, so a reader can show the block or the file it comes from.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

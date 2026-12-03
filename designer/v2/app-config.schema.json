@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/app-config.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/designer/v2/app-config.schema.json",
   "title": "app config",
   "description": "Designer's config.yaml in the form naywee/designer/config/v1: mankit/v3 app-config, with Designer's own keys beside mankit's and nothing else, so a typo in a key is refused. mankit moves a bare config.yaml into it once, by itself.",
   "allOf": [
@@ -43,7 +43,7 @@
             "properties": {
               "name": {
                 "description": "The project's name, what project list and every route name it by; its form is designer/v2 defs projectName.",
-                "$ref": "defs.schema.json#/$defs/projectName"
+                "$ref": "https://github.com/ElderlyGate/contracts/designer/v2/defs.schema.json#/$defs/projectName"
               },
               "path": {
                 "description": "The project's folder on this machine, absolute, where its .designer/ folder is.",

@@ -5,7 +5,7 @@
   "description": "Where each part of a design the board shows stands now, from describe revision: one cheap fingerprint per part, so a reader asks often and fetches only the parts whose fingerprint moved.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

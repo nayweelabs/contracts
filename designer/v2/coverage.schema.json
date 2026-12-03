@@ -5,7 +5,7 @@
   "description": "Which blocks a flow describes a use for, from describe coverage, or for one flow with describe coverage --flow <id>: every block in a bucket, visited, touched or dark. The numbers are not a target.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

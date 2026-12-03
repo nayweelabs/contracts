@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/store-unfinished-cleared.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/store-unfinished-cleared.schema.json",
   "title": "store unfinished cleared",
   "description": "The StoreUnfinishedCleared answer on envelope/v3. What it answers, and its data, are mankit/v1's store-unfinished-cleared.schema.json, the one home of both.",
   "allOf": [
@@ -10,10 +10,10 @@
     {
       "properties": {
         "kind": {
-          "$ref": "../v1/store-unfinished-cleared.schema.json#/$defs/kind"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/store-unfinished-cleared.schema.json#/$defs/kind"
         },
         "data": {
-          "$ref": "../v1/store-unfinished-cleared.schema.json#/$defs/data"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/store-unfinished-cleared.schema.json#/$defs/data"
         }
       }
     }

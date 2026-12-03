@@ -5,7 +5,7 @@
   "description": "What check edges finds, from check edges -o json: every link that does not land on a component, then the labels no check reads. A link that lands nowhere fails the check; an unread label does not.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

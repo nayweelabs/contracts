@@ -5,7 +5,7 @@
   "description": "What arrange layout answers: the view laid anew, the direction, and how many boxes were placed; every other position in the view was dropped.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {

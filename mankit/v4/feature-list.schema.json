@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/feature-list.schema.json",
+  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/feature-list.schema.json",
   "title": "feature list",
   "description": "The FeatureList answer on envelope/v3. What it answers is mankit/v3's feature-list.schema.json; its data is its own, since each row is mankit/v4 defs' featureState, which names the variable of a feature closed by env.",
   "allOf": [
@@ -10,7 +10,7 @@
     {
       "properties": {
         "kind": {
-          "$ref": "../v3/feature-list.schema.json#/allOf/1/properties/kind"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/feature-list.schema.json#/allOf/1/properties/kind"
         },
         "data": {
           "description": "Every feature of the app, in the order the app lists them; each row is mankit/v4 defs' featureState, the one home of a feature's fields.",

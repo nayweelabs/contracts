@@ -5,7 +5,7 @@
   "description": "What check hexagon finds, from check hexagon -o json: each flow against the hexagon's rules, and each rule that could not run with what would let it. A finding, or a rule that could not run, fails the check.",
   "allOf": [
     {
-      "$ref": "../../envelope/v3/envelope.schema.json"
+      "$ref": "https://github.com/nayweelabs/contracts/envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
