@@ -267,8 +267,6 @@ func LicenserSchema(version, kind string) string {
 const (
 	hubmanV1 = "naywee/hubman/app/v1"
 	hubmanV2 = "naywee/hubman/app/v2"
-	// problemV1 is the Problem a hubman/v1 answer holds in its data, where envelope/v3's step does not look.
-	problemV1 = "elderlygate/contracts/problem/v1"
 )
 
 // UpgradeHubman is the step from hubman/app/v1 to v2 for every answer kind of v1: v1 is on envelope/v2 and v2 on envelope/v3, and every field of a v1 answer means the same in v2, so the envelope steps (each Problem becomes problem/v2), then the app's own form and contract.
@@ -565,6 +563,7 @@ func encodeChecked(doc any, schema string) ([]byte, error) {
 
 // The B6 forms: each released elderlygate form and its naywee next version, the same shape under the org word naywee (CT-RULE-1).
 const (
+	problemV1  = "elderlygate/contracts/problem/v1"
 	problemV2  = "naywee/contracts/problem/v2"
 	questionV1 = "elderlygate/contracts/question/v1"
 	questionV2 = "naywee/contracts/question/v2"

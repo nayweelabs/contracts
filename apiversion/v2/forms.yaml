@@ -44,7 +44,7 @@ forms:
     note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; its config list and set, location list and confirm list answers are mankit's ConfigList, LocationList and ConfirmList (mankit/v3)"
   - new: naywee/hubman/app/v2
     app: hubman
-    kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ProductMigrate, ReleaseList, ReleaseNotes, TokenShow, Doctor, Error, FeatureList, ConfigList, LocationList, ConfirmList]
+    kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ProductMigrate, ReleaseList, ReleaseNotes, TokenShow, Doctor, Error]
     note: "Answers of nw-hubman, contract v2, on envelope/v3 with problem/v2 (hubman/v2): every kind of app/v1, a problem worked around given in data and errors only for a failed run (kind Error), and ReleaseNotes and ProductMigrate. Its feature list is mankit/v4's FeatureList and its config list and set, location list and confirm list answers are mankit/v4's ConfigList, LocationList and ConfirmList, with no hubman copy; its version answer is contracts version/v2, its help answer mankit/v4's Help and a change waiting for a yes question/v2. hubman v2 answers only v2, so --contract v1 gets unsupported_contract. The step from app/v1 is contracts UpgradeHubman"
   - new: naywee/hubman/config/v1
     app: hubman
