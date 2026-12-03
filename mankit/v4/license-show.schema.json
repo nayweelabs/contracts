@@ -20,7 +20,7 @@
   ],
   "$defs": {
     "data": {
-      "description": "The app's license state and warn, its build, its active license, its trial, the counts and its features.",
+      "description": "The data of mankit/v3's license show, each field as it says, with its features mankit/v4's (feature).",
       "type": "object",
       "required": [
         "state",
