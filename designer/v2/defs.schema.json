@@ -1302,7 +1302,7 @@
         },
         "file": {
           "description": "The file, as a path inside the project folder the write ran in: the folder holding .designer/, else the folder holding the designs, such as .designer/default/block/3f9a0c2e7b1d4a5e8c6f2b9d0e1a7c4b.yml; so the same write reads the same on every machine and over HTTP as in the CLI (ADR-S02, ADR-S21). Never a machine path, so it has no leading slash or backslash, no drive letter or scheme such as file:, no leading ~ or space, and no .. step.",
-          "$ref": "../../problem/v1/problem.schema.json#/$defs/place/properties/file"
+          "$ref": "../../problem/v2/problem.schema.json#/$defs/place/properties/file"
         },
         "kind": {
           "description": "The kind of resource the file holds, such as Block, Link, Design, Definitions or Layout, by where it lies in the design; absent when its place says nothing.",

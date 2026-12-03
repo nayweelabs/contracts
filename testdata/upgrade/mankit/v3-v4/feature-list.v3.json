@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/example/app/v3",
+  "apiVersion": "naywee/example/app/v3",
   "kind": "FeatureList",
   "source": {
     "name": "example",

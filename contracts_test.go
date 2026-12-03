@@ -370,7 +370,8 @@ func formsListEveryFormOnce(t *testing.T, v string) {
 			t.Errorf("form %s is listed twice", row.New)
 		}
 		current[row.New] = true
-		if slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v3" {
+		// The frozen v1 table keeps the design form it was released with.
+		if v == "v2" && slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v3" {
 			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to naywee/designer/design/v3", row.New)
 		}
 		if len(row.Old) == 0 {

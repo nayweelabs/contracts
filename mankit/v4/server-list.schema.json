@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/server-list.schema.json",
   "title": "server list",
-  "description": "The ServerList answer on envelope/v3, for an app whose contract is on envelope/v3 (an app on envelope/v2 answers by mankit/v3, or mankit/v2 where v3 has none; one on envelope/v1 by mankit/v1). What it answers is mankit/v1's server-list.schema.json; its data is v1's, each record in its naywee form (server.schema.json here).",
+  "description": "The ServerList answer on envelope/v3. What it answers is mankit/v1's server-list.schema.json; its data is v1's, each record in its naywee form (server.schema.json here).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"

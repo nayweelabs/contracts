@@ -191,3 +191,18 @@ func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 		}
 	}
 }
+
+// A released mankit file kind is read by the set it was released in: the trial note by mankit/v3, the server, queue and store files by mankit/v1, and nothing else is one.
+func TestMankitFileKindsAreReadInTheirReleasedSet(t *testing.T) {
+	for kind, want := range map[string]string{
+		"TrialStarted": "mankit/v3/trial-started.schema.json",
+		"Server":       "mankit/v1/server.schema.json",
+		"QueueBackend": "mankit/v1/queue-backend.schema.json",
+		"StoreJournal": "mankit/v1/store-journal.schema.json",
+		"License":      "",
+	} {
+		if got := contracts.MankitFileSchema(kind); got != want {
+			t.Errorf("%s: %q, want %q", kind, got, want)
+		}
+	}
+}

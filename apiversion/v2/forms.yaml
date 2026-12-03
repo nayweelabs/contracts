@@ -5,7 +5,7 @@ forms:
     old: [elderlygate/contracts/app/v1]
     app: contracts
     kinds: [ApiVersionForms]
-    note: "This table (apiversion/v2): every form, its old forms and its kinds. apiversion/v1/forms.yaml is the same table as released, kept frozen and never updated; contracts UpgradeForms moves a v1 table"
+    note: "This table (apiversion/v2): every form, its old forms and its kinds. apiversion/v1/forms.yaml is the same table as released, kept frozen and never updated; contracts UpgradeForms moves a v1 table. mankit's answers every app gives come with the app's own form and are not rows: an app answers them by the mankit set of its contract's envelope, mankit/v4 on envelope/v3, mankit/v3 (or mankit/v2 where v3 has none) on envelope/v2, mankit/v1 on envelope/v1"
   - new: naywee/designer/design/v3
     old: [elderlygate/designer/design/v2, core/design/v2, core/system/v1]
     app: designer
