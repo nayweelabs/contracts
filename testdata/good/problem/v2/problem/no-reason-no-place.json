@@ -1,0 +1,6 @@
+{
+  "apiVersion": "naywee/contracts/problem/v2",
+  "kind": "Problem",
+  "type": "refused",
+  "detail": "the design folder is gone"
+}

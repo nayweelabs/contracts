@@ -5,12 +5,12 @@
   "description": "A whole design as one text, from export -o json and the board's GET …/designs/{design}/export, so a reader can save it as a file and apply it elsewhere to rebuild the design. Written to a file with --file, export answers Changes instead. A design with a file that cannot be read is refused, since the export would be incomplete.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
           "const": "naywee/designer/app/v2"
         },
         "kind": {

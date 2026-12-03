@@ -1,0 +1,7 @@
+{
+  "apiVersion": "naywee/mankit/queue/v2",
+  "kind": "QueueBackend",
+  "spec": {
+    "type": "files"
+  }
+}

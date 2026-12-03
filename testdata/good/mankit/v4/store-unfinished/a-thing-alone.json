@@ -1,0 +1,15 @@
+{
+  "apiVersion": "naywee/mankit/store/v2",
+  "kind": "StoreUnfinished",
+  "metadata": {
+    "id": "01794398400000000000"
+  },
+  "spec": {
+    "user": "ada",
+    "host": "build-01",
+    "journal": "01794398400000000000",
+    "keys": [
+      "design/shop"
+    ]
+  }
+}

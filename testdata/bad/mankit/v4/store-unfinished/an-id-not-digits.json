@@ -1,0 +1,17 @@
+{
+  "apiVersion": "naywee/mankit/store/v2",
+  "kind": "StoreUnfinished",
+  "metadata": {
+    "id": "shop-change"
+  },
+  "spec": {
+    "user": "ada",
+    "host": "build-01",
+    "journal": "01794398400000000000",
+    "folder": true,
+    "keys": [
+      "design/shop/blocks/cart.yml",
+      "design/shop/blocks/shop.yml"
+    ]
+  }
+}

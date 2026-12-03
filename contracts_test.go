@@ -321,9 +321,16 @@ func TestBrokenSamplesAreRefused(t *testing.T) {
 	}
 }
 
+// apiversion/v2/forms.yaml is the live table; apiversion/v1/forms.yaml is kept frozen as released, and both meet their own schema.
 func TestApiVersionFormsListEveryFormOnce(t *testing.T) {
+	for _, v := range []string{"v1", "v2"} {
+		t.Run(v, func(t *testing.T) { formsListEveryFormOnce(t, v) })
+	}
+}
+
+func formsListEveryFormOnce(t *testing.T, v string) {
 	c := compiler(t)
-	schema, err := c.Compile(schemaID(t, "apiversion/v1/forms.schema.json"))
+	schema, err := c.Compile(schemaID(t, "apiversion/"+v+"/forms.schema.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -336,7 +343,7 @@ func TestApiVersionFormsListEveryFormOnce(t *testing.T) {
 			Upgrade string   `yaml:"upgrade"`
 		} `yaml:"forms"`
 	}
-	raw, err := os.ReadFile("apiversion/v1/forms.yaml")
+	raw, err := os.ReadFile("apiversion/" + v + "/forms.yaml")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -369,7 +376,8 @@ func TestApiVersionFormsListEveryFormOnce(t *testing.T) {
 		if len(row.Old) == 0 {
 			continue
 		}
-		if want := "hubman product migrate " + row.App + " <folder>"; row.Upgrade != want {
+		// v2 leaves upgrade out for a form the app or a contracts Upgrade step moves itself.
+		if want := "hubman product migrate " + row.App + " <folder>"; (row.Upgrade != "" || v == "v1") && row.Upgrade != want {
 			t.Errorf("%s: upgrade is %q, want %q", row.New, row.Upgrade, want)
 		}
 		for _, old := range row.Old {

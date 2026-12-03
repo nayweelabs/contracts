@@ -10,7 +10,7 @@
   ],
   "properties": {
     "apiVersion": {
-      "description": "Always naywee/designer/config/v1, the form of Designer's config file (apiversion/v1/forms.yaml).",
+      "description": "Always naywee/designer/config/v1, the form of Designer's config file (apiversion/v2/forms.yaml).",
       "const": "naywee/designer/config/v1"
     },
     "metadata": {

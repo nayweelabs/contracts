@@ -3,7 +3,7 @@
   "data": [],
   "errors": [
     {
-      "apiVersion": "elderlygate/contracts/problem/v1",
+      "apiVersion": "naywee/contracts/problem/v2",
       "at": [
         {
           "file": "block/CMP-OVEN.yml",

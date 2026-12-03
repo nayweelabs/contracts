@@ -1,0 +1,20 @@
+{
+  "apiVersion": "naywee/example/app/v2",
+  "kind": "Error",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "2.0.0",
+    "contract": "v2"
+  },
+  "data": null,
+  "errors": [
+    {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "kind": "Problem",
+      "type": "refused",
+      "reason": "token",
+      "detail": "the board's token is missing or wrong"
+    }
+  ]
+}

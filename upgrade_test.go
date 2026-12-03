@@ -21,6 +21,14 @@ var steps = map[string]struct {
 	"mankit/v1-v2":   {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":   {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"licenser/v1-v2": {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
+	"envelope/v2-v3": {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
+	"problem/v1-v2":  {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
+	"question/v1-v2": {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
+	"version/v1-v2":  {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
+	"mankit/v3-v4":   {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
+	// A released mankit file form and its naywee next version, each kind in the set it was released in.
+	"mankit-file/v1-v2": {contracts.UpgradeMankitFile, contracts.MankitFileSchema, mankitSchema("v4")},
+	"apiversion/v1-v2":  {contracts.UpgradeForms, fixed("apiversion/v1/forms.schema.json"), fixed("apiversion/v2/forms.schema.json")},
 }
 
 func fixed(schema string) func(string) string { return func(string) string { return schema } }
@@ -169,11 +177,12 @@ func TestUpgradeStepsRefuseWhatIsNotTheirs(t *testing.T) {
 	}
 }
 
-// designer/app/v2 gives mankit's answers rather than copies: FeatureList is mankit/v3's, Help mankit/v2's, its own kinds stay its own, and a mankit file that is no answer, such as the license file, is never one of its answers.
+// designer/app/v2 gives mankit's answers rather than copies, on envelope/v3 as mankit/v4's; its own kinds stay its own, and a mankit file that is no answer, such as the license file or a server record, is never one of its answers.
 func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 	for kind, want := range map[string]string{
-		"FeatureList": "mankit/v3/feature-list.schema.json",
-		"Help":        "mankit/v2/help.schema.json",
+		"FeatureList": "mankit/v4/feature-list.schema.json",
+		"Help":        "mankit/v4/help.schema.json",
+		"Server":      "designer/v2/server.schema.json",
 		"Board":       "designer/v2/board.schema.json",
 		"LicenseFile": "designer/v2/license-file.schema.json",
 	} {

@@ -1,0 +1,20 @@
+{
+  "apiVersion": "naywee/contracts/forms/v2",
+  "kind": "ApiVersionForms",
+  "forms": [
+    {
+      "new": "elderlygate/designer/design/v2",
+      "old": [
+        "core/design/v2"
+      ],
+      "app": "designer",
+      "kinds": [
+        "Design",
+        "*",
+        "*"
+      ],
+      "note": "The files of a design",
+      "upgrade": "hubman product migrate designer <folder>"
+    }
+  ]
+}

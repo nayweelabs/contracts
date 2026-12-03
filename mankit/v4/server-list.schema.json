@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/server-list.schema.json",
+  "title": "server list",
+  "description": "The ServerList answer on envelope/v3, for an app whose contract is on envelope/v3 (an app on envelope/v2 answers by mankit/v3, or mankit/v2 where v3 has none; one on envelope/v1 by mankit/v1). What it answers is mankit/v1's server-list.schema.json; its data is v1's, each record in its naywee form (server.schema.json here).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "../v1/server-list.schema.json#/$defs/kind"
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "data": {
+      "description": "One row per server record found on this machine.",
+      "type": "array",
+      "items": {
+        "description": "One server: its record and whether it answers.",
+        "type": "object",
+        "required": [
+          "record",
+          "answering"
+        ],
+        "properties": {
+          "record": {
+            "description": "The record the server wrote when it started (server.schema.json). It says what the server claimed; only answering says whether it runs now.",
+            "$ref": "server.schema.json"
+          },
+          "answering": {
+            "description": "The record's address answered as this app just now. A record can outlive its server, so this is the field to believe.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

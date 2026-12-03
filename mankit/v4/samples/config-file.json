@@ -1,0 +1,17 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "ConfigFile",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "path": "/home/ada/.config/example/config.yaml",
+    "text": "theme: nord\nconfirm:\n  delete: name\ntoken: <hidden> # the sync token\n",
+    "version": "sha256:3b5d5c3712955042212316173ccf37be800b2f4a5f0d7e2f1c8d2a3f9e6b1c40",
+    "hidden": "<hidden>"
+  },
+  "errors": []
+}

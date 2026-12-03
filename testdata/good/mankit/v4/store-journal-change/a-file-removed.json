@@ -1,0 +1,11 @@
+{
+  "apiVersion": "naywee/mankit/store/v2",
+  "kind": "StoreJournalChange",
+  "metadata": {
+    "id": 3
+  },
+  "spec": {
+    "key": "blocks/old.yml",
+    "before": "a2luZDogQmxvY2sK"
+  }
+}
