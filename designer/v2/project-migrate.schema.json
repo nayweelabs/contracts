@@ -34,7 +34,7 @@
           "description": "One entry per design of the project, in the order they were migrated, so a reader sees what each step did or would do in each design.",
           "type": "array",
           "items": {
-            "description": "One design: its id, and what each step of the migration (design files, links, layout, in that order) found or did in it.",
+            "description": "One design: its id, and what each step of the migration (links, layout, then design files, in that order, since the design files step reads what the other two leave) found or did in it.",
             "type": "object",
             "required": [
               "design",
@@ -49,7 +49,7 @@
                 "minLength": 1
               },
               "designFiles": {
-                "description": "The design files step: each resource file and definitions.yml brought from design/v2 to design/v3 (apiversion/v2/forms.yaml), each file rewritten whole where it stands, with its old style fields moved to styles, colours and rules; or why there was nothing to do.",
+                "description": "The design files step: each resource file, design.yml, definitions.yml and layout.yml brought from design/v2 to design/v3 (apiversion/v2/forms.yaml), each file rewritten whole where it stands, with its old style fields moved to styles, colours and rules; or why there was nothing to do.",
                 "type": "object",
                 "required": [
                   "moves"
@@ -72,21 +72,21 @@
                       ],
                       "properties": {
                         "from": {
-                          "description": "The file in design/v2, by its path inside the design's folder: <kind>/<old id>.yml, or design.yml or definitions.yml.",
+                          "description": "The file in design/v2, by its path inside the design's folder: <kind>/<old id>.yml, or design.yml, definitions.yml or layout.yml.",
                           "type": "string",
                           "minLength": 1
                         },
                         "to": {
-                          "description": "The file in design/v3, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml and definitions.yml stay where they are.",
+                          "description": "The file in design/v3, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml, definitions.yml and layout.yml stay where they are.",
                           "type": "string",
                           "minLength": 1
                         },
                         "id": {
-                          "description": "The resource's new id (ADR-ID-3); absent for design.yml and definitions.yml, which keep theirs.",
+                          "description": "The resource's new id (ADR-ID-3); absent for design.yml, definitions.yml and layout.yml, which keep theirs.",
                           "$ref": "defs.schema.json#/$defs/resourceId"
                         },
                         "name": {
-                          "description": "The resource's name, its id in design/v2 (ADR-ID-3); absent for design.yml and definitions.yml.",
+                          "description": "The resource's name in design/v3 (ADR-ID-3): its id in design/v2; a Link's next counter name, such as LNK-14; or, for a name two kinds shared, the name with the kind after it, such as checkout-request. Absent for design.yml, definitions.yml and layout.yml.",
                           "$ref": "defs.schema.json#/$defs/resourceName"
                         }
                       },
@@ -99,6 +99,31 @@
                           "id"
                         ]
                       }
+                    }
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): name_shared, a name two kinds shared given to the first kind in kind order, the other taking its kind after it; layout_entry_dropped, a layout.yml entry naming nothing the design holds, left out; look_not_moved, an old style field the step could not move, left out; colour_named, a raw colour named and declared in definitions.yml's colors; reference_unresolved, a reference naming nothing the design holds, left as written.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "description": "The same in words for people, as the text answer prints it.",
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "additionalProperties": false
                     }
                   },
                   "steps": {
@@ -117,6 +142,9 @@
                 "then": {
                   "properties": {
                     "moves": {
+                      "maxItems": 0
+                    },
+                    "said": {
                       "maxItems": 0
                     }
                   },
