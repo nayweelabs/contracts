@@ -686,6 +686,16 @@ func UpgradeForms(v1 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not an apiversion/v1 table: apiVersion is %q", doc["apiVersion"])
 	}
 	doc["apiVersion"] = formsV2
+	// v2 names hubman's command as nw-hubman, its name since hubman v2.
+	if rows, ok := doc["forms"].([]any); ok {
+		for _, r := range rows {
+			if row, ok := r.(map[string]any); ok {
+				if up, ok := row["upgrade"].(string); ok && strings.HasPrefix(up, "hubman ") {
+					row["upgrade"] = "nw-" + up
+				}
+			}
+		}
+	}
 	return encodeChecked(doc, "apiversion/v2/forms.schema.json")
 }
 

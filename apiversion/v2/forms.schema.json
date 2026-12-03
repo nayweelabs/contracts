@@ -71,9 +71,9 @@
             "minLength": 1
           },
           "upgrade": {
-            "description": "For a row with old forms that hubman upgrades: hubman product migrate <app> <folder>, the command that upgrades files of an old form to this one, one level at a time, by running the app's own migrate (ADR-S16). Left out when the app reads an old form and rewrites it itself, or when the form is an answer a contracts Upgrade step moves, so no command is named that does nothing.",
+            "description": "For a row with old forms that hubman upgrades: nw-hubman product migrate <app> <folder>, the command that upgrades files of an old form to this one, one level at a time, by running the app's own migrate (ADR-S16). Left out when the app reads an old form and rewrites it itself, or when the form is an answer a contracts Upgrade step moves, so no command is named that does nothing.",
             "type": "string",
-            "pattern": "^hubman product migrate [a-z][a-z0-9-]* <folder>$"
+            "pattern": "^nw-hubman product migrate [a-z][a-z0-9-]* <folder>$"
           }
         },
         "allOf": [
