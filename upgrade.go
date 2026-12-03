@@ -329,6 +329,9 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	if err := json.Unmarshal(v1, &body); err != nil {
 		return nil, err
 	}
+	if offByEnv(body.Data) {
+		return nil, errOffByEnv(head.Kind)
+	}
 	if (!namesNoResource[head.Kind] && !emptyData(body.Data)) || (head.Kind == "DesignList" && focusesSomething(body.Data)) {
 		return nil, fmt.Errorf("a designer/app/v1 %s names resources by the ids they had before design/v3, whose new ids only the design's upgrade gives (ADR-ID-3)", head.Kind)
 	}
@@ -413,6 +416,32 @@ func statusesOf(definitions any) []any {
 var namesNoResource = map[string]bool{
 	"DesignList": true, "ProjectList": true, "Config": true, "ConfigConfirm": true, "ConfigPath": true, "ConfigPaths": true,
 	"FeatureList": true, "AgentInstructionsShow": true, "Views": true, "Revision": true, "Help": true,
+}
+
+// offByEnv is whether data, a feature list's rows or a license show's features, holds a feature closed by env, whose v4 row names the variable (mankit/v4 defs featureState) that an older answer does not hold.
+func offByEnv(data json.RawMessage) bool {
+	var rows []struct {
+		By string `json:"by"`
+	}
+	var show struct {
+		Features []struct {
+			By string `json:"by"`
+		} `json:"features"`
+	}
+	if json.Unmarshal(data, &rows) != nil && json.Unmarshal(data, &show) == nil {
+		rows = show.Features
+	}
+	for _, r := range rows {
+		if r.By == "env" {
+			return true
+		}
+	}
+	return false
+}
+
+// errOffByEnv refuses an answer of kind holding a feature closed by env: its v4 row names the variable, which only the app builds, so the app is asked again on envelope/v3.
+func errOffByEnv(kind string) error {
+	return fmt.Errorf("a %s with a feature off by env has no v4 form here: its v4 row names the variable, which only the app builds; ask the app again on envelope/v3", kind)
 }
 
 // focusesSomething is whether a DesignList names a design whose design.yml focuses on resources, its focus.items holding the ids they had before design/v3.
@@ -646,6 +675,15 @@ func UpgradeMankitV4(older []byte) ([]byte, error) {
 	}
 	if err := Validate(from, older); err != nil {
 		return nil, fmt.Errorf("not a %s: %w", from, err)
+	}
+	var body struct {
+		Data json.RawMessage `json:"data"`
+	}
+	if err := json.Unmarshal(older, &body); err != nil {
+		return nil, err
+	}
+	if offByEnv(body.Data) {
+		return nil, errOffByEnv(head.Kind)
 	}
 	up, err := UpgradeEnvelopeV3(older)
 	if err != nil {
