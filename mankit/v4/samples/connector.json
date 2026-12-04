@@ -8,7 +8,7 @@
     "contract": "v2"
   },
   "data": {
-    "url": "https://example.ngrok-free.app/mcp",
+    "url": "https://board.example.com/mcp",
     "header": "Authorization: Bearer 0123456789abcdef0123456789abcdef",
     "authentication": "No sign in"
   },
