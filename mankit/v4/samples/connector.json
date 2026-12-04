@@ -1,0 +1,16 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Connector",
+  "source": {
+    "name": "designer",
+    "app": "designer",
+    "version": "5.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "url": "https://example.ngrok-free.app/mcp",
+    "header": "Authorization: Bearer 0123456789abcdef0123456789abcdef",
+    "authentication": "No sign in"
+  },
+  "errors": []
+}

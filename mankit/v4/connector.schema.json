@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/connector.schema.json",
+  "title": "connector",
+  "description": "What server link --mcp answers with -o json: the three values to paste into Claude's custom connector dialog, so a person or script sets up the connector without reading them out of the link (ADR-S24).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "kind": {
+      "description": "Always Connector, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "Connector"
+    },
+    "data": {
+      "description": "The values of the connector dialog.",
+      "type": "object",
+      "required": [
+        "url",
+        "header",
+        "authentication"
+      ],
+      "properties": {
+        "url": {
+          "description": "The address of the server's MCP door, ending in /mcp. It is https for a connector Claude reaches from the internet, or http for 127.0.0.1 or localhost only, as the token goes in the header and http would send it in the clear. It never holds the token.",
+          "type": "string",
+          "pattern": "^https?://[^/?#]+/mcp$"
+        },
+        "header": {
+          "description": "The request header to add in the dialog, Authorization: Bearer followed by the server's token. The token is in the header only, so it stays out of the URL and out of logs that record URLs. Anyone who has it can change data, so it stays private.",
+          "type": "string",
+          "pattern": "^Authorization: Bearer ."
+        },
+        "authentication": {
+          "description": "What to choose for the dialog's authentication: the words of its option, always No sign in, as the token in the header is the only credential and the server runs no sign-in flow.",
+          "const": "No sign in"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
