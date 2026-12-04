@@ -11,7 +11,7 @@
     "findings": [
       {
         "rule": "unknown",
-        "reference": "CMP-LOST",
+        "block": "7c1e04b9a2d35f86e0b4c3a1d9f27e58",
         "title": "(no block)",
         "fields": [
           "lost"
@@ -19,7 +19,7 @@
         "flows": [
           "32556cd899089c4ccaa04e5833ec3b4d"
         ],
-        "message": "a flow writes lost into CMP-LOST, which no block carries."
+        "message": "a flow writes lost into 7c1e04b9a2d35f86e0b4c3a1d9f27e58 and no block carries that id."
       },
       {
         "rule": "undeclared",
