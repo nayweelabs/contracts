@@ -113,7 +113,7 @@
                       ],
                       "properties": {
                         "code": {
-                          "description": "What kind of thing it is, an open word (G-STACK-15): name_shared, a name two kinds shared given to the first kind in kind order, the other taking its kind after it; layout_entry_dropped, a layout.yml entry naming nothing the design holds, left out; look_not_moved, an old style field the step could not move, left out; colour_named, a raw colour named and declared in definitions.yml's colors; reference_unresolved, a reference naming nothing the design holds, left as written.",
+                          "description": "What kind of thing it is, an open word (G-STACK-15): name_shared, a name two kinds shared given to the first kind in kind order, the other taking its kind after it; layout_entry_dropped, a layout.yml entry naming nothing the design holds, left out; look_not_moved, an old style field the step could not move, left out; colour_named, a raw colour named and declared in definitions.yml's colors; reference_unresolved, a reference naming nothing the design holds, taken out of its file, so every file meets the document def, and said here as written.",
                           "type": "string",
                           "pattern": "^[a-z][a-z_]*$"
                         },
