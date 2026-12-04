@@ -1,0 +1,31 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261204-d448
+  title: 'ReasonOf and TakenFile: one mapping of codes to problem/v2 type and reason'
+  created_at: 2026-12-04T12:01:39.121Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: the code mapping and the place-file rule exported for apps
+  tags: ['epic:ids', 'feature:v11-app-v2', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    #feature #epic:ids #feature:v11-app-v2 #product:contracts
+
+    # ReasonOf and TakenFile: one mapping of codes to problem/v2 type and reason
+
+    Epic "Designer v11 and mankit v5" (e-designer KBN-20261201-0898), for Designer's C5 B1 (e-designer#209). Designer answers in problem/v2 and needs the owner's mapping of a code to a Problem's type and reason, and the rule of which file a place takes. Both lived unexported in upgrade.go, so Designer kept copies, and the copies disagreed on design_gone, unsupported_form and old_form (a second home).
+
+    ## What
+    - reasonOf gains design_gone (not_found / design_gone), unsupported_form (refused / unsupported_form) and old_form (type old), as problem/v2 lists them.
+    - `ReasonOf(code)` and `TakenFile(file)` exported; UpgradeEnvelope uses ReasonOf.
+    - designer/v2 raw-file says an old design is refused with type old.
+
+    ## Done when
+    - [x] Exported with tests; go vet, gofmt, go test pass (4 Dec).
+  lifecycle:
+    done_at: 2026-12-04T12:01:53.704Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

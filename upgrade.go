@@ -12,8 +12,12 @@ import (
 
 // An upgrade step is Upgrade<Kind>(from []byte) ([]byte, error), one per version step, tested by the pairs in testdata/upgrade/<dir>/<from>-<to>/ (CT-RULE-3).
 
-// reasonOf is the owner's mapping of an error/v1 code to a Problem's type and reason, the one mankit serve writes; a code not here stays the type, with no reason.
+// reasonOf is the owner's mapping of an error/v1 code to a Problem's type and reason, the one mankit serve writes and every app answers in (ReasonOf); a code not here stays the type, with no reason.
 var reasonOf = map[string][2]string{
+	// e-designer's own words, as problem/v2 lists them: a reason under its type, and old_form the type old.
+	"design_gone":       {"not_found", "design_gone"},
+	"unsupported_form":  {"refused", "unsupported_form"},
+	"old_form":          {"old", ""},
 	"token_refused":     {"refused", "token"},
 	"host_refused":      {"refused", "host"},
 	"origin_refused":    {"refused", "origin"},
@@ -90,9 +94,7 @@ func UpgradeEnvelope(v1 []byte) ([]byte, error) {
 			return nil, err
 		}
 		p := problem{APIVersion: problemAPIVersion, Kind: "Problem", Type: e.Code, Detail: e.Message}
-		if m, ok := reasonOf[e.Code]; ok {
-			p.Type, p.Reason = m[0], m[1]
-		}
+		p.Type, p.Reason = ReasonOf(e.Code)
 		if e.At != nil {
 			at := place{File: e.At.File, Path: e.At.Field}
 			if at.File != "" && !takenFile(at.File) {
@@ -116,6 +118,17 @@ func UpgradeEnvelope(v1 []byte) ([]byte, error) {
 	}
 	return buf.Bytes(), nil
 }
+
+// ReasonOf is the type and reason a Problem has for code, an error/v1 code or an app's own word, by the owner's mapping: a word problem/v2 lists as a reason under its type, any other code as the type with no reason. An app answering in problem/v2 calls it, so the mapping has one home.
+func ReasonOf(code string) (typ, reason string) {
+	if m, ok := reasonOf[code]; ok {
+		return m[0], m[1]
+	}
+	return code, ""
+}
+
+// TakenFile is whether a Problem takes file as a place's file: a path inside the folder the app works on, never a machine path; the rule is the same in problem/v1 and v2, and is the schema's alone. An app leaves a file it refuses out of the place.
+func TakenFile(file string) bool { return takenFile(file) }
 
 // takenFile is whether problem/v1 takes file as a place's file, so the rule is problem/v1's alone.
 func takenFile(file string) bool {
