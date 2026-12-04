@@ -104,43 +104,36 @@
       ],
       "properties": {
         "how": {
-          "description": "The way to sign in. An open list: link means the url itself signs the reader in, as it holds the token; header means the reader sends the request header named in header. A new way, such as oauth, is added as a new value here.",
-          "enum": [
-            "link",
-            "header"
-          ]
+          "description": "The way to sign in, an open word, so a new way is added without changing this schema. Known words: link: the url itself signs the reader in, as it holds the token; header: the reader sends the request header named in header. A new way, such as oauth, is a new word here.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
         },
         "header": {
-          "description": "The request header to send, Authorization: Bearer followed by the server's token. Present only when how is header. The token is in the header only, so it stays out of the url. Anyone who has it can change data, so it stays private.",
+          "description": "The request header to send, Authorization: Bearer followed by the server's token. Present when how is header, and only then. The token is in the header only, so it stays out of the url. Anyone who has it can change data, so it stays private.",
           "type": "string",
           "pattern": "^Authorization: Bearer ."
         }
       },
-      "oneOf": [
-        {
-          "properties": {
-            "how": {
-              "const": "link"
-            }
-          },
-          "not": {
-            "required": [
-              "header"
-            ]
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "how": {
+            "const": "header"
           }
-        },
-        {
-          "properties": {
-            "how": {
-              "const": "header"
-            }
-          },
+        }
+      },
+      "then": {
+        "required": [
+          "header"
+        ]
+      },
+      "else": {
+        "not": {
           "required": [
             "header"
           ]
         }
-      ],
-      "additionalProperties": false
+      }
     },
     "locked": {
       "description": "A link that cannot be used now because a lock keeps its feature closed: the license or the build's mode (ADR-L2). It has no url, as there is nothing to open.",
