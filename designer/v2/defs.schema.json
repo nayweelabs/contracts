@@ -2944,7 +2944,7 @@
           "type": "string"
         },
         "namePrefix": {
-          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1): the namePrefix the kind's schema in the definitions names. Every kind a design declares names one, and check refuses a kind without it, as no name could be generated for it. A generated name is the prefix, a dash and the next number above the highest such name of the kind still in the design, so the name of a deleted resource may come back: what points at a resource holds its id, never its name.",
+          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1): the namePrefix the kind's schema in the definitions names. Every kind a design declares names one, and check refuses a kind without it, as no name could be generated for it; only the built-in Design has none, as design.yml is its one document and takes no name (document), so it is absent there. A generated name is the prefix, a dash and the next number above the highest such name of the kind still in the design, so the name of a deleted resource may come back: what points at a resource holds its id, never its name.",
           "type": "string",
           "pattern": "^[A-Z][A-Z0-9]*$"
         },
@@ -3054,7 +3054,6 @@
       },
       "required": [
         "label",
-        "namePrefix",
         "order",
         "finding",
         "properties"

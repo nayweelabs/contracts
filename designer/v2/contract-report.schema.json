@@ -42,16 +42,21 @@
                 "type": "object",
                 "properties": {
                   "rule": {
-                    "description": "What disagrees, an open word a reader decides by. Known words: unknown: a flow writes into an id no block carries; undeclared: a flow writes a field the block does not list in writes; unexercised: the block lists a field no step writes; misplaced: a flow writes into a block whose kind holds no state.",
+                    "description": "What disagrees, an open word a reader decides by. Known words: unknown: a flow writes into a reference no block carries; undeclared: a flow writes a field the block does not list in writes; unexercised: the block lists a field no step writes; misplaced: a flow writes into a block whose kind holds no state.",
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9_]*$"
                   },
                   "block": {
-                    "description": "The id of the block it is about, or the id a flow writes into that no block carries.",
+                    "description": "The id of the block it is about; absent exactly when no block carries what the flow writes into (unknown), as there is then no block, and reference says what was written.",
                     "$ref": "defs.schema.json#/$defs/resourceId"
                   },
+                  "reference": {
+                    "description": "What a flow writes into that no block carries, as written; present exactly when block is absent. It is no id when project migrate left a reference that named nothing as written (project-migrate reference_unresolved), so a reader shows it as it stands rather than as a resource.",
+                    "type": "string",
+                    "minLength": 1
+                  },
                   "name": {
-                    "description": "The block's name; absent when no block carries the id.",
+                    "description": "The block's name; absent with block.",
                     "$ref": "defs.schema.json#/$defs/resourceName"
                   },
                   "title": {
@@ -82,11 +87,22 @@
                 },
                 "required": [
                   "rule",
-                  "block",
                   "title",
                   "fields",
                   "flows",
                   "message"
+                ],
+                "oneOf": [
+                  {
+                    "required": [
+                      "block"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "reference"
+                    ]
+                  }
                 ],
                 "additionalProperties": false
               }
