@@ -243,7 +243,7 @@
                     "minimum": 0
                   },
                   "placed": {
-                    "description": "What the step gave a place, one entry per view that had a box without one; absent when every box already had one.",
+                    "description": "What the step gave a place, one entry per view that had a box without one; absent when every box already had one, and on --dry-run, which runs before the design files step gives the ids it names boxes by.",
                     "type": "array",
                     "items": {
                       "description": "The boxes of one view given a place, worked out once by the same rule a write uses.",
