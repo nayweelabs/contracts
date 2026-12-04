@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
+	"net/url"
 	"sort"
 	"strings"
 	"unicode"
@@ -707,6 +708,11 @@ func UpgradeMankitV4(older []byte) ([]byte, error) {
 		return nil, err
 	}
 	doc["data"] = swapForms(doc["data"], mankitFileV2)
+	if head.Kind == "Link" {
+		if doc["data"], err = pageLinks(doc["data"]); err != nil {
+			return nil, err
+		}
+	}
 	return encodeChecked(doc, MankitSchema("v4", head.Kind))
 }
 
@@ -718,6 +724,23 @@ func MankitV3Schema(kind string) string {
 		}
 	}
 	return ""
+}
+
+// pageLinks is a Link's v4 data for an older one's {url}: the page, which the older answer held alone, signed in through its link. A link over http to another machine is refused, as its token would travel unencrypted, which v4 does not allow.
+func pageLinks(data any) (any, error) {
+	older, ok := data.(map[string]any)
+	if !ok {
+		return data, nil
+	}
+	link, _ := older["url"].(string)
+	if u, err := url.Parse(link); err == nil && u.Scheme == "http" {
+		switch u.Hostname() {
+		case "127.0.0.1", "localhost", "::1":
+		default:
+			return nil, fmt.Errorf("a link over http to %s has no v4 form: its token would travel unencrypted, which v4 refuses; v4 takes https, or http only for 127.0.0.1, localhost or [::1]", u.Hostname())
+		}
+	}
+	return map[string]any{"links": []any{map[string]any{"name": "page", "url": link, "signIn": map[string]any{"how": "link"}}}}, nil
 }
 
 // UpgradeMankitFile is the step from a released mankit file form private to one app to its naywee next version (mankit/v4): a server record, a store journal's lines and the trial note keep their shape and take their new apiVersion.
