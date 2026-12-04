@@ -1,0 +1,85 @@
+version: 3
+views:
+  structure:
+    boxes:
+      CMP-APIVERSION:
+        x: 230
+        y: 327
+      CMP-D-RUNNER:
+        x: 0
+        y: 1185
+      CMP-DESIGNER-V1:
+        x: 230
+        y: 118
+      CMP-ENVELOPE:
+        x: 31
+        y: 327
+      CMP-ENVELOPE-V2:
+        x: 429
+        y: 327
+      CMP-ERROR:
+        x: 31
+        y: 485
+      CMP-EVENT:
+        x: 429
+        y: 118
+      CMP-GO-PACKAGE:
+        x: 230
+        y: 485
+      CMP-MANKIT-V1:
+        x: 429
+        y: 485
+      CMP-PROBLEM:
+        x: 130.5
+        y: 779
+      CMP-TESTS:
+        x: 31
+        y: 118
+      CMP-VERSION:
+        x: 329.5
+        y: 779
+      GRP-REPO:
+        x: 0
+        y: 0
+  context:
+    boxes:
+      CMP-CONTRACTS:
+        x: 0
+        y: 0
+      CMP-X-APP:
+        x: 230
+        y: 0
+      CMP-X-APP-AUTHOR:
+        x: 460
+        y: 0
+      CMP-X-CONSTITUTION:
+        x: 690
+        y: 0
+      CMP-X-READER:
+        x: 920
+        y: 0
+  runtime:
+    boxes:
+      CMP-D-RUNNER:
+        x: 0
+        y: 0
+      CMP-DESIGNER-V1:
+        x: 230
+        y: 0
+      CMP-ENVELOPE:
+        x: 460
+        y: 0
+      CMP-EVENT:
+        x: 690
+        y: 0
+      CMP-TESTS:
+        x: 920
+        y: 0
+  deployment:
+    boxes:
+      CMP-D-REPO:
+        x: 0
+        y: 0
+      CMP-D-RUNNER:
+        x: 230
+        y: 0

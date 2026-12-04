@@ -1,0 +1,8 @@
+apiVersion: elderlygate/designer/design/v2
+kind: Link
+metadata:
+  id: CMP-X-READER--reads--CMP-CONTRACTS
+spec:
+  from: CMP-X-READER
+  to: CMP-CONTRACTS
+  label: reads

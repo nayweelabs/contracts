@@ -1,0 +1,15 @@
+apiVersion: elderlygate/designer/design/v2
+kind: Block
+metadata:
+  id: CMP-ERROR
+  title: "Error v1"
+spec:
+  place:
+    views:
+      - structure
+    group: GRP-REPO
+  caption:
+    - "the one error format,"
+    - "with unsupported_contract"
+  code:
+    implements: error/v1/error.schema.json
