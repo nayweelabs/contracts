@@ -61,14 +61,13 @@
                     "minLength": 1
                   },
                   "moves": {
-                    "description": "Each file the step rewrites, in the order it works through them.",
+                    "description": "Each file the step rewrites or drops, in the order it works through them.",
                     "type": "array",
                     "items": {
-                      "description": "One file the step rewrites.",
+                      "description": "One file the step rewrites, or drops when to is absent.",
                       "type": "object",
                       "required": [
-                        "from",
-                        "to"
+                        "from"
                       ],
                       "properties": {
                         "from": {
@@ -77,7 +76,7 @@
                           "minLength": 1
                         },
                         "to": {
-                          "description": "The file in design/v3, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml, definitions.yml and layout.yml stay where they are.",
+                          "description": "The file in design/v3, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml, definitions.yml and layout.yml stay where they are. Absent when the step drops the file: a Link whose from or to names nothing the design holds, as a design/v3 Link needs both ends and an end holds an id; said holds what makes it again (reference_unresolved), and id and name are absent, as the file has none in design/v3.",
                           "type": "string",
                           "minLength": 1
                         },
@@ -93,10 +92,12 @@
                       "additionalProperties": false,
                       "dependentRequired": {
                         "id": [
-                          "name"
+                          "name",
+                          "to"
                         ],
                         "name": [
-                          "id"
+                          "id",
+                          "to"
                         ]
                       }
                     }
@@ -113,7 +114,7 @@
                       ],
                       "properties": {
                         "code": {
-                          "description": "What kind of thing it is, an open word (G-STACK-15): name_shared, a name two kinds shared given to the first kind in kind order, the other taking its kind after it; layout_entry_dropped, a layout.yml entry naming nothing the design holds, left out; look_not_moved, an old style field the step could not move, left out; colour_named, a raw colour named and declared in definitions.yml's colors; reference_unresolved, a reference naming nothing the design holds, taken out of its file, so every file meets the document def, and said here as written.",
+                          "description": "What kind of thing it is, an open word (G-STACK-15): name_shared, a name two kinds shared given to the first kind in kind order, the other taking its kind after it; layout_entry_dropped, a layout.yml entry naming nothing the design holds, left out; look_not_moved, an old style field the step could not move, left out; colour_named, a raw colour named and declared in definitions.yml's colors; reference_unresolved, a reference naming nothing the design holds, taken out of its file, so every file meets the document def, and said here as written; a Link whose from or to names nothing is left out whole, its file dropped (a move without to) and its layout.yml entry with it, and said with its design/v2 id, from, to and label as written, so a person can make it again.",
                           "type": "string",
                           "pattern": "^[a-z][a-z_]*$"
                         },
