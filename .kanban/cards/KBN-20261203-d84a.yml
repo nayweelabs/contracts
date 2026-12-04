@@ -1,0 +1,30 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261203-d84a
+  title: designer/v2 project migrate says what the upgrade settled
+  created_at: 2026-12-03T22:02:07.568Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [feature, 'epic:ids', 'feature:v11-format-upgrade', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/migrate-said/v11-format-upgrade
+  description: |
+    #feature #epic:ids #feature:v11-format-upgrade #product:contracts
+
+    # designer/v2 project migrate says what the upgrade settled
+
+    Part of step v11-format-upgrade (C4) of "Designer v11 and mankit v5" (e-designer KBN-20261201-0898), from the review of e-designer#207. designer/v2 is not released yet, so it may change.
+
+    ## What
+    - designFiles gets `said`: every name two kinds shared, layout entry dropped, look not moved, colour named and reference naming nothing, each as a code and its text, so `-o json` tells a program what the text tells a person.
+    - The descriptions say the real step order (links, layout, then design files), that moves[].from includes layout.yml, and that moves[].name is the resource's design/v3 name.
+
+    ## Done when
+    - [x] The schema and its sample say so, and `go test ./...` passes.
+  lifecycle:
+    done_at: 2026-12-03T22:02:16.291Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
