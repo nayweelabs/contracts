@@ -1,0 +1,26 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Link",
+  "source": {
+    "name": "designer",
+    "app": "designer",
+    "version": "5.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "links": [
+      {
+        "name": "page",
+        "url": "https://board.example.com/?token=0123456789abcdef",
+        "signIn": {
+          "how": "link"
+        }
+      },
+      {
+        "name": "mcp",
+        "closed": "feature_off"
+      }
+    ]
+  },
+  "errors": []
+}
