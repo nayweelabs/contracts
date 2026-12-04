@@ -31,7 +31,7 @@
       ],
       "properties": {
         "links": {
-          "description": "One entry for every link the server has, such as its page and its MCP door, so a reader finds each in one answer. An entry is open, with a url and its sign-in, or locked, or closed, with neither: a link that cannot be used has no address to give.",
+          "description": "One entry for every link the server has, such as its page and its MCP door, so a reader finds each in one answer. An entry is open, with a url and its sign-in, or locked, closed or unknown, with neither: a link that cannot be used has no address to give.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -44,6 +44,9 @@
               },
               {
                 "$ref": "#/$defs/closed"
+              },
+              {
+                "$ref": "#/$defs/unknown"
               }
             ]
           }
@@ -171,6 +174,26 @@
         "closed": {
           "description": "Always feature_off, saying the feature is switched off, so a reader knows to switch it on and not to ask for a license.",
           "const": "feature_off"
+        }
+      },
+      "additionalProperties": false
+    },
+    "unknown": {
+      "description": "A link whose state this answer cannot tell, because the list of features that decides it could not be read. It has no url, as nothing says the link may be opened.",
+      "type": "object",
+      "required": [
+        "name",
+        "unknown"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "unknown": {
+          "description": "Always feature_list_unreadable, saying the feature list could not be read, so a reader fixes that and asks again, and does not take the link for locked or closed.",
+          "enum": [
+            "feature_list_unreadable"
+          ]
         }
       },
       "additionalProperties": false
