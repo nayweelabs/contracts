@@ -707,6 +707,9 @@ func UpgradeMankitV4(older []byte) ([]byte, error) {
 		return nil, err
 	}
 	doc["data"] = swapForms(doc["data"], mankitFileV2)
+	if head.Kind == "Link" {
+		doc["data"] = pageLinks(doc["data"])
+	}
 	return encodeChecked(doc, MankitSchema("v4", head.Kind))
 }
 
@@ -718,6 +721,15 @@ func MankitV3Schema(kind string) string {
 		}
 	}
 	return ""
+}
+
+// pageLinks is a Link's v4 data for an older one's {url}: the page, which the older answer held alone, signed in through its link.
+func pageLinks(data any) any {
+	older, ok := data.(map[string]any)
+	if !ok {
+		return data
+	}
+	return map[string]any{"links": []any{map[string]any{"name": "page", "url": older["url"], "signIn": map[string]any{"how": "link"}}}}
 }
 
 // UpgradeMankitFile is the step from a released mankit file form private to one app to its naywee next version (mankit/v4): a server record, a store journal's lines and the trial note keep their shape and take their new apiVersion.

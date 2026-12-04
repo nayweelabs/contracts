@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/nayweelabs/contracts/mankit/v4/link.schema.json",
   "title": "link",
-  "description": "The Link answer on envelope/v3. What it answers, and its data, are mankit/v1's link.schema.json, the one home of both.",
+  "description": "What server link answers with -o json on envelope/v3: every link a server gives, each with what its reader signs in with, so a person or script finds the page and the MCP door, and how to get in through each, after the terminal that ran serve is gone (ADR-S04, ADR-S24). It replaces mankit/v1's link.schema.json, which held the page's link alone.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -10,12 +10,170 @@
     {
       "properties": {
         "kind": {
-          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/link.schema.json#/$defs/kind"
+          "$ref": "#/$defs/kind"
         },
         "data": {
-          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/link.schema.json#/$defs/data"
+          "$ref": "#/$defs/data"
         }
       }
     }
-  ]
+  ],
+  "$defs": {
+    "kind": {
+      "description": "Always Link, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "Link"
+    },
+    "data": {
+      "description": "The links of the server.",
+      "type": "object",
+      "required": [
+        "links"
+      ],
+      "properties": {
+        "links": {
+          "description": "One entry for every link the server has, such as its page and its MCP door, so a reader finds each in one answer. An entry is open, with a url and its sign-in, or locked, or closed, with neither: a link that cannot be used has no address to give.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/open"
+              },
+              {
+                "$ref": "#/$defs/locked"
+              },
+              {
+                "$ref": "#/$defs/closed"
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "name": {
+      "description": "Which link this is, such as page or mcp, so a reader picks the one it needs. An open word: a server gains a link under a new name.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "open": {
+      "description": "A link that can be used: where it is and how its reader signs in.",
+      "type": "object",
+      "required": [
+        "name",
+        "url",
+        "signIn"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "url": {
+          "description": "Where the link leads: https on any host, or http only for 127.0.0.1, localhost or [::1], as a token sent over http to another machine would travel in the clear. The page's url may end in ?token=, which leaves the token in a cookie so the page's calls pass the server's token guard (ADR-S04). The mcp link's path is /mcp and its url never holds the token, which goes in a header only, so it stays out of logs that record urls.",
+          "type": "string",
+          "pattern": "^(https://[^/?#]+|http://(127\\.0\\.0\\.1|localhost|\\[::1\\])(:[0-9]+)?)/"
+        },
+        "signIn": {
+          "$ref": "#/$defs/signIn"
+        }
+      },
+      "if": {
+        "properties": {
+          "name": {
+            "const": "mcp"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "url": {
+            "pattern": "^(https://[^/?#]+|http://(127\\.0\\.0\\.1|localhost|\\[::1\\])(:[0-9]+)?)/mcp$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "signIn": {
+      "description": "How the link's reader signs in, so a person or script knows what to give besides the url.",
+      "type": "object",
+      "required": [
+        "how"
+      ],
+      "properties": {
+        "how": {
+          "description": "The way to sign in. An open list: link means the url itself signs the reader in, as it holds the token; header means the reader sends the request header named in header. A new way, such as oauth, is added as a new value here.",
+          "enum": [
+            "link",
+            "header"
+          ]
+        },
+        "header": {
+          "description": "The request header to send, Authorization: Bearer followed by the server's token. Present only when how is header. The token is in the header only, so it stays out of the url. Anyone who has it can change data, so it stays private.",
+          "type": "string",
+          "pattern": "^Authorization: Bearer ."
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "how": {
+              "const": "link"
+            }
+          },
+          "not": {
+            "required": [
+              "header"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "how": {
+              "const": "header"
+            }
+          },
+          "required": [
+            "header"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "locked": {
+      "description": "A link that cannot be used now because a lock keeps its feature closed: the license or the build's mode (ADR-L2). It has no url, as there is nothing to open.",
+      "type": "object",
+      "required": [
+        "name",
+        "locked"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "locked": {
+          "description": "Always feature_locked, the reason word of problem/v2 for a feature a lock keeps closed, so a reader says why the link is missing the same way an error does.",
+          "const": "feature_locked"
+        }
+      },
+      "additionalProperties": false
+    },
+    "closed": {
+      "description": "A link that cannot be used now because its feature is switched off on this machine (ADR-E9). It has no url, as there is nothing to open.",
+      "type": "object",
+      "required": [
+        "name",
+        "closed"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "closed": {
+          "description": "Always feature_off, saying the feature is switched off, so a reader knows to switch it on and not to ask for a license.",
+          "const": "feature_off"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }

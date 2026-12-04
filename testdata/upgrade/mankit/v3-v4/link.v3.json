@@ -1,6 +1,6 @@
 {
   "apiVersion": "naywee/designer/app/v2",
-  "kind": "Connector",
+  "kind": "Link",
   "source": {
     "name": "designer",
     "app": "designer",
@@ -8,9 +8,7 @@
     "contract": "v2"
   },
   "data": {
-    "url": "http://127.0.0.1:7480/mcp",
-    "header": "Authorization: Bearer 0123456789abcdef0123456789abcdef",
-    "authentication": "No sign in"
+    "url": "http://127.0.0.1:7480/?token=0f1e2d3c"
   },
   "errors": []
 }
