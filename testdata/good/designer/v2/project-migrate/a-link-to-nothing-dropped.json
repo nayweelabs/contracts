@@ -1,0 +1,64 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "ProjectMigrate",
+  "source": {
+    "name": "lending",
+    "app": "designer",
+    "version": "9.6.0",
+    "contract": "v2"
+  },
+  "data": [
+    {
+      "design": "lending",
+      "designFiles": {
+        "moves": [
+          {
+            "from": "definitions.yml",
+            "to": "definitions.yml"
+          },
+          {
+            "from": "block/CMP-DESK.yml",
+            "to": "block/0e26162d7dca515e3238f80e7eea946f.yml",
+            "id": "0e26162d7dca515e3238f80e7eea946f",
+            "name": "CMP-DESK"
+          },
+          {
+            "from": "link/CMP-DESK--calls--CMP-VAULT.yml"
+          }
+        ],
+        "steps": [
+          {
+            "command": "apply",
+            "kind": "Apply",
+            "data": [
+              {
+                "event": "updated",
+                "file": ".designer/lending/definitions.yml",
+                "kind": "Definitions",
+                "id": "lending",
+                "before": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "after": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ],
+            "errors": []
+          }
+        ],
+        "said": [
+          {
+            "code": "reference_unresolved",
+            "text": "link/CMP-DESK--calls--CMP-VAULT.yml: the link CMP-DESK--calls--CMP-VAULT (from CMP-DESK, to CMP-VAULT, label calls) names nothing the design holds at spec.to, so it is left out"
+          }
+        ]
+      },
+      "links": {
+        "nothing": "lending has no Connection and no old line word",
+        "moves": []
+      },
+      "layout": {
+        "nothing": "layout.yml of lending is layout/v2 and no Group file carries a size",
+        "groups": 0
+      }
+    }
+  ],
+  "errors": []
+}
