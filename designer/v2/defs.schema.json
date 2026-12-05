@@ -1841,7 +1841,7 @@
           "$ref": "#/$defs/colorName"
         },
         "icon": {
-          "description": "A short mark drawn before a box's name, such as a finding kind's glyph; one character, or two where a glyph takes a variation selector. Apart from mark, which a status draws beside the box, so the two never take each other's place.",
+          "description": "A short mark drawn before a box's name, such as a finding kind's glyph: one character, or two where a glyph takes a variation selector. The status mark beside the box is separate, so the two never replace each other.",
           "type": "string",
           "minLength": 1,
           "maxLength": 2
