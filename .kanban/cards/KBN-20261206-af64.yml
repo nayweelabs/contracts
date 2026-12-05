@@ -22,7 +22,7 @@ spec:
     - project-migrate `said.code` gains the open word title_ink_kept, described in the schema (what and why).
 
     ## Done when
-    - [ ] The schema description says it; go test ./... passes.
+    - [x] The schema description says it; go test ./... passes.
 
     ## Open
     none
