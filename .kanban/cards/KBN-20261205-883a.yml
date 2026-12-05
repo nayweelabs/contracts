@@ -13,16 +13,16 @@ spec:
     agent: claude-sonnet-5-5
     branch: feat/label-text-too-long/designer-v11
   description: |
-    # Add label_text_too_long code
+    # Add label_text_too_long and label_folded codes
 
     ## Why
-    A design/v3 style's text holds at most 40 characters. A design/v2 line word longer than that cannot be moved whole, so migrate must say it.
+    A design/v3 style's text holds at most 40 characters, so a longer design/v2 line word cannot be moved whole. design/v3 also matches a label without regard to case, so line words that differ only in case become one label. Migrate must say both.
 
     ## What
-    - project-migrate `said.code` gains the open word label_text_too_long, described in the schema (what and why).
+    - project-migrate `said.code` gains the open words label_text_too_long and label_folded, described in the schema (what and why).
 
     ## Done when
-    - [ ] The schema description says it; go test ./... passes.
+    - [ ] The schema description says both; go test ./... passes.
 
     ## Open
     none
