@@ -2006,7 +2006,7 @@
               ]
             },
             "role": {
-              "description": "The role of the block, its place.role: one of the role words, actor, interface, adapter or handler. Colouring by role is a built-in rule of this kind, which a project switches off with then: {}.",
+              "description": "The role of the block, its place.role: one of the role words, actor, interface, adapter or handler. Colouring by role is the app's rule role-actor, written into the design's definitions.yml, which the design switches off with then: {}.",
               "oneOf": [
                 {
                   "description": "Every value.",
@@ -2259,7 +2259,7 @@
       "additionalProperties": false
     },
     "rule": {
-      "description": "One rule, the only link between what a thing is and how it looks; rules are read top to bottom and the last to say a property wins. A new id writes all three parts; an id already used (built-in or earlier) replaces only the parts it writes, each part whole. Whether for goes with an event is checked on the rules in use, after every layer, since an override may write then alone.",
+      "description": "One rule, the only link between what a thing is and how it looks; rules are read top to bottom and the last to say a property wins. A new id writes all three parts; an id already used earlier replaces only the parts it writes, each part whole. A design starts with the app's rules written into its definitions.yml; a rule the design writes whole under an app rule's id takes that rule's place. Whether for goes with an event is checked on the rules in use, after every layer, since an override may write then alone.",
       "type": "object",
       "properties": {
         "id": {
@@ -2720,7 +2720,7 @@
       "additionalProperties": false
     },
     "boardResolved": {
-      "description": "design.yml's spec.board with every default filled in by e-designer, so the page holds no default of its own and draws a design that says nothing as one that says every default. Looks are not here: styles, rules and colours are their one home (ADR-STYLE-1); the severity bar is a built-in rule on severity, which draws the style's mark, and colouring by role a built-in rule on role.",
+      "description": "design.yml's spec.board with every default filled in by e-designer, so the page holds no default of its own and draws a design that says nothing as one that says every default. Looks are not here: styles, rules and colours are their one home (ADR-STYLE-1); the severity bar is a rule on severity, which draws the style's mark, and colouring by role the app's rule role-actor, each in the design's definitions.yml.",
       "type": "object",
       "properties": {
         "display": {
