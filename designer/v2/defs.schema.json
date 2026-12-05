@@ -2920,7 +2920,7 @@
                 "type": "object",
                 "properties": {
                   "parts": {
-                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws its style's icon before its name, when its style has one; a finding kind shows it by default and a block does not, as design/v2 drew a kind's glyph.",
+                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one.",
                     "type": "array",
                     "items": {
                       "description": "One part.",
