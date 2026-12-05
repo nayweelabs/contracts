@@ -2183,6 +2183,10 @@
                 }
               ]
             },
+            "settled": {
+              "description": "Whether the thing's status is one the vocabulary marks settled (the status entry's settled flag, which also decides the focus and the note a settled finding needs), so one rule can say what happens to every settled thing whatever the design calls its statuses; a thing with no status is not settled.",
+              "type": "boolean"
+            },
             "action": {
               "description": "What a person is doing to the thing.",
               "oneOf": [
