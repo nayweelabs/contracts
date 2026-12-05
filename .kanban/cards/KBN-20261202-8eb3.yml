@@ -1,0 +1,34 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261202-8eb3
+  title: hubman/v2 answers in contracts
+  created_at: 2026-12-02T13:40:46.453Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999997615814209
+  summary: 'A1 of hubman-v2: naywee/hubman/app/v2 written whole in epic/hubman-v2'
+  tags: [feature]
+  work:
+    agent: claude-opus-5-5
+  description: |
+    #feature #epic:same-shape-contracts #feature:contracts-tool-contracts #product:contracts #product:hubman
+
+    # hubman/v2 answers in contracts
+
+    ## Why
+    Step A1 of hubman's epic hubman-v2 (hubman board 20261202-5904; owner, 2 Dec 2026): one major for hubman, everything that breaks at once. Its contract version is written whole first, in `epic/hubman-v2`, and released before hubman v2.
+
+    ## What
+    - `naywee/hubman/app/v2` on envelope/v2: every answer of hubman/v1 (reshaped where v1's review left limits), plus `ReleaseNotes` (changelog), the feature list (mankit's, as designer), `ProductMigrate`, and the `-o` answers of config, location and confirm.
+    - config.yaml as a Resource (`naywee/hubman/config/v1` or its v2 form), once mankit v5's B4 settles its shape (designer's v11 epic).
+    - installed.json: its form for v2, kept or reshaped, decided in this step.
+    - The upgrade step from hubman/v1 (CT-RULE-3); forms.yaml rows.
+
+    ## Done when
+    - [ ] Merged into contracts' `epic/hubman-v2` with the owner's approval; `go test ./...` green.
+    - [ ] hubman C3 and C4 can be built against it without a contract change.
+
+    ## Open
+    - Does hubman v2 still answer contract v1 for its readers (control-room), or refuse it? Decided with the owner in this step.

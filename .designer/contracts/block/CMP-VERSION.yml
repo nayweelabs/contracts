@@ -1,0 +1,15 @@
+apiVersion: elderlygate/designer/design/v2
+kind: Block
+metadata:
+  id: CMP-VERSION
+  title: "Version v1"
+spec:
+  place:
+    views:
+      - structure
+    group: GRP-REPO
+  caption:
+    - "the one version answer,"
+    - "served in every contract version (ADR-S03)"
+  code:
+    implements: version/v1/version.schema.json
