@@ -1,0 +1,30 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261205-92c4
+  title: Say every colorByRole case
+  created_at: 2026-12-05T21:29:48.969Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: ['epic:ids', 'product:contracts']
+  work:
+    agent: claude-sonnet-5-5
+  description: |
+    ## Why
+    color_by_role_moved says only a written colorByRole taken out, but migrate now also reports it when colorByRole is false or not written. The description and the migrate output disagree (CT-RULE-5).
+
+    ## What
+    Widen the description of color_by_role_moved in designer/v2/project-migrate.schema.json to every case: written true, written false, not written; role-actor left on where v10.4.0 drew that design's actors by role (canvas.boxes components), switched off where it drew them plain. Why: a migrated design keeps the look v10.4.0 gave it. No new word.
+
+    ## Done when
+    - [ ] The description names every case and the why
+    - [ ] go test ./... passes
+    - [ ] The PR is merged into epic/v11
+
+    ## Open
+    none
+  lifecycle:
+    done_at: 2026-12-05T21:32:07.946Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
