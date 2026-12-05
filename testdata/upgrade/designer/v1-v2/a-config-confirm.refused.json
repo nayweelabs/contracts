@@ -1,11 +1,11 @@
 {
-  "apiVersion": "naywee/designer/app/v2",
+  "apiVersion": "elderlygate/designer/app/v1",
   "kind": "ConfigConfirm",
-  "source": {
+  "ran": {
     "name": "designer",
     "app": "designer",
     "version": "6.3.0",
-    "contract": "v2"
+    "contract": "v1"
   },
   "data": {
     "types": [

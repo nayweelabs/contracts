@@ -315,7 +315,7 @@ const (
 	designFormV3 = "naywee/designer/design/v3"
 )
 
-// UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, rules and kinds v1 never had, given empty. A Board is refused, as v2's resolved board and components are e-designer's to work out.
+// UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
 // A v1 Version answer has no v2 kind: every app's version answer is contracts version/v1.
 // An answer that names a resource, by its id or its file's path, is refused rather than guessed: design/v3 gives every resource a new id when its design is upgraded (ADR-ID-3), which a v1 answer cannot know. Only the kinds in namesNoResource, and an answer whose data is empty, are taken; a DesignList whose design.yml has a focus names resources too.
 func UpgradeDesigner(v1 []byte) ([]byte, error) {
@@ -331,6 +331,12 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	}
 	if head.Kind == "Version" {
 		return nil, fmt.Errorf("designer/app/v2 has no Version: the version answer is contracts version/v1")
+	}
+	if head.Kind == "ConfigPath" {
+		return nil, fmt.Errorf("designer/app/v2 has no ConfigPath: where things are kept is mankit's location list")
+	}
+	if head.Kind == "ConfigConfirm" {
+		return nil, fmt.Errorf("designer/app/v2 has no ConfigConfirm: confirm styles are mankit's config set confirm.<type>")
 	}
 	if head.Kind == "Board" {
 		return nil, fmt.Errorf("a designer/app/v2 Board holds the board resolved and every component as read, which only e-designer works out")
@@ -429,7 +435,7 @@ func statusesOf(definitions any) []any {
 
 // namesNoResource is the designer/app/v1 answer kinds that carry no resource's id or path, so their data means the same at design/v3; every other kind's is refused.
 var namesNoResource = map[string]bool{
-	"DesignList": true, "ProjectList": true, "Config": true, "ConfigConfirm": true, "ConfigPath": true, "ConfigPaths": true,
+	"DesignList": true, "ProjectList": true, "Config": true, "ConfigPaths": true,
 	"FeatureList": true, "AgentInstructionsShow": true, "Views": true, "Revision": true, "Help": true,
 }
 

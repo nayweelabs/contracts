@@ -2263,7 +2263,7 @@
       "additionalProperties": false
     },
     "rule": {
-      "description": "One rule, the only link between what a thing is and how it looks; rules are read top to bottom and the last to say a property wins. A new id writes all three parts; an id already used earlier replaces only the parts it writes, each part whole. The app's rules sit in definitions.yml like the design's own. Whether for goes with an event is checked on the rules in use, since a later rule with the same id may write then alone.",
+      "description": "One rule, the only link between what a thing is and how it looks; rules are read top to bottom and the last to say a property wins. A new id writes all three parts; an id already used earlier replaces only the parts it writes, each part whole. Whether for goes with an event is checked on the rules in use, since a later rule with the same id may write then alone.",
       "type": "object",
       "properties": {
         "id": {

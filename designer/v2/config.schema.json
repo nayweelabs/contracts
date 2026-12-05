@@ -424,7 +424,7 @@
                     "$ref": "defs.schema.json#/$defs/ruleThen"
                   },
                   "source": {
-                    "description": "Where the one in use came from: always design (the design's definitions.yml), since the built-in layer holds no rule (ADR-STYLE-1); kept so a rule says its source as a style and a colour do.",
+                    "description": "Where the one in use came from: always design (the design's definitions.yml, where the app's rules sit like the design's own), since the built-in layer holds no rule (ADR-STYLE-1); kept so a rule says its source as a style and a colour do.",
                     "enum": [
                       "design"
                     ]
