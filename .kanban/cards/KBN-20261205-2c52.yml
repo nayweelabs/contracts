@@ -9,7 +9,7 @@ spec:
   column: backlog
   order: 0.9999998807907104
   summary: the bundle verbs answer written entries but have no contract kind; a test borrows apply.schema by rewriting kind
-  tags: ['product:designer', 'epic:designer/after-v11']
+  tags: ['epic:designer/after-v11', 'product:contracts']
   work:
     agent: claude-opus-5-5
   description: |
