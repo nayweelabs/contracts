@@ -1,0 +1,42 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Apply",
+  "source": {
+    "name": "releases",
+    "app": "designer",
+    "version": "6.10.0",
+    "contract": "v2"
+  },
+  "data": [
+    {
+      "event": "updated",
+      "file": ".designer/releases/block/aa6bcec7911c5e60a1c1fc87312eb5d0.yml",
+      "kind": "Block",
+      "id": "aa6bcec7911c5e60a1c1fc87312eb5d0",
+      "name": "CMP-KIOSK",
+      "before": "7777777777777777777777777777777777777777777777777777777777777777",
+      "after": "8888888888888888888888888888888888888888888888888888888888888888",
+      "component": {
+        "id": "aa6bcec7911c5e60a1c1fc87312eb5d0",
+        "name": "CMP-KIOSK",
+        "kind": "Block",
+        "title": "Locker kiosk",
+        "role": "adapter",
+        "status": "draft",
+        "tags": [],
+        "where": [],
+        "body": "Takes a parcel code and opens the door it names.\n",
+        "links": [
+          {
+            "id": "918878621d86ffa139d743ee248c5cb0",
+            "name": "LNK-1",
+            "to": "81f66f907c1842e2885e39818b2c91f8",
+            "label": "calls"
+          }
+        ],
+        "outside": false
+      }
+    }
+  ],
+  "errors": []
+}

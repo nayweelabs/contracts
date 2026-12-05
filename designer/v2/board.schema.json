@@ -53,6 +53,17 @@
                 "$ref": "defs.schema.json#/$defs/component"
               }
             },
+            "groups": {
+              "description": "Every Group of the design as read, by id (defs group), so the page and the layout engine read no Group document.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/group"
+              },
+              "propertyNames": {
+                "description": "A group's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              }
+            },
             "layoutSha256": {
               "description": "The sha256 of layout.yml's bytes on disk, in lower-case hex, or of no bytes when the design has no layout.yml, the sum --replaces takes, so a layout write names the file it changes and one changed since is refused. Absent only when layout.yml is in contents.broken, version 1 or unreadable, and then no layout write is allowed.",
               "type": "string",
@@ -260,6 +271,7 @@
             "contents",
             "resolved",
             "components",
+            "groups",
             "openView",
             "layoutPages",
             "styles",

@@ -489,6 +489,76 @@
         "source": "design"
       }
     },
+    "kindStyles": {
+      "Block": {
+        "fill": "panel",
+        "border-color": "ink",
+        "border-style": "solid",
+        "border-width": "normal",
+        "text-color": "ink",
+        "fade": "none"
+      },
+      "Risk": {
+        "fill": "bad-soft",
+        "border-color": "bad",
+        "border-style": "solid",
+        "border-width": "normal",
+        "text-color": "ink",
+        "fade": "none"
+      },
+      "Question": {
+        "fill": "blue-soft",
+        "border-color": "blue",
+        "border-style": "solid",
+        "border-width": "normal",
+        "text-color": "ink",
+        "fade": "none"
+      },
+      "Contradiction": {
+        "fill": "warn-soft",
+        "border-color": "warn",
+        "border-style": "solid",
+        "border-width": "normal",
+        "text-color": "ink",
+        "fade": "none"
+      },
+      "Suggestion": {
+        "fill": "teal-soft",
+        "border-color": "teal",
+        "border-style": "solid",
+        "border-width": "normal",
+        "text-color": "ink",
+        "fade": "none"
+      },
+      "Decision": {
+        "fill": "sec-soft",
+        "border-color": "sec",
+        "border-style": "solid",
+        "border-width": "normal",
+        "text-color": "ink",
+        "fade": "none"
+      }
+    },
+    "labelStyles": {
+      "calls": {
+        "line-color": "muted",
+        "line-style": "solid",
+        "line-width": "normal",
+        "fade": "none"
+      },
+      "affects": {
+        "line-color": "bad",
+        "line-style": "dashed",
+        "line-width": "normal",
+        "fade": "none"
+      },
+      "related": {
+        "line-color": "violet",
+        "line-style": "dotted",
+        "line-width": "thin",
+        "fade": "none"
+      }
+    },
     "rules": [
       {
         "id": "groups-quiet",

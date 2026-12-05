@@ -392,6 +392,30 @@
                 "additionalProperties": false
               }
             },
+            "kindStyles": {
+              "description": "How a box of each kind readings.components names draws when nothing else is said of it: the style model resolved onto a box with only its kind, in no view, with no role, status or own styles (defs boxStyle), so a swatch for a kind with no box behind it, such as a legend's or a finding count's, draws as e-designer draws and the page decides no colour.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A kind, as readings.components names it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/boxStyle"
+              }
+            },
+            "labelStyles": {
+              "description": "How a line with each link label readings.linkLabels names draws when nothing else is said of it: the style model resolved onto a line with only that label, in no view, with no own styles (defs lineStyle), so a swatch for a label with no line behind it, such as a line type picker's, draws as e-designer draws and the page decides no colour.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A link label, as readings.linkLabels names it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/lineStyle"
+              }
+            },
             "rules": {
               "description": "Every rule in use, in the order they are read, each whole after any later rule with its id replaced parts of it, and where its last part came from. A rule switched off (then: {}) is listed, so a reader can show why it draws nothing.",
               "type": "array",
@@ -577,6 +601,8 @@
             "definitions",
             "styles",
             "colors",
+            "kindStyles",
+            "labelStyles",
             "rules",
             "problems",
             "moved",
