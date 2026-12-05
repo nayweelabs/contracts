@@ -500,7 +500,7 @@
         "then": {
           "styles": "quiet"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "later-is-planned",
@@ -531,27 +531,19 @@
         "then": {
           "styles": "ticked"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "settled-off-block",
-        "description": "A settled question or risk is off the blocks it is attached to.",
-        "given": {
-          "kind": [
-            "Question",
-            "Risk"
-          ]
-        },
+        "description": "Every settled thing is off the blocks it is attached to.",
+        "given": "*",
         "when": {
-          "status": [
-            "decided",
-            "dropped"
-          ]
+          "settled": true
         },
         "then": {
           "onBlock": "hidden"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "kitchen-in-lagoon",
@@ -583,7 +575,7 @@
           },
           "for": "3s"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "selected-stands-out",

@@ -431,7 +431,7 @@
         "then": {
           "styles": "quiet"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "later-is-planned",
@@ -462,7 +462,7 @@
         "then": {
           "styles": "ticked"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "kitchen-in-lagoon",
@@ -494,7 +494,7 @@
           },
           "for": "3s"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "selected-stands-out",
