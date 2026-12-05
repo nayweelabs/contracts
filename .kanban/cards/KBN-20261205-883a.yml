@@ -22,7 +22,7 @@ spec:
     - project-migrate `said.code` gains the open words label_text_too_long and label_folded, described in the schema (what and why).
 
     ## Done when
-    - [ ] The schema description says both; go test ./... passes.
+    - [x] The schema description says both; go test ./... passes.
 
     ## Open
     none
