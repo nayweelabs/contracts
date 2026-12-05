@@ -240,7 +240,7 @@
                         "pattern": "^[^A-Z]+$"
                       },
                       "settled": {
-                        "description": "True when the vocabulary marks it settled: a thing with this status needs no more work, so it closes a finding and cannot be in the focus.",
+                        "description": "True when the vocabulary marks it settled: a thing with this status needs no more work, so a finding moved to it needs a note and it cannot be in the focus. Whether it shows on its blocks is the rules' onBlock, not this.",
                         "type": "boolean"
                       },
                       "note": {

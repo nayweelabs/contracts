@@ -551,7 +551,7 @@
         "then": {
           "onBlock": "hidden"
         },
-        "source": "design"
+        "source": "built-in"
       },
       {
         "id": "kitchen-in-lagoon",

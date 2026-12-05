@@ -1273,7 +1273,7 @@
       "additionalProperties": false
     },
     "blockFindings": {
-      "description": "What one block has attached: every component a link whose label annotates ties to it, in either direction (from the block, as attach writes it, or to the block), findings mostly (a link between two blocks attaches the `to` block to the `from` block only), less each one the rules hide from its blocks (ruleThen onBlock). A block with nothing shown is left out.",
+      "description": "What one block has attached: every component a link whose label annotates ties to it, in either direction (from the block, as attach writes it, or to the block), findings mostly (a link between two blocks attaches the `to` block to the `from` block only), less each one the rules hide from its blocks (ruleThen onBlock).",
       "type": "object",
       "properties": {
         "attached": {
@@ -2249,7 +2249,7 @@
           "pattern": "^[0-9]+(ms|s)$"
         },
         "onBlock": {
-          "description": "Whether what the rule matches shows on the blocks it is attached to: shown or hidden, the last rule to say it winning, shown when none does. The block's count and its chips follow it (blockFindings). It is read for the board as a whole, not per view, so a rule whose given names a view, or whose when names an action or an event, does not decide it.",
+          "description": "Whether what the rule matches shows on the blocks it is attached to: shown or hidden, the last rule to say it winning, shown when none does; it exists so which findings a block shows is the design's own rule, not code (blockFindings). It is read for the board as a whole, not per view, so a rule whose given names a view, or whose when names an action or an event, does not decide it.",
           "enum": [
             "shown",
             "hidden"
