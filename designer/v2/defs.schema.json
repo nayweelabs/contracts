@@ -266,6 +266,25 @@
           }
         },
         {
+          "description": "A finding's state says why it has its status (ADR-STATE-1).",
+          "properties": {
+            "spec": {
+              "properties": {
+                "state": {
+                  "description": "Where the resource stands: its status, severity and note; written by the design's user, so only note is checked here.",
+                  "properties": {
+                    "note": {
+                      "description": "Why a finding has its status, in the person's words: for a question its answer, for a risk how it is handled, for a contradiction how it was settled. A finding of any kind the definitions give the document class has one, the built-in Question, Risk, Open, Contradiction, Suggestion and Adr too. A finding moved to a status the definitions mark settled needs a note, given with the move or kept from before, on the page and in the CLI; a move that would leave it without one is refused as note_needed (problem/v2), and so is taking the note from a settled finding. A finding written new, as an import writes it, is no move. An open finding may have none. It is one text: a new note replaces the old one, a status change without one keeps it, and git keeps the history. A settled finding stays in the design with its note.",
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
           "description": "A resource sits in a group by the group's id (ADR-ID-2).",
           "properties": {
             "spec": {

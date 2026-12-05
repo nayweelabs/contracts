@@ -26,6 +26,7 @@ var reasonOf = map[string][2]string{
 	"unconfirmed":       {"refused", "unconfirmed"},
 	"config_unreadable": {"failed", "config_unreadable"},
 	"core_needs_values": {"failed", "core_needs_values"},
+	"note_needed":       {"refused", "note_needed"},
 	// mankit's and the apps' other words, by the same pattern: failed when the request was fine and the app could not do it, refused when the request is not taken.
 	"feature_needs_values":      {"failed", "feature_needs_values"},
 	"queue_timeout":             {"failed", "queue_timeout"},
