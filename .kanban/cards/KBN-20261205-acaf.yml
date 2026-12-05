@@ -6,7 +6,7 @@ metadata:
   created_at: 2026-12-05T22:20:55.640Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: in-progress
+  column: done
   order: 0.5
   tags: ['epic:ids', 'product:contracts']
   work:
@@ -29,3 +29,5 @@ spec:
   lifecycle:
     active_at: 2026-12-05T22:20:59.014Z
     active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-05T22:23:27.931Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
