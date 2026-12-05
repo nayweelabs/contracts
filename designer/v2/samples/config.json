@@ -534,6 +534,26 @@
         "source": "built-in"
       },
       {
+        "id": "settled-off-block",
+        "description": "A settled question or risk is off the blocks it is attached to.",
+        "given": {
+          "kind": [
+            "Question",
+            "Risk"
+          ]
+        },
+        "when": {
+          "status": [
+            "decided",
+            "dropped"
+          ]
+        },
+        "then": {
+          "onBlock": "hidden"
+        },
+        "source": "built-in"
+      },
+      {
         "id": "kitchen-in-lagoon",
         "description": "The kitchen group stands out.",
         "given": {
