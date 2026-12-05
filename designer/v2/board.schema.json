@@ -231,7 +231,7 @@
               }
             },
             "findings": {
-              "description": "What is attached to each block, by block id, judged in Go by the same settled statuses focus uses; a block with nothing attached is left out.",
+              "description": "What is attached to each block and shown on it, by block id, as the rules' onBlock decides in Go; a block with nothing shown is left out.",
               "type": "object",
               "additionalProperties": {
                 "$ref": "defs.schema.json#/$defs/blockFindings"

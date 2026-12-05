@@ -1273,21 +1273,13 @@
       "additionalProperties": false
     },
     "blockFindings": {
-      "description": "What one block has attached: every component a link whose label annotates ties to it, in either direction (from the block, as attach writes it, or to the block), findings mostly (a link between two blocks attaches the `to` block to the `from` block only), and which are still open by the statuses the definitions mark settled.",
+      "description": "What one block has attached: every component a link whose label annotates ties to it, in either direction (from the block, as attach writes it, or to the block), findings mostly (a link between two blocks attaches the `to` block to the `from` block only), less each one the rules hide from its blocks (ruleThen onBlock). A block with nothing shown is left out.",
       "type": "object",
       "properties": {
         "attached": {
-          "description": "Every component attached to the block, settled ones too, by id in the order describe board lists Links, each once even when links run both ways or repeat, so a decided ADR still counts.",
+          "description": "Every component attached to the block and shown on it, by id in the order describe board lists Links, each once even when links run both ways or repeat; the block's count and its chips are these.",
           "type": "array",
           "minItems": 1,
-          "items": {
-            "description": "A component's id.",
-            "$ref": "#/$defs/resourceId"
-          }
-        },
-        "open": {
-          "description": "The attached components whose status is not settled, by id in the same order; one with no status is open, since unstated is not settled.",
-          "type": "array",
           "items": {
             "description": "A component's id.",
             "$ref": "#/$defs/resourceId"
@@ -1295,8 +1287,7 @@
         }
       },
       "required": [
-        "attached",
-        "open"
+        "attached"
       ],
       "additionalProperties": false
     },
@@ -2245,7 +2236,7 @@
       ]
     },
     "ruleThen": {
-      "description": "What a rule draws: its styles, and for an event rule how long the overlay shows. An empty map switches the rule off.",
+      "description": "What a rule draws: its styles, whether a finding shows on its blocks, and for an event rule how long the overlay shows. An empty map switches the rule off.",
       "type": "object",
       "properties": {
         "styles": {
@@ -2256,6 +2247,13 @@
           "description": "How long an event rule's overlay shows after the event, such as 3s or 500ms; which things it reaches is the event's changed ids together with given. Written with an event only.",
           "type": "string",
           "pattern": "^[0-9]+(ms|s)$"
+        },
+        "onBlock": {
+          "description": "Whether what the rule matches shows on the blocks it is attached to: shown or hidden, the last rule to say it winning, shown when none does. The block's count and its chips follow it (blockFindings). It is read for the board as a whole, not per view, so a rule whose given names a view, or whose when names an action or an event, does not decide it.",
+          "enum": [
+            "shown",
+            "hidden"
+          ]
         }
       },
       "additionalProperties": false
