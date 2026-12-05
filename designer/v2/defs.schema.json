@@ -3158,12 +3158,8 @@
           }
         },
         "group": {
-          "description": "The id of the group it sits in; absent outside any group.",
+          "description": "The id of the group it sits in, whose title board groups gives (defs group label); absent outside any group.",
           "$ref": "#/$defs/resourceId"
-        },
-        "groupTitle": {
-          "description": "That group's title, else its name; absent with group.",
-          "type": "string"
         },
         "release": {
           "description": "A block's release, its place.release; absent when unstated.",
@@ -3341,12 +3337,12 @@
           "$ref": "#/$defs/resourceName"
         },
         "label": {
-          "description": "What the group is called on the board: its title, else its name.",
+          "description": "What the group is called on the board, its title, else its name; the one home of a group's title, which a component names through its group.",
           "type": "string",
           "minLength": 1
         },
         "order": {
-          "description": "Where the group sorts among the groups, its spec.order; absent when unstated, which sorts it by name after the ordered ones.",
+          "description": "Where the group sorts among the groups, its spec.order when written as a number; the Group schema types order as text, so a number is not always whole and anything else is unstated, which sorts the group by name after the ordered ones.",
           "type": "number"
         },
         "parent": {
