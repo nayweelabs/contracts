@@ -2920,7 +2920,7 @@
                 "type": "object",
                 "properties": {
                   "parts": {
-                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1), the bar down its edge is its style's edge-color and the mark before its name its style's icon, so none of them is a part.",
+                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one.",
                     "type": "array",
                     "items": {
                       "description": "One part.",
@@ -2930,6 +2930,7 @@
                         "trace",
                         "severity",
                         "status",
+                        "icon",
                         "title",
                         "caption",
                         "group",

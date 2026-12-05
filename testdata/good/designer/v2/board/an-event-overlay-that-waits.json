@@ -767,6 +767,7 @@
             "parts": [
               "severity",
               "status",
+              "icon",
               "title",
               "tags"
             ]
