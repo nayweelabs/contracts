@@ -1022,6 +1022,20 @@
         "writable": false
       }
     },
+    "groups": {
+      "92935535ab65450eca537189d86e8979": {
+        "id": "92935535ab65450eca537189d86e8979",
+        "name": "GRP-CORE",
+        "label": "The core",
+        "order": 2
+      },
+      "fb69409b91401fe946337d62e762ce91": {
+        "id": "fb69409b91401fe946337d62e762ce91",
+        "name": "GRP-EDGE",
+        "label": "The edge",
+        "order": 1
+      }
+    },
     "layoutSha256": "63b06e46a6ff444ea921888236ab2026f6fb880f8610bf55ae0855bf26f0bb25",
     "defaultViews": [
       {

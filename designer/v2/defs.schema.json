@@ -1343,6 +1343,10 @@
             "null"
           ],
           "pattern": "^[0-9a-f]{64}$"
+        },
+        "component": {
+          "description": "The component the file would hold, read as the board reads it (defs component), so a reader draws a draft before it is saved and reads no document itself; given only by apply on a dry run, for a file of a kind the board draws as a component.",
+          "$ref": "#/$defs/component"
         }
       },
       "dependentRequired": {
@@ -3321,6 +3325,39 @@
         "links",
         "outside",
         "writable"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "description": "One Group as e-designer reads it from its file, the one reader of a group, so the page reads no Group document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The group's id.",
+          "$ref": "#/$defs/resourceId"
+        },
+        "name": {
+          "description": "The group's name, shown instead of its id.",
+          "$ref": "#/$defs/resourceName"
+        },
+        "label": {
+          "description": "What the group is called on the board: its title, else its name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "description": "Where the group sorts among the groups, its spec.order; absent when unstated, which sorts it by name after the ordered ones.",
+          "type": "number"
+        },
+        "parent": {
+          "description": "The id of the group it sits in, its spec.place.group; absent at the top level.",
+          "$ref": "#/$defs/resourceId"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "label"
       ],
       "additionalProperties": false
     }

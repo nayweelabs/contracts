@@ -315,7 +315,7 @@ const (
 	designFormV3 = "naywee/designer/design/v3"
 )
 
-// UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
+// UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, kind and label styles, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
 // A v1 Version answer has no v2 kind: every app's version answer is contracts version/v1.
 // An answer that names a resource, by its id or its file's path, is refused rather than guessed: design/v3 gives every resource a new id when its design is upgraded (ADR-ID-3), which a v1 answer cannot know. Only the kinds in namesNoResource, and an answer whose data is empty, are taken; a DesignList whose design.yml has a focus names resources too.
 func UpgradeDesigner(v1 []byte) ([]byte, error) {
@@ -376,13 +376,15 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	return encodeChecked(doc, DesignerSchema("v2", head.Kind))
 }
 
-// upConfig gives the readings designer/app/v2 has, its statuses read from the list the status property names in the definitions as v1 gave them, and the styles, colours, rules and resolved kinds a v1 answer never said as empty, never guessed.
+// upConfig gives the readings designer/app/v2 has, its statuses read from the list the status property names in the definitions as v1 gave them, and the styles, colours, kind and label styles, rules and resolved kinds a v1 answer never said as empty, never guessed.
 func upConfig(data map[string]any) {
 	if readings, ok := data["readings"].(map[string]any); ok {
 		readings["statuses"] = statusesOf(data["definitions"])
 	}
 	data["styles"] = map[string]any{}
 	data["colors"] = map[string]any{}
+	data["kindStyles"] = map[string]any{}
+	data["labelStyles"] = map[string]any{}
 	data["rules"] = []any{}
 	data["kinds"] = map[string]any{}
 }

@@ -420,6 +420,8 @@
         "source": "design"
       }
     },
+    "kindStyles": {},
+    "labelStyles": {},
     "rules": [
       {
         "id": "groups-quiet",
