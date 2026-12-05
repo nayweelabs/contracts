@@ -1,0 +1,25 @@
+apiVersion: app/kanban/v1
+kind: Task
+metadata:
+  id: KBN-20261205-2c52
+  title: resource create has a contract kind of its own
+  created_at: 2026-12-05T18:49:22.897Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999998807907104
+  summary: the bundle verbs answer written entries but have no contract kind; a test borrows apply.schema by rewriting kind
+  tags: ['product:designer', 'epic:designer/after-v11']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+    - The bundle verbs (resource create and others) answer written entries but have no contract kind of their own.
+    - A test borrows apply.schema by rewriting kind.
+
+    ## What
+    - Give resource create's answer its own contract kind, with a schema.
+    - Drop the kind rewrite from the test.
+
+    ## Done when
+    - The test validates the answer against its own schema.
