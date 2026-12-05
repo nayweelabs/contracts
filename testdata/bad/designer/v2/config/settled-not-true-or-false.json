@@ -500,7 +500,7 @@
         "then": {
           "styles": "quiet"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "later-is-planned",
@@ -531,7 +531,7 @@
         "then": {
           "styles": "ticked"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "settled-off-block",
@@ -575,7 +575,7 @@
           },
           "for": "3s"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "selected-stands-out",

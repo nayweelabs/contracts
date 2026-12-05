@@ -393,7 +393,7 @@
               }
             },
             "rules": {
-              "description": "Every rule in use after both layers, in the order they are read, each whole after any later rule with its id replaced parts of it, and where its last part came from. A rule switched off (then: {}) is listed, so a reader can show why it draws nothing.",
+              "description": "Every rule in use, all of them the design definitions.yml's own (the app's rules are written there), in the order they are read, each whole after any later rule with its id replaced parts of it, and where its last part came from. A rule switched off (then: {}) is listed, so a reader can show why it draws nothing.",
               "type": "array",
               "items": {
                 "description": "One rule in use.",
@@ -424,9 +424,8 @@
                     "$ref": "defs.schema.json#/$defs/ruleThen"
                   },
                   "source": {
-                    "description": "Where the one in use came from: built-in (e-designer's own) or design (the design's definitions.yml); a design's entry with a built-in name is design.",
+                    "description": "Where the one in use came from: always design (the design's definitions.yml), since the built-in layer holds no rule (ADR-STYLE-1); kept so a rule says its source as a style and a colour do.",
                     "enum": [
-                      "built-in",
                       "design"
                     ]
                   }

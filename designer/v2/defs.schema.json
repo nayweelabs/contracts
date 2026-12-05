@@ -2184,7 +2184,7 @@
               ]
             },
             "settled": {
-              "description": "Whether the thing's status is one the vocabulary marks settled (the status entry's settled flag, which also decides the focus and the note a settled finding needs), so one rule can say what happens to every settled thing whatever the design calls its statuses; a thing with no status is not settled.",
+              "description": "Whether the thing's status is one the vocabulary marks settled (the status entry's settled flag in the vocabulary), so one rule can say what happens to every settled thing whatever the design calls its statuses; a thing with no status is not settled.",
               "type": "boolean"
             },
             "action": {
@@ -2263,7 +2263,7 @@
       "additionalProperties": false
     },
     "rule": {
-      "description": "One rule, the only link between what a thing is and how it looks; rules are read top to bottom and the last to say a property wins. A new id writes all three parts; an id already used earlier replaces only the parts it writes, each part whole. A design starts with the app's rules written into its definitions.yml; a rule the design writes whole under an app rule's id takes that rule's place. Whether for goes with an event is checked on the rules in use, after every layer, since an override may write then alone.",
+      "description": "One rule, the only link between what a thing is and how it looks; rules are read top to bottom and the last to say a property wins. A new id writes all three parts; an id already used earlier replaces only the parts it writes, each part whole. The app's rules sit in definitions.yml like the design's own. Whether for goes with an event is checked on the rules in use, after every layer, since an override may write then alone.",
       "type": "object",
       "properties": {
         "id": {
@@ -2896,7 +2896,7 @@
                 "type": "object",
                 "properties": {
                   "parts": {
-                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1), and the bar down its edge is the mark the built-in severity rule draws, so neither is a part.",
+                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1), and the bar down its edge is the mark the severity rule draws, so neither is a part.",
                     "type": "array",
                     "items": {
                       "description": "One part.",
