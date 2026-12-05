@@ -22,4 +22,7 @@ spec:
     - Drop the kind rewrite from the test.
 
     ## Done when
-    - The test validates the answer against its own schema.
+    - [ ] The test validates the answer against its own schema.
+
+    ## Open
+    - none
