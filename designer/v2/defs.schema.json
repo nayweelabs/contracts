@@ -1836,6 +1836,16 @@
           "description": "The colour of the text.",
           "$ref": "#/$defs/colorName"
         },
+        "edge-color": {
+          "description": "The colour of the bar down a box's left edge, such as a finding's severity; a box no style gives one draws no bar.",
+          "$ref": "#/$defs/colorName"
+        },
+        "icon": {
+          "description": "A short mark drawn before a box's name, such as a finding kind's glyph; one character, or two where a glyph takes a variation selector. Apart from mark, which a status draws beside the box, so the two never take each other's place.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2
+        },
         "line-color": {
           "description": "The colour of a line between two things.",
           "$ref": "#/$defs/colorName"
@@ -2552,7 +2562,7 @@
       "additionalProperties": false
     },
     "boxStyle": {
-      "description": "How a box (a block, a finding or a group) is drawn once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing. It starts from the built-in style base-box, which gives every property and which a design may not redefine; a rule changes the base, such as one with given \"*\". mark and badge are given only when something says them: absent draws none.",
+      "description": "How a box (a block, a finding or a group) is drawn once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing. It starts from the built-in style base-box, which gives every property and which a design may not redefine; a rule changes the base, such as one with given \"*\". mark, badge, edge-color and icon are given only when something says them: absent draws none.",
       "type": "object",
       "properties": {
         "fill": {
@@ -2584,6 +2594,16 @@
         "text-color": {
           "description": "The colour of the text.",
           "$ref": "#/$defs/colorName"
+        },
+        "edge-color": {
+          "description": "The colour of the bar down the box's left edge; given only when something says one: absent draws no bar.",
+          "$ref": "#/$defs/colorName"
+        },
+        "icon": {
+          "description": "The mark drawn before the box's name; given only when something says one: absent draws none.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2
         },
         "mark": {
           "description": "One character drawn beside the box, such as a tick; given only when something says one.",
@@ -2900,7 +2920,7 @@
                 "type": "object",
                 "properties": {
                   "parts": {
-                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1), and the bar down its edge is the mark the severity rule draws, so neither is a part.",
+                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1), the bar down its edge is its style's edge-color and the mark before its name its style's icon, so none of them is a part.",
                     "type": "array",
                     "items": {
                       "description": "One part.",
