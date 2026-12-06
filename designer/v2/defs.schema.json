@@ -1820,6 +1820,20 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
+    "lineWidth": {
+      "description": "A line's weight on the board: thin is 1.2 pixels wide, normal 1.8 and thick 2.6; three named weights rather than pixels, so every design draws its lines alike.",
+      "enum": [
+        "thin",
+        "normal",
+        "thick"
+      ]
+    },
+    "lineText": {
+      "description": "The text a line can show: at most 40 characters, so a line's word stays short enough to sit on the line.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
     "styleProperties": {
       "description": "What a style says about how a thing is drawn, each property one the board knows how to draw; a property a style leaves out is left to the layer before it. The values are fixed here and nowhere else.",
       "type": "object",
@@ -1870,11 +1884,7 @@
         },
         "line-width": {
           "description": "How heavy a line is.",
-          "enum": [
-            "thin",
-            "normal",
-            "thick"
-          ]
+          "$ref": "#/$defs/lineWidth"
         },
         "line-style": {
           "description": "How a line is drawn.",
@@ -1904,9 +1914,7 @@
         },
         "text": {
           "description": "A short text drawn on a line, its label as the picture shows it, such as SQL.",
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 40
+          "$ref": "#/$defs/lineText"
         }
       },
       "additionalProperties": false
@@ -2117,7 +2125,7 @@
               ]
             },
             "label": {
-              "description": "A line's label, as the vocabulary lists it.",
+              "description": "A line's label, as the vocabulary lists it, matched without regard to upper and lower case, so SQL also matches a line labelled sql, and a rule holds however a design capitalises a label.",
               "oneOf": [
                 {
                   "description": "Every value.",
@@ -2653,17 +2661,11 @@
         },
         "line-width": {
           "description": "How heavy a line is.",
-          "enum": [
-            "thin",
-            "normal",
-            "thick"
-          ]
+          "$ref": "#/$defs/lineWidth"
         },
         "text": {
           "description": "A short text drawn on a line, its label as the picture shows it, such as SQL.",
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 40
+          "$ref": "#/$defs/lineText"
         },
         "fade": {
           "description": "How far the thing steps back: none, aside (set aside, drawn quieter) or gone (faded hardest).",
