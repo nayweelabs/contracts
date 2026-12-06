@@ -15,11 +15,11 @@ spec:
   description: |
     ## Why
 
-    The migrate description said role-actor only. v10.4.0 drew every block whose role is among the hexagon's outside roles by role, so a reader of the answer needs to know that the migrate keeps that look for all of them.
+    The migrate description said role-actor only. v10.4.0 drew every block whose role is among the hexagon's outside roles by role, so a reader of the answer needs to know that the migrate keeps that look for all of them, and what the rules do afterwards.
 
     ## What
 
-    - project-migrate schema, `code` description: the color_by_role_moved entry says the key leaves design.yml, and that the blocks v10.4.0 drew by role are drawn by role-actor for actor and by the design's own rule role-outside for the other outside roles, or by neither where v10.4.0 drew none.
+    - project-migrate schema, `code` description: the color_by_role_moved entry says the key leaves design.yml; the blocks v10.4.0 drew by role are drawn by the rule role-actor for actor and by the design's own rule role-outside for the other outside roles, which names those roles as they stood at the upgrade and does not follow the outside selector afterwards; where v10.4.0 did not draw actor by its role, role-actor is switched off (then: {}) in a design that has that role, and no rule is written for a role the design lacks, so a migrated design keeps the look v10.4.0 gave it.
 
     ## Done when
 
