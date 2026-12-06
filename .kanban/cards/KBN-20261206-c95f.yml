@@ -19,7 +19,7 @@ spec:
 
     ## What
 
-    - project-migrate schema, `code` description: the color_by_role_moved entry says the key leaves design.yml; the blocks v10.4.0 drew by role are drawn by the rule role-actor for actor and by the design's own rule role-outside for the other outside roles, which names those roles as they stood at the upgrade and does not follow the outside selector afterwards; where v10.4.0 did not draw actor by its role, role-actor is switched off (then: {}) in a design that has that role, and no rule is written for a role the design lacks, so a migrated design keeps the look v10.4.0 gave it.
+    - project-migrate schema, `code` description: the color_by_role_moved entry says the key leaves design.yml where it was written, and not written it counted as on; the blocks v10.4.0 drew by role are drawn by the rule role-actor for actor and by the design's own rule role-outside for the other outside roles, which names those roles as they stood at the upgrade and does not follow the outside selector afterwards; where v10.4.0 did not draw actor by its role, role-actor is switched off (then: {}) in a design that has that role, and no rule is written for a role the design lacks, so a migrated design keeps the look v10.4.0 gave it.
 
     ## Done when
 
