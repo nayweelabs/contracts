@@ -26,7 +26,7 @@
       },
       {
         "name": "page",
-        "url": "http://127.0.0.1:5380/?token=fedcba9876543210",
+        "url": "http://127.0.0.1:5380/?token=0123456789abcdef",
         "signIn": {
           "how": "link"
         }
@@ -36,7 +36,7 @@
         "url": "http://127.0.0.1:5380/mcp",
         "signIn": {
           "how": "header",
-          "header": "Authorization: Bearer fedcba9876543210"
+          "header": "Authorization: Bearer 0123456789abcdef"
         }
       }
     ]
