@@ -2125,7 +2125,7 @@
               ]
             },
             "label": {
-              "description": "A line's label, as the vocabulary lists it, matched without regard to upper and lower case, so SQL also matches a line labelled sql, and a rule holds however a design capitalises a label.",
+              "description": "A line's label, as the vocabulary lists it, matched without regard to upper and lower case, so SQL also matches a line labelled sql, and a rule holds however a design capitalises a label; the case is folded by each letter's simple lower case, not by any one language's rules, so a Turkish I is i.",
               "oneOf": [
                 {
                   "description": "Every value.",
