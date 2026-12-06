@@ -1,0 +1,45 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Link",
+  "source": {
+    "name": "designer",
+    "app": "designer",
+    "version": "5.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "links": [
+      {
+        "name": "page",
+        "url": "http://127.0.0.1:5174/?token=0123456789abcdef",
+        "signIn": {
+          "how": "link"
+        }
+      },
+      {
+        "name": "mcp",
+        "url": "http://127.0.0.1:5174/mcp",
+        "signIn": {
+          "how": "header",
+          "header": "Authorization: Bearer 0123456789abcdef"
+        }
+      },
+      {
+        "name": "page",
+        "url": "http://127.0.0.1:5380/?token=fedcba9876543210",
+        "signIn": {
+          "how": "link"
+        }
+      },
+      {
+        "name": "mcp",
+        "url": "http://127.0.0.1:5380/mcp",
+        "signIn": {
+          "how": "header",
+          "header": "Authorization: Bearer fedcba9876543210"
+        }
+      }
+    ]
+  },
+  "errors": []
+}
