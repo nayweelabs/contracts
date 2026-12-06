@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/nayweelabs/contracts/mankit/v4/link.schema.json",
   "title": "link",
-  "description": "What server link answers with -o json on envelope/v3: every link a server gives, each with what its reader signs in with, so a person or script finds the page and the MCP door, and how to get in through each, after the terminal that ran serve is gone (ADR-S04, ADR-S24). It replaces mankit/v1's link.schema.json, which held the page's link alone.",
+  "description": "What server link, and server token renew once it has renewed the token, answer with -o json on envelope/v3: every link each running server of the app gives, each with what its reader signs in with, so a person or script finds the page and the MCP door, and how to get in through each, after the terminal that ran serve is gone (ADR-S04, ADR-S24). It replaces mankit/v1's link.schema.json, which held the page's link alone.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -24,14 +24,14 @@
       "const": "Link"
     },
     "data": {
-      "description": "The links of the server.",
+      "description": "The links of the app's running servers, or of the app's own address when none runs.",
       "type": "object",
       "required": [
         "links"
       ],
       "properties": {
         "links": {
-          "description": "One entry for every link the server has, such as its page and its MCP door, so a reader finds each in one answer. An entry is open, with a url and its sign-in, or locked, closed or unknown, with neither: a link that cannot be used has no address to give.",
+          "description": "One entry for every link each running server has, such as its page and its MCP door, so a reader finds each in one answer: the server at the app's own address first when it runs, then the others in the order of their addresses; a server whose address a link may not carry (url) has no entry; with no server to list, the entries are those of the app's own address. An entry is open, with a url and its sign-in, or locked, closed or unknown, with neither: a link that cannot be used has no address to give.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -55,7 +55,7 @@
       "additionalProperties": false
     },
     "name": {
-      "description": "Which link this is, such as page or mcp, so a reader picks the one it needs. An open word: a server gains a link under a new name.",
+      "description": "Which link this is, such as page or mcp, so a reader picks the one it needs. Several servers give entries of the same name, told apart by url; the first of a name is the first server's. An open word: a server gains a link under a new name.",
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*$"
     },

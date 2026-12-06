@@ -1,0 +1,33 @@
+apiVersion: app/kanban/v1
+kind: Task
+metadata:
+  id: KBN-20261206-9cd8
+  title: Refusal word plain_http
+  created_at: 2026-12-06T03:01:34.847Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: ['epic:ids', 'product:contracts', 'product:mankit']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/refusal-plain-http/mankit-serve
+  description: |
+    ## Why
+
+    A server refuses a request that came over plain http to a name that is not the machine's own, before any token is read. A program reading the answer needs a reason word for that refusal; none of the listed words says it (token means a missing or wrong token; host means a host the app does not answer on).
+
+    ## What
+
+    - problem/v2 reason gains the known word plain_http, pointing at the link schema's url description for the rule.
+
+    ## Done when
+
+    - [x] The description lists the word; go test ./... passes.
+
+    ## Open
+
+    none
+  lifecycle:
+    done_at: 2026-12-06T03:03:44.424Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
