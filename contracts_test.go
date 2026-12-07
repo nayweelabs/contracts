@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
+	"go.naywee.com/contracts/v2"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -56,6 +57,7 @@ func compiler(t *testing.T) *jsonschema.Compiler {
 	c := jsonschema.NewCompiler()
 	c.DefaultDraft(jsonschema.Draft2020)
 	c.AssertFormat()
+	c.UseLoader(contracts.Loader)
 	for _, dir := range versionDirs(t) {
 		schemas, _ := filepath.Glob(filepath.Join(dir, "*"+schemaSuffix))
 		for _, path := range schemas {
