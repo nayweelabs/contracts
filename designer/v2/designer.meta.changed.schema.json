@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/designer.meta.changed.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/designer.meta.changed.schema.json",
   "title": "meta changed",
   "description": "The version or the git facts moved, so a board reads them again. Sent while live events are on, from the revision's own fingerprint of the part (card 5f31 in e-designer).",
   "allOf": [

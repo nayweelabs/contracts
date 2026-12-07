@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/focus.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/focus.schema.json",
   "title": "focus",
   "description": "What the design focuses on now, from focus show: the blocks and groups marked with a star, most important first, the same reading design show gives, so a reader asks for the focus alone.",
   "allOf": [

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/agent-instructions.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/agent-instructions.schema.json",
   "title": "agent instructions",
   "description": "The rules e-designer gives an AI agent that works on a design, as one document per level: built-in (shipped with the app), machine (the user's own, for every project on this machine) and project (kept with the design, for everyone who works on it). The agent gets the three merged by rule id: a project rule beats a machine rule of the same id, which beats a built-in one, and a remove at a higher level takes the rule away. A reader that shows the merged rules shows each rule's origin, the level whose document gave it, so the user sees where a rule came from and which document to change. The level is where the document is read from, never a field in it.",
   "type": "object",

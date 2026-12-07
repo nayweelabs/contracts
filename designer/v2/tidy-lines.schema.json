@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/tidy-lines.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/tidy-lines.schema.json",
   "title": "tidy-lines",
   "description": "What tidy lines answers: what tidying one view's lines did; no box moves.",
   "allOf": [

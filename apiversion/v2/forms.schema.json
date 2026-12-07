@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/apiversion/v2/forms.schema.json",
+  "$id": "https://schemas.naywee.com/apiversion/v2/forms.schema.json",
   "title": "apiVersion forms",
   "description": "Every apiVersion form: one row per current form, with the old forms it replaces and its kinds. A reader that meets an apiVersion finds its row here, and for an old form the current one and the command that upgrades it (ADR-S15, ADR-S16). Version 2 lets an old form stand without an upgrade command, for a form the app itself, or a contracts Upgrade step, moves (ADR-S16). apiversion/v2/forms.yaml is the one live table; apiversion/v1/forms.yaml is the table as released in contracts v2.7.0, kept and never updated (CT-RULE-1).",
   "type": "object",

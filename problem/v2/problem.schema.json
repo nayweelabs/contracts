@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/problem/v2/problem.schema.json",
+  "$id": "https://schemas.naywee.com/problem/v2/problem.schema.json",
   "title": "problem",
   "description": "What went wrong, in the one shape every app uses (ADR-S21): an error, when the request failed, in an answer's errors; or a problem the answer worked around, in its problems. type, title and detail follow RFC 9457 Problem Details; reason, at, apiVersion and kind are this shape's extensions. A program decides by type and reason, never by title or detail (G-STACK-15). A field that does not apply is left out, never null. Version 2 is version 1 under the org word naywee (CT-RULE-1); envelope/v3 carries it.",
   "type": "object",

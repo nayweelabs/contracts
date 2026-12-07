@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/resource.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/resource.schema.json",
   "title": "resource",
   "description": "One resource in full, from describe, for any kind but Block, which has its own schema: where it is, the file as written and the resource as read, so a reader can show the resource or the file it comes from. The answer's kind is always Resource and data.kind says which kind the resource is, so a design kind named like an answer never points a reader to the wrong schema.",
   "allOf": [

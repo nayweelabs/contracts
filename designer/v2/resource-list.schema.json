@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/resource-list.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/resource-list.schema.json",
   "title": "resource list",
   "description": "The resources of a design, from resource list: of one kind, or every kind when none is named, each as its file holds it. Blocks alone answer BlockList (block-list.schema.json); every other kind, and no kind, answers this.",
   "allOf": [

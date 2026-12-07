@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/export.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/export.schema.json",
   "title": "export",
   "description": "A whole design as one text, from export -o json and the board's GET …/designs/{design}/export, so a reader can save it as a file and apply it elsewhere to rebuild the design. Written to a file with --file, export answers Changes instead. A design with a file that cannot be read is refused, since the export would be incomplete.",
   "allOf": [

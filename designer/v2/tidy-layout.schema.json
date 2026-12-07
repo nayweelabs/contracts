@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/tidy-layout.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/tidy-layout.schema.json",
   "title": "tidy-layout",
   "description": "What tidy layout answers: the view and every move tidying made, so a reader shows what moved; layout.yml is not a design change.",
   "allOf": [

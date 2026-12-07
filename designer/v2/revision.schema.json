@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/revision.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/revision.schema.json",
   "title": "revision",
   "description": "Where each part of a design the board shows stands now, from describe revision: one cheap fingerprint per part, so a reader asks often and fetches only the parts whose fingerprint moved.",
   "allOf": [

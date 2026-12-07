@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/queue-list.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/queue-list.schema.json",
   "title": "queue list",
   "description": "The QueueList answer on envelope/v3. What it answers, and its data, are mankit/v1's queue-list.schema.json, the one home of both: the tickets stay in their released form, as the queue's files are shared by app versions (forms/v2 row elderlygate/mankit/queue/v1).",
   "allOf": [

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/location-list.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/location-list.schema.json",
   "title": "location list",
   "description": "The LocationList answer on envelope/v3. What it answers, and its data, are mankit/v3's location-list.schema.json, the one home of both.",
   "allOf": [
@@ -10,10 +10,10 @@
     {
       "properties": {
         "kind": {
-          "$ref": "../v3/location-list.schema.json#/allOf/1/properties/kind"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/location-list.schema.json#/allOf/1/properties/kind"
         },
         "data": {
-          "$ref": "../v3/location-list.schema.json#/allOf/1/properties/data"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/location-list.schema.json#/allOf/1/properties/data"
         }
       }
     }

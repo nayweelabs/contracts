@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/link.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/link.schema.json",
   "title": "link",
   "description": "What server link, and server token renew once it has renewed the token, answer with -o json on envelope/v3: every link each running server of the app gives, each with what its reader signs in with, so a person or script finds the page and the MCP door, and how to get in through each, after the terminal that ran serve is gone (ADR-S04, ADR-S24). It replaces mankit/v1's link.schema.json, which held the page's link alone.",
   "allOf": [

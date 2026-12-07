@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/designer.layout.changed.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/designer.layout.changed.schema.json",
   "title": "layout changed",
   "description": "layout.yml moved: a box placed, a line shaped or a view arranged, so a board reads the positions again without reading the design. Sent while live events are on, from the revision's own fingerprint of the part (card 5f31 in e-designer).",
   "allOf": [

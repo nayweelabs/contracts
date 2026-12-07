@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v3/location-list.schema.json",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/location-list.schema.json",
   "title": "location list",
   "description": "What <app> location list answers with -o json, and GET /api/locations on the app's server: where the app keeps things on this machine, its config file and data folder first, then the places only the app has, so a person or a script finds them without knowing the folder rules (ADR-L5's -dev folders among them). mankit's prefs package makes it for every app.",
   "allOf": [
