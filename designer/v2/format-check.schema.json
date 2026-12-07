@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/nayweelabs/contracts/designer/v2/format-check.schema.json",
   "title": "format check",
-  "description": "How many design files are in each apiVersion form, from format check, so a person or a script knows whether format write has anything to upgrade (ADR-S16). format check exits non-zero when a form is old or unknown.",
+  "description": "How many design files are in each apiVersion form, from format check, so a person or a script knows whether project migrate has anything to upgrade (ADR-S16). format check only answers; it changes no file, and exits non-zero when a form is old (run project migrate) or unknown.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -50,7 +50,7 @@
                     "type": "string"
                   },
                   "state": {
-                    "description": "current: this version's own form; old: the form before it, which format write upgrades (apiversion/v2/forms.yaml); unknown: a form this version does not read; newer: a form of a later version, never written over.",
+                    "description": "current: this version's own form; old: the form before it, which project migrate upgrades (apiversion/v2/forms.yaml); unknown: a form this version does not read; newer: a form of a later version, never written over.",
                     "enum": [
                       "current",
                       "old",
