@@ -379,14 +379,12 @@ func formsListEveryFormOnce(t *testing.T, v string) {
 		if len(row.Old) == 0 {
 			continue
 		}
-		// v2 leaves upgrade out for a form the app or a contracts Upgrade step moves itself.
-		// The frozen v1 table names hubman's command as it was released; v2 names nw-hubman's.
-		cmd := "nw-hubman"
-		if v == "v1" {
-			cmd = "hubman"
-		}
-		if want := cmd + " product migrate " + row.App + " <folder>"; (row.Upgrade != "" || v == "v1") && row.Upgrade != want {
+		// The frozen v1 table names hubman's command as it was released; v2 names the row's app's own command, or leaves upgrade out.
+		if want := "hubman product migrate " + row.App + " <folder>"; v == "v1" && row.Upgrade != want {
 			t.Errorf("%s: upgrade is %q, want %q", row.New, row.Upgrade, want)
+		}
+		if want := "nw-" + row.App + " "; v == "v2" && row.Upgrade != "" && !strings.HasPrefix(row.Upgrade, want) {
+			t.Errorf("%s: upgrade is %q, not a command of %s", row.New, row.Upgrade, row.App)
 		}
 		for _, old := range row.Old {
 			if other, seen := oldIn[old]; seen {

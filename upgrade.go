@@ -801,7 +801,7 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 // licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
 const licenseFileV3 = "naywee/mankit/license/v3"
 
-// UpgradeForms is the step from the apiVersion forms table apiversion/v1 to v2: its own apiVersion takes naywee; every row is the same.
+// UpgradeForms is the step from the apiVersion forms table apiversion/v1 to v2: its own apiVersion takes naywee; every row is the same but for hubman's upgrade command, left out.
 func UpgradeForms(v1 []byte) ([]byte, error) {
 	if err := Validate("apiversion/v1/forms.schema.json", v1); err != nil {
 		return nil, fmt.Errorf("not an apiversion/v1 table: %w", err)
@@ -814,12 +814,12 @@ func UpgradeForms(v1 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not an apiversion/v1 table: apiVersion is %q", doc["apiVersion"])
 	}
 	doc["apiVersion"] = formsV2
-	// v2 names hubman's command as nw-hubman, its name since hubman v2.
+	// v1 names hubman's command; v2 names the app's own, which only the app knows, so the step leaves it out.
 	if rows, ok := doc["forms"].([]any); ok {
 		for _, r := range rows {
 			if row, ok := r.(map[string]any); ok {
 				if up, ok := row["upgrade"].(string); ok && strings.HasPrefix(up, "hubman ") {
-					row["upgrade"] = "nw-" + up
+					delete(row, "upgrade")
 				}
 			}
 		}
