@@ -17,7 +17,7 @@ apiversion/v1/      every apiVersion form, the old forms it replaces and its kin
 
 ## Rules
 
-- **CT-RULE-1** 2026-11-11 · changed 2026-11-13 · A version's schemas do not change once an app has released it. A change that a reader would notice is a new version. One exception: where a field is an open word (a `code` with a pattern, not a fixed list), its description may gain an entry for a new word; a word already listed never changes its meaning and is never reused.
+- **CT-RULE-1** 2026-11-11 · changed 2026-12-07 · A version's schemas do not change once an app has released it. A change that a reader would notice is a new version. Two exceptions. Where a field is an open word (a `code` with a pattern, not a fixed list), its description may gain an entry for a new word; a word already listed never changes its meaning and is never reused. A released version may gain a new schema for a new answer or file; nothing an existing schema of that version says changes by it.
 - **CT-RULE-2** 2026-11-11 · Every schema has at least one sample. The app's own tests check that its real answer matches each sample, so a sample can be written before the app gives that answer.
 - **CT-RULE-3** 2026-11-11 · A new version comes with its upgrade step from the one before, tested with samples of both versions.
 - **CT-RULE-4** 2026-11-11 · An app's own shapes allow no fields beyond those listed. Two shapes stay open: a design's `spec`, written by its user, and the `spec` of a record that two app versions share at once (ADR-S15), so an older reader accepts fields a newer app adds.
