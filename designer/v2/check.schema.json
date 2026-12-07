@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/check.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/check.schema.json",
   "title": "check",
   "description": "Which checks ran, from check -o json with no check named: each one's exit and whether that is ok. Each named check answers its own report instead, with its findings.",
   "allOf": [

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/feature-list.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/feature-list.schema.json",
   "title": "feature list",
   "description": "The FeatureList answer on envelope/v3. What it answers is mankit/v3's feature-list.schema.json; its data is its own, since each row is mankit/v4 defs' featureState, which names the variable of a feature closed by env.",
   "allOf": [

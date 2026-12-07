@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/question/v2/question.schema.json",
+  "$id": "https://schemas.naywee.com/question/v2/question.schema.json",
   "title": "question",
   "description": "A change waiting for a yes, the same answer for every app (ADR-S04, G-STACK-13): with no terminal a command answers it instead of changing anything, HTTP gives it with 428 and the CLI exits 3. A reader decides by its kind, shows detail, and sends the same request again with the id and a yes. Its data is defined once here; it is on envelope/v3, given for a contract on envelope/v3; a contract on envelope/v1 or v2 keeps question/v1.",
   "allOf": [

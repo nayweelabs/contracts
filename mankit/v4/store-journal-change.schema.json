@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/store-journal-change.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/store-journal-change.schema.json",
   "title": "store journal change",
   "description": "One line after a store journal's first: one write of the change, logged before it is made, so putting the change back undoes it (ADR-S22). How the lines of a journal follow each other is in the StoreJournal schema. apiVersion, kind and metadata never change; spec may grow (ADR-S15).",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/designer.features.changed.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/designer.features.changed.schema.json",
   "title": "features changed",
   "description": "A feature was switched on or off, so a board reads which of its features it may offer. Sent while live events are on, from the revision's own fingerprint of the part (card 5f31 in e-designer).",
   "allOf": [

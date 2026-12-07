@@ -3,21 +3,16 @@
   "kind": "ApiVersionForms",
   "forms": [
     {
-      "new": "elderlygate/kanban/board/v1",
+      "new": "naywee/designer/layout/v2",
       "old": [
-        "app/kanban/v1"
+        "elderlygate/designer/layout/v1"
       ],
-      "app": "kanban",
+      "app": "designer",
       "kinds": [
-        "Card",
-        "Epic",
-        "Feature",
-        "Story",
-        "Task",
-        "Bug"
+        "Layout"
       ],
-      "note": "The cards of a board",
-      "upgrade": "nw-hubman product migrate kanban <folder>"
+      "note": "A design's layout.yml, upgraded with the design's files",
+      "upgrade": "nw-designer project migrate <folder>"
     },
     {
       "new": "naywee/mankit/server/v2",

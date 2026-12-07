@@ -52,11 +52,11 @@
                 "properties": {
                   "id": {
                     "description": "The rule's id, as the AgentInstructions documents name it.",
-                    "$ref": "https://github.com/nayweelabs/contracts/designer/v2/agent-instructions.schema.json#/properties/spec/properties/rules/items/properties/id"
+                    "$ref": "../v2/agent-instructions.schema.json#/properties/spec/properties/rules/items/properties/id"
                   },
                   "text": {
                     "description": "What the agent is told: the text of the level that gave the rule.",
-                    "$ref": "https://github.com/nayweelabs/contracts/designer/v2/agent-instructions.schema.json#/properties/spec/properties/rules/items/properties/text"
+                    "$ref": "../v2/agent-instructions.schema.json#/properties/spec/properties/rules/items/properties/text"
                   },
                   "origin": {
                     "description": "The level whose document gave this text, so a person knows which file to change to change the rule.",

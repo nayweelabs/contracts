@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/licenser/v3/app-config.schema.json",
+  "$id": "https://schemas.naywee.com/licenser/v3/app-config.schema.json",
   "title": "app config",
   "description": "nw-licenser's config.yaml in the form naywee/licenser/config/v1: mankit/v3 app-config, with nw-licenser's own key beside mankit's and nothing else, so a typo in a key is refused. mankit moves a bare config.yaml into it once, by itself.",
   "allOf": [
     {
-      "$ref": "../../mankit/v3/app-config.schema.json"
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json"
     }
   ],
   "properties": {
@@ -26,7 +26,7 @@
       "description": "mankit's keys (mankit/v3 app-config $defs.spec) and nw-licenser's own: the signer.",
       "allOf": [
         {
-          "$ref": "../../mankit/v3/app-config.schema.json#/$defs/spec"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec"
         }
       ],
       "properties": {

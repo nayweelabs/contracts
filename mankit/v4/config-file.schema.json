@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/config-file.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/config-file.schema.json",
   "title": "config file",
   "description": "The ConfigFile answer on envelope/v3. What it answers, and its data, are mankit/v3's config-file.schema.json, the one home of both.",
   "allOf": [

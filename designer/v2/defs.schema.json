@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/defs.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/defs.schema.json",
   "title": "shared shapes",
   "description": "The shapes several designer answers share, written once and referenced with $ref, so each is described in one place. The document itself takes one of each, so its sample shows them.",
   "type": "object",

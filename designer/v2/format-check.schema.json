@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/format-check.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/format-check.schema.json",
   "title": "format check",
   "description": "How many design files are in each apiVersion form, from format check, so a person or a script knows whether project migrate has anything to upgrade (ADR-S16). format check only answers; it changes no file, and exits non-zero when a form is old (run project migrate) or unknown.",
   "allOf": [

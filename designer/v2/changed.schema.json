@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/changed.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/changed.schema.json",
   "title": "changed",
   "description": "What changed since a git ref, from describe changed --since <ref>: the resources whose file differs from the ref, for the board's history view, which dims the rest.",
   "allOf": [

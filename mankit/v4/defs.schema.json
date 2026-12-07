@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/defs.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/defs.schema.json",
   "title": "shared shapes",
   "description": "The shapes mankit gives every Go app on envelope/v3, written once and referenced with $ref; a shape not here is mankit/v1 defs' (CT-RULE-1). The document itself takes one of each, so its sample shows them.",
   "type": "object",

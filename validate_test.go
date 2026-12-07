@@ -253,3 +253,16 @@ func TestLicenseFilePayloadRulesAreCaught(t *testing.T) {
 		}
 	}
 }
+
+func TestLoaderReadsAReleasedAddressFromTheFiles(t *testing.T) {
+	doc, err := contracts.Loader.Load("https://github.com/ElderlyGate/contracts/designer/v2/agent-instructions.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := doc.(map[string]any)["$id"]; !ok {
+		t.Fatalf("the released address gave no schema: %v", doc)
+	}
+	if _, err := contracts.Loader.Load("https://example.com/designer/v2/agent-instructions.schema.json"); err == nil {
+		t.Fatal("an address outside the released base was read")
+	}
+}

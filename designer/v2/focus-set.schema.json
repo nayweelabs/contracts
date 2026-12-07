@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/designer/v2/focus-set.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/focus-set.schema.json",
   "title": "focus-set",
   "description": "What focus set answers: design.yml, where the focus is kept.",
   "allOf": [

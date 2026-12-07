@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/license-show.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/license-show.schema.json",
   "title": "license show",
   "description": "The LicenseShow answer on envelope/v3. What it answers, and each field of its data, are mankit/v3's license-show.schema.json, the one home of both; its features are its own, since each names the variable of a feature closed by env (mankit/v4 defs featureState). Its licenses come from license files of naywee/mankit/license/v3 and elderlygate/mankit/license/v2 alike (mankit/v4 license-file).",
   "allOf": [

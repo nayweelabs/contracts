@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v4/store-unfinished-list.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/store-unfinished-list.schema.json",
   "title": "store unfinished list",
   "description": "The StoreUnfinishedList answer on envelope/v3. What it answers, and its data, are mankit/v1's store-unfinished-list.schema.json, the one home of both.",
   "allOf": [

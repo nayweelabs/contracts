@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nayweelabs/contracts/mankit/v3/confirm-list.schema.json",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/confirm-list.schema.json",
   "title": "confirm list",
   "description": "What <app> confirm list answers with -o json, and GET /api/confirm on the app's server: how each type of change the app makes asks on this machine, where that comes from, its default, and how a change to the system itself asks, so a page or a script asks the user exactly as the CLI does (G-STACK-13). mankit's prefs package makes it for every app, the one home of these styles; <app> config set confirm.<type> <style> changes one.",
   "allOf": [
