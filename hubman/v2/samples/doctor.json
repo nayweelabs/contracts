@@ -32,6 +32,13 @@
     },
     {
       "level": "warn",
+      "subject": "gitman",
+      "product": "gitman",
+      "message": "gitman v2.0.0: not supported version; this hubman supports gitman from v3.0.0",
+      "not_supported": true
+    },
+    {
+      "level": "warn",
       "subject": "dcman",
       "message": "~/.local/bin/dcman changed since hubman installed it",
       "fix": "nw-hubman product install --force dcman",

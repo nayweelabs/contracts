@@ -29,7 +29,8 @@
           "path": "/home/user/.local/bin/hubman",
           "sha256": "0f3c2a9d8e7b6c5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a"
         }
-      ]
+      ],
+      "supported_from": "v1.0.0"
     },
     {
       "product": "gitman",
@@ -47,7 +48,9 @@
           "path": "/home/user/.local/bin/gitman",
           "sha256": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809"
         }
-      ]
+      ],
+      "not_supported": true,
+      "supported_from": "v3.0.0"
     },
     {
       "product": "dcman",
@@ -70,7 +73,8 @@
         "kind": "Problem",
         "type": "unread",
         "detail": "the latest release of checkman could not be looked up: GitHub answered 403"
-      }
+      },
+      "not_supported": true
     },
     {
       "product": "mankit",

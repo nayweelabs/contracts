@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/catalog.schema.json",
+  "title": "catalog",
+  "description": "hubman's catalog.yaml in the form catalog/v2: a Resource (ADR-S15) naming every group and product hubman knows, and for each product how it is installed and from which release hubman v2 supports it. hubman embeds one and reads another with --catalog; it checks the whole file when it starts, so a catalog error is found there, never halfway through an install. catalog/v1 is the same but for supported_from; contracts UpgradeHubmanCatalog moves a v1 file up, with no product supported yet, and hubman v2 reads a catalog/v1 given with --catalog through it.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v2/forms.yaml).",
+      "const": "naywee/hubman/catalog/v2"
+    },
+    "kind": {
+      "description": "Always Catalog, the kind of this file.",
+      "const": "Catalog"
+    },
+    "metadata": {
+      "description": "What names the file.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "Always hubman, the product whose catalog it is, so a catalog is never taken for another app's file.",
+          "const": "hubman"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "The groups and the products, each in the order the file lists them, which is the order hubman lists them in.",
+      "type": "object",
+      "required": [
+        "groups",
+        "products"
+      ],
+      "properties": {
+        "groups": {
+          "description": "Every group, by name. A group is a set of products installed together with @<name>; a group and a product may share a name, as a group is always written with its @.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "defs.schema.json#/$defs/productId"
+          },
+          "additionalProperties": {
+            "description": "One group.",
+            "type": "object",
+            "properties": {
+              "description": {
+                "description": "What the group holds, in a line, as a list shows it; left out when the catalog says nothing of it.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "products": {
+          "description": "Every product, by name (its product ID). The keys after group, kind, description, requires, post_install, pre_remove, help, planned, infrastructure, skills and supported_from belong to the product's kind; each says which kinds read it, and a kind checks its own when hubman starts.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "defs.schema.json#/$defs/productId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/product"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "product": {
+      "description": "One product: its group, how it is installed, and what it needs. A product either has a kind or is planned.",
+      "type": "object",
+      "required": [
+        "group"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "kind"
+          ]
+        },
+        {
+          "required": [
+            "planned"
+          ],
+          "properties": {
+            "planned": {
+              "const": true
+            }
+          }
+        }
+      ],
+      "properties": {
+        "group": {
+          "description": "The group it belongs to, a name under groups, so @<group> installs it with the others.",
+          "$ref": "defs.schema.json#/$defs/productId"
+        },
+        "kind": {
+          "description": "How it is installed, which picks hubman's install adapter: github-release, go-source, docker-checkout, data-checkout, docs-checkout, or library (listed, never installed). An open word (CT-RULE-1): a hubman that does not know a kind refuses the catalog and names the kinds it knows.",
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*$"
+        },
+        "description": {
+          "description": "What it is, in a line, as a list shows it.",
+          "type": "string"
+        },
+        "requires": {
+          "description": "The tools it needs on PATH, checked before an install and by doctor.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/requirement"
+          }
+        },
+        "post_install": {
+          "description": "Commands run after it is placed, in order; one that fails only warns.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/hook"
+          }
+        },
+        "pre_remove": {
+          "description": "Commands run before it is removed, in order.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/hook"
+          }
+        },
+        "help": {
+          "description": "The command that prints its help, no shell, led by a command it places; left out for <command> help. A library, and infrastructure that places no command, have none.",
+          "$ref": "defs.schema.json#/$defs/command"
+        },
+        "planned": {
+          "description": "Whether it is only planned: listed, with no kind yet, never installable.",
+          "type": "boolean"
+        },
+        "infrastructure": {
+          "description": "Whether it is the org's own infrastructure (the constitution, work-records), not a product: installed and updated like one, listed apart, and the product contract does not apply to it.",
+          "type": "boolean"
+        },
+        "skills": {
+          "description": "A folder inside its files whose sub-folders are Claude Code skills, which hubman links into Claude Code's skills folder; a relative path that stays inside.",
+          "type": "string",
+          "minLength": 1
+        },
+        "repo": {
+          "description": "Its GitHub repo as owner/name; every kind but a planned product's needs it.",
+          "$ref": "defs.schema.json#/$defs/repo"
+        },
+        "binary": {
+          "description": "github-release, go-source: the command it places, a plain file name; left out for the product's name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "old_binary": {
+          "description": "github-release: a copy of the command placed under its old name too, for the one release a renamed command keeps its old name (G-STACK-10); a plain file name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "asset": {
+          "description": "github-release: the release archive's name, with {name}, {version}, {os} and {arch} filled in; left out for <binary>_{version}_{os}_{arch}.tar.gz.",
+          "type": "string",
+          "minLength": 1
+        },
+        "checksums": {
+          "description": "github-release: the release's checksum file, a plain file name; left out for checksums.txt.",
+          "type": "string",
+          "minLength": 1
+        },
+        "module": {
+          "description": "github-release, go-source, library: the Go module path when it is not github.com/<repo>; a library's import path.",
+          "type": "string",
+          "minLength": 1
+        },
+        "dir": {
+          "description": "github-release, go-source: the folder of the repo that holds its go.mod, for a source build; left out for the repo root.",
+          "type": "string",
+          "minLength": 1
+        },
+        "main": {
+          "description": "github-release, go-source: the package a source build builds, inside dir; left out for ./cmd/<binary>.",
+          "type": "string",
+          "minLength": 1
+        },
+        "version_ldflag": {
+          "description": "github-release, go-source: the string variable a source build stamps the tag into with -X; left out for <module>/internal/version.Version.",
+          "type": "string",
+          "minLength": 1
+        },
+        "before_build": {
+          "description": "github-release, go-source: what a source build runs at the repo root before go build, no shell: one command as a list of words, or a list of them, run in order.",
+          "anyOf": [
+            {
+              "$ref": "defs.schema.json#/$defs/command"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "defs.schema.json#/$defs/command"
+              }
+            }
+          ]
+        },
+        "build_requires": {
+          "description": "github-release, go-source: the tools a source build needs on PATH besides Go and git.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/requirement"
+          }
+        },
+        "launcher": {
+          "description": "docker-checkout: the command it places, a plain command name; left out for the product's name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "run": {
+          "description": "docker-checkout: the script the launcher runs, a clean relative path inside the checkout; left out for install.sh.",
+          "type": "string",
+          "minLength": 1
+        },
+        "supported_from": {
+          "description": "The first release of the product that hubman v2 supports, a tag vX.Y.Z (V-1): the first one built on what hubman v2 relies on (mankit v5, the naywee names and folders). A product without it is not supported yet, and a release below it is not supported. Not supported is a warning, never a refusal: product install and product update say it and ask, as for any change, and --yes passes; product list, product show, the dashboard and doctor mark it. Planned products, libraries and infrastructure are never marked, whatever this field says, as hubman runs nothing of theirs.",
+          "type": "string",
+          "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

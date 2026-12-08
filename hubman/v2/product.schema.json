@@ -97,6 +97,12 @@
             "help_problem": {
               "description": "Why its help command failed or timed out (problem/v2), so a reader shows what it printed in output and says why it is short; left out when it ran fine or was not run.",
               "$ref": "../../problem/v2/problem.schema.json"
+            },
+            "supported_from": {
+              "$ref": "defs.schema.json#/$defs/supportedFrom"
+            },
+            "not_supported": {
+              "$ref": "defs.schema.json#/$defs/notSupported"
             }
           },
           "additionalProperties": false

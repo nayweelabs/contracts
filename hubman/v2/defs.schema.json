@@ -324,9 +324,17 @@
           "description": "The command or step that fixes it; left out when there is nothing to fix or no known fix.",
           "type": "string",
           "minLength": 1
+        },
+        "not_supported": {
+          "$ref": "#/$defs/notSupported"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "not_supported": [
+          "product"
+        ]
+      }
     },
     "change": {
       "description": "What one command did to one product, so a reader sees each product's outcome without reading progress lines.",
@@ -381,6 +389,12 @@
           "items": {
             "$ref": "../../problem/v2/problem.schema.json"
           }
+        },
+        "supported_from": {
+          "$ref": "#/$defs/supportedFrom"
+        },
+        "not_supported": {
+          "$ref": "#/$defs/notSupported"
         }
       },
       "additionalProperties": false
@@ -412,6 +426,15 @@
       "description": "An apiVersion form as a file or answer names its own: <org>/<app>/<family>/v<n>, or an old form of three parts as written before the org form, such as app/kanban/v1 (apiversion/v2/forms.yaml), so a reader finds its row and schema without parsing it.",
       "type": "string",
       "pattern": "^([a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+    },
+    "supportedFrom": {
+      "description": "The first release of the product that hubman v2 supports, as the catalog gives it (hubman/v2 catalog.schema.json, supported_from, where its meaning is written), so a reader can say which release to move to; left out when the catalog gives none.",
+      "type": "string",
+      "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "notSupported": {
+      "description": "Given, and always true, when hubman marks the product not supported; hubman/v2 catalog.schema.json, supported_from, says when that is and what follows. Left out otherwise. An answer upgraded from app/v1 never has it, as v1 did not judge support, so there its absence means not judged.",
+      "const": true
     }
   }
 }

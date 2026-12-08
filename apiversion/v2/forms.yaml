@@ -50,10 +50,11 @@ forms:
     app: hubman
     kinds: [Config]
     note: "hubman's config.yaml as a Resource (hubman/v2 config.schema.json, on mankit/v3 app-config): mankit's keys and hubman's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
-  - new: naywee/hubman/catalog/v1
+  - new: naywee/hubman/catalog/v2
+    old: [naywee/hubman/catalog/v1]
     app: hubman
     kinds: [Catalog]
-    note: "hubman's catalog.yaml as a Resource (hubman/v1 catalog.schema.json): the groups and products it knows and how each is installed. The bare catalog.yaml before it carried version: 1 and no apiVersion"
+    note: "hubman's catalog.yaml as a Resource (hubman/v2 catalog.schema.json): the groups and products it knows, how each is installed and from which release hubman v2 supports it. catalog/v1 is the same without supported_from; the step from it is contracts UpgradeHubmanCatalog"
   - new: naywee/hubman/installed/v1
     app: hubman
     kinds: [Installed]
