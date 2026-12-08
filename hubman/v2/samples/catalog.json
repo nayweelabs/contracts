@@ -54,7 +54,8 @@
               "init"
             ]
           }
-        ]
+        ],
+        "supported_from": "v3.0.0"
       },
       "designer": {
         "group": "design",

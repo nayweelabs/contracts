@@ -1,0 +1,19 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "Doctor",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v2"
+  },
+  "data": [
+    {
+      "level": "warn",
+      "subject": "gitman",
+      "message": "gitman v2.0.0: not supported version; this hubman supports gitman from v3.0.0",
+      "not_supported": true
+    }
+  ],
+  "errors": []
+}
