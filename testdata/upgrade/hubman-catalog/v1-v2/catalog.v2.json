@@ -27,7 +27,7 @@
       "hubman": {
         "group": "hubman",
         "kind": "github-release",
-        "repo": "nayweelabs/hubman",
+        "repo": "example/hubman",
         "binary": "nw-hubman",
         "old_binary": "hubman",
         "asset": "hubman_{version}_{os}_{arch}.tar.gz",
@@ -37,7 +37,7 @@
       "gitman": {
         "group": "x-man",
         "kind": "github-release",
-        "repo": "nayweelabs/gitman",
+        "repo": "example/gitman",
         "description": "Git dashboard: status, staging, branches, log",
         "requires": [
           {
@@ -58,13 +58,13 @@
       "designer": {
         "group": "design",
         "kind": "github-release",
-        "repo": "nayweelabs/e-designer",
+        "repo": "example/designer",
         "binary": "nw-designer",
         "asset": "e-designer_{version}_{os}_{arch}.tar.gz",
         "dir": "src/cli",
-        "module": "github.com/elderlygate/e-designer/cli",
+        "module": "example.com/designer/cli",
         "main": ".",
-        "version_ldflag": "github.com/elderlygate/e-designer/cli/internal/cli.Version",
+        "version_ldflag": "example.com/designer/cli/internal/cli.Version",
         "description": "Design board: the nw-designer CLI and its web page",
         "before_build": [
           [
@@ -91,7 +91,7 @@
       "mankit": {
         "group": "mankit",
         "kind": "library",
-        "repo": "nayweelabs/mankit",
+        "repo": "example/mankit",
         "description": "Shared Go library: settings, help output, widgets, colours"
       },
       "fleet": {
@@ -103,7 +103,7 @@
         "group": "infrastructure",
         "infrastructure": true,
         "kind": "data-checkout",
-        "repo": "nayweelabs/work-records",
+        "repo": "example/work-records",
         "skills": ".claude/skills",
         "description": "Work records written by the work-record skill: one file per session, labels and counts"
       }
