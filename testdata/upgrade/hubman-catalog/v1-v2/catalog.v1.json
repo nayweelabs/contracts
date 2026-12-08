@@ -1,0 +1,112 @@
+{
+  "apiVersion": "naywee/hubman/catalog/v1",
+  "kind": "Catalog",
+  "metadata": {
+    "id": "hubman"
+  },
+  "spec": {
+    "groups": {
+      "hubman": {
+        "description": "The installer itself"
+      },
+      "x-man": {
+        "description": "Terminal dashboards for everyday dev tools"
+      },
+      "design": {
+        "description": "Designer"
+      },
+      "mankit": {
+        "description": "The library the apps share"
+      },
+      "fleet": {},
+      "infrastructure": {
+        "description": "What every product shares"
+      }
+    },
+    "products": {
+      "hubman": {
+        "group": "hubman",
+        "kind": "github-release",
+        "repo": "nayweelabs/hubman",
+        "binary": "nw-hubman",
+        "old_binary": "hubman",
+        "asset": "hubman_{version}_{os}_{arch}.tar.gz",
+        "main": "./cmd/hubman",
+        "description": "Installs, updates and removes these products"
+      },
+      "gitman": {
+        "group": "x-man",
+        "kind": "github-release",
+        "repo": "nayweelabs/gitman",
+        "description": "Git dashboard: status, staging, branches, log",
+        "requires": [
+          {
+            "tool": "git",
+            "hint": "install git from your package manager"
+          }
+        ],
+        "post_install": [
+          {
+            "run": [
+              "{bin:gitman}",
+              "commands",
+              "init"
+            ]
+          }
+        ]
+      },
+      "designer": {
+        "group": "design",
+        "kind": "github-release",
+        "repo": "nayweelabs/e-designer",
+        "binary": "nw-designer",
+        "asset": "e-designer_{version}_{os}_{arch}.tar.gz",
+        "dir": "src/cli",
+        "module": "github.com/elderlygate/e-designer/cli",
+        "main": ".",
+        "version_ldflag": "github.com/elderlygate/e-designer/cli/internal/cli.Version",
+        "description": "Design board: the nw-designer CLI and its web page",
+        "before_build": [
+          [
+            "npx",
+            "--yes",
+            "pnpm@12.15.0",
+            "install",
+            "--frozen-lockfile"
+          ],
+          [
+            "npx",
+            "--yes",
+            "pnpm@12.15.0",
+            "build"
+          ]
+        ],
+        "build_requires": [
+          {
+            "tool": "npx",
+            "hint": "install Node.js with npm from https://nodejs.org"
+          }
+        ]
+      },
+      "mankit": {
+        "group": "mankit",
+        "kind": "library",
+        "repo": "nayweelabs/mankit",
+        "description": "Shared Go library: settings, help output, widgets, colours"
+      },
+      "fleet": {
+        "group": "fleet",
+        "planned": true,
+        "description": "Isolated development setups for every user (v2 in design)"
+      },
+      "work-records": {
+        "group": "infrastructure",
+        "infrastructure": true,
+        "kind": "data-checkout",
+        "repo": "nayweelabs/work-records",
+        "skills": ".claude/skills",
+        "description": "Work records written by the work-record skill: one file per session, labels and counts"
+      }
+    }
+  }
+}
