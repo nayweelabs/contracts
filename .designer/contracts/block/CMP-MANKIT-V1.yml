@@ -1,0 +1,18 @@
+apiVersion: elderlygate/designer/design/v2
+kind: Block
+metadata:
+  id: CMP-MANKIT-V1
+  title: "mankit v1"
+spec:
+  place:
+    views:
+      - structure
+    group: GRP-REPO
+  caption:
+    - "the server record every app's serve writes,"
+    - "the servers, stop and link answers,"
+    - "the stream.gapped event,"
+    - "the change queue's ticket, marker, list and settings,"
+    - "and the feature-switch shapes every app shares"
+  code:
+    implements: mankit/v1

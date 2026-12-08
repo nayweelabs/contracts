@@ -1,0 +1,17 @@
+{
+  "featureState": {
+    "id": "target",
+    "title": "Send requests",
+    "covers": "sending a design's requests to the system it describes",
+    "needs": [
+      {
+        "name": "ED_TARGET_URL",
+        "purpose": "where the requests are sent"
+      }
+    ],
+    "startsOff": true,
+    "on": false,
+    "by": "env",
+    "variable": "NW_DESIGNER_FEATURE_TARGET_OFF"
+  }
+}

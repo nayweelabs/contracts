@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/block.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/block.schema.json",
   "title": "block",
   "description": "One block in full, from describe: where it is, the file as written and the block as read, so a reader can show the block or the file it comes from.",
   "allOf": [

@@ -1,0 +1,15 @@
+apiVersion: elderlygate/designer/design/v2
+kind: Block
+metadata:
+  id: CMP-APIVERSION
+  title: "apiVersion forms"
+spec:
+  place:
+    views:
+      - structure
+    group: GRP-REPO
+  caption:
+    - "one row per apiVersion form: its old forms,"
+    - "its kinds, and how to upgrade"
+  code:
+    implements: apiversion/v1/forms.yaml

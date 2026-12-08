@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/where.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/where.schema.json",
   "title": "where",
   "description": "Which design the flags, the environment and the current folder pick, where it is kept and how it was found, from design path. It only reads, so a script learns the design's folder without parsing the sentence other commands print.",
   "allOf": [

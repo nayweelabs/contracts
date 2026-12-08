@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/version/v2/version.schema.json",
+  "$id": "https://schemas.naywee.com/version/v2/version.schema.json",
   "title": "version",
   "description": "Which contract versions an app serves, in the one version answer every app gives, in every contract version (ADR-S03): a reader that was told unsupported_contract, or that meets an app for the first time, asks it and then asks again with a version both speak. The app, its build and the contract this answer is in are read from source. It never refuses a contract: source.contract is the asked version when the app serves it, otherwise the newest version it serves. It is on envelope/v3, given for a contract on envelope/v3; a contract on envelope/v1 or v2 keeps version/v1, on envelope/v1.",
   "allOf": [

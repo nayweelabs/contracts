@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/hexagon-report.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/hexagon-report.schema.json",
   "title": "hexagon report",
   "description": "What check hexagon finds, from check hexagon -o json: each flow against the hexagon's rules, and each rule that could not run with what would let it. A finding, or a rule that could not run, fails the check.",
   "allOf": [

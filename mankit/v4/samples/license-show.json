@@ -27,7 +27,7 @@
       "active": true
     },
     "counts": {
-      "free": 1,
+      "free": 2,
       "enterprise": 3,
       "on": 4,
       "locked": 0
@@ -40,6 +40,16 @@
         "tier": "free",
         "on": true,
         "from": "none"
+      },
+      {
+        "id": "export",
+        "title": "Export and import",
+        "covers": "export, import and PDF",
+        "tier": "free",
+        "on": false,
+        "by": "env",
+        "from": "none",
+        "variable": "NW_EXAMPLE_FEATURE_EXPORT_OFF"
       },
       {
         "id": "events",

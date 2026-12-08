@@ -113,7 +113,7 @@
         "Block": {
           "class": "action",
           "glyph": "⬛",
-          "idPrefix": "CMP-",
+          "namePrefix": "BLK",
           "label": "Building block",
           "meaning": "a part of the system itself",
           "order": 6,
@@ -210,7 +210,7 @@
         "Contradiction": {
           "class": "document",
           "glyph": "🔴",
-          "idPrefix": "CTR-",
+          "namePrefix": "CTR",
           "label": "Contradiction",
           "meaning": "two parts of the design say different things",
           "order": 0,
@@ -507,7 +507,7 @@
         "then": {
           "styles": "quiet"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "later-is-planned",
@@ -538,7 +538,7 @@
         "then": {
           "styles": "ticked"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "kitchen-in-lagoon",
@@ -573,7 +573,7 @@
           },
           "for": "3s"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "selected-stands-out",

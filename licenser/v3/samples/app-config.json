@@ -1,0 +1,13 @@
+{
+  "apiVersion": "naywee/licenser/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "licenser"
+  },
+  "spec": {
+    "signer": "file",
+    "confirm": {
+      "create": "yes-no"
+    }
+  }
+}

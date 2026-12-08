@@ -16,17 +16,19 @@ var steps = map[string]struct {
 	step     func([]byte) ([]byte, error)
 	from, to func(kind string) string
 }{
-	"envelope/v1-v2": {contracts.UpgradeEnvelope, fixed("envelope/v1/envelope.schema.json"), fixed("envelope/v2/envelope.schema.json")},
-	"designer/v1-v2": {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
-	"mankit/v1-v2":   {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
-	"mankit/v2-v3":   {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
-	"licenser/v1-v2": {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
-	"hubman/v1-v2":   {contracts.UpgradeHubman, hubmanSchema("v1"), hubmanSchema("v2")},
-	"envelope/v2-v3": {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
-	"problem/v1-v2":  {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
-	"question/v1-v2": {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
-	"version/v1-v2":  {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
-	"mankit/v3-v4":   {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
+	"envelope/v1-v2":     {contracts.UpgradeEnvelope, fixed("envelope/v1/envelope.schema.json"), fixed("envelope/v2/envelope.schema.json")},
+	"designer/v1-v2":     {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
+	"mankit/v1-v2":       {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
+	"mankit/v2-v3":       {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
+	"licenser/v1-v2":     {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
+	"licenser/v2-v3":     {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
+	"hubman/v1-v2":       {contracts.UpgradeHubman, hubmanSchema("v1"), hubmanSchema("v2")},
+	"license-file/v2-v3": {contracts.UpgradeLicenseFile, fixed("mankit/v3/license-file.schema.json"), fixed("mankit/v4/license-file.schema.json")},
+	"envelope/v2-v3":     {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
+	"problem/v1-v2":      {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
+	"question/v1-v2":     {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
+	"version/v1-v2":      {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
+	"mankit/v3-v4":       {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
 	// A released mankit file form and its naywee next version, each kind in the set it was released in.
 	"mankit-file/v1-v2": {contracts.UpgradeMankitFile, contracts.MankitFileSchema, mankitSchema("v4")},
 	"apiversion/v1-v2":  {contracts.UpgradeForms, fixed("apiversion/v1/forms.schema.json"), fixed("apiversion/v2/forms.schema.json")},
@@ -214,6 +216,26 @@ func TestMankitFileKindsAreReadInTheirReleasedSet(t *testing.T) {
 	} {
 		if got := contracts.MankitFileSchema(kind); got != want {
 			t.Errorf("%s: %q, want %q", kind, got, want)
+		}
+	}
+}
+
+// ReasonOf gives each word its type and reason by the one mapping, a word it does not list as the type, and TakenFile refuses a machine path, as problem/v2 refuses one.
+func TestReasonOfAndTakenFileAreTheOneMapping(t *testing.T) {
+	for code, want := range map[string][2]string{
+		"unconfirmed":      {"refused", "unconfirmed"},
+		"design_gone":      {"not_found", "design_gone"},
+		"unsupported_form": {"refused", "unsupported_form"},
+		"old_form":         {"old", ""},
+		"conflict":         {"conflict", ""},
+	} {
+		if typ, reason := contracts.ReasonOf(code); typ != want[0] || reason != want[1] {
+			t.Errorf("%s: %s/%s, want %s/%s", code, typ, reason, want[0], want[1])
+		}
+	}
+	for file, taken := range map[string]bool{"block/a.yml": true, "/home/me/a.yml": false, "C:/a.yml": false, "../a.yml": false, "~/a.yml": false} {
+		if contracts.TakenFile(file) != taken {
+			t.Errorf("TakenFile(%q) = %v", file, !taken)
 		}
 	}
 }

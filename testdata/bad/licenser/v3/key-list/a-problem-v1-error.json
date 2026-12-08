@@ -1,0 +1,46 @@
+{
+  "apiVersion": "naywee/licenser/app/v3",
+  "kind": "KeyList",
+  "source": {
+    "name": "licenser",
+    "app": "licenser",
+    "version": "2.1.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "id": "test-2026",
+      "publicKey": "MXwMNVD+eoKdIoXea6uVQ7iVQhg00STa1fXCmVmXgx8=",
+      "signer": "keychain"
+    },
+    {
+      "id": "prod-2027",
+      "publicKey": "e5ExJAK5PGNs3U/LK6j4TxVGYe4TEtyLqHFAovz5K/8=",
+      "signer": "file"
+    }
+  ],
+  "errors": [
+    {
+      "apiVersion": "elderlygate/contracts/problem/v1",
+      "kind": "Problem",
+      "type": "refused",
+      "title": "the resource was not taken",
+      "detail": "another file already holds the request second",
+      "reason": "duplicate",
+      "at": [
+        {
+          "file": "request/second-copy.yml",
+          "document": 1,
+          "line": 3,
+          "path": "metadata.id"
+        },
+        {
+          "file": "request/second.yml",
+          "document": 1,
+          "line": 3,
+          "path": "metadata.id"
+        }
+      ]
+    }
+  ]
+}

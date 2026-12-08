@@ -1,0 +1,47 @@
+apiVersion: app/kanban/v1
+kind: Task
+metadata:
+  id: KBN-20261207-aa7c
+  title: Released contract forms kept for the v11 release
+  created_at: 2026-12-07T22:57:00.348Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: ['epic:ids', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: fix/released-forms/contracts-v11-batch
+  description: |
+    ## What
+
+    The architect's release-lacks list, contracts items 1, 2, 4, 5 and 6, so the
+    contract forms released before stay as released and the versions first released
+    with Designer 11 take their own address.
+
+    - [x] Every schema of designer/v2, mankit/v4, licenser/v3, apiversion/v2,
+      envelope/v3, problem/v2, question/v2 and version/v2 takes
+      `https://schemas.naywee.com/<product>/<version>/<file>` as its `$id`
+      (79 files); their refs into mankit/v3 name its released address.
+      Proof: commit 881f14e; `git grep nayweelabs/contracts/` finds no schema.
+    - [x] mankit/v3's 5 files not in v2.7.0 take mankit/v3's released address.
+      Proof: commit 881f14e.
+    - [x] mankit/v3 config-file and feature-list back to v2.7.0's text; the
+      config-file fact already lives in mankit/v3 app-config's description.
+      Proof: commit ac02344; `git diff v2.7.0 --` on both is empty.
+    - [x] designer/v1 agent-instructions-show back to v2.7.0's text; its relative
+      refs resolve through contracts.Loader (the released address base read from FS).
+      Proof: commit 820d5b9; `git diff v2.7.0 --` on it is empty.
+    - [x] apiversion/v2 names the app's own command (`nw-designer project migrate
+      <folder>`); kanban and work-records have none, so their rows leave upgrade out,
+      and UpgradeForms leaves hubman's command out. apiversion/v1 stays as released.
+      Proof: commit 81bce93.
+
+    ## Done when
+
+    - [x] `git diff v2.7.0 --stat -- mankit/v3 designer/v1 apiversion/v1` shows only
+      the 5 new mankit/v3 schemas and their samples.
+    - [x] `go vet ./... && go test ./... -count=1` passes.
+  lifecycle:
+    done_at: 2026-12-07T22:57:05.496Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

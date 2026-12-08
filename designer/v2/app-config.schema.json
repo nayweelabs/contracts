@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/app-config.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/app-config.schema.json",
   "title": "app config",
   "description": "Designer's config.yaml in the form naywee/designer/config/v1: mankit/v3 app-config, with Designer's own keys beside mankit's and nothing else, so a typo in a key is refused. mankit moves a bare config.yaml into it once, by itself.",
   "allOf": [
     {
-      "$ref": "../../mankit/v3/app-config.schema.json"
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json"
     }
   ],
   "properties": {
@@ -26,7 +26,7 @@
       "description": "mankit's keys (mankit/v3 app-config $defs.spec) and Designer's own: the projects added on this machine.",
       "allOf": [
         {
-          "$ref": "../../mankit/v3/app-config.schema.json#/$defs/spec"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec"
         }
       ],
       "properties": {

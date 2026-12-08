@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/contract-report.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/contract-report.schema.json",
   "title": "contract report",
   "description": "What check contract finds, from check contract -o json: where a block that holds state and the flows disagree on the fields it writes. A finding never fails the check, since either side may be the wrong one.",
   "allOf": [
@@ -47,7 +47,7 @@
                     "pattern": "^[a-z][a-z0-9_]*$"
                   },
                   "block": {
-                    "description": "The id of the block it is about, or the id a flow writes into that no block carries.",
+                    "description": "The id of the block it is about, or the id a flow writes into that no block carries, such as a deleted block's: a design/v3 file holds only ids, as project migrate takes out a reference that names nothing (project-migrate reference_unresolved).",
                     "$ref": "defs.schema.json#/$defs/resourceId"
                   },
                   "name": {

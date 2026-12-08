@@ -16,8 +16,7 @@
         "Task",
         "Bug"
       ],
-      "note": "The cards of a board",
-      "upgrade": "nw-hubman product migrate kanban <folder>"
+      "note": "The cards of a board"
     }
   ]
 }

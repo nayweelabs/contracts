@@ -12,7 +12,8 @@
     "commands": [
       {
         "name": "apply",
-        "cliOnly": false
+        "cliOnly": false,
+        "variable": "NW_EXAMPLE_CONFIG_COMMAND_APPLY_CLI_ONLY"
       }
     ]
   },

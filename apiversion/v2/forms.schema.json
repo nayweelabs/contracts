@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/apiversion/v2/forms.schema.json",
+  "$id": "https://schemas.naywee.com/apiversion/v2/forms.schema.json",
   "title": "apiVersion forms",
   "description": "Every apiVersion form: one row per current form, with the old forms it replaces and its kinds. A reader that meets an apiVersion finds its row here, and for an old form the current one and the command that upgrades it (ADR-S15, ADR-S16). Version 2 lets an old form stand without an upgrade command, for a form the app itself, or a contracts Upgrade step, moves (ADR-S16). apiversion/v2/forms.yaml is the one live table; apiversion/v1/forms.yaml is the table as released in contracts v2.7.0, kept and never updated (CT-RULE-1).",
   "type": "object",
@@ -71,9 +71,9 @@
             "minLength": 1
           },
           "upgrade": {
-            "description": "For a row with old forms that hubman upgrades: nw-hubman product migrate <app> <folder>, the command that upgrades files of an old form to this one, one level at a time, by running the app's own migrate (ADR-S16). Left out when the app reads an old form and rewrites it itself, or when the form is an answer a contracts Upgrade step moves, so no command is named that does nothing.",
+            "description": "For a row with old forms that a command upgrades: the app's own command, nw-<app> and its words, that upgrades files of an old form in <folder> to this one (ADR-S16), such as nw-designer project migrate <folder>. Left out when the app reads an old form and rewrites it itself, when the app has no such command, or when the form is an answer a contracts Upgrade step moves, so no command is named that does nothing.",
             "type": "string",
-            "pattern": "^nw-hubman product migrate [a-z][a-z0-9-]* <folder>$"
+            "pattern": "^nw-[a-z][a-z0-9-]*( [a-z][a-z0-9-]*)* migrate <folder>$"
           }
         },
         "allOf": [

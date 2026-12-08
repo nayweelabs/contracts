@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/server.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/server.schema.json",
   "title": "server",
   "description": "The record a detached serve writes for every app, so servers, servers stop and servers link find it (ADR-S04); each server on a thing leaves one (ADR-S12). Two app versions read it at once: apiVersion, kind and metadata never change; spec may grow (ADR-S15).",
   "type": "object",
