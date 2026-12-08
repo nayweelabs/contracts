@@ -1,0 +1,18 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261207-4dae
+  title: CT-RULE-1 lets a released version gain new files
+  created_at: 2026-12-07T22:48:32.088Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: in-progress
+  order: 0.5
+  tags: [feature, 'product:contracts', 'epic:ids']
+  work:
+    agent: claude-opus-5-5
+    branch: docs/ct-rule-1-new-files/released-version-files
+  description: "## What\n\nThe owner's answer to point 8 (release of Designer 11): a released contract version may gain a new schema for a new answer or file, and CT-RULE-1 says so in plain words. mankit/v3 gained new files in this release.\n\n## Done when\n\n- [x] CT-RULE-1 in constitution/tech-stack.md reads the text the owner approved on the pull request; \"changed\" dated the day of approval. Proof: this branch's diff.\n- [ ] The owner approves exactly that text on the pull request.\n\n"
+  lifecycle:
+    active_at: 2026-12-07T22:48:41.433Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
