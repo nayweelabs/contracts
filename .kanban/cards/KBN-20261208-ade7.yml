@@ -1,0 +1,34 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261208-ade7
+  title: control-room/v2 answers in contracts
+  created_at: 2026-12-08T20:02:52.622Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999701976776
+  summary: 'A1 of control-room v6: naywee/control-room/app/v2 and config/v1 in epic/control-room-v6'
+  tags: [feature, 'epic:same-shape-control-room', 'feature:control-room-designer-shape', 'product:contracts', 'product:control-room']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    #feature #epic:same-shape-control-room #feature:control-room-designer-shape #product:contracts #product:control-room
+
+    # control-room/v2 answers in contracts
+
+    ## Why
+    Step A1 of control-room's epic "control-room: same as Designer, then the clean middle" (control-room board KBN-20261117-ba64); owner, 8 Dec 2026: control-room copies Designer v11's concepts in one major, v6. Its answers get a contract version as Designer's have.
+
+    ## What
+    - `naywee/control-room/app/v2` on envelope/v3 and problem/v2: every `-o json` answer of control-room (work, outlaws, epics, epic, activity, usages, records, status, product, card, config, settings, servers), with the shapes they share in `defs.schema.json`.
+    - `naywee/control-room/config/v1`: config.yaml as a Resource, on mankit's wrapper as hubman's config.
+    - The upgrade step from control-room/v1 (CT-RULE-3); forms.yaml rows; samples with invented data only.
+    - Written in contracts' `epic/control-room-v6`.
+
+    ## Done when
+    - [ ] Merged into contracts' `epic/control-room-v6` with the owner's approval; `go test ./...` green.
+    - [ ] control-room A4 and A5 can be built against it without a contract change.
+
+    ## Open
+    none
