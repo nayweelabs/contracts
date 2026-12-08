@@ -1,0 +1,31 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Resource",
+  "source": {
+    "name": "lending",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "kind": "Link",
+    "id": "bb8c6cb38b619bac746dde6ca905c8b9",
+    "name": "cafe123",
+    "path": "link/bb8c6cb38b619bac746dde6ca905c8b9.yml",
+    "text": "apiVersion: naywee/designer/design/v3\nkind: Link\nmetadata:\n  id: bb8c6cb38b619bac746dde6ca905c8b9\n  name: cafe123\nspec:\n  from: 0e26162d7dca515e3238f80e7eea946f\n  to: 9bcccaab5ee86bc6d675cf9ca5e710a4\n  label: calls\n",
+    "document": {
+      "apiVersion": "naywee/designer/design/v3",
+      "kind": "Link",
+      "metadata": {
+        "id": "bb8c6cb38b619bac746dde6ca905c8b9",
+        "name": "cafe123"
+      },
+      "spec": {
+        "from": "0e26162d7dca515e3238f80e7eea946f",
+        "to": "9bcccaab5ee86bc6d675cf9ca5e710a4",
+        "label": "calls"
+      }
+    }
+  },
+  "errors": []
+}

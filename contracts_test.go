@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
+	"go.naywee.com/contracts/v2"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -56,6 +57,7 @@ func compiler(t *testing.T) *jsonschema.Compiler {
 	c := jsonschema.NewCompiler()
 	c.DefaultDraft(jsonschema.Draft2020)
 	c.AssertFormat()
+	c.UseLoader(contracts.Loader)
 	for _, dir := range versionDirs(t) {
 		schemas, _ := filepath.Glob(filepath.Join(dir, "*"+schemaSuffix))
 		for _, path := range schemas {
@@ -321,9 +323,16 @@ func TestBrokenSamplesAreRefused(t *testing.T) {
 	}
 }
 
+// apiversion/v2/forms.yaml is the live table; apiversion/v1/forms.yaml is kept frozen as released, and both meet their own schema.
 func TestApiVersionFormsListEveryFormOnce(t *testing.T) {
+	for _, v := range []string{"v1", "v2"} {
+		t.Run(v, func(t *testing.T) { formsListEveryFormOnce(t, v) })
+	}
+}
+
+func formsListEveryFormOnce(t *testing.T, v string) {
 	c := compiler(t)
-	schema, err := c.Compile(schemaID(t, "apiversion/v1/forms.schema.json"))
+	schema, err := c.Compile(schemaID(t, "apiversion/"+v+"/forms.schema.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -336,7 +345,7 @@ func TestApiVersionFormsListEveryFormOnce(t *testing.T) {
 			Upgrade string   `yaml:"upgrade"`
 		} `yaml:"forms"`
 	}
-	raw, err := os.ReadFile("apiversion/v1/forms.yaml")
+	raw, err := os.ReadFile("apiversion/" + v + "/forms.yaml")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -363,14 +372,19 @@ func TestApiVersionFormsListEveryFormOnce(t *testing.T) {
 			t.Errorf("form %s is listed twice", row.New)
 		}
 		current[row.New] = true
-		if slices.Contains(row.Kinds, "*") && row.New != "elderlygate/designer/design/v3" {
-			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to elderlygate/designer/design/v3", row.New)
+		// The frozen v1 table keeps the design form it was released with.
+		if v == "v2" && slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v3" {
+			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to naywee/designer/design/v3", row.New)
 		}
 		if len(row.Old) == 0 {
 			continue
 		}
-		if want := "hubman product migrate " + row.App + " <folder>"; row.Upgrade != want {
+		// The frozen v1 table names hubman's command as it was released; v2 names the row's app's own command, or leaves upgrade out.
+		if want := "hubman product migrate " + row.App + " <folder>"; v == "v1" && row.Upgrade != want {
 			t.Errorf("%s: upgrade is %q, want %q", row.New, row.Upgrade, want)
+		}
+		if want := "nw-" + row.App + " "; v == "v2" && row.Upgrade != "" && !strings.HasPrefix(row.Upgrade, want) {
+			t.Errorf("%s: upgrade is %q, not a command of %s", row.New, row.Upgrade, row.App)
 		}
 		for _, old := range row.Old {
 			if other, seen := oldIn[old]; seen {

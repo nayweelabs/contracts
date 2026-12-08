@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/changes.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/changes.schema.json",
   "title": "changes",
-  "description": "What a write answers when it has no answer of its own: every file it touched. delete, link, unlink, vocabulary, design create, move, delete, purpose and storage answer this, so one reader reads them all.",
+  "description": "What a write answers when it has no answer of its own: every file it touched, each with the id and name of the resource it holds, so one reader reads them all and a create says the id and name it gave. These writes answer it: resource create, edit, delete and move; link create, delete and sides unset; design create, edit, rename, move and delete; layout box set and unset, layout line set and layout view set; view set; vocabulary add, edit, move, remove and rename; flow step edit; config apply. A write with an answer of its own gives that instead: apply (Apply), focus set and unset (FocusSet, FocusClear), layout tidy, line tidy and arrange (TidyLayout, TidyLines, ArrangeLayout), project add, create, rename, move and remove (ProjectList), project migrate (ProjectMigrate), and mankit's for features, licenses, the queue, the store and the servers.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always Changes, the kind of this answer, so a reader knows which schema its data meets.",

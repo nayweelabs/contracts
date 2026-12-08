@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/config-list.schema.json",
+  "title": "config list",
+  "description": "What <app> config list answers with -o json: every key of the app's config.yaml, its value and whether it is set there or the default; <app> config set <key> <value> answers it too, with the one key it set. mankit's settings package makes it for every app. A key is named as config set takes it, so confirm.<type> names a type's style; the keys are the same whatever form the file itself is in.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always ConfigList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ConfigList"
+        },
+        "data": {
+          "description": "The app's config file and one row per key.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The app's config.yaml, absolute, so a person knows which file the values come from and a change goes to.",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^/"
+            },
+            "rows": {
+              "description": "One row per key, mankit's keys first, then the app's, in the order the app lists them; config set gives the one key it set.",
+              "type": "array",
+              "items": {
+                "description": "One key.",
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "description": "The key's name as config set takes it, dotted for a key inside a section, such as confirm.delete.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "description": "The value in use: the file's when set, else the default; a secret's is shown as <hidden>, never itself, and a block such as commands is shown in short.",
+                    "type": "string"
+                  },
+                  "set": {
+                    "description": "Whether the file sets the key; false means the value is the default, so a page shows which ones the user changed.",
+                    "type": "boolean"
+                  },
+                  "default": {
+                    "description": "The value the key takes when the file does not set it; empty when it has none.",
+                    "type": "string"
+                  },
+                  "values": {
+                    "description": "The values the key takes, when it takes a fixed few, so a page offers a choice; absent for free text.",
+                    "type": "array",
+                    "items": {
+                      "description": "One value the key takes.",
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "readOnly": {
+                    "description": "Whether config set leaves the key alone, as it is changed elsewhere, such as commands with <app> command edit; the row's help says where.",
+                    "type": "boolean"
+                  },
+                  "help": {
+                    "description": "What the key does, for people.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "value",
+                  "set",
+                  "default",
+                  "readOnly",
+                  "help"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "file",
+            "rows"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

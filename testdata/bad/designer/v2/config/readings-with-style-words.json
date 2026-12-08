@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "Config",
   "source": {
     "name": "default",
@@ -113,7 +113,7 @@
         "Block": {
           "class": "action",
           "glyph": "⬛",
-          "idPrefix": "CMP-",
+          "namePrefix": "BLK",
           "label": "Building block",
           "meaning": "a part of the system itself",
           "order": 6,
@@ -210,7 +210,7 @@
         "Contradiction": {
           "class": "document",
           "glyph": "🔴",
-          "idPrefix": "CTR-",
+          "namePrefix": "CTR",
           "label": "Contradiction",
           "meaning": "two parts of the design say different things",
           "order": 0,
@@ -382,12 +382,96 @@
       "default": "reference",
       "notSet": "reference (not set)"
     },
-    "apiVersion": "elderlygate/designer/design/v3",
+    "apiVersion": "naywee/designer/design/v3",
     "origins": {
       "Adr": "built-in",
       "Block": "built-in",
       "Contradiction": "built-in",
       "Design": "built-in"
+    },
+    "kinds": {
+      "Block": {
+        "label": "Block",
+        "namePrefix": "BLK",
+        "order": 0,
+        "finding": false,
+        "properties": [
+          {
+            "key": "place.group",
+            "path": [
+              "place",
+              "group"
+            ],
+            "label": "Group",
+            "type": "text",
+            "widget": "group",
+            "section": "where-it-sits",
+            "sectionLabel": "Where it sits"
+          },
+          {
+            "key": "place.role",
+            "path": [
+              "place",
+              "role"
+            ],
+            "label": "Role",
+            "type": "enum",
+            "widget": "combo",
+            "values": [
+              "actor",
+              "interface",
+              "adapter",
+              "handler"
+            ]
+          },
+          {
+            "key": "description",
+            "path": [
+              "description"
+            ],
+            "label": "Description",
+            "type": "markdown",
+            "widget": "markdown",
+            "empty": "nothing said yet"
+          }
+        ]
+      },
+      "Risk": {
+        "label": "Risk",
+        "namePrefix": "RSK",
+        "order": 5,
+        "finding": true,
+        "properties": [
+          {
+            "key": "state.severity",
+            "path": [
+              "state",
+              "severity"
+            ],
+            "label": "Severity",
+            "type": "enum",
+            "widget": "combo",
+            "values": [
+              "blocker",
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "required": true
+          },
+          {
+            "key": "tags",
+            "path": [
+              "tags"
+            ],
+            "label": "Tags",
+            "type": "list",
+            "widget": "multi-select",
+            "suggestFrom": "tags"
+          }
+        ]
+      }
     },
     "unavailable": {
       "code": {
@@ -426,7 +510,7 @@
         "then": {
           "styles": "quiet"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "later-is-planned",
@@ -457,14 +541,14 @@
         "then": {
           "styles": "ticked"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "kitchen-in-lagoon",
         "description": "The kitchen group stands out.",
         "given": {
           "kind": "Group",
-          "group": "GRP-KITCHEN"
+          "group": "43d4795cd52f4470b1c9358c4c136e5e"
         },
         "when": "*",
         "then": {
@@ -489,7 +573,7 @@
           },
           "for": "3s"
         },
-        "source": "built-in"
+        "source": "design"
       },
       {
         "id": "selected-stands-out",

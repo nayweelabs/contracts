@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v2/explain.schema.json",
+  "title": "explain",
+  "description": "How the definitions refer to each other around one name, from definition explain <name>: for each place the name is declared, the chain from the most basic definition to the most concrete, with the name marked, so a person sees what a field or a kind draws from.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
+        },
+        "kind": {
+          "description": "Always Explain, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Explain"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "One chain per place the name is declared, so a name with two meanings gets two.",
+          "type": "array",
+          "items": {
+            "description": "One chain.",
+            "type": "object",
+            "properties": {
+              "as": {
+                "description": "What the name is declared as here: a definitions section's entry or a resource.",
+                "enum": [
+                  "class",
+                  "property",
+                  "section",
+                  "presentation",
+                  "schema",
+                  "feature",
+                  "vocabulary",
+                  "resource"
+                ]
+              },
+              "steps": {
+                "description": "Every definition in the chain, from the most basic to the most concrete; following via from any step leads one hop closer to the marked one.",
+                "type": "array",
+                "items": {
+                  "description": "One definition.",
+                  "type": "object",
+                  "properties": {
+                    "namespace": {
+                      "description": "Where the name is declared: a definitions section, or resource for a resource's id.",
+                      "enum": [
+                        "class",
+                        "property",
+                        "section",
+                        "presentation",
+                        "schema",
+                        "feature",
+                        "vocabulary",
+                        "resource"
+                      ]
+                    },
+                    "name": {
+                      "description": "The definition's name, or a resource's id.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "file": {
+                      "description": "The file that declares it, relative to the design; absent for a built-in definition.",
+                      "type": "string"
+                    },
+                    "section": {
+                      "description": "The definitions section it sits in; absent for a resource.",
+                      "type": "string"
+                    },
+                    "source": {
+                      "description": "Where the definition in use came from: built-in, or design for the design's definitions.yml; absent for a resource.",
+                      "type": "string"
+                    },
+                    "selected": {
+                      "description": "Whether this is the name asked about, so a reader marks it.",
+                      "type": "boolean"
+                    },
+                    "via": {
+                      "description": "The field by which this definition reaches the next one towards the marked one; absent on the marked one.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "namespace",
+                    "name",
+                    "selected"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "as",
+              "steps"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

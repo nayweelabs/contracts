@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/project-migrate.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/project-migrate.schema.json",
   "title": "project migrate",
   "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always ProjectMigrate, the kind of this answer, so a reader knows which schema its data meets.",
@@ -34,7 +34,7 @@
           "description": "One entry per design of the project, in the order they were migrated, so a reader sees what each step did or would do in each design.",
           "type": "array",
           "items": {
-            "description": "One design: its id, and what each step of the migration (design files, links, layout, in that order) found or did in it.",
+            "description": "One design: its id, and what each step of the migration (links, layout, then design files, in that order, since the design files step reads what the other two leave) found or did in it.",
             "type": "object",
             "required": [
               "design",
@@ -49,7 +49,7 @@
                 "minLength": 1
               },
               "designFiles": {
-                "description": "The design files step: each resource file and definitions.yml brought from design/v2 to design/v3 (apiversion/v1/forms.yaml), each file rewritten whole where it stands, with its old style fields moved to styles, colours and rules; or why there was nothing to do.",
+                "description": "The design files step: each resource file, design.yml, definitions.yml and layout.yml brought from design/v2 to design/v3 (apiversion/v2/forms.yaml), each file rewritten whole where it stands, with its old style fields moved to styles, colours and rules; or why there was nothing to do.",
                 "type": "object",
                 "required": [
                   "moves"
@@ -61,23 +61,65 @@
                     "minLength": 1
                   },
                   "moves": {
-                    "description": "Each file the step rewrites, in the order it works through them.",
+                    "description": "Each file the step rewrites or drops, in the order it works through them.",
                     "type": "array",
                     "items": {
-                      "description": "One file the step rewrites.",
+                      "description": "One file the step rewrites, or drops when to is absent.",
                       "type": "object",
                       "required": [
-                        "from",
-                        "to"
+                        "from"
                       ],
                       "properties": {
                         "from": {
-                          "description": "The file in design/v2, by its path inside the design's folder.",
+                          "description": "The file in design/v2, by its path inside the design's folder: <kind>/<old id>.yml, or design.yml, definitions.yml or layout.yml.",
                           "type": "string",
                           "minLength": 1
                         },
                         "to": {
-                          "description": "The file in design/v3, by its path inside the design's folder; always the same path, as the step rewrites each file where it stands.",
+                          "description": "The file in design/v3, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml, definitions.yml and layout.yml stay where they are. Absent when the step drops the file: a Link whose from or to names nothing the design holds, as a design/v3 Link needs both ends and an end holds an id; said holds what makes it again (reference_unresolved), and id and name are absent, as the file has none in design/v3.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "id": {
+                          "description": "The resource's new id (ADR-ID-3); absent for design.yml, definitions.yml and layout.yml, which keep theirs.",
+                          "$ref": "defs.schema.json#/$defs/resourceId"
+                        },
+                        "name": {
+                          "description": "The resource's name in design/v3 (ADR-ID-3): its id in design/v2; a Link's next counter name, such as LNK-14; or, for a name two kinds shared, the name with the kind after it, such as checkout-request. Absent for design.yml, definitions.yml and layout.yml.",
+                          "$ref": "defs.schema.json#/$defs/resourceName"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "dependentRequired": {
+                        "id": [
+                          "name",
+                          "to"
+                        ],
+                        "name": [
+                          "id",
+                          "to"
+                        ]
+                      }
+                    }
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): name_shared, a name two kinds shared given to the first kind in kind order, the other taking its kind after it; layout_entry_dropped, a layout.yml entry naming nothing the design holds, left out; look_not_moved, an old style field, or the part of one, the step could not move, or that design/v2's page never drew in this design, left out; the line gives the reason; colour_named, a raw colour named and declared in definitions.yml's colors, and where the raw colour had transparency, the line also says its alpha was flattened onto the background, as a design/v3 colour has no transparency; color_by_role_moved, how design/v2 drew a block by its role (colorByRole, for the blocks whose role is among the hexagon's outside roles, and only with spec.board.canvas.boxes components), settled in definitions.yml: the key leaves design.yml where it was written, and not written it counted as on; the blocks v10.4.0 drew by role are drawn by the rule role-actor for actor and by the design's own rule role-outside for the other outside roles, which names those roles as they stood at the upgrade and does not follow the outside selector afterwards; where v10.4.0 did not draw actor by its role, role-actor is switched off (then: {}) in a design that has that role, and no rule is written for a role the design lacks, so a migrated design keeps the look v10.4.0 gave it; another kind's colorByRole, left out, as only a block has a role; glyph_moved, a kind's design/v2 glyph moved to the icon of a style icon-<kind> that definitions.yml declares, drawn by a rule of the same name given the kind; node_id_moved, a box's design/v2 id style (glyph or name) in design.yml's spec.board.ui.node moved to the box part icon, which that kind's parts then list or leave out; severity_bar_moved, a design/v2 design's own severity bar colours (design.yml's spec.board.severityBar) moved to design/v3 styles with an edge-color and rules on when.severity, one for each word in the design's severity list; settled_off_block, said once per design that has any settled finding attached to a block, with how many there are: in design/v3 the app rule settled-off-block takes a settled finding off its block, so it no longer shows or counts there, as it did in design/v2; the files change in nothing beyond that rule, which definitions.yml already carries; width_rounded, a design/v2 line width in pixels that design/v3's line-width cannot hold exactly, written as the nearest weight (lineWidth in defs.schema.json gives each weight's pixels; an exact middle rounds up to the thicker), and said with both values, once per width a design wrote, naming the file, as design/v3 has three line weights; label_text_too_long, a line word longer than a design/v3 style's text holds (lineText in defs.schema.json), so the line is drawn without its word, and the line says the word, the link and the file, so a person can shorten it; reference_unresolved, a reference naming nothing the design holds, taken out of its file, so every file meets the document def, and said here as written; a Link whose from or to names nothing is left out whole, its file dropped (a move without to) and its layout.yml entry with it, and said with its design/v2 id, from, to and label as written, so a person can make it again.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "description": "The same in words for people, as the text answer prints it.",
                           "type": "string",
                           "minLength": 1
                         }
@@ -101,6 +143,9 @@
                 "then": {
                   "properties": {
                     "moves": {
+                      "maxItems": 0
+                    },
+                    "said": {
                       "maxItems": 0
                     }
                   },
@@ -141,7 +186,7 @@
                           "minLength": 1
                         },
                         "to": {
-                          "description": "The file after the step, by its path inside the design's folder; the same path when the file is rewritten where it stands.",
+                          "description": "The file after the step, by its path inside the design's folder: link/<id>.yml for a Connection that becomes a Link, under the Link's new id (ADR-ID-2); the same path when the file is rewritten where it stands, as definitions.yml and design.yml are.",
                           "type": "string",
                           "minLength": 1
                         },
@@ -182,7 +227,7 @@
                 "additionalProperties": false
               },
               "layout": {
-                "description": "The layout step: layout.yml brought from layout/v1 to layout/v2 (apiversion/v1/forms.yaml), every box each view draws given a place, and every Group file's size taken out; or why there was nothing to do.",
+                "description": "The layout step: layout.yml brought from layout/v1 to layout/v2 (apiversion/v2/forms.yaml), every box each view draws given a place, and every Group file's size taken out; or why there was nothing to do.",
                 "type": "object",
                 "required": [
                   "groups"
@@ -199,7 +244,7 @@
                     "minimum": 0
                   },
                   "placed": {
-                    "description": "What the step gave a place, one entry per view that had a box without one; absent when every box already had one.",
+                    "description": "What the step gave a place, one entry per view that had a box without one; absent when every box already had one, and on --dry-run, which runs before the design files step gives the ids it names boxes by.",
                     "type": "array",
                     "items": {
                       "description": "The boxes of one view given a place, worked out once by the same rule a write uses.",
@@ -219,18 +264,16 @@
                           "description": "The boxes and groups placed in the view's rows, by id, in id order, so a person sees which got a place.",
                           "type": "array",
                           "items": {
-                            "description": "A resource id.",
-                            "type": "string",
-                            "minLength": 1
+                            "description": "A box's or group's id.",
+                            "$ref": "defs.schema.json#/$defs/resourceId"
                           }
                         },
                         "hexagon": {
                           "description": "The blocks placed on the view's hexagon, by id, in id order; always empty when the view draws no hexagon.",
                           "type": "array",
                           "items": {
-                            "description": "A resource id.",
-                            "type": "string",
-                            "minLength": 1
+                            "description": "A block's id.",
+                            "$ref": "defs.schema.json#/$defs/resourceId"
                           }
                         }
                       },

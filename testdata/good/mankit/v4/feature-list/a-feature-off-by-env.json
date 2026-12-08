@@ -1,0 +1,37 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "FeatureList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "id": "edit",
+      "title": "Change a design",
+      "covers": "creating and changing the app's files",
+      "tier": "free",
+      "on": true
+    },
+    {
+      "id": "export",
+      "title": "Export and import",
+      "covers": "export, import and PDF",
+      "on": false,
+      "by": "env",
+      "variable": "NW_EXAMPLE_FEATURE_EXPORT_OFF"
+    },
+    {
+      "id": "events",
+      "title": "Live events",
+      "covers": "the /api/events stream",
+      "tier": "enterprise",
+      "on": false,
+      "by": "env",
+      "variable": "NW_EXAMPLE_FEATURE_EVENTS_OFF"
+    }
+  ],
+  "errors": []
+}

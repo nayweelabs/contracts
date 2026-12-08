@@ -12,8 +12,8 @@
     {
       "apiVersion": "elderlygate/contracts/problem/v1",
       "kind": "Problem",
-      "type": "design_gone",
-      "detail": "the design default is gone"
+      "type": "queue_paused",
+      "detail": "the queue is paused"
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "apiVersion": "naywee/contracts/forms/v2",
+  "kind": "ApiVersionForms",
+  "forms": [
+    {
+      "new": "naywee/designer/layout/v2",
+      "old": [
+        "elderlygate/designer/layout/v1"
+      ],
+      "app": "designer",
+      "kinds": [
+        "Layout"
+      ],
+      "note": "A design's layout.yml, upgraded with the design's files",
+      "upgrade": "nw-designer project migrate <folder>"
+    },
+    {
+      "new": "naywee/mankit/server/v2",
+      "old": [
+        "elderlygate/mankit/server/v1"
+      ],
+      "app": "mankit",
+      "kinds": [
+        "Server"
+      ],
+      "note": "The record a detached serve writes; mankit reads a v1 record and writes v2"
+    }
+  ]
+}

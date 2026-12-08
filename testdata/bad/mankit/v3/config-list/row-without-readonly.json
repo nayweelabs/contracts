@@ -1,0 +1,60 @@
+{
+  "apiVersion": "elderlygate/example/app/v3",
+  "kind": "ConfigList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "/home/ada/.config/naywee/example/config.yaml",
+    "rows": [
+      {
+        "key": "theme",
+        "value": "nord",
+        "set": true,
+        "default": "default",
+        "values": [
+          "default",
+          "nord",
+          "gruvbox",
+          "solarized",
+          "high-contrast",
+          "mono"
+        ],
+        "help": "the colours (--theme wins)"
+      },
+      {
+        "key": "background",
+        "value": "auto",
+        "set": false,
+        "default": "auto",
+        "values": [
+          "auto",
+          "dark",
+          "light"
+        ],
+        "readOnly": false,
+        "help": "which variant of the theme"
+      },
+      {
+        "key": "commands",
+        "value": "2 commands",
+        "set": true,
+        "default": "",
+        "readOnly": true,
+        "help": "edit with `example command edit`"
+      },
+      {
+        "key": "token",
+        "value": "<hidden>",
+        "set": true,
+        "default": "",
+        "readOnly": false,
+        "help": "the sync token"
+      }
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v4/defs.schema.json",
+  "title": "shared shapes",
+  "description": "The shapes mankit gives every Go app on envelope/v3, written once and referenced with $ref; a shape not here is mankit/v1 defs' (CT-RULE-1). The document itself takes one of each, so its sample shows them.",
+  "type": "object",
+  "properties": {
+    "featureState": {
+      "$ref": "#/$defs/featureState"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "featureState": {
+      "description": "One feature an app can switch, and whether it is on on this machine: mankit/v1 defs' featureState, each field as it says, and the variable that switched it off when by is env.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/id"
+        },
+        "title": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/title"
+        },
+        "covers": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/covers"
+        },
+        "needs": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/needs"
+        },
+        "startsOff": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/startsOff"
+        },
+        "tier": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/tier"
+        },
+        "on": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/on"
+        },
+        "by": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/by"
+        },
+        "missing": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/missing"
+        },
+        "variable": {
+          "description": "The variable this machine switched the feature off with, NW_{PRODUCT}_FEATURE_{FEATURE}_OFF, as the app builds it from its command and the feature's id (ADR-E9): the app is its one home, so a page names it as given and never builds it. Given exactly when by is env.",
+          "type": "string",
+          "pattern": "^NW_[A-Z0-9_]+_FEATURE_[A-Z0-9_]+_OFF$"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "covers",
+        "on"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "featureState's own rules hold here too.",
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/allOf/0"
+        },
+        {
+          "$ref": "#/$defs/variableWithEnv"
+        }
+      ]
+    },
+    "variableWithEnv": {
+      "description": "A feature closed by env names its variable, and no other names one, so a page shows the variable exactly when the machine holds the feature off.",
+      "if": {
+        "required": [
+          "by"
+        ],
+        "properties": {
+          "by": {
+            "const": "env"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "variable"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "variable"
+          ]
+        }
+      }
+    }
+  }
+}

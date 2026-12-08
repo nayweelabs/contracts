@@ -1,0 +1,30 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "Resource",
+  "source": {
+    "name": "lending",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "kind": "Risk",
+    "id": "23eca7a4f0d83b988a54758af203b88d",
+    "name": "RSK-7",
+    "path": "risk/23eca7a4f0d83b988a54758af203b88d.yml",
+    "text": "apiVersion: naywee/designer/design/v3\nkind: Risk\nmetadata:\n  id: 23eca7a4f0d83b988a54758af203b88d\n  name: RSK-7\n  title: A door left ajar\nspec:\n  severity: high\n",
+    "document": {
+      "apiVersion": "naywee/designer/design/v3",
+      "kind": "Risk",
+      "metadata": {
+        "id": "23eca7a4f0d83b988a54758af203b88d",
+        "name": "RSK-7",
+        "title": "A door left ajar"
+      },
+      "spec": {
+        "severity": "high"
+      }
+    }
+  },
+  "errors": []
+}

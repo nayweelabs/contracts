@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/config.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/config.schema.json",
   "title": "config",
   "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always Config, the kind of this answer, so a reader knows which schema its data meets.",
@@ -240,7 +240,7 @@
                         "pattern": "^[^A-Z]+$"
                       },
                       "settled": {
-                        "description": "True when the vocabulary marks it settled: a thing with this status needs no more work, so it closes a finding and cannot be in the focus.",
+                        "description": "True when the vocabulary marks it settled: a thing with this status needs no more work, so it cannot be in the focus. Whether it shows on its blocks is the rules' onBlock, not this.",
                         "type": "boolean"
                       },
                       "note": {
@@ -392,8 +392,32 @@
                 "additionalProperties": false
               }
             },
+            "kindStyles": {
+              "description": "How a box of each kind readings.components names draws when nothing else is said of it: the style model resolved onto a box with only its kind, in no view, with no role, status or own styles (defs boxStyle), so a swatch for a kind with no box behind it, such as a legend's or a finding count's, draws as e-designer draws and the page decides no colour.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A kind, as readings.components names it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/boxStyle"
+              }
+            },
+            "labelStyles": {
+              "description": "How a line with each link label readings.linkLabels names draws when nothing else is said of it: the style model resolved onto a line with only that label, in no view, with no own styles (defs lineStyle), so a swatch for a label with no line behind it, such as a line type picker's, draws as e-designer draws and the page decides no colour.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A link label, as readings.linkLabels names it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/lineStyle"
+              }
+            },
             "rules": {
-              "description": "Every rule in use after both layers, in the order they are read, each whole after any later rule with its id replaced parts of it, and where its last part came from. A rule switched off (then: {}) is listed, so a reader can show why it draws nothing.",
+              "description": "Every rule in use, in the order they are read, each whole after any later rule with its id replaced parts of it, and where its last part came from. A rule switched off (then: {}) is listed, so a reader can show why it draws nothing.",
               "type": "array",
               "items": {
                 "description": "One rule in use.",
@@ -424,9 +448,8 @@
                     "$ref": "defs.schema.json#/$defs/ruleThen"
                   },
                   "source": {
-                    "description": "Where the one in use came from: built-in (e-designer's own) or design (the design's definitions.yml); a design's entry with a built-in name is design.",
+                    "description": "Where the one in use came from: always design (the design's definitions.yml, where the app's rules sit like the design's own), since the built-in layer holds no rule (ADR-STYLE-1); kept so a rule says its source as a style and a colour do.",
                     "enum": [
-                      "built-in",
                       "design"
                     ]
                   }
@@ -523,6 +546,13 @@
                 ]
               }
             },
+            "kinds": {
+              "description": "Every kind the design declares, by kind, resolved (defs kindResolved).",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/kindResolved"
+              }
+            },
             "unavailable": {
               "description": "Every feature the design cannot offer, because it does not declare a kind the feature requires, and how to show it; a feature not listed is on offer. e-designer judges it, so a reader only draws the answer.",
               "type": "object",
@@ -571,6 +601,8 @@
             "definitions",
             "styles",
             "colors",
+            "kindStyles",
+            "labelStyles",
             "rules",
             "problems",
             "moved",
@@ -578,7 +610,8 @@
             "purposes",
             "apiVersion",
             "origins",
-            "unavailable"
+            "unavailable",
+            "kinds"
           ],
           "additionalProperties": false
         }

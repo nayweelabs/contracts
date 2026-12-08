@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/apiversion/v2/forms.schema.json",
+  "title": "apiVersion forms",
+  "description": "Every apiVersion form: one row per current form, with the old forms it replaces and its kinds. A reader that meets an apiVersion finds its row here, and for an old form the current one and the command that upgrades it (ADR-S15, ADR-S16). Version 2 lets an old form stand without an upgrade command, for a form the app itself, or a contracts Upgrade step, moves (ADR-S16). apiversion/v2/forms.yaml is the one live table; apiversion/v1/forms.yaml is the table as released in contracts v2.7.0, kept and never updated (CT-RULE-1).",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "forms"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the table is in, as <org>/<app>/<family>/v<n>. The table carries a version like everything written down (ADR-S15).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+    },
+    "kind": {
+      "description": "Always ApiVersionForms, the kind of this table.",
+      "const": "ApiVersionForms"
+    },
+    "forms": {
+      "description": "The rows, one per current form. Each form and each old form is listed once, so a lookup finds exactly one row.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "description": "One current form: the app that owns it, its kinds, and the old forms it replaces.",
+        "type": "object",
+        "required": [
+          "new",
+          "app",
+          "kinds",
+          "note"
+        ],
+        "properties": {
+          "new": {
+            "description": "The form an app writes now, as <org>/<app>/<family>/v<n>: the family names what holds the files, usually the folder or collection they live in (design, board, queue, log); the kind names one item in it. An app's answers keep the family app.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+          },
+          "old": {
+            "description": "The old forms this one replaces: three parts as written before the org form, like core/design/v2, or an earlier version of the org form, like elderlygate/designer/design/v2. A reader that meets an old form finds the row whose old list holds it.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "description": "One old form, three parts as written before the org form, or four parts as <org>/<app>/<family>/v<n>.",
+              "type": "string",
+              "pattern": "^([a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+            }
+          },
+          "app": {
+            "description": "The product ID of the app that owns the shape, the app whose upgrade command moves files to this form.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "kinds": {
+            "description": "The kinds written with this form, so a reader knows what to expect under it. \"*\" stands for every kind the design's Definitions declare, so a design's kinds are open. An app's answer row lists that app's own answer kinds; mankit's shared answers (Link, ServerList, StoppedList, QueueList, Server) come with every app's answer apiVersion and are not repeated per app.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "description": "One kind written with this form, or \"*\" for every kind the design declares.",
+              "type": "string",
+              "pattern": "^([A-Z][A-Za-z0-9]*|\\*)$"
+            }
+          },
+          "note": {
+            "description": "What the form holds and who reads it, in plain words for people.",
+            "type": "string",
+            "minLength": 1
+          },
+          "upgrade": {
+            "description": "For a row with old forms that a command upgrades: the app's own command, nw-<app> and its words, that upgrades files of an old form in <folder> to this one (ADR-S16), such as nw-designer project migrate <folder>. Left out when the app reads an old form and rewrites it itself, when the app has no such command, or when the form is an answer a contracts Upgrade step moves, so no command is named that does nothing.",
+            "type": "string",
+            "pattern": "^nw-[a-z][a-z0-9-]*( [a-z][a-z0-9-]*)* migrate <folder>$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "not": {
+                "required": [
+                  "old"
+                ]
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "upgrade"
+                ]
+              }
+            }
+          }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

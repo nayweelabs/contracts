@@ -1,0 +1,235 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "DesignContents",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.3.0",
+    "contract": "v2"
+  },
+  "data": {
+    "kinds": {
+      "Block": [
+        {
+          "kind": "Block",
+          "id": "81f66f907c1842e2885e39818b2c91f8",
+          "path": "block/81f66f907c1842e2885e39818b2c91f8.yml",
+          "changedAt": 1794556277962,
+          "document": {
+            "apiVersion": "naywee/designer/design/v3",
+            "kind": "Block",
+            "metadata": {
+              "id": "81f66f907c1842e2885e39818b2c91f8",
+              "name": "CMP-INTERIOR-COMMENT",
+              "title": "A comment in the middle of the document"
+            },
+            "spec": {
+              "place": {
+                "group": "92935535ab65450eca537189d86e8979",
+                "role": "handler"
+              },
+              "state": {
+                "status": "open"
+              }
+            }
+          }
+        },
+        {
+          "kind": "Block",
+          "id": "f66a32b5234c46eb408ce45e62ab6d43",
+          "path": "block/f66a32b5234c46eb408ce45e62ab6d43.yml",
+          "changedAt": 1794556277962,
+          "document": {
+            "apiVersion": "naywee/designer/design/v3",
+            "kind": "Block",
+            "metadata": {
+              "id": "f66a32b5234c46eb408ce45e62ab6d43",
+              "name": "CMP-KIOSK",
+              "title": "The kiosk",
+              "tags": [
+                "edge",
+                "touched-by-a-person"
+              ]
+            },
+            "spec": {
+              "place": {
+                "group": "fb69409b91401fe946337d62e762ce91",
+                "role": "adapter"
+              },
+              "state": {
+                "status": "decided"
+              },
+              "code": {
+                "service": "locker.kiosk",
+                "implements": "kiosk/main.go"
+              },
+              "source": {
+                "where": [
+                  "test/fixtures/design/README.md#the-edge"
+                ]
+              },
+              "description": "The only block a person touches. It knows a door number and a parcel\nbarcode, and nothing else — no addresses, no names, no ledger.\n\n🟢 That narrowness is the point: the kiosk is the block most likely to\nbe replaced, and the one with least to carry over when it is.\n"
+            }
+          }
+        }
+      ],
+      "Design": [
+        {
+          "kind": "Design",
+          "id": "default",
+          "path": "design.yml",
+          "changedAt": 1794556277984,
+          "document": {
+            "apiVersion": "naywee/designer/design/v3",
+            "kind": "Design",
+            "metadata": {
+              "id": "default",
+              "title": "A parcel locker"
+            },
+            "spec": {
+              "description": "**A worked example, small enough to read in one sitting.**\n\nThree blocks, one flow, one saved request and one suite — a person\ndrops a parcel into a locker and the ledger learns about it.\n\nNothing here is a real system. What is real is the *shape*: every file in\nthis design is byte-for-byte what the emitter renders, which is what makes\nthe directory usable as a fixture as well as an example.\n",
+              "board": {
+                "views": {
+                  "structure": {
+                    "title": "Parts",
+                    "question": "What calls what?",
+                    "draws": [
+                      "Block",
+                      "Group"
+                    ]
+                  },
+                  "runtime": {
+                    "title": "Flows",
+                    "draws": "Flow"
+                  },
+                  "sketch": {
+                    "title": "Sketch",
+                    "draws": {
+                      "kinds": "Block"
+                    }
+                  },
+                  "broken": "just words"
+                }
+              },
+              "implementation": {
+                "root": "."
+              },
+              "focus": {
+                "items": [
+                  "92935535ab65450eca537189d86e8979",
+                  "f66a32b5234c46eb408ce45e62ab6d43"
+                ],
+                "note": "the edge first"
+              }
+            }
+          }
+        }
+      ],
+      "Layout": [
+        {
+          "kind": "Layout",
+          "id": "",
+          "path": "layout.yml",
+          "changedAt": 1794556277957,
+          "document": {
+            "version": 3,
+            "views": {
+              "structure": {
+                "boxes": {
+                  "ccd0c1a9a1fd118b6b43a1359a5a9f20": {
+                    "x": -31,
+                    "y": 408
+                  },
+                  "81f66f907c1842e2885e39818b2c91f8": {
+                    "x": 840,
+                    "y": -33
+                  },
+                  "f66a32b5234c46eb408ce45e62ab6d43": {
+                    "x": 0,
+                    "y": -120
+                  },
+                  "43da773104009297164d6c799af8c731": {
+                    "x": 1260,
+                    "y": -120
+                  },
+                  "44c9b2e1a64cccba976ea3dbdcece900": {
+                    "x": 840,
+                    "y": -120
+                  },
+                  "a5cb2ee88ef577404d8d66e8ebb4f3c4": {
+                    "x": 291,
+                    "y": 408
+                  },
+                  "92935535ab65450eca537189d86e8979": {
+                    "x": 420,
+                    "y": -238
+                  },
+                  "fb69409b91401fe946337d62e762ce91": {
+                    "x": -31,
+                    "y": -238
+                  },
+                  "e695cc7ff8075666b54cce5ef96214ba": {
+                    "x": 613,
+                    "y": 408
+                  },
+                  "829463fce962c748facdaf5bd699881b": {
+                    "x": 935,
+                    "y": 408
+                  },
+                  "c3487aed56b667157239816f21379180": {
+                    "x": 1257,
+                    "y": 408
+                  },
+                  "dab3c0f564a50388819b241f19fd52de": {
+                    "x": 1579,
+                    "y": 408
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "broken": [],
+    "board": {
+      "section": {
+        "views": {
+          "structure": {
+            "title": "Parts",
+            "question": "What calls what?",
+            "draws": [
+              "Block",
+              "Group"
+            ]
+          },
+          "runtime": {
+            "title": "Flows",
+            "draws": "Flow"
+          }
+        }
+      },
+      "problems": [
+        {
+          "at": "spec.board.views.sketch.draws",
+          "says": "must be a kind or a list of kinds, so this view is dropped"
+        },
+        {
+          "at": "spec.board.views.broken",
+          "says": "must be a map with title, question and draws"
+        }
+      ]
+    },
+    "focus": {
+      "items": [],
+      "problems": []
+    },
+    "purpose": {
+      "purpose": "reference",
+      "set": false,
+      "label": "reference (not set)"
+    },
+    "storage": "distributed"
+  },
+  "errors": []
+}

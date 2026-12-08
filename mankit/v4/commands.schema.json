@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v4/commands.schema.json",
+  "title": "commands",
+  "description": "The Commands answer on envelope/v3: what GET /api/commands answers, every command this server serves over HTTP, and which of them the machine made CLI only with NW_{PRODUCT}_COMMAND_{COMMAND}_CLI_ONLY=true (ADR-S04). Its kind is mankit/v3's; its data is its own, since mankit/v3's names the released variable, without COMMAND_. A page reads it once to know which actions it can run and to show a CLI-only one as such before it is clicked, instead of learning it from a refusal. mankit serve makes it for every app from the commands its routes name and the variables it read when it started, so it changes only when the server restarts. A request to a CLI-only command is refused with reason cli_only.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/commands.schema.json#/allOf/1/properties/kind"
+        },
+        "data": {
+          "description": "The commands of this server over HTTP, so a page knows what it can run here, marks a CLI-only action as such, does not offer to run it, and says how to run it in a terminal (ADR-S04). The variables are not in config.yaml, so the page shows them and never switches them off.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "command",
+            "commands"
+          ],
+          "properties": {
+            "command": {
+              "description": "The app's CLI command, such as nw-example, which runs each of commands in a terminal: a page says run `<command> <name>` without knowing the app's command itself, so the server stays its one home.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "commands": {
+              "description": "Every command this server serves over HTTP, as each of its routes names it, sorted by name and each once, so a page finds an action by the command it runs; a route that names no command is not here. Empty when no route names one.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "description": "One command this server serves over HTTP, and whether this machine made it CLI only.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "cliOnly",
+                  "variable"
+                ],
+                "properties": {
+                  "name": {
+                    "description": "The thing-first command, in small letters with one space between words, such as config apply: the words the CLI takes, and the words its CLI-only variable is built from.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*( [a-z][a-z0-9-]*)*$"
+                  },
+                  "cliOnly": {
+                    "description": "True when this machine set the command's NW_{PRODUCT}_COMMAND_{COMMAND}_CLI_ONLY=true before the server started: its HTTP route then refuses with reason cli_only and the CLI still runs it, so a page shows it as CLI only and does not offer to run it. False otherwise.",
+                    "type": "boolean"
+                  },
+                  "variable": {
+                    "description": "The variable that makes the command CLI only on this machine, NW_{PRODUCT}_COMMAND_{COMMAND}_CLI_ONLY, as the server builds it from the app's command and name (ADR-S04): the server is its one home, so a page names it as given and never builds it. Given whether or not cliOnly is true, so a page can say how to make it CLI only too.",
+                    "type": "string",
+                    "pattern": "^NW_[A-Z0-9_]+_COMMAND_[A-Z0-9_]+_CLI_ONLY$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

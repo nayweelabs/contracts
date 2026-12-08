@@ -60,7 +60,7 @@
           "type": "boolean"
         },
         "by": {
-          "description": "What closed it; absent while it is on. An open word, so a later closer (public mode) needs no new contract, and a reader shows the words for any other. Known words: switch: the owner switched it off; default: it starts off and nobody switched it on; license: an enterprise feature that no valid license names, while no trial runs (ADR-L2, L9).",
+          "description": "What closed it; absent while it is on. An open word, so a later closer (public mode) needs no new contract, and a reader shows the words for any other. Known words: switch: the owner switched it off; default: it starts off and nobody switched it on; license: an enterprise feature that no valid license names, while no trial runs (ADR-L2, L9); env: this machine switched it off with NW_{PRODUCT}_FEATURE_{FEATURE}_OFF=true, read when the server started, so neither the owner's switch nor a license opens it until the variable is unset and the server restarted (ADR-E9, G-STACK-19).",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },

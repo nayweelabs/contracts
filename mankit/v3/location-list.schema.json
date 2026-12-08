@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/location-list.schema.json",
+  "title": "location list",
+  "description": "What <app> location list answers with -o json, and GET /api/locations on the app's server: where the app keeps things on this machine, its config file and data folder first, then the places only the app has, so a person or a script finds them without knowing the folder rules (ADR-L5's -dev folders among them). mankit's prefs package makes it for every app.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always LocationList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "LocationList"
+        },
+        "data": {
+          "description": "One row per place, the app's config and data first, then the app's own places.",
+          "type": "array",
+          "items": {
+            "description": "One place.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "description": "Names the place for a program, which never reads the label: an open word, as each app may add places of its own. Known words: config (the app's config.yaml), data (the app's data folder).",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "label": {
+                "description": "The place for people, as the table shows it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "description": "Where it is on this machine, absolute, so it opens from anywhere; for a secret such as a token, its path only, never its value.",
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^/"
+              },
+              "note": {
+                "description": "What the place holds, for people; absent when the label says enough.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

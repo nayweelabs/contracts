@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v2/focus.schema.json",
+  "title": "focus",
+  "description": "What the design focuses on now, from focus show: the blocks and groups marked with a star, most important first, the same reading design show gives, so a reader asks for the focus alone.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
+        },
+        "kind": {
+          "description": "Always Focus, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Focus"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The focus as design.yml says it (defs.schema.json focus).",
+          "$ref": "defs.schema.json#/$defs/focus"
+        }
+      }
+    }
+  ]
+}

@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/template.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/template.schema.json",
   "title": "template",
   "description": "A kind's whole shape as a document to fill in, from template -o json and the board's GET …/designs/{design}/template, so a reader can start a new resource of that kind from it. A kind the design does not declare is refused with not_found, naming the kinds it does.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always Template, the kind of this answer, so a reader knows which schema its data meets.",
@@ -35,7 +35,7 @@
           "type": "object",
           "properties": {
             "text": {
-              "description": "One YAML document in the design form (design/v3): a resource of that kind to fill in, under the id asked for, each key with a comment hinting what it takes.",
+              "description": "One YAML document in the design form (naywee/designer/design/v3): a resource of that kind to fill in, under the name asked for and with no id, as create gives a resource its id (ADR-ID-1), each key with a comment hinting what it takes.",
               "type": "string",
               "minLength": 1
             }

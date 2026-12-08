@@ -1,8 +1,10 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "data": {
-    "apiVersion": "elderlygate/designer/design/v3",
+    "apiVersion": "naywee/designer/design/v3",
     "colors": {},
+    "kindStyles": {},
+    "labelStyles": {},
     "definitions": {
       "classes": {
         "action": {
@@ -403,7 +405,8 @@
       "components": {
         "state": "invisible"
       }
-    }
+    },
+    "kinds": {}
   },
   "errors": [],
   "kind": "Config",

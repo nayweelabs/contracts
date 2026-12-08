@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/board.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/board.schema.json",
   "title": "board",
   "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7).",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always Board, the kind of this answer, so a reader knows which schema its data meets.",
@@ -37,6 +37,32 @@
             "contents": {
               "description": "The design as read, the same data describe design answers, so the board answer holds the documents once.",
               "$ref": "design-contents.schema.json#/allOf/1/properties/data"
+            },
+            "resolved": {
+              "description": "design.yml's spec.board resolved, every default filled (defs boardResolved).",
+              "$ref": "defs.schema.json#/$defs/boardResolved"
+            },
+            "components": {
+              "description": "Every component of the design as read, by id (defs component); when two files claim one id, config readings.components says which wins, and the other is a refused file.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A component's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/component"
+              }
+            },
+            "groups": {
+              "description": "Every Group of the design as read, by id (defs group), so the page and the layout engine read no Group document.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/group"
+              },
+              "propertyNames": {
+                "description": "A group's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              }
             },
             "layoutSha256": {
               "description": "The sha256 of layout.yml's bytes on disk, in lower-case hex, or of no bytes when the design has no layout.yml, the sum --replaces takes, so a layout write names the file it changes and one changed since is refused. Absent only when layout.yml is in contents.broken, version 1 or unreadable, and then no layout write is allowed.",
@@ -68,6 +94,10 @@
                 "type": "object",
                 "additionalProperties": {
                   "$ref": "defs.schema.json#/$defs/elementStyle"
+                },
+                "propertyNames": {
+                  "description": "A block's, group's or Link's id.",
+                  "$ref": "defs.schema.json#/$defs/resourceId"
                 }
               }
             },
@@ -95,11 +125,26 @@
                     "type": "array",
                     "uniqueItems": true,
                     "items": {
-                      "description": "A block id.",
-                      "type": "string",
-                      "minLength": 1
+                      "description": "A block's id.",
+                      "$ref": "defs.schema.json#/$defs/resourceId"
                     }
+                  },
+                  "propertyNames": {
+                    "description": "A group's id.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
                   }
+                },
+                "propertyNames": {
+                  "description": "A walked flow's id, or '' for no flow walked.",
+                  "anyOf": [
+                    {
+                      "description": "No flow walked.",
+                      "const": ""
+                    },
+                    {
+                      "$ref": "defs.schema.json#/$defs/resourceId"
+                    }
+                  ]
                 }
               }
             },
@@ -115,7 +160,7 @@
               "type": "object",
               "propertyNames": {
                 "description": "An id a flow names.",
-                "minLength": 1
+                "$ref": "defs.schema.json#/$defs/resourceId"
               },
               "additionalProperties": {
                 "description": "One id's part.",
@@ -140,14 +185,14 @@
               "type": "object",
               "propertyNames": {
                 "description": "A flow's id.",
-                "minLength": 1
+                "$ref": "defs.schema.json#/$defs/resourceId"
               },
               "additionalProperties": {
                 "description": "One flow's journey, by the ids it names.",
                 "type": "object",
                 "propertyNames": {
                   "description": "An id the flow names.",
-                  "minLength": 1
+                  "$ref": "defs.schema.json#/$defs/resourceId"
                 },
                 "additionalProperties": {
                   "description": "Where the id first comes: the place of the first step standing on it, from 0; an id a step only sends to comes half a step after the step whose emitted object first lands on it, the first leg of the send. A step with no at places nothing.",
@@ -161,7 +206,7 @@
               "type": "object",
               "propertyNames": {
                 "description": "A flow's id.",
-                "minLength": 1
+                "$ref": "defs.schema.json#/$defs/resourceId"
               },
               "additionalProperties": {
                 "description": "One flow's legs, in step order: one for each step whose step before it and itself both stand on a block (at); a step either of the two leaves without at has no leg.",
@@ -190,13 +235,21 @@
               "type": "object",
               "additionalProperties": {
                 "$ref": "defs.schema.json#/$defs/binding"
+              },
+              "propertyNames": {
+                "description": "A request's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
               }
             },
             "findings": {
-              "description": "What is attached to each block, by block id, judged in Go by the same settled statuses focus uses; a block with nothing attached is left out.",
+              "description": "What is attached to each block and shown on it, by block id, as the rules' onBlock decides in Go; a block with nothing shown is left out.",
               "type": "object",
               "additionalProperties": {
                 "$ref": "defs.schema.json#/$defs/blockFindings"
+              },
+              "propertyNames": {
+                "description": "A block's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
               }
             },
             "refused": {
@@ -216,6 +269,9 @@
           },
           "required": [
             "contents",
+            "resolved",
+            "components",
+            "groups",
             "openView",
             "layoutPages",
             "styles",

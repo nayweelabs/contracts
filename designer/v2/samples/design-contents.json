@@ -1,5 +1,5 @@
 {
-  "apiVersion": "elderlygate/designer/app/v2",
+  "apiVersion": "naywee/designer/app/v2",
   "kind": "DesignContents",
   "source": {
     "name": "default",
@@ -12,19 +12,20 @@
       "Block": [
         {
           "kind": "Block",
-          "id": "CMP-INTERIOR-COMMENT",
-          "path": "block/CMP-INTERIOR-COMMENT.yml",
+          "id": "81f66f907c1842e2885e39818b2c91f8",
+          "path": "block/81f66f907c1842e2885e39818b2c91f8.yml",
           "changedAt": 1794556277962,
           "document": {
-            "apiVersion": "elderlygate/designer/design/v3",
+            "apiVersion": "naywee/designer/design/v3",
             "kind": "Block",
             "metadata": {
-              "id": "CMP-INTERIOR-COMMENT",
+              "id": "81f66f907c1842e2885e39818b2c91f8",
+              "name": "CMP-INTERIOR-COMMENT",
               "title": "A comment in the middle of the document"
             },
             "spec": {
               "place": {
-                "group": "GRP-CORE",
+                "group": "92935535ab65450eca537189d86e8979",
                 "role": "handler"
               },
               "state": {
@@ -35,14 +36,15 @@
         },
         {
           "kind": "Block",
-          "id": "CMP-KIOSK",
-          "path": "block/CMP-KIOSK.yml",
+          "id": "f66a32b5234c46eb408ce45e62ab6d43",
+          "path": "block/f66a32b5234c46eb408ce45e62ab6d43.yml",
           "changedAt": 1794556277962,
           "document": {
-            "apiVersion": "elderlygate/designer/design/v3",
+            "apiVersion": "naywee/designer/design/v3",
             "kind": "Block",
             "metadata": {
-              "id": "CMP-KIOSK",
+              "id": "f66a32b5234c46eb408ce45e62ab6d43",
+              "name": "CMP-KIOSK",
               "title": "The kiosk",
               "tags": [
                 "edge",
@@ -51,7 +53,7 @@
             },
             "spec": {
               "place": {
-                "group": "GRP-EDGE",
+                "group": "fb69409b91401fe946337d62e762ce91",
                 "role": "adapter"
               },
               "state": {
@@ -78,7 +80,7 @@
           "path": "design.yml",
           "changedAt": 1794556277984,
           "document": {
-            "apiVersion": "elderlygate/designer/design/v3",
+            "apiVersion": "naywee/designer/design/v3",
             "kind": "Design",
             "metadata": {
               "id": "default",
@@ -127,51 +129,51 @@
             "views": {
               "structure": {
                 "boxes": {
-                  "ADR-001": {
+                  "ccd0c1a9a1fd118b6b43a1359a5a9f20": {
                     "x": -31,
                     "y": 408
                   },
-                  "CMP-INTERIOR-COMMENT": {
+                  "81f66f907c1842e2885e39818b2c91f8": {
                     "x": 840,
                     "y": -33
                   },
-                  "CMP-KIOSK": {
+                  "f66a32b5234c46eb408ce45e62ab6d43": {
                     "x": 0,
                     "y": -120
                   },
-                  "CMP-LEDGER": {
+                  "43da773104009297164d6c799af8c731": {
                     "x": 1260,
                     "y": -120
                   },
-                  "CMP-LOCKS": {
+                  "44c9b2e1a64cccba976ea3dbdcece900": {
                     "x": 840,
                     "y": -120
                   },
-                  "CTR-001": {
+                  "a5cb2ee88ef577404d8d66e8ebb4f3c4": {
                     "x": 291,
                     "y": 408
                   },
-                  "GRP-CORE": {
+                  "92935535ab65450eca537189d86e8979": {
                     "x": 420,
                     "y": -238
                   },
-                  "GRP-EDGE": {
+                  "fb69409b91401fe946337d62e762ce91": {
                     "x": -31,
                     "y": -238
                   },
-                  "OPN-001": {
+                  "e695cc7ff8075666b54cce5ef96214ba": {
                     "x": 613,
                     "y": 408
                   },
-                  "QST-001": {
+                  "829463fce962c748facdaf5bd699881b": {
                     "x": 935,
                     "y": 408
                   },
-                  "RSK-001": {
+                  "c3487aed56b667157239816f21379180": {
                     "x": 1257,
                     "y": 408
                   },
-                  "SUG-001": {
+                  "dab3c0f564a50388819b241f19fd52de": {
                     "x": 1579,
                     "y": 408
                   }

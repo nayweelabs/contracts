@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v2/format-check.schema.json",
+  "title": "format check",
+  "description": "How many design files are in each apiVersion form, from format check, so a person or a script knows whether project migrate has anything to upgrade (ADR-S16). format check only answers; it changes no file, and exits non-zero when a form is old (run project migrate) or unknown.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
+        },
+        "kind": {
+          "description": "Always FormatCheck, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "FormatCheck"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The folder counted and its forms.",
+          "type": "object",
+          "properties": {
+            "folder": {
+              "description": "The root folder of designs whose files were counted.",
+              "type": "string"
+            },
+            "forms": {
+              "description": "One entry per apiVersion form found, so a reader sees what is current and what is not.",
+              "type": "array",
+              "items": {
+                "description": "One form and its documents.",
+                "type": "object",
+                "properties": {
+                  "form": {
+                    "description": "The apiVersion form, as the files write it.",
+                    "type": "string"
+                  },
+                  "state": {
+                    "description": "current: this version's own form; old: the form before it, which project migrate upgrades (apiversion/v2/forms.yaml); unknown: a form this version does not read; newer: a form of a later version, never written over.",
+                    "enum": [
+                      "current",
+                      "old",
+                      "unknown",
+                      "newer"
+                    ]
+                  },
+                  "documents": {
+                    "description": "How many documents are in the form.",
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "form",
+                  "state",
+                  "documents"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "folder",
+            "forms"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/roundtrip-report.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/roundtrip-report.schema.json",
   "title": "roundtrip report",
   "description": "What check roundtrip finds, from check roundtrip -o json: whether each flow comes back the same after e-designer writes it and reads it again. A flow that does not fails the check.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "../../envelope/v3/envelope.schema.json"
     },
     {
       "properties": {
         "apiVersion": {
-          "description": "Always elderlygate/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v1/forms.yaml), apart from the files they describe.",
-          "const": "elderlygate/designer/app/v2"
+          "description": "Always naywee/designer/app/v2: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v2"
         },
         "kind": {
           "description": "Always RoundtripReport, the kind of this answer, so a reader knows which schema its data meets.",
@@ -43,8 +43,11 @@
                 "properties": {
                   "id": {
                     "description": "The flow's id.",
-                    "type": "string",
-                    "minLength": 1
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  },
+                  "name": {
+                    "description": "The flow's name, as the CLI shows it.",
+                    "$ref": "defs.schema.json#/$defs/resourceName"
                   },
                   "ok": {
                     "description": "It came back the same.",
@@ -63,6 +66,7 @@
                 },
                 "required": [
                   "id",
+                  "name",
                   "ok"
                 ],
                 "additionalProperties": false,

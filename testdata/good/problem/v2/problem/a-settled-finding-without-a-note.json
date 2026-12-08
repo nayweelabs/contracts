@@ -1,0 +1,13 @@
+{
+  "apiVersion": "naywee/contracts/problem/v2",
+  "kind": "Problem",
+  "type": "refused",
+  "reason": "note_needed",
+  "detail": "RSK-7 would be decided without a note saying why: give one with --note",
+  "at": [
+    {
+      "file": "risk/23eca7a4f0d83b988a54758af203b88d.yml",
+      "path": "spec.state.note"
+    }
+  ]
+}

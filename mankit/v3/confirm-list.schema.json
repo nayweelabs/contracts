@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/mankit/v3/confirm-list.schema.json",
+  "title": "confirm list",
+  "description": "What <app> confirm list answers with -o json, and GET /api/confirm on the app's server: how each type of change the app makes asks on this machine, where that comes from, its default, and how a change to the system itself asks, so a page or a script asks the user exactly as the CLI does (G-STACK-13). mankit's prefs package makes it for every app, the one home of these styles; <app> config set confirm.<type> <style> changes one.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/envelope/v2/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always ConfirmList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ConfirmList"
+        },
+        "data": {
+          "description": "The app's config file the styles are read from, and one row per type of change the app makes.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The app's config.yaml the styles are read from (its confirm section), absolute, so a person knows which file a change goes to.",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^/"
+            },
+            "rows": {
+              "description": "One row per type of change the app makes, in the order the app shows them, so a page lists every type even when nobody picked a style for it.",
+              "type": "array",
+              "items": {
+                "description": "One type of change.",
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "description": "The type of change, an open word, as a new type of change may be added to the words every product shares (G-STACK-13). Known words: create, edit, move, focus, archive, close, delete, settings, connect, run.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z-]*$"
+                  },
+                  "style": {
+                    "description": "The style in use for this type now: the app's config's pick, else the default.",
+                    "$ref": "#/$defs/confirmStyle"
+                  },
+                  "source": {
+                    "description": "Where the style in use comes from: product when the app's config picks it, default when nobody did, so a page shows which ones the user set.",
+                    "enum": [
+                      "product",
+                      "default"
+                    ]
+                  },
+                  "default": {
+                    "description": "The style this type asks in when nobody picks one, so a page can offer to put it back.",
+                    "$ref": "#/$defs/confirmStyle"
+                  },
+                  "system": {
+                    "description": "The style a change of this type to the system itself asks in now, such as deleting a design, which also deletes its board; absent for a type none of whose verbs change the system itself. The user's never does not silence it, and its answer is never remembered (G-STACK-6).",
+                    "$ref": "#/$defs/confirmStyle"
+                  },
+                  "note": {
+                    "description": "What a person should know about this type's style, as the table shows it beside the style, such as that a change to the system itself still asks for the name; absent when there is nothing to say.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "type",
+                  "style",
+                  "source",
+                  "default"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "file",
+            "rows"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "confirmStyle": {
+      "description": "How a change of this type asks: name (type the name of what changes), yes-no (answer y/N) or never (does not ask), the words G-STACK-13 gives every product.",
+      "enum": [
+        "name",
+        "yes-no",
+        "never"
+      ]
+    }
+  }
+}
