@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/board.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/board.schema.json",
   "title": "board",
   "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7).",
   "allOf": [
@@ -51,6 +51,17 @@
               },
               "additionalProperties": {
                 "$ref": "defs.schema.json#/$defs/component"
+              }
+            },
+            "groups": {
+              "description": "Every Group of the design as read, by id (defs group), so the page and the layout engine read no Group document.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/group"
+              },
+              "propertyNames": {
+                "description": "A group's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
               }
             },
             "layoutSha256": {
@@ -231,7 +242,7 @@
               }
             },
             "findings": {
-              "description": "What is attached to each block, by block id, judged in Go by the same settled statuses focus uses; a block with nothing attached is left out.",
+              "description": "What is attached to each block and shown on it, by block id, as the rules' onBlock decides in Go; a block with nothing shown is left out.",
               "type": "object",
               "additionalProperties": {
                 "$ref": "defs.schema.json#/$defs/blockFindings"
@@ -260,6 +271,7 @@
             "contents",
             "resolved",
             "components",
+            "groups",
             "openView",
             "layoutPages",
             "styles",

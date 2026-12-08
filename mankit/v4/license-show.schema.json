@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/mankit/v4/license-show.schema.json",
+  "$id": "https://schemas.naywee.com/mankit/v4/license-show.schema.json",
   "title": "license show",
-  "description": "The LicenseShow answer on envelope/v3. What it answers, and its data, are mankit/v3's license-show.schema.json, the one home of both.",
+  "description": "The LicenseShow answer on envelope/v3. What it answers, and each field of its data, are mankit/v3's license-show.schema.json, the one home of both; its features are its own, since each names the variable of a feature closed by env (mankit/v4 defs featureState). Its licenses come from license files of naywee/mankit/license/v3 and elderlygate/mankit/license/v2 alike (mankit/v4 license-file).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -10,12 +10,143 @@
     {
       "properties": {
         "kind": {
-          "$ref": "../v3/license-show.schema.json#/allOf/1/properties/kind"
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/allOf/1/properties/kind"
         },
         "data": {
-          "$ref": "../v3/license-show.schema.json#/allOf/1/properties/data"
+          "$ref": "#/$defs/data"
         }
       }
     }
-  ]
+  ],
+  "$defs": {
+    "data": {
+      "description": "The data of mankit/v3's license show, each field as it says, with its features mankit/v4's (feature).",
+      "type": "object",
+      "required": [
+        "state",
+        "build",
+        "counts",
+        "features"
+      ],
+      "properties": {
+        "state": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/state"
+        },
+        "endedOn": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/endedOn"
+        },
+        "sentence": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/sentence"
+        },
+        "warn": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/warn"
+        },
+        "build": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/build"
+        },
+        "license": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/license"
+        },
+        "trial": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/trial"
+        },
+        "counts": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/counts"
+        },
+        "features": {
+          "description": "Every feature of the app, as mankit/v3's features say, each row mankit/v3's feature with the variable of mankit/v4 defs' featureState.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/feature"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/allOf/0"
+        },
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/allOf/1"
+        },
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/allOf/2"
+        },
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/allOf/3"
+        },
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/allOf/4"
+        }
+      ]
+    },
+    "feature": {
+      "description": "One feature of the app: mankit/v3's feature, each field as it says, and the variable of mankit/v4 defs' featureState when by is env.",
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "covers",
+        "tier",
+        "on",
+        "from"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/id"
+        },
+        "title": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/title"
+        },
+        "covers": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/covers"
+        },
+        "needs": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/needs"
+        },
+        "startsOff": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/startsOff"
+        },
+        "tier": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/tier"
+        },
+        "on": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/on"
+        },
+        "by": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/by"
+        },
+        "missing": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/missing"
+        },
+        "from": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/from"
+        },
+        "until": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/until"
+        },
+        "variable": {
+          "$ref": "defs.schema.json#/$defs/featureState/properties/variable"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/allOf/0"
+        },
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/allOf/1"
+        },
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/allOf/2"
+        },
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/allOf/3"
+        },
+        {
+          "$ref": "defs.schema.json#/$defs/variableWithEnv"
+        }
+      ]
+    }
+  }
 }

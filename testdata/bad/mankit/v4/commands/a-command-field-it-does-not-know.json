@@ -13,7 +13,8 @@
       {
         "name": "config apply",
         "cliOnly": true,
-        "variable": "NW_EXAMPLE_COMMAND_CONFIG_APPLY_CLI_ONLY"
+        "variable": "NW_EXAMPLE_COMMAND_CONFIG_APPLY_CLI_ONLY",
+        "route": "PUT /api/config"
       }
     ]
   },

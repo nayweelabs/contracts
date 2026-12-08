@@ -1,0 +1,22 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "data": {
+    "links": [
+      {
+        "name": "page",
+        "signIn": {
+          "how": "link"
+        },
+        "url": "http://127.0.0.1:7480/?token=0f1e2d3c"
+      }
+    ]
+  },
+  "errors": [],
+  "kind": "Link",
+  "source": {
+    "app": "designer",
+    "contract": "v2",
+    "name": "designer",
+    "version": "5.0.0"
+  }
+}

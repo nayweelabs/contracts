@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/licenser/v3/app-config.schema.json",
+  "title": "app config",
+  "description": "nw-licenser's config.yaml in the form naywee/licenser/config/v1: mankit/v3 app-config, with nw-licenser's own key beside mankit's and nothing else, so a typo in a key is refused. mankit moves a bare config.yaml into it once, by itself.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json"
+    }
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/licenser/config/v1, the form of nw-licenser's config file (apiversion/v2/forms.yaml).",
+      "const": "naywee/licenser/config/v1"
+    },
+    "metadata": {
+      "description": "What names the file, as mankit/v3 app-config's metadata, its id narrowed to nw-licenser's.",
+      "properties": {
+        "id": {
+          "description": "Always licenser, nw-licenser's product ID, so the file is never taken for another app's config.",
+          "const": "licenser"
+        }
+      }
+    },
+    "spec": {
+      "description": "mankit's keys (mankit/v3 app-config $defs.spec) and nw-licenser's own: the signer.",
+      "allOf": [
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec"
+        }
+      ],
+      "properties": {
+        "signer": {
+          "description": "Where the signing keys are kept, so license create and key list reach them: file, a key file only the owner can read in the app's data folder, or env, the one key a GitHub workflow sets from a protected Environment's secrets. Left out is file.",
+          "enum": [
+            "file",
+            "env"
+          ]
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

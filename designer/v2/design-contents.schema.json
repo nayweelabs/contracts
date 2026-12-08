@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/design-contents.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/design-contents.schema.json",
   "title": "design contents",
   "description": "The whole design as read, from describe design: every document grouped by kind, the files that could not be read, the board section as taken, the focus, the purpose and how the design is kept, so a reader can draw the design from one answer.",
   "allOf": [

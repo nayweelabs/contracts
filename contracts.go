@@ -20,6 +20,23 @@ var FS embed.FS
 
 const schemaSuffix = ".schema.json"
 
+// releasedBase is the address base of the versions released before schemas.naywee.com. A released schema's relative $ref keeps its released text (CT-RULE-1), so it can name a file of a later version by this base: designer/v1 agent-instructions-show names designer/v2's agent-instructions so.
+const releasedBase = "https://github.com/ElderlyGate/contracts/"
+
+// loader reads a schema a compiler did not get by its $id: an address under the released base is the file at the same path in FS. A compiler that adds FS's schemas by their $id uses it (UseLoader), so every released $ref resolves.
+var loader jsonschema.URLLoader = releasedLoader{}
+
+type releasedLoader struct{}
+
+func (releasedLoader) Load(url string) (any, error) {
+	p, ok := strings.CutPrefix(url, releasedBase)
+	if !ok {
+		return nil, fmt.Errorf("no schema %s in contracts", url)
+	}
+	_, doc, err := read(p)
+	return doc, err
+}
+
 var (
 	compileOnce sync.Once
 	compiled    map[string]*jsonschema.Schema
@@ -49,6 +66,7 @@ func schemas() (map[string]*jsonschema.Schema, error) {
 		c := jsonschema.NewCompiler()
 		c.DefaultDraft(jsonschema.Draft2020)
 		c.AssertFormat()
+		c.UseLoader(loader)
 		ids := map[string]string{}
 		compileErr = fs.WalkDir(FS, ".", func(p string, d fs.DirEntry, err error) error {
 			if err != nil || d.IsDir() || !strings.HasSuffix(p, schemaSuffix) || path.Base(path.Dir(p)) == "samples" {

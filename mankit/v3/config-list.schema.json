@@ -5,7 +5,7 @@
   "description": "What <app> config list answers with -o json: every key of the app's config.yaml, its value and whether it is set there or the default; <app> config set <key> <value> answers it too, with the one key it set. mankit's settings package makes it for every app. A key is named as config set takes it, so confirm.<type> names a type's style; the keys are the same whatever form the file itself is in.",
   "allOf": [
     {
-      "$ref": "../../envelope/v2/envelope.schema.json"
+      "$ref": "https://github.com/ElderlyGate/contracts/envelope/v2/envelope.schema.json"
     },
     {
       "properties": {

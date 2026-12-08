@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
+	"net/url"
 	"sort"
 	"strings"
 	"unicode"
@@ -12,8 +13,12 @@ import (
 
 // An upgrade step is Upgrade<Kind>(from []byte) ([]byte, error), one per version step, tested by the pairs in testdata/upgrade/<dir>/<from>-<to>/ (CT-RULE-3).
 
-// reasonOf is the owner's mapping of an error/v1 code to a Problem's type and reason, the one mankit serve writes; a code not here stays the type, with no reason.
+// reasonOf is the owner's mapping of an error/v1 code to a Problem's type and reason, the one mankit serve writes and every app answers in (ReasonOf); a code not here stays the type, with no reason.
 var reasonOf = map[string][2]string{
+	// e-designer's own words, as problem/v2 lists them: a reason under its type, and old_form the type old.
+	"design_gone":       {"not_found", "design_gone"},
+	"unsupported_form":  {"refused", "unsupported_form"},
+	"old_form":          {"old", ""},
 	"token_refused":     {"refused", "token"},
 	"host_refused":      {"refused", "host"},
 	"origin_refused":    {"refused", "origin"},
@@ -21,6 +26,7 @@ var reasonOf = map[string][2]string{
 	"unconfirmed":       {"refused", "unconfirmed"},
 	"config_unreadable": {"failed", "config_unreadable"},
 	"core_needs_values": {"failed", "core_needs_values"},
+	"note_needed":       {"refused", "note_needed"},
 	// mankit's and the apps' other words, by the same pattern: failed when the request was fine and the app could not do it, refused when the request is not taken.
 	"feature_needs_values":      {"failed", "feature_needs_values"},
 	"queue_timeout":             {"failed", "queue_timeout"},
@@ -90,9 +96,7 @@ func UpgradeEnvelope(v1 []byte) ([]byte, error) {
 			return nil, err
 		}
 		p := problem{APIVersion: problemAPIVersion, Kind: "Problem", Type: e.Code, Detail: e.Message}
-		if m, ok := reasonOf[e.Code]; ok {
-			p.Type, p.Reason = m[0], m[1]
-		}
+		p.Type, p.Reason = ReasonOf(e.Code)
 		if e.At != nil {
 			at := place{File: e.At.File, Path: e.At.Field}
 			if at.File != "" && !takenFile(at.File) {
@@ -116,6 +120,17 @@ func UpgradeEnvelope(v1 []byte) ([]byte, error) {
 	}
 	return buf.Bytes(), nil
 }
+
+// ReasonOf is the type and reason a Problem has for code, an error/v1 code or an app's own word, by the owner's mapping: a word problem/v2 lists as a reason under its type, any other code as the type with no reason. An app answering in problem/v2 calls it, so the mapping has one home.
+func ReasonOf(code string) (typ, reason string) {
+	if m, ok := reasonOf[code]; ok {
+		return m[0], m[1]
+	}
+	return code, ""
+}
+
+// TakenFile is whether a Problem takes file as a place's file: a path inside the folder the app works on, never a machine path; the rule is the same in problem/v1 and v2, and is the schema's alone. An app leaves a file it refuses out of the place.
+func TakenFile(file string) bool { return takenFile(file) }
 
 // takenFile is whether problem/v1 takes file as a place's file, so the rule is problem/v1's alone.
 func takenFile(file string) bool {
@@ -217,6 +232,7 @@ func UpgradeLicenseShow(v2 []byte) ([]byte, error) {
 const (
 	licenserV1 = "elderlygate/licenser/app/v1"
 	licenserV2 = "elderlygate/licenser/app/v2"
+	licenserV3 = "naywee/licenser/app/v3"
 )
 
 // licenseKindV2 is the kind licenser/v2 signs for each licenser/v1 kind it has one for; a trial or release-trial is not a license in mankit/v3 (ADR-L9), so it has none.
@@ -257,6 +273,34 @@ func UpgradeLicenser(v1 []byte) ([]byte, error) {
 		data["kind"] = kind
 	}
 	return encodeChecked(doc, LicenserSchema("v2", head.Kind))
+}
+
+// UpgradeLicenserV3 is the step from licenser/app/v2 to v3: the envelope step to envelope/v3, then the app's own form, naywee/licenser/app/v3, and contract. The data is the same in both.
+func UpgradeLicenserV3(v2 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v2, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != licenserV2 {
+		return nil, fmt.Errorf("not a licenser/app/v2 answer: apiVersion is %q", head.APIVersion)
+	}
+	if err := Validate(LicenserSchema("v2", head.Kind), v2); err != nil {
+		return nil, fmt.Errorf("not a licenser/app/v2 %s: %w", head.Kind, err)
+	}
+	up, err := UpgradeEnvelopeV3(v2)
+	if err != nil {
+		return nil, err
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(up, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = licenserV3
+	doc["source"].(map[string]any)["contract"] = "v3"
+	return encodeChecked(doc, LicenserSchema("v3", head.Kind))
 }
 
 // LicenserSchema is the schema of a licenser answer kind.
@@ -301,7 +345,7 @@ func UpgradeHubman(v1 []byte) ([]byte, error) {
 	}
 	doc["apiVersion"] = hubmanV2
 	doc["source"].(map[string]any)["contract"] = "v2"
-	doc["data"] = swapForm(doc["data"], problemV1, problemV2)
+	doc["data"] = swapForm(doc["data"], problemAPIVersion, problemV2)
 	return encodeChecked(doc, HubmanSchema("v2", head.Kind))
 }
 
@@ -317,7 +361,7 @@ const (
 	designFormV3 = "naywee/designer/design/v3"
 )
 
-// UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, rules and kinds v1 never had, given empty. A Board is refused, as v2's resolved board and components are e-designer's to work out.
+// UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, kind and label styles, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
 // A v1 Version answer has no v2 kind: every app's version answer is contracts version/v1.
 // An answer that names a resource, by its id or its file's path, is refused rather than guessed: design/v3 gives every resource a new id when its design is upgraded (ADR-ID-3), which a v1 answer cannot know. Only the kinds in namesNoResource, and an answer whose data is empty, are taken; a DesignList whose design.yml has a focus names resources too.
 func UpgradeDesigner(v1 []byte) ([]byte, error) {
@@ -334,6 +378,12 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	if head.Kind == "Version" {
 		return nil, fmt.Errorf("designer/app/v2 has no Version: the version answer is contracts version/v1")
 	}
+	if head.Kind == "ConfigPath" {
+		return nil, fmt.Errorf("designer/app/v2 has no ConfigPath: where things are kept is mankit's location list")
+	}
+	if head.Kind == "ConfigConfirm" {
+		return nil, fmt.Errorf("designer/app/v2 has no ConfigConfirm: confirm styles are mankit's config set confirm.<type>")
+	}
 	if head.Kind == "Board" {
 		return nil, fmt.Errorf("a designer/app/v2 Board holds the board resolved and every component as read, which only e-designer works out")
 	}
@@ -345,6 +395,9 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	}
 	if err := json.Unmarshal(v1, &body); err != nil {
 		return nil, err
+	}
+	if offByEnv(body.Data) {
+		return nil, errOffByEnv(head.Kind)
 	}
 	if (!namesNoResource[head.Kind] && !emptyData(body.Data)) || (head.Kind == "DesignList" && focusesSomething(body.Data)) {
 		return nil, fmt.Errorf("a designer/app/v1 %s names resources by the ids they had before design/v3, whose new ids only the design's upgrade gives (ADR-ID-3)", head.Kind)
@@ -369,13 +422,15 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 	return encodeChecked(doc, DesignerSchema("v2", head.Kind))
 }
 
-// upConfig gives the readings designer/app/v2 has, its statuses read from the list the status property names in the definitions as v1 gave them, and the styles, colours, rules and resolved kinds a v1 answer never said as empty, never guessed.
+// upConfig gives the readings designer/app/v2 has, its statuses read from the list the status property names in the definitions as v1 gave them, and the styles, colours, kind and label styles, rules and resolved kinds a v1 answer never said as empty, never guessed.
 func upConfig(data map[string]any) {
 	if readings, ok := data["readings"].(map[string]any); ok {
 		readings["statuses"] = statusesOf(data["definitions"])
 	}
 	data["styles"] = map[string]any{}
 	data["colors"] = map[string]any{}
+	data["kindStyles"] = map[string]any{}
+	data["labelStyles"] = map[string]any{}
 	data["rules"] = []any{}
 	data["kinds"] = map[string]any{}
 }
@@ -428,8 +483,34 @@ func statusesOf(definitions any) []any {
 
 // namesNoResource is the designer/app/v1 answer kinds that carry no resource's id or path, so their data means the same at design/v3; every other kind's is refused.
 var namesNoResource = map[string]bool{
-	"DesignList": true, "ProjectList": true, "Config": true, "ConfigConfirm": true, "ConfigPath": true, "ConfigPaths": true,
+	"DesignList": true, "ProjectList": true, "Config": true, "ConfigPaths": true,
 	"FeatureList": true, "AgentInstructionsShow": true, "Views": true, "Revision": true, "Help": true,
+}
+
+// offByEnv is whether data, a feature list's rows or a license show's features, holds a feature closed by env, whose v4 row names the variable (mankit/v4 defs featureState) that an older answer does not hold.
+func offByEnv(data json.RawMessage) bool {
+	var rows []struct {
+		By string `json:"by"`
+	}
+	var show struct {
+		Features []struct {
+			By string `json:"by"`
+		} `json:"features"`
+	}
+	if json.Unmarshal(data, &rows) != nil && json.Unmarshal(data, &show) == nil {
+		rows = show.Features
+	}
+	for _, r := range rows {
+		if r.By == "env" {
+			return true
+		}
+	}
+	return false
+}
+
+// errOffByEnv refuses an answer of kind holding a feature closed by env: its v4 row names the variable, which only the app builds, so the app is asked again on envelope/v3.
+func errOffByEnv(kind string) error {
+	return fmt.Errorf("a %s with a feature off by env has no v4 form here: its v4 row names the variable, which only the app builds; ask the app again on envelope/v3", kind)
 }
 
 // focusesSomething is whether a DesignList names a design whose design.yml focuses on resources, its focus.items holding the ids they had before design/v3.
@@ -463,7 +544,7 @@ func emptyData(data json.RawMessage) bool {
 	return false
 }
 
-// swapForm changes every apiVersion in the data that names the form from to the form to, as a design file or a Problem inside an answer is written in its contract's form.
+// swapForm changes every apiVersion in the data that names the design form from to the form to, as a design file inside an answer is written in its contract's form.
 func swapForm(v any, from, to string) any {
 	switch t := v.(type) {
 	case map[string]any:
@@ -563,7 +644,6 @@ func encodeChecked(doc any, schema string) ([]byte, error) {
 
 // The B6 forms: each released elderlygate form and its naywee next version, the same shape under the org word naywee (CT-RULE-1).
 const (
-	problemV1  = "elderlygate/contracts/problem/v1"
 	problemV2  = "naywee/contracts/problem/v2"
 	questionV1 = "elderlygate/contracts/question/v1"
 	questionV2 = "naywee/contracts/question/v2"
@@ -665,6 +745,15 @@ func UpgradeMankitV4(older []byte) ([]byte, error) {
 	if err := Validate(from, older); err != nil {
 		return nil, fmt.Errorf("not a %s: %w", from, err)
 	}
+	var body struct {
+		Data json.RawMessage `json:"data"`
+	}
+	if err := json.Unmarshal(older, &body); err != nil {
+		return nil, err
+	}
+	if offByEnv(body.Data) {
+		return nil, errOffByEnv(head.Kind)
+	}
 	up, err := UpgradeEnvelopeV3(older)
 	if err != nil {
 		return nil, err
@@ -674,6 +763,11 @@ func UpgradeMankitV4(older []byte) ([]byte, error) {
 		return nil, err
 	}
 	doc["data"] = swapForms(doc["data"], mankitFileV2)
+	if head.Kind == "Link" {
+		if doc["data"], err = pageLinks(doc["data"]); err != nil {
+			return nil, err
+		}
+	}
 	return encodeChecked(doc, MankitSchema("v4", head.Kind))
 }
 
@@ -685,6 +779,23 @@ func MankitV3Schema(kind string) string {
 		}
 	}
 	return ""
+}
+
+// pageLinks is a Link's v4 data for an older one's {url}: the page, which the older answer held alone, signed in through its link. A link over http to another machine is refused, as its token would travel unencrypted, which v4 does not allow.
+func pageLinks(data any) (any, error) {
+	older, ok := data.(map[string]any)
+	if !ok {
+		return data, nil
+	}
+	link, _ := older["url"].(string)
+	if u, err := url.Parse(link); err == nil && u.Scheme == "http" {
+		switch u.Hostname() {
+		case "127.0.0.1", "localhost", "::1":
+		default:
+			return nil, fmt.Errorf("a link over http to %s has no v4 form: its token would travel unencrypted, which v4 refuses; v4 takes https, or http only for 127.0.0.1, localhost or [::1]", u.Hostname())
+		}
+	}
+	return map[string]any{"links": []any{map[string]any{"name": "page", "url": link, "signIn": map[string]any{"how": "link"}}}}, nil
 }
 
 // UpgradeMankitFile is the step from a released mankit file form private to one app to its naywee next version (mankit/v4): a server record, a store journal's lines and the trial note keep their shape and take their new apiVersion.
@@ -720,7 +831,23 @@ func MankitFileSchema(kind string) string {
 	return ""
 }
 
-// UpgradeForms is the step from the apiVersion forms table apiversion/v1 to v2: its own apiVersion takes naywee; every row is the same.
+// UpgradeLicenseFile is the step from a license file of elderlygate/mankit/license/v2 to naywee/mankit/license/v3: the same shape under naywee, so only its apiVersion changes. The signature covers the payload alone, so the file still checks against the same key. mankit reads a v2 file as it is (mankit/v4 license-file says why).
+func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
+	if err := Validate("mankit/v3/license-file.schema.json", v2); err != nil {
+		return nil, fmt.Errorf("not an elderlygate/mankit/license/v2 file: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v2, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = licenseFileV3
+	return encodeChecked(doc, "mankit/v4/license-file.schema.json")
+}
+
+// licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
+const licenseFileV3 = "naywee/mankit/license/v3"
+
+// UpgradeForms is the step from the apiVersion forms table apiversion/v1 to v2: its own apiVersion takes naywee; every row is the same but for hubman's upgrade command, left out.
 func UpgradeForms(v1 []byte) ([]byte, error) {
 	if err := Validate("apiversion/v1/forms.schema.json", v1); err != nil {
 		return nil, fmt.Errorf("not an apiversion/v1 table: %w", err)
@@ -733,12 +860,12 @@ func UpgradeForms(v1 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not an apiversion/v1 table: apiVersion is %q", doc["apiVersion"])
 	}
 	doc["apiVersion"] = formsV2
-	// v2 names hubman's command as nw-hubman, its name since hubman v2.
+	// v1 names hubman's command; v2 names the app's own, which only the app knows, so the step leaves it out.
 	if rows, ok := doc["forms"].([]any); ok {
 		for _, r := range rows {
 			if row, ok := r.(map[string]any); ok {
 				if up, ok := row["upgrade"].(string); ok && strings.HasPrefix(up, "hubman ") {
-					row["upgrade"] = "nw-" + up
+					delete(row, "upgrade")
 				}
 			}
 		}

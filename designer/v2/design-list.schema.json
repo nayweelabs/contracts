@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/designer/v2/design-list.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v2/design-list.schema.json",
   "title": "design list",
   "description": "The designs in the root, from get design. A reader lists every design with what it is for, how big it is and how it is kept.",
   "allOf": [

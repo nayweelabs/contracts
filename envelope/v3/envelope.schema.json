@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ElderlyGate/contracts/envelope/v3/envelope.schema.json",
+  "$id": "https://schemas.naywee.com/envelope/v3/envelope.schema.json",
   "title": "envelope",
   "description": "The outer shape every answer of every app shares: what it is, where it came from, the data and the errors. One shape lets any reader (a person, a script, an AI agent, control-room) read every app's answers the same way, from the CLI or over HTTP (ADR-S02, ADR-S03). Version 3 is version 2 with each error a problem/v2, the Problem under the org word naywee (CT-RULE-1); a contract on it answers its version in version/v2 and a change waiting for a yes in question/v2.",
   "type": "object",

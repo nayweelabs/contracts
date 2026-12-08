@@ -23,6 +23,16 @@
             "name": "CMP-DESK"
           }
         ],
+        "said": [
+          {
+            "code": "colour_named",
+            "text": "colour #e11d48 → crimson (3 uses)"
+          },
+          {
+            "code": "layout_entry_dropped",
+            "text": "layout.yml: views.runtime.boxes.CMP-GONE names nothing the design holds, so it is left out"
+          }
+        ],
         "steps": [
           {
             "command": "apply",
