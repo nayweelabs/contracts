@@ -34,8 +34,9 @@
       "level": "warn",
       "subject": "gitman",
       "product": "gitman",
-      "message": "not supported yet: this hubman supports no release of gitman",
-      "not_supported": true
+      "message": "gitman v2.0.0: not supported version; this hubman supports gitman from v3.0.0",
+      "not_supported": true,
+      "fix": "nw-hubman product update gitman"
     },
     {
       "level": "warn",

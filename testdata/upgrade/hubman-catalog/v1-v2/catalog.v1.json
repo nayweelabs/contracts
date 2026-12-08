@@ -60,7 +60,7 @@
         "kind": "github-release",
         "repo": "example/designer",
         "binary": "nw-designer",
-        "asset": "e-designer_{version}_{os}_{arch}.tar.gz",
+        "asset": "designer_{version}_{os}_{arch}.tar.gz",
         "dir": "src/cli",
         "module": "example.com/designer/cli",
         "main": ".",

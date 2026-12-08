@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/catalog.schema.json",
   "title": "catalog",
-  "description": "hubman's catalog.yaml in the form catalog/v2: a Resource (ADR-S15) naming every group and product hubman knows, and for each product how it is installed and from which release hubman v2 supports it. hubman embeds one and reads another with --catalog; it checks the whole file when it starts, so a catalog error is found there, never halfway through an install. catalog/v1 is the same but for supported_from; contracts UpgradeHubmanCatalog moves a v1 file up, with no product supported yet.",
+  "description": "hubman's catalog.yaml in the form catalog/v2: a Resource (ADR-S15) naming every group and product hubman knows, and for each product how it is installed and from which release hubman v2 supports it. hubman embeds one and reads another with --catalog; it checks the whole file when it starts, so a catalog error is found there, never halfway through an install. catalog/v1 is the same but for supported_from; contracts UpgradeHubmanCatalog moves a v1 file up, with no product supported yet, and hubman v2 reads a catalog/v1 given with --catalog through it.",
   "type": "object",
   "required": [
     "apiVersion",
@@ -12,7 +12,7 @@
   ],
   "properties": {
     "apiVersion": {
-      "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v1/forms.yaml).",
+      "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v2/forms.yaml).",
       "const": "naywee/hubman/catalog/v2"
     },
     "kind": {
@@ -228,7 +228,7 @@
           "minLength": 1
         },
         "supported_from": {
-          "description": "The first release of the product that hubman v2 supports, a tag vX.Y.Z (V-1): the first one built on what hubman v2 relies on (mankit v5, the naywee names and folders). A product without it is not supported yet, and a release below it is not supported. Not supported is a warning, never a refusal: product install and product update say it and ask, as for any change, and --yes passes; product list, product show, the dashboard and doctor mark it. Planned products, libraries and infrastructure are never marked, as hubman runs nothing of theirs, so they have none.",
+          "description": "The first release of the product that hubman v2 supports, a tag vX.Y.Z (V-1): the first one built on what hubman v2 relies on (mankit v5, the naywee names and folders). A product without it is not supported yet, and a release below it is not supported. Not supported is a warning, never a refusal: product install and product update say it and ask, as for any change, and --yes passes; product list, product show, the dashboard and doctor mark it. Planned products, libraries and infrastructure are never marked, whatever this field says, as hubman runs nothing of theirs.",
           "type": "string",
           "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
         }

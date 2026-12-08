@@ -30,7 +30,8 @@
             "detail": "post_install gitman commands init exited 1"
           }
         ],
-        "not_supported": true
+        "not_supported": true,
+        "supported_from": "v3.0.0"
       },
       {
         "product": "hubman",

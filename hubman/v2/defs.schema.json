@@ -329,7 +329,12 @@
           "$ref": "#/$defs/notSupported"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "not_supported": [
+          "product"
+        ]
+      }
     },
     "change": {
       "description": "What one command did to one product, so a reader sees each product's outcome without reading progress lines.",
@@ -428,7 +433,7 @@
       "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
     },
     "notSupported": {
-      "description": "Given, and always true, when hubman marks the product not supported: the catalog gives it no supported_from (not supported yet), or the version installed or asked for is below it (hubman/v2 catalog.schema.json, supported_from). A warning, never a refusal. Left out otherwise; a planned product, a library or infrastructure is never marked.",
+      "description": "Given, and always true, when hubman marks the product not supported; hubman/v2 catalog.schema.json, supported_from, says when that is and what follows. Left out otherwise. An answer upgraded from app/v1 never has it, as v1 did not judge support, so there its absence means not judged.",
       "const": true
     }
   }
