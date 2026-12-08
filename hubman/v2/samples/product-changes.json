@@ -29,14 +29,16 @@
             "type": "failed",
             "detail": "post_install gitman commands init exited 1"
           }
-        ]
+        ],
+        "not_supported": true
       },
       {
         "product": "hubman",
         "action": "unchanged",
         "from": "v1.2.0",
         "to": "v1.2.0",
-        "source": "release"
+        "source": "release",
+        "supported_from": "v1.0.0"
       },
       {
         "product": "constitution",

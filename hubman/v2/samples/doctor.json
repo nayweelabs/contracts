@@ -32,6 +32,13 @@
     },
     {
       "level": "warn",
+      "subject": "gitman",
+      "product": "gitman",
+      "message": "not supported yet: this hubman supports no release of gitman",
+      "not_supported": true
+    },
+    {
+      "level": "warn",
       "subject": "dcman",
       "message": "~/.local/bin/dcman changed since hubman installed it",
       "fix": "nw-hubman product install --force dcman",

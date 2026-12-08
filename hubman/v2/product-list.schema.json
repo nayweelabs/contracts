@@ -96,6 +96,12 @@
               "problem": {
                 "description": "Why the latest release of this product could not be looked up (problem/v2), so a reader shows the row and says why available is missing; left out when it was looked up, or not asked for (--offline).",
                 "$ref": "../../problem/v2/problem.schema.json"
+              },
+              "supported_from": {
+                "$ref": "defs.schema.json#/$defs/supportedFrom"
+              },
+              "not_supported": {
+                "$ref": "defs.schema.json#/$defs/notSupported"
               }
             },
             "additionalProperties": false
