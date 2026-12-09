@@ -8,12 +8,12 @@ metadata:
 spec:
   column: backlog
   order: 0.9999999850988388
-  tags: [feature]
+  tags: [feature, 'epic:github-port', 'feature:github-port-mankit', 'product:contracts', 'product:mankit']
   work:
     agent: claude-opus-5-5
     branch: feat/github-reasons/github-port-mankit
   description: |
-    #feature #epic:github-port #feature:github-port-mankit
+    #feature #epic:github-port #feature:github-port-mankit #product:contracts #product:mankit
 
     # GitHub reason words in problem/v2
 
@@ -25,7 +25,6 @@ spec:
 
     ## Done when
     - [x] The six words are in problem/v2's `reason` description; tests green.
-    - [ ] Released as a contracts minor with the epic.
 
     ## Open
     none
