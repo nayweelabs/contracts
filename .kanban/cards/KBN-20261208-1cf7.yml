@@ -9,7 +9,7 @@ spec:
   column: done
   order: 0.5
   summary: 'A3 of hubman-v2: supported-from in the catalog schema, the mark in hubman/v2 answers'
-  tags: [feature]
+  tags: [feature, 'epic:same-shape-contracts', 'feature:contracts-tool-contracts', 'product:contracts', 'product:hubman']
   work:
     agent: claude-opus-5-5
     branch: feat/hubman-supported-from/contracts-tool-contracts
