@@ -42,10 +42,19 @@ forms:
     app: hubman
     kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ReleaseList, TokenShow, Doctor]
     note: "Answers of nw-hubman, contract v1, on envelope/v2 with Problems (hubman/v1). Its version answer is contracts version/v1, its help answer mankit/v2's Help and a change waiting for a yes contracts question/v1; its config list and set, location list and confirm list answers are mankit's ConfigList, LocationList and ConfirmList (mankit/v3)"
-  - new: naywee/hubman/catalog/v1
+  - new: naywee/hubman/app/v2
+    app: hubman
+    kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ProductMigrate, ReleaseList, ReleaseNotes, TokenShow, Doctor, Error]
+    note: "Answers of nw-hubman, contract v2, on envelope/v3 with problem/v2 (hubman/v2): every kind of app/v1, a problem worked around given in data and errors only for a failed run (kind Error), and ReleaseNotes and ProductMigrate. Its feature list is mankit/v4's FeatureList and its config list and set, location list and confirm list answers are mankit/v4's ConfigList, LocationList and ConfirmList, with no hubman copy; its version answer is contracts version/v2, its help answer mankit/v4's Help and a change waiting for a yes question/v2. hubman v2 answers only v2, so --contract v1 gets unsupported_contract. The step from app/v1 is contracts UpgradeHubman"
+  - new: naywee/hubman/config/v1
+    app: hubman
+    kinds: [Config]
+    note: "hubman's config.yaml as a Resource (hubman/v2 config.schema.json, on mankit/v3 app-config): mankit's keys and hubman's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
+  - new: naywee/hubman/catalog/v2
+    old: [naywee/hubman/catalog/v1]
     app: hubman
     kinds: [Catalog]
-    note: "hubman's catalog.yaml as a Resource (hubman/v1 catalog.schema.json): the groups and products it knows and how each is installed. The bare catalog.yaml before it carried version: 1 and no apiVersion"
+    note: "hubman's catalog.yaml as a Resource (hubman/v2 catalog.schema.json): the groups and products it knows, how each is installed and from which release hubman v2 supports it. catalog/v1 is the same without supported_from; the step from it is contracts UpgradeHubmanCatalog"
   - new: naywee/hubman/installed/v1
     app: hubman
     kinds: [Installed]

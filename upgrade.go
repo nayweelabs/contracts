@@ -309,6 +309,65 @@ func LicenserSchema(version, kind string) string {
 }
 
 const (
+	hubmanV1 = "naywee/hubman/app/v1"
+	hubmanV2 = "naywee/hubman/app/v2"
+)
+
+// UpgradeHubman is the step from hubman/app/v1 to v2 for every answer kind of v1: v1 is on envelope/v2 and v2 on envelope/v3, and every field of a v1 answer means the same in v2, so the envelope steps (each Problem becomes problem/v2), then the app's own form and contract.
+// A v1 Error, the answer of a failed run, has no hubman/v1 schema, so it is checked against envelope/v2 and passed through the same way.
+// A v1 answer's errors stay where they are, as problem/v2: v1 gives a problem it worked around (a latest release not looked up, a failed help command) in errors, and the step cannot tell which row or field it belongs to.
+// hubman's files are not answers: a Catalog moves with UpgradeHubmanCatalog and installed/v1 keeps its form, so a Catalog or Installed is refused here, as is anything that is not a v1 answer.
+func UpgradeHubman(v1 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v1, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != hubmanV1 {
+		return nil, fmt.Errorf("not a hubman/app/v1 answer: apiVersion is %q", head.APIVersion)
+	}
+	from := HubmanSchema("v1", head.Kind)
+	if head.Kind == "Error" {
+		from = "envelope/v2/envelope.schema.json"
+	}
+	if err := Validate(from, v1); err != nil {
+		return nil, fmt.Errorf("not a hubman/app/v1 %s: %w", head.Kind, err)
+	}
+	enveloped, err := UpgradeEnvelopeV3(v1)
+	if err != nil {
+		return nil, err
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(enveloped, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = hubmanV2
+	doc["source"].(map[string]any)["contract"] = "v2"
+	doc["data"] = swapForm(doc["data"], problemAPIVersion, problemV2)
+	return encodeChecked(doc, HubmanSchema("v2", head.Kind))
+}
+
+// HubmanSchema is the schema of a hubman answer kind.
+func HubmanSchema(version, kind string) string {
+	return "hubman/" + version + "/" + schemaFile(kind)
+}
+
+// UpgradeHubmanCatalog is the step from hubman's catalog.yaml in naywee/hubman/catalog/v1 to v2, read as JSON: the same shape but for supported_from, which v1 never had, so only its apiVersion changes and no product is supported yet.
+func UpgradeHubmanCatalog(v1 []byte) ([]byte, error) {
+	if err := Validate("hubman/v1/catalog.schema.json", v1); err != nil {
+		return nil, fmt.Errorf("not a naywee/hubman/catalog/v1 file: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v1, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = "naywee/hubman/catalog/v2"
+	return encodeChecked(doc, "hubman/v2/catalog.schema.json")
+}
+
+const (
 	designerV1   = "elderlygate/designer/app/v1"
 	designerV2   = "naywee/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"

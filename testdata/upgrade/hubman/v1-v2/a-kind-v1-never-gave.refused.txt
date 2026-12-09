@@ -1,0 +1,1 @@
+no schema hubman/v1/release-notes.schema.json

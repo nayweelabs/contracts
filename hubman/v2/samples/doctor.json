@@ -1,0 +1,56 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "Doctor",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v2"
+  },
+  "data": [
+    {
+      "level": "ok",
+      "subject": "platform",
+      "message": "linux/amd64 (supported)"
+    },
+    {
+      "level": "ok",
+      "subject": "PATH",
+      "message": "/home/user/.local/bin is on PATH"
+    },
+    {
+      "level": "ok",
+      "subject": "hubman",
+      "message": "v1.2.0 installed (release)",
+      "product": "hubman"
+    },
+    {
+      "level": "ok",
+      "subject": "gitman",
+      "message": "git 2.54.0 found",
+      "product": "gitman"
+    },
+    {
+      "level": "warn",
+      "subject": "gitman",
+      "product": "gitman",
+      "message": "gitman v2.0.0: not supported version; this hubman supports gitman from v3.0.0",
+      "not_supported": true
+    },
+    {
+      "level": "warn",
+      "subject": "dcman",
+      "message": "~/.local/bin/dcman changed since hubman installed it",
+      "fix": "nw-hubman product install --force dcman",
+      "product": "dcman"
+    },
+    {
+      "level": "error",
+      "subject": "checkman",
+      "message": "~/.local/bin/checkman is missing",
+      "fix": "nw-hubman product install checkman, or forget it with: nw-hubman product uninstall checkman",
+      "product": "checkman"
+    }
+  ],
+  "errors": []
+}

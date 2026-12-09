@@ -1,0 +1,77 @@
+{
+  "apiVersion": "naywee/hubman/app/v1",
+  "kind": "ProductChanges",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v1"
+  },
+  "data": {
+    "products": [
+      {
+        "product": "gitman",
+        "action": "updated",
+        "from": "v2.0.0",
+        "to": "v2.1.0",
+        "source": "release",
+        "placed": [
+          {
+            "role": "bin",
+            "path": "/home/user/.local/bin/gitman",
+            "sha256": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809"
+          }
+        ],
+        "warnings": [
+          {
+            "apiVersion": "elderlygate/contracts/problem/v1",
+            "kind": "Problem",
+            "type": "failed",
+            "detail": "post_install gitman commands init exited 1"
+          }
+        ]
+      },
+      {
+        "product": "hubman",
+        "action": "unchanged",
+        "from": "v1.2.0",
+        "to": "v1.2.0",
+        "source": "release"
+      },
+      {
+        "product": "constitution",
+        "action": "installed",
+        "to": "4c2a9e1d7b30",
+        "source": "release",
+        "placed": [
+          {
+            "role": "clone",
+            "path": "/home/user/.local/share/elderlygate/constitution"
+          }
+        ]
+      },
+      {
+        "product": "dcman",
+        "action": "failed",
+        "from": "v2.0.0",
+        "problem": {
+          "apiVersion": "elderlygate/contracts/problem/v1",
+          "kind": "Problem",
+          "type": "failed",
+          "detail": "the new build reports version v2.0.9, not v2.1.0; nothing changed"
+        }
+      },
+      {
+        "product": "fleet",
+        "action": "skipped",
+        "problem": {
+          "apiVersion": "elderlygate/contracts/problem/v1",
+          "kind": "Problem",
+          "type": "refused",
+          "detail": "fleet is planned and can't be installed yet"
+        }
+      }
+    ]
+  },
+  "errors": []
+}

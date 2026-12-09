@@ -1,0 +1,24 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "TokenShow",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v2"
+  },
+  "data": {
+    "mode": "token",
+    "source": "gh auth token",
+    "where": "from `gh auth token`",
+    "masked": "gho_…k3Qz",
+    "token_problem": {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "kind": "Problem",
+      "type": "refused",
+      "reason": "token",
+      "detail": "GitHub refused the token: it expired on 2026-11-30; make a new one and run nw-hubman token set"
+    }
+  },
+  "errors": []
+}

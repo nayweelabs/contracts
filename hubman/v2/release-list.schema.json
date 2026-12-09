@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/release-list.schema.json",
+  "title": "release list",
+  "description": "A product's release tags, newest first, as `nw-hubman release list <product> -o json` gives it, with the one installed and the latest stable one marked. Pre-releases are in it only with --pre. With a token the tags and dates come from GitHub's releases; with github: ssh from git ls-remote, which gives no dates.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/hubman/app/v2: the form of hubman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/hubman/app/v2"
+        },
+        "kind": {
+          "description": "Always ReleaseList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ReleaseList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always hubman, its product ID, since only hubman gives this answer.",
+              "const": "hubman"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The product's releases.",
+          "type": "object",
+          "required": [
+            "product",
+            "dates",
+            "versions"
+          ],
+          "properties": {
+            "product": {
+              "$ref": "defs.schema.json#/$defs/productId"
+            },
+            "installed": {
+              "description": "The version hubman installed; left out when it is not installed.",
+              "$ref": "defs.schema.json#/$defs/version"
+            },
+            "latest": {
+              "description": "The highest stable tag, the one an update installs; left out when there is none.",
+              "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$",
+              "$ref": "defs.schema.json#/$defs/version"
+            },
+            "dates": {
+              "description": "Whether any release carries a date: false over github: ssh, so a reader says why dates are missing instead of showing none.",
+              "type": "boolean"
+            },
+            "versions": {
+              "description": "Every release tag, newest first; empty when the product has no tags yet.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/release"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

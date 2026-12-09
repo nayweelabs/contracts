@@ -1,0 +1,115 @@
+{
+  "apiVersion": "naywee/hubman/catalog/v2",
+  "kind": "Catalog",
+  "metadata": {
+    "id": "hubman"
+  },
+  "spec": {
+    "groups": {
+      "hubman": {
+        "description": "The installer itself"
+      },
+      "x-man": {
+        "description": "Terminal dashboards for everyday dev tools"
+      },
+      "design": {
+        "description": "Designer"
+      },
+      "mankit": {
+        "description": "The library the apps share"
+      },
+      "fleet": {},
+      "infrastructure": {
+        "description": "What every product shares"
+      }
+    },
+    "products": {
+      "hubman": {
+        "group": "hubman",
+        "kind": "github-release",
+        "repo": "example/hubman",
+        "binary": "nw-hubman",
+        "old_binary": "hubman",
+        "asset": "hubman_{version}_{os}_{arch}.tar.gz",
+        "main": "./cmd/hubman",
+        "description": "Installs, updates and removes these products",
+        "supported_from": "v1.0.0"
+      },
+      "gitman": {
+        "group": "x-man",
+        "kind": "github-release",
+        "repo": "example/gitman",
+        "description": "Git dashboard: status, staging, branches, log",
+        "requires": [
+          {
+            "tool": "git",
+            "hint": "install git from your package manager"
+          }
+        ],
+        "post_install": [
+          {
+            "run": [
+              "{bin:gitman}",
+              "commands",
+              "init"
+            ]
+          }
+        ],
+        "supported_from": "v3.0.0"
+      },
+      "designer": {
+        "group": "design",
+        "kind": "github-release",
+        "repo": "example/designer",
+        "binary": "nw-designer",
+        "asset": "designer_{version}_{os}_{arch}.tar.gz",
+        "dir": "src/cli",
+        "module": "example.com/designer/cli",
+        "main": ".",
+        "version_ldflag": "example.com/designer/cli/internal/cli.Version",
+        "description": "Design board: the nw-designer CLI and its web page",
+        "before_build": [
+          [
+            "npx",
+            "--yes",
+            "pnpm@12.15.0",
+            "install",
+            "--frozen-lockfile"
+          ],
+          [
+            "npx",
+            "--yes",
+            "pnpm@12.15.0",
+            "build"
+          ]
+        ],
+        "build_requires": [
+          {
+            "tool": "npx",
+            "hint": "install Node.js with npm from https://nodejs.org"
+          }
+        ],
+        "supported_from": "v3.0.0"
+      },
+      "mankit": {
+        "group": "mankit",
+        "kind": "library",
+        "repo": "example/mankit",
+        "description": "Shared Go library: settings, help output, widgets, colours"
+      },
+      "fleet": {
+        "group": "fleet",
+        "planned": true,
+        "description": "Isolated development setups for every user (v2 in design)"
+      },
+      "work-records": {
+        "group": "infrastructure",
+        "infrastructure": true,
+        "kind": "data-checkout",
+        "repo": "example/work-records",
+        "skills": ".claude/skills",
+        "description": "Work records written by the work-record skill: one file per session, labels and counts"
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "ProductCheck",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v2"
+  },
+  "data": {
+    "product": "gitman",
+    "kind": "github-release",
+    "version": "v2.1.0",
+    "source": "fresh clone of nayweelabs/gitman v2.1.0",
+    "clauses": [
+      {
+        "id": "C1",
+        "requirement": "catalog entry",
+        "result": "ok",
+        "reason": "group x-man, kind github-release"
+      },
+      {
+        "id": "C2",
+        "requirement": "fresh clone of the tag",
+        "result": "ok",
+        "reason": "v2.1.0"
+      },
+      {
+        "id": "C3",
+        "requirement": "one command name",
+        "result": "ok",
+        "reason": "gitman"
+      },
+      {
+        "id": "C4",
+        "requirement": "release builds every platform",
+        "result": "failed",
+        "reason": "no archive for linux_arm64: gitman_2.1.0_linux_arm64.tar.gz"
+      },
+      {
+        "id": "C5",
+        "requirement": "release stamps the tag",
+        "result": "ok",
+        "reason": "gitman v2.1.0"
+      },
+      {
+        "id": "C7",
+        "requirement": "help layout (H-1)",
+        "result": "n/a",
+        "reason": "not checked offline"
+      }
+    ]
+  },
+  "errors": []
+}

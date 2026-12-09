@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v2/config.schema.json",
+  "title": "config",
+  "description": "hubman's config.yaml in the form naywee/hubman/config/v1: mankit/v3 app-config, with hubman's own keys beside mankit's and nothing else, so a typo in a key is refused. spec is closed (CT-RULE-4) because hubman v1 and v2 never share this file: v2 keeps it in the naywee folders, where v1 never looks. hubman v2 reads and writes it through mankit, which moves a bare config.yaml, the form before it with the same keys at the top and no apiVersion, into spec once, by itself, saying so. A key mankit adds later is a new hubman config form.",
+  "allOf": [
+    {
+      "$ref": "../../mankit/v3/app-config.schema.json"
+    }
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/hubman/config/v1, the form of hubman's config file (apiversion/v2/forms.yaml), so a reader knows which schema it meets.",
+      "const": "naywee/hubman/config/v1"
+    },
+    "metadata": {
+      "description": "What names the file, as mankit/v3 app-config's metadata, its id narrowed to hubman's.",
+      "properties": {
+        "id": {
+          "description": "Always hubman, hubman's product ID, so a config copied into another app's folder is refused rather than read as that app's.",
+          "const": "hubman"
+        }
+      }
+    },
+    "spec": {
+      "description": "mankit's keys (mankit/v3 app-config $defs.spec: theme, background, confirm, commands, queue.wait, queue.limit, features) and hubman's own (prefix, check_updates, github, ssh_key). Every key may be left out: a key not set takes its default, as nw-hubman config list shows it.",
+      "allOf": [
+        {
+          "$ref": "../../mankit/v3/app-config.schema.json#/$defs/spec"
+        }
+      ],
+      "properties": {
+        "prefix": {
+          "description": "hubman's: the install root hubman places products under; --prefix remembers one, and $PREFIX applies when it is unset. Its default is ~/.local; a leading ~ is the home folder.",
+          "type": "string",
+          "minLength": 1
+        },
+        "check_updates": {
+          "description": "hubman's: whether hubman says after a command that new releases are out: daily looks for them once a day, never does not look. Its default is daily.",
+          "enum": [
+            "daily",
+            "never"
+          ]
+        },
+        "github": {
+          "description": "hubman's: how hubman reaches GitHub: https downloads releases, with a token for private repos; ssh builds tags over the person's SSH key and uses no token (nw-hubman token show says which is in use). Its default is https.",
+          "enum": [
+            "https",
+            "ssh"
+          ]
+        },
+        "ssh_key": {
+          "description": "hubman's: the private key file git and ssh offer GitHub, and no other, for github: ssh and products cloned over SSH; a leading ~ is the home folder. hubman refuses a file that is not a usable private key. Left out, git and ssh choose as they would.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

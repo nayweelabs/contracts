@@ -1,0 +1,31 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "Product",
+  "source": {
+    "name": "hubman",
+    "app": "hubman",
+    "version": "v1.2.0",
+    "contract": "v2"
+  },
+  "data": {
+    "product": "hubman",
+    "group": "hubman",
+    "kind": "github-release",
+    "status": "installed",
+    "version": "v1.2.0",
+    "bin": "/home/user/.local/bin/nw-hubman",
+    "repo": "nayweelabs/hubman",
+    "help": [
+      "nw-hubman",
+      "help"
+    ],
+    "output": "nw-hubman: installs, updates and removes my products\n",
+    "help_problem": {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "kind": "Problem",
+      "type": "failed",
+      "detail": "nw-hubman help did not finish within 10 seconds"
+    }
+  },
+  "errors": []
+}

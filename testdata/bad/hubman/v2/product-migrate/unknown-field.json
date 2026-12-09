@@ -1,0 +1,69 @@
+{
+  "apiVersion": "naywee/hubman/app/v2",
+  "kind": "ProductMigrate",
+  "source": {
+    "name": "designer",
+    "app": "hubman",
+    "version": "v2.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "product": "designer",
+    "version": "v11.0.0",
+    "folder": "/home/user/src/shop",
+    "command": [
+      "/home/user/.local/bin/nw-designer",
+      "project",
+      "migrate",
+      "-o",
+      "json"
+    ],
+    "from": "elderlygate/designer/design/v2",
+    "to": "naywee/designer/design/v3",
+    "written": true,
+    "files": [
+      {
+        "path": ".designer/shop/blocks.yml",
+        "from": "elderlygate/designer/design/v2",
+        "to": "naywee/designer/design/v3",
+        "result": "migrated",
+        "level": 1
+      },
+      {
+        "path": ".designer/shop/definitions.yml",
+        "from": "elderlygate/designer/design/v2",
+        "to": "naywee/designer/design/v3",
+        "result": "migrated"
+      }
+    ],
+    "answer": {
+      "apiVersion": "naywee/designer/app/v2",
+      "kind": "ProjectMigrate",
+      "source": {
+        "name": "shop",
+        "app": "designer",
+        "version": "v11.0.0",
+        "contract": "v2"
+      },
+      "data": [
+        {
+          "design": "shop",
+          "designFiles": {
+            "moves": [
+              {
+                "from": "blocks.yml",
+                "to": "blocks.yml"
+              },
+              {
+                "from": "definitions.yml",
+                "to": "definitions.yml"
+              }
+            ]
+          }
+        }
+      ],
+      "errors": []
+    }
+  },
+  "errors": []
+}
