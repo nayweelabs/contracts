@@ -34,7 +34,7 @@
       }
     },
     "spec": {
-      "description": "mankit's keys (theme, background, confirm, queue.wait, queue.limit, features, as mankit/v3 app-config $defs.spec), the person's commands, and gitman's own (keys, markers, base, repo_bases). Every key may be left out: a key not set takes its default, as gitman config list shows it, so a person writes only what they change.",
+      "description": "mankit's keys (theme, background, confirm, queue.wait, queue.limit, features, as mankit/v3 app-config $defs.spec), the person's commands, and gitman's own (keys, markers, base, repo_bases, repos). Every key may be left out: a key not set takes its default, as gitman config list shows it, so a person writes only what they change.",
       "type": "object",
       "properties": {
         "theme": {
@@ -93,11 +93,68 @@
                 "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/terminal"
               },
               "steps": {
-                "description": "For a sequence, in place of run: the ids of the commands it runs in order, built-in or the person's, one question for them all; each step's output shows under its name. An id that names no command is reported at start with its line.",
+                "description": "For a sequence, in place of run: what it runs, in order, one question for them all; each step's output shows under its name. A step is a command's id, built-in or the person's, or a step written out. An id that names no command is reported at start with its line. A step may name another sequence; a cycle (a sequence reaching itself, directly or through others) is refused at start with the line of the step that closes it.",
                 "type": "array",
                 "minItems": 1,
                 "items": {
-                  "$ref": "defs.schema.json#/$defs/commandId"
+                  "description": "One step: a command's id, or the step written out.",
+                  "oneOf": [
+                    {
+                      "$ref": "defs.schema.json#/$defs/commandId"
+                    },
+                    {
+                      "description": "A step written out: a command's id or a short shell line of its own, and what of its output later steps use.",
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "description": "The command it runs, by its id, built-in or the person's.",
+                          "$ref": "defs.schema.json#/$defs/commandId"
+                        },
+                        "run": {
+                          "description": "A shell line of its own, run in the repository, in place of id; its placeholders are filled as a command's run, and {name} takes what an earlier step saved as name.",
+                          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/run"
+                        },
+                        "save": {
+                          "description": "Keeps the step's output, trimmed, as {name} for the steps after it: in memory for that run only, shown in the step's output, never written to disk. A {name} no earlier step saves, a ready-made placeholder's name (such as repo, branch or input), and a name two steps of one sequence save are refused at start with their line.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]*$"
+                        },
+                        "match": {
+                          "description": "For a saved output only: a regular expression (RE2) whose first group is kept in place of the whole output, such as ^v(.*)$ keeping 1.4.2 of v1.4.2. When it does not match the output, the step fails, and on_fail decides whether the sequence goes on.",
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "oneOf": [
+                        {
+                          "required": [
+                            "id"
+                          ],
+                          "not": {
+                            "required": [
+                              "run"
+                            ]
+                          }
+                        },
+                        {
+                          "required": [
+                            "run"
+                          ],
+                          "not": {
+                            "required": [
+                              "id"
+                            ]
+                          }
+                        }
+                      ],
+                      "dependentRequired": {
+                        "match": [
+                          "save"
+                        ]
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
                 }
               },
               "on_fail": {
@@ -191,6 +248,30 @@
             "description": "Its base branch.",
             "type": "string",
             "minLength": 1
+          }
+        },
+        "repos": {
+          "description": "gitman's: the repositories it knows, which the switcher and Settings › repos list. A repository is added the first time gitman opens in it, or by repo add; repo remove takes it out. A folder that is gone stays listed, shown as gone, until it is removed.",
+          "type": "array",
+          "items": {
+            "description": "One known repository.",
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "description": "The repository's absolute path, as gitman opened it; a path listed twice is refused at start with its line.",
+                "type": "string",
+                "pattern": "^/"
+              },
+              "name": {
+                "description": "The name it shows under; left out is the folder's name.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
           }
         }
       },

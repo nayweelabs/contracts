@@ -29,6 +29,21 @@
           "pull"
         ],
         "on_fail": "stop"
+      },
+      {
+        "id": "release.next",
+        "label": "tag the next patch release",
+        "steps": [
+          {
+            "run": "git describe --tags --abbrev=0",
+            "save": "last",
+            "match": "^v(.*)$"
+          },
+          {
+            "run": "echo next after {last}"
+          }
+        ],
+        "on_fail": "continue"
       }
     ],
     "keys": {
@@ -52,6 +67,15 @@
     "base": "develop",
     "repo_bases": {
       "/home/user/src/legacy": "master"
-    }
+    },
+    "repos": [
+      {
+        "path": "/home/user/src/website"
+      },
+      {
+        "path": "/home/user/src/legacy",
+        "name": "old site"
+      }
+    ]
   }
 }
