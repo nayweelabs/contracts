@@ -1,0 +1,19 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "Error",
+  "source": {
+    "name": "shop",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": null,
+  "errors": [
+    {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "kind": "Problem",
+      "type": "not_found",
+      "detail": "no branch named feature/basket"
+    }
+  ]
+}

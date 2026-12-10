@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/defs.schema.json",
+  "title": "gitman shapes",
+  "description": "The shapes gitman's answers and its config share: a commit's names, a person, a commit row, a changed file, a status entry, a branch row, a command's id, key and view, a marker's state and colour, each written once so every answer that holds one means the same by it. The document itself takes one of each, so its sample shows them.",
+  "type": "object",
+  "properties": {
+    "hash": {
+      "$ref": "defs.schema.json#/$defs/hash"
+    },
+    "short": {
+      "$ref": "defs.schema.json#/$defs/short"
+    },
+    "branchName": {
+      "$ref": "defs.schema.json#/$defs/branchName"
+    },
+    "path": {
+      "$ref": "defs.schema.json#/$defs/path"
+    },
+    "person": {
+      "$ref": "defs.schema.json#/$defs/person"
+    },
+    "commit": {
+      "$ref": "defs.schema.json#/$defs/commit"
+    },
+    "commitBrief": {
+      "$ref": "defs.schema.json#/$defs/commitBrief"
+    },
+    "change": {
+      "$ref": "defs.schema.json#/$defs/change"
+    },
+    "fileChange": {
+      "$ref": "defs.schema.json#/$defs/fileChange"
+    },
+    "entry": {
+      "$ref": "defs.schema.json#/$defs/entry"
+    },
+    "branch": {
+      "$ref": "defs.schema.json#/$defs/branch"
+    },
+    "commandId": {
+      "$ref": "defs.schema.json#/$defs/commandId"
+    },
+    "key": {
+      "$ref": "defs.schema.json#/$defs/key"
+    },
+    "view": {
+      "$ref": "defs.schema.json#/$defs/view"
+    },
+    "onFail": {
+      "$ref": "defs.schema.json#/$defs/onFail"
+    },
+    "markerState": {
+      "$ref": "defs.schema.json#/$defs/markerState"
+    },
+    "color": {
+      "$ref": "defs.schema.json#/$defs/color"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "hash": {
+      "description": "A commit's full object name as git gives it: 40 lowercase hex characters, or 64 in a SHA-256 repository. A reader names the commit by it in any later command.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+    },
+    "short": {
+      "description": "The commit's object name shortened as git shortens it in this repository (at least 4 hex characters, longer when 4 would name two objects), the form a person reads and types.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{4,63}$"
+    },
+    "branchName": {
+      "description": "A branch's short name as git prints it: main for a local branch, origin/main for a remote-tracking one.",
+      "type": "string",
+      "minLength": 1
+    },
+    "path": {
+      "description": "A file's path relative to the repository's top folder, with / between folders on every system, as git names it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "person": {
+      "description": "Who made or committed a change, and when, as the commit records it.",
+      "type": "object",
+      "required": [
+        "name",
+        "email",
+        "date"
+      ],
+      "properties": {
+        "name": {
+          "description": "The name as recorded in the commit.",
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "description": "The email as recorded in the commit; it may be empty, as git takes any text there.",
+          "type": "string"
+        },
+        "date": {
+          "description": "When, as the commit records it, with its offset from UTC (RFC 3339).",
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "commit": {
+      "description": "One commit as a row of history: who, when, what it points from and its first line, so a list of commits needs no second read.",
+      "type": "object",
+      "required": [
+        "hash",
+        "short",
+        "parents",
+        "author",
+        "committer",
+        "refs",
+        "subject"
+      ],
+      "properties": {
+        "hash": {
+          "description": "Its full object name.",
+          "$ref": "defs.schema.json#/$defs/hash"
+        },
+        "short": {
+          "description": "Its shortened object name, as the rows show it.",
+          "$ref": "defs.schema.json#/$defs/short"
+        },
+        "parents": {
+          "description": "The full object names of its parents, first parent first: none for a root commit, two or more for a merge.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/hash"
+          }
+        },
+        "author": {
+          "description": "Who wrote the change, and when.",
+          "$ref": "defs.schema.json#/$defs/person"
+        },
+        "committer": {
+          "description": "Who made the commit, and when; another person and time than the author after a rebase, a cherry-pick or an applied patch.",
+          "$ref": "defs.schema.json#/$defs/person"
+        },
+        "refs": {
+          "description": "The branches, tags and HEAD that point at it, as git decorates it (HEAD -> main, origin/main, tag: v1.0.0); empty when none does.",
+          "type": "array",
+          "items": {
+            "description": "One decoration, as git prints it.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "subject": {
+          "description": "The first line of its message; it may be empty, as git allows an empty message.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "commitBrief": {
+      "description": "A commit named in passing, such as a branch's last commit: enough to show it on one line and to ask for it in full.",
+      "type": "object",
+      "required": [
+        "hash",
+        "short",
+        "author",
+        "subject"
+      ],
+      "properties": {
+        "hash": {
+          "description": "Its full object name.",
+          "$ref": "defs.schema.json#/$defs/hash"
+        },
+        "short": {
+          "description": "Its shortened object name.",
+          "$ref": "defs.schema.json#/$defs/short"
+        },
+        "author": {
+          "description": "Who wrote the change, and when.",
+          "$ref": "defs.schema.json#/$defs/person"
+        },
+        "subject": {
+          "description": "The first line of its message.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "change": {
+      "description": "How a commit changed a file, as git's name-status letter: A added, M modified, D deleted, R renamed, C copied, T type changed (a file became a link, or the other way).",
+      "enum": [
+        "A",
+        "M",
+        "D",
+        "R",
+        "C",
+        "T"
+      ]
+    },
+    "fileChange": {
+      "description": "One file a commit changed, with its line counts, compared with the commit's first parent.",
+      "type": "object",
+      "required": [
+        "change",
+        "path",
+        "old_path",
+        "added",
+        "deleted"
+      ],
+      "properties": {
+        "change": {
+          "description": "How the file changed.",
+          "$ref": "defs.schema.json#/$defs/change"
+        },
+        "path": {
+          "description": "The file's path after the commit.",
+          "$ref": "defs.schema.json#/$defs/path"
+        },
+        "old_path": {
+          "description": "The path before, for a rename or a copy; null for every other change.",
+          "anyOf": [
+            {
+              "$ref": "defs.schema.json#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "added": {
+          "description": "Lines added; null for a binary file, which has no lines.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "deleted": {
+          "description": "Lines deleted; null for a binary file.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "entry": {
+      "description": "One path that differs from the last commit in the working tree or the index, as git status gives it.",
+      "type": "object",
+      "required": [
+        "code",
+        "path",
+        "old_path"
+      ],
+      "properties": {
+        "code": {
+          "description": "Two characters, X then Y as git status --porcelain=v2 gives them: X is the index (staged) side and Y the working tree side, each one of . (unchanged), M, T, A, D, R, C or U (unmerged, a conflict); ?? is a new file git does not track and !! an ignored one.",
+          "type": "string",
+          "pattern": "^([.MTADRCU]{2}|\\?\\?|!!)$"
+        },
+        "path": {
+          "description": "The path now.",
+          "$ref": "defs.schema.json#/$defs/path"
+        },
+        "old_path": {
+          "description": "The path before, for a staged rename or copy; null for every other entry.",
+          "anyOf": [
+            {
+              "$ref": "defs.schema.json#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "branch": {
+      "description": "One branch as a row of the branch list: where it points, what it follows and how far apart they are.",
+      "type": "object",
+      "required": [
+        "name",
+        "remote",
+        "current",
+        "hash",
+        "short",
+        "upstream",
+        "ahead",
+        "behind",
+        "upstream_gone",
+        "date",
+        "subject"
+      ],
+      "properties": {
+        "name": {
+          "description": "Its short name.",
+          "$ref": "defs.schema.json#/$defs/branchName"
+        },
+        "remote": {
+          "description": "Whether it is a remote-tracking branch (origin/main) rather than a local one.",
+          "type": "boolean"
+        },
+        "current": {
+          "description": "Whether it is the branch checked out in this working tree.",
+          "type": "boolean"
+        },
+        "hash": {
+          "description": "The full object name of the commit it points at.",
+          "$ref": "defs.schema.json#/$defs/hash"
+        },
+        "short": {
+          "description": "That commit's shortened object name.",
+          "$ref": "defs.schema.json#/$defs/short"
+        },
+        "upstream": {
+          "description": "The remote-tracking branch it follows; null for a remote-tracking branch and a local one that follows none.",
+          "anyOf": [
+            {
+              "$ref": "defs.schema.json#/$defs/branchName"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ahead": {
+          "description": "Commits it has that its upstream has not; null when it has no upstream, or the upstream is gone.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "behind": {
+          "description": "Commits its upstream has that it has not; null as for ahead.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "upstream_gone": {
+          "description": "Whether it follows an upstream that no longer exists, as the branch was deleted on the remote and a fetch pruned it.",
+          "type": "boolean"
+        },
+        "date": {
+          "description": "The committer date of the commit it points at (RFC 3339): how long ago it last moved.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "subject": {
+          "description": "The first line of that commit's message.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "commandId": {
+      "description": "A command's id, as mankit writes a command's id; gitman adds that it is unique among every command, built-in (gitman's own, such as fetch or changes.delete) and the person's, and that keys, steps, the favorites file and the palette name a command by it.",
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/id"
+    },
+    "key": {
+      "description": "A key that runs a command in a view, as mankit writes a command's key; gitman adds that two commands on one key in one view are reported at start with the line.",
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/key"
+    },
+    "view": {
+      "description": "Where a command works: all, or one of gitman's views. An open word, as views may be added. Known words: all, browse, changes, settings.",
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    },
+    "onFail": {
+      "description": "What a sequence does when one of its steps fails: stop leaves the steps after it unrun, continue runs them anyway.",
+      "enum": [
+        "stop",
+        "continue"
+      ]
+    },
+    "markerState": {
+      "description": "A state a row can be in, which a marker shows; an open word, as states may be added. Known words: checked-out (the branch checked out here), ahead and behind (against the upstream), not-pushed (a commit or branch the remote has not got), in-base (already in the base branch), upstream-gone (the upstream was deleted on the remote), tag (a commit a tag points at), staged, not-staged, new-file (a file git does not track yet).",
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    },
+    "color": {
+      "description": "A colour of the theme, by name, so a marker follows the theme and background in use and NO_COLOR. An open word, as theme colours may be added. Known words: accent, dim, good, warn, bad, info, blue, text.",
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    }
+  }
+}

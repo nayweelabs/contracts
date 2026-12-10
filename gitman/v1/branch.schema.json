@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/branch.schema.json",
+  "title": "branch",
+  "description": "One branch's state, as `gitman branch show <name> -o json` gives it and the details card (i on a branch) shows it: against its upstream and the base, its last commit, where it was cut from and the worktree it is checked out in, so the card and a script read the same facts.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always Branch, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Branch"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The branch's state.",
+          "type": "object",
+          "required": [
+            "name",
+            "current",
+            "upstream",
+            "base",
+            "last_commit",
+            "created_from",
+            "worktree"
+          ],
+          "properties": {
+            "name": {
+              "description": "Its short name.",
+              "$ref": "defs.schema.json#/$defs/branchName"
+            },
+            "current": {
+              "description": "Whether it is checked out in this working tree.",
+              "type": "boolean"
+            },
+            "upstream": {
+              "description": "How it stands against the remote-tracking branch it follows; null when it follows none.",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "description": "Its upstream.",
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "gone",
+                    "ahead",
+                    "behind"
+                  ],
+                  "properties": {
+                    "name": {
+                      "description": "The upstream's short name.",
+                      "$ref": "defs.schema.json#/$defs/branchName"
+                    },
+                    "gone": {
+                      "description": "Whether the upstream was deleted on the remote; ahead and behind are then null.",
+                      "type": "boolean"
+                    },
+                    "ahead": {
+                      "description": "Commits the branch has that the upstream has not: not pushed yet; null when the upstream is gone.",
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "behind": {
+                      "description": "Commits the upstream has that the branch has not: to pull; null when the upstream is gone.",
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "base": {
+              "description": "How it stands against the base branch; null when it is the base itself.",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "description": "Against the base.",
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "ahead",
+                    "behind",
+                    "merged"
+                  ],
+                  "properties": {
+                    "name": {
+                      "description": "The base: the repository's entry in config.yaml repo_bases, else base.",
+                      "$ref": "defs.schema.json#/$defs/branchName"
+                    },
+                    "ahead": {
+                      "description": "Commits it has that the base has not.",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "behind": {
+                      "description": "Commits the base has that it has not.",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "merged": {
+                      "description": "Whether the base holds everything on it, so it can be deleted without losing work.",
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "last_commit": {
+              "description": "The commit it points at.",
+              "$ref": "defs.schema.json#/$defs/commitBrief"
+            },
+            "created_from": {
+              "description": "Where it was cut: the branch and commit it split from, as far as git can tell from the reflog and the base; null when it cannot.",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "description": "The split point.",
+                  "type": "object",
+                  "required": [
+                    "branch",
+                    "hash",
+                    "date"
+                  ],
+                  "properties": {
+                    "branch": {
+                      "description": "The branch it split from.",
+                      "$ref": "defs.schema.json#/$defs/branchName"
+                    },
+                    "hash": {
+                      "description": "The commit it split at.",
+                      "$ref": "defs.schema.json#/$defs/hash"
+                    },
+                    "date": {
+                      "description": "When it split, the reflog's date of the branch's first entry, else the split commit's committer date (RFC 3339).",
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "worktree": {
+              "description": "The absolute path of the working tree it is checked out in, this one or another (git worktree); null when it is checked out nowhere.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

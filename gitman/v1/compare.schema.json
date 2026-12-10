@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/compare.schema.json",
+  "title": "compare",
+  "description": "How one branch differs from another, as `gitman compare [base] [head] -o json` gives it: how far apart they are and the commits only on each side, like a pull request of head into base.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always Compare, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Compare"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The two sides and what only each has.",
+          "type": "object",
+          "required": [
+            "base",
+            "head",
+            "ahead",
+            "behind",
+            "only_in_head",
+            "only_in_base"
+          ],
+          "properties": {
+            "base": {
+              "description": "The branch or revision compared against, as resolved: the one given, else the repository's base.",
+              "type": "string",
+              "minLength": 1
+            },
+            "head": {
+              "description": "The branch or revision compared, as given; HEAD when none was.",
+              "type": "string",
+              "minLength": 1
+            },
+            "ahead": {
+              "description": "Commits head has that base has not.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "behind": {
+              "description": "Commits base has that head has not.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "only_in_head": {
+              "description": "Those commits of head, newest first.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/commit"
+              }
+            },
+            "only_in_base": {
+              "description": "Those commits of base, newest first.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/commit"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

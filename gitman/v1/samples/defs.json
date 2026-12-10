@@ -1,0 +1,75 @@
+{
+  "hash": "7b60bcc2a91f3e27c0d4b5e6f708192a3b4c5d6e",
+  "short": "7b60bcc",
+  "branchName": "origin/main",
+  "path": "web/cart.ts",
+  "person": {
+    "name": "Ada Example",
+    "email": "ada@example.com",
+    "date": "2026-12-09T14:02:11+01:00"
+  },
+  "commit": {
+    "hash": "7b60bcc2a91f3e27c0d4b5e6f708192a3b4c5d6e",
+    "short": "7b60bcc",
+    "parents": [
+      "8e031104d2c7a9b16e5f4a3b2c1d0e9f8a7b6c5d"
+    ],
+    "author": {
+      "name": "Ada Example",
+      "email": "ada@example.com",
+      "date": "2026-12-09T14:02:11+01:00"
+    },
+    "committer": {
+      "name": "Ada Example",
+      "email": "ada@example.com",
+      "date": "2026-12-09T14:02:11+01:00"
+    },
+    "refs": [
+      "HEAD -> feature/cart",
+      "origin/feature/cart"
+    ],
+    "subject": "Add cart total"
+  },
+  "commitBrief": {
+    "hash": "7b60bcc2a91f3e27c0d4b5e6f708192a3b4c5d6e",
+    "short": "7b60bcc",
+    "author": {
+      "name": "Ada Example",
+      "email": "ada@example.com",
+      "date": "2026-12-09T14:02:11+01:00"
+    },
+    "subject": "Add cart total"
+  },
+  "change": "R",
+  "fileChange": {
+    "change": "R",
+    "path": "web/cart.ts",
+    "old_path": "web/basket.ts",
+    "added": 2,
+    "deleted": 0
+  },
+  "entry": {
+    "code": ".M",
+    "path": "web/drawer.tsx",
+    "old_path": null
+  },
+  "branch": {
+    "name": "feature/cart",
+    "remote": false,
+    "current": true,
+    "hash": "7b60bcc2a91f3e27c0d4b5e6f708192a3b4c5d6e",
+    "short": "7b60bcc",
+    "upstream": "origin/feature/cart",
+    "ahead": 1,
+    "behind": 0,
+    "upstream_gone": false,
+    "date": "2026-12-09T14:02:11+01:00",
+    "subject": "Add cart total"
+  },
+  "commandId": "changes.delete",
+  "key": "ctrl+d",
+  "view": "changes",
+  "onFail": "continue",
+  "markerState": "not-pushed",
+  "color": "warn"
+}

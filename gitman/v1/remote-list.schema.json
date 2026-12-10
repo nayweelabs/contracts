@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/remote-list.schema.json",
+  "title": "remote list",
+  "description": "The repository's remotes, as `gitman remote -o json` gives them. None is an empty list.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always RemoteList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RemoteList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The remotes, in git's order.",
+          "type": "array",
+          "items": {
+            "description": "One remote.",
+            "type": "object",
+            "required": [
+              "name",
+              "url"
+            ],
+            "properties": {
+              "name": {
+                "description": "Its name, such as origin.",
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "description": "The address git fetches from, as configured with any credentials stripped before answering: gitman removes the user-info part of an http or https address (https://user:TOKEN@host/... gives https://host/...), so a token never reaches stdout or the web UI. A user name with no password in an ssh address (git@host:path, ssh://git@host/path) is kept, as it is no secret. An address that still carries user:password@, or any user-info over http or https, is refused.",
+                "type": "string",
+                "minLength": 1,
+                "not": {
+                  "anyOf": [
+                    {
+                      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*://[^/@]*:[^/@]*@"
+                    },
+                    {
+                      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/@]*@"
+                    }
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}
