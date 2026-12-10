@@ -1,0 +1,23 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261208-ac67
+  title: Config schema wording fixes
+  created_at: 2026-12-08T02:06:47.381Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999701976776
+  tags: [chore, 'epic:designer/after-v11', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## What
+
+    Config schema wording lows (still open on ai/epic/v11): the word "layer" in the rule and rule.id descriptions; an awkward repeat in config.schema.json near line 396; the ADR-STYLE-1 citation near line 427 is unchecked; the L4 sample `settled-off-block` source goes back to "design". Fold into the next config PR if one is open.
+
+    ## Done when
+
+    - [ ] The "layer" wording is replaced.
+    - [ ] The repeat is cut and the ADR-STYLE-1 citation is checked.
+    - [ ] The sample source reads "design".
