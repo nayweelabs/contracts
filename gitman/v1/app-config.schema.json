@@ -231,6 +231,11 @@
             "additionalProperties": false
           }
         },
+        "git": {
+          "description": "gitman's: which git program it runs, as one machine may have several. default, or the key empty or left out (the starter's value), is the git found first on PATH, as the console finds it; an absolute path is that git program. gitman never installs git: it checks the chosen git once at start, and after Settings › git changes it, and refuses to work with a problem when the git is not there (failed, git_missing) or older than gitman needs (refused, git_too_old, naming the version found and the version needed). Every git gitman runs is this one, and the person's own command lines run with its folder first on PATH, so their git is the same one.",
+          "type": "string",
+          "pattern": "^(default|/.*)?$"
+        },
         "base": {
           "description": "gitman's: the base branch of every repository with no entry in repo_bases, the branch compares are made against (ahead and behind, in-base, the commits and files of a branch); its default is main, or master in a repository with no main.",
           "type": "string",
