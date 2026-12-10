@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.naywee.com/gitman/v1/command-list.schema.json",
-  "title": "command list",
-  "description": "Every command gitman offers, built-in and the person's own from config.yaml, with the key that runs it in its view, as `gitman command list -o json` gives it and Settings, commands, shows it.",
+  "$id": "https://schemas.naywee.com/gitman/v1/palette-command-list.schema.json",
+  "title": "palette command list",
+  "description": "Every command gitman offers, built-in and the person's own from config.yaml, with the key that runs it in its view, as `gitman command list -o json` gives it and Settings, commands, shows it. Its kind is PaletteCommandList, not CommandList: mankit/v4's CommandList (GET /api/commands) is the commands a server serves over HTTP, which mankit serve gives for every app under the app's own apiVersion, so the two answers keep two kinds.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -14,8 +14,8 @@
           "const": "naywee/gitman/app/v1"
         },
         "kind": {
-          "description": "Always CommandList, the kind of this answer, so a reader knows which schema its data meets.",
-          "const": "CommandList"
+          "description": "Always PaletteCommandList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "PaletteCommandList"
         },
         "source": {
           "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
@@ -93,7 +93,7 @@
                 ]
               },
               "on_fail": {
-                "description": "For a sequence, what it does when a step fails; null for a single command.",
+                "description": "For a sequence, what it does when a step fails: the sequence's on_fail, stop when the file leaves it out; null for a single command.",
                 "anyOf": [
                   {
                     "type": "null"

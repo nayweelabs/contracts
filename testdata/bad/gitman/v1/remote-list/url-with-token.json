@@ -1,0 +1,17 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "RemoteList",
+  "source": {
+    "name": "shop",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": [
+    {
+      "name": "origin",
+      "url": "https://TOKEN123@example.com/shop/web.git"
+    }
+  ],
+  "errors": []
+}

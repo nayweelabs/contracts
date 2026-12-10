@@ -359,14 +359,12 @@
       "additionalProperties": false
     },
     "commandId": {
-      "description": "A command's id, built-in (gitman's own, such as fetch or changes.delete) or the person's (from config.yaml), unique among all of them and with no space; keys, steps, the favorites file and the palette name a command by it.",
-      "type": "string",
-      "pattern": "^\\S+$"
+      "description": "A command's id, as mankit writes a command's id; gitman adds that it is unique among every command, built-in (gitman's own, such as fetch or changes.delete) and the person's, and that keys, steps, the favorites file and the palette name a command by it.",
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/id"
     },
     "key": {
-      "description": "A key that runs a command in a view, written as mankit writes a command's key: one character, ctrl+<letter>, alt+<character> or a named key (f1 to f12, home, end, pgup and the like). The keys the terminal keeps (ctrl+c, ctrl+i, ctrl+m, ctrl+[, ctrl+s, ctrl+q, ctrl+b) are refused, and two commands on one key in one view are reported at start with the line.",
-      "type": "string",
-      "minLength": 1
+      "description": "A key that runs a command in a view, as mankit writes a command's key; gitman adds that two commands on one key in one view are reported at start with the line.",
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/key"
     },
     "view": {
       "description": "Where a command works: all, or one of gitman's views. An open word, as views may be added. Known words: all, browse, changes, settings.",

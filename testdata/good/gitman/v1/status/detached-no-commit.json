@@ -11,8 +11,8 @@
     "branch": null,
     "head": null,
     "upstream": null,
-    "ahead": 0,
-    "behind": 0,
+    "ahead": null,
+    "behind": null,
     "in_progress": "rebase",
     "entries": []
   },

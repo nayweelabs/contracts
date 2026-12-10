@@ -47,9 +47,19 @@
                 "minLength": 1
               },
               "url": {
-                "description": "The address git fetches from, as configured.",
+                "description": "The address git fetches from, as configured with any credentials stripped before answering: gitman removes the user-info part of an http or https address (https://user:TOKEN@host/... gives https://host/...), so a token never reaches stdout or the web UI. A user name with no password in an ssh address (git@host:path, ssh://git@host/path) is kept, as it is no secret. An address that still carries user:password@, or any user-info over http or https, is refused.",
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "not": {
+                  "anyOf": [
+                    {
+                      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*://[^/@]*:[^/@]*@"
+                    },
+                    {
+                      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/@]*@"
+                    }
+                  ]
+                }
               }
             },
             "additionalProperties": false

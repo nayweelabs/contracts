@@ -77,13 +77,19 @@
               ]
             },
             "ahead": {
-              "description": "Commits the branch has that its upstream has not; 0 with no upstream.",
-              "type": "integer",
+              "description": "Commits the branch has that its upstream has not; null with no upstream or a gone one, as everywhere in this contract.",
+              "type": [
+                "integer",
+                "null"
+              ],
               "minimum": 0
             },
             "behind": {
-              "description": "Commits its upstream has that the branch has not; 0 with no upstream.",
-              "type": "integer",
+              "description": "Commits its upstream has that the branch has not; null with no upstream or a gone one.",
+              "type": [
+                "integer",
+                "null"
+              ],
               "minimum": 0
             },
             "in_progress": {

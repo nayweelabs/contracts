@@ -1,6 +1,6 @@
 {
   "apiVersion": "naywee/gitman/app/v1",
-  "kind": "CommandList",
+  "kind": "PaletteCommandList",
   "source": {
     "name": "shop",
     "app": "gitman",
@@ -13,7 +13,7 @@
       "key": "F",
       "label": "fetch",
       "view": "all",
-      "source": "built-in",
+      "source": "plugin",
       "steps": null,
       "on_fail": null
     },

@@ -75,7 +75,7 @@
               "$ref": "defs.schema.json#/$defs/person"
             },
             "refs": {
-              "description": "The branches, tags and HEAD pointing at it, as git decorates it.",
+              "description": "The branches, tags and HEAD pointing at it, as git decorates it, for display only; a reader takes tags from tags and branches from branches.",
               "type": "array",
               "items": {
                 "description": "One decoration, as git prints it.",
@@ -110,7 +110,7 @@
               "type": "boolean"
             },
             "base": {
-              "description": "The base branch in_base is judged against: the repository's chosen base, else the config's base.",
+              "description": "The base branch in_base is judged against: the repository's entry in config.yaml repo_bases, else base.",
               "$ref": "defs.schema.json#/$defs/branchName"
             },
             "in_base": {
@@ -118,7 +118,7 @@
               "type": "boolean"
             },
             "tags": {
-              "description": "The tags pointing at it.",
+              "description": "The tags pointing at it, the structured form of the tags in refs.",
               "type": "array",
               "items": {
                 "description": "A tag's name.",

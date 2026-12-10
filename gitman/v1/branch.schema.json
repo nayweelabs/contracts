@@ -72,17 +72,23 @@
                       "$ref": "defs.schema.json#/$defs/branchName"
                     },
                     "gone": {
-                      "description": "Whether the upstream was deleted on the remote; ahead and behind are then 0.",
+                      "description": "Whether the upstream was deleted on the remote; ahead and behind are then null.",
                       "type": "boolean"
                     },
                     "ahead": {
-                      "description": "Commits the branch has that the upstream has not: not pushed yet.",
-                      "type": "integer",
+                      "description": "Commits the branch has that the upstream has not: not pushed yet; null when the upstream is gone.",
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
                       "minimum": 0
                     },
                     "behind": {
-                      "description": "Commits the upstream has that the branch has not: to pull.",
-                      "type": "integer",
+                      "description": "Commits the upstream has that the branch has not: to pull; null when the upstream is gone.",
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
                       "minimum": 0
                     }
                   },
@@ -107,7 +113,7 @@
                   ],
                   "properties": {
                     "name": {
-                      "description": "The base: the repository's chosen base, else the config's base.",
+                      "description": "The base: the repository's entry in config.yaml repo_bases, else base.",
                       "$ref": "defs.schema.json#/$defs/branchName"
                     },
                     "ahead": {

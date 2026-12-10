@@ -49,6 +49,9 @@
         "letter": "T"
       }
     },
-    "base": "develop"
+    "base": "develop",
+    "repo_bases": {
+      "/home/user/src/legacy": "master"
+    }
   }
 }

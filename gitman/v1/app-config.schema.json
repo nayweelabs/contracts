@@ -34,7 +34,7 @@
       }
     },
     "spec": {
-      "description": "mankit's keys (theme, background, confirm, queue.wait, queue.limit, features, as mankit/v3 app-config $defs.spec), the person's commands, and gitman's own (keys, markers, base). Every key may be left out: a key not set takes its default, as gitman config list shows it, so a person writes only what they change.",
+      "description": "mankit's keys (theme, background, confirm, queue.wait, queue.limit, features, as mankit/v3 app-config $defs.spec), the person's commands, and gitman's own (keys, markers, base, repo_bases). Every key may be left out: a key not set takes its default, as gitman config list shows it, so a person writes only what they change.",
       "type": "object",
       "properties": {
         "theme": {
@@ -161,7 +161,7 @@
             "minProperties": 1,
             "properties": {
               "letter": {
-                "description": "The one character the row shows for the state, such as ✓ or M.",
+                "description": "The one character (one code point, so an emoji with a variation selector does not fit) the row shows for the state, such as ✓ or M.",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 1
@@ -175,9 +175,23 @@
           }
         },
         "base": {
-          "description": "gitman's: the branch compares are made against (ahead and behind, in-base, the commits and files of a branch) in a repository where none was chosen with b; its default is main, or master in a repository with no main.",
+          "description": "gitman's: the base branch of every repository with no entry in repo_bases, the branch compares are made against (ahead and behind, in-base, the commits and files of a branch); its default is main, or master in a repository with no main.",
           "type": "string",
           "minLength": 1
+        },
+        "repo_bases": {
+          "description": "gitman's: the base branch of one repository, by the repository's absolute path, over base. The dashboard's b writes the repository's entry, so the choice is kept across starts; a repository not named takes base.",
+          "type": "object",
+          "propertyNames": {
+            "description": "The repository's absolute path, as gitman opened it.",
+            "type": "string",
+            "pattern": "^/"
+          },
+          "additionalProperties": {
+            "description": "Its base branch.",
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "additionalProperties": false
