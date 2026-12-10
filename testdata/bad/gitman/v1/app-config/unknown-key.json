@@ -1,0 +1,55 @@
+{
+  "apiVersion": "naywee/gitman/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "gitman"
+  },
+  "spec": {
+    "theme": "nord",
+    "background": "auto",
+    "confirm": {
+      "delete": "name",
+      "focus": "never"
+    },
+    "commands": [
+      {
+        "id": "stash",
+        "key": "z",
+        "label": "stash changes",
+        "view": "changes",
+        "run": "git stash push --include-untracked -m {input}",
+        "ask": "stash message"
+      },
+      {
+        "id": "sync",
+        "key": "S",
+        "label": "fetch then pull",
+        "steps": [
+          "fetch",
+          "pull"
+        ],
+        "on_fail": "stop"
+      }
+    ],
+    "keys": {
+      "changes.delete": "d",
+      "changes.untrack": "D",
+      "fetch": "f"
+    },
+    "markers": {
+      "checked-out": {
+        "letter": "●",
+        "color": "accent"
+      },
+      "in-base": {
+        "letter": "✓",
+        "color": "dim"
+      },
+      "tag": {
+        "letter": "T"
+      }
+    },
+    "base": "develop",
+    "colour": "nord"
+  }
+}

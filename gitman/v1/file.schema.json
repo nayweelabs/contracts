@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/file.schema.json",
+  "title": "file",
+  "description": "One file's state, as `gitman file show <path> -o json` gives it and the details card (i on a file) shows it: its change in the selected commit or in the working tree, its lines, whether it changed again since, its size, last change, history and the name it had before, so the card and a script read the same facts.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always File, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "File"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The file's state.",
+          "type": "object",
+          "required": [
+            "path",
+            "commit",
+            "change",
+            "added",
+            "deleted",
+            "now",
+            "size",
+            "last_change",
+            "history",
+            "renamed_from"
+          ],
+          "properties": {
+            "path": {
+              "description": "Its path.",
+              "$ref": "defs.schema.json#/$defs/path"
+            },
+            "commit": {
+              "description": "The commit whose change of it this is; null for its change in the working tree.",
+              "anyOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "change": {
+              "description": "How it changed in that commit, as the change letters; in the working tree, ? for a new file git does not track.",
+              "anyOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/change"
+                },
+                {
+                  "const": "?"
+                }
+              ]
+            },
+            "added": {
+              "description": "Lines added by that change; null for a binary file.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "deleted": {
+              "description": "Lines deleted by that change; null for a binary file.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "now": {
+              "description": "Its working tree status now, as a status entry's two characters, so a person sees it changed again since the commit; null when it does not differ from the last commit.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([.MTADRCU]{2}|\\?\\?|!!)$"
+            },
+            "size": {
+              "description": "The file on disk now; null when it is not on disk, as it was deleted.",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "description": "Its size.",
+                  "type": "object",
+                  "required": [
+                    "bytes",
+                    "binary"
+                  ],
+                  "properties": {
+                    "bytes": {
+                      "description": "Its size in bytes.",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "binary": {
+                      "description": "Whether git takes it as binary, so it has no lines to show.",
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "last_change": {
+              "description": "The last commit that changed it; null for a file never committed.",
+              "anyOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/commitBrief"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "history": {
+              "description": "How many commits changed it, following its renames.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "renamed_from": {
+              "description": "The path it had before its last rename, and when; null when it was never renamed.",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "description": "The rename.",
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "hash",
+                    "date"
+                  ],
+                  "properties": {
+                    "path": {
+                      "description": "Its path before.",
+                      "$ref": "defs.schema.json#/$defs/path"
+                    },
+                    "hash": {
+                      "description": "The commit that renamed it.",
+                      "$ref": "defs.schema.json#/$defs/hash"
+                    },
+                    "date": {
+                      "description": "That commit's committer date (RFC 3339).",
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

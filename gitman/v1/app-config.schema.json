@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/app-config.schema.json",
+  "title": "app config",
+  "description": "gitman's config.yaml in the form naywee/gitman/config/v1: mankit/v3 app-config's header and mankit's keys, with gitman's own keys beside them and nothing else, so a typo in a key is refused. It refs mankit's header and keys one by one, not app-config whole, because gitman's commands take a sequence (steps, on_fail) that mankit's shared command shape does not; mankit's other apps keep that shape. spec is closed (CT-RULE-4) because gitman v2 and v3 never share this file: v3 keeps it in the naywee folders. gitman reads and writes it through mankit, which moves a bare config.yaml, the form before it with the same keys at the top and no apiVersion, into spec once, by itself, saying so. A key mankit adds later is a new gitman config form.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/gitman/config/v1, the form of gitman's config file (apiversion/v2/forms.yaml), so a reader knows which schema it meets.",
+      "const": "naywee/gitman/config/v1"
+    },
+    "kind": {
+      "description": "Always Config, the kind of this file.",
+      "const": "Config"
+    },
+    "metadata": {
+      "description": "What names the file, as mankit/v3 app-config's metadata, its id narrowed to gitman's.",
+      "allOf": [
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/metadata"
+        }
+      ],
+      "properties": {
+        "id": {
+          "description": "Always gitman, gitman's product ID, so a config copied into another app's folder is refused rather than read as that app's.",
+          "const": "gitman"
+        }
+      }
+    },
+    "spec": {
+      "description": "mankit's keys (theme, background, confirm, queue.wait, queue.limit, features, as mankit/v3 app-config $defs.spec), the person's commands, and gitman's own (keys, markers, base). Every key may be left out: a key not set takes its default, as gitman config list shows it, so a person writes only what they change.",
+      "type": "object",
+      "properties": {
+        "theme": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec/properties/theme"
+        },
+        "background": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec/properties/background"
+        },
+        "confirm": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec/properties/confirm"
+        },
+        "queue.wait": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec/properties/queue.wait"
+        },
+        "queue.limit": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec/properties/queue.limit"
+        },
+        "features": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec/properties/features"
+        },
+        "commands": {
+          "description": "The person's own commands, each in the palette, on its key when the key is free in its view, and starrable for the footer; gitman's built-in commands are not written here.",
+          "type": "array",
+          "items": {
+            "description": "One of the person's own commands: mankit's command shape (mankit/v3 app-config $defs.command) with a sequence beside it, either run, a shell line, or steps, other commands' ids, never both.",
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "description": "Its id, unique among every command, built-in or the person's.",
+                "$ref": "defs.schema.json#/$defs/commandId"
+              },
+              "key": {
+                "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/key"
+              },
+              "label": {
+                "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/label"
+              },
+              "view": {
+                "description": "Where it works; left out is all.",
+                "$ref": "defs.schema.json#/$defs/view"
+              },
+              "run": {
+                "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/run"
+              },
+              "ask": {
+                "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/ask"
+              },
+              "confirm": {
+                "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/confirm"
+              },
+              "terminal": {
+                "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/terminal"
+              },
+              "steps": {
+                "description": "For a sequence, in place of run: the ids of the commands it runs in order, built-in or the person's, one question for them all; each step's output shows under its name. An id that names no command is reported at start with its line.",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "defs.schema.json#/$defs/commandId"
+                }
+              },
+              "on_fail": {
+                "description": "For a sequence only: what it does when a step fails; left out is stop.",
+                "$ref": "defs.schema.json#/$defs/onFail"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "run"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "steps"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "on_fail"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "required": [
+                  "steps"
+                ],
+                "not": {
+                  "required": [
+                    "run"
+                  ]
+                }
+              }
+            ],
+            "additionalProperties": false
+          }
+        },
+        "keys": {
+          "description": "gitman's: the key of any command, built-in or the person's, by its id, over its default or its own key; a key set here moves a built-in command. A command not named keeps its default.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "defs.schema.json#/$defs/commandId"
+          },
+          "additionalProperties": {
+            "$ref": "defs.schema.json#/$defs/key"
+          }
+        },
+        "markers": {
+          "description": "gitman's: how each state shows on a row, by its state name: a letter and a theme colour. A state not named, or a field left out, keeps its default.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "defs.schema.json#/$defs/markerState"
+          },
+          "additionalProperties": {
+            "description": "One state's marker.",
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "letter": {
+                "description": "The one character the row shows for the state, such as ✓ or M.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1
+              },
+              "color": {
+                "description": "The colour it is drawn in.",
+                "$ref": "defs.schema.json#/$defs/color"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "base": {
+          "description": "gitman's: the branch compares are made against (ahead and behind, in-base, the commits and files of a branch) in a repository where none was chosen with b; its default is main, or master in a repository with no main.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

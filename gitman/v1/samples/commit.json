@@ -1,0 +1,66 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "Commit",
+  "source": {
+    "name": "shop",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": {
+    "hash": "7b60bcc2a91f3e27c0d4b5e6f708192a3b4c5d6e",
+    "short": "7b60bcc",
+    "parents": [
+      "8e031104d2c7a9b16e5f4a3b2c1d0e9f8a7b6c5d"
+    ],
+    "author": {
+      "name": "Ada Example",
+      "email": "ada@example.com",
+      "date": "2026-12-09T14:02:11+01:00"
+    },
+    "committer": {
+      "name": "Ada Example",
+      "email": "ada@example.com",
+      "date": "2026-12-09T14:02:11+01:00"
+    },
+    "refs": [
+      "HEAD -> feature/cart",
+      "origin/feature/cart"
+    ],
+    "subject": "Add cart total",
+    "body": "The total multiplies each price by its quantity\nand rounds to cents.",
+    "files": [
+      {
+        "change": "M",
+        "path": "web/cart.ts",
+        "old_path": null,
+        "added": 3,
+        "deleted": 1
+      },
+      {
+        "change": "A",
+        "path": "web/cart.test.ts",
+        "old_path": null,
+        "added": 4,
+        "deleted": 0
+      },
+      {
+        "change": "A",
+        "path": "web/logo.png",
+        "old_path": null,
+        "added": null,
+        "deleted": null
+      }
+    ],
+    "branches": [
+      "feature/cart",
+      "origin/feature/cart"
+    ],
+    "pushed": true,
+    "base": "main",
+    "in_base": false,
+    "tags": [],
+    "signed": false
+  },
+  "errors": []
+}

@@ -1,0 +1,20 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "Status",
+  "source": {
+    "name": "shop",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": {
+    "branch": null,
+    "head": null,
+    "upstream": null,
+    "ahead": 0,
+    "behind": 0,
+    "in_progress": "rebase",
+    "entries": []
+  },
+  "errors": []
+}

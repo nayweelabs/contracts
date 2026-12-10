@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/remote-list.schema.json",
+  "title": "remote list",
+  "description": "The repository's remotes, as `gitman remote -o json` gives them. None is an empty list.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always RemoteList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RemoteList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The remotes, in git's order.",
+          "type": "array",
+          "items": {
+            "description": "One remote.",
+            "type": "object",
+            "required": [
+              "name",
+              "url"
+            ],
+            "properties": {
+              "name": {
+                "description": "Its name, such as origin.",
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "description": "The address git fetches from, as configured.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

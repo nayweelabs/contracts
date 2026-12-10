@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/status.schema.json",
+  "title": "status",
+  "description": "The working tree's state, as `gitman status -o json` gives it: the branch checked out, how it stands against its upstream, a rebase or merge waiting to be finished, and every changed path. The Changes view shows the same.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always Status, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Status"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The working tree's state.",
+          "type": "object",
+          "required": [
+            "branch",
+            "head",
+            "upstream",
+            "ahead",
+            "behind",
+            "in_progress",
+            "entries"
+          ],
+          "properties": {
+            "branch": {
+              "description": "The branch checked out; null when HEAD is detached.",
+              "anyOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "head": {
+              "description": "The full object name of the commit checked out; null in a repository with no commit yet.",
+              "anyOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "upstream": {
+              "description": "The remote-tracking branch the branch follows; null when it follows none or HEAD is detached.",
+              "anyOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ahead": {
+              "description": "Commits the branch has that its upstream has not; 0 with no upstream.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "behind": {
+              "description": "Commits its upstream has that the branch has not; 0 with no upstream.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "in_progress": {
+              "description": "What git waits to have finished or aborted before anything else, rebase or merge; null when nothing is. A reader offers to continue or abort it.",
+              "enum": [
+                "rebase",
+                "merge",
+                null
+              ]
+            },
+            "entries": {
+              "description": "Every path that differs from the last commit, staged or not, new files included; empty when the working tree is clean.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/entry"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

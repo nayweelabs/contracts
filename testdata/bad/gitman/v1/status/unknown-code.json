@@ -1,0 +1,41 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "Status",
+  "source": {
+    "name": "shop",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": {
+    "branch": "feature/cart",
+    "head": "7b60bcc2a91f3e27c0d4b5e6f708192a3b4c5d6e",
+    "upstream": "origin/feature/cart",
+    "ahead": 1,
+    "behind": 0,
+    "in_progress": null,
+    "entries": [
+      {
+        "code": "XY",
+        "path": "web/cart.ts",
+        "old_path": null
+      },
+      {
+        "code": ".M",
+        "path": "web/drawer.tsx",
+        "old_path": null
+      },
+      {
+        "code": "R.",
+        "path": "web/model.ts",
+        "old_path": "web/item.ts"
+      },
+      {
+        "code": "??",
+        "path": "notes.txt",
+        "old_path": null
+      }
+    ]
+  },
+  "errors": []
+}

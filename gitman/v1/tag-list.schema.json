@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/tag-list.schema.json",
+  "title": "tag list",
+  "description": "Tags newest first, with the commit each points at, as `gitman tags -o json` gives them. An empty list is an answer.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always TagList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "TagList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The tags.",
+          "type": "array",
+          "items": {
+            "description": "One tag.",
+            "type": "object",
+            "required": [
+              "name",
+              "hash",
+              "short",
+              "annotated",
+              "date",
+              "subject"
+            ],
+            "properties": {
+              "name": {
+                "description": "Its name.",
+                "type": "string",
+                "minLength": 1
+              },
+              "hash": {
+                "description": "The full object name of the commit it points at.",
+                "$ref": "defs.schema.json#/$defs/hash"
+              },
+              "short": {
+                "description": "That commit's shortened object name.",
+                "$ref": "defs.schema.json#/$defs/short"
+              },
+              "annotated": {
+                "description": "Whether it is an annotated tag, with its own message, date and tagger, rather than a lightweight name for a commit.",
+                "type": "boolean"
+              },
+              "date": {
+                "description": "When it was tagged; a lightweight tag's commit's date (RFC 3339).",
+                "type": "string",
+                "format": "date-time"
+              },
+              "subject": {
+                "description": "The first line of its message; a lightweight tag's commit's subject.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "CommandList",
+  "source": {
+    "name": "shop",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": [
+    {
+      "id": "fetch",
+      "key": "F",
+      "label": "fetch",
+      "view": "all",
+      "source": "built-in",
+      "steps": null,
+      "on_fail": null
+    },
+    {
+      "id": "pull",
+      "key": "p",
+      "label": "pull",
+      "view": "all",
+      "source": "built-in",
+      "steps": null,
+      "on_fail": null
+    },
+    {
+      "id": "changes.untrack",
+      "key": null,
+      "label": "stop tracking file",
+      "view": "changes",
+      "source": "built-in",
+      "steps": null,
+      "on_fail": null
+    },
+    {
+      "id": "sync",
+      "key": "S",
+      "label": "fetch then pull",
+      "view": "all",
+      "source": "yours",
+      "steps": [
+        "fetch",
+        "pull"
+      ],
+      "on_fail": "stop"
+    }
+  ],
+  "errors": []
+}

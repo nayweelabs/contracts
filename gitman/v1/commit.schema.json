@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/commit.schema.json",
+  "title": "commit",
+  "description": "One commit in full, as `gitman show [revision] -o json` gives it and the details card (i on a commit) shows it: its message, the files it changed, and where it stands, which branches hold it, whether it is pushed or in the base, its tags and signature, so the card and a script read the same facts.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always Commit, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Commit"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The commit.",
+          "type": "object",
+          "required": [
+            "hash",
+            "short",
+            "parents",
+            "author",
+            "committer",
+            "refs",
+            "subject",
+            "body",
+            "files",
+            "branches",
+            "pushed",
+            "base",
+            "in_base",
+            "tags",
+            "signed"
+          ],
+          "properties": {
+            "hash": {
+              "description": "Its full object name.",
+              "$ref": "defs.schema.json#/$defs/hash"
+            },
+            "short": {
+              "description": "Its shortened object name.",
+              "$ref": "defs.schema.json#/$defs/short"
+            },
+            "parents": {
+              "description": "Its parents' full object names, first parent first; the files are compared with the first.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/hash"
+              }
+            },
+            "author": {
+              "description": "Who wrote the change, and when.",
+              "$ref": "defs.schema.json#/$defs/person"
+            },
+            "committer": {
+              "description": "Who made the commit, and when.",
+              "$ref": "defs.schema.json#/$defs/person"
+            },
+            "refs": {
+              "description": "The branches, tags and HEAD pointing at it, as git decorates it.",
+              "type": "array",
+              "items": {
+                "description": "One decoration, as git prints it.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "subject": {
+              "description": "The first line of its message.",
+              "type": "string"
+            },
+            "body": {
+              "description": "The rest of its message after the first line, trimmed; empty when there is none.",
+              "type": "string"
+            },
+            "files": {
+              "description": "The files it changed against its first parent; a root commit's files are all added.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/fileChange"
+              }
+            },
+            "branches": {
+              "description": "The branches, local and remote-tracking, that hold it, so a person sees where it went.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/branchName"
+              }
+            },
+            "pushed": {
+              "description": "Whether a remote-tracking branch holds it, so it is on a remote; false while it is only here.",
+              "type": "boolean"
+            },
+            "base": {
+              "description": "The base branch in_base is judged against: the repository's chosen base, else the config's base.",
+              "$ref": "defs.schema.json#/$defs/branchName"
+            },
+            "in_base": {
+              "description": "Whether the base branch already holds it.",
+              "type": "boolean"
+            },
+            "tags": {
+              "description": "The tags pointing at it.",
+              "type": "array",
+              "items": {
+                "description": "A tag's name.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "signed": {
+              "description": "Whether it carries a signature git verified as good; false for no signature and for one git cannot verify.",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

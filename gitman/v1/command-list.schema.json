@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/command-list.schema.json",
+  "title": "command list",
+  "description": "Every command gitman offers, built-in and the person's own from config.yaml, with the key that runs it in its view, as `gitman command list -o json` gives it and Settings, commands, shows it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always CommandList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "CommandList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The commands, built-in first, then the person's in the file's order.",
+          "type": "array",
+          "items": {
+            "description": "One command.",
+            "type": "object",
+            "required": [
+              "id",
+              "key",
+              "label",
+              "view",
+              "source",
+              "steps",
+              "on_fail"
+            ],
+            "properties": {
+              "id": {
+                "description": "Its id.",
+                "$ref": "defs.schema.json#/$defs/commandId"
+              },
+              "key": {
+                "description": "The key that runs it, the default or the one keys in config.yaml sets; null when it has none, or its key clashes and it runs from the palette only.",
+                "anyOf": [
+                  {
+                    "$ref": "defs.schema.json#/$defs/key"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "label": {
+                "description": "What the palette, the footer and Settings show for it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "view": {
+                "description": "Where it works.",
+                "$ref": "defs.schema.json#/$defs/view"
+              },
+              "source": {
+                "description": "Where it comes from: built-in is gitman's own, yours one the person wrote in config.yaml.",
+                "enum": [
+                  "built-in",
+                  "yours"
+                ]
+              },
+              "steps": {
+                "description": "For a sequence, the ids of the commands it runs in order; null for a single command.",
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "defs.schema.json#/$defs/commandId"
+                    }
+                  }
+                ]
+              },
+              "on_fail": {
+                "description": "For a sequence, what it does when a step fails; null for a single command.",
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "defs.schema.json#/$defs/onFail"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

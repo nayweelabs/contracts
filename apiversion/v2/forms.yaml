@@ -50,6 +50,14 @@ forms:
     app: hubman
     kinds: [Config]
     note: "hubman's config.yaml as a Resource (hubman/v2 config.schema.json, on mankit/v3 app-config): mankit's keys and hubman's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
+  - new: naywee/gitman/app/v1
+    app: gitman
+    kinds: [Status, CommitList, Commit, BranchList, HangingBranchList, TagList, Compare, RemoteList, Branch, File, CommandList, Error]
+    note: "Answers of gitman, contract v1, on envelope/v3 with problem/v2 (gitman/v1), from gitman v3 on: every -o json answer of gitman v2 (status, log and history, show, branches and branches --hanging, tags, compare, remote), the details cards of a branch, a commit (one kind with show) and a file, the command list, and errors only for a failed run (kind Error). Its config list and set, location list and confirm list answers are mankit/v4's ConfigList, LocationList and ConfirmList, with no gitman copy; its version answer is contracts version/v2, its help mankit/v4's Help and a change waiting for a yes question/v2. gitman v2 answered bare JSON with no contract, so there is no step from it"
+  - new: naywee/gitman/config/v1
+    app: gitman
+    kinds: [Config]
+    note: "gitman's config.yaml as a Resource (gitman/v1 app-config.schema.json): mankit/v3 app-config's header and keys, the person's commands with sequences (steps, on_fail), and gitman's keys, markers and base in spec. The bare config.yaml before it, the same mankit keys and commands at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
   - new: naywee/hubman/catalog/v2
     old: [naywee/hubman/catalog/v1]
     app: hubman

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/commit-list.schema.json",
+  "title": "commit list",
+  "description": "Commits newest first, as `gitman log -o json` and `gitman history <path> -o json` give them: a branch's, a range's or every branch's history, or the commits that touched one file, following its renames. An empty list is an answer, a repository with no commits in that range.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always CommitList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "CommitList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The commits, newest first.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/commit"
+          }
+        }
+      }
+    }
+  ]
+}
