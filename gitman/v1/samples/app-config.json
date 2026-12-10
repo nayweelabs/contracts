@@ -64,6 +64,7 @@
         "letter": "T"
       }
     },
+    "git": "/usr/local/bin/git",
     "base": "develop",
     "repo_bases": {
       "/home/user/src/legacy": "master"
