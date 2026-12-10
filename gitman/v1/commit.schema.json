@@ -110,11 +110,18 @@
               "type": "boolean"
             },
             "base": {
-              "description": "The base branch in_base is judged against: the repository's entry in config.yaml repo_bases, else base.",
-              "$ref": "defs.schema.json#/$defs/branchName"
+              "description": "The base branch in_base is judged against: the repository's entry in config.yaml repo_bases, else base; null when the repository has no base branch.",
+              "anyOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "in_base": {
-              "description": "Whether the base branch already holds it.",
+              "description": "Whether the base branch already holds it; false when base is null.",
               "type": "boolean"
             },
             "tags": {
