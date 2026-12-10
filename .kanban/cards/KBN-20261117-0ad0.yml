@@ -6,12 +6,16 @@ metadata:
   created_at: 2026-11-17T20:35:00.409Z
   created_by: Tugbay Atilla <tugbayatilla@gmail.com>
 spec:
-  column: backlog
-  order: 0.99951171875
+  column: in-progress
+  order: 0.5
   summary: ADR-S03
-  tags: [feature, 'epic:same-shape-contracts', 'feature:contracts-tool-contracts', 'product:contracts', 'product:gitman']
+  tags: [feature, 'product:contracts', 'epic:gitman-3', 'feature:contract-gitman']
   work:
     agent: claude-opus-5-5
-  description: "#feature #epic:same-shape-contracts #feature:contracts-tool-contracts #product:contracts #product:gitman\n\n# gitman/v1 answers in contracts\n\nADR-S03.\n\nSource: 298a (20261101-298a).\nPlan: https://claude.ai/artifact/K1aK1QXU6PYzhyfcjiE2oS"
+    branch: feat/gitman-3/contract-gitman
+  description: "## Why\n- gitman 3 (gitman epic 20261210-d5e4) answers in the org's one shape, so control-room and hubman read gitman as they read the rest; gitman has no contract here. Source: gitman's contract written down (298a).\n\n## What\n- `gitman/v1/`: contract `naywee/gitman/app/v1` on envelope/v3, problem/v2, question/v2, version/v2: a kind for every `-o json` answer gitman gives today, the details cards of a branch, a commit and a file, and the command list.\n- `naywee/gitman/config/v1`: gitman's config.yaml as a Resource, with keys, markers, commands with steps and on_fail, and base.\n- Rows in apiversion/v2/forms.yaml; samples with invented data; field meanings only in the schemas (CT-RULE-5).\n\n## Done when\n- [x] Every `-o json` answer gitman gives today has a kind, with a sample. (c4c3351)\n- [x] The details cards (branch, commit, file) and the command list have kinds. (c4c3351)\n- [x] The config/v1 schema holds today's keys plus keys, markers, steps, on_fail and base. (c4c3351)\n- [x] `go test ./...` and `go vet ./...` green. (c4c3351)\n\n## Open\nnone\n"
   links:
     related: [20261101-298a]
+  lifecycle:
+    active_at: 2026-12-10T09:16:41.880Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
