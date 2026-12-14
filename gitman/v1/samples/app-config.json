@@ -44,6 +44,12 @@
           }
         ],
         "on_fail": "continue"
+      },
+      {
+        "id": "count.files",
+        "label": "count tracked files",
+        "run": "git ls-files | wc -l",
+        "shell": true
       }
     ],
     "keys": {
@@ -53,11 +59,11 @@
     },
     "markers": {
       "checked-out": {
-        "letter": "●",
+        "letter": "\u25cf",
         "color": "accent"
       },
       "in-base": {
-        "letter": "✓",
+        "letter": "\u2713",
         "color": "dim"
       },
       "tag": {
