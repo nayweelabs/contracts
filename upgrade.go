@@ -368,6 +368,97 @@ func UpgradeHubmanCatalog(v1 []byte) ([]byte, error) {
 }
 
 const (
+	controlRoomV1 = "elderlygate/control-room/app/v1"
+	controlRoomV2 = "naywee/control-room/app/v2"
+)
+
+// UpgradeControlRoom is the step from control-room/app/v1 to v2: the envelope step to envelope/v3, then the app's own form and contract.
+// Only the four kinds control-room/v1 has a schema for move; no build gave its other kinds in an envelope, so they are refused, as is anything that is not a v1 answer.
+// The data means the same in both but for three things: a WorkList's mvps, which v1 never read, is null, v2's word for not read; an OutlawList's err, prs_gap and tags_cut become gaps in words, and its cards and branches lose the fields v2 no longer gives (who made a card and when, its tags, a branch's last commit).
+// A v1 outlaw branch GitHub could not compare (err, unrelated) is refused rather than given ahead and behind it does not know.
+func UpgradeControlRoom(v1 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v1, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != controlRoomV1 {
+		return nil, fmt.Errorf("not a control-room/app/v1 answer: apiVersion is %q", head.APIVersion)
+	}
+	if err := Validate(ControlRoomSchema("v1", head.Kind), v1); err != nil {
+		return nil, fmt.Errorf("not a control-room/app/v1 %s: %w", head.Kind, err)
+	}
+	enveloped, err := UpgradeEnvelopeV3(v1)
+	if err != nil {
+		return nil, err
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(enveloped, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = controlRoomV2
+	doc["source"].(map[string]any)["contract"] = "v2"
+	switch data, _ := doc["data"].(map[string]any); head.Kind {
+	case "WorkList":
+		data["mvps"] = nil
+	case "OutlawList":
+		if err := upOutlaws(data); err != nil {
+			return nil, err
+		}
+	}
+	return encodeChecked(doc, ControlRoomSchema("v2", head.Kind))
+}
+
+// upOutlaws gives a v1 outlaw report's data v2's shape: what could not be read moves into gaps, and the fields v2 no longer gives go.
+func upOutlaws(data map[string]any) error {
+	gaps, _ := data["gaps"].([]any)
+	if s, _ := data["err"].(string); s != "" {
+		gaps = append(gaps, "no repository's labels could be read: "+s)
+	}
+	if s, _ := data["prs_gap"].(string); s != "" {
+		gaps = append(gaps, "no open pull request could be read: "+s)
+	}
+	for _, p := range asList(data["tags_cut"]) {
+		gaps = append(gaps, fmt.Sprintf("%s's board: kanban cut its cards' tags, so every card there counts as having no epic and no feature", p))
+	}
+	if len(gaps) > 0 {
+		data["gaps"] = gaps
+	}
+	delete(data, "err")
+	delete(data, "prs_gap")
+	delete(data, "tags_cut")
+	for _, c := range asList(data["cards"]) {
+		card := c.(map[string]any)
+		for _, f := range []string{"tags", "in_progress", "created", "created_by", "agent"} {
+			delete(card, f)
+		}
+	}
+	for _, b := range asList(data["branches"]) {
+		branch := b.(map[string]any)
+		if s, _ := branch["err"].(string); s != "" || branch["unrelated"] == true {
+			return fmt.Errorf("control-room/app/v2 has no outlaw branch GitHub could not compare: %v", branch["name"])
+		}
+		delete(branch, "err")
+		delete(branch, "unrelated")
+		delete(branch, "last_commit")
+	}
+	return nil
+}
+
+// asList is v as a JSON list, none when it is null or absent.
+func asList(v any) []any {
+	l, _ := v.([]any)
+	return l
+}
+
+// ControlRoomSchema is the schema of a control-room answer kind.
+func ControlRoomSchema(version, kind string) string {
+	return "control-room/" + version + "/" + schemaFile(kind)
+}
+
+const (
 	designerV1   = "elderlygate/designer/app/v1"
 	designerV2   = "naywee/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"
@@ -626,8 +717,10 @@ func MankitSchema(version, kind string) string {
 // schemaFile is a kind's schema file, named in kebab case like the kind.
 func schemaFile(kind string) string {
 	var b strings.Builder
-	for i, r := range kind {
-		if unicode.IsUpper(r) && i > 0 {
+	rs := []rune(kind)
+	for i, r := range rs {
+		// A run of capitals is one word, as MVP in MVPList: a new word starts at a capital after a small letter, or at the last capital of a run before a small one.
+		if i > 0 && unicode.IsUpper(r) && (unicode.IsLower(rs[i-1]) || i+1 < len(rs) && unicode.IsLower(rs[i+1]) && unicode.IsUpper(rs[i-1])) {
 			b.WriteByte('-')
 		}
 		b.WriteRune(unicode.ToLower(r))

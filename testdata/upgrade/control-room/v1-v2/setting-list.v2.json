@@ -1,0 +1,33 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "data": [
+    {
+      "help": "the GitHub org the products are in",
+      "key": "org",
+      "source": "file",
+      "value": "Org"
+    },
+    {
+      "help": "the folders searched for checkouts",
+      "key": "roots",
+      "list": true,
+      "restart": true,
+      "source": "file",
+      "value": "[~/src]"
+    },
+    {
+      "help": "the Actions minutes the plan includes each month",
+      "key": "included_minutes",
+      "source": "default",
+      "value": "3000"
+    }
+  ],
+  "errors": [],
+  "kind": "SettingList",
+  "source": {
+    "app": "control-room",
+    "contract": "v2",
+    "name": "control-room",
+    "version": "v3.9.0"
+  }
+}

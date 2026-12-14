@@ -23,6 +23,7 @@ var steps = map[string]struct {
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
 	"licenser/v2-v3":       {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
 	"hubman/v1-v2":         {contracts.UpgradeHubman, hubmanSchema("v1"), hubmanSchema("v2")},
+	"control-room/v1-v2":   {contracts.UpgradeControlRoom, controlRoomSchema("v1"), controlRoomSchema("v2")},
 	"hubman-catalog/v1-v2": {contracts.UpgradeHubmanCatalog, fixed("hubman/v1/catalog.schema.json"), fixed("hubman/v2/catalog.schema.json")},
 	"license-file/v2-v3":   {contracts.UpgradeLicenseFile, fixed("mankit/v3/license-file.schema.json"), fixed("mankit/v4/license-file.schema.json")},
 	"envelope/v2-v3":       {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
@@ -47,6 +48,10 @@ func mankitSchema(version string) func(string) string {
 
 func licenserSchema(version string) func(string) string {
 	return func(kind string) string { return contracts.LicenserSchema(version, kind) }
+}
+
+func controlRoomSchema(version string) func(string) string {
+	return func(kind string) string { return contracts.ControlRoomSchema(version, kind) }
 }
 
 // hubmanSchema is the schema of a hubman answer kind; hubman/v1 has no Error schema, so a v1 Error meets the envelope.
@@ -238,5 +243,19 @@ func TestReasonOfAndTakenFileAreTheOneMapping(t *testing.T) {
 		if contracts.TakenFile(file) != taken {
 			t.Errorf("TakenFile(%q) = %v", file, !taken)
 		}
+	}
+}
+
+// Every kind of control-room/app/v2 has its schema where ControlRoomSchema names it, a run of capitals one word: MVPList is mvp-list.
+func TestControlRoomSchemaNamesEveryV2Kind(t *testing.T) {
+	for _, kind := range []string{"Snapshot", "WorkList", "OutlawList", "EpicList", "Epic", "EpicDesign", "StepList", "FeatureMove", "LabelSync", "Activity", "Usage",
+		"RecordReport", "MVPList", "MVP", "Tree", "Product", "Card", "SettingList", "Connection", "Error"} {
+		path := contracts.ControlRoomSchema("v2", kind)
+		if _, err := os.Stat(path); err != nil {
+			t.Errorf("%s: no schema %s", kind, path)
+		}
+	}
+	if got := contracts.ControlRoomSchema("v2", "MVPList"); got != "control-room/v2/mvp-list.schema.json" {
+		t.Errorf("MVPList: %s", got)
 	}
 }
