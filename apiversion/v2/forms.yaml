@@ -38,6 +38,14 @@ forms:
     app: control-room
     kinds: [Snapshot, EpicList, Epic, EpicDesign, OutlawList, WorkList, Activity, Usage, RecordReport, SettingList, Product, Card]
     note: Answers of control-room, contract v1, on envelope/v2. Snapshot, SettingList, OutlawList and WorkList have schemas; the other kinds are in the envelope only for now, with no schema of their own yet
+  - new: naywee/control-room/app/v2
+    app: control-room
+    kinds: [Snapshot, WorkList, OutlawList, EpicList, Epic, EpicDesign, StepList, FeatureMove, LabelSync, Activity, Usage, RecordReport, MVPList, MVP, Tree, Product, Card, SettingList, Connection, Error]
+    note: "Answers of nw-control-room, contract v2, on envelope/v3 with problem/v2 (control-room/v2), from control-room v6 on: every -o json answer and every GET /api answer of control-room v5 (status and /api/snapshot as Snapshot, work, outlaws, epics, an epic and its design, epic focus and close as StepList, feature move, label sync, activity, usage, records, MVPs, an MVP, the tree, a product's page and a card's, the settings and github show as Connection), and errors only for a failed run (kind Error). Its config list and set, location list and confirm list answers are mankit/v4's ConfigList, LocationList and ConfirmList, and its server list mankit/v4's ServerList, with no control-room copy; its version answer is contracts version/v2, its help mankit/v4's Help and a change waiting for a yes question/v2. control-room v6 answers only v2, so --contract v1 gets unsupported_contract. The step from app/v1 is contracts UpgradeControlRoom, for the four kinds app/v1 has a schema for (Snapshot, SettingList, OutlawList, WorkList); no build gave app/v1's other kinds in an envelope, so they have no step"
+  - new: naywee/control-room/config/v1
+    app: control-room
+    kinds: [Config]
+    note: "control-room's config.yaml as a Resource (control-room/v2 app-config.schema.json, on mankit/v3 app-config): mankit's keys and control-room's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
   - new: naywee/hubman/app/v1
     app: hubman
     kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ReleaseList, TokenShow, Doctor]
