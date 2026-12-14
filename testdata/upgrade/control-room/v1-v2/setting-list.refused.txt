@@ -1,0 +1,1 @@
+no SettingList: the settings are mankit/v4's ConfigList

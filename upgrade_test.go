@@ -248,8 +248,8 @@ func TestReasonOfAndTakenFileAreTheOneMapping(t *testing.T) {
 
 // Every kind of control-room/app/v2 has its schema where ControlRoomSchema names it, a run of capitals one word: MVPList is mvp-list.
 func TestControlRoomSchemaNamesEveryV2Kind(t *testing.T) {
-	for _, kind := range []string{"Snapshot", "WorkList", "OutlawList", "EpicList", "Epic", "EpicDesign", "StepList", "FeatureMove", "LabelSync", "Activity", "Usage",
-		"RecordReport", "MVPList", "MVP", "Tree", "Product", "Card", "SettingList", "Connection", "Error"} {
+	for _, kind := range []string{"Snapshot", "WorkList", "EpicList", "Epic", "EpicDesign", "StepList", "FeatureMove", "LabelSync", "Activity", "Usage",
+		"RecordReport", "MVPList", "MVP", "Tree", "Product", "Card", "Dashboard", "Connection", "Error"} {
 		path := contracts.ControlRoomSchema("v2", kind)
 		if _, err := os.Stat(path); err != nil {
 			t.Errorf("%s: no schema %s", kind, path)
