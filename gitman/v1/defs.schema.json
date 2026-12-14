@@ -379,7 +379,7 @@
       ]
     },
     "markerState": {
-      "description": "A state a row can be in, which a marker shows; an open word, as states may be added. Known words: checked-out (the branch checked out here), ahead and behind (against the upstream), not-pushed (a commit or branch the remote has not got), in-base (already in the base branch), upstream-gone (the upstream was deleted on the remote), tag (a commit a tag points at), staged, not-staged, new-file (a file git does not track yet).",
+      "description": "A state a row can be in, which a marker shows; an open word, as states may be added. Known words: checked-out (the branch checked out here), ahead and behind (against the upstream), not-pushed (a commit or branch the remote has not got), in-base (already in the base branch), upstream-gone (the upstream was deleted on the remote), tag (a commit a tag points at), marked (a branch marked with space: what commands act on), staged, not-staged, new-file (a file git does not track yet).",
       "type": "string",
       "pattern": "^[a-z][a-z-]*$"
     },
