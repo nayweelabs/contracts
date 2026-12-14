@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v3/arrange-layout.schema.json",
+  "title": "arrange-layout",
+  "description": "What arrange layout answers: the view laid anew, the direction, and how many boxes were placed; every other position in the view was dropped.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v3: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v3"
+        },
+        "kind": {
+          "description": "Always ArrangeLayout, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ArrangeLayout"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v3, the contract version this schema belongs to.",
+              "const": "v3"
+            }
+          }
+        },
+        "data": {
+          "description": "The view arranged, how, and how many boxes it placed.",
+          "type": "object",
+          "required": [
+            "view",
+            "direction",
+            "placed"
+          ],
+          "properties": {
+            "view": {
+              "description": "The view arranged, by its name in design.yml.",
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "description": "The way the containers run, as --direction named it.",
+              "type": "string",
+              "minLength": 1
+            },
+            "placed": {
+              "description": "How many boxes were placed.",
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -576,8 +576,29 @@ func swapForm(v any, from, to string) any {
 	return v
 }
 
-// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2 on envelope/v3 with mankit/v4's answers.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}}
+const designerV3 = "naywee/designer/app/v3"
+
+// UpgradeDesignerV3 is the step from designer/app/v2 to v3: both are on envelope/v3, and v3 only adds fields, each optional, and the kind IconList, so every v2 answer keeps its data and takes v3's form and contract.
+// A v2 icon is always a glyph of one or two characters, which v3 reads as a glyph too, as an icon name is three characters or more (defs iconName).
+func UpgradeDesignerV3(v2 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(v2, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV2 {
+		return nil, fmt.Errorf("not a designer/app/v2 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v2", kind), v2); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v2 %s: %w", kind, err)
+	}
+	doc["apiVersion"] = designerV3
+	doc["source"].(map[string]any)["contract"] = "v3"
+	return encodeChecked(doc, DesignerSchema("v3", kind))
+}
+
+// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2 and v3 on envelope/v3 with mankit/v4's answers.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}}
 
 // DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's, of the newest mankit version the designer version takes it from.
 func DesignerSchema(version, kind string) string {

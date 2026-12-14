@@ -1,0 +1,79 @@
+{
+  "apiVersion": "naywee/designer/app/v2",
+  "kind": "ResourceList",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v2"
+  },
+  "data": [
+    {
+      "apiVersion": "naywee/designer/design/v3",
+      "kind": "Flow",
+      "metadata": {
+        "id": "32556cd899089c4ccaa04e5833ec3b4d",
+        "name": "drop-a-parcel",
+        "title": "Drop a parcel"
+      },
+      "spec": {
+        "entry": {
+          "method": "POST",
+          "path": "/v1/parcels"
+        },
+        "before": {
+          "44c9b2e1a64cccba976ea3dbdcece900": {
+            "doors.open": 0
+          },
+          "43da773104009297164d6c799af8c731": {
+            "rows": 0
+          }
+        },
+        "steps": [
+          {
+            "id": "person",
+            "at": "f66a32b5234c46eb408ce45e62ab6d43",
+            "phase": "caller",
+            "label": "Somebody scans a barcode",
+            "note": "The only actor. Everything after this is the locker answering one question — which door."
+          },
+          {
+            "id": "pick",
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
+            "phase": "execute",
+            "label": "Choose a free door",
+            "budgetMs": 50,
+            "components": {
+              "44c9b2e1a64cccba976ea3dbdcece900": {
+                "doors.open": 1
+              }
+            },
+            "findings": {
+              "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
+            }
+          },
+          {
+            "id": "write",
+            "at": "43da773104009297164d6c799af8c731",
+            "phase": "execute",
+            "label": "Append the row",
+            "budgetMs": 10,
+            "components": {
+              "43da773104009297164d6c799af8c731": {
+                "rows": 1
+              }
+            },
+            "note": "Written before the door opens: a row with no parcel behind it is recoverable, a parcel with no row is not."
+          },
+          {
+            "id": "open",
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
+            "phase": "return",
+            "label": "The door opens"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}
