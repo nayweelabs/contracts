@@ -41,9 +41,8 @@
           "minLength": 1
         },
         "roots": {
-          "description": "control-room's: the folders searched for the products' checkouts, at least one; a leading ~ is the home folder.",
+          "description": "control-room's: the folders searched for the products' checkouts; a leading ~ is the home folder. An empty list is no folder set: control-room starts and says it needs one.",
           "type": "array",
-          "minItems": 1,
           "items": {
             "description": "One folder.",
             "type": "string",
@@ -103,7 +102,7 @@
           "$ref": "#/$defs/price"
         },
         "work_records": {
-          "description": "control-room's: the work-records clone the Records page reads; left out, control-room asks hubman where it is installed.",
+          "description": "control-room's: the clone of the work records the Records page reads; left out, control-room asks hubman where it is installed.",
           "type": "string",
           "minLength": 1
         },

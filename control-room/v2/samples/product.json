@@ -83,7 +83,7 @@
         ],
         "open": 4,
         "path": "/home/ada/src/tool/.kanban",
-        "source": "kanban board --board /home/ada/src/tool/.kanban",
+        "source": "nw-kanban board show --board /home/ada/src/tool/.kanban",
         "waiting": 1
       },
       "checkout": {
@@ -113,11 +113,11 @@
               "MVP 1",
               "MVP 2"
             ],
-            "source": "e-designer get design (in /home/ada/src/tool)",
+            "source": "nw-designer design show (in /home/ada/src/tool)",
             "title": "Tool"
           }
         ],
-        "source": "e-designer get design (in /home/ada/src/tool)"
+        "source": "nw-designer design show (in /home/ada/src/tool)"
       },
       "id": "tool",
       "installed": "v1.4.0",
@@ -216,7 +216,7 @@
         "column": "Review",
         "id": "KBN-20261117-0001",
         "product": "tool",
-        "source": "kanban show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+        "source": "nw-kanban card show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
         "tags": [
           "feature",
           "epic:shop",
