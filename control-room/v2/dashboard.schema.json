@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/control-room/v2/dashboard.schema.json",
+  "title": "dashboard",
+  "description": "The Dashboard page's data, as GET /api/dashboard gives it: the current MVP's band, a row of facts per product and the report tiles, each with why it is missing. Its fields are the page's view, so a reader shows what the page shows.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/control-room/app/v2: the form of control-room's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/control-room/app/v2"
+        },
+        "kind": {
+          "description": "Always Dashboard, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Dashboard"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always control-room, its product ID, since only control-room gives this answer.",
+              "const": "control-room"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The band, the product rows and the report tiles.",
+          "$ref": "defs.schema.json#/$defs/dashboard"
+        }
+      }
+    }
+  ]
+}

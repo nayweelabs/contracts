@@ -341,6 +341,200 @@
     "managed": "",
     "read_only": true
   },
+  "currentMVP": {
+    "added": 2,
+    "added_gap": "added gap",
+    "added_href": "added href",
+    "epics": "epics",
+    "gap": "",
+    "href": "href",
+    "id": "KBN-20261118-0002",
+    "levels": {
+      "epic": {
+        "level": "feature",
+        "prefix": "prefix",
+        "tag": "v1.5.0",
+        "title": "Search by tag"
+      },
+      "feature": {
+        "level": "feature",
+        "prefix": "prefix",
+        "tag": "v1.5.0",
+        "title": "Search by tag"
+      },
+      "mvp": {
+        "level": "feature",
+        "prefix": "prefix",
+        "tag": "v1.5.0",
+        "title": "Search by tag"
+      }
+    },
+    "meters": [
+      {
+        "all": 2,
+        "closed": true,
+        "done": 2,
+        "href": "href",
+        "label": "epic:shop",
+        "tone": "good"
+      }
+    ],
+    "pill": {
+      "href": "href",
+      "label": "epic:shop",
+      "pulse": true,
+      "title": "Search by tag",
+      "tone": "good",
+      "variant": "variant"
+    },
+    "prs": "prs",
+    "since": "since",
+    "title": "Search by tag"
+  },
+  "dashboard": {
+    "band": {
+      "gap": "",
+      "levels": {
+        "epic": {
+          "level": "feature",
+          "prefix": "prefix",
+          "tag": "v1.5.0",
+          "title": "Search by tag"
+        },
+        "feature": {
+          "level": "feature",
+          "prefix": "prefix",
+          "tag": "v1.5.0",
+          "title": "Search by tag"
+        },
+        "mvp": {
+          "level": "feature",
+          "prefix": "prefix",
+          "tag": "v1.5.0",
+          "title": "Search by tag"
+        }
+      },
+      "mvps": "mvps",
+      "now": {
+        "added": 2,
+        "added_gap": "added gap",
+        "added_href": "added href",
+        "epics": "epics",
+        "gap": "",
+        "href": "href",
+        "id": "KBN-20261118-0002",
+        "levels": {
+          "epic": {
+            "level": "feature",
+            "prefix": "prefix",
+            "tag": "v1.5.0",
+            "title": "Search by tag"
+          },
+          "feature": {
+            "level": "feature",
+            "prefix": "prefix",
+            "tag": "v1.5.0",
+            "title": "Search by tag"
+          },
+          "mvp": {
+            "level": "feature",
+            "prefix": "prefix",
+            "tag": "v1.5.0",
+            "title": "Search by tag"
+          }
+        },
+        "meters": [
+          {
+            "all": 2,
+            "closed": true,
+            "done": 2,
+            "href": "href",
+            "label": "epic:shop",
+            "tone": "good"
+          }
+        ],
+        "pill": {
+          "href": "href",
+          "label": "epic:shop",
+          "pulse": true,
+          "title": "Search by tag",
+          "tone": "good",
+          "variant": "variant"
+        },
+        "prs": "prs",
+        "since": "since",
+        "title": "Search by tag"
+      },
+      "why": "the shop sells what people find"
+    },
+    "band_gap": "band gap",
+    "products": {
+      "rows": [
+        {
+          "active": {
+            "bits": [],
+            "href": "href",
+            "sub": [],
+            "title": "Search by tag"
+          },
+          "copy": {
+            "bits": [],
+            "href": "href",
+            "sub": [],
+            "title": "Search by tag"
+          },
+          "current": true,
+          "err": "",
+          "href": "href",
+          "id": "KBN-20261118-0002",
+          "kind": "Card",
+          "last": {
+            "bits": [],
+            "href": "href",
+            "sub": [],
+            "title": "Search by tag"
+          },
+          "main": {
+            "bits": [],
+            "href": "href",
+            "sub": [],
+            "title": "Search by tag"
+          },
+          "next": {
+            "bits": [],
+            "href": "href",
+            "sub": [],
+            "title": "Search by tag"
+          },
+          "version": {
+            "bits": [],
+            "href": "href",
+            "sub": [],
+            "title": "Search by tag"
+          },
+          "waiting": {
+            "bits": [],
+            "href": "href",
+            "sub": [],
+            "title": "Search by tag"
+          }
+        }
+      ]
+    },
+    "products_gap": "products gap",
+    "reports": {
+      "tiles": [
+        {
+          "href": "href",
+          "label": "epic:shop",
+          "sub": "its sub-steps",
+          "title": "Search by tag",
+          "tone": "good",
+          "value": "Org"
+        }
+      ]
+    }
+  },
   "design": {
     "blocks": 12,
     "id": "tool",
@@ -349,7 +543,7 @@
       "MVP 1",
       "MVP 2"
     ],
-    "source": "e-designer get design (in /home/ada/src/tool)",
+    "source": "nw-designer design show (in /home/ada/src/tool)",
     "title": "Tool"
   },
   "designRoot": {
@@ -362,11 +556,11 @@
           "MVP 1",
           "MVP 2"
         ],
-        "source": "e-designer get design (in /home/ada/src/tool)",
+        "source": "nw-designer design show (in /home/ada/src/tool)",
         "title": "Tool"
       }
     ],
-    "source": "e-designer get design (in /home/ada/src/tool)"
+    "source": "nw-designer design show (in /home/ada/src/tool)"
   },
   "epic": {
     "card": {
@@ -1885,6 +2079,40 @@
     "tag": "epic",
     "title": "Epic"
   },
+  "levelName": {
+    "level": "feature",
+    "prefix": "prefix",
+    "tag": "v1.5.0",
+    "title": "Search by tag"
+  },
+  "levelNames": {
+    "epic": {
+      "level": "feature",
+      "prefix": "prefix",
+      "tag": "v1.5.0",
+      "title": "Search by tag"
+    },
+    "feature": {
+      "level": "feature",
+      "prefix": "prefix",
+      "tag": "v1.5.0",
+      "title": "Search by tag"
+    },
+    "mvp": {
+      "level": "feature",
+      "prefix": "prefix",
+      "tag": "v1.5.0",
+      "title": "Search by tag"
+    }
+  },
+  "meter": {
+    "all": 2,
+    "closed": true,
+    "done": 2,
+    "href": "href",
+    "label": "epic:shop",
+    "tone": "good"
+  },
   "mvp": {
     "active_at": "2026-11-20T09:00:00Z",
     "added": [
@@ -1984,6 +2212,81 @@
     "page": "/product/tool/card/KBN-20261118-0002",
     "product": "tool",
     "title": "Sort by price"
+  },
+  "mvpBand": {
+    "gap": "",
+    "levels": {
+      "epic": {
+        "level": "feature",
+        "prefix": "prefix",
+        "tag": "v1.5.0",
+        "title": "Search by tag"
+      },
+      "feature": {
+        "level": "feature",
+        "prefix": "prefix",
+        "tag": "v1.5.0",
+        "title": "Search by tag"
+      },
+      "mvp": {
+        "level": "feature",
+        "prefix": "prefix",
+        "tag": "v1.5.0",
+        "title": "Search by tag"
+      }
+    },
+    "mvps": "mvps",
+    "now": {
+      "added": 2,
+      "added_gap": "added gap",
+      "added_href": "added href",
+      "epics": "epics",
+      "gap": "",
+      "href": "href",
+      "id": "KBN-20261118-0002",
+      "levels": {
+        "epic": {
+          "level": "feature",
+          "prefix": "prefix",
+          "tag": "v1.5.0",
+          "title": "Search by tag"
+        },
+        "feature": {
+          "level": "feature",
+          "prefix": "prefix",
+          "tag": "v1.5.0",
+          "title": "Search by tag"
+        },
+        "mvp": {
+          "level": "feature",
+          "prefix": "prefix",
+          "tag": "v1.5.0",
+          "title": "Search by tag"
+        }
+      },
+      "meters": [
+        {
+          "all": 2,
+          "closed": true,
+          "done": 2,
+          "href": "href",
+          "label": "epic:shop",
+          "tone": "good"
+        }
+      ],
+      "pill": {
+        "href": "href",
+        "label": "epic:shop",
+        "pulse": true,
+        "title": "Search by tag",
+        "tone": "good",
+        "variant": "variant"
+      },
+      "prs": "prs",
+      "since": "since",
+      "title": "Search by tag"
+    },
+    "why": "the shop sells what people find"
   },
   "mvpChecklist": {
     "all": 2,
@@ -2228,193 +2531,13 @@
     "problems": [],
     "taken": "2026-11-20T09:00:00Z"
   },
-  "outlawBranch": {
-    "ahead": 3,
-    "base": "main",
-    "behind": 12,
-    "name": "try/old-idea",
-    "product": "tool",
-    "reasons": [
-      "its name names no known feature"
-    ],
-    "repo": "Org/tool",
-    "url": "https://github.com/Org/tool/tree/try/old-idea"
-  },
-  "outlawCard": {
-    "board": "/home/ada/src/tool/.kanban",
-    "column": "In Progress",
-    "epic": "shop",
-    "id": "KBN-20261118-0002",
-    "page": "/product/tool/card/KBN-20261118-0002",
-    "product": "tool",
-    "reasons": [
-      "no #epic:<id> tag",
-      "no #feature:<id> tag"
-    ],
-    "title": "Tidy the help"
-  },
-  "outlawPullRequest": {
-    "approved_at": "2026-11-20T09:00:00Z",
-    "approved_by": "ada",
-    "author": "ada",
-    "base": "main",
-    "branch": "feat/button/shop-ui",
-    "checks": [
-      {
-        "name": "test",
-        "state": "passing",
-        "url": "https://github.com/Org/tool/actions/runs/101/job/201"
-      }
-    ],
-    "ci": "running",
-    "closed_at": "2026-11-20T09:00:00Z",
-    "conflict": true,
-    "created": "2026-11-19T08:00:00Z",
-    "dismissed": true,
-    "draft": true,
-    "epic": "shop",
-    "epics": [
-      "shop"
-    ],
-    "expedite": true,
-    "features": [
-      "search"
-    ],
-    "head_repo": "Org/tool",
-    "links": [
-      "Org/kit#4"
-    ],
-    "merged": true,
-    "needs": [
-      "Org/kit#4"
-    ],
-    "number": 4,
-    "product": "kit",
-    "reasons": [
-      "no feature:<id> label"
-    ],
-    "repo": "Org/kit",
-    "review": "no review",
-    "size": {
-      "additions": 40,
-      "deletions": 12,
-      "files": 3
-    },
-    "title": "fix: button height",
-    "url": "https://github.com/Org/kit/pull/4"
-  },
-  "outlawQuery": {
-    "epic": "shop",
-    "kind": "cards",
-    "mvp": "first",
-    "product": "tool"
-  },
-  "outlawReport": {
-    "branches": [
-      {
-        "ahead": 3,
-        "base": "main",
-        "behind": 12,
-        "name": "try/old-idea",
-        "product": "tool",
-        "reasons": [
-          "its name names no known feature"
-        ],
-        "repo": "Org/tool",
-        "url": "https://github.com/Org/tool/tree/try/old-idea"
-      }
-    ],
-    "cards": [
-      {
-        "board": "/home/ada/src/tool/.kanban",
-        "column": "In Progress",
-        "epic": "shop",
-        "id": "KBN-20261118-0002",
-        "page": "/product/tool/card/KBN-20261118-0002",
-        "product": "tool",
-        "reasons": [
-          "no #epic:<id> tag",
-          "no #feature:<id> tag"
-        ],
-        "title": "Tidy the help"
-      }
-    ],
-    "connected": true,
-    "gaps": [],
-    "org": "Org",
-    "problems": [
-      {
-        "epic": "shop",
-        "feature": "search",
-        "page": "/epics#feature-search",
-        "product": "tool",
-        "text": "feature:search has two Feature cards",
-        "url": "/product/tool/card/KBN-20261117-0003"
-      }
-    ],
-    "products": [
-      "tool",
-      "kit"
-    ],
-    "prs": [
-      {
-        "approved_at": "2026-11-20T09:00:00Z",
-        "approved_by": "ada",
-        "author": "ada",
-        "base": "main",
-        "branch": "feat/button/shop-ui",
-        "checks": [
-          {
-            "name": "test",
-            "state": "passing",
-            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
-          }
-        ],
-        "ci": "running",
-        "closed_at": "2026-11-20T09:00:00Z",
-        "conflict": true,
-        "created": "2026-11-19T08:00:00Z",
-        "dismissed": true,
-        "draft": true,
-        "epic": "shop",
-        "epics": [
-          "shop"
-        ],
-        "expedite": true,
-        "features": [
-          "search"
-        ],
-        "head_repo": "Org/tool",
-        "links": [
-          "Org/kit#4"
-        ],
-        "merged": true,
-        "needs": [
-          "Org/kit#4"
-        ],
-        "number": 4,
-        "product": "kit",
-        "reasons": [
-          "no feature:<id> label"
-        ],
-        "repo": "Org/kit",
-        "review": "no review",
-        "size": {
-          "additions": 40,
-          "deletions": 12,
-          "files": 3
-        },
-        "title": "fix: button height",
-        "url": "https://github.com/Org/kit/pull/4"
-      }
-    ],
-    "query": {
-      "epic": "shop",
-      "kind": "cards",
-      "mvp": "first",
-      "product": "tool"
-    },
-    "taken": "2026-11-20T09:00:00Z"
+  "pill": {
+    "href": "href",
+    "label": "epic:shop",
+    "pulse": true,
+    "title": "Search by tag",
+    "tone": "good",
+    "variant": "variant"
   },
   "plannedChange": {
     "after": "epic:shop",
@@ -2471,7 +2594,7 @@
       ],
       "open": 4,
       "path": "/home/ada/src/tool/.kanban",
-      "source": "kanban board --board /home/ada/src/tool/.kanban",
+      "source": "nw-kanban board show --board /home/ada/src/tool/.kanban",
       "waiting": 1
     },
     "checkout": {
@@ -2501,11 +2624,11 @@
             "MVP 1",
             "MVP 2"
           ],
-          "source": "e-designer get design (in /home/ada/src/tool)",
+          "source": "nw-designer design show (in /home/ada/src/tool)",
           "title": "Tool"
         }
       ],
-      "source": "e-designer get design (in /home/ada/src/tool)"
+      "source": "nw-designer design show (in /home/ada/src/tool)"
     },
     "id": "tool",
     "installed": "v1.4.0",
@@ -2550,8 +2673,28 @@
     ],
     "open": 4,
     "path": "/home/ada/src/tool/.kanban",
-    "source": "kanban board --board /home/ada/src/tool/.kanban",
+    "source": "nw-kanban board show --board /home/ada/src/tool/.kanban",
     "waiting": 1
+  },
+  "productCell": {
+    "bits": [
+      {
+        "class": "class",
+        "text": "Done when the search finds by tag",
+        "title": "Search by tag",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "href": "href",
+    "sub": [
+      {
+        "class": "class",
+        "text": "Done when the search finds by tag",
+        "title": "Search by tag",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "title": "Search by tag"
   },
   "productCheckout": {
     "others": 2,
@@ -2641,7 +2784,7 @@
         ],
         "open": 4,
         "path": "/home/ada/src/tool/.kanban",
-        "source": "kanban board --board /home/ada/src/tool/.kanban",
+        "source": "nw-kanban board show --board /home/ada/src/tool/.kanban",
         "waiting": 1
       },
       "checkout": {
@@ -2671,11 +2814,11 @@
               "MVP 1",
               "MVP 2"
             ],
-            "source": "e-designer get design (in /home/ada/src/tool)",
+            "source": "nw-designer design show (in /home/ada/src/tool)",
             "title": "Tool"
           }
         ],
-        "source": "e-designer get design (in /home/ada/src/tool)"
+        "source": "nw-designer design show (in /home/ada/src/tool)"
       },
       "id": "tool",
       "installed": "v1.4.0",
@@ -2774,7 +2917,7 @@
         "column": "Review",
         "id": "KBN-20261117-0001",
         "product": "tool",
-        "source": "kanban show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+        "source": "nw-kanban card show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
         "tags": [
           "feature",
           "epic:shop",
@@ -2789,6 +2932,304 @@
     "from": "GitHub",
     "source": "https://github.com/Org/tool/releases/tag/v1.5.0",
     "tag": "v1.5.0"
+  },
+  "productRow": {
+    "active": {
+      "bits": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "href": "href",
+      "sub": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "title": "Search by tag"
+    },
+    "copy": {
+      "bits": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "href": "href",
+      "sub": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "title": "Search by tag"
+    },
+    "current": true,
+    "err": "",
+    "href": "href",
+    "id": "KBN-20261118-0002",
+    "kind": "Card",
+    "last": {
+      "bits": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "href": "href",
+      "sub": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "title": "Search by tag"
+    },
+    "main": {
+      "bits": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "href": "href",
+      "sub": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "title": "Search by tag"
+    },
+    "next": {
+      "bits": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "href": "href",
+      "sub": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "title": "Search by tag"
+    },
+    "version": {
+      "bits": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "href": "href",
+      "sub": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "title": "Search by tag"
+    },
+    "waiting": {
+      "bits": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "href": "href",
+      "sub": [
+        {
+          "class": "class",
+          "text": "Done when the search finds by tag",
+          "title": "Search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "title": "Search by tag"
+    }
+  },
+  "productRows": {
+    "rows": [
+      {
+        "active": {
+          "bits": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "href": "href",
+          "sub": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "title": "Search by tag"
+        },
+        "copy": {
+          "bits": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "href": "href",
+          "sub": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "title": "Search by tag"
+        },
+        "current": true,
+        "err": "",
+        "href": "href",
+        "id": "KBN-20261118-0002",
+        "kind": "Card",
+        "last": {
+          "bits": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "href": "href",
+          "sub": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "title": "Search by tag"
+        },
+        "main": {
+          "bits": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "href": "href",
+          "sub": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "title": "Search by tag"
+        },
+        "next": {
+          "bits": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "href": "href",
+          "sub": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "title": "Search by tag"
+        },
+        "version": {
+          "bits": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "href": "href",
+          "sub": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "title": "Search by tag"
+        },
+        "waiting": {
+          "bits": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "href": "href",
+          "sub": [
+            {
+              "class": "class",
+              "text": "Done when the search finds by tag",
+              "title": "Search by tag",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "title": "Search by tag"
+        }
+      }
+    ]
   },
   "pullRequest": {
     "approved_at": "2026-11-19T15:00:00Z",
@@ -3775,18 +4216,22 @@
     "state": "merged",
     "url": "https://github.com/Org/tool/pull/12"
   },
+  "reportTiles": {
+    "tiles": [
+      {
+        "href": "href",
+        "label": "epic:shop",
+        "sub": "its sub-steps",
+        "title": "Search by tag",
+        "tone": "good",
+        "value": "Org"
+      }
+    ]
+  },
   "run": {
     "conclusion": "success",
     "url": "https://github.com/Org/tool/actions/runs/102",
     "workflow": "ci"
-  },
-  "setting": {
-    "help": "the GitHub org the products are in",
-    "key": "org",
-    "list": true,
-    "restart": true,
-    "source": "file",
-    "value": "Org"
   },
   "snapshot": {
     "focus": {
@@ -3833,7 +4278,7 @@
           ],
           "open": 4,
           "path": "/home/ada/src/tool/.kanban",
-          "source": "kanban board --board /home/ada/src/tool/.kanban",
+          "source": "nw-kanban board show --board /home/ada/src/tool/.kanban",
           "waiting": 1
         },
         "checkout": {
@@ -3863,11 +4308,11 @@
                 "MVP 1",
                 "MVP 2"
               ],
-              "source": "e-designer get design (in /home/ada/src/tool)",
+              "source": "nw-designer design show (in /home/ada/src/tool)",
               "title": "Tool"
             }
           ],
-          "source": "e-designer get design (in /home/ada/src/tool)"
+          "source": "nw-designer design show (in /home/ada/src/tool)"
         },
         "id": "tool",
         "installed": "v1.4.0",
@@ -3904,14 +4349,14 @@
           "gap": "no repo",
           "open": 0,
           "path": "cmd/tool/main.go",
-          "source": "kanban show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
+          "source": "nw-kanban card show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
           "waiting": 0
         },
         "checkout": {
           "gap": "no repo",
           "others": 2,
           "path": "cmd/tool/main.go",
-          "source": "kanban show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
+          "source": "nw-kanban card show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
           "status": {
             "ahead": 0,
             "behind": 2,
@@ -3937,11 +4382,11 @@
                 "MVP 1",
                 "MVP 2"
               ],
-              "source": "e-designer get design (in /home/ada/src/tool)",
+              "source": "nw-designer design show (in /home/ada/src/tool)",
               "title": "Tool"
             }
           ],
-          "source": "kanban show KBN-20261118-0002 --board /home/ada/src/tool/.kanban"
+          "source": "nw-kanban card show KBN-20261118-0002 --board /home/ada/src/tool/.kanban"
         },
         "id": "kit",
         "installed": "v1.4.0",
@@ -3950,7 +4395,7 @@
         "release": {
           "from": "the search page",
           "gap": "no repo",
-          "source": "kanban show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
+          "source": "nw-kanban card show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
           "tag": "v1.5.0"
         },
         "repo": "Org/tool",
@@ -4021,7 +4466,7 @@
           "column": "Review",
           "id": "KBN-20261117-0001",
           "product": "tool",
-          "source": "kanban show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+          "source": "nw-kanban card show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
           "tags": [
             "feature",
             "epic:shop",
@@ -4128,6 +4573,20 @@
       },
       "your_turn": []
     }
+  },
+  "textBit": {
+    "class": "class",
+    "text": "Done when the search finds by tag",
+    "title": "Search by tag",
+    "url": "https://github.com/Org/tool/pull/12"
+  },
+  "tile": {
+    "href": "href",
+    "label": "epic:shop",
+    "sub": "its sub-steps",
+    "title": "Search by tag",
+    "tone": "good",
+    "value": "Org"
   },
   "tree": {
     "connected": true,
@@ -4810,7 +5269,7 @@
         "column": "Review",
         "id": "KBN-20261117-0001",
         "product": "tool",
-        "source": "kanban show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+        "source": "nw-kanban card show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
         "tags": [
           "feature",
           "epic:shop",
@@ -4922,7 +5381,7 @@
     "column": "Review",
     "id": "KBN-20261117-0001",
     "product": "tool",
-    "source": "kanban show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+    "source": "nw-kanban card show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
     "tags": [
       "feature",
       "epic:shop",

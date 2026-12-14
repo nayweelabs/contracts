@@ -59,6 +59,12 @@
     "connection": {
       "$ref": "#/$defs/connection"
     },
+    "currentMVP": {
+      "$ref": "#/$defs/currentMVP"
+    },
+    "dashboard": {
+      "$ref": "#/$defs/dashboard"
+    },
     "design": {
       "$ref": "#/$defs/design"
     },
@@ -125,11 +131,23 @@
     "level": {
       "$ref": "#/$defs/level"
     },
+    "levelName": {
+      "$ref": "#/$defs/levelName"
+    },
+    "levelNames": {
+      "$ref": "#/$defs/levelNames"
+    },
+    "meter": {
+      "$ref": "#/$defs/meter"
+    },
     "mvp": {
       "$ref": "#/$defs/mvp"
     },
     "mvpAdded": {
       "$ref": "#/$defs/mvpAdded"
+    },
+    "mvpBand": {
+      "$ref": "#/$defs/mvpBand"
     },
     "mvpChecklist": {
       "$ref": "#/$defs/mvpChecklist"
@@ -155,20 +173,8 @@
     "mvpReport": {
       "$ref": "#/$defs/mvpReport"
     },
-    "outlawBranch": {
-      "$ref": "#/$defs/outlawBranch"
-    },
-    "outlawCard": {
-      "$ref": "#/$defs/outlawCard"
-    },
-    "outlawPullRequest": {
-      "$ref": "#/$defs/outlawPullRequest"
-    },
-    "outlawQuery": {
-      "$ref": "#/$defs/outlawQuery"
-    },
-    "outlawReport": {
-      "$ref": "#/$defs/outlawReport"
+    "pill": {
+      "$ref": "#/$defs/pill"
     },
     "plannedChange": {
       "$ref": "#/$defs/plannedChange"
@@ -185,6 +191,9 @@
     "productBoard": {
       "$ref": "#/$defs/productBoard"
     },
+    "productCell": {
+      "$ref": "#/$defs/productCell"
+    },
     "productCheckout": {
       "$ref": "#/$defs/productCheckout"
     },
@@ -193,6 +202,12 @@
     },
     "productRelease": {
       "$ref": "#/$defs/productRelease"
+    },
+    "productRow": {
+      "$ref": "#/$defs/productRow"
+    },
+    "productRows": {
+      "$ref": "#/$defs/productRows"
     },
     "pullRequest": {
       "$ref": "#/$defs/pullRequest"
@@ -275,14 +290,20 @@
     "recordSessionPR": {
       "$ref": "#/$defs/recordSessionPR"
     },
+    "reportTiles": {
+      "$ref": "#/$defs/reportTiles"
+    },
     "run": {
       "$ref": "#/$defs/run"
     },
-    "setting": {
-      "$ref": "#/$defs/setting"
-    },
     "snapshot": {
       "$ref": "#/$defs/snapshot"
+    },
+    "textBit": {
+      "$ref": "#/$defs/textBit"
+    },
+    "tile": {
+      "$ref": "#/$defs/tile"
     },
     "tree": {
       "$ref": "#/$defs/tree"
@@ -1202,6 +1223,116 @@
       ],
       "type": "object"
     },
+    "currentMVP": {
+      "additionalProperties": false,
+      "description": "The current MVP as the MVP level view shows it: its pill, its bars, its epics and pull requests in words, and the cards added after it started; gap says why its Done when boxes are not known, added_gap why the cards added after start are not.",
+      "properties": {
+        "added": {
+          "description": "How many cards were added after it started.",
+          "type": "integer"
+        },
+        "added_gap": {
+          "description": "Why the cards added after it started are not known.",
+          "type": "string"
+        },
+        "added_href": {
+          "description": "Where those cards are listed.",
+          "type": "string"
+        },
+        "epics": {
+          "description": "Its epics in words.",
+          "type": "string"
+        },
+        "gap": {
+          "description": "Why its Done when boxes are not known; then it has no Done when bar.",
+          "type": "string"
+        },
+        "href": {
+          "description": "Its page.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Its id.",
+          "type": "string"
+        },
+        "levels": {
+          "$ref": "#/$defs/levelNames",
+          "description": "What the levels are called, as the hierarchy config says."
+        },
+        "meters": {
+          "description": "Its progress bars: Done when, epics, cards.",
+          "items": {
+            "$ref": "#/$defs/meter"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "pill": {
+          "$ref": "#/$defs/pill",
+          "description": "Its state as a pill."
+        },
+        "prs": {
+          "description": "Its pull requests in words.",
+          "type": "string"
+        },
+        "since": {
+          "description": "Since when it is in progress, in words.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Its title.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "added",
+        "added_gap",
+        "added_href",
+        "epics",
+        "gap",
+        "href",
+        "id",
+        "levels",
+        "meters",
+        "pill",
+        "prs",
+        "since",
+        "title"
+      ],
+      "type": "object"
+    },
+    "dashboard": {
+      "additionalProperties": false,
+      "description": "The Dashboard page's data: the current MVP's band, the product rows and the report tiles, each with why it is missing.",
+      "properties": {
+        "band": {
+          "$ref": "#/$defs/mvpBand",
+          "description": "The current MVP's band; left out when the MVPs are not read, with band_gap saying why."
+        },
+        "band_gap": {
+          "description": "Why there is no band.",
+          "type": "string"
+        },
+        "products": {
+          "$ref": "#/$defs/productRows",
+          "description": "The product rows; left out when they could not be built, with products_gap saying why."
+        },
+        "products_gap": {
+          "description": "Why there are no product rows.",
+          "type": "string"
+        },
+        "reports": {
+          "$ref": "#/$defs/reportTiles",
+          "description": "The report tiles."
+        }
+      },
+      "required": [
+        "reports"
+      ],
+      "type": "object"
+    },
     "design": {
       "additionalProperties": false,
       "description": "One design: its blocks, its releases (the product's MVPs, G-PLAN-9) and its open findings.",
@@ -1259,7 +1390,7 @@
           "type": "string"
         },
         "list": {
-          "description": "Each design in the root, in e-designer's order.",
+          "description": "Each design in the root, in nw-designer's order.",
           "items": {
             "$ref": "#/$defs/design"
           },
@@ -2250,6 +2381,98 @@
       ],
       "type": "object"
     },
+    "levelName": {
+      "additionalProperties": false,
+      "description": "One level as the pages name it: its name, its title, the tag its cards carry, and the tag prefix that names one of it.",
+      "properties": {
+        "level": {
+          "description": "The level's name, such as mvp.",
+          "type": "string"
+        },
+        "prefix": {
+          "description": "The tag (and pull request label) prefix that names one of it, such as mvp:.",
+          "type": "string"
+        },
+        "tag": {
+          "description": "The tag its cards carry; empty when they are known by their kind.",
+          "type": "string"
+        },
+        "title": {
+          "description": "The word the pages call one of it, such as MVP; empty for none.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "prefix",
+        "tag",
+        "title"
+      ],
+      "type": "object"
+    },
+    "levelNames": {
+      "additionalProperties": false,
+      "description": "What the pages call the levels that play the MVP, epic and feature roles, from the hierarchy config.",
+      "properties": {
+        "epic": {
+          "$ref": "#/$defs/levelName",
+          "description": "The level in the epic role."
+        },
+        "feature": {
+          "$ref": "#/$defs/levelName",
+          "description": "The level in the feature role."
+        },
+        "mvp": {
+          "$ref": "#/$defs/levelName",
+          "description": "The level in the MVP role."
+        }
+      },
+      "required": [
+        "epic",
+        "feature",
+        "mvp"
+      ],
+      "type": "object"
+    },
+    "meter": {
+      "additionalProperties": false,
+      "description": "One bar: what it counts (a link when href is set), how many are done of all, its tone (empty is good), and whether what it counts is closed.",
+      "properties": {
+        "all": {
+          "description": "How many there are.",
+          "type": "integer"
+        },
+        "closed": {
+          "description": "True when what it counts is closed.",
+          "type": "boolean"
+        },
+        "done": {
+          "description": "How many are done.",
+          "type": "integer"
+        },
+        "href": {
+          "description": "Where what it counts is listed; empty for no link.",
+          "type": "string"
+        },
+        "label": {
+          "description": "What it counts.",
+          "type": "string"
+        },
+        "tone": {
+          "description": "Its tone: warn or bad; empty is good.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "all",
+        "closed",
+        "done",
+        "href",
+        "label",
+        "tone"
+      ],
+      "type": "object"
+    },
     "mvp": {
       "additionalProperties": false,
       "description": "One MVP: its id (from #mvp:<id>), its card, where it stands, when it started, its progress and its epics.",
@@ -2456,6 +2679,47 @@
         "page",
         "product",
         "title"
+      ],
+      "type": "object"
+    },
+    "mvpBand": {
+      "additionalProperties": false,
+      "description": "The current MVP as the MVPs page shows it, in one line; or, when none is current, the gap the products' status says: no current MVP, or MVP not read while the board of the MVP cards was not read.",
+      "properties": {
+        "gap": {
+          "description": "Why no MVP is shown: no current MVP, or the MVPs not read.",
+          "type": "string"
+        },
+        "levels": {
+          "$ref": "#/$defs/levelNames",
+          "description": "What the levels are called, as the hierarchy config says."
+        },
+        "mvps": {
+          "description": "The address of the MVPs page, every MVP.",
+          "type": "string"
+        },
+        "now": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/currentMVP"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The current MVP; null when none is current."
+        },
+        "why": {
+          "description": "The longer reason for gap, shown on hover.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gap",
+        "levels",
+        "mvps",
+        "now",
+        "why"
       ],
       "type": "object"
     },
@@ -2739,382 +3003,42 @@
       ],
       "type": "object"
     },
-    "outlawBranch": {
+    "pill": {
       "additionalProperties": false,
-      "description": "A branch ahead of its repository's default branch, with no open pull request, whose name names no known feature.",
+      "description": "A state as a small coloured label, as ui-kit draws it.",
       "properties": {
-        "ahead": {
-          "description": "Commits the default branch lacks.",
-          "type": "integer"
-        },
-        "base": {
-          "description": "The default branch it is ahead of.",
+        "href": {
+          "description": "Where it links to; empty for none.",
           "type": "string"
         },
-        "behind": {
-          "description": "Commits of the default branch it lacks.",
-          "type": "integer"
-        },
-        "name": {
-          "description": "The branch's name.",
+        "label": {
+          "description": "Its words.",
           "type": "string"
         },
-        "product": {
-          "description": "The product whose repository holds the branch.",
-          "type": "string"
-        },
-        "reasons": {
-          "description": "Why it is an outlaw, each in words, such as its name names no known feature.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "repo": {
-          "description": "The repository as owner/name.",
-          "type": "string"
-        },
-        "url": {
-          "description": "Its page on GitHub.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "ahead",
-        "base",
-        "behind",
-        "name",
-        "reasons",
-        "repo",
-        "url"
-      ],
-      "type": "object"
-    },
-    "outlawCard": {
-      "additionalProperties": false,
-      "description": "A card in progress or in review, not an epic card, with no epic or no feature tag, and the epic it belongs to as far as known: its epic tag's, or its feature's.",
-      "properties": {
-        "board": {
-          "description": "The board's folder, for `kanban --board`.",
-          "type": "string"
-        },
-        "column": {
-          "description": "The column it is in, by its label.",
-          "type": "string"
-        },
-        "epic": {
-          "description": "The epic it belongs to as far as known: its epic tag's, or its feature's.",
-          "type": "string"
-        },
-        "id": {
-          "description": "The card's id on its board.",
-          "type": "string"
-        },
-        "page": {
-          "description": "The card's page in control-room.",
-          "type": "string"
-        },
-        "product": {
-          "description": "The product whose board holds the card.",
-          "type": "string"
-        },
-        "reasons": {
-          "description": "Why it is an outlaw, each in words, such as no #feature:<id> tag.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
+        "pulse": {
+          "description": "True when it pulses, for a state in progress.",
+          "type": "boolean"
         },
         "title": {
-          "description": "The card's title.",
+          "description": "On hover: more of it.",
+          "type": "string"
+        },
+        "tone": {
+          "description": "Its colour's meaning, such as good, warn or bad.",
+          "type": "string"
+        },
+        "variant": {
+          "description": "How it is drawn, such as solid or outline.",
           "type": "string"
         }
       },
       "required": [
-        "board",
-        "column",
-        "id",
-        "page",
-        "product",
-        "reasons",
-        "title"
-      ],
-      "type": "object"
-    },
-    "outlawPullRequest": {
-      "additionalProperties": false,
-      "description": "An open pull request with no parent, as GitHub's read gives it.",
-      "properties": {
-        "approved_at": {
-          "description": "When it was approved, so its wait is counted from then.",
-          "format": "date-time",
-          "type": "string"
-        },
-        "approved_by": {
-          "description": "Who gave its latest approval, for one whose review is approved.",
-          "type": "string"
-        },
-        "author": {
-          "description": "Who opened it, by GitHub login.",
-          "type": "string"
-        },
-        "base": {
-          "description": "The branch it merges into.",
-          "type": "string"
-        },
-        "branch": {
-          "description": "Its head branch.",
-          "type": "string"
-        },
-        "checks": {
-          "description": "The jobs of each workflow's latest run, by name; left out when they could not be read.",
-          "items": {
-            "$ref": "#/$defs/prCheck"
-          },
-          "type": "array"
-        },
-        "ci": {
-          "description": "Passing, failing, running, no checks, not read.",
-          "type": "string"
-        },
-        "closed_at": {
-          "description": "When a closed pull request was closed; left out for an open one.",
-          "format": "date-time",
-          "type": "string"
-        },
-        "conflict": {
-          "description": "True when GitHub says it cannot merge cleanly into its base.",
-          "type": "boolean"
-        },
-        "created": {
-          "description": "When it was opened.",
-          "format": "date-time",
-          "type": "string"
-        },
-        "dismissed": {
-          "description": "True when a reviewer's last verdict was an approval that new commits dismissed.",
-          "type": "boolean"
-        },
-        "draft": {
-          "description": "True when it is a draft.",
-          "type": "boolean"
-        },
-        "epic": {
-          "description": "The epic its epic: label names, when it has one but no feature.",
-          "type": "string"
-        },
-        "epics": {
-          "description": "The ids of its epic:<id> labels, in GitHub's order.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "expedite": {
-          "description": "True for urgent work outside every epic: it carries the expedite label, or its branch ends in /expedite.",
-          "type": "boolean"
-        },
-        "features": {
-          "description": "The ids of its feature:<id> labels: the feature of the epic it builds.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "gap": {
-          "description": "Why the review or the CI could not be read; they then say not read.",
-          "type": "string"
-        },
-        "head_repo": {
-          "description": "The repository its branch lives in: another one for a pull request from a fork.",
-          "type": "string"
-        },
-        "links": {
-          "description": "The pull requests and issues its description names, as owner/repo#number.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "merged": {
-          "description": "True when it was merged.",
-          "type": "boolean"
-        },
-        "needs": {
-          "description": "What it waits for before it can merge.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "number": {
-          "description": "Its number in its repository.",
-          "type": "integer"
-        },
-        "product": {
-          "description": "The product whose repository holds it.",
-          "type": "string"
-        },
-        "reasons": {
-          "description": "Why it is an outlaw, each in words, such as no feature:<id> label.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "repo": {
-          "description": "Its repository, owner/name.",
-          "type": "string"
-        },
-        "review": {
-          "description": "Approved, changes requested, no review.",
-          "type": "string"
-        },
-        "size": {
-          "$ref": "#/$defs/prSize",
-          "description": "The files changed and the lines added and removed; left out when they could not be read."
-        },
-        "title": {
-          "description": "Its title, as GitHub shows it.",
-          "type": "string"
-        },
-        "url": {
-          "description": "Its page on GitHub.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "author",
-        "ci",
-        "number",
-        "reasons",
-        "repo",
-        "review",
+        "href",
+        "label",
+        "pulse",
         "title",
-        "url"
-      ],
-      "type": "object"
-    },
-    "outlawQuery": {
-      "additionalProperties": false,
-      "description": "What the address or the flags ask for: one kind, one product and one epic, each empty for all. A branch belongs to no epic, so asking for an epic leaves out every branch.",
-      "properties": {
-        "epic": {
-          "description": "The one epic kept; empty keeps all.",
-          "type": "string"
-        },
-        "kind": {
-          "description": "The one kind kept (pull requests, branches, cards, problems); empty keeps all.",
-          "type": "string"
-        },
-        "mvp": {
-          "description": "The one MVP asked for; empty for all.",
-          "type": "string"
-        },
-        "product": {
-          "description": "The one product kept; empty keeps all.",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "outlawReport": {
-      "additionalProperties": false,
-      "description": "Every outlaw and problem, what could not be read, and the products they are of.",
-      "properties": {
-        "branches": {
-          "description": "The branches ahead of their default branch, with no open pull request, whose name names no known feature.",
-          "items": {
-            "$ref": "#/$defs/outlawBranch"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "cards": {
-          "description": "The cards in progress or in review with no epic or no feature tag.",
-          "items": {
-            "$ref": "#/$defs/outlawCard"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "connected": {
-          "description": "Whether GitHub is connected; when it is not, no pull request, branch or label is read.",
-          "type": "boolean"
-        },
-        "gaps": {
-          "description": "Sources that could not be read, or only in part.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "org": {
-          "description": "The org the repositories are in.",
-          "type": "string"
-        },
-        "problems": {
-          "description": "What the Epics page flags, each with where it shows there.",
-          "items": {
-            "$ref": "#/$defs/epicProblem"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "products": {
-          "description": "Every product read, the ones a filter may name.",
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "prs": {
-          "description": "The open pull requests with no epic or no feature label.",
-          "items": {
-            "$ref": "#/$defs/outlawPullRequest"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "query": {
-          "$ref": "#/$defs/outlawQuery",
-          "description": "The filter this report was cut to."
-        },
-        "taken": {
-          "description": "When the work was read.",
-          "format": "date-time",
-          "type": "string"
-        }
-      },
-      "required": [
-        "branches",
-        "cards",
-        "connected",
-        "org",
-        "problems",
-        "products",
-        "prs",
-        "taken"
+        "tone",
+        "variant"
       ],
       "type": "object"
     },
@@ -3254,7 +3178,7 @@
         },
         "designs": {
           "$ref": "#/$defs/designRoot",
-          "description": "Its designs, through e-designer."
+          "description": "Its designs, through nw-designer."
         },
         "id": {
           "description": "The product's ID, which never changes (G-PLAN-12).",
@@ -3345,7 +3269,7 @@
           "type": "integer"
         },
         "path": {
-          "description": "The board's folder, for `kanban --board`.",
+          "description": "The board's folder, for `nw-kanban --board`.",
           "type": "string"
         },
         "removed": {
@@ -3370,6 +3294,47 @@
       "required": [
         "open",
         "waiting"
+      ],
+      "type": "object"
+    },
+    "productCell": {
+      "additionalProperties": false,
+      "description": "One fact: its words, a line under them, the place on the product page it comes from, and more of it on hover.",
+      "properties": {
+        "bits": {
+          "description": "Its words, piece by piece.",
+          "items": {
+            "$ref": "#/$defs/textBit"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "href": {
+          "description": "The place on the product page it comes from.",
+          "type": "string"
+        },
+        "sub": {
+          "description": "The line under them, piece by piece.",
+          "items": {
+            "$ref": "#/$defs/textBit"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "More of it, shown on hover.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bits",
+        "href",
+        "sub",
+        "title"
       ],
       "type": "object"
     },
@@ -3509,6 +3474,95 @@
           "type": "string"
         }
       },
+      "type": "object"
+    },
+    "productRow": {
+      "additionalProperties": false,
+      "description": "One product and its facts, each a cell linking to its home on the product page; current when an epic of the current MVP is on its board.",
+      "properties": {
+        "active": {
+          "$ref": "#/$defs/productCell",
+          "description": "What of the current MVP is on its board."
+        },
+        "copy": {
+          "$ref": "#/$defs/productCell",
+          "description": "Its local checkout and its git status."
+        },
+        "current": {
+          "description": "True when an epic of the current MVP is on its board.",
+          "type": "boolean"
+        },
+        "err": {
+          "description": "Why the row itself could not be built.",
+          "type": "string"
+        },
+        "href": {
+          "description": "Its product page.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The product's ID.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "hubman's kind for it, or planned.",
+          "type": "string"
+        },
+        "last": {
+          "$ref": "#/$defs/productCell",
+          "description": "Its last merge or release."
+        },
+        "main": {
+          "$ref": "#/$defs/productCell",
+          "description": "Its main branch: the latest CI run and the commits since the latest release."
+        },
+        "next": {
+          "$ref": "#/$defs/productCell",
+          "description": "What comes next on it."
+        },
+        "version": {
+          "$ref": "#/$defs/productCell",
+          "description": "The version installed here against the latest release."
+        },
+        "waiting": {
+          "$ref": "#/$defs/productCell",
+          "description": "What of it waits for the owner."
+        }
+      },
+      "required": [
+        "active",
+        "copy",
+        "current",
+        "err",
+        "href",
+        "id",
+        "kind",
+        "last",
+        "main",
+        "next",
+        "version",
+        "waiting"
+      ],
+      "type": "object"
+    },
+    "productRows": {
+      "additionalProperties": false,
+      "description": "The products as rows, in the catalog's order.",
+      "properties": {
+        "rows": {
+          "description": "One row per product.",
+          "items": {
+            "$ref": "#/$defs/productRow"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "rows"
+      ],
       "type": "object"
     },
     "pullRequest": {
@@ -4281,7 +4335,7 @@
     },
     "recordReport": {
       "additionalProperties": false,
-      "description": "Every report of the Records page, counted from the sessions q keeps; it is the contract of e-control-room record list -o json, /api/records and the page.",
+      "description": "Every report of the Records page, counted from the sessions its query keeps: what `nw-control-room record list -o json`, GET /api/records and the page show.",
       "properties": {
         "activeMinutes": {
           "description": "With a product filter, that product's share of each session.",
@@ -4655,6 +4709,26 @@
       ],
       "type": "object"
     },
+    "reportTiles": {
+      "additionalProperties": false,
+      "description": "The report tiles: one fact each from the reports the pages hold.",
+      "properties": {
+        "tiles": {
+          "description": "The tiles, in the page's order.",
+          "items": {
+            "$ref": "#/$defs/tile"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "tiles"
+      ],
+      "type": "object"
+    },
     "run": {
       "additionalProperties": false,
       "description": "The latest Actions run of a push to the main branch, or why there is none.",
@@ -4676,43 +4750,6 @@
           "type": "string"
         }
       },
-      "type": "object"
-    },
-    "setting": {
-      "additionalProperties": false,
-      "description": "One key of config.yaml as it is now: its value, where the value came from, and what it is. A list's value is written as a YAML flow list, the form `config set` takes it in.",
-      "properties": {
-        "help": {
-          "description": "What the setting is for, in a line, so the Settings page and `config show` explain it.",
-          "type": "string"
-        },
-        "key": {
-          "description": "The setting's key in config.yaml, the name `config get` and `config set` take.",
-          "type": "string"
-        },
-        "list": {
-          "description": "True when the value is a YAML list, such as roots: `config set` then takes '[a, b]'.",
-          "type": "boolean"
-        },
-        "restart": {
-          "description": "True when a running serve takes a new value only when it starts again.",
-          "type": "boolean"
-        },
-        "source": {
-          "description": "Where the value comes from: file when config.yaml sets it, default when it does not, so the owner knows what to change.",
-          "type": "string"
-        },
-        "value": {
-          "description": "The value in use, as config.yaml writes it, or the default when the file does not set it.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "help",
-        "key",
-        "source",
-        "value"
-      ],
       "type": "object"
     },
     "snapshot": {
@@ -4781,6 +4818,74 @@
         "products",
         "taken",
         "waiting"
+      ],
+      "type": "object"
+    },
+    "textBit": {
+      "additionalProperties": false,
+      "description": "A piece of a line: text, a number with the command that shows it, or a link.",
+      "properties": {
+        "class": {
+          "description": "How it is shown, such as num, sub, branch or pill warn.",
+          "type": "string"
+        },
+        "text": {
+          "description": "Its text.",
+          "type": "string"
+        },
+        "title": {
+          "description": "On hover: the command that shows it.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Where it links to; empty for none.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "class",
+        "text",
+        "title",
+        "url"
+      ],
+      "type": "object"
+    },
+    "tile": {
+      "additionalProperties": false,
+      "description": "One fact: its label, its number or word, a line under it, its tone (bad, warn, good or none), the tab it links to, and on hover why it is not read.",
+      "properties": {
+        "href": {
+          "description": "The page or tab it links to.",
+          "type": "string"
+        },
+        "label": {
+          "description": "What it counts.",
+          "type": "string"
+        },
+        "sub": {
+          "description": "The line under it.",
+          "type": "string"
+        },
+        "title": {
+          "description": "On hover: why it is not read, or more of it.",
+          "type": "string"
+        },
+        "tone": {
+          "description": "bad, warn, good, or empty for none.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Its number or word.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "href",
+        "label",
+        "sub",
+        "title",
+        "tone",
+        "value"
       ],
       "type": "object"
     },
@@ -6209,7 +6314,7 @@
           "type": "string"
         },
         "board": {
-          "description": "The board's folder, for `kanban --board`.",
+          "description": "The board's folder, for `nw-kanban --board`.",
           "type": "string"
         },
         "branch": {
