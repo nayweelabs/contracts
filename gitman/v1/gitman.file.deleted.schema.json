@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/gitman.file.deleted.schema.json",
+  "title": "file deleted",
+  "description": "A tracked file shows as deleted, in the work tree or the index. gitman's server sees it once git's own files move, as it watches nothing else. Sent on GET /api/events while live events are on.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the repository gitman serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always gitman.file.deleted (ADR-E2).",
+          "const": "gitman.file.deleted"
+        },
+        "subject": {
+          "description": "The file's path.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "What changed.",
+          "type": "object",
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "description": "The deleted file's path.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/path"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

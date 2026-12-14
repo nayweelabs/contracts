@@ -1,0 +1,15 @@
+{
+  "specversion": "1.0",
+  "id": "4f1c2a9e7b3d5c60-2",
+  "source": "/gitman/shop",
+  "type": "gitman.branch.pulled",
+  "subject": "main",
+  "time": "2026-12-10T10:12:05Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "branch": "main",
+    "commit": "41606e8a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e",
+    "upstream": "origin/main"
+  },
+  "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b9c7c989f97918e1-01"
+}
