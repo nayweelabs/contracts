@@ -44,6 +44,12 @@
           }
         ],
         "on_fail": "continue"
+      },
+      {
+        "id": "count.files",
+        "label": "count tracked files",
+        "run": "git ls-files | wc -l",
+        "shell": true
       }
     ],
     "keys": {

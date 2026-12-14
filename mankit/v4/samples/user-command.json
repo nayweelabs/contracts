@@ -1,0 +1,9 @@
+{
+  "id": "log-graph",
+  "key": "G",
+  "label": "log graph of this branch",
+  "view": "log",
+  "run": "git log --graph --oneline {branch} | less",
+  "shell": true,
+  "terminal": true
+}

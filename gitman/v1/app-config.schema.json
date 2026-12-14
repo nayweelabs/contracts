@@ -59,7 +59,7 @@
           "description": "The person's own commands, each in the palette, on its key when the key is free in its view, and starrable for the footer; gitman's built-in commands are not written here.",
           "type": "array",
           "items": {
-            "description": "One of the person's own commands: mankit's command shape (mankit/v3 app-config $defs.command) with a sequence beside it, either run, a shell line, or steps, other commands' ids, never both.",
+            "description": "One of the person's own commands: mankit's command shape (mankit/v3 app-config $defs.command) with shell added (mankit/v4 user-command) and a sequence beside it, either run, a line, or steps, other commands' ids, never both.",
             "type": "object",
             "required": [
               "id",
@@ -81,7 +81,10 @@
                 "$ref": "defs.schema.json#/$defs/view"
               },
               "run": {
-                "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/run"
+                "$ref": "https://schemas.naywee.com/mankit/v4/user-command.schema.json#/properties/run"
+              },
+              "shell": {
+                "$ref": "https://schemas.naywee.com/mankit/v4/user-command.schema.json#/properties/shell"
               },
               "ask": {
                 "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/ask"
@@ -187,8 +190,17 @@
                   "steps"
                 ],
                 "not": {
-                  "required": [
-                    "run"
+                  "anyOf": [
+                    {
+                      "required": [
+                        "run"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "shell"
+                      ]
+                    }
                   ]
                 }
               }
