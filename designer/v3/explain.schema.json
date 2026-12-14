@@ -100,7 +100,7 @@
                       "type": "string"
                     },
                     "meaning": {
-                      "description": "What a style property or an icon means, read from this contract's description of it (defs styleProperties, styleIcon, styleLabel, iconName), so the CLI and the board's hover say the same text and neither keeps its own; absent for every other namespace.",
+                      "description": "What a style property or an icon means: the whole description this contract's schema gives that thing, as written, never cut or reworded (for a style property its entry in defs styleProperties, for an icon defs iconName), so the CLI and the board's hover say the same text and neither keeps its own; absent for every other namespace.",
                       "type": "string",
                       "minLength": 1
                     }
