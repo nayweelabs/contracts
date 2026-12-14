@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v4/user-command.schema.json",
+  "title": "user command",
+  "description": "One command a person adds to an app's config.yaml under spec.commands, as mankit's usercmd reads it from the release that runs lines without a shell. It is mankit/v3 app-config's $defs.command with shell added and run saying how a line runs; that one stays as released (CT-RULE-1) until app-config takes this shape in its next version.",
+  "type": "object",
+  "required": [
+    "id",
+    "label",
+    "run"
+  ],
+  "properties": {
+    "id": {
+      "description": "The command's id, unique in the file, with no space; the favorites file names it by this.",
+      "type": "string",
+      "pattern": "^\\S+$"
+    },
+    "key": {
+      "description": "The key that runs it in a view, when it is free there: one character, ctrl+<letter>, alt+<character> or a named key (f1 to f12, home, end, pgup and the like). Keys the terminal or the app keeps (ctrl+c, ctrl+i, ctrl+m, ctrl+[, ctrl+s, ctrl+q, ctrl+b, and a built-in command's key in that view) are refused, and the command stays in the palette only.",
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "description": "What the palette and the footer show for it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "view": {
+      "description": "Where it works: all, or one view of the app, as the app names its views; left out is all.",
+      "type": "string",
+      "minLength": 1
+    },
+    "run": {
+      "description": "The line it runs. Without shell it runs no shell: the line is split into words (spaces separate them, single and double quotes group them, a backslash takes the next character as it is; nothing else has a meaning), each {name} placeholder the app lists is filled in inside its word, so a value is always part of one argument, and the first word is the program started; a line with | & ; < > ` or $( outside quotes, or more than one line, is refused when the file is read. {input} is the answer to ask. A value other than {input} that starts with '-' is refused when it runs.",
+      "type": "string",
+      "minLength": 1
+    },
+    "shell": {
+      "description": "Whether the line runs in sh, for a line that needs a shell (pipes, redirects, several commands); left out is false. Each value then reaches the line as data in the environment, MANKIT_V_<name>, which the line refers to as one quoted word in place of {name}; a value handed on to eval, sh -c or arithmetic would be read as code there.",
+      "type": "boolean"
+    },
+    "ask": {
+      "description": "A question asked before it runs, whose answer fills {input}.",
+      "type": "string",
+      "minLength": 1
+    },
+    "confirm": {
+      "description": "Whether it asks 'run …?' before running; left out is false.",
+      "type": "boolean"
+    },
+    "terminal": {
+      "description": "Whether it is handed the terminal, for an interactive command; left out is false.",
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}
