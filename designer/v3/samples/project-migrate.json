@@ -110,6 +110,26 @@
             "errors": []
           }
         ]
+      },
+      "styles": {
+        "moves": [
+          "definitions.yml",
+          "design.yml"
+        ],
+        "said": [
+          {
+            "code": "badge_to_label",
+            "text": "definitions.yml: style ticked's badge D → label \"D\""
+          },
+          {
+            "code": "tags_labels_rule",
+            "text": "definitions.yml: rule tags-labels written"
+          },
+          {
+            "code": "inspector_tabs",
+            "text": "design.yml: spec.board.ui.inspector.block written in tabs"
+          }
+        ]
       }
     },
     {

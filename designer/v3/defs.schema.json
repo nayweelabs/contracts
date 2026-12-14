@@ -1225,7 +1225,7 @@
       "type": "object",
       "properties": {
         "code": {
-          "description": "What is wrong, as a stable word a program decides by, never says; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: old_link_word: a line still goes by a word from before Link, so it is not drawn until nw-designer project migrate moves it; group_size_left: a Group file still holds a size, which only layout.yml holds now, and nw-designer project migrate takes it out; suite_step_unread: a suite step names no request, so the suite runs without it; expectation_unread: a suite step's expectation is not one the runner reads, so the step is checked without it; emission_unread: part of a step's emission cannot be read, so the step is kept without that part; request_field_unread: a request field cannot be read, so the request is kept without it; flow_field_unread: a flow's name or source, or a step's source, is not text, so the flow is kept without it; suite_field_unread: a suite's label or note is not text, or a step's capture or one of its entries cannot be read, so the suite is kept without it; old_layout_version: layout.yml is older than layout/v1 (no version key), which nw-designer does not read, so the board places nothing from it and names hubman product migrate designer <folder>, which brings it up; contents.broken says the same file. layout_form_old: layout.yml is in the form before layout/v2 (apiversion/v2/forms.yaml names it and its upgrade), or is empty or missing beside components, so boxes without a place are drawn at their group's place. undeclared_style: a rule or an element names a style nothing declares, so it is drawn without it; reserved_style: a design's definitions.yml declares a style named base-box or base-line, the built-in base every box and line starts from, so it is not read; style_field_unread: a style says a property or a value the board does not draw, so the style is used without it; rule_field_unread: a rule writes a part or a condition that cannot be read, so the rule is used without it; undeclared_<thing>: a rule names a kind, group, role, view, status, label, severity or release the design does not have (such as undeclared_status), so that condition matches nothing; old_style_field: a design/v3 file still writes a look the way design/v2 did (a look, border-style or line-style list, a status mark, color, recede or badge, spec.board.links, an element's ui-design look, background, border, borderStyle, color or style, a kind's glyph in its schema, a box's id style or colorByRole in spec.board.ui.node, a design's severity colours in spec.board.severityBar, the part severityBar); it is not read, and the problem says its new home, as nw-designer project migrate would have moved it, except for these, which have none and are only reported: a group's own ui-design background, border and borderStyle (design/v2's page never drew them, so the upgrade leaves them out), and a design's severity colours in spec.board.severityBar and the part severityBar (the upgrade says each value it takes out). matches_nothing: a rule names only values the design has, yet nothing in it has them all, so the rule draws nothing (a rule switched off with then: {} is not one); undeclared_<thing> is for a value the design does not have at all. link_sides_unread: a Link's sides are not <from>-<to> with l, r, t or b at each end, so its line takes the sides the board works out; badge_unread: a Link's badge has no text, or is not a mapping, so the line is drawn without it; inspector_section_unknown: design.yml's board ui.inspector names a section the inspector does not draw, so the kind's inspector goes without it.",
+          "description": "What is wrong, as a stable word a program decides by, never says; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: old_link_word: a line still goes by a word from before Link, so it is not drawn until nw-designer project migrate moves it; group_size_left: a Group file still holds a size, which only layout.yml holds now, and nw-designer project migrate takes it out; suite_step_unread: a suite step names no request, so the suite runs without it; expectation_unread: a suite step's expectation is not one the runner reads, so the step is checked without it; emission_unread: part of a step's emission cannot be read, so the step is kept without that part; request_field_unread: a request field cannot be read, so the request is kept without it; flow_field_unread: a flow's name or source, or a step's source, is not text, so the flow is kept without it; suite_field_unread: a suite's label or note is not text, or a step's capture or one of its entries cannot be read, so the suite is kept without it; old_layout_version: layout.yml is older than layout/v1 (no version key), which nw-designer does not read, so the board places nothing from it and names hubman product migrate designer <folder>, which brings it up; contents.broken says the same file. layout_form_old: layout.yml is in the form before layout/v2 (apiversion/v2/forms.yaml names it and its upgrade), or is empty or missing beside components, so boxes without a place are drawn at their group's place. undeclared_style: a rule or an element names a style nothing declares, so it is drawn without it; reserved_style: a design's definitions.yml declares a style named base-box or base-line, the built-in base every box and line starts from, so it is not read; style_field_unread: a style says a property or a value the board does not draw, so the style is used without it; rule_field_unread: a rule writes a part or a condition that cannot be read, so the rule is used without it; undeclared_<thing>: a rule names a kind, group, role, view, status, label, severity or release the design does not have (such as undeclared_status), so that condition matches nothing; old_style_field: a design/v3 file still writes a look the way design/v2 did (a look, border-style or line-style list, a status mark, color, recede or badge, spec.board.links, an element's ui-design look, background, border, borderStyle, color or style, a kind's glyph in its schema, a box's id style or colorByRole in spec.board.ui.node, a design's severity colours in spec.board.severityBar, the part severityBar); it is not read, and the problem says its new home, as nw-designer project migrate would have moved it, except for these, which have none and are only reported: a group's own ui-design background, border and borderStyle (design/v2's page never drew them, so the upgrade leaves them out), and a design's severity colours in spec.board.severityBar and the part severityBar (the upgrade says each value it takes out). matches_nothing: a rule names only values the design has, yet nothing in it has them all, so the rule draws nothing (a rule switched off with then: {} is not one); undeclared_<thing> is for a value the design does not have at all. link_sides_unread: a Link's sides are not <from>-<to> with l, r, t or b at each end, so its line takes the sides the board works out; badge_unread: a Link's badge has no text, or is not a mapping, so the line is drawn without it; inspector_section_unknown: design.yml's board ui.inspector names a section the inspector does not draw, so the kind's inspector goes without it. icon_unread: a style names an icon whose file in the design's icons folder cannot be drawn (iconName says when), so the box draws no icon and the problem names the file and why; label_unbound: a style label is bound to a property nothing in the definitions declares (styleLabel text), so no box draws it.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },
@@ -1855,10 +1855,8 @@
           "$ref": "#/$defs/colorName"
         },
         "icon": {
-          "description": "A short mark drawn before a box's name, such as a finding kind's glyph: one character, or two where a glyph takes a variation selector. The status mark beside the box is separate, so the two never replace each other.",
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 2
+          "description": "The mark drawn before a box's name, such as a finding kind's mark; the status mark beside the box is separate, so the two never replace each other.",
+          "$ref": "#/$defs/styleIcon"
         },
         "line-color": {
           "description": "The colour of a line between two things.",
@@ -1900,9 +1898,13 @@
           "maxLength": 1
         },
         "badge": {
-          "description": "One letter on the thing's badge, such as D for decided.",
+          "description": "One letter on the thing's badge, such as D for decided. A design that writes it keeps working: e-designer draws it as the style label of that letter (label with text \"D\"), so a box has one kind of rounded word, and nw-designer project migrate rewrites it to label.",
           "type": "string",
           "pattern": "^\\S$"
+        },
+        "label": {
+          "description": "The style label this style gives a box (styleLabel).",
+          "$ref": "#/$defs/styleLabel"
         },
         "fade": {
           "description": "How far the thing steps back: none, aside (set aside, drawn quieter) or gone (faded hardest).",
@@ -2570,7 +2572,7 @@
       "additionalProperties": false
     },
     "boxStyle": {
-      "description": "How a box (a block, a finding or a group) is drawn once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing. It starts from the built-in style base-box, which gives every property and which a design may not redefine; a rule changes the base, such as one with given \"*\". mark, badge, edge-color and icon are given only when something says them: absent draws none.",
+      "description": "How a box (a block, a finding or a group) is drawn once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing. It starts from the built-in style base-box, which gives every property and which a design may not redefine; a rule changes the base, such as one with given \"*\". mark, badge, labels, edge-color and icon are given only when something says them: absent draws none.",
       "type": "object",
       "properties": {
         "fill": {
@@ -2608,10 +2610,8 @@
           "$ref": "#/$defs/colorName"
         },
         "icon": {
-          "description": "The mark drawn before the box's name; given only when something says one: absent draws none.",
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 2
+          "description": "The mark drawn before the box's name (styleIcon); given only when something says one: absent draws none.",
+          "$ref": "#/$defs/styleIcon"
         },
         "mark": {
           "description": "One character drawn beside the box, such as a tick; given only when something says one.",
@@ -2623,6 +2623,14 @@
           "description": "One letter on the thing's badge, such as D for decided.",
           "type": "string",
           "pattern": "^\\S$"
+        },
+        "labels": {
+          "description": "The style labels drawn beside the box's title, in the order they are drawn; given only when something gives one: absent draws none.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/drawnLabel"
+          }
         },
         "fade": {
           "description": "How far the thing steps back: none, aside (set aside, drawn quieter) or gone (faded hardest).",
@@ -2922,7 +2930,7 @@
                 "type": "object",
                 "properties": {
                   "parts": {
-                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one.",
+                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one. labels draws the box's style labels (boxStyle labels) beside its title.",
                     "type": "array",
                     "items": {
                       "description": "One part.",
@@ -2938,7 +2946,8 @@
                         "group",
                         "code",
                         "findings",
-                        "tags"
+                        "tags",
+                        "labels"
                       ]
                     }
                   }
@@ -2950,29 +2959,59 @@
               }
             },
             "inspector": {
-              "description": "Each kind's inspector sections, by kind in lower case, in order.",
+              "description": "Each kind's inspector sections, by kind in lower case, in order: as one list, or in the tabs Properties shows.",
               "type": "object",
               "additionalProperties": {
-                "description": "The sections, in order; a section the inspector does not draw is left out and said as the board problem inspector_section_unknown.",
-                "type": "array",
-                "items": {
-                  "description": "One section.",
-                  "enum": [
-                    "values",
-                    "status",
-                    "severity",
-                    "kind",
-                    "start",
-                    "contract",
-                    "tags",
-                    "flows",
-                    "code",
-                    "where",
-                    "links",
-                    "source",
-                    "body"
-                  ]
-                }
+                "oneOf": [
+                  {
+                    "description": "The sections, in order; a section the inspector does not draw is left out and said as the board problem inspector_section_unknown.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/inspectorSection"
+                    }
+                  },
+                  {
+                    "description": "The sections in Properties' four tabs, each in order; a section the inspector does not draw is left out and said as the board problem inspector_section_unknown, and an empty tab shows nothing.",
+                    "type": "object",
+                    "properties": {
+                      "fields": {
+                        "description": "The Fields tab: what the thing states.",
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/inspectorSection"
+                        }
+                      },
+                      "links": {
+                        "description": "The Links tab: what the thing is joined to.",
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/inspectorSection"
+                        }
+                      },
+                      "flows": {
+                        "description": "The Flows tab: the flows that walk through the thing.",
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/inspectorSection"
+                        }
+                      },
+                      "drawn": {
+                        "description": "The Drawn tab: how the board draws the thing.",
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/inspectorSection"
+                        }
+                      }
+                    },
+                    "required": [
+                      "fields",
+                      "links",
+                      "flows",
+                      "drawn"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
               }
             }
           },
@@ -3074,6 +3113,14 @@
               "sectionLabel": {
                 "description": "That section's label; absent when the section names nothing.",
                 "type": "string"
+              },
+              "sectionIcon": {
+                "description": "That section's icon, drawn on its card in Properties: the definitions section entry's icon, a styleIcon, else the built-in one for the section; absent when neither names one.",
+                "$ref": "#/$defs/styleIcon"
+              },
+              "sectionColor": {
+                "description": "That section's colour, the tile its icon is drawn on: the definitions section entry's color; absent when it names none.",
+                "$ref": "#/$defs/colorName"
               },
               "values": {
                 "description": "The words an enum or list may take, resolved from the vocabulary; absent when the property names no list.",
@@ -3377,6 +3424,118 @@
         "id",
         "name",
         "label"
+      ],
+      "additionalProperties": false
+    },
+    "iconName": {
+      "description": "An icon by name, drawn as a picture in the style's colours, never in a colour of its own: a built-in line icon (person, screen, service, plug, database, server, globe, queue, function, job, cloud, code, lock, document, question, risk, open, contradiction, suggestion and decision) or the name of a file in the design's own icons folder, .designer/<design>/icons/<name>.svg or .png, without its extension. The design's file wins over a built-in icon of the same name. A file e-designer cannot draw (too large, not a picture, or an SVG holding script, foreignObject, an on* attribute or an outside reference) is the board problem icon_unread, naming the file and why, and the box draws no icon. The board answer's icons says where each name the board draws comes from.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 64
+    },
+    "styleIcon": {
+      "description": "The mark drawn before a box's name: an icon by name (iconName), or a glyph of one character, or two where a glyph takes a variation selector, such as an emoji. A value of the icon-name form is always a name, so a glyph is never a lower-case letter or two.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/iconName"
+        },
+        {
+          "description": "A glyph, drawn as the character itself.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2,
+          "not": {
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        }
+      ]
+    },
+    "styleLabel": {
+      "description": "A style label: a short rounded word beside a box's title, given by the rules (then: styles), so a box shows what it is or where it stands in one kind of word. Several matching rules give several labels, in rule order, then the box's own; the same word twice is drawn once.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "description": "What the label says. A word in double quotes, such as \"decided\", is shown as written without its quotes, whatever the thing holds. A bare name is a property the label is bound to: a key of the thing's spec, which may be dotted into a group, such as state.status, shown as the thing's value; or tags, one label per label the user wrote on the thing (metadata.tags). A bound property the thing does not state gives no label, never an empty one, and a name nothing declares is the board problem label_unbound.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^(\"[^\"]+\"|[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*)*)$"
+        },
+        "color": {
+          "description": "The label's colour, drawn as its fill with the text in contrast; absent takes the colour of the box's text (text-color).",
+          "$ref": "#/$defs/colorName"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "drawnLabel": {
+      "description": "One style label as a box draws it, worked out by e-designer from the rules and the box's own styles (styleLabel), so the page draws the word and decides nothing.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "description": "The word drawn: the quoted word without its quotes, or the bound property's value.",
+          "type": "string",
+          "minLength": 1
+        },
+        "color": {
+          "description": "The label's colour, the style's or else the box's text colour.",
+          "$ref": "#/$defs/colorName"
+        },
+        "rule": {
+          "description": "The id of the rule whose style gave the label, so an inspector says why it shows; absent when the box's own styles gave it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        }
+      },
+      "required": [
+        "text",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "inspectorSection": {
+      "description": "One section of the inspector. focus: whether the design's focus holds the thing, set and cleared through the design's focus (PUT …/focus), as focus is the design's, not a field of the block; labels: the style labels the box draws (boxStyle labels) and the rules that give them.",
+      "enum": [
+        "values",
+        "status",
+        "severity",
+        "kind",
+        "start",
+        "contract",
+        "tags",
+        "flows",
+        "code",
+        "where",
+        "links",
+        "source",
+        "body",
+        "focus",
+        "labels"
+      ]
+    },
+    "iconSource": {
+      "description": "Where one icon's picture comes from.",
+      "type": "object",
+      "properties": {
+        "source": {
+          "description": "built-in for one of e-designer's line icons, design for a file in the design's icons folder.",
+          "enum": [
+            "built-in",
+            "design"
+          ]
+        },
+        "sha256": {
+          "description": "The sha256 of the picture's bytes, in lower-case hex, so a reader keeps a fetched picture until the sum changes.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "source",
+        "sha256"
       ],
       "additionalProperties": false
     }

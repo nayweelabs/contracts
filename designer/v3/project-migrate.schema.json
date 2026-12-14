@@ -34,7 +34,7 @@
           "description": "One entry per design of the project, in the order they were migrated, so a reader sees what each step did or would do in each design.",
           "type": "array",
           "items": {
-            "description": "One design: its id, and what each step of the migration (links, layout, then design files, in that order, since the design files step reads what the other two leave) found or did in it.",
+            "description": "One design: its id, and what each step of the migration (links, layout, design files, then styles, in that order, since the design files step reads what the links and layout steps leave and the styles step reads design/v3) found or did in it.",
             "type": "object",
             "required": [
               "design",
@@ -323,6 +323,86 @@
                           "tidied"
                         ]
                       }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "styles": {
+                "description": "The styles step: definitions.yml and design.yml rewritten where a design/v3 file still says a look the way before style labels and Properties' tabs (badge in its own styles, no tags-labels rule, a kind's inspector as one list), each change said with its code; or why there was nothing to do. A design not migrated keeps working: badge draws as a style label and a list inspector shows in default tabs. Absent when the migration ran no styles step, as before designer/v3.",
+                "type": "object",
+                "required": [
+                  "moves",
+                  "said"
+                ],
+                "properties": {
+                  "nothing": {
+                    "description": "Why this step had nothing to do, in words for people: the design already says its looks in the forms of designer/v3; present only then, and then moves and said are empty and steps absent.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "moves": {
+                    "description": "Each file the step rewrites where it stands, definitions.yml or design.yml, in the order it works through them.",
+                    "type": "array",
+                    "items": {
+                      "description": "One file, by its path inside the design's folder.",
+                      "type": "string",
+                      "enum": [
+                        "definitions.yml",
+                        "design.yml"
+                      ]
+                    }
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): badge_to_label, a style of the design's own that wrote badge, rewritten to the style label of the same letter (styleLabel), so it draws as before; tags_labels_rule, the app rule tags-labels written into definitions.yml, so the labels a user writes on a thing (metadata.tags) show as style labels; inspector_tabs, a kind's inspector list in design.yml's spec.board.ui.inspector rewritten into Properties' tabs, each section in the tab it shows in, so the kind's Properties keeps its sections.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "description": "The same in words for people, as the text answer prints it.",
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "steps": {
+                    "description": "Each command the step ran, in order; present only on a real run, never on --dry-run, so a reader sees where a run stopped.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "defs.schema.json#/$defs/step"
+                    }
+                  }
+                },
+                "if": {
+                  "required": [
+                    "nothing"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "moves": {
+                      "maxItems": 0
+                    },
+                    "said": {
+                      "maxItems": 0
+                    }
+                  },
+                  "not": {
+                    "required": [
+                      "steps"
                     ]
                   }
                 },

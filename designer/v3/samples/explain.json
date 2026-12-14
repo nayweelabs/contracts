@@ -38,6 +38,31 @@
           "selected": true
         }
       ]
+    },
+    {
+      "as": "style-property",
+      "steps": [
+        {
+          "namespace": "style-property",
+          "name": "label",
+          "source": "built-in",
+          "selected": true,
+          "meaning": "The style label this style gives a box (styleLabel)."
+        }
+      ]
+    },
+    {
+      "as": "icon",
+      "steps": [
+        {
+          "namespace": "icon",
+          "name": "queue",
+          "file": "icons/queue.svg",
+          "source": "design",
+          "selected": true,
+          "meaning": "An icon by name, drawn as a picture in the style's colours."
+        }
+      ]
     }
   ],
   "errors": []

@@ -780,6 +780,7 @@
               "severity",
               "status",
               "title",
+              "labels",
               "caption",
               "group",
               "code",
@@ -794,15 +795,25 @@
             "links",
             "source"
           ],
-          "block": [
-            "values",
-            "contract",
-            "tags",
-            "flows",
-            "code",
-            "links",
-            "source"
-          ]
+          "block": {
+            "fields": [
+              "values",
+              "contract",
+              "tags"
+            ],
+            "links": [
+              "links"
+            ],
+            "flows": [
+              "flows",
+              "code"
+            ],
+            "drawn": [
+              "labels",
+              "focus",
+              "source"
+            ]
+          }
         }
       }
     },
@@ -1105,7 +1116,19 @@
             "text-color": "ink",
             "border-style": "solid",
             "border-width": "thick",
-            "fade": "none"
+            "fade": "none",
+            "icon": "queue",
+            "labels": [
+              {
+                "text": "decided",
+                "color": "sec",
+                "rule": "status-decided"
+              },
+              {
+                "text": "payments",
+                "color": "ink"
+              }
+            ]
           },
           "applied": [
             {
@@ -1435,6 +1458,12 @@
       "lagoon-soft": {
         "light": "#dff4f2",
         "dark": "#123533"
+      }
+    },
+    "icons": {
+      "queue": {
+        "source": "design",
+        "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
       }
     },
     "groupMembers": {

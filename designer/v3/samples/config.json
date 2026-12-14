@@ -396,7 +396,9 @@
             "type": "text",
             "widget": "group",
             "section": "where-it-sits",
-            "sectionLabel": "Where it sits"
+            "sectionLabel": "Where it sits",
+            "sectionIcon": "server",
+            "sectionColor": "lagoon"
           },
           {
             "key": "place.role",
@@ -679,14 +681,18 @@
         "properties": {
           "fill": "lagoon-soft",
           "border-color": "lagoon",
-          "border-width": "thick"
+          "border-width": "thick",
+          "icon": "database"
         },
         "source": "design"
       },
       "ticked": {
         "properties": {
           "mark": "✓",
-          "badge": "D",
+          "label": {
+            "text": "\"D\"",
+            "color": "sec"
+          },
           "text-color": "sec"
         },
         "source": "built-in"

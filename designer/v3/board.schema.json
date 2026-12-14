@@ -111,6 +111,16 @@
                 "$ref": "defs.schema.json#/$defs/colorPair"
               }
             },
+            "icons": {
+              "description": "Every icon the board draws by name (iconName), by that name, with where its picture comes from, so the page fetches each once from GET …/designs/{design}/icons/{name} and keeps it by its sum; absent when no box draws an icon by name.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "defs.schema.json#/$defs/iconName"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/iconSource"
+              }
+            },
             "groupMembers": {
               "description": "Which blocks each group holds, at any depth, per view and per flow walked ('' for none), by the view's name, the flow's id and the group's id, worked out by e-designer, so the page counts nothing.",
               "type": "object",
