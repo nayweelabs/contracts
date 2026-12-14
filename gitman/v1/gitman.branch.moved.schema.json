@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/gitman.branch.moved.schema.json",
+  "title": "branch moved",
+  "description": "A local branch moved to a commit some ref already reached, with no new commit: a hard reset, a fast-forward to another branch's commit, a rebase that makes no new commit, or a branch forced to another commit. Sent on GET /api/events while live events are on.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the repository gitman serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always gitman.branch.moved (ADR-E2).",
+          "const": "gitman.branch.moved"
+        },
+        "subject": {
+          "description": "The local branch that moved.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "What changed.",
+          "type": "object",
+          "required": [
+            "branch",
+            "commit",
+            "from"
+          ],
+          "properties": {
+            "branch": {
+              "description": "The local branch that moved.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                }
+              ]
+            },
+            "commit": {
+              "description": "The commit the branch holds now.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                }
+              ]
+            },
+            "from": {
+              "description": "The commit the branch held before.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
