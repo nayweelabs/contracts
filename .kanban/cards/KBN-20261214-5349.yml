@@ -18,7 +18,7 @@ spec:
     # designer/v3: badge_to_label names a rule's own styles
 
     ## Why
-    The schema is the one home of a code's meaning (CT-RULE-5). Designer's styles step rewrites a badge in a rule's own styles under `badge_to_label` too, and the description named only a style of the design's own (review rev-324-194, finding 1).
+    The schema is the one home of a code's meaning (CT-RULE-5). Designer's styles step rewrites a badge in a rule's own styles under `badge_to_label` too, and the description named only a style of the design's own (a review finding of the status badge code).
 
     ## What
     - `designer/v3/project-migrate.schema.json`: the `said.code` description of `badge_to_label` reads "a style of the design's own, or a rule's own styles, that wrote badge". Wording of an open word in unreleased designer/v3; no shape change.
