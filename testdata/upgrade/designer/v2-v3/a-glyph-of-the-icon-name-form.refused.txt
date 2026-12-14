@@ -1,0 +1,1 @@
+data.styles.ticked.properties.icon, which designer/app/v3 reads as an icon name

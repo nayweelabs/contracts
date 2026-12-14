@@ -1,0 +1,26 @@
+{
+  "apiVersion": "naywee/designer/app/v3",
+  "data": [],
+  "errors": [
+    {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "at": [
+        {
+          "file": "block/CMP-OVEN.yml",
+          "path": "spec.place.group"
+        }
+      ],
+      "detail": "The token was refused; ask the server for a new link.",
+      "kind": "Problem",
+      "reason": "token",
+      "type": "refused"
+    }
+  ],
+  "kind": "Apply",
+  "source": {
+    "app": "designer",
+    "contract": "v3",
+    "name": "releases",
+    "version": "6.10.0"
+  }
+}
