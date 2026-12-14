@@ -1,0 +1,171 @@
+{
+  "apiVersion": "elderlygate/control-room/app/v1",
+  "kind": "WorkList",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v1"
+  },
+  "data": {
+    "connected": true,
+    "facets": [
+      {
+        "key": "kind",
+        "label": "Kind",
+        "on": 2,
+        "options": [
+          {
+            "label": "Pull request",
+            "n": 1,
+            "on": true,
+            "value": "pr"
+          },
+          {
+            "label": "Card",
+            "n": 1,
+            "on": true,
+            "value": "card"
+          }
+        ]
+      },
+      {
+        "key": "epic",
+        "label": "Epic",
+        "on": 1,
+        "options": [
+          {
+            "label": "shop",
+            "n": 1,
+            "on": true,
+            "value": "shop"
+          },
+          {
+            "label": "none",
+            "n": 1,
+            "on": true,
+            "value": "none"
+          }
+        ]
+      }
+    ],
+    "gaps": [],
+    "mvps": [
+      {
+        "id": "first",
+        "title": "The first shop"
+      }
+    ],
+    "org": "Org",
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "query": {
+      "epics": [
+        "shop",
+        "none"
+      ],
+      "features": [
+        "search"
+      ],
+      "from": "2026-11-01",
+      "kinds": [
+        "pr",
+        "card"
+      ],
+      "mvps": [
+        "first"
+      ],
+      "products": [
+        "tool",
+        "kit"
+      ],
+      "q": "search",
+      "sort": "-at",
+      "states": [
+        "open"
+      ],
+      "to": "2026-11-20",
+      "turns": [
+        "owner"
+      ],
+      "when": "custom"
+    },
+    "rows": [
+      {
+        "at": "2026-11-19T15:00:00Z",
+        "at_what": "approved",
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "epics": [
+          "shop"
+        ],
+        "expedite": true,
+        "features": [
+          "search"
+        ],
+        "kind": "pr",
+        "mvps": [
+          "first"
+        ],
+        "name": "feat: search by tag",
+        "product": "tool",
+        "ref": "Org/tool#12",
+        "repo": "Org/tool",
+        "state": "approved, not merged",
+        "sub": "its sub-steps",
+        "turn": "agent",
+        "url": "https://github.com/Org/tool/pull/12",
+        "when": "18h ago",
+        "when_title": "approved Thu 19 Nov 2026 15:00",
+        "whose": "merge",
+        "whose_note": "waits for the owner to merge"
+      },
+      {
+        "at": "2026-11-18T09:00:00Z",
+        "at_what": "created",
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "epics": [],
+        "expedite": true,
+        "features": [],
+        "kind": "card",
+        "mvps": [
+          "first"
+        ],
+        "name": "Tidy the help",
+        "product": "tool",
+        "ref": "tool/KBN-20261118-0002",
+        "repo": "Org/tool",
+        "state": "In Progress",
+        "sub": "its sub-steps",
+        "turn": "agent",
+        "url": "/product/tool/card/KBN-20261118-0002",
+        "when": "2d ago",
+        "when_title": "created Wed 18 Nov 2026 09:00",
+        "whose": "claude-opus-5-5",
+        "whose_note": "waits for the owner to merge"
+      }
+    ],
+    "shown": 2,
+    "taken": "2026-11-20T09:00:00Z",
+    "total": 2,
+    "untimed": 2
+  },
+  "errors": []
+}

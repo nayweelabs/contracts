@@ -1,0 +1,65 @@
+{
+  "apiVersion": "naywee/control-room/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "control-room"
+  },
+  "spec": {
+    "theme": "nord",
+    "confirm": {
+      "move": "yes-no",
+      "close": "name"
+    },
+    "org": "Org",
+    "owner": "ada",
+    "roots": [],
+    "topics": "plans",
+    "extra": [
+      {
+        "id": "kit",
+        "repo": "kit"
+      }
+    ],
+    "github_account": "org-bot",
+    "included_minutes": "3000",
+    "price_linux": "0.006",
+    "price_windows": "0.010",
+    "price_macos": "0.062",
+    "no_release_repos": [
+      "plans",
+      "Org/notes"
+    ],
+    "manifests": {
+      "tool": [
+        "go.mod",
+        "web/package.json"
+      ]
+    },
+    "branch_boards": "on",
+    "hierarchy": [
+      {
+        "level": "mvp",
+        "title": "MVP",
+        "tag": "mvp",
+        "id": "mvp:",
+        "board": "plans"
+      },
+      {
+        "level": "epic",
+        "kind": "Epic",
+        "id": "key",
+        "parent": "mvp"
+      },
+      {
+        "level": "feature",
+        "id": "listed",
+        "parent": "epic"
+      },
+      {
+        "level": "work",
+        "id": "card",
+        "parent": "feature"
+      }
+    ]
+  }
+}
