@@ -2971,7 +2971,7 @@
                     }
                   },
                   {
-                    "description": "The sections in Properties' four tabs, each in order; a section the inspector does not draw is left out and said as the board problem inspector_section_unknown, and an empty tab shows nothing.",
+                    "description": "The sections in Properties' four tabs, each in order; a section the inspector does not draw is left out and said as the board problem inspector_section_unknown, and a tab left out or empty shows nothing.",
                     "type": "object",
                     "properties": {
                       "fields": {
@@ -3003,12 +3003,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "fields",
-                      "links",
-                      "flows",
-                      "drawn"
-                    ],
                     "additionalProperties": false
                   }
                 ]
