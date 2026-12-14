@@ -59,11 +59,11 @@
     },
     "markers": {
       "checked-out": {
-        "letter": "\u25cf",
+        "letter": "●",
         "color": "accent"
       },
       "in-base": {
-        "letter": "\u2713",
+        "letter": "✓",
         "color": "dim"
       },
       "tag": {
