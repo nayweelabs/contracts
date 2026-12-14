@@ -130,6 +130,10 @@
             "text": "definitions.yml: rule tags-labels written"
           },
           {
+            "code": "role_icon_rules",
+            "text": "definitions.yml: rules role-interface, role-handler, role-adapter written"
+          },
+          {
             "code": "inspector_tabs",
             "text": "design.yml: spec.board.ui.inspector.block written in tabs"
           },
