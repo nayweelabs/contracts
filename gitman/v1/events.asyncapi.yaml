@@ -19,6 +19,10 @@ channels:
         $ref: '#/components/messages/branchDeleted'
       branchMoved:
         $ref: '#/components/messages/branchMoved'
+      branchRebased:
+        $ref: '#/components/messages/branchRebased'
+      branchReset:
+        $ref: '#/components/messages/branchReset'
       commitCreated:
         $ref: '#/components/messages/commitCreated'
       tagCreated:
@@ -76,6 +80,20 @@ components:
         schemaFormat: application/schema+json;version=draft-2020-12
         schema:
           $ref: gitman.branch.moved.schema.json
+    branchRebased:
+      name: gitman.branch.rebased
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.rebased.schema.json
+    branchReset:
+      name: gitman.branch.reset
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.reset.schema.json
     commitCreated:
       name: gitman.commit.created
       contentType: application/cloudevents+json

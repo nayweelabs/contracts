@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/gitman/v1/gitman.commit.created.schema.json",
   "title": "commit created",
-  "description": "A new commit at the tip of a local branch: one no ref reached before, as a commit, an amend, a cherry-pick or a merge commit makes. A branch that moves to a commit some ref already reached is gitman.branch.moved, or gitman.branch.pulled when it moves to its upstream. Sent on GET /api/events while live events are on.",
+  "description": "A new commit at the tip of a local branch: one no ref reached before, as a commit, an amend, a cherry-pick or a merge commit makes. A move whose reflog reason is a rebase or a reset is gitman.branch.rebased or gitman.branch.reset instead; one to a commit some ref already reached is gitman.branch.moved, or gitman.branch.pulled when it moves to its upstream. Sent on GET /api/events while live events are on.",
   "allOf": [
     {
       "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
