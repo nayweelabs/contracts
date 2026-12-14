@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261214-ed12
+  title: 'designer/v3: style labels, icons, inspector tabs'
+  created_at: 2026-12-14T14:15:05.202Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999850988388
+  summary: 'designer/v3: style labels, icons, inspector tabs for the Designer UI MVP'
+  tags: [feature, 'product:contracts', 'epic:designer-ui-styles', 'feature:designer-contract-v3']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/designer-v3/designer-contract-v3
+  description: |
+    #feature #product:contracts #epic:designer-ui-styles #feature:designer-contract-v3
+
+    # designer/v3: style labels, icons, inspector tabs
+
+    ## Why
+    The Designer UI MVP (designer epic KBN-20261214-ba12) draws style labels, icons from a design's icons/ folder and Properties in tabs. designer/v2 is released, so its shapes are closed (CT-RULE-1): the new fields go in a new contract, designer/v3.
+
+    ## What
+    - `designer/v3/`: designer/v2 plus style `label` (defs styleLabel) and `icon` as emoji or icon name; `boxStyle.labels`; `ui.inspector.<kind>` as a list or tabs `{fields, links, flows, drawn}`; inspector sections `focus` and `labels`; node part `labels`; a definitions section's `icon` and `color` on a resolved property; problem codes `icon_unread`, `label_unbound`; board `icons`; `icon-list` for `GET …/icons`; explain `as` `style-property` and `icon` with each step's meaning; project-migrate's styles step codes.
+    - `UpgradeDesignerV3`, designer/app/v2 to v3, with sample pairs (CT-RULE-3).
+    - apiversion/v2 forms: the row naywee/designer/app/v3.
+
+    ## Done when
+    - [ ] designer/v3 schemas and samples; every new field described once (CT-RULE-5).
+    - [ ] UpgradeDesignerV3 with v2-v3 pairs.
+    - [ ] forms row; `go test ./...` green.
+
+    ## Open
+    none
