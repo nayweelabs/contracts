@@ -117,6 +117,10 @@
                           "description": "A shell line of its own, run in the repository, in place of id; its placeholders are filled as a command's run, and {name} takes what an earlier step saved as name.",
                           "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command/properties/run"
                         },
+                        "shell": {
+                          "description": "For a step with run only: whether its line runs in sh, as a command's shell; a sequence has no shell of its own, so each step's line says it.",
+                          "$ref": "https://schemas.naywee.com/mankit/v4/user-command.schema.json#/properties/shell"
+                        },
                         "save": {
                           "description": "Keeps the step's output, trimmed, as {name} for the steps after it: in memory for that run only, shown in the step's output, never written to disk. A {name} no earlier step saves, a ready-made placeholder's name (such as repo, branch or input), and a name two steps of one sequence save are refused at start with their line.",
                           "type": "string",
@@ -153,6 +157,9 @@
                       "dependentRequired": {
                         "match": [
                           "save"
+                        ],
+                        "shell": [
+                          "run"
                         ]
                       },
                       "additionalProperties": false

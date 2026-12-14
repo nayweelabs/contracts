@@ -41,6 +41,10 @@
           },
           {
             "run": "echo next after {last}"
+          },
+          {
+            "run": "git tag --list | wc -l",
+            "shell": true
           }
         ],
         "on_fail": "continue"
