@@ -1,0 +1,199 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "Usage",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "asked": 2,
+    "billing": "minutes over the included ones are billed",
+    "days": [
+      {
+        "billed": 2,
+        "day": "2026-11-18",
+        "github": 2,
+        "ours": 2
+      }
+    ],
+    "gaps": [
+      {
+        "needs": "needs",
+        "repo": "Org/kit",
+        "why": "its runs could not be listed: GitHub answered 403"
+      }
+    ],
+    "health": {
+      "jobs": "2026-11-20T09:00:00Z",
+      "no_runner": 2,
+      "offline": [
+        "build-2"
+      ],
+      "online": 2,
+      "stuck": 2,
+      "title": "every runner is online",
+      "token": true,
+      "tone": "good",
+      "total": 2
+    },
+    "live": {
+      "read": true
+    },
+    "machines": [
+      {
+        "billed": 2,
+        "cost": 1.5,
+        "group": "Default",
+        "jobs": 2,
+        "minutes": 2,
+        "os": "Linux",
+        "where": "build-1"
+      }
+    ],
+    "month": "November 2026",
+    "prices": {
+      "included": 2,
+      "linux": 1.5,
+      "macos": 1.5,
+      "windows": 1.5
+    },
+    "queued": [
+      {
+        "labels": [
+          "self-hosted",
+          "linux"
+        ],
+        "matches": [
+          "GitHub"
+        ],
+        "name": "release",
+        "no_runner": true,
+        "repo": "Org/tool",
+        "since": "2026-11-20T09:00:00Z",
+        "url": "https://github.com/Org/tool/actions/runs/103/job/205",
+        "workflow": "ci"
+      }
+    ],
+    "recent": [
+      {
+        "at": "2026-11-20T09:00:00Z",
+        "billed": 2,
+        "cost": 1.5,
+        "event": "push",
+        "group": "building",
+        "minutes": 2,
+        "name": "test",
+        "os": "Linux",
+        "repo": "Org/tool",
+        "result": "success",
+        "title": "feat: search by tag",
+        "url": "https://github.com/Org/tool/actions/runs/101/job/201",
+        "where": "build-1",
+        "workflow": "ci"
+      }
+    ],
+    "repos": [
+      {
+        "billed": 2,
+        "cost": 1.5,
+        "github": 2,
+        "jobs": 2,
+        "ours": 2,
+        "private": true,
+        "repo": "Org/tool"
+      }
+    ],
+    "runners": [
+      {
+        "groups": [
+          "Default"
+        ],
+        "hosted": true,
+        "jobs": 2,
+        "labels": [
+          "self-hosted",
+          "linux"
+        ],
+        "last": {
+          "at": "2026-11-20T09:00:00Z",
+          "job": "test",
+          "repo": "Org/tool",
+          "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+        },
+        "live": true,
+        "name": "build-1",
+        "oldest": "2026-11-20T09:00:00Z",
+        "os": "Linux",
+        "status": "online",
+        "waiting": 2
+      }
+    ],
+    "runs": 2,
+    "since": "2026-11-20T09:00:00Z",
+    "taken": "2026-11-20T09:00:00Z",
+    "total": {
+      "billed": 2,
+      "cost": 1.5,
+      "github": {
+        "jobs": 2,
+        "minutes": 2
+      },
+      "included": 2,
+      "jobs": 2,
+      "minutes": 2,
+      "ours": {
+        "jobs": 2,
+        "minutes": 2
+      },
+      "over": 2,
+      "percent": 2,
+      "tone": "good"
+    },
+    "uses": [
+      {
+        "asks": [
+          {
+            "file": ".github/workflows/ci.yml",
+            "group": "building",
+            "job": "test",
+            "labels": [
+              "self-hosted",
+              "linux"
+            ],
+            "matches": [
+              "GitHub"
+            ],
+            "name": "test",
+            "workflow": "ci"
+          }
+        ],
+        "default_branch": "main",
+        "gaps": [],
+        "private": true,
+        "release": {
+          "from": "org",
+          "labels": [
+            "self-hosted",
+            "linux"
+          ],
+          "runs": "local",
+          "value": "local"
+        },
+        "repo": "Org/tool"
+      }
+    ],
+    "workflows": [
+      {
+        "billed": 2,
+        "cost": 1.5,
+        "minutes": 2,
+        "repo": "Org/tool",
+        "runs": 2,
+        "workflow": "ci"
+      }
+    ]
+  },
+  "errors": []
+}

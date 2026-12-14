@@ -1,0 +1,5195 @@
+{
+  "activityEpic": {
+    "id": "KBN-20261118-0002",
+    "latest": "2026-11-20T09:00:00Z",
+    "prs": [
+      {
+        "author": "ada",
+        "epics": [
+          "shop"
+        ],
+        "features": [
+          "search"
+        ],
+        "merged_at": "2026-11-20T09:00:00Z",
+        "number": 2,
+        "product": "tool",
+        "repo": "Org/tool",
+        "title": "Search by tag",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "releases": [
+      {
+        "at": "2026-11-20T09:00:00Z",
+        "epics": [
+          "shop"
+        ],
+        "features": [
+          "search"
+        ],
+        "name": "v1.5.0",
+        "product": "tool",
+        "prs": [
+          2
+        ],
+        "repo": "Org/tool",
+        "tag": "v1.5.0",
+        "url": "https://github.com/Org/tool/releases/tag/v1.5.0"
+      }
+    ]
+  },
+  "activityGap": {
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "source": "Org/kit releases",
+    "why": "GitHub answered 502"
+  },
+  "activityPR": {
+    "author": "ada",
+    "epics": [
+      "shop"
+    ],
+    "features": [
+      "search"
+    ],
+    "merged_at": "2026-11-20T09:00:00Z",
+    "number": 2,
+    "product": "tool",
+    "repo": "Org/tool",
+    "title": "Search by tag",
+    "url": "https://github.com/Org/tool/pull/12"
+  },
+  "activityQuery": {
+    "product": "tool",
+    "since": "7d",
+    "until": ""
+  },
+  "activityRelease": {
+    "at": "2026-11-20T09:00:00Z",
+    "epics": [
+      "shop"
+    ],
+    "features": [
+      "search"
+    ],
+    "name": "v1.5.0",
+    "product": "tool",
+    "prs": [
+      2
+    ],
+    "repo": "Org/tool",
+    "tag": "v1.5.0",
+    "url": "https://github.com/Org/tool/releases/tag/v1.5.0"
+  },
+  "activityReport": {
+    "epics": [
+      {
+        "id": "KBN-20261118-0002",
+        "latest": "2026-11-20T09:00:00Z",
+        "prs": [
+          {
+            "author": "ada",
+            "epics": [
+              "shop"
+            ],
+            "features": [
+              "search"
+            ],
+            "merged_at": "2026-11-20T09:00:00Z",
+            "number": 2,
+            "product": "tool",
+            "repo": "Org/tool",
+            "title": "Search by tag",
+            "url": "https://github.com/Org/tool/pull/12"
+          }
+        ],
+        "releases": [
+          {
+            "at": "2026-11-20T09:00:00Z",
+            "epics": [
+              "shop"
+            ],
+            "features": [
+              "search"
+            ],
+            "name": "v1.5.0",
+            "product": "tool",
+            "prs": [
+              2
+            ],
+            "repo": "Org/tool",
+            "tag": "v1.5.0",
+            "url": "https://github.com/Org/tool/releases/tag/v1.5.0"
+          }
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "products": [
+          "tool",
+          "kit"
+        ],
+        "source": "Org/kit releases",
+        "why": "GitHub answered 502"
+      }
+    ],
+    "label": "last 7 days",
+    "merged": 2,
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "query": {
+      "product": "tool",
+      "since": "7d",
+      "until": ""
+    },
+    "released": 2,
+    "since": "2026-11-20T09:00:00Z",
+    "taken": "2026-11-20T09:00:00Z",
+    "until": "2026-11-20T09:00:00Z"
+  },
+  "boardCard": {
+    "agent": "claude-opus-5-5",
+    "branch": "feat/search-tags/search",
+    "column": "in-progress",
+    "created_at": "2026-11-20T09:00:00Z",
+    "created_by": "Ada <ada@example.org>",
+    "depends_on": [
+      "KBN-20261117-0001"
+    ],
+    "done_at": "2026-11-20T09:00:00Z",
+    "features": [
+      {
+        "id": "search",
+        "what": "Search the shop by tag"
+      }
+    ],
+    "id": "KBN-20261118-0002",
+    "key": "shop",
+    "kind": "Card",
+    "order": 1.5,
+    "state": "active",
+    "summary": "Find a product by its tag",
+    "tags": [
+      "feature",
+      "epic:shop",
+      "feature:search"
+    ],
+    "title": "Search by tag",
+    "turn": "agent"
+  },
+  "cardDetail": {
+    "active_at": "2026-11-20T09:00:00Z",
+    "agent": "claude-opus-5-5",
+    "body": "## Why\nPeople find products by tag.\n",
+    "branch": "feat/search-tags/search",
+    "column": "in-progress",
+    "created_at": "2026-11-20T09:00:00Z",
+    "created_by": "Ada <ada@example.org>",
+    "depends_on": [
+      "KBN-20261117-0001"
+    ],
+    "done_at": "2026-11-20T09:00:00Z",
+    "done_by": "Ada <ada@example.org>",
+    "features": [
+      {
+        "id": "search",
+        "what": "Search the shop by tag"
+      }
+    ],
+    "id": "KBN-20261118-0002",
+    "key": "shop",
+    "kind": "Card",
+    "lifecycle": [
+      {
+        "at": "2026-11-20T09:00:00Z",
+        "by": "owner",
+        "field": "created_at",
+        "stage": "created"
+      }
+    ],
+    "order": 1.5,
+    "related": [
+      "KBN-20261117-0001"
+    ],
+    "state": "active",
+    "summary": "Find a product by its tag",
+    "tags": [
+      "feature",
+      "epic:shop",
+      "feature:search"
+    ],
+    "title": "Search by tag",
+    "turn": "agent"
+  },
+  "cardPage": {
+    "board": ".kanban",
+    "card": {
+      "active_at": "2026-11-20T09:00:00Z",
+      "agent": "claude-opus-5-5",
+      "body": "## Why\nPeople find products by tag.\n",
+      "branch": "feat/search-tags/search",
+      "column": "in-progress",
+      "created_at": "2026-11-20T09:00:00Z",
+      "created_by": "Ada <ada@example.org>",
+      "depends_on": [
+        "KBN-20261117-0001"
+      ],
+      "done_at": "2026-11-20T09:00:00Z",
+      "done_by": "Ada <ada@example.org>",
+      "features": [
+        {
+          "id": "search",
+          "what": "Search the shop by tag"
+        }
+      ],
+      "id": "KBN-20261118-0002",
+      "key": "shop",
+      "kind": "Card",
+      "lifecycle": [
+        {
+          "at": "2026-11-20T09:00:00Z",
+          "by": "owner",
+          "field": "created_at",
+          "stage": "created"
+        }
+      ],
+      "order": 1.5,
+      "related": [
+        "KBN-20261117-0001"
+      ],
+      "state": "active",
+      "summary": "Find a product by its tag",
+      "tags": [
+        "feature",
+        "epic:shop",
+        "feature:search"
+      ],
+      "title": "Search by tag",
+      "turn": "agent"
+    },
+    "column": "In Progress",
+    "id": "KBN-20261118-0002",
+    "product": "tool",
+    "source": "nw-kanban card show KBN-20261118-0002 --json",
+    "titles": {
+      "tool": "titles"
+    }
+  },
+  "cardStage": {
+    "at": "2026-11-20T09:00:00Z",
+    "by": "owner",
+    "field": "created_at",
+    "stage": "created"
+  },
+  "checkoutChange": {
+    "mark": "M",
+    "path": "cmd/tool/main.go"
+  },
+  "checkoutChanges": {
+    "list": [
+      {
+        "mark": "M",
+        "path": "cmd/tool/main.go"
+      }
+    ],
+    "source": "/home/ada/src/tool"
+  },
+  "checkoutReleases": {
+    "source": "/home/ada/src/tool",
+    "tags": [
+      {
+        "date": "2026-11-18",
+        "name": "test"
+      }
+    ]
+  },
+  "checkoutStatus": {
+    "ahead": 0,
+    "behind": 2,
+    "branch": "main",
+    "dirty": 1,
+    "upstream": "origin/main"
+  },
+  "checkoutTag": {
+    "date": "2026-11-18",
+    "name": "test"
+  },
+  "column": {
+    "count": 4,
+    "id": "backlog",
+    "label": "Backlog"
+  },
+  "commit": {
+    "at": "2026-11-20T09:00:00Z",
+    "author": "ada",
+    "message": "feat: search by tag",
+    "sha": "1a2b3c4",
+    "url": "https://github.com/Org/tool/commit/1a2b3c4"
+  },
+  "connection": {
+    "account": "ada",
+    "checked_at": "2026-11-20T08:00:00Z",
+    "connected": true,
+    "expires_at": "2026-11-20T09:00:00Z",
+    "from": "the search page",
+    "managed": "",
+    "read_only": true
+  },
+  "design": {
+    "blocks": 12,
+    "id": "tool",
+    "open": 3,
+    "releases": [
+      "MVP 1",
+      "MVP 2"
+    ],
+    "source": "e-designer get design (in /home/ada/src/tool)",
+    "title": "Tool"
+  },
+  "designRoot": {
+    "list": [
+      {
+        "blocks": 12,
+        "id": "tool",
+        "open": 3,
+        "releases": [
+          "MVP 1",
+          "MVP 2"
+        ],
+        "source": "e-designer get design (in /home/ada/src/tool)",
+        "title": "Tool"
+      }
+    ],
+    "source": "e-designer get design (in /home/ada/src/tool)"
+  },
+  "epic": {
+    "card": {
+      "agent": "claude-opus-5-5",
+      "board": "/home/ada/src/tool/.kanban",
+      "branch": "feat/search-tags/search",
+      "column": "In Progress",
+      "created": "2026-11-18T09:00:00Z",
+      "created_by": "Ada <ada@example.org>",
+      "depends_on": [
+        "KBN-20261117-0001"
+      ],
+      "done": true,
+      "done_at": "2026-11-20T09:00:00Z",
+      "done_column": "done",
+      "features": [
+        {
+          "id": "search",
+          "what": "Search the shop by tag"
+        }
+      ],
+      "id": "KBN-20261118-0002",
+      "in_progress": true,
+      "key": "shop",
+      "kind": "Card",
+      "order": 1.5,
+      "page": "/product/tool/card/KBN-20261118-0002",
+      "product": "tool",
+      "summary": "Find a product by its tag",
+      "tags": [
+        "feature"
+      ],
+      "title": "Tidy the help",
+      "turn": "agent",
+      "yours": true
+    },
+    "cards": [
+      {
+        "agent": "claude-opus-5-5",
+        "board": "/home/ada/src/tool/.kanban",
+        "branch": "feat/search-tags/search",
+        "column": "In Progress",
+        "created": "2026-11-18T09:00:00Z",
+        "created_by": "Ada <ada@example.org>",
+        "depends_on": [
+          "KBN-20261117-0001"
+        ],
+        "done": true,
+        "done_at": "2026-11-20T09:00:00Z",
+        "done_column": "done",
+        "features": [
+          {
+            "id": "search",
+            "what": "Search the shop by tag"
+          }
+        ],
+        "id": "KBN-20261118-0002",
+        "in_progress": true,
+        "key": "shop",
+        "kind": "Card",
+        "order": 1.5,
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "summary": "Find a product by its tag",
+        "tags": [
+          "feature"
+        ],
+        "title": "Tidy the help",
+        "turn": "agent",
+        "yours": true
+      }
+    ],
+    "closed": true,
+    "closed_at": "2026-11-20T09:00:00Z",
+    "done": 2,
+    "features": [
+      {
+        "cards": [
+          {
+            "agent": "claude-opus-5-5",
+            "board": "/home/ada/src/tool/.kanban",
+            "branch": "feat/search-tags/search",
+            "column": "In Progress",
+            "created": "2026-11-18T09:00:00Z",
+            "created_by": "Ada <ada@example.org>",
+            "depends_on": [
+              "KBN-20261117-0001"
+            ],
+            "done": true,
+            "done_at": "2026-11-20T09:00:00Z",
+            "done_column": "done",
+            "features": [],
+            "id": "KBN-20261118-0002",
+            "in_progress": true,
+            "key": "shop",
+            "kind": "Card",
+            "order": 1.5,
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "product": "tool",
+            "summary": "Find a product by its tag",
+            "tags": [
+              "feature"
+            ],
+            "title": "Tidy the help",
+            "turn": "agent",
+            "yours": true
+          }
+        ],
+        "code": "building",
+        "colour": "blue",
+        "epic": "shop",
+        "group": "building",
+        "id": "search",
+        "merged": 2,
+        "order": 2,
+        "problems": [
+          {
+            "epic": "shop",
+            "feature": "search",
+            "page": "/epics#feature-search",
+            "product": "tool",
+            "text": "feature:search has two Feature cards",
+            "url": "/product/tool/card/KBN-20261117-0003"
+          }
+        ],
+        "prs": [
+          {
+            "branch": "feat/search-tags/search",
+            "checks": [],
+            "ci": "passing",
+            "created": "2026-11-20T09:00:00Z",
+            "draft": true,
+            "head_repo": "Org/tool",
+            "number": 2,
+            "release": "v1.5.0",
+            "released": true,
+            "releases": true,
+            "repo": "Org/tool",
+            "review": "approved",
+            "stacked": true,
+            "state": "open",
+            "title": "Search by tag",
+            "turn": "owner",
+            "url": "https://github.com/Org/tool/pull/12"
+          }
+        ],
+        "steps": [
+          {
+            "card": {
+              "agent": "claude-opus-5-5",
+              "board": "/home/ada/src/tool/.kanban",
+              "branch": "feat/search-tags/search",
+              "column": "In Progress",
+              "created": "2026-11-18T09:00:00Z",
+              "created_by": "Ada <ada@example.org>",
+              "depends_on": [
+                "KBN-20261117-0001"
+              ],
+              "done": true,
+              "done_at": "2026-11-20T09:00:00Z",
+              "done_column": "done",
+              "features": [],
+              "id": "KBN-20261118-0002",
+              "in_progress": true,
+              "key": "shop",
+              "kind": "Card",
+              "order": 1.5,
+              "page": "/product/tool/card/KBN-20261118-0002",
+              "product": "tool",
+              "summary": "Find a product by its tag",
+              "tags": [
+                "feature"
+              ],
+              "title": "Tidy the help",
+              "turn": "agent",
+              "yours": true
+            },
+            "code": "building",
+            "colour": "blue",
+            "pr": {
+              "branch": "feat/search-tags/search",
+              "checks": [],
+              "ci": "passing",
+              "created": "2026-11-20T09:00:00Z",
+              "draft": true,
+              "head_repo": "Org/tool",
+              "number": 2,
+              "release": "v1.5.0",
+              "released": true,
+              "releases": true,
+              "repo": "Org/tool",
+              "review": "approved",
+              "stacked": true,
+              "state": "open",
+              "title": "Search by tag",
+              "turn": "owner",
+              "url": "https://github.com/Org/tool/pull/12"
+            },
+            "ready": true,
+            "steps": []
+          }
+        ],
+        "steps_all": 2,
+        "steps_done": 2,
+        "what": "Search by tag"
+      }
+    ],
+    "focus": true,
+    "id": "shop",
+    "problems": [
+      {
+        "epic": "shop",
+        "feature": "search",
+        "page": "/epics#feature-search",
+        "product": "tool",
+        "text": "feature:search has two Feature cards",
+        "url": "/product/tool/card/KBN-20261117-0003"
+      }
+    ],
+    "rollup": {
+      "cards": {
+        "all": 2,
+        "done": 2
+      },
+      "ci": {
+        "passing": 2
+      },
+      "prs": {
+        "merged": 2,
+        "open": 2,
+        "ready": 2
+      },
+      "waits": 2
+    },
+    "waiting": 2,
+    "waits": {
+      "cards": [
+        {
+          "agent": "claude-opus-5-5",
+          "board": "/home/ada/src/tool/.kanban",
+          "branch": "feat/search-tags/search",
+          "column": "In Progress",
+          "created": "2026-11-18T09:00:00Z",
+          "created_by": "Ada <ada@example.org>",
+          "depends_on": [
+            "KBN-20261117-0001"
+          ],
+          "done": true,
+          "done_at": "2026-11-20T09:00:00Z",
+          "done_column": "done",
+          "features": [
+            {
+              "id": "search",
+              "what": "Search the shop by tag"
+            }
+          ],
+          "id": "KBN-20261118-0002",
+          "in_progress": true,
+          "key": "shop",
+          "kind": "Card",
+          "order": 1.5,
+          "page": "/product/tool/card/KBN-20261118-0002",
+          "product": "tool",
+          "summary": "Find a product by its tag",
+          "tags": [
+            "feature"
+          ],
+          "title": "Tidy the help",
+          "turn": "agent",
+          "yours": true
+        }
+      ],
+      "prs": [
+        {
+          "branch": "feat/search-tags/search",
+          "checks": [
+            {
+              "name": "test",
+              "state": "passing",
+              "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+            }
+          ],
+          "ci": "passing",
+          "created": "2026-11-20T09:00:00Z",
+          "draft": true,
+          "head_repo": "Org/tool",
+          "number": 2,
+          "release": "v1.5.0",
+          "released": true,
+          "releases": true,
+          "repo": "Org/tool",
+          "review": "approved",
+          "stacked": true,
+          "state": "open",
+          "title": "Search by tag",
+          "turn": "owner",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ]
+    }
+  },
+  "epicChange": {
+    "applied": true,
+    "epic": "shop",
+    "steps": [
+      {
+        "after_previous": true,
+        "board": "/home/ada/src/tool/.kanban",
+        "card": "KBN-20261101-0009",
+        "epic": "shop",
+        "kanban": [
+          "card",
+          "move",
+          "KBN-20261101-0009",
+          "done",
+          "--yes"
+        ],
+        "result": "done",
+        "says": "move the card to done"
+      }
+    ],
+    "synced": {
+      "applied": true,
+      "changes": [
+        {
+          "after": "epic:shop",
+          "before": "epic:old",
+          "board": "/home/ada/src/tool/.kanban",
+          "card": "KBN-20261118-0002",
+          "colour": "blue",
+          "kanban": [
+            "card",
+            "move",
+            "KBN-20261101-0009",
+            "done",
+            "--yes"
+          ],
+          "kind": "label",
+          "label": "epic:shop",
+          "number": 2,
+          "repo": "Org/tool",
+          "result": "done",
+          "state": "open",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "gaps": [],
+      "org": "Org",
+      "writable": true
+    }
+  },
+  "epicChangeStep": {
+    "after_previous": true,
+    "board": "/home/ada/src/tool/.kanban",
+    "card": "KBN-20261101-0009",
+    "epic": "shop",
+    "kanban": [
+      "card",
+      "move",
+      "KBN-20261101-0009",
+      "done",
+      "--yes"
+    ],
+    "result": "done",
+    "says": "move the card to done"
+  },
+  "epicCode": {
+    "code": "building",
+    "colour": "blue",
+    "means": "work has started and is not in review",
+    "word": "building"
+  },
+  "epicCounts": {
+    "building": 2,
+    "done": 2,
+    "features": 2,
+    "not_started": 2,
+    "problems": 2,
+    "review": 2
+  },
+  "epicDesign": {
+    "designs": 2,
+    "open": 2,
+    "product": "tool"
+  },
+  "epicFeature": {
+    "cards": [
+      {
+        "agent": "claude-opus-5-5",
+        "board": "/home/ada/src/tool/.kanban",
+        "branch": "feat/search-tags/search",
+        "column": "In Progress",
+        "created": "2026-11-18T09:00:00Z",
+        "created_by": "Ada <ada@example.org>",
+        "depends_on": [
+          "KBN-20261117-0001"
+        ],
+        "done": true,
+        "done_at": "2026-11-20T09:00:00Z",
+        "done_column": "done",
+        "features": [
+          {
+            "id": "search",
+            "what": "Search the shop by tag"
+          }
+        ],
+        "id": "KBN-20261118-0002",
+        "in_progress": true,
+        "key": "shop",
+        "kind": "Card",
+        "order": 1.5,
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "summary": "Find a product by its tag",
+        "tags": [
+          "feature"
+        ],
+        "title": "Tidy the help",
+        "turn": "agent",
+        "yours": true
+      }
+    ],
+    "code": "building",
+    "colour": "blue",
+    "epic": "shop",
+    "group": "building",
+    "id": "search",
+    "merged": 2,
+    "order": 2,
+    "problems": [
+      {
+        "epic": "shop",
+        "feature": "search",
+        "page": "/epics#feature-search",
+        "product": "tool",
+        "text": "feature:search has two Feature cards",
+        "url": "/product/tool/card/KBN-20261117-0003"
+      }
+    ],
+    "prs": [
+      {
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "created": "2026-11-20T09:00:00Z",
+        "draft": true,
+        "head_repo": "Org/tool",
+        "number": 2,
+        "release": "v1.5.0",
+        "released": true,
+        "releases": true,
+        "repo": "Org/tool",
+        "review": "approved",
+        "stacked": true,
+        "state": "open",
+        "title": "Search by tag",
+        "turn": "owner",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "steps": [
+      {
+        "card": {
+          "agent": "claude-opus-5-5",
+          "board": "/home/ada/src/tool/.kanban",
+          "branch": "feat/search-tags/search",
+          "column": "In Progress",
+          "created": "2026-11-18T09:00:00Z",
+          "created_by": "Ada <ada@example.org>",
+          "depends_on": [
+            "KBN-20261117-0001"
+          ],
+          "done": true,
+          "done_at": "2026-11-20T09:00:00Z",
+          "done_column": "done",
+          "features": [
+            {
+              "id": "search",
+              "what": "Search the shop by tag"
+            }
+          ],
+          "id": "KBN-20261118-0002",
+          "in_progress": true,
+          "key": "shop",
+          "kind": "Card",
+          "order": 1.5,
+          "page": "/product/tool/card/KBN-20261118-0002",
+          "product": "tool",
+          "summary": "Find a product by its tag",
+          "tags": [
+            "feature"
+          ],
+          "title": "Tidy the help",
+          "turn": "agent",
+          "yours": true
+        },
+        "code": "building",
+        "colour": "blue",
+        "pr": {
+          "branch": "feat/search-tags/search",
+          "checks": [
+            {
+              "name": "test",
+              "state": "passing",
+              "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+            }
+          ],
+          "ci": "passing",
+          "created": "2026-11-20T09:00:00Z",
+          "draft": true,
+          "head_repo": "Org/tool",
+          "number": 2,
+          "release": "v1.5.0",
+          "released": true,
+          "releases": true,
+          "repo": "Org/tool",
+          "review": "approved",
+          "stacked": true,
+          "state": "open",
+          "title": "Search by tag",
+          "turn": "owner",
+          "url": "https://github.com/Org/tool/pull/12"
+        },
+        "ready": true,
+        "steps": []
+      }
+    ],
+    "steps_all": 2,
+    "steps_done": 2,
+    "what": "Search by tag"
+  },
+  "epicPR": {
+    "branch": "feat/search-tags/search",
+    "checks": [
+      {
+        "name": "test",
+        "state": "passing",
+        "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+      }
+    ],
+    "ci": "passing",
+    "created": "2026-11-20T09:00:00Z",
+    "draft": true,
+    "head_repo": "Org/tool",
+    "number": 2,
+    "release": "v1.5.0",
+    "released": true,
+    "releases": true,
+    "repo": "Org/tool",
+    "review": "approved",
+    "stacked": true,
+    "state": "open",
+    "title": "Search by tag",
+    "turn": "owner",
+    "url": "https://github.com/Org/tool/pull/12"
+  },
+  "epicPage": {
+    "codes": [
+      {
+        "code": "building",
+        "colour": "blue",
+        "means": "work has started and is not in review",
+        "word": "building"
+      }
+    ],
+    "connected": true,
+    "counts": {
+      "building": 2,
+      "done": 2,
+      "features": 2,
+      "not_started": 2,
+      "problems": 2,
+      "review": 2
+    },
+    "epic": {
+      "card": {
+        "agent": "claude-opus-5-5",
+        "board": "/home/ada/src/tool/.kanban",
+        "branch": "feat/search-tags/search",
+        "column": "In Progress",
+        "created": "2026-11-18T09:00:00Z",
+        "created_by": "Ada <ada@example.org>",
+        "depends_on": [
+          "KBN-20261117-0001"
+        ],
+        "done": true,
+        "done_at": "2026-11-20T09:00:00Z",
+        "done_column": "done",
+        "features": [
+          {
+            "id": "search",
+            "what": "Search the shop by tag"
+          }
+        ],
+        "id": "KBN-20261118-0002",
+        "in_progress": true,
+        "key": "shop",
+        "kind": "Card",
+        "order": 1.5,
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "summary": "Find a product by its tag",
+        "tags": [
+          "feature"
+        ],
+        "title": "Tidy the help",
+        "turn": "agent",
+        "yours": true
+      },
+      "cards": [
+        {
+          "agent": "claude-opus-5-5",
+          "board": "/home/ada/src/tool/.kanban",
+          "branch": "feat/search-tags/search",
+          "column": "In Progress",
+          "created": "2026-11-18T09:00:00Z",
+          "created_by": "Ada <ada@example.org>",
+          "depends_on": [
+            "KBN-20261117-0001"
+          ],
+          "done": true,
+          "done_at": "2026-11-20T09:00:00Z",
+          "done_column": "done",
+          "features": [
+            {
+              "id": "search",
+              "what": "Search the shop by tag"
+            }
+          ],
+          "id": "KBN-20261118-0002",
+          "in_progress": true,
+          "key": "shop",
+          "kind": "Card",
+          "order": 1.5,
+          "page": "/product/tool/card/KBN-20261118-0002",
+          "product": "tool",
+          "summary": "Find a product by its tag",
+          "tags": [
+            "feature"
+          ],
+          "title": "Tidy the help",
+          "turn": "agent",
+          "yours": true
+        }
+      ],
+      "closed": true,
+      "closed_at": "2026-11-20T09:00:00Z",
+      "done": 2,
+      "features": [
+        {
+          "cards": [
+            {
+              "agent": "claude-opus-5-5",
+              "board": "/home/ada/src/tool/.kanban",
+              "branch": "feat/search-tags/search",
+              "column": "In Progress",
+              "created": "2026-11-18T09:00:00Z",
+              "created_by": "Ada <ada@example.org>",
+              "depends_on": [
+                "KBN-20261117-0001"
+              ],
+              "done": true,
+              "done_at": "2026-11-20T09:00:00Z",
+              "done_column": "done",
+              "features": [],
+              "id": "KBN-20261118-0002",
+              "in_progress": true,
+              "key": "shop",
+              "kind": "Card",
+              "order": 1.5,
+              "page": "/product/tool/card/KBN-20261118-0002",
+              "product": "tool",
+              "summary": "Find a product by its tag",
+              "tags": [
+                "feature"
+              ],
+              "title": "Tidy the help",
+              "turn": "agent",
+              "yours": true
+            }
+          ],
+          "code": "building",
+          "colour": "blue",
+          "epic": "shop",
+          "group": "building",
+          "id": "search",
+          "merged": 2,
+          "order": 2,
+          "problems": [
+            {
+              "epic": "shop",
+              "feature": "search",
+              "page": "/epics#feature-search",
+              "product": "tool",
+              "text": "feature:search has two Feature cards",
+              "url": "/product/tool/card/KBN-20261117-0003"
+            }
+          ],
+          "prs": [
+            {
+              "branch": "feat/search-tags/search",
+              "checks": [],
+              "ci": "passing",
+              "created": "2026-11-20T09:00:00Z",
+              "draft": true,
+              "head_repo": "Org/tool",
+              "number": 2,
+              "release": "v1.5.0",
+              "released": true,
+              "releases": true,
+              "repo": "Org/tool",
+              "review": "approved",
+              "stacked": true,
+              "state": "open",
+              "title": "Search by tag",
+              "turn": "owner",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ],
+          "steps": [
+            {
+              "card": {
+                "agent": "claude-opus-5-5",
+                "board": "/home/ada/src/tool/.kanban",
+                "branch": "feat/search-tags/search",
+                "column": "In Progress",
+                "created": "2026-11-18T09:00:00Z",
+                "created_by": "Ada <ada@example.org>",
+                "depends_on": [
+                  "KBN-20261117-0001"
+                ],
+                "done": true,
+                "done_at": "2026-11-20T09:00:00Z",
+                "done_column": "done",
+                "features": [],
+                "id": "KBN-20261118-0002",
+                "in_progress": true,
+                "key": "shop",
+                "kind": "Card",
+                "order": 1.5,
+                "page": "/product/tool/card/KBN-20261118-0002",
+                "product": "tool",
+                "summary": "Find a product by its tag",
+                "tags": [
+                  "feature"
+                ],
+                "title": "Tidy the help",
+                "turn": "agent",
+                "yours": true
+              },
+              "code": "building",
+              "colour": "blue",
+              "pr": {
+                "branch": "feat/search-tags/search",
+                "checks": [],
+                "ci": "passing",
+                "created": "2026-11-20T09:00:00Z",
+                "draft": true,
+                "head_repo": "Org/tool",
+                "number": 2,
+                "release": "v1.5.0",
+                "released": true,
+                "releases": true,
+                "repo": "Org/tool",
+                "review": "approved",
+                "stacked": true,
+                "state": "open",
+                "title": "Search by tag",
+                "turn": "owner",
+                "url": "https://github.com/Org/tool/pull/12"
+              },
+              "ready": true,
+              "steps": []
+            }
+          ],
+          "steps_all": 2,
+          "steps_done": 2,
+          "what": "Search by tag"
+        }
+      ],
+      "focus": true,
+      "id": "shop",
+      "problems": [
+        {
+          "epic": "shop",
+          "feature": "search",
+          "page": "/epics#feature-search",
+          "product": "tool",
+          "text": "feature:search has two Feature cards",
+          "url": "/product/tool/card/KBN-20261117-0003"
+        }
+      ],
+      "rollup": {
+        "cards": {
+          "all": 2,
+          "done": 2
+        },
+        "ci": {
+          "passing": 2
+        },
+        "prs": {
+          "merged": 2,
+          "open": 2,
+          "ready": 2
+        },
+        "waits": 2
+      },
+      "waiting": 2,
+      "waits": {
+        "cards": [
+          {
+            "agent": "claude-opus-5-5",
+            "board": "/home/ada/src/tool/.kanban",
+            "branch": "feat/search-tags/search",
+            "column": "In Progress",
+            "created": "2026-11-18T09:00:00Z",
+            "created_by": "Ada <ada@example.org>",
+            "depends_on": [
+              "KBN-20261117-0001"
+            ],
+            "done": true,
+            "done_at": "2026-11-20T09:00:00Z",
+            "done_column": "done",
+            "features": [],
+            "id": "KBN-20261118-0002",
+            "in_progress": true,
+            "key": "shop",
+            "kind": "Card",
+            "order": 1.5,
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "product": "tool",
+            "summary": "Find a product by its tag",
+            "tags": [
+              "feature"
+            ],
+            "title": "Tidy the help",
+            "turn": "agent",
+            "yours": true
+          }
+        ],
+        "prs": [
+          {
+            "branch": "feat/search-tags/search",
+            "checks": [],
+            "ci": "passing",
+            "created": "2026-11-20T09:00:00Z",
+            "draft": true,
+            "head_repo": "Org/tool",
+            "number": 2,
+            "release": "v1.5.0",
+            "released": true,
+            "releases": true,
+            "repo": "Org/tool",
+            "review": "approved",
+            "stacked": true,
+            "state": "open",
+            "title": "Search by tag",
+            "turn": "owner",
+            "url": "https://github.com/Org/tool/pull/12"
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "org": "Org",
+    "taken": "2026-11-20T09:00:00Z"
+  },
+  "epicProblem": {
+    "epic": "shop",
+    "feature": "search",
+    "page": "/epics#feature-search",
+    "product": "tool",
+    "text": "feature:search has two Feature cards",
+    "url": "/product/tool/card/KBN-20261117-0003"
+  },
+  "epicReport": {
+    "codes": [
+      {
+        "code": "building",
+        "colour": "blue",
+        "means": "work has started and is not in review",
+        "word": "building"
+      }
+    ],
+    "connected": true,
+    "epics": [
+      {
+        "card": {
+          "agent": "claude-opus-5-5",
+          "board": "/home/ada/src/tool/.kanban",
+          "branch": "feat/search-tags/search",
+          "column": "In Progress",
+          "created": "2026-11-18T09:00:00Z",
+          "created_by": "Ada <ada@example.org>",
+          "depends_on": [
+            "KBN-20261117-0001"
+          ],
+          "done": true,
+          "done_at": "2026-11-20T09:00:00Z",
+          "done_column": "done",
+          "features": [
+            {
+              "id": "search",
+              "what": "Search the shop by tag"
+            }
+          ],
+          "id": "KBN-20261118-0002",
+          "in_progress": true,
+          "key": "shop",
+          "kind": "Card",
+          "order": 1.5,
+          "page": "/product/tool/card/KBN-20261118-0002",
+          "product": "tool",
+          "summary": "Find a product by its tag",
+          "tags": [
+            "feature"
+          ],
+          "title": "Tidy the help",
+          "turn": "agent",
+          "yours": true
+        },
+        "cards": [
+          {
+            "agent": "claude-opus-5-5",
+            "board": "/home/ada/src/tool/.kanban",
+            "branch": "feat/search-tags/search",
+            "column": "In Progress",
+            "created": "2026-11-18T09:00:00Z",
+            "created_by": "Ada <ada@example.org>",
+            "depends_on": [
+              "KBN-20261117-0001"
+            ],
+            "done": true,
+            "done_at": "2026-11-20T09:00:00Z",
+            "done_column": "done",
+            "features": [],
+            "id": "KBN-20261118-0002",
+            "in_progress": true,
+            "key": "shop",
+            "kind": "Card",
+            "order": 1.5,
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "product": "tool",
+            "summary": "Find a product by its tag",
+            "tags": [
+              "feature"
+            ],
+            "title": "Tidy the help",
+            "turn": "agent",
+            "yours": true
+          }
+        ],
+        "closed": true,
+        "closed_at": "2026-11-20T09:00:00Z",
+        "done": 2,
+        "features": [
+          {
+            "cards": [],
+            "code": "building",
+            "colour": "blue",
+            "epic": "shop",
+            "group": "building",
+            "id": "search",
+            "merged": 2,
+            "order": 2,
+            "problems": [],
+            "prs": [],
+            "steps": [],
+            "steps_all": 2,
+            "steps_done": 2,
+            "what": "Search by tag"
+          }
+        ],
+        "focus": true,
+        "id": "shop",
+        "problems": [
+          {
+            "epic": "shop",
+            "feature": "search",
+            "page": "/epics#feature-search",
+            "product": "tool",
+            "text": "feature:search has two Feature cards",
+            "url": "/product/tool/card/KBN-20261117-0003"
+          }
+        ],
+        "rollup": {
+          "cards": {
+            "all": 2,
+            "done": 2
+          },
+          "ci": {
+            "passing": 2
+          },
+          "prs": {
+            "merged": 2,
+            "open": 2,
+            "ready": 2
+          },
+          "waits": 2
+        },
+        "waiting": 2,
+        "waits": {
+          "cards": [
+            {
+              "agent": "claude-opus-5-5",
+              "board": "/home/ada/src/tool/.kanban",
+              "branch": "feat/search-tags/search",
+              "column": "In Progress",
+              "created": "2026-11-18T09:00:00Z",
+              "created_by": "Ada <ada@example.org>",
+              "depends_on": [
+                "KBN-20261117-0001"
+              ],
+              "done": true,
+              "done_at": "2026-11-20T09:00:00Z",
+              "done_column": "done",
+              "features": [],
+              "id": "KBN-20261118-0002",
+              "in_progress": true,
+              "key": "shop",
+              "kind": "Card",
+              "order": 1.5,
+              "page": "/product/tool/card/KBN-20261118-0002",
+              "product": "tool",
+              "summary": "Find a product by its tag",
+              "tags": [
+                "feature"
+              ],
+              "title": "Tidy the help",
+              "turn": "agent",
+              "yours": true
+            }
+          ],
+          "prs": [
+            {
+              "branch": "feat/search-tags/search",
+              "checks": [],
+              "ci": "passing",
+              "created": "2026-11-20T09:00:00Z",
+              "draft": true,
+              "head_repo": "Org/tool",
+              "number": 2,
+              "release": "v1.5.0",
+              "released": true,
+              "releases": true,
+              "repo": "Org/tool",
+              "review": "approved",
+              "stacked": true,
+              "state": "open",
+              "title": "Search by tag",
+              "turn": "owner",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ]
+        }
+      }
+    ],
+    "focus": "shop",
+    "gaps": [],
+    "loose": [
+      {
+        "cards": [
+          {
+            "agent": "claude-opus-5-5",
+            "board": "/home/ada/src/tool/.kanban",
+            "branch": "feat/search-tags/search",
+            "column": "In Progress",
+            "created": "2026-11-18T09:00:00Z",
+            "created_by": "Ada <ada@example.org>",
+            "depends_on": [
+              "KBN-20261117-0001"
+            ],
+            "done": true,
+            "done_at": "2026-11-20T09:00:00Z",
+            "done_column": "done",
+            "features": [],
+            "id": "KBN-20261118-0002",
+            "in_progress": true,
+            "key": "shop",
+            "kind": "Card",
+            "order": 1.5,
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "product": "tool",
+            "summary": "Find a product by its tag",
+            "tags": [
+              "feature"
+            ],
+            "title": "Tidy the help",
+            "turn": "agent",
+            "yours": true
+          }
+        ],
+        "code": "building",
+        "colour": "blue",
+        "epic": "shop",
+        "group": "building",
+        "id": "search",
+        "merged": 2,
+        "order": 2,
+        "problems": [
+          {
+            "epic": "shop",
+            "feature": "search",
+            "page": "/epics#feature-search",
+            "product": "tool",
+            "text": "feature:search has two Feature cards",
+            "url": "/product/tool/card/KBN-20261117-0003"
+          }
+        ],
+        "prs": [
+          {
+            "branch": "feat/search-tags/search",
+            "checks": [],
+            "ci": "passing",
+            "created": "2026-11-20T09:00:00Z",
+            "draft": true,
+            "head_repo": "Org/tool",
+            "number": 2,
+            "release": "v1.5.0",
+            "released": true,
+            "releases": true,
+            "repo": "Org/tool",
+            "review": "approved",
+            "stacked": true,
+            "state": "open",
+            "title": "Search by tag",
+            "turn": "owner",
+            "url": "https://github.com/Org/tool/pull/12"
+          }
+        ],
+        "steps": [
+          {
+            "card": {
+              "agent": "claude-opus-5-5",
+              "board": "/home/ada/src/tool/.kanban",
+              "branch": "feat/search-tags/search",
+              "column": "In Progress",
+              "created": "2026-11-18T09:00:00Z",
+              "created_by": "Ada <ada@example.org>",
+              "depends_on": [
+                "KBN-20261117-0001"
+              ],
+              "done": true,
+              "done_at": "2026-11-20T09:00:00Z",
+              "done_column": "done",
+              "features": [],
+              "id": "KBN-20261118-0002",
+              "in_progress": true,
+              "key": "shop",
+              "kind": "Card",
+              "order": 1.5,
+              "page": "/product/tool/card/KBN-20261118-0002",
+              "product": "tool",
+              "summary": "Find a product by its tag",
+              "tags": [
+                "feature"
+              ],
+              "title": "Tidy the help",
+              "turn": "agent",
+              "yours": true
+            },
+            "code": "building",
+            "colour": "blue",
+            "pr": {
+              "branch": "feat/search-tags/search",
+              "checks": [],
+              "ci": "passing",
+              "created": "2026-11-20T09:00:00Z",
+              "draft": true,
+              "head_repo": "Org/tool",
+              "number": 2,
+              "release": "v1.5.0",
+              "released": true,
+              "releases": true,
+              "repo": "Org/tool",
+              "review": "approved",
+              "stacked": true,
+              "state": "open",
+              "title": "Search by tag",
+              "turn": "owner",
+              "url": "https://github.com/Org/tool/pull/12"
+            },
+            "ready": true,
+            "steps": []
+          }
+        ],
+        "steps_all": 2,
+        "steps_done": 2,
+        "what": "Search by tag"
+      }
+    ],
+    "org": "Org",
+    "problems": [
+      {
+        "epic": "shop",
+        "feature": "search",
+        "page": "/epics#feature-search",
+        "product": "tool",
+        "text": "feature:search has two Feature cards",
+        "url": "/product/tool/card/KBN-20261117-0003"
+      }
+    ],
+    "taken": "2026-11-20T09:00:00Z"
+  },
+  "epicStep": {
+    "card": {
+      "agent": "claude-opus-5-5",
+      "board": "/home/ada/src/tool/.kanban",
+      "branch": "feat/search-tags/search",
+      "column": "In Progress",
+      "created": "2026-11-18T09:00:00Z",
+      "created_by": "Ada <ada@example.org>",
+      "depends_on": [
+        "KBN-20261117-0001"
+      ],
+      "done": true,
+      "done_at": "2026-11-20T09:00:00Z",
+      "done_column": "done",
+      "features": [
+        {
+          "id": "search",
+          "what": "Search the shop by tag"
+        }
+      ],
+      "id": "KBN-20261118-0002",
+      "in_progress": true,
+      "key": "shop",
+      "kind": "Card",
+      "order": 1.5,
+      "page": "/product/tool/card/KBN-20261118-0002",
+      "product": "tool",
+      "summary": "Find a product by its tag",
+      "tags": [
+        "feature"
+      ],
+      "title": "Tidy the help",
+      "turn": "agent",
+      "yours": true
+    },
+    "code": "building",
+    "colour": "blue",
+    "pr": {
+      "branch": "feat/search-tags/search",
+      "checks": [
+        {
+          "name": "test",
+          "state": "passing",
+          "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+        }
+      ],
+      "ci": "passing",
+      "created": "2026-11-20T09:00:00Z",
+      "draft": true,
+      "head_repo": "Org/tool",
+      "number": 2,
+      "release": "v1.5.0",
+      "released": true,
+      "releases": true,
+      "repo": "Org/tool",
+      "review": "approved",
+      "stacked": true,
+      "state": "open",
+      "title": "Search by tag",
+      "turn": "owner",
+      "url": "https://github.com/Org/tool/pull/12"
+    },
+    "ready": true,
+    "steps": []
+  },
+  "epicWaits": {
+    "cards": [
+      {
+        "agent": "claude-opus-5-5",
+        "board": "/home/ada/src/tool/.kanban",
+        "branch": "feat/search-tags/search",
+        "column": "In Progress",
+        "created": "2026-11-18T09:00:00Z",
+        "created_by": "Ada <ada@example.org>",
+        "depends_on": [
+          "KBN-20261117-0001"
+        ],
+        "done": true,
+        "done_at": "2026-11-20T09:00:00Z",
+        "done_column": "done",
+        "features": [
+          {
+            "id": "search",
+            "what": "Search the shop by tag"
+          }
+        ],
+        "id": "KBN-20261118-0002",
+        "in_progress": true,
+        "key": "shop",
+        "kind": "Card",
+        "order": 1.5,
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "summary": "Find a product by its tag",
+        "tags": [
+          "feature"
+        ],
+        "title": "Tidy the help",
+        "turn": "agent",
+        "yours": true
+      }
+    ],
+    "prs": [
+      {
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "created": "2026-11-20T09:00:00Z",
+        "draft": true,
+        "head_repo": "Org/tool",
+        "number": 2,
+        "release": "v1.5.0",
+        "released": true,
+        "releases": true,
+        "repo": "Org/tool",
+        "review": "approved",
+        "stacked": true,
+        "state": "open",
+        "title": "Search by tag",
+        "turn": "owner",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ]
+  },
+  "facet": {
+    "key": "kind",
+    "label": "Kind",
+    "on": 2,
+    "options": [
+      {
+        "label": "Pull request",
+        "n": 1,
+        "on": true,
+        "value": "pr"
+      },
+      {
+        "label": "Card",
+        "n": 1,
+        "on": true,
+        "value": "card"
+      }
+    ]
+  },
+  "facetOption": {
+    "label": "Pull request",
+    "n": 1,
+    "on": true,
+    "value": "pr"
+  },
+  "feature": {
+    "id": "search",
+    "what": "Search the shop by tag"
+  },
+  "featureMove": {
+    "applied": true,
+    "at": 2,
+    "cards": [
+      {
+        "agent": "claude-opus-5-5",
+        "board": "/home/ada/src/tool/.kanban",
+        "branch": "feat/search-tags/search",
+        "column": "In Progress",
+        "created": "2026-11-18T09:00:00Z",
+        "created_by": "Ada <ada@example.org>",
+        "depends_on": [
+          "KBN-20261117-0001"
+        ],
+        "done": true,
+        "done_at": "2026-11-20T09:00:00Z",
+        "done_column": "done",
+        "features": [
+          {
+            "id": "search",
+            "what": "Search the shop by tag"
+          }
+        ],
+        "id": "KBN-20261118-0002",
+        "in_progress": true,
+        "key": "shop",
+        "kind": "Card",
+        "order": 1.5,
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "summary": "Find a product by its tag",
+        "tags": [
+          "feature"
+        ],
+        "title": "Tidy the help",
+        "turn": "agent",
+        "yours": true
+      }
+    ],
+    "changes": [
+      {
+        "after": "epic:shop",
+        "before": "epic:old",
+        "board": "/home/ada/src/tool/.kanban",
+        "card": "KBN-20261118-0002",
+        "colour": "blue",
+        "kanban": [
+          "card",
+          "move",
+          "KBN-20261101-0009",
+          "done",
+          "--yes"
+        ],
+        "kind": "label",
+        "label": "epic:shop",
+        "number": 2,
+        "repo": "Org/tool",
+        "result": "done",
+        "state": "open",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "feature": "search",
+    "from": [
+      "old"
+    ],
+    "gaps": [],
+    "org": "Org",
+    "synced": {
+      "applied": true,
+      "changes": [
+        {
+          "after": "epic:shop",
+          "before": "epic:old",
+          "board": "/home/ada/src/tool/.kanban",
+          "card": "KBN-20261118-0002",
+          "colour": "blue",
+          "kanban": [
+            "card",
+            "move",
+            "KBN-20261101-0009",
+            "done",
+            "--yes"
+          ],
+          "kind": "label",
+          "label": "epic:shop",
+          "number": 2,
+          "repo": "Org/tool",
+          "result": "done",
+          "state": "open",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "gaps": [],
+      "org": "Org",
+      "writable": true
+    },
+    "to": "shop",
+    "writable": true
+  },
+  "focus": {
+    "board": "/home/ada/src/tool/.kanban",
+    "card": "KBN-20261101-0009",
+    "key": "shop",
+    "product": "tool",
+    "title": "The shop"
+  },
+  "labelSync": {
+    "applied": true,
+    "changes": [
+      {
+        "after": "epic:shop",
+        "before": "epic:old",
+        "board": "/home/ada/src/tool/.kanban",
+        "card": "KBN-20261118-0002",
+        "colour": "blue",
+        "kanban": [
+          "card",
+          "move",
+          "KBN-20261101-0009",
+          "done",
+          "--yes"
+        ],
+        "kind": "label",
+        "label": "epic:shop",
+        "number": 2,
+        "repo": "Org/tool",
+        "result": "done",
+        "state": "open",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "gaps": [],
+    "org": "Org",
+    "writable": true
+  },
+  "level": {
+    "board": "topics",
+    "facts": [
+      "progress"
+    ],
+    "id": "key",
+    "kind": "Epic",
+    "level": "epic",
+    "parent": "mvp",
+    "parent_only": true,
+    "tag": "epic",
+    "title": "Epic"
+  },
+  "mvp": {
+    "active_at": "2026-11-20T09:00:00Z",
+    "added": [
+      {
+        "agent": "claude-opus-5-5",
+        "column": "In Progress",
+        "created": "2026-11-20T09:00:00Z",
+        "created_by": "Ada <ada@example.org>",
+        "done": true,
+        "epic": "shop",
+        "id": "KBN-20261119-0003",
+        "in_progress": true,
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "title": "Sort by price"
+      }
+    ],
+    "card": "KBN-20261101-0001",
+    "cards": {
+      "all": 2,
+      "done": 2
+    },
+    "column": "In Progress",
+    "done_when": {
+      "all": 2,
+      "items": [
+        {
+          "text": "Done when the search finds by tag",
+          "ticked": true
+        }
+      ],
+      "ticked": 2
+    },
+    "epics": [
+      {
+        "cards": {
+          "all": 2,
+          "done": 2
+        },
+        "closed": true,
+        "key": "shop",
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "problems": [],
+        "product": "tool",
+        "title": "The shop"
+      }
+    ],
+    "epics_done": 2,
+    "gaps": [],
+    "id": "first",
+    "page": "/product/tool/card/KBN-20261118-0002",
+    "product": "tool",
+    "prs": {
+      "open": 2,
+      "ready": 2
+    },
+    "rollup": {
+      "cards": {
+        "all": 2,
+        "done": 2
+      },
+      "ci": {
+        "passing": 2
+      },
+      "prs": {
+        "merged": 2,
+        "open": 2,
+        "ready": 2
+      },
+      "waits": 2
+    },
+    "scope_in": [
+      "search by tag"
+    ],
+    "scope_out": [
+      "payments"
+    ],
+    "series": [
+      {
+        "date": "2026-11-18",
+        "done": 2,
+        "scope": 2
+      }
+    ],
+    "state": "Current",
+    "title": "The first shop"
+  },
+  "mvpAdded": {
+    "agent": "claude-opus-5-5",
+    "column": "In Progress",
+    "created": "2026-11-20T09:00:00Z",
+    "created_by": "Ada <ada@example.org>",
+    "done": true,
+    "epic": "shop",
+    "id": "KBN-20261119-0003",
+    "in_progress": true,
+    "page": "/product/tool/card/KBN-20261118-0002",
+    "product": "tool",
+    "title": "Sort by price"
+  },
+  "mvpChecklist": {
+    "all": 2,
+    "items": [
+      {
+        "text": "Done when the search finds by tag",
+        "ticked": true
+      }
+    ],
+    "ticked": 2
+  },
+  "mvpDay": {
+    "date": "2026-11-18",
+    "done": 2,
+    "scope": 2
+  },
+  "mvpEpic": {
+    "cards": {
+      "all": 2,
+      "done": 2
+    },
+    "closed": true,
+    "key": "shop",
+    "page": "/product/tool/card/KBN-20261118-0002",
+    "problems": [],
+    "product": "tool",
+    "title": "The shop"
+  },
+  "mvpItem": {
+    "text": "Done when the search finds by tag",
+    "ticked": true
+  },
+  "mvpNamed": {
+    "id": "first",
+    "title": "The first shop"
+  },
+  "mvpPRs": {
+    "open": 2,
+    "ready": 2
+  },
+  "mvpPage": {
+    "gaps": [],
+    "mvp": {
+      "active_at": "2026-11-20T09:00:00Z",
+      "added": [
+        {
+          "agent": "claude-opus-5-5",
+          "column": "In Progress",
+          "created": "2026-11-20T09:00:00Z",
+          "created_by": "Ada <ada@example.org>",
+          "done": true,
+          "epic": "shop",
+          "id": "KBN-20261119-0003",
+          "in_progress": true,
+          "page": "/product/tool/card/KBN-20261118-0002",
+          "product": "tool",
+          "title": "Sort by price"
+        }
+      ],
+      "card": "KBN-20261101-0001",
+      "cards": {
+        "all": 2,
+        "done": 2
+      },
+      "column": "In Progress",
+      "done_when": {
+        "all": 2,
+        "items": [
+          {
+            "text": "Done when the search finds by tag",
+            "ticked": true
+          }
+        ],
+        "ticked": 2
+      },
+      "epics": [
+        {
+          "cards": {
+            "all": 2,
+            "done": 2
+          },
+          "closed": true,
+          "key": "shop",
+          "page": "/product/tool/card/KBN-20261118-0002",
+          "problems": [],
+          "product": "tool",
+          "title": "The shop"
+        }
+      ],
+      "epics_done": 2,
+      "gaps": [],
+      "id": "first",
+      "page": "/product/tool/card/KBN-20261118-0002",
+      "product": "tool",
+      "prs": {
+        "open": 2,
+        "ready": 2
+      },
+      "rollup": {
+        "cards": {
+          "all": 2,
+          "done": 2
+        },
+        "ci": {
+          "passing": 2
+        },
+        "prs": {
+          "merged": 2,
+          "open": 2,
+          "ready": 2
+        },
+        "waits": 2
+      },
+      "scope_in": [
+        "search by tag"
+      ],
+      "scope_out": [
+        "payments"
+      ],
+      "series": [
+        {
+          "date": "2026-11-18",
+          "done": 2,
+          "scope": 2
+        }
+      ],
+      "state": "Current",
+      "title": "The first shop"
+    },
+    "problems": [],
+    "taken": "2026-11-20T09:00:00Z"
+  },
+  "mvpReport": {
+    "active": [
+      "tool"
+    ],
+    "current": "first",
+    "gaps": [],
+    "mvps": [
+      {
+        "active_at": "2026-11-20T09:00:00Z",
+        "added": [
+          {
+            "agent": "claude-opus-5-5",
+            "column": "In Progress",
+            "created": "2026-11-20T09:00:00Z",
+            "created_by": "Ada <ada@example.org>",
+            "done": true,
+            "epic": "shop",
+            "id": "KBN-20261119-0003",
+            "in_progress": true,
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "product": "tool",
+            "title": "Sort by price"
+          }
+        ],
+        "card": "KBN-20261101-0001",
+        "cards": {
+          "all": 2,
+          "done": 2
+        },
+        "column": "In Progress",
+        "done_when": {
+          "all": 2,
+          "items": [
+            {
+              "text": "Done when the search finds by tag",
+              "ticked": true
+            }
+          ],
+          "ticked": 2
+        },
+        "epics": [
+          {
+            "cards": {
+              "all": 2,
+              "done": 2
+            },
+            "closed": true,
+            "key": "shop",
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "problems": [],
+            "product": "tool",
+            "title": "The shop"
+          }
+        ],
+        "epics_done": 2,
+        "gaps": [],
+        "id": "first",
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "prs": {
+          "open": 2,
+          "ready": 2
+        },
+        "rollup": {
+          "cards": {
+            "all": 2,
+            "done": 2
+          },
+          "ci": {
+            "passing": 2
+          },
+          "prs": {
+            "merged": 2,
+            "open": 2,
+            "ready": 2
+          },
+          "waits": 2
+        },
+        "scope_in": [
+          "search by tag"
+        ],
+        "scope_out": [
+          "payments"
+        ],
+        "series": [
+          {
+            "date": "2026-11-18",
+            "done": 2,
+            "scope": 2
+          }
+        ],
+        "state": "Current",
+        "title": "The first shop"
+      }
+    ],
+    "not_planned": [
+      {
+        "cards": {
+          "all": 2,
+          "done": 2
+        },
+        "closed": true,
+        "key": "shop",
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "problems": [],
+        "product": "tool",
+        "title": "The shop"
+      }
+    ],
+    "problems": [],
+    "taken": "2026-11-20T09:00:00Z"
+  },
+  "outlawBranch": {
+    "ahead": 3,
+    "base": "main",
+    "behind": 12,
+    "name": "try/old-idea",
+    "product": "tool",
+    "reasons": [
+      "its name names no known feature"
+    ],
+    "repo": "Org/tool",
+    "url": "https://github.com/Org/tool/tree/try/old-idea"
+  },
+  "outlawCard": {
+    "board": "/home/ada/src/tool/.kanban",
+    "column": "In Progress",
+    "epic": "shop",
+    "id": "KBN-20261118-0002",
+    "page": "/product/tool/card/KBN-20261118-0002",
+    "product": "tool",
+    "reasons": [
+      "no #epic:<id> tag",
+      "no #feature:<id> tag"
+    ],
+    "title": "Tidy the help"
+  },
+  "outlawPullRequest": {
+    "approved_at": "2026-11-20T09:00:00Z",
+    "approved_by": "ada",
+    "author": "ada",
+    "base": "main",
+    "branch": "feat/button/shop-ui",
+    "checks": [
+      {
+        "name": "test",
+        "state": "passing",
+        "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+      }
+    ],
+    "ci": "running",
+    "closed_at": "2026-11-20T09:00:00Z",
+    "conflict": true,
+    "created": "2026-11-19T08:00:00Z",
+    "dismissed": true,
+    "draft": true,
+    "epic": "shop",
+    "epics": [
+      "shop"
+    ],
+    "expedite": true,
+    "features": [
+      "search"
+    ],
+    "head_repo": "Org/tool",
+    "links": [
+      "Org/kit#4"
+    ],
+    "merged": true,
+    "needs": [
+      "Org/kit#4"
+    ],
+    "number": 4,
+    "product": "kit",
+    "reasons": [
+      "no feature:<id> label"
+    ],
+    "repo": "Org/kit",
+    "review": "no review",
+    "size": {
+      "additions": 40,
+      "deletions": 12,
+      "files": 3
+    },
+    "title": "fix: button height",
+    "url": "https://github.com/Org/kit/pull/4"
+  },
+  "outlawQuery": {
+    "epic": "shop",
+    "kind": "cards",
+    "mvp": "first",
+    "product": "tool"
+  },
+  "outlawReport": {
+    "branches": [
+      {
+        "ahead": 3,
+        "base": "main",
+        "behind": 12,
+        "name": "try/old-idea",
+        "product": "tool",
+        "reasons": [
+          "its name names no known feature"
+        ],
+        "repo": "Org/tool",
+        "url": "https://github.com/Org/tool/tree/try/old-idea"
+      }
+    ],
+    "cards": [
+      {
+        "board": "/home/ada/src/tool/.kanban",
+        "column": "In Progress",
+        "epic": "shop",
+        "id": "KBN-20261118-0002",
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "reasons": [
+          "no #epic:<id> tag",
+          "no #feature:<id> tag"
+        ],
+        "title": "Tidy the help"
+      }
+    ],
+    "connected": true,
+    "gaps": [],
+    "org": "Org",
+    "problems": [
+      {
+        "epic": "shop",
+        "feature": "search",
+        "page": "/epics#feature-search",
+        "product": "tool",
+        "text": "feature:search has two Feature cards",
+        "url": "/product/tool/card/KBN-20261117-0003"
+      }
+    ],
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "prs": [
+      {
+        "approved_at": "2026-11-20T09:00:00Z",
+        "approved_by": "ada",
+        "author": "ada",
+        "base": "main",
+        "branch": "feat/button/shop-ui",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "running",
+        "closed_at": "2026-11-20T09:00:00Z",
+        "conflict": true,
+        "created": "2026-11-19T08:00:00Z",
+        "dismissed": true,
+        "draft": true,
+        "epic": "shop",
+        "epics": [
+          "shop"
+        ],
+        "expedite": true,
+        "features": [
+          "search"
+        ],
+        "head_repo": "Org/tool",
+        "links": [
+          "Org/kit#4"
+        ],
+        "merged": true,
+        "needs": [
+          "Org/kit#4"
+        ],
+        "number": 4,
+        "product": "kit",
+        "reasons": [
+          "no feature:<id> label"
+        ],
+        "repo": "Org/kit",
+        "review": "no review",
+        "size": {
+          "additions": 40,
+          "deletions": 12,
+          "files": 3
+        },
+        "title": "fix: button height",
+        "url": "https://github.com/Org/kit/pull/4"
+      }
+    ],
+    "query": {
+      "epic": "shop",
+      "kind": "cards",
+      "mvp": "first",
+      "product": "tool"
+    },
+    "taken": "2026-11-20T09:00:00Z"
+  },
+  "plannedChange": {
+    "after": "epic:shop",
+    "before": "epic:old",
+    "board": "/home/ada/src/tool/.kanban",
+    "card": "KBN-20261118-0002",
+    "colour": "blue",
+    "kanban": [
+      "card",
+      "move",
+      "KBN-20261101-0009",
+      "done",
+      "--yes"
+    ],
+    "kind": "label",
+    "label": "epic:shop",
+    "number": 2,
+    "repo": "Org/tool",
+    "result": "done",
+    "state": "open",
+    "url": "https://github.com/Org/tool/pull/12"
+  },
+  "prCheck": {
+    "name": "test",
+    "state": "passing",
+    "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+  },
+  "prSize": {
+    "additions": 40,
+    "deletions": 12,
+    "files": 3
+  },
+  "product": {
+    "board": {
+      "branches": [
+        "epic/shop"
+      ],
+      "columns": [
+        {
+          "count": 4,
+          "id": "backlog",
+          "label": "Backlog"
+        },
+        {
+          "count": 1,
+          "id": "review",
+          "label": "Review"
+        },
+        {
+          "count": 9,
+          "id": "done",
+          "label": "Done"
+        }
+      ],
+      "open": 4,
+      "path": "/home/ada/src/tool/.kanban",
+      "source": "kanban board --board /home/ada/src/tool/.kanban",
+      "waiting": 1
+    },
+    "checkout": {
+      "others": 2,
+      "path": "/home/ada/src/tool",
+      "source": "git -C /home/ada/src/tool status",
+      "status": {
+        "ahead": 0,
+        "behind": 2,
+        "branch": "main",
+        "dirty": 1,
+        "upstream": "origin/main"
+      }
+    },
+    "ci": {
+      "conclusion": "success",
+      "url": "https://github.com/Org/tool/actions/runs/102",
+      "workflow": "ci"
+    },
+    "designs": {
+      "list": [
+        {
+          "blocks": 12,
+          "id": "tool",
+          "open": 3,
+          "releases": [
+            "MVP 1",
+            "MVP 2"
+          ],
+          "source": "e-designer get design (in /home/ada/src/tool)",
+          "title": "Tool"
+        }
+      ],
+      "source": "e-designer get design (in /home/ada/src/tool)"
+    },
+    "id": "tool",
+    "installed": "v1.4.0",
+    "kind": "github-release",
+    "latest": "v1.5.0",
+    "release": {
+      "from": "GitHub",
+      "source": "https://github.com/Org/tool/releases/tag/v1.5.0",
+      "tag": "v1.5.0"
+    },
+    "repo": "Org/tool",
+    "repo_url": "https://github.com/Org/tool",
+    "runs": [
+      {
+        "conclusion": "success",
+        "url": "https://github.com/Org/tool/actions/runs/102",
+        "workflow": "ci"
+      }
+    ],
+    "status": "installed"
+  },
+  "productBoard": {
+    "branches": [
+      "epic/shop"
+    ],
+    "columns": [
+      {
+        "count": 4,
+        "id": "backlog",
+        "label": "Backlog"
+      },
+      {
+        "count": 1,
+        "id": "review",
+        "label": "Review"
+      },
+      {
+        "count": 9,
+        "id": "done",
+        "label": "Done"
+      }
+    ],
+    "open": 4,
+    "path": "/home/ada/src/tool/.kanban",
+    "source": "kanban board --board /home/ada/src/tool/.kanban",
+    "waiting": 1
+  },
+  "productCheckout": {
+    "others": 2,
+    "path": "/home/ada/src/tool",
+    "source": "git -C /home/ada/src/tool status",
+    "status": {
+      "ahead": 0,
+      "behind": 2,
+      "branch": "main",
+      "dirty": 1,
+      "upstream": "origin/main"
+    }
+  },
+  "productPage": {
+    "cards": [
+      {
+        "agent": "claude-opus-5-5",
+        "branch": "feat/search-tags/search",
+        "column": "in-progress",
+        "created_at": "2026-11-20T09:00:00Z",
+        "created_by": "Ada <ada@example.org>",
+        "depends_on": [
+          "KBN-20261117-0001"
+        ],
+        "done_at": "2026-11-20T09:00:00Z",
+        "features": [
+          {
+            "id": "search",
+            "what": "Search the shop by tag"
+          }
+        ],
+        "id": "KBN-20261118-0002",
+        "key": "shop",
+        "kind": "Card",
+        "order": 1.5,
+        "state": "active",
+        "summary": "Find a product by its tag",
+        "tags": [
+          "feature",
+          "epic:shop",
+          "feature:search"
+        ],
+        "title": "Search by tag",
+        "turn": "agent"
+      }
+    ],
+    "changes": {
+      "list": [
+        {
+          "mark": "M",
+          "path": "cmd/tool/main.go"
+        }
+      ],
+      "source": "/home/ada/src/tool"
+    },
+    "done_column": "done",
+    "github": {
+      "account": "ada",
+      "checked_at": "2026-11-20T08:00:00Z",
+      "connected": true,
+      "expires_at": "2026-11-20T09:00:00Z",
+      "from": "the search page",
+      "managed": "",
+      "read_only": true
+    },
+    "product": {
+      "board": {
+        "branches": [
+          "epic/shop"
+        ],
+        "columns": [
+          {
+            "count": 4,
+            "id": "backlog",
+            "label": "Backlog"
+          },
+          {
+            "count": 1,
+            "id": "review",
+            "label": "Review"
+          },
+          {
+            "count": 9,
+            "id": "done",
+            "label": "Done"
+          }
+        ],
+        "open": 4,
+        "path": "/home/ada/src/tool/.kanban",
+        "source": "kanban board --board /home/ada/src/tool/.kanban",
+        "waiting": 1
+      },
+      "checkout": {
+        "others": 2,
+        "path": "/home/ada/src/tool",
+        "source": "git -C /home/ada/src/tool status",
+        "status": {
+          "ahead": 0,
+          "behind": 2,
+          "branch": "main",
+          "dirty": 1,
+          "upstream": "origin/main"
+        }
+      },
+      "ci": {
+        "conclusion": "success",
+        "url": "https://github.com/Org/tool/actions/runs/102",
+        "workflow": "ci"
+      },
+      "designs": {
+        "list": [
+          {
+            "blocks": 12,
+            "id": "tool",
+            "open": 3,
+            "releases": [
+              "MVP 1",
+              "MVP 2"
+            ],
+            "source": "e-designer get design (in /home/ada/src/tool)",
+            "title": "Tool"
+          }
+        ],
+        "source": "e-designer get design (in /home/ada/src/tool)"
+      },
+      "id": "tool",
+      "installed": "v1.4.0",
+      "kind": "github-release",
+      "latest": "v1.5.0",
+      "release": {
+        "from": "GitHub",
+        "source": "https://github.com/Org/tool/releases/tag/v1.5.0",
+        "tag": "v1.5.0"
+      },
+      "repo": "Org/tool",
+      "repo_url": "https://github.com/Org/tool",
+      "runs": [
+        {
+          "conclusion": "success",
+          "url": "https://github.com/Org/tool/actions/runs/102",
+          "workflow": "ci"
+        }
+      ],
+      "status": "installed"
+    },
+    "prs": [
+      {
+        "approved_at": "2026-11-19T15:00:00Z",
+        "approved_by": "ada",
+        "author": "org-bot",
+        "base": "main",
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "closed_at": "2026-11-20T09:00:00Z",
+        "conflict": true,
+        "created": "2026-11-18T10:00:00Z",
+        "dismissed": true,
+        "draft": true,
+        "epics": [
+          "shop"
+        ],
+        "expedite": true,
+        "features": [
+          "search"
+        ],
+        "head_repo": "Org/tool",
+        "links": [
+          "Org/kit#4"
+        ],
+        "merged": true,
+        "needs": [
+          "Org/kit#4"
+        ],
+        "number": 12,
+        "repo": "Org/tool",
+        "review": "approved",
+        "size": {
+          "additions": 40,
+          "deletions": 12,
+          "files": 3
+        },
+        "title": "feat: search by tag",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "releases": {
+      "source": "/home/ada/src/tool",
+      "tags": [
+        {
+          "date": "2026-11-18",
+          "name": "test"
+        }
+      ]
+    },
+    "taken": "2026-11-20T09:00:00Z",
+    "unreleased": {
+      "commits": [
+        {
+          "at": "2026-11-20T09:00:00Z",
+          "author": "ada",
+          "message": "feat: search by tag",
+          "sha": "1a2b3c4",
+          "url": "https://github.com/Org/tool/commit/1a2b3c4"
+        }
+      ],
+      "tag": "v1.5.0",
+      "total": 2,
+      "url": "https://github.com/Org/tool/compare/v1.5.0...main"
+    },
+    "waiting": [
+      {
+        "board": "/home/ada/src/tool/.kanban",
+        "column": "Review",
+        "id": "KBN-20261117-0001",
+        "product": "tool",
+        "source": "kanban show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+        "tags": [
+          "feature",
+          "epic:shop",
+          "feature:search"
+        ],
+        "title": "Search by tag",
+        "turn": "ada"
+      }
+    ]
+  },
+  "productRelease": {
+    "from": "GitHub",
+    "source": "https://github.com/Org/tool/releases/tag/v1.5.0",
+    "tag": "v1.5.0"
+  },
+  "pullRequest": {
+    "approved_at": "2026-11-19T15:00:00Z",
+    "approved_by": "ada",
+    "author": "org-bot",
+    "base": "main",
+    "branch": "feat/search-tags/search",
+    "checks": [
+      {
+        "name": "test",
+        "state": "passing",
+        "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+      }
+    ],
+    "ci": "passing",
+    "closed_at": "2026-11-20T09:00:00Z",
+    "conflict": true,
+    "created": "2026-11-18T10:00:00Z",
+    "dismissed": true,
+    "draft": true,
+    "epics": [
+      "shop"
+    ],
+    "expedite": true,
+    "features": [
+      "search"
+    ],
+    "head_repo": "Org/tool",
+    "links": [
+      "Org/kit#4"
+    ],
+    "merged": true,
+    "needs": [
+      "Org/kit#4"
+    ],
+    "number": 12,
+    "repo": "Org/tool",
+    "review": "approved",
+    "size": {
+      "additions": 40,
+      "deletions": 12,
+      "files": 3
+    },
+    "title": "feat: search by tag",
+    "url": "https://github.com/Org/tool/pull/12"
+  },
+  "recordAnswers": {
+    "total": {
+      "asked": 2,
+      "otherOption": 2,
+      "ownAnswer": 2,
+      "recommended": 2,
+      "week": "2026-11-16"
+    },
+    "weeks": [
+      {
+        "asked": 2,
+        "otherOption": 2,
+        "ownAnswer": 2,
+        "recommended": 2,
+        "week": "2026-11-16"
+      }
+    ]
+  },
+  "recordBusiest": {
+    "day": "Tuesday",
+    "dayMinutes": 2,
+    "hour": 2,
+    "hourMinutes": 2
+  },
+  "recordChange": {
+    "by": "owner",
+    "topic": "the search page"
+  },
+  "recordChanges": {
+    "by": [
+      {
+        "label": "owner",
+        "n": 2
+      }
+    ],
+    "sessions": [
+      {
+        "date": "2026-11-18",
+        "items": [
+          {
+            "by": "owner",
+            "topic": "the search page"
+          }
+        ],
+        "session": "s-0001"
+      }
+    ]
+  },
+  "recordDrift": {
+    "by": "claude",
+    "from": "the search page",
+    "to": "the cart"
+  },
+  "recordDrifts": {
+    "by": [
+      {
+        "label": "owner",
+        "n": 2
+      }
+    ],
+    "sessions": [
+      {
+        "date": "2026-11-18",
+        "items": [
+          {
+            "by": "claude",
+            "from": "the search page",
+            "to": "the cart"
+          }
+        ],
+        "session": "s-0001"
+      }
+    ]
+  },
+  "recordFriction": {
+    "total": {
+      "interrupts": 2,
+      "perHundredPrompts": 1.5,
+      "prompts": 2,
+      "refusals": 2,
+      "sessions": 2,
+      "week": "2026-11-16"
+    },
+    "weeks": [
+      {
+        "interrupts": 2,
+        "perHundredPrompts": 1.5,
+        "prompts": 2,
+        "refusals": 2,
+        "sessions": 2,
+        "week": "2026-11-16"
+      }
+    ]
+  },
+  "recordFrictionWeek": {
+    "interrupts": 2,
+    "perHundredPrompts": 1.5,
+    "prompts": 2,
+    "refusals": 2,
+    "sessions": 2,
+    "week": "2026-11-16"
+  },
+  "recordHeld": {
+    "no": 2,
+    "rows": [
+      {
+        "date": "2026-11-18",
+        "held": "no",
+        "product": "tool",
+        "response": "changed",
+        "session": "s-0001",
+        "topic": "the search page"
+      }
+    ],
+    "unclear": 2,
+    "yes": 2
+  },
+  "recordHeldRow": {
+    "date": "2026-11-18",
+    "held": "no",
+    "product": "tool",
+    "response": "changed",
+    "session": "s-0001",
+    "topic": "the search page"
+  },
+  "recordItem": {
+    "label": "owner",
+    "n": 2
+  },
+  "recordMistakeWeek": {
+    "mistakes": 2,
+    "perHundredPrompts": 1.5,
+    "prompts": 2,
+    "week": "2026-11-16"
+  },
+  "recordMistakes": {
+    "apologies": 2,
+    "caughtBy": [
+      {
+        "label": "owner",
+        "n": 2
+      }
+    ],
+    "kinds": [
+      {
+        "label": "owner",
+        "n": 2
+      }
+    ],
+    "perHundredPrompts": 1.5,
+    "prompts": 2,
+    "rated": 2,
+    "total": 2,
+    "weeks": [
+      {
+        "mistakes": 2,
+        "perHundredPrompts": 1.5,
+        "prompts": 2,
+        "week": "2026-11-16"
+      }
+    ]
+  },
+  "recordPRCounts": {
+    "closed": 2,
+    "merged": 2,
+    "open": 2,
+    "total": 2,
+    "unclear": 2
+  },
+  "recordProductResponses": {
+    "accepted": 2,
+    "changed": 2,
+    "other": 2,
+    "product": "tool",
+    "redirected": 2,
+    "rejected": 2,
+    "total": 2
+  },
+  "recordProductShare": {
+    "id": "tool",
+    "share": 2
+  },
+  "recordProductTime": {
+    "minutes": 2,
+    "product": "tool",
+    "weeks": [
+      120,
+      95
+    ]
+  },
+  "recordQuery": {
+    "from": "2026-11-01",
+    "product": "tool",
+    "to": "2026-11-30"
+  },
+  "recordQuestionCounts": {
+    "asked": 2,
+    "otherOption": 2,
+    "ownAnswer": 2,
+    "recommended": 2,
+    "week": "2026-11-16"
+  },
+  "recordReason": {
+    "changed": 2,
+    "reason": "too wide",
+    "redirected": 2,
+    "rejected": 2,
+    "total": 2
+  },
+  "recordReport": {
+    "activeMinutes": 2,
+    "decisions": {
+      "accepted": 2,
+      "changed": 2,
+      "other": 2,
+      "product": "tool",
+      "redirected": 2,
+      "rejected": 2,
+      "total": 2
+    },
+    "drift": {
+      "by": [
+        {
+          "label": "owner",
+          "n": 2
+        }
+      ],
+      "sessions": [
+        {
+          "date": "2026-11-18",
+          "items": [
+            {
+              "by": "claude",
+              "from": "the search page",
+              "to": "the cart"
+            }
+          ],
+          "session": "s-0001"
+        }
+      ]
+    },
+    "first": "2026-11-02",
+    "folder": "/home/ada/src/records",
+    "friction": {
+      "total": {
+        "interrupts": 2,
+        "perHundredPrompts": 1.5,
+        "prompts": 2,
+        "refusals": 2,
+        "sessions": 2,
+        "week": "2026-11-16"
+      },
+      "weeks": [
+        {
+          "interrupts": 2,
+          "perHundredPrompts": 1.5,
+          "prompts": 2,
+          "refusals": 2,
+          "sessions": 2,
+          "week": "2026-11-16"
+        }
+      ]
+    },
+    "held": {
+      "no": 2,
+      "rows": [
+        {
+          "date": "2026-11-18",
+          "held": "no",
+          "product": "tool",
+          "response": "changed",
+          "session": "s-0001",
+          "topic": "the search page"
+        }
+      ],
+      "unclear": 2,
+      "yes": 2
+    },
+    "last": "2026-11-19",
+    "mindChanges": {
+      "by": [
+        {
+          "label": "owner",
+          "n": 2
+        }
+      ],
+      "sessions": [
+        {
+          "date": "2026-11-18",
+          "items": [
+            {
+              "by": "owner",
+              "topic": "the search page"
+            }
+          ],
+          "session": "s-0001"
+        }
+      ]
+    },
+    "mistakes": {
+      "apologies": 2,
+      "caughtBy": [
+        {
+          "label": "owner",
+          "n": 2
+        }
+      ],
+      "kinds": [
+        {
+          "label": "owner",
+          "n": 2
+        }
+      ],
+      "perHundredPrompts": 1.5,
+      "prompts": 2,
+      "rated": 2,
+      "total": 2,
+      "weeks": [
+        {
+          "mistakes": 2,
+          "perHundredPrompts": 1.5,
+          "prompts": 2,
+          "week": "2026-11-16"
+        }
+      ]
+    },
+    "notes": [],
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "prs": {
+      "closed": 2,
+      "merged": 2,
+      "open": 2,
+      "total": 2,
+      "unclear": 2
+    },
+    "query": {
+      "from": "2026-11-01",
+      "product": "tool",
+      "to": "2026-11-30"
+    },
+    "questions": {
+      "total": {
+        "asked": 2,
+        "otherOption": 2,
+        "ownAnswer": 2,
+        "recommended": 2,
+        "week": "2026-11-16"
+      },
+      "weeks": [
+        {
+          "asked": 2,
+          "otherOption": 2,
+          "ownAnswer": 2,
+          "recommended": 2,
+          "week": "2026-11-16"
+        }
+      ]
+    },
+    "reasons": [
+      {
+        "changed": 2,
+        "reason": "too wide",
+        "redirected": 2,
+        "rejected": 2,
+        "total": 2
+      }
+    ],
+    "responses": [
+      {
+        "accepted": 2,
+        "changed": 2,
+        "other": 2,
+        "product": "tool",
+        "redirected": 2,
+        "rejected": 2,
+        "total": 2
+      }
+    ],
+    "rhythm": {
+      "busiest": {
+        "day": "Tuesday",
+        "dayMinutes": 2,
+        "hour": 2,
+        "hourMinutes": 2
+      },
+      "byDay": [
+        60,
+        120,
+        0,
+        45,
+        30,
+        0,
+        0
+      ],
+      "byHour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        60,
+        90,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "minutes": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "scope": "the share of each session that went to tool",
+    "sessions": 2,
+    "shipped": [
+      {
+        "date": "2026-11-18",
+        "id": "s-0001",
+        "minutes": 2,
+        "products": [
+          {
+            "id": "tool",
+            "share": 2
+          }
+        ],
+        "prs": [
+          {
+            "number": 2,
+            "repo": "Org/tool",
+            "state": "merged",
+            "url": "https://github.com/Org/tool/pull/12"
+          }
+        ],
+        "start": "2026-11-20T09:00:00Z"
+      }
+    ],
+    "time": [
+      {
+        "minutes": 2,
+        "product": "tool",
+        "weeks": [
+          120,
+          95
+        ]
+      }
+    ],
+    "weeks": [
+      "2026-11-09",
+      "2026-11-16"
+    ],
+    "zone": "Europe/Berlin"
+  },
+  "recordRhythm": {
+    "busiest": {
+      "day": "Tuesday",
+      "dayMinutes": 2,
+      "hour": 2,
+      "hourMinutes": 2
+    },
+    "byDay": [
+      60,
+      120,
+      0,
+      45,
+      30,
+      0,
+      0
+    ],
+    "byHour": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60,
+      90,
+      45,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "minutes": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "recordSession": {
+    "date": "2026-11-18",
+    "id": "s-0001",
+    "minutes": 2,
+    "products": [
+      {
+        "id": "tool",
+        "share": 2
+      }
+    ],
+    "prs": [
+      {
+        "number": 2,
+        "repo": "Org/tool",
+        "state": "merged",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "start": "2026-11-20T09:00:00Z"
+  },
+  "recordSessionChanges": {
+    "date": "2026-11-18",
+    "items": [
+      {
+        "by": "owner",
+        "topic": "the search page"
+      }
+    ],
+    "session": "s-0001"
+  },
+  "recordSessionDrift": {
+    "date": "2026-11-18",
+    "items": [
+      {
+        "by": "claude",
+        "from": "the search page",
+        "to": "the cart"
+      }
+    ],
+    "session": "s-0001"
+  },
+  "recordSessionPR": {
+    "number": 2,
+    "repo": "Org/tool",
+    "state": "merged",
+    "url": "https://github.com/Org/tool/pull/12"
+  },
+  "run": {
+    "conclusion": "success",
+    "url": "https://github.com/Org/tool/actions/runs/102",
+    "workflow": "ci"
+  },
+  "setting": {
+    "help": "the GitHub org the products are in",
+    "key": "org",
+    "list": true,
+    "restart": true,
+    "source": "file",
+    "value": "Org"
+  },
+  "snapshot": {
+    "focus": {
+      "board": "/home/ada/src/tool/.kanban",
+      "card": "KBN-20261101-0009",
+      "key": "shop",
+      "product": "tool",
+      "title": "The shop"
+    },
+    "gaps": [],
+    "github": {
+      "account": "ada",
+      "checked_at": "2026-11-20T08:00:00Z",
+      "connected": true,
+      "expires_at": "2026-11-20T09:00:00Z",
+      "from": "the search page",
+      "managed": "",
+      "read_only": true
+    },
+    "org": "Org",
+    "owner": "ada",
+    "products": [
+      {
+        "board": {
+          "branches": [
+            "epic/shop"
+          ],
+          "columns": [
+            {
+              "count": 4,
+              "id": "backlog",
+              "label": "Backlog"
+            },
+            {
+              "count": 1,
+              "id": "review",
+              "label": "Review"
+            },
+            {
+              "count": 9,
+              "id": "done",
+              "label": "Done"
+            }
+          ],
+          "open": 4,
+          "path": "/home/ada/src/tool/.kanban",
+          "source": "kanban board --board /home/ada/src/tool/.kanban",
+          "waiting": 1
+        },
+        "checkout": {
+          "others": 2,
+          "path": "/home/ada/src/tool",
+          "source": "git -C /home/ada/src/tool status",
+          "status": {
+            "ahead": 0,
+            "behind": 2,
+            "branch": "main",
+            "dirty": 1,
+            "upstream": "origin/main"
+          }
+        },
+        "ci": {
+          "conclusion": "success",
+          "url": "https://github.com/Org/tool/actions/runs/102",
+          "workflow": "ci"
+        },
+        "designs": {
+          "list": [
+            {
+              "blocks": 12,
+              "id": "tool",
+              "open": 3,
+              "releases": [
+                "MVP 1",
+                "MVP 2"
+              ],
+              "source": "e-designer get design (in /home/ada/src/tool)",
+              "title": "Tool"
+            }
+          ],
+          "source": "e-designer get design (in /home/ada/src/tool)"
+        },
+        "id": "tool",
+        "installed": "v1.4.0",
+        "kind": "github-release",
+        "latest": "v1.5.0",
+        "release": {
+          "from": "GitHub",
+          "source": "https://github.com/Org/tool/releases/tag/v1.5.0",
+          "tag": "v1.5.0"
+        },
+        "repo": "Org/tool",
+        "repo_url": "https://github.com/Org/tool",
+        "runs": [
+          {
+            "conclusion": "success",
+            "url": "https://github.com/Org/tool/actions/runs/102",
+            "workflow": "ci"
+          }
+        ],
+        "status": "installed"
+      },
+      {
+        "board": {
+          "branches": [
+            "epic/shop"
+          ],
+          "columns": [
+            {
+              "count": 4,
+              "id": "backlog",
+              "label": "Backlog"
+            }
+          ],
+          "gap": "no repo",
+          "open": 0,
+          "path": "cmd/tool/main.go",
+          "source": "kanban show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
+          "waiting": 0
+        },
+        "checkout": {
+          "gap": "no repo",
+          "others": 2,
+          "path": "cmd/tool/main.go",
+          "source": "kanban show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
+          "status": {
+            "ahead": 0,
+            "behind": 2,
+            "branch": "main",
+            "dirty": 1,
+            "upstream": "origin/main"
+          }
+        },
+        "ci": {
+          "conclusion": "success",
+          "gap": "no repo",
+          "url": "https://github.com/Org/tool/pull/12",
+          "workflow": "ci"
+        },
+        "designs": {
+          "gap": "no repo",
+          "list": [
+            {
+              "blocks": 12,
+              "id": "tool",
+              "open": 3,
+              "releases": [
+                "MVP 1",
+                "MVP 2"
+              ],
+              "source": "e-designer get design (in /home/ada/src/tool)",
+              "title": "Tool"
+            }
+          ],
+          "source": "kanban show KBN-20261118-0002 --board /home/ada/src/tool/.kanban"
+        },
+        "id": "kit",
+        "installed": "v1.4.0",
+        "kind": "planned",
+        "latest": "v1.5.0",
+        "release": {
+          "from": "the search page",
+          "gap": "no repo",
+          "source": "kanban show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
+          "tag": "v1.5.0"
+        },
+        "repo": "Org/tool",
+        "repo_url": "https://github.com/Org/tool",
+        "runs": [
+          {
+            "conclusion": "success",
+            "url": "https://github.com/Org/tool/actions/runs/102",
+            "workflow": "ci"
+          }
+        ],
+        "status": "online"
+      }
+    ],
+    "taken": "2026-11-20T09:00:00Z",
+    "waiting": {
+      "closed": [
+        {
+          "approved_at": "2026-11-19T15:00:00Z",
+          "approved_by": "ada",
+          "author": "org-bot",
+          "base": "main",
+          "branch": "feat/search-tags/search",
+          "checks": [
+            {
+              "name": "test",
+              "state": "passing",
+              "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+            }
+          ],
+          "ci": "passing",
+          "closed_at": "2026-11-20T09:00:00Z",
+          "conflict": true,
+          "created": "2026-11-18T10:00:00Z",
+          "dismissed": true,
+          "draft": true,
+          "epics": [
+            "shop"
+          ],
+          "expedite": true,
+          "features": [
+            "search"
+          ],
+          "head_repo": "Org/tool",
+          "links": [
+            "Org/kit#4"
+          ],
+          "merged": true,
+          "needs": [
+            "Org/kit#4"
+          ],
+          "number": 12,
+          "repo": "Org/tool",
+          "review": "approved",
+          "size": {
+            "additions": 40,
+            "deletions": 12,
+            "files": 3
+          },
+          "title": "feat: search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "closed_gap": "the closed pull requests were not read",
+      "in_review": [
+        {
+          "board": "/home/ada/src/tool/.kanban",
+          "column": "Review",
+          "id": "KBN-20261117-0001",
+          "product": "tool",
+          "source": "kanban show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+          "tags": [
+            "feature",
+            "epic:shop",
+            "feature:search"
+          ],
+          "title": "Search by tag",
+          "turn": "ada"
+        }
+      ],
+      "prs": [
+        {
+          "approved_at": "2026-11-19T15:00:00Z",
+          "approved_by": "ada",
+          "author": "org-bot",
+          "base": "main",
+          "branch": "feat/search-tags/search",
+          "checks": [
+            {
+              "name": "test",
+              "state": "passing",
+              "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+            }
+          ],
+          "ci": "passing",
+          "closed_at": "2026-11-20T09:00:00Z",
+          "conflict": true,
+          "created": "2026-11-18T10:00:00Z",
+          "dismissed": true,
+          "draft": true,
+          "epics": [
+            "shop"
+          ],
+          "expedite": true,
+          "features": [
+            "search"
+          ],
+          "head_repo": "Org/tool",
+          "links": [
+            "Org/kit#4"
+          ],
+          "merged": true,
+          "needs": [
+            "Org/kit#4"
+          ],
+          "number": 12,
+          "repo": "Org/tool",
+          "review": "approved",
+          "size": {
+            "additions": 40,
+            "deletions": 12,
+            "files": 3
+          },
+          "title": "feat: search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        },
+        {
+          "approved_at": "2026-11-20T09:00:00Z",
+          "approved_by": "ada",
+          "author": "ada",
+          "base": "main",
+          "branch": "fix/button/expedite",
+          "checks": [
+            {
+              "name": "test",
+              "state": "passing",
+              "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+            }
+          ],
+          "ci": "running",
+          "closed_at": "2026-11-20T09:00:00Z",
+          "conflict": true,
+          "created": "2026-11-19T08:00:00Z",
+          "dismissed": true,
+          "draft": true,
+          "epics": [
+            "shop"
+          ],
+          "expedite": true,
+          "features": [
+            "search"
+          ],
+          "head_repo": "Org/tool",
+          "links": [
+            "Org/kit#4"
+          ],
+          "merged": true,
+          "needs": [
+            "Org/kit#4"
+          ],
+          "number": 4,
+          "repo": "Org/kit",
+          "review": "no review",
+          "size": {
+            "additions": 40,
+            "deletions": 12,
+            "files": 3
+          },
+          "title": "fix: button height",
+          "url": "https://github.com/Org/kit/pull/4"
+        }
+      ],
+      "repo_gaps": {
+        "tool": "repo gaps"
+      },
+      "your_turn": []
+    }
+  },
+  "tree": {
+    "connected": true,
+    "gaps": [],
+    "levels": [
+      {
+        "board": "topics",
+        "facts": [
+          "progress"
+        ],
+        "id": "key",
+        "kind": "Epic",
+        "level": "epic",
+        "parent": "mvp",
+        "parent_only": true,
+        "tag": "epic",
+        "title": "Epic"
+      }
+    ],
+    "orphans": [
+      {
+        "level": "feature",
+        "nodes": [
+          {
+            "card": "KBN-20261118-0002",
+            "children": [],
+            "ci": "passing",
+            "column": "In Progress",
+            "done": true,
+            "draft": true,
+            "id": "shop",
+            "in_progress": true,
+            "kind": "Epic",
+            "leaf": true,
+            "level": "epic",
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "product": "tool",
+            "products": [
+              "tool",
+              "kit"
+            ],
+            "rollup": {
+              "cards": {
+                "all": 2,
+                "done": 2
+              },
+              "ci": {
+                "passing": 2
+              },
+              "prs": {
+                "merged": 2,
+                "open": 2,
+                "ready": 2
+              },
+              "waits": 2
+            },
+            "state": "open",
+            "title": "The shop",
+            "waits": true
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "item": "KBN-20261118-0002",
+        "level": "feature",
+        "parent": "epic",
+        "product": "tool",
+        "text": "its #feature: tag names no feature an epic card lists",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "product": "tool",
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "roots": [
+      {
+        "card": "KBN-20261118-0002",
+        "children": [],
+        "ci": "passing",
+        "column": "In Progress",
+        "done": true,
+        "draft": true,
+        "id": "shop",
+        "in_progress": true,
+        "kind": "Epic",
+        "leaf": true,
+        "level": "epic",
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "products": [
+          "tool",
+          "kit"
+        ],
+        "rollup": {
+          "cards": {
+            "all": 2,
+            "done": 2
+          },
+          "ci": {
+            "passing": 2
+          },
+          "prs": {
+            "merged": 2,
+            "open": 2,
+            "ready": 2
+          },
+          "waits": 2
+        },
+        "state": "open",
+        "title": "The shop",
+        "waits": true
+      }
+    ],
+    "taken": "2026-11-20T09:00:00Z"
+  },
+  "treeCount": {
+    "all": 2,
+    "done": 2
+  },
+  "treeNode": {
+    "card": "KBN-20261118-0002",
+    "children": [],
+    "ci": "passing",
+    "column": "In Progress",
+    "done": true,
+    "draft": true,
+    "id": "shop",
+    "in_progress": true,
+    "kind": "Epic",
+    "leaf": true,
+    "level": "epic",
+    "page": "/product/tool/card/KBN-20261118-0002",
+    "product": "tool",
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "rollup": {
+      "cards": {
+        "all": 2,
+        "done": 2
+      },
+      "ci": {
+        "passing": 2
+      },
+      "prs": {
+        "merged": 2,
+        "open": 2,
+        "ready": 2
+      },
+      "waits": 2
+    },
+    "state": "open",
+    "title": "The shop",
+    "waits": true
+  },
+  "treeOrphans": {
+    "level": "feature",
+    "nodes": [
+      {
+        "card": "KBN-20261118-0002",
+        "children": [],
+        "ci": "passing",
+        "column": "In Progress",
+        "done": true,
+        "draft": true,
+        "id": "shop",
+        "in_progress": true,
+        "kind": "Epic",
+        "leaf": true,
+        "level": "epic",
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "products": [
+          "tool",
+          "kit"
+        ],
+        "rollup": {
+          "cards": {
+            "all": 2,
+            "done": 2
+          },
+          "ci": {
+            "passing": 2
+          },
+          "prs": {
+            "merged": 2,
+            "open": 2,
+            "ready": 2
+          },
+          "waits": 2
+        },
+        "state": "open",
+        "title": "The shop",
+        "waits": true
+      }
+    ]
+  },
+  "treePRs": {
+    "merged": 2,
+    "open": 2,
+    "ready": 2
+  },
+  "treeProblem": {
+    "item": "KBN-20261118-0002",
+    "level": "feature",
+    "parent": "epic",
+    "product": "tool",
+    "text": "its #feature: tag names no feature an epic card lists",
+    "url": "https://github.com/Org/tool/pull/12"
+  },
+  "treeRollup": {
+    "cards": {
+      "all": 2,
+      "done": 2
+    },
+    "ci": {
+      "passing": 2
+    },
+    "prs": {
+      "merged": 2,
+      "open": 2,
+      "ready": 2
+    },
+    "waits": 2
+  },
+  "unreleased": {
+    "commits": [
+      {
+        "at": "2026-11-20T09:00:00Z",
+        "author": "ada",
+        "message": "feat: search by tag",
+        "sha": "1a2b3c4",
+        "url": "https://github.com/Org/tool/commit/1a2b3c4"
+      }
+    ],
+    "tag": "v1.5.0",
+    "total": 2,
+    "url": "https://github.com/Org/tool/compare/v1.5.0...main"
+  },
+  "usageAsk": {
+    "file": ".github/workflows/ci.yml",
+    "group": "building",
+    "job": "test",
+    "labels": [
+      "self-hosted",
+      "linux"
+    ],
+    "matches": [
+      "GitHub"
+    ],
+    "name": "test",
+    "workflow": "ci"
+  },
+  "usageCount": {
+    "jobs": 2,
+    "minutes": 2
+  },
+  "usageDay": {
+    "billed": 2,
+    "day": "2026-11-18",
+    "github": 2,
+    "ours": 2
+  },
+  "usageGap": {
+    "needs": "needs",
+    "repo": "Org/kit",
+    "why": "its runs could not be listed: GitHub answered 403"
+  },
+  "usageHealth": {
+    "jobs": "2026-11-20T09:00:00Z",
+    "no_runner": 2,
+    "offline": [
+      "build-2"
+    ],
+    "online": 2,
+    "stuck": 2,
+    "title": "every runner is online",
+    "token": true,
+    "tone": "good",
+    "total": 2
+  },
+  "usageJob": {
+    "at": "2026-11-20T09:00:00Z",
+    "billed": 2,
+    "cost": 1.5,
+    "event": "push",
+    "group": "building",
+    "minutes": 2,
+    "name": "test",
+    "os": "Linux",
+    "repo": "Org/tool",
+    "result": "success",
+    "title": "feat: search by tag",
+    "url": "https://github.com/Org/tool/actions/runs/101/job/201",
+    "where": "build-1",
+    "workflow": "ci"
+  },
+  "usageLast": {
+    "at": "2026-11-20T09:00:00Z",
+    "job": "test",
+    "repo": "Org/tool",
+    "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+  },
+  "usageLive": {
+    "read": true
+  },
+  "usageMachine": {
+    "billed": 2,
+    "cost": 1.5,
+    "group": "Default",
+    "jobs": 2,
+    "minutes": 2,
+    "os": "Linux",
+    "where": "build-1"
+  },
+  "usagePrices": {
+    "included": 2,
+    "linux": 1.5,
+    "macos": 1.5,
+    "windows": 1.5
+  },
+  "usageQueued": {
+    "labels": [
+      "self-hosted",
+      "linux"
+    ],
+    "matches": [
+      "GitHub"
+    ],
+    "name": "release",
+    "no_runner": true,
+    "repo": "Org/tool",
+    "since": "2026-11-20T09:00:00Z",
+    "url": "https://github.com/Org/tool/actions/runs/103/job/205",
+    "workflow": "ci"
+  },
+  "usageRelease": {
+    "from": "org",
+    "labels": [
+      "self-hosted",
+      "linux"
+    ],
+    "runs": "local",
+    "value": "local"
+  },
+  "usageRepo": {
+    "billed": 2,
+    "cost": 1.5,
+    "github": 2,
+    "jobs": 2,
+    "ours": 2,
+    "private": true,
+    "repo": "Org/tool"
+  },
+  "usageReport": {
+    "asked": 2,
+    "billing": "minutes over the included ones are billed",
+    "days": [
+      {
+        "billed": 2,
+        "day": "2026-11-18",
+        "github": 2,
+        "ours": 2
+      }
+    ],
+    "gaps": [
+      {
+        "needs": "needs",
+        "repo": "Org/kit",
+        "why": "its runs could not be listed: GitHub answered 403"
+      }
+    ],
+    "health": {
+      "jobs": "2026-11-20T09:00:00Z",
+      "no_runner": 2,
+      "offline": [
+        "build-2"
+      ],
+      "online": 2,
+      "stuck": 2,
+      "title": "every runner is online",
+      "token": true,
+      "tone": "good",
+      "total": 2
+    },
+    "live": {
+      "read": true
+    },
+    "machines": [
+      {
+        "billed": 2,
+        "cost": 1.5,
+        "group": "Default",
+        "jobs": 2,
+        "minutes": 2,
+        "os": "Linux",
+        "where": "build-1"
+      }
+    ],
+    "month": "November 2026",
+    "prices": {
+      "included": 2,
+      "linux": 1.5,
+      "macos": 1.5,
+      "windows": 1.5
+    },
+    "queued": [
+      {
+        "labels": [
+          "self-hosted",
+          "linux"
+        ],
+        "matches": [
+          "GitHub"
+        ],
+        "name": "release",
+        "no_runner": true,
+        "repo": "Org/tool",
+        "since": "2026-11-20T09:00:00Z",
+        "url": "https://github.com/Org/tool/actions/runs/103/job/205",
+        "workflow": "ci"
+      }
+    ],
+    "recent": [
+      {
+        "at": "2026-11-20T09:00:00Z",
+        "billed": 2,
+        "cost": 1.5,
+        "event": "push",
+        "group": "building",
+        "minutes": 2,
+        "name": "test",
+        "os": "Linux",
+        "repo": "Org/tool",
+        "result": "success",
+        "title": "feat: search by tag",
+        "url": "https://github.com/Org/tool/actions/runs/101/job/201",
+        "where": "build-1",
+        "workflow": "ci"
+      }
+    ],
+    "repos": [
+      {
+        "billed": 2,
+        "cost": 1.5,
+        "github": 2,
+        "jobs": 2,
+        "ours": 2,
+        "private": true,
+        "repo": "Org/tool"
+      }
+    ],
+    "runners": [
+      {
+        "groups": [
+          "Default"
+        ],
+        "hosted": true,
+        "jobs": 2,
+        "labels": [
+          "self-hosted",
+          "linux"
+        ],
+        "last": {
+          "at": "2026-11-20T09:00:00Z",
+          "job": "test",
+          "repo": "Org/tool",
+          "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+        },
+        "live": true,
+        "name": "build-1",
+        "oldest": "2026-11-20T09:00:00Z",
+        "os": "Linux",
+        "status": "online",
+        "waiting": 2
+      }
+    ],
+    "runs": 2,
+    "since": "2026-11-20T09:00:00Z",
+    "taken": "2026-11-20T09:00:00Z",
+    "total": {
+      "billed": 2,
+      "cost": 1.5,
+      "github": {
+        "jobs": 2,
+        "minutes": 2
+      },
+      "included": 2,
+      "jobs": 2,
+      "minutes": 2,
+      "ours": {
+        "jobs": 2,
+        "minutes": 2
+      },
+      "over": 2,
+      "percent": 2,
+      "tone": "good"
+    },
+    "uses": [
+      {
+        "asks": [
+          {
+            "file": ".github/workflows/ci.yml",
+            "group": "building",
+            "job": "test",
+            "labels": [
+              "self-hosted",
+              "linux"
+            ],
+            "matches": [
+              "GitHub"
+            ],
+            "name": "test",
+            "workflow": "ci"
+          }
+        ],
+        "default_branch": "main",
+        "gaps": [],
+        "private": true,
+        "release": {
+          "from": "org",
+          "labels": [
+            "self-hosted",
+            "linux"
+          ],
+          "runs": "local",
+          "value": "local"
+        },
+        "repo": "Org/tool"
+      }
+    ],
+    "workflows": [
+      {
+        "billed": 2,
+        "cost": 1.5,
+        "minutes": 2,
+        "repo": "Org/tool",
+        "runs": 2,
+        "workflow": "ci"
+      }
+    ]
+  },
+  "usageRunner": {
+    "groups": [
+      "Default"
+    ],
+    "hosted": true,
+    "jobs": 2,
+    "labels": [
+      "self-hosted",
+      "linux"
+    ],
+    "last": {
+      "at": "2026-11-20T09:00:00Z",
+      "job": "test",
+      "repo": "Org/tool",
+      "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+    },
+    "live": true,
+    "name": "build-1",
+    "oldest": "2026-11-20T09:00:00Z",
+    "os": "Linux",
+    "status": "online",
+    "waiting": 2
+  },
+  "usageTotal": {
+    "billed": 2,
+    "cost": 1.5,
+    "github": {
+      "jobs": 2,
+      "minutes": 2
+    },
+    "included": 2,
+    "jobs": 2,
+    "minutes": 2,
+    "ours": {
+      "jobs": 2,
+      "minutes": 2
+    },
+    "over": 2,
+    "percent": 2,
+    "tone": "good"
+  },
+  "usageUse": {
+    "asks": [
+      {
+        "file": ".github/workflows/ci.yml",
+        "group": "building",
+        "job": "test",
+        "labels": [
+          "self-hosted",
+          "linux"
+        ],
+        "matches": [
+          "GitHub"
+        ],
+        "name": "test",
+        "workflow": "ci"
+      }
+    ],
+    "default_branch": "main",
+    "gaps": [],
+    "private": true,
+    "release": {
+      "from": "org",
+      "labels": [
+        "self-hosted",
+        "linux"
+      ],
+      "runs": "local",
+      "value": "local"
+    },
+    "repo": "Org/tool"
+  },
+  "usageWorkflow": {
+    "billed": 2,
+    "cost": 1.5,
+    "minutes": 2,
+    "repo": "Org/tool",
+    "runs": 2,
+    "workflow": "ci"
+  },
+  "waiting": {
+    "closed": [
+      {
+        "approved_at": "2026-11-19T15:00:00Z",
+        "approved_by": "ada",
+        "author": "org-bot",
+        "base": "main",
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "closed_at": "2026-11-20T09:00:00Z",
+        "conflict": true,
+        "created": "2026-11-18T10:00:00Z",
+        "dismissed": true,
+        "draft": true,
+        "epics": [
+          "shop"
+        ],
+        "expedite": true,
+        "features": [
+          "search"
+        ],
+        "head_repo": "Org/tool",
+        "links": [
+          "Org/kit#4"
+        ],
+        "merged": true,
+        "needs": [
+          "Org/kit#4"
+        ],
+        "number": 12,
+        "repo": "Org/tool",
+        "review": "approved",
+        "size": {
+          "additions": 40,
+          "deletions": 12,
+          "files": 3
+        },
+        "title": "feat: search by tag",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "closed_gap": "the closed pull requests were not read",
+    "in_review": [
+      {
+        "board": "/home/ada/src/tool/.kanban",
+        "column": "Review",
+        "id": "KBN-20261117-0001",
+        "product": "tool",
+        "source": "kanban show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+        "tags": [
+          "feature",
+          "epic:shop",
+          "feature:search"
+        ],
+        "title": "Search by tag",
+        "turn": "ada"
+      }
+    ],
+    "prs": [
+      {
+        "approved_at": "2026-11-19T15:00:00Z",
+        "approved_by": "ada",
+        "author": "org-bot",
+        "base": "main",
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "closed_at": "2026-11-20T09:00:00Z",
+        "conflict": true,
+        "created": "2026-11-18T10:00:00Z",
+        "dismissed": true,
+        "draft": true,
+        "epics": [
+          "shop"
+        ],
+        "expedite": true,
+        "features": [
+          "search"
+        ],
+        "head_repo": "Org/tool",
+        "links": [
+          "Org/kit#4"
+        ],
+        "merged": true,
+        "needs": [
+          "Org/kit#4"
+        ],
+        "number": 12,
+        "repo": "Org/tool",
+        "review": "approved",
+        "size": {
+          "additions": 40,
+          "deletions": 12,
+          "files": 3
+        },
+        "title": "feat: search by tag",
+        "url": "https://github.com/Org/tool/pull/12"
+      },
+      {
+        "approved_at": "2026-11-20T09:00:00Z",
+        "approved_by": "ada",
+        "author": "ada",
+        "base": "main",
+        "branch": "fix/button/expedite",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "running",
+        "closed_at": "2026-11-20T09:00:00Z",
+        "conflict": true,
+        "created": "2026-11-19T08:00:00Z",
+        "dismissed": true,
+        "draft": true,
+        "epics": [
+          "shop"
+        ],
+        "expedite": true,
+        "features": [
+          "search"
+        ],
+        "head_repo": "Org/tool",
+        "links": [
+          "Org/kit#4"
+        ],
+        "merged": true,
+        "needs": [
+          "Org/kit#4"
+        ],
+        "number": 4,
+        "repo": "Org/kit",
+        "review": "no review",
+        "size": {
+          "additions": 40,
+          "deletions": 12,
+          "files": 3
+        },
+        "title": "fix: button height",
+        "url": "https://github.com/Org/kit/pull/4"
+      }
+    ],
+    "repo_gaps": {
+      "tool": "repo gaps"
+    },
+    "your_turn": []
+  },
+  "waitingCard": {
+    "board": "/home/ada/src/tool/.kanban",
+    "column": "Review",
+    "id": "KBN-20261117-0001",
+    "product": "tool",
+    "source": "kanban show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+    "tags": [
+      "feature",
+      "epic:shop",
+      "feature:search"
+    ],
+    "title": "Search by tag",
+    "turn": "ada"
+  },
+  "workCard": {
+    "agent": "claude-opus-5-5",
+    "board": "/home/ada/src/tool/.kanban",
+    "branch": "feat/search-tags/search",
+    "column": "In Progress",
+    "created": "2026-11-18T09:00:00Z",
+    "created_by": "Ada <ada@example.org>",
+    "depends_on": [
+      "KBN-20261117-0001"
+    ],
+    "done": true,
+    "done_at": "2026-11-20T09:00:00Z",
+    "done_column": "done",
+    "features": [
+      {
+        "id": "search",
+        "what": "Search the shop by tag"
+      }
+    ],
+    "id": "KBN-20261118-0002",
+    "in_progress": true,
+    "key": "shop",
+    "kind": "Card",
+    "order": 1.5,
+    "page": "/product/tool/card/KBN-20261118-0002",
+    "product": "tool",
+    "summary": "Find a product by its tag",
+    "tags": [
+      "feature"
+    ],
+    "title": "Tidy the help",
+    "turn": "agent",
+    "yours": true
+  },
+  "workList": {
+    "connected": true,
+    "facets": [
+      {
+        "key": "kind",
+        "label": "Kind",
+        "on": 2,
+        "options": [
+          {
+            "label": "Pull request",
+            "n": 1,
+            "on": true,
+            "value": "pr"
+          },
+          {
+            "label": "Card",
+            "n": 1,
+            "on": true,
+            "value": "card"
+          }
+        ]
+      },
+      {
+        "key": "epic",
+        "label": "Epic",
+        "on": 1,
+        "options": [
+          {
+            "label": "shop",
+            "n": 1,
+            "on": true,
+            "value": "shop"
+          },
+          {
+            "label": "none",
+            "n": 1,
+            "on": true,
+            "value": "none"
+          }
+        ]
+      }
+    ],
+    "gaps": [],
+    "mvps": [
+      {
+        "id": "first",
+        "title": "The first shop"
+      }
+    ],
+    "org": "Org",
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "query": {
+      "epics": [
+        "shop",
+        "none"
+      ],
+      "features": [
+        "search"
+      ],
+      "from": "2026-11-01",
+      "kinds": [
+        "pr",
+        "card"
+      ],
+      "mvps": [
+        "first"
+      ],
+      "products": [
+        "tool",
+        "kit"
+      ],
+      "q": "search",
+      "sort": "-at",
+      "states": [
+        "open"
+      ],
+      "to": "2026-11-20",
+      "turns": [
+        "owner"
+      ],
+      "when": "custom"
+    },
+    "rows": [
+      {
+        "at": "2026-11-19T15:00:00Z",
+        "at_what": "approved",
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "epics": [
+          "shop"
+        ],
+        "expedite": true,
+        "features": [
+          "search"
+        ],
+        "kind": "pr",
+        "mvps": [
+          "first"
+        ],
+        "name": "feat: search by tag",
+        "product": "tool",
+        "ref": "Org/tool#12",
+        "repo": "Org/tool",
+        "state": "approved, not merged",
+        "sub": "its sub-steps",
+        "turn": "agent",
+        "url": "https://github.com/Org/tool/pull/12",
+        "when": "18h ago",
+        "when_title": "approved Thu 19 Nov 2026 15:00",
+        "whose": "merge",
+        "whose_note": "waits for the owner to merge"
+      },
+      {
+        "at": "2026-11-18T09:00:00Z",
+        "at_what": "created",
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "epics": [],
+        "expedite": true,
+        "features": [],
+        "kind": "card",
+        "mvps": [
+          "first"
+        ],
+        "name": "Tidy the help",
+        "product": "tool",
+        "ref": "tool/KBN-20261118-0002",
+        "repo": "Org/tool",
+        "state": "In Progress",
+        "sub": "its sub-steps",
+        "turn": "agent",
+        "url": "/product/tool/card/KBN-20261118-0002",
+        "when": "2d ago",
+        "when_title": "created Wed 18 Nov 2026 09:00",
+        "whose": "claude-opus-5-5",
+        "whose_note": "waits for the owner to merge"
+      }
+    ],
+    "shown": 2,
+    "taken": "2026-11-20T09:00:00Z",
+    "total": 2,
+    "untimed": 2
+  },
+  "workQuery": {
+    "epics": [
+      "shop",
+      "none"
+    ],
+    "features": [
+      "search"
+    ],
+    "from": "2026-11-01",
+    "kinds": [
+      "pr",
+      "card"
+    ],
+    "mvps": [
+      "first"
+    ],
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "q": "search",
+    "sort": "-at",
+    "states": [
+      "open"
+    ],
+    "to": "2026-11-20",
+    "turns": [
+      "owner"
+    ],
+    "when": "custom"
+  },
+  "workRow": {
+    "at": "2026-11-19T15:00:00Z",
+    "at_what": "approved",
+    "branch": "feat/search-tags/search",
+    "checks": [
+      {
+        "name": "test",
+        "state": "passing",
+        "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+      }
+    ],
+    "ci": "passing",
+    "epics": [
+      "shop"
+    ],
+    "expedite": true,
+    "features": [
+      "search"
+    ],
+    "kind": "pr",
+    "mvps": [
+      "first"
+    ],
+    "name": "feat: search by tag",
+    "product": "tool",
+    "ref": "Org/tool#12",
+    "repo": "Org/tool",
+    "state": "approved, not merged",
+    "sub": "its sub-steps",
+    "turn": "agent",
+    "url": "https://github.com/Org/tool/pull/12",
+    "when": "18h ago",
+    "when_title": "approved Thu 19 Nov 2026 15:00",
+    "whose": "merge",
+    "whose_note": "waits for the owner to merge"
+  }
+}

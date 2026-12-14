@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/control-room/v2/activity.schema.json",
+  "title": "activity",
+  "description": "A window's merges and releases by epic, each counted once, and what could not be read: the Activity page, `activity list -o json` and GET /api/activity.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/control-room/app/v2: the form of control-room's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/control-room/app/v2"
+        },
+        "kind": {
+          "description": "Always Activity, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Activity"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always control-room, its product ID, since only control-room gives this answer.",
+              "const": "control-room"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The merges and releases in the window, by epic.",
+          "$ref": "defs.schema.json#/$defs/activityReport"
+        }
+      }
+    }
+  ]
+}

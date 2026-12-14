@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/control-room/v2/epic-design.schema.json",
+  "title": "epic design",
+  "description": "What is open in the designs of an epic's home product, as `epic show <key> --design -o json` and GET /api/epics/<key>/design give it; read on its own, as designs are slower to read than the boards.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/control-room/app/v2: the form of control-room's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/control-room/app/v2"
+        },
+        "kind": {
+          "description": "Always EpicDesign, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "EpicDesign"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always control-room, its product ID, since only control-room gives this answer.",
+              "const": "control-room"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The open findings of the home product's designs, counted, or why they could not be read.",
+          "$ref": "defs.schema.json#/$defs/epicDesign"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/control-room/v2/step-list.schema.json",
+  "title": "step list",
+  "description": "The kanban commands that focus or close an epic, each on one epic card, and with a close the label sync that goes with it, as `epic focus <key> -o json` and `epic close <key> -o json` give them: planned, or made with --yes.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/control-room/app/v2: the form of control-room's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/control-room/app/v2"
+        },
+        "kind": {
+          "description": "Always StepList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "StepList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always control-room, its product ID, since only control-room gives this answer.",
+              "const": "control-room"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The steps, whether they were made, and the label sync.",
+          "$ref": "defs.schema.json#/$defs/epicChange"
+        }
+      }
+    }
+  ]
+}

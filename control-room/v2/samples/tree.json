@@ -1,0 +1,129 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "Tree",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "connected": true,
+    "gaps": [],
+    "levels": [
+      {
+        "board": "topics",
+        "facts": [
+          "progress"
+        ],
+        "id": "key",
+        "kind": "Epic",
+        "level": "epic",
+        "parent": "mvp",
+        "parent_only": true,
+        "tag": "epic",
+        "title": "Epic"
+      }
+    ],
+    "orphans": [
+      {
+        "level": "feature",
+        "nodes": [
+          {
+            "card": "KBN-20261118-0002",
+            "children": [],
+            "ci": "passing",
+            "column": "In Progress",
+            "done": true,
+            "draft": true,
+            "id": "shop",
+            "in_progress": true,
+            "kind": "Epic",
+            "leaf": true,
+            "level": "epic",
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "product": "tool",
+            "products": [
+              "tool",
+              "kit"
+            ],
+            "rollup": {
+              "cards": {
+                "all": 2,
+                "done": 2
+              },
+              "ci": {
+                "passing": 2
+              },
+              "prs": {
+                "merged": 2,
+                "open": 2,
+                "ready": 2
+              },
+              "waits": 2
+            },
+            "state": "open",
+            "title": "The shop",
+            "waits": true
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "item": "KBN-20261118-0002",
+        "level": "feature",
+        "parent": "epic",
+        "product": "tool",
+        "text": "its #feature: tag names no feature an epic card lists",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "product": "tool",
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "roots": [
+      {
+        "card": "KBN-20261118-0002",
+        "children": [],
+        "ci": "passing",
+        "column": "In Progress",
+        "done": true,
+        "draft": true,
+        "id": "shop",
+        "in_progress": true,
+        "kind": "Epic",
+        "leaf": true,
+        "level": "epic",
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "products": [
+          "tool",
+          "kit"
+        ],
+        "rollup": {
+          "cards": {
+            "all": 2,
+            "done": 2
+          },
+          "ci": {
+            "passing": 2
+          },
+          "prs": {
+            "merged": 2,
+            "open": 2,
+            "ready": 2
+          },
+          "waits": 2
+        },
+        "state": "open",
+        "title": "The shop",
+        "waits": true
+      }
+    ],
+    "taken": "2026-11-20T09:00:00Z"
+  },
+  "errors": []
+}

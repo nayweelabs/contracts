@@ -1,0 +1,19 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "Error",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": null,
+  "errors": [
+    {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "kind": "Problem",
+      "type": "not_found",
+      "detail": "no epic shop: epic list names the epics"
+    }
+  ]
+}

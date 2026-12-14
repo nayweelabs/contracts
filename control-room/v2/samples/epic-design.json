@@ -1,0 +1,16 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "EpicDesign",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "designs": 2,
+    "open": 2,
+    "product": "tool"
+  },
+  "errors": []
+}

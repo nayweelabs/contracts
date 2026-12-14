@@ -1,0 +1,40 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "LabelSync",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "applied": true,
+    "changes": [
+      {
+        "after": "epic:shop",
+        "before": "epic:old",
+        "board": "/home/ada/src/tool/.kanban",
+        "card": "KBN-20261118-0002",
+        "colour": "blue",
+        "kanban": [
+          "card",
+          "move",
+          "KBN-20261101-0009",
+          "done",
+          "--yes"
+        ],
+        "kind": "label",
+        "label": "epic:shop",
+        "number": 2,
+        "repo": "Org/tool",
+        "result": "done",
+        "state": "open",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "gaps": [],
+    "org": "Org",
+    "writable": true
+  },
+  "errors": []
+}
