@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/control-room/v2/work-list.schema.json",
+  "title": "work list",
+  "description": "Every open pull request, branch ahead of its default branch with no pull request, and card not done, with its epic, feature and MVP, cut to a query: the Work page, `work list -o json` and GET /api/work.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/control-room/app/v2: the form of control-room's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/control-room/app/v2"
+        },
+        "kind": {
+          "description": "Always WorkList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "WorkList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always control-room, its product ID, since only control-room gives this answer.",
+              "const": "control-room"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The items the query keeps, its filters and what could not be read.",
+          "$ref": "defs.schema.json#/$defs/workList"
+        }
+      }
+    }
+  ]
+}

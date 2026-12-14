@@ -1,0 +1,332 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "EpicList",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "connected": true,
+    "epics": [
+      {
+        "card": {
+          "agent": "claude-opus-5-5",
+          "board": "/home/ada/src/tool/.kanban",
+          "branch": "feat/search-tags/search",
+          "column": "In Progress",
+          "created": "2026-11-18T09:00:00Z",
+          "created_by": "Ada <ada@example.org>",
+          "depends_on": [
+            "KBN-20261117-0001"
+          ],
+          "done": true,
+          "done_at": "2026-11-20T09:00:00Z",
+          "done_column": "done",
+          "features": [
+            {
+              "id": "search",
+              "what": "Search the shop by tag"
+            }
+          ],
+          "id": "KBN-20261118-0002",
+          "in_progress": true,
+          "key": "shop",
+          "kind": "Card",
+          "order": 1.5,
+          "page": "/product/tool/card/KBN-20261118-0002",
+          "product": "tool",
+          "summary": "Find a product by its tag",
+          "tags": [
+            "feature"
+          ],
+          "title": "Tidy the help",
+          "turn": "agent",
+          "yours": true
+        },
+        "cards": [
+          {
+            "agent": "claude-opus-5-5",
+            "board": "/home/ada/src/tool/.kanban",
+            "branch": "feat/search-tags/search",
+            "column": "In Progress",
+            "created": "2026-11-18T09:00:00Z",
+            "created_by": "Ada <ada@example.org>",
+            "depends_on": [
+              "KBN-20261117-0001"
+            ],
+            "done": true,
+            "done_at": "2026-11-20T09:00:00Z",
+            "done_column": "done",
+            "features": [],
+            "id": "KBN-20261118-0002",
+            "in_progress": true,
+            "key": "shop",
+            "kind": "Card",
+            "order": 1.5,
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "product": "tool",
+            "summary": "Find a product by its tag",
+            "tags": [
+              "feature"
+            ],
+            "title": "Tidy the help",
+            "turn": "agent",
+            "yours": true
+          }
+        ],
+        "closed": true,
+        "closed_at": "2026-11-20T09:00:00Z",
+        "done": 2,
+        "features": [
+          {
+            "cards": [],
+            "code": "building",
+            "colour": "blue",
+            "epic": "shop",
+            "group": "building",
+            "id": "search",
+            "merged": 2,
+            "order": 2,
+            "problems": [],
+            "prs": [],
+            "steps": [],
+            "steps_all": 2,
+            "steps_done": 2,
+            "what": "Search by tag"
+          }
+        ],
+        "focus": true,
+        "id": "shop",
+        "problems": [
+          {
+            "epic": "shop",
+            "feature": "search",
+            "page": "/epics#feature-search",
+            "product": "tool",
+            "text": "feature:search has two Feature cards",
+            "url": "/product/tool/card/KBN-20261117-0003"
+          }
+        ],
+        "rollup": {
+          "cards": {
+            "all": 2,
+            "done": 2
+          },
+          "ci": {
+            "passing": 2
+          },
+          "prs": {
+            "merged": 2,
+            "open": 2,
+            "ready": 2
+          },
+          "waits": 2
+        },
+        "waiting": 2,
+        "waits": {
+          "cards": [
+            {
+              "agent": "claude-opus-5-5",
+              "board": "/home/ada/src/tool/.kanban",
+              "branch": "feat/search-tags/search",
+              "column": "In Progress",
+              "created": "2026-11-18T09:00:00Z",
+              "created_by": "Ada <ada@example.org>",
+              "depends_on": [
+                "KBN-20261117-0001"
+              ],
+              "done": true,
+              "done_at": "2026-11-20T09:00:00Z",
+              "done_column": "done",
+              "features": [],
+              "id": "KBN-20261118-0002",
+              "in_progress": true,
+              "key": "shop",
+              "kind": "Card",
+              "order": 1.5,
+              "page": "/product/tool/card/KBN-20261118-0002",
+              "product": "tool",
+              "summary": "Find a product by its tag",
+              "tags": [
+                "feature"
+              ],
+              "title": "Tidy the help",
+              "turn": "agent",
+              "yours": true
+            }
+          ],
+          "prs": [
+            {
+              "branch": "feat/search-tags/search",
+              "checks": [],
+              "ci": "passing",
+              "created": "2026-11-20T09:00:00Z",
+              "draft": true,
+              "head_repo": "Org/tool",
+              "number": 2,
+              "release": "v1.5.0",
+              "released": true,
+              "releases": true,
+              "repo": "Org/tool",
+              "review": "approved",
+              "stacked": true,
+              "state": "open",
+              "title": "Search by tag",
+              "turn": "owner",
+              "url": "https://github.com/Org/tool/pull/12"
+            }
+          ]
+        }
+      }
+    ],
+    "focus": "shop",
+    "gaps": [],
+    "loose": [
+      {
+        "cards": [
+          {
+            "agent": "claude-opus-5-5",
+            "board": "/home/ada/src/tool/.kanban",
+            "branch": "feat/search-tags/search",
+            "column": "In Progress",
+            "created": "2026-11-18T09:00:00Z",
+            "created_by": "Ada <ada@example.org>",
+            "depends_on": [
+              "KBN-20261117-0001"
+            ],
+            "done": true,
+            "done_at": "2026-11-20T09:00:00Z",
+            "done_column": "done",
+            "features": [],
+            "id": "KBN-20261118-0002",
+            "in_progress": true,
+            "key": "shop",
+            "kind": "Card",
+            "order": 1.5,
+            "page": "/product/tool/card/KBN-20261118-0002",
+            "product": "tool",
+            "summary": "Find a product by its tag",
+            "tags": [
+              "feature"
+            ],
+            "title": "Tidy the help",
+            "turn": "agent",
+            "yours": true
+          }
+        ],
+        "code": "building",
+        "colour": "blue",
+        "epic": "shop",
+        "group": "building",
+        "id": "search",
+        "merged": 2,
+        "order": 2,
+        "problems": [
+          {
+            "epic": "shop",
+            "feature": "search",
+            "page": "/epics#feature-search",
+            "product": "tool",
+            "text": "feature:search has two Feature cards",
+            "url": "/product/tool/card/KBN-20261117-0003"
+          }
+        ],
+        "prs": [
+          {
+            "branch": "feat/search-tags/search",
+            "checks": [],
+            "ci": "passing",
+            "created": "2026-11-20T09:00:00Z",
+            "draft": true,
+            "head_repo": "Org/tool",
+            "number": 2,
+            "release": "v1.5.0",
+            "released": true,
+            "releases": true,
+            "repo": "Org/tool",
+            "review": "approved",
+            "stacked": true,
+            "state": "open",
+            "title": "Search by tag",
+            "turn": "owner",
+            "url": "https://github.com/Org/tool/pull/12"
+          }
+        ],
+        "steps": [
+          {
+            "card": {
+              "agent": "claude-opus-5-5",
+              "board": "/home/ada/src/tool/.kanban",
+              "branch": "feat/search-tags/search",
+              "column": "In Progress",
+              "created": "2026-11-18T09:00:00Z",
+              "created_by": "Ada <ada@example.org>",
+              "depends_on": [
+                "KBN-20261117-0001"
+              ],
+              "done": true,
+              "done_at": "2026-11-20T09:00:00Z",
+              "done_column": "done",
+              "features": [],
+              "id": "KBN-20261118-0002",
+              "in_progress": true,
+              "key": "shop",
+              "kind": "Card",
+              "order": 1.5,
+              "page": "/product/tool/card/KBN-20261118-0002",
+              "product": "tool",
+              "summary": "Find a product by its tag",
+              "tags": [
+                "feature"
+              ],
+              "title": "Tidy the help",
+              "turn": "agent",
+              "yours": true
+            },
+            "code": "building",
+            "colour": "blue",
+            "pr": {
+              "branch": "feat/search-tags/search",
+              "checks": [],
+              "ci": "passing",
+              "created": "2026-11-20T09:00:00Z",
+              "draft": true,
+              "head_repo": "Org/tool",
+              "number": 2,
+              "release": "v1.5.0",
+              "released": true,
+              "releases": true,
+              "repo": "Org/tool",
+              "review": "approved",
+              "stacked": true,
+              "state": "open",
+              "title": "Search by tag",
+              "turn": "owner",
+              "url": "https://github.com/Org/tool/pull/12"
+            },
+            "ready": true,
+            "steps": []
+          }
+        ],
+        "steps_all": 2,
+        "steps_done": 2,
+        "what": "Search by tag"
+      }
+    ],
+    "org": "Org",
+    "problems": [
+      {
+        "epic": "shop",
+        "feature": "search",
+        "page": "/epics#feature-search",
+        "product": "tool",
+        "text": "feature:search has two Feature cards",
+        "url": "/product/tool/card/KBN-20261117-0003"
+      }
+    ],
+    "taken": "2026-11-20T09:00:00Z"
+  },
+  "errors": []
+}

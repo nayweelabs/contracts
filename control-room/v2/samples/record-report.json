@@ -1,0 +1,459 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "RecordReport",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "activeMinutes": 2,
+    "decisions": {
+      "accepted": 2,
+      "changed": 2,
+      "other": 2,
+      "product": "tool",
+      "redirected": 2,
+      "rejected": 2,
+      "total": 2
+    },
+    "drift": {
+      "by": [
+        {
+          "label": "owner",
+          "n": 2
+        }
+      ],
+      "sessions": [
+        {
+          "date": "2026-11-18",
+          "items": [
+            {
+              "by": "claude",
+              "from": "the search page",
+              "to": "the cart"
+            }
+          ],
+          "session": "s-0001"
+        }
+      ]
+    },
+    "first": "2026-11-02",
+    "folder": "/home/ada/src/records",
+    "friction": {
+      "total": {
+        "interrupts": 2,
+        "perHundredPrompts": 1.5,
+        "prompts": 2,
+        "refusals": 2,
+        "sessions": 2,
+        "week": "2026-11-16"
+      },
+      "weeks": [
+        {
+          "interrupts": 2,
+          "perHundredPrompts": 1.5,
+          "prompts": 2,
+          "refusals": 2,
+          "sessions": 2,
+          "week": "2026-11-16"
+        }
+      ]
+    },
+    "held": {
+      "no": 2,
+      "rows": [
+        {
+          "date": "2026-11-18",
+          "held": "no",
+          "product": "tool",
+          "response": "changed",
+          "session": "s-0001",
+          "topic": "the search page"
+        }
+      ],
+      "unclear": 2,
+      "yes": 2
+    },
+    "last": "2026-11-19",
+    "mindChanges": {
+      "by": [
+        {
+          "label": "owner",
+          "n": 2
+        }
+      ],
+      "sessions": [
+        {
+          "date": "2026-11-18",
+          "items": [
+            {
+              "by": "owner",
+              "topic": "the search page"
+            }
+          ],
+          "session": "s-0001"
+        }
+      ]
+    },
+    "mistakes": {
+      "apologies": 2,
+      "caughtBy": [
+        {
+          "label": "owner",
+          "n": 2
+        }
+      ],
+      "kinds": [
+        {
+          "label": "owner",
+          "n": 2
+        }
+      ],
+      "perHundredPrompts": 1.5,
+      "prompts": 2,
+      "rated": 2,
+      "total": 2,
+      "weeks": [
+        {
+          "mistakes": 2,
+          "perHundredPrompts": 1.5,
+          "prompts": 2,
+          "week": "2026-11-16"
+        }
+      ]
+    },
+    "notes": [],
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "prs": {
+      "closed": 2,
+      "merged": 2,
+      "open": 2,
+      "total": 2,
+      "unclear": 2
+    },
+    "query": {
+      "from": "2026-11-01",
+      "product": "tool",
+      "to": "2026-11-30"
+    },
+    "questions": {
+      "total": {
+        "asked": 2,
+        "otherOption": 2,
+        "ownAnswer": 2,
+        "recommended": 2,
+        "week": "2026-11-16"
+      },
+      "weeks": [
+        {
+          "asked": 2,
+          "otherOption": 2,
+          "ownAnswer": 2,
+          "recommended": 2,
+          "week": "2026-11-16"
+        }
+      ]
+    },
+    "reasons": [
+      {
+        "changed": 2,
+        "reason": "too wide",
+        "redirected": 2,
+        "rejected": 2,
+        "total": 2
+      }
+    ],
+    "responses": [
+      {
+        "accepted": 2,
+        "changed": 2,
+        "other": 2,
+        "product": "tool",
+        "redirected": 2,
+        "rejected": 2,
+        "total": 2
+      }
+    ],
+    "rhythm": {
+      "busiest": {
+        "day": "Tuesday",
+        "dayMinutes": 2,
+        "hour": 2,
+        "hourMinutes": 2
+      },
+      "byDay": [
+        60,
+        120,
+        0,
+        45,
+        30,
+        0,
+        0
+      ],
+      "byHour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        60,
+        90,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "minutes": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "scope": "the share of each session that went to tool",
+    "sessions": 2,
+    "shipped": [
+      {
+        "date": "2026-11-18",
+        "id": "s-0001",
+        "minutes": 2,
+        "products": [
+          {
+            "id": "tool",
+            "share": 2
+          }
+        ],
+        "prs": [
+          {
+            "number": 2,
+            "repo": "Org/tool",
+            "state": "merged",
+            "url": "https://github.com/Org/tool/pull/12"
+          }
+        ],
+        "start": "2026-11-20T09:00:00Z"
+      }
+    ],
+    "time": [
+      {
+        "minutes": 2,
+        "product": "tool",
+        "weeks": [
+          120,
+          95
+        ]
+      }
+    ],
+    "weeks": [
+      "2026-11-09",
+      "2026-11-16"
+    ],
+    "zone": "Europe/Berlin"
+  },
+  "errors": []
+}

@@ -1,0 +1,257 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "Dashboard",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "band": {
+      "levels": {
+        "mvp": {
+          "level": "mvp",
+          "title": "MVP",
+          "tag": "mvp",
+          "prefix": "mvp:"
+        },
+        "epic": {
+          "level": "epic",
+          "title": "Epic",
+          "tag": "",
+          "prefix": "epic:"
+        },
+        "feature": {
+          "level": "feature",
+          "title": "Feature",
+          "tag": "",
+          "prefix": "feature:"
+        }
+      },
+      "gap": "",
+      "why": "",
+      "mvps": "/mvps",
+      "now": {
+        "levels": {
+          "mvp": {
+            "level": "mvp",
+            "title": "MVP",
+            "tag": "mvp",
+            "prefix": "mvp:"
+          },
+          "epic": {
+            "level": "epic",
+            "title": "Epic",
+            "tag": "",
+            "prefix": "epic:"
+          },
+          "feature": {
+            "level": "feature",
+            "title": "Feature",
+            "tag": "",
+            "prefix": "feature:"
+          }
+        },
+        "id": "first",
+        "title": "The first shop",
+        "href": "/mvp/first",
+        "since": "since 2 Nov",
+        "pill": {
+          "label": "Current",
+          "tone": "good",
+          "variant": "solid",
+          "pulse": true,
+          "href": "",
+          "title": ""
+        },
+        "meters": [
+          {
+            "label": "Done when",
+            "href": "",
+            "done": 1,
+            "all": 3,
+            "tone": "",
+            "closed": false
+          },
+          {
+            "label": "Epics",
+            "href": "/epics?mvp=first",
+            "done": 0,
+            "all": 1,
+            "tone": "",
+            "closed": false
+          }
+        ],
+        "gap": "",
+        "epics": "1 epic",
+        "prs": "PRs 2 open, 1 ready",
+        "added": 1,
+        "added_href": "/mvp/first#added",
+        "added_gap": ""
+      }
+    },
+    "products": {
+      "rows": [
+        {
+          "id": "tool",
+          "href": "/product/tool",
+          "kind": "github-release",
+          "current": true,
+          "active": {
+            "bits": [
+              {
+                "text": "shop",
+                "class": "",
+                "title": "",
+                "url": ""
+              }
+            ],
+            "sub": [],
+            "href": "/product/tool#now",
+            "title": ""
+          },
+          "waiting": {
+            "bits": [
+              {
+                "text": "1",
+                "class": "num",
+                "title": "work list --product tool",
+                "url": ""
+              },
+              {
+                "text": "to review",
+                "class": "",
+                "title": "",
+                "url": ""
+              }
+            ],
+            "sub": [],
+            "href": "/product/tool#pulls",
+            "title": ""
+          },
+          "next": {
+            "bits": [
+              {
+                "text": "Sort by price",
+                "class": "",
+                "title": "",
+                "url": ""
+              }
+            ],
+            "sub": [
+              {
+                "text": "KBN-20261119-0003",
+                "class": "sub",
+                "title": "",
+                "url": ""
+              }
+            ],
+            "href": "/product/tool#board",
+            "title": ""
+          },
+          "main": {
+            "bits": [
+              {
+                "text": "passing",
+                "class": "pill good",
+                "title": "",
+                "url": ""
+              }
+            ],
+            "sub": [
+              {
+                "text": "3 commits since v1.5.0",
+                "class": "sub",
+                "title": "",
+                "url": ""
+              }
+            ],
+            "href": "/product/tool#unreleased",
+            "title": ""
+          },
+          "version": {
+            "bits": [
+              {
+                "text": "v1.4.0",
+                "class": "",
+                "title": "",
+                "url": ""
+              },
+              {
+                "text": "v1.5.0 out",
+                "class": "pill warn",
+                "title": "",
+                "url": ""
+              }
+            ],
+            "sub": [],
+            "href": "/product/tool#releases",
+            "title": ""
+          },
+          "copy": {
+            "bits": [
+              {
+                "text": "main",
+                "class": "branch",
+                "title": "",
+                "url": ""
+              },
+              {
+                "text": "2 changed",
+                "class": "num",
+                "title": "",
+                "url": ""
+              }
+            ],
+            "sub": [],
+            "href": "/product/tool#copy",
+            "title": "/home/ada/src/tool"
+          },
+          "last": {
+            "bits": [
+              {
+                "text": "merged Org/tool#12",
+                "class": "",
+                "title": "",
+                "url": "https://github.com/Org/tool/pull/12"
+              }
+            ],
+            "sub": [
+              {
+                "text": "18h ago",
+                "class": "sub",
+                "title": "",
+                "url": ""
+              }
+            ],
+            "href": "/product/tool#activity",
+            "title": ""
+          },
+          "err": ""
+        }
+      ]
+    },
+    "reports": {
+      "tiles": [
+        {
+          "label": "Actions minutes",
+          "value": "41%",
+          "sub": "1230 of 3000",
+          "tone": "good",
+          "href": "/usages",
+          "title": ""
+        },
+        {
+          "label": "Merged this week",
+          "value": "4",
+          "sub": "in 2 epics",
+          "tone": "",
+          "href": "/activity",
+          "title": ""
+        }
+      ]
+    }
+  },
+  "errors": []
+}

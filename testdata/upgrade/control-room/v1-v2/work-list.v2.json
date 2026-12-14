@@ -1,0 +1,113 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "data": {
+    "connected": true,
+    "facets": [
+      {
+        "key": "kind",
+        "label": "Kind",
+        "options": [
+          {
+            "label": "Pull request",
+            "n": 1,
+            "value": "pr"
+          },
+          {
+            "label": "Card",
+            "n": 1,
+            "value": "card"
+          }
+        ]
+      },
+      {
+        "key": "epic",
+        "label": "Epic",
+        "on": 1,
+        "options": [
+          {
+            "label": "shop",
+            "n": 1,
+            "on": true,
+            "value": "shop"
+          },
+          {
+            "label": "none",
+            "n": 1,
+            "value": "none"
+          }
+        ]
+      }
+    ],
+    "mvps": null,
+    "org": "Org",
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "query": {
+      "epics": [
+        "shop",
+        "none"
+      ]
+    },
+    "rows": [
+      {
+        "at": "2026-11-19T15:00:00Z",
+        "at_what": "approved",
+        "branch": "feat/search-tags/search",
+        "checks": [
+          {
+            "name": "test",
+            "state": "passing",
+            "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+          }
+        ],
+        "ci": "passing",
+        "epics": [
+          "shop"
+        ],
+        "features": [
+          "search"
+        ],
+        "kind": "pr",
+        "name": "feat: search by tag",
+        "product": "tool",
+        "ref": "Org/tool#12",
+        "repo": "Org/tool",
+        "state": "approved, not merged",
+        "turn": "agent",
+        "url": "https://github.com/Org/tool/pull/12",
+        "when": "18h ago",
+        "when_title": "approved Thu 19 Nov 2026 15:00",
+        "whose": "merge"
+      },
+      {
+        "at": "2026-11-18T09:00:00Z",
+        "at_what": "created",
+        "epics": [],
+        "features": [],
+        "kind": "card",
+        "name": "Tidy the help",
+        "product": "tool",
+        "ref": "tool/KBN-20261118-0002",
+        "state": "In Progress",
+        "turn": "agent",
+        "url": "/product/tool/card/KBN-20261118-0002",
+        "when": "2d ago",
+        "when_title": "created Wed 18 Nov 2026 09:00",
+        "whose": "claude-opus-5-5"
+      }
+    ],
+    "shown": 2,
+    "taken": "2026-11-20T09:00:00Z",
+    "total": 2
+  },
+  "errors": [],
+  "kind": "WorkList",
+  "source": {
+    "app": "control-room",
+    "contract": "v2",
+    "name": "control-room",
+    "version": "v3.9.0"
+  }
+}

@@ -6,12 +6,13 @@ metadata:
   created_at: 2026-12-08T20:02:52.622Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: backlog
-  order: 0.9999999701976776
+  column: done
+  order: 0.5
   summary: 'A1 of control-room v6: naywee/control-room/app/v2 and config/v1 in epic/control-room-v6'
   tags: [feature, 'epic:same-shape-control-room', 'feature:control-room-designer-shape', 'product:contracts', 'product:control-room']
   work:
     agent: claude-opus-5-5
+    branch: feat/control-room-v2/contracts
   description: |
     #feature #epic:same-shape-control-room #feature:control-room-designer-shape #product:contracts #product:control-room
 
@@ -32,3 +33,8 @@ spec:
 
     ## Open
     none
+  lifecycle:
+    active_at: 2026-12-14T20:08:52.264Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-14T20:24:28.782Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

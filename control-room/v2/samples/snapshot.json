@@ -1,0 +1,352 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "Snapshot",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "focus": {
+      "board": "/home/ada/src/tool/.kanban",
+      "card": "KBN-20261101-0009",
+      "key": "shop",
+      "product": "tool",
+      "title": "The shop"
+    },
+    "gaps": [],
+    "github": {
+      "account": "ada",
+      "checked_at": "2026-11-20T08:00:00Z",
+      "connected": true,
+      "expires_at": "2026-11-20T09:00:00Z",
+      "from": "the search page",
+      "managed": "",
+      "read_only": true
+    },
+    "org": "Org",
+    "owner": "ada",
+    "products": [
+      {
+        "board": {
+          "branches": [
+            "epic/shop"
+          ],
+          "columns": [
+            {
+              "count": 4,
+              "id": "backlog",
+              "label": "Backlog"
+            },
+            {
+              "count": 1,
+              "id": "review",
+              "label": "Review"
+            },
+            {
+              "count": 9,
+              "id": "done",
+              "label": "Done"
+            }
+          ],
+          "open": 4,
+          "path": "/home/ada/src/tool/.kanban",
+          "source": "nw-kanban board show --board /home/ada/src/tool/.kanban",
+          "waiting": 1
+        },
+        "checkout": {
+          "others": 2,
+          "path": "/home/ada/src/tool",
+          "source": "git -C /home/ada/src/tool status",
+          "status": {
+            "ahead": 0,
+            "behind": 2,
+            "branch": "main",
+            "dirty": 1,
+            "upstream": "origin/main"
+          }
+        },
+        "ci": {
+          "conclusion": "success",
+          "url": "https://github.com/Org/tool/actions/runs/102",
+          "workflow": "ci"
+        },
+        "designs": {
+          "list": [
+            {
+              "blocks": 12,
+              "id": "tool",
+              "open": 3,
+              "releases": [
+                "MVP 1",
+                "MVP 2"
+              ],
+              "source": "nw-designer design show (in /home/ada/src/tool)",
+              "title": "Tool"
+            }
+          ],
+          "source": "nw-designer design show (in /home/ada/src/tool)"
+        },
+        "id": "tool",
+        "installed": "v1.4.0",
+        "kind": "github-release",
+        "latest": "v1.5.0",
+        "release": {
+          "from": "GitHub",
+          "source": "https://github.com/Org/tool/releases/tag/v1.5.0",
+          "tag": "v1.5.0"
+        },
+        "repo": "Org/tool",
+        "repo_url": "https://github.com/Org/tool",
+        "runs": [
+          {
+            "conclusion": "success",
+            "url": "https://github.com/Org/tool/actions/runs/102",
+            "workflow": "ci"
+          }
+        ],
+        "status": "installed"
+      },
+      {
+        "board": {
+          "branches": [
+            "epic/shop"
+          ],
+          "columns": [
+            {
+              "count": 4,
+              "id": "backlog",
+              "label": "Backlog"
+            }
+          ],
+          "gap": "no repo",
+          "open": 0,
+          "path": "cmd/tool/main.go",
+          "source": "nw-kanban card show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
+          "waiting": 0
+        },
+        "checkout": {
+          "gap": "no repo",
+          "others": 2,
+          "path": "cmd/tool/main.go",
+          "source": "nw-kanban card show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
+          "status": {
+            "ahead": 0,
+            "behind": 2,
+            "branch": "main",
+            "dirty": 1,
+            "upstream": "origin/main"
+          }
+        },
+        "ci": {
+          "conclusion": "success",
+          "gap": "no repo",
+          "url": "https://github.com/Org/tool/pull/12",
+          "workflow": "ci"
+        },
+        "designs": {
+          "gap": "no repo",
+          "list": [
+            {
+              "blocks": 12,
+              "id": "tool",
+              "open": 3,
+              "releases": [
+                "MVP 1",
+                "MVP 2"
+              ],
+              "source": "nw-designer design show (in /home/ada/src/tool)",
+              "title": "Tool"
+            }
+          ],
+          "source": "nw-kanban card show KBN-20261118-0002 --board /home/ada/src/tool/.kanban"
+        },
+        "id": "kit",
+        "installed": "v1.4.0",
+        "kind": "planned",
+        "latest": "v1.5.0",
+        "release": {
+          "from": "the search page",
+          "gap": "no repo",
+          "source": "nw-kanban card show KBN-20261118-0002 --board /home/ada/src/tool/.kanban",
+          "tag": "v1.5.0"
+        },
+        "repo": "Org/tool",
+        "repo_url": "https://github.com/Org/tool",
+        "runs": [
+          {
+            "conclusion": "success",
+            "url": "https://github.com/Org/tool/actions/runs/102",
+            "workflow": "ci"
+          }
+        ],
+        "status": "online"
+      }
+    ],
+    "taken": "2026-11-20T09:00:00Z",
+    "waiting": {
+      "closed": [
+        {
+          "approved_at": "2026-11-19T15:00:00Z",
+          "approved_by": "ada",
+          "author": "org-bot",
+          "base": "main",
+          "branch": "feat/search-tags/search",
+          "checks": [
+            {
+              "name": "test",
+              "state": "passing",
+              "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+            }
+          ],
+          "ci": "passing",
+          "closed_at": "2026-11-20T09:00:00Z",
+          "conflict": true,
+          "created": "2026-11-18T10:00:00Z",
+          "dismissed": true,
+          "draft": true,
+          "epics": [
+            "shop"
+          ],
+          "expedite": true,
+          "features": [
+            "search"
+          ],
+          "head_repo": "Org/tool",
+          "links": [
+            "Org/kit#4"
+          ],
+          "merged": true,
+          "needs": [
+            "Org/kit#4"
+          ],
+          "number": 12,
+          "repo": "Org/tool",
+          "review": "approved",
+          "size": {
+            "additions": 40,
+            "deletions": 12,
+            "files": 3
+          },
+          "title": "feat: search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "closed_gap": "the closed pull requests were not read",
+      "in_review": [
+        {
+          "board": "/home/ada/src/tool/.kanban",
+          "column": "Review",
+          "id": "KBN-20261117-0001",
+          "product": "tool",
+          "source": "nw-kanban card show KBN-20261117-0001 --board /home/ada/src/tool/.kanban",
+          "tags": [
+            "feature",
+            "epic:shop",
+            "feature:search"
+          ],
+          "title": "Search by tag",
+          "turn": "ada"
+        }
+      ],
+      "prs": [
+        {
+          "approved_at": "2026-11-19T15:00:00Z",
+          "approved_by": "ada",
+          "author": "org-bot",
+          "base": "main",
+          "branch": "feat/search-tags/search",
+          "checks": [
+            {
+              "name": "test",
+              "state": "passing",
+              "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+            }
+          ],
+          "ci": "passing",
+          "closed_at": "2026-11-20T09:00:00Z",
+          "conflict": true,
+          "created": "2026-11-18T10:00:00Z",
+          "dismissed": true,
+          "draft": true,
+          "epics": [
+            "shop"
+          ],
+          "expedite": true,
+          "features": [
+            "search"
+          ],
+          "head_repo": "Org/tool",
+          "links": [
+            "Org/kit#4"
+          ],
+          "merged": true,
+          "needs": [
+            "Org/kit#4"
+          ],
+          "number": 12,
+          "repo": "Org/tool",
+          "review": "approved",
+          "size": {
+            "additions": 40,
+            "deletions": 12,
+            "files": 3
+          },
+          "title": "feat: search by tag",
+          "url": "https://github.com/Org/tool/pull/12"
+        },
+        {
+          "approved_at": "2026-11-20T09:00:00Z",
+          "approved_by": "ada",
+          "author": "ada",
+          "base": "main",
+          "branch": "fix/button/expedite",
+          "checks": [
+            {
+              "name": "test",
+              "state": "passing",
+              "url": "https://github.com/Org/tool/actions/runs/101/job/201"
+            }
+          ],
+          "ci": "running",
+          "closed_at": "2026-11-20T09:00:00Z",
+          "conflict": true,
+          "created": "2026-11-19T08:00:00Z",
+          "dismissed": true,
+          "draft": true,
+          "epics": [
+            "shop"
+          ],
+          "expedite": true,
+          "features": [
+            "search"
+          ],
+          "head_repo": "Org/tool",
+          "links": [
+            "Org/kit#4"
+          ],
+          "merged": true,
+          "needs": [
+            "Org/kit#4"
+          ],
+          "number": 4,
+          "repo": "Org/kit",
+          "review": "no review",
+          "size": {
+            "additions": 40,
+            "deletions": 12,
+            "files": 3
+          },
+          "title": "fix: button height",
+          "url": "https://github.com/Org/kit/pull/4"
+        }
+      ],
+      "repo_gaps": {
+        "tool": "repo gaps"
+      },
+      "your_turn": []
+    }
+  },
+  "errors": []
+}

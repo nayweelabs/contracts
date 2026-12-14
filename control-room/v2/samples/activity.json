@@ -1,0 +1,80 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "Activity",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "epics": [
+      {
+        "id": "KBN-20261118-0002",
+        "latest": "2026-11-20T09:00:00Z",
+        "prs": [
+          {
+            "author": "ada",
+            "epics": [
+              "shop"
+            ],
+            "features": [
+              "search"
+            ],
+            "merged_at": "2026-11-20T09:00:00Z",
+            "number": 2,
+            "product": "tool",
+            "repo": "Org/tool",
+            "title": "Search by tag",
+            "url": "https://github.com/Org/tool/pull/12"
+          }
+        ],
+        "releases": [
+          {
+            "at": "2026-11-20T09:00:00Z",
+            "epics": [
+              "shop"
+            ],
+            "features": [
+              "search"
+            ],
+            "name": "v1.5.0",
+            "product": "tool",
+            "prs": [
+              2
+            ],
+            "repo": "Org/tool",
+            "tag": "v1.5.0",
+            "url": "https://github.com/Org/tool/releases/tag/v1.5.0"
+          }
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "products": [
+          "tool",
+          "kit"
+        ],
+        "source": "Org/kit releases",
+        "why": "GitHub answered 502"
+      }
+    ],
+    "label": "last 7 days",
+    "merged": 2,
+    "products": [
+      "tool",
+      "kit"
+    ],
+    "query": {
+      "product": "tool",
+      "since": "7d",
+      "until": ""
+    },
+    "released": 2,
+    "since": "2026-11-20T09:00:00Z",
+    "taken": "2026-11-20T09:00:00Z",
+    "until": "2026-11-20T09:00:00Z"
+  },
+  "errors": []
+}

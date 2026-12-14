@@ -1,0 +1,103 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "MVP",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "gaps": [],
+    "mvp": {
+      "active_at": "2026-11-20T09:00:00Z",
+      "added": [
+        {
+          "agent": "claude-opus-5-5",
+          "column": "In Progress",
+          "created": "2026-11-20T09:00:00Z",
+          "created_by": "Ada <ada@example.org>",
+          "done": true,
+          "epic": "shop",
+          "id": "KBN-20261119-0003",
+          "in_progress": true,
+          "page": "/product/tool/card/KBN-20261118-0002",
+          "product": "tool",
+          "title": "Sort by price"
+        }
+      ],
+      "card": "KBN-20261101-0001",
+      "cards": {
+        "all": 2,
+        "done": 2
+      },
+      "column": "In Progress",
+      "done_when": {
+        "all": 2,
+        "items": [
+          {
+            "text": "Done when the search finds by tag",
+            "ticked": true
+          }
+        ],
+        "ticked": 2
+      },
+      "epics": [
+        {
+          "cards": {
+            "all": 2,
+            "done": 2
+          },
+          "closed": true,
+          "key": "shop",
+          "page": "/product/tool/card/KBN-20261118-0002",
+          "problems": [],
+          "product": "tool",
+          "title": "The shop"
+        }
+      ],
+      "epics_done": 2,
+      "gaps": [],
+      "id": "first",
+      "page": "/product/tool/card/KBN-20261118-0002",
+      "product": "tool",
+      "prs": {
+        "open": 2,
+        "ready": 2
+      },
+      "rollup": {
+        "cards": {
+          "all": 2,
+          "done": 2
+        },
+        "ci": {
+          "passing": 2
+        },
+        "prs": {
+          "merged": 2,
+          "open": 2,
+          "ready": 2
+        },
+        "waits": 2
+      },
+      "scope_in": [
+        "search by tag"
+      ],
+      "scope_out": [
+        "payments"
+      ],
+      "series": [
+        {
+          "date": "2026-11-18",
+          "done": 2,
+          "scope": 2
+        }
+      ],
+      "state": "Current",
+      "title": "The first shop"
+    },
+    "problems": [],
+    "taken": "2026-11-20T09:00:00Z"
+  },
+  "errors": []
+}

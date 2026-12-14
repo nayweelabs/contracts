@@ -1,0 +1,18 @@
+{
+  "apiVersion": "elderlygate/control-room/app/v1",
+  "kind": "EpicList",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v3.9.0",
+    "contract": "v1"
+  },
+  "data": {
+    "taken": "2026-11-20T09:00:00Z",
+    "org": "Org",
+    "connected": true,
+    "epics": [],
+    "codes": []
+  },
+  "errors": []
+}

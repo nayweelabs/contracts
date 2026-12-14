@@ -1,0 +1,111 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "FeatureMove",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "applied": true,
+    "at": 2,
+    "cards": [
+      {
+        "agent": "claude-opus-5-5",
+        "board": "/home/ada/src/tool/.kanban",
+        "branch": "feat/search-tags/search",
+        "column": "In Progress",
+        "created": "2026-11-18T09:00:00Z",
+        "created_by": "Ada <ada@example.org>",
+        "depends_on": [
+          "KBN-20261117-0001"
+        ],
+        "done": true,
+        "done_at": "2026-11-20T09:00:00Z",
+        "done_column": "done",
+        "features": [
+          {
+            "id": "search",
+            "what": "Search the shop by tag"
+          }
+        ],
+        "id": "KBN-20261118-0002",
+        "in_progress": true,
+        "key": "shop",
+        "kind": "Card",
+        "order": 1.5,
+        "page": "/product/tool/card/KBN-20261118-0002",
+        "product": "tool",
+        "summary": "Find a product by its tag",
+        "tags": [
+          "feature"
+        ],
+        "title": "Tidy the help",
+        "turn": "agent",
+        "yours": true
+      }
+    ],
+    "changes": [
+      {
+        "after": "epic:shop",
+        "before": "epic:old",
+        "board": "/home/ada/src/tool/.kanban",
+        "card": "KBN-20261118-0002",
+        "colour": "blue",
+        "kanban": [
+          "card",
+          "move",
+          "KBN-20261101-0009",
+          "done",
+          "--yes"
+        ],
+        "kind": "label",
+        "label": "epic:shop",
+        "number": 2,
+        "repo": "Org/tool",
+        "result": "done",
+        "state": "open",
+        "url": "https://github.com/Org/tool/pull/12"
+      }
+    ],
+    "feature": "search",
+    "from": [
+      "old"
+    ],
+    "gaps": [],
+    "org": "Org",
+    "synced": {
+      "applied": true,
+      "changes": [
+        {
+          "after": "epic:shop",
+          "before": "epic:old",
+          "board": "/home/ada/src/tool/.kanban",
+          "card": "KBN-20261118-0002",
+          "colour": "blue",
+          "kanban": [
+            "card",
+            "move",
+            "KBN-20261101-0009",
+            "done",
+            "--yes"
+          ],
+          "kind": "label",
+          "label": "epic:shop",
+          "number": 2,
+          "repo": "Org/tool",
+          "result": "done",
+          "state": "open",
+          "url": "https://github.com/Org/tool/pull/12"
+        }
+      ],
+      "gaps": [],
+      "org": "Org",
+      "writable": true
+    },
+    "to": "shop",
+    "writable": true
+  },
+  "errors": []
+}

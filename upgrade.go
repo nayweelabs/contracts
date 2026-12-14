@@ -368,6 +368,55 @@ func UpgradeHubmanCatalog(v1 []byte) ([]byte, error) {
 }
 
 const (
+	controlRoomV1 = "elderlygate/control-room/app/v1"
+	controlRoomV2 = "naywee/control-room/app/v2"
+)
+
+// UpgradeControlRoom is the step from control-room/app/v1 to v2: the envelope step to envelope/v3, then the app's own form and contract.
+// Of the four kinds control-room/v1 has a schema for, Snapshot and WorkList move: their data means the same in both, but a WorkList's mvps, which v1 never read, is null, v2's word for not read.
+// v2 has no SettingList, as the settings are mankit/v4's ConfigList, and no OutlawList, as work with no parent is WorkList's No parent view; both are refused, naming where v2 gives them. No build gave v1's other kinds in an envelope, so they are refused too, as is anything that is not a v1 answer.
+func UpgradeControlRoom(v1 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v1, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != controlRoomV1 {
+		return nil, fmt.Errorf("not a control-room/app/v1 answer: apiVersion is %q", head.APIVersion)
+	}
+	switch head.Kind {
+	case "SettingList":
+		return nil, fmt.Errorf("control-room/app/v2 has no SettingList: the settings are mankit/v4's ConfigList (config list)")
+	case "OutlawList":
+		return nil, fmt.Errorf("control-room/app/v2 has no OutlawList: work with no parent is WorkList's No parent view (work list)")
+	}
+	if err := Validate(ControlRoomSchema("v1", head.Kind), v1); err != nil {
+		return nil, fmt.Errorf("not a control-room/app/v1 %s: %w", head.Kind, err)
+	}
+	enveloped, err := UpgradeEnvelopeV3(v1)
+	if err != nil {
+		return nil, err
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(enveloped, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = controlRoomV2
+	doc["source"].(map[string]any)["contract"] = "v2"
+	if head.Kind == "WorkList" {
+		doc["data"].(map[string]any)["mvps"] = nil
+	}
+	return encodeChecked(doc, ControlRoomSchema("v2", head.Kind))
+}
+
+// ControlRoomSchema is the schema of a control-room answer kind.
+func ControlRoomSchema(version, kind string) string {
+	return "control-room/" + version + "/" + schemaFile(kind)
+}
+
+const (
 	designerV1   = "elderlygate/designer/app/v1"
 	designerV2   = "naywee/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"
@@ -626,8 +675,10 @@ func MankitSchema(version, kind string) string {
 // schemaFile is a kind's schema file, named in kebab case like the kind.
 func schemaFile(kind string) string {
 	var b strings.Builder
-	for i, r := range kind {
-		if unicode.IsUpper(r) && i > 0 {
+	rs := []rune(kind)
+	for i, r := range rs {
+		// A run of capitals is one word, as MVP in MVPList: a new word starts at a capital after a small letter, or at the last capital of a run before a small one.
+		if i > 0 && unicode.IsUpper(r) && (unicode.IsLower(rs[i-1]) || i+1 < len(rs) && unicode.IsLower(rs[i+1]) && unicode.IsUpper(rs[i-1])) {
 			b.WriteByte('-')
 		}
 		b.WriteRune(unicode.ToLower(r))

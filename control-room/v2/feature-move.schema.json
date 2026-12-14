@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/control-room/v2/feature-move.schema.json",
+  "title": "feature move",
+  "description": "A feature's move to another epic: every label and epic card change it makes, as `feature move <feature> --to <epic> -o json` and the Epics page's Move to epic give it: planned, or made with --yes, then followed by a label sync.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/control-room/app/v2: the form of control-room's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/control-room/app/v2"
+        },
+        "kind": {
+          "description": "Always FeatureMove, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "FeatureMove"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always control-room, its product ID, since only control-room gives this answer.",
+              "const": "control-room"
+            },
+            "contract": {
+              "description": "Always v2, the contract version this schema belongs to.",
+              "const": "v2"
+            }
+          }
+        },
+        "data": {
+          "description": "The move, its changes and what came of them.",
+          "$ref": "defs.schema.json#/$defs/featureMove"
+        }
+      }
+    }
+  ]
+}

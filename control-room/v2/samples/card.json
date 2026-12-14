@@ -1,0 +1,65 @@
+{
+  "apiVersion": "naywee/control-room/app/v2",
+  "kind": "Card",
+  "source": {
+    "name": "control-room",
+    "app": "control-room",
+    "version": "v6.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "board": ".kanban",
+    "card": {
+      "active_at": "2026-11-20T09:00:00Z",
+      "agent": "claude-opus-5-5",
+      "body": "## Why\nPeople find products by tag.\n",
+      "branch": "feat/search-tags/search",
+      "column": "in-progress",
+      "created_at": "2026-11-20T09:00:00Z",
+      "created_by": "Ada <ada@example.org>",
+      "depends_on": [
+        "KBN-20261117-0001"
+      ],
+      "done_at": "2026-11-20T09:00:00Z",
+      "done_by": "Ada <ada@example.org>",
+      "features": [
+        {
+          "id": "search",
+          "what": "Search the shop by tag"
+        }
+      ],
+      "id": "KBN-20261118-0002",
+      "key": "shop",
+      "kind": "Card",
+      "lifecycle": [
+        {
+          "at": "2026-11-20T09:00:00Z",
+          "by": "owner",
+          "field": "created_at",
+          "stage": "created"
+        }
+      ],
+      "order": 1.5,
+      "related": [
+        "KBN-20261117-0001"
+      ],
+      "state": "active",
+      "summary": "Find a product by its tag",
+      "tags": [
+        "feature",
+        "epic:shop",
+        "feature:search"
+      ],
+      "title": "Search by tag",
+      "turn": "agent"
+    },
+    "column": "In Progress",
+    "id": "KBN-20261118-0002",
+    "product": "tool",
+    "source": "nw-kanban card show KBN-20261118-0002 --json",
+    "titles": {
+      "tool": "titles"
+    }
+  },
+  "errors": []
+}

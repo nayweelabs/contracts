@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/control-room/v2/app-config.schema.json",
+  "title": "app config",
+  "description": "control-room's config.yaml in the form naywee/control-room/config/v1: mankit/v3 app-config, with control-room's own keys beside mankit's and nothing else, so a typo in a key is refused. spec is closed (CT-RULE-4) because control-room v5 and v6 never share this file: v6 keeps it in the naywee folders, where v5 never looks. control-room reads and writes it through mankit, which moves a bare config.yaml, the form before it with the same keys at the top and no apiVersion, into spec once, by itself, saying so. A key mankit adds later is a new control-room config form.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json"
+    }
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/control-room/config/v1, the form of control-room's config file (apiversion/v2/forms.yaml), so a reader knows which schema it meets.",
+      "const": "naywee/control-room/config/v1"
+    },
+    "metadata": {
+      "description": "What names the file, as mankit/v3 app-config's metadata, its id narrowed to control-room's.",
+      "properties": {
+        "id": {
+          "description": "Always control-room, control-room's product ID, so a config copied into another app's folder is refused rather than read as control-room's.",
+          "const": "control-room"
+        }
+      }
+    },
+    "spec": {
+      "description": "mankit's keys (mankit/v3 app-config $defs.spec: theme, background, confirm, commands, queue.wait, queue.limit, features) and control-room's own (org, owner, roots, topics, extra, github_account, included_minutes, the three prices, work_records, no_release_repos, manifests, branch_boards, hierarchy). Every key may be left out: a key not set takes its default, as config list shows it; control-room says at its start what it still needs.",
+      "allOf": [
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/spec"
+        }
+      ],
+      "properties": {
+        "org": {
+          "description": "control-room's: the GitHub org whose products are shown, and whose repositories every page reads.",
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "description": "control-room's: the name a card's turn holds when it waits for the owner, so the pages find what waits for them.",
+          "type": "string",
+          "minLength": 1
+        },
+        "roots": {
+          "description": "control-room's: the folders searched for the products' checkouts; a leading ~ is the home folder. An empty list is no folder set: control-room starts and says it needs one.",
+          "type": "array",
+          "items": {
+            "description": "One folder.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "topics": {
+          "description": "control-room's: the repository, by name in the org, whose board holds the org's topics: the MVP and epic cards above every product.",
+          "type": "string",
+          "minLength": 1
+        },
+        "extra": {
+          "description": "control-room's: the products hubman's catalog lacks, each with its id and repository, so their boards and pull requests are read too.",
+          "type": "array",
+          "items": {
+            "description": "One product the catalog lacks.",
+            "type": "object",
+            "required": [
+              "id",
+              "repo"
+            ],
+            "properties": {
+              "id": {
+                "description": "Its product ID, as the pages name it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "repo": {
+                "description": "Its repository, by name in the org.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "github_account": {
+          "description": "control-room's: the GitHub account the write token belongs to, the org's machine user, so a label change is made as it and never as the owner.",
+          "type": "string",
+          "minLength": 1
+        },
+        "included_minutes": {
+          "description": "control-room's: GitHub's included Actions minutes a month, for the Usages page's estimate: a whole number, written as text as config set takes it.",
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "price_linux": {
+          "description": "control-room's: US dollars a Linux minute over the included ones costs, for the Usages page's estimate, such as 0.006.",
+          "$ref": "#/$defs/price"
+        },
+        "price_windows": {
+          "description": "control-room's: US dollars a Windows minute over the included ones costs, for the Usages page's estimate.",
+          "$ref": "#/$defs/price"
+        },
+        "price_macos": {
+          "description": "control-room's: US dollars a macOS minute over the included ones costs, for the Usages page's estimate.",
+          "$ref": "#/$defs/price"
+        },
+        "work_records": {
+          "description": "control-room's: the clone of the work records the Records page reads; left out, control-room asks hubman where it is installed.",
+          "type": "string",
+          "minLength": 1
+        },
+        "no_release_repos": {
+          "description": "control-room's: the repositories of the org that never make a release, by name or owner/name: a pull request merged there counts as done, while every other repository's waits for a release.",
+          "type": "array",
+          "items": {
+            "description": "One repository, a name or owner/name, with no spaces.",
+            "type": "string",
+            "pattern": "^[^/\\s]+(/[^/\\s]+)?$"
+          }
+        },
+        "manifests": {
+          "description": "control-room's: the go.mod and package.json paths in a product's repository that its pins are read from, by product ID; a product left out has them at its root.",
+          "type": "object",
+          "additionalProperties": {
+            "description": "The product's manifest paths, each relative to its repository's root.",
+            "type": "array",
+            "items": {
+              "description": "One path.",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "branch_boards": {
+          "description": "control-room's: on reads the cards each board has on its epic branches through GitHub and shows them with the checkout's, a branch's version first; off reads the checkouts' boards alone.",
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
+        "hierarchy": {
+          "description": "control-room's: the levels of the tree, top first; left out is the default hierarchy, the org's MVP, epic, feature and work. Each level's fields are control-room/v2 defs level's, the shape the Tree answer gives them in.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "defs.schema.json#/$defs/level"
+          }
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  },
+  "$defs": {
+    "price": {
+      "description": "A price in US dollars, never below 0, written as text as config set takes it.",
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    }
+  }
+}
