@@ -1,0 +1,18 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "RepoList",
+  "source": {
+    "name": "gitman",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": [
+    {
+      "name": "shop",
+      "path": "projects/shop",
+      "gone": false
+    }
+  ],
+  "errors": []
+}

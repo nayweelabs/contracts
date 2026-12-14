@@ -1,0 +1,23 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "RepoList",
+  "source": {
+    "name": "gitman",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": [
+    {
+      "name": "shop",
+      "path": "/home/ada/projects/shop",
+      "gone": false
+    },
+    {
+      "name": "old-site",
+      "path": "/home/ada/old/site",
+      "gone": true
+    }
+  ],
+  "errors": []
+}
