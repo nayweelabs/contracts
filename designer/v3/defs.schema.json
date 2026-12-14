@@ -3428,13 +3428,14 @@
       "additionalProperties": false
     },
     "iconName": {
-      "description": "An icon by name, drawn as a picture in the style's colours, never in a colour of its own: a built-in line icon (person, screen, service, plug, database, server, globe, queue, function, job, cloud, code, lock, document, question, risk, open, contradiction, suggestion and decision) or the name of a file in the design's own icons folder, .designer/<design>/icons/<name>.svg or .png, without its extension. The design's file wins over a built-in icon of the same name. A file e-designer cannot draw (too large, not a picture, or an SVG holding script, foreignObject, an on* attribute or an outside reference) is the board problem icon_unread, naming the file and why, and the box draws no icon. The board answer's icons says where each name the board draws comes from.",
+      "description": "An icon by name, drawn as a picture in the style's colours, never in a colour of its own: a built-in line icon (person, screen, service, plug, database, server, globe, queue, function, job, cloud, code, lock, document, question, risk, open, contradiction, suggestion and decision) or the name of a file in the design's own icons folder, .designer/<design>/icons/<name>.svg or .png, without its extension. A name is three characters or more, so a glyph of one or two characters (styleIcon) is never read as a name. The design's file wins over a built-in icon of the same name. A file e-designer cannot draw (too large, not a picture, or an SVG holding script, foreignObject, an on* attribute or an outside reference) is the board problem icon_unread, naming the file and why, and the box draws no icon. The board answer's icons says where each name the board draws comes from.",
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*$",
+      "minLength": 3,
       "maxLength": 64
     },
     "styleIcon": {
-      "description": "The mark drawn before a box's name: an icon by name (iconName), or a glyph of one character, or two where a glyph takes a variation selector, such as an emoji. A value of the icon-name form is always a name, so a glyph is never a lower-case letter or two.",
+      "description": "The mark drawn before a box's name: an icon by name (iconName), or a glyph of one character, or two where a glyph takes a variation selector, such as an emoji. An icon name is three characters or more and a glyph one or two, so no value is both.",
       "oneOf": [
         {
           "$ref": "#/$defs/iconName"
@@ -3443,10 +3444,7 @@
           "description": "A glyph, drawn as the character itself.",
           "type": "string",
           "minLength": 1,
-          "maxLength": 2,
-          "not": {
-            "pattern": "^[a-z][a-z0-9-]*$"
-          }
+          "maxLength": 2
         }
       ]
     },

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io/fs"
 	"net/url"
-	"regexp"
 	"sort"
 	"strings"
 	"unicode"
@@ -579,11 +578,8 @@ func swapForm(v any, from, to string) any {
 
 const designerV3 = "naywee/designer/app/v3"
 
-// iconNameForm is designer/v3's icon name (defs iconName), which v3 reads as a name wherever a style says an icon.
-var iconNameForm = regexp.MustCompile(`^[a-z][a-z0-9-]*$`)
-
 // UpgradeDesignerV3 is the step from designer/app/v2 to v3: both are on envelope/v3, and v3 only adds fields, each optional, and the kind IconList, so every v2 answer keeps its data and takes v3's form and contract.
-// A v2 icon of one or two lower-case letters is refused rather than guessed: v2 drew it as a glyph, v3 reads that form as an icon name (defs styleIcon), so the same value would draw another thing.
+// A v2 icon is always a glyph of one or two characters, which v3 reads as a glyph too, as an icon name is three characters or more (defs iconName).
 func UpgradeDesignerV3(v2 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := json.Unmarshal(v2, &doc); err != nil {
@@ -596,44 +592,9 @@ func UpgradeDesignerV3(v2 []byte) ([]byte, error) {
 	if err := Validate(DesignerSchema("v2", kind), v2); err != nil {
 		return nil, fmt.Errorf("not a designer/app/v2 %s: %w", kind, err)
 	}
-	if at := glyphNamed(doc["data"], "data"); at != "" {
-		return nil, fmt.Errorf("a designer/app/v2 %s draws the glyph at %s, which designer/app/v3 reads as an icon name", kind, at)
-	}
 	doc["apiVersion"] = designerV3
 	doc["source"].(map[string]any)["contract"] = "v3"
 	return encodeChecked(doc, DesignerSchema("v3", kind))
-}
-
-// glyphNamed is where in v, at path, a style's icon has the icon name form, or empty; a design's own files (contents, definitions, a resource's spec) are the user's words, not drawn styles, so they are not looked in.
-func glyphNamed(v any, path string) string {
-	switch t := v.(type) {
-	case map[string]any:
-		keys := make([]string, 0, len(t))
-		for k := range t {
-			keys = append(keys, k)
-		}
-		sort.Strings(keys)
-		for _, k := range keys {
-			switch k {
-			case "contents", "definitions", "spec":
-				continue
-			case "icon":
-				if s, ok := t[k].(string); ok && iconNameForm.MatchString(s) {
-					return path + ".icon"
-				}
-			}
-			if at := glyphNamed(t[k], path+"."+k); at != "" {
-				return at
-			}
-		}
-	case []any:
-		for i, x := range t {
-			if at := glyphNamed(x, fmt.Sprintf("%s[%d]", path, i)); at != "" {
-				return at
-			}
-		}
-	}
-	return ""
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2 and v3 on envelope/v3 with mankit/v4's answers.
