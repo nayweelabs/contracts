@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/gitman/v1/gitman.branch.pushed.schema.json",
   "title": "branch pushed",
-  "description": "A local branch's commit reached its remote: the remote-tracking branch moved to the commit the local branch holds, which did not move itself. Sent on GET /api/events while live events are on.",
+  "description": "A push from this clone took a local branch's commit to its remote: the remote-tracking branch moved to the commit the local branch holds, which did not move itself, and git's reflog for it says update by push. A fetch of a commit pushed from another clone is not one; with no reflog (core.logAllRefUpdates off) any such move counts. Sent on GET /api/events while live events are on.",
   "allOf": [
     {
       "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
