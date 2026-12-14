@@ -71,5 +71,6 @@
   "view": "changes",
   "onFail": "continue",
   "markerState": "not-pushed",
-  "color": "warn"
+  "color": "warn",
+  "eventSource": "/gitman/shop"
 }

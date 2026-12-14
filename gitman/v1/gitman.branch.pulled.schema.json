@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/gitman.branch.pulled.schema.json",
+  "title": "branch pulled",
+  "description": "A local branch moved to the commit its upstream holds: a pull or fast-forward. Sent on GET /api/events while live events are on.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the repository gitman serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always gitman.branch.pulled (ADR-E2).",
+          "const": "gitman.branch.pulled"
+        },
+        "subject": {
+          "description": "The local branch that was pulled.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "What changed.",
+          "type": "object",
+          "required": [
+            "branch",
+            "commit",
+            "upstream"
+          ],
+          "properties": {
+            "branch": {
+              "description": "The local branch that moved.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                }
+              ]
+            },
+            "commit": {
+              "description": "The commit it holds now, its upstream's.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                }
+              ]
+            },
+            "upstream": {
+              "description": "Its upstream, such as origin/main.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -55,6 +55,9 @@
     },
     "color": {
       "$ref": "defs.schema.json#/$defs/color"
+    },
+    "eventSource": {
+      "$ref": "defs.schema.json#/$defs/eventSource"
     }
   },
   "additionalProperties": false,
@@ -387,6 +390,11 @@
       "description": "A colour of the theme, by name, so a marker follows the theme and background in use and NO_COLOR. An open word, as theme colours may be added. Known words: accent, dim, good, warn, bad, info, blue, text.",
       "type": "string",
       "pattern": "^[a-z][a-z-]*$"
+    },
+    "eventSource": {
+      "description": "/gitman/<repository>: an event comes from gitman's server and names the repository it serves by its folder's name, so a reader listening to many products knows where the change is (ADR-E2). A folder name events cannot carry is named gitman instead.",
+      "type": "string",
+      "pattern": "^/gitman/[A-Za-z0-9._-]{1,64}$"
     }
   }
 }
