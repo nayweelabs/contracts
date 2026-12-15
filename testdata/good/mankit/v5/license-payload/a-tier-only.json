@@ -1,0 +1,13 @@
+{
+  "id": "lic-20261215-ada",
+  "kind": "license",
+  "for": "Ada Lovelace",
+  "products": {
+    "acme-app": {
+      "tier": "pro"
+    }
+  },
+  "issued": "2026-12-15",
+  "until": "2027-12-15",
+  "keyId": "test-2026"
+}
