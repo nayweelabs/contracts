@@ -46,8 +46,8 @@ var (
 	compiler    *jsonschema.Compiler
 	compiled    map[string]*jsonschema.Schema
 	compileErr  error
-	// compileMu guards compiler and compiled after the first compile: a fragment is compiled the first time it is asked for.
-	compileMu sync.Mutex
+	// compileMu guards compiler and compiled after the first compile: a fragment is compiled the first time it is asked for, under the write lock; lookups share the read lock.
+	compileMu sync.RWMutex
 )
 
 // Invalid is a document a schema refused, with each failure as data, so a caller decides by where it failed, never by the text (G-STACK-15).
@@ -128,6 +128,12 @@ func pointerOf(tokens []string) string {
 func schemaAt(p string) (*jsonschema.Schema, error) {
 	if _, err := schemas(); err != nil {
 		return nil, err
+	}
+	compileMu.RLock()
+	s, ok := compiled[p]
+	compileMu.RUnlock()
+	if ok {
+		return s, nil
 	}
 	compileMu.Lock()
 	defer compileMu.Unlock()
