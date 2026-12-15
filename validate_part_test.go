@@ -98,3 +98,14 @@ func TestAFragmentThatIsNotASchemaIsRefusedByName(t *testing.T) {
 		}
 	}
 }
+
+func TestAFailureLocationEscapesTildeAndSlash(t *testing.T) {
+	err := contracts.Validate("designer/v3/board.schema.json#/allOf/1/properties/data/properties/layoutPages", []byte(`{"a/b~c":"","ok":"x"}`))
+	var invalid *contracts.Invalid
+	if !errors.As(err, &invalid) {
+		t.Fatalf("got %v, want an *Invalid", err)
+	}
+	if len(invalid.Failures) != 1 || invalid.Failures[0].Location != "/a~1b~0c" || invalid.Failures[0].Keyword != "minLength" {
+		t.Errorf("got %+v, want one minLength failure at /a~1b~0c", invalid.Failures)
+	}
+}
