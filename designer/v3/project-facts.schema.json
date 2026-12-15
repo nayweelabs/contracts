@@ -50,7 +50,7 @@
                 "$ref": "project-list.schema.json#/allOf/1/properties/data/items/properties/path"
               },
               "designs": {
-                "description": "How many designs the project's .designer/ holds, a design whose design.yml cannot be read included, so a reader says how much there is without asking for each design.",
+                "description": "How many designs the project has, the length of ProjectList's designs for the same row (project-list.schema.json), a design whose design.yml cannot be read included.",
                 "type": "integer",
                 "minimum": 0
               },
@@ -60,12 +60,12 @@
                 "minimum": 0
               },
               "openFindings": {
-                "description": "How many findings of all its designs are open: a finding whose status the design's definitions do not mark settled, such as an open question or a risk, so a reader sees what still calls for someone.",
+                "description": "How many findings of all its designs are open: a finding whose status the design's definitions do not mark settled, compared without regard to case. A finding with no status counts as open.",
                 "type": "integer",
                 "minimum": 0
               },
               "problems": {
-                "description": "How many files of all its designs cannot be read, and designs whose design.yml cannot be read, as the board lists them under Problems, so a reader sees a project that needs fixing before it is opened.",
+                "description": "How many problems all its designs have: each file in DesignContents data.broken (design-contents.schema.json), plus one for each design whose design.yml cannot be read, or whose contents or components cannot be counted at all.",
                 "type": "integer",
                 "minimum": 0
               },
