@@ -83,7 +83,7 @@
       "pattern": "^[a-z][a-z-]*$"
     },
     "installSource": {
-      "description": "Where an installed version came from, an open word (CT-RULE-1): a reader shows a word it does not know as it is. Known words: release, a release or tag hubman fetched; local, a checkout built with --local, which update leaves alone unless forced.",
+      "description": "Where an installed version came from, an open word (CT-RULE-1): a reader shows a word it does not know as it is. Known words: release, a release or tag hubman fetched; local, a checkout built with --local, which update leaves alone unless forced; build, a clean build of the tag, chosen with install: build or --build.",
       "type": "string",
       "pattern": "^[a-z][a-z-]*$"
     },
