@@ -134,6 +134,10 @@
             "text": "definitions.yml: rules role-interface, role-handler, role-adapter written"
           },
           {
+            "code": "block_icon_rule",
+            "text": "definitions.yml: rule kind-block-icon written"
+          },
+          {
             "code": "inspector_tabs",
             "text": "design.yml: spec.board.ui.inspector.block written in tabs"
           },
