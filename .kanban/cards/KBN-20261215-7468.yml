@@ -20,11 +20,11 @@ spec:
 
     ## What
 
-    problem/v2: feature_off joins the known reason words; feature_locked and feature_env_off also cover a write to a scope a closed database feature keeps. One good sample. An open word, so no reader breaks.
+    problem/v2: feature_off joins the known reason words (CT-RULE-1: only adding); its entry says the same write is refused as feature_locked or feature_env_off when a lock or this machine's variable closes the feature, and that a mankit/v4 link's closed says feature_off for either off switch. The listed words do not change. One good sample.
 
     ## Done when
 
-    - [ ] problem/v2's reason description lists feature_off and the two widened words.
+    - [ ] problem/v2's reason description lists feature_off; no listed word changes.
     - [ ] A good sample with reason feature_off passes the suite.
 
     ## Open
