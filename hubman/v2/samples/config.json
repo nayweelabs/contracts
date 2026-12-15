@@ -19,6 +19,7 @@
     },
     "prefix": "~/.local",
     "check_updates": "daily",
+    "install": "build",
     "github": "ssh",
     "ssh_key": "~/.ssh/id_ed25519"
   }
