@@ -1,0 +1,194 @@
+{
+  "apiVersion": "naywee/designer/design/v3",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "classes": {
+      "structure": {
+        "label": "Structure",
+        "hint": "a part the system is built from"
+      }
+    },
+    "properties": {
+      "shelf": {
+        "key": "place.shelf",
+        "label": "Shelf",
+        "type": "enum",
+        "values": "shelf",
+        "hint": "where the book stands",
+        "section": "where-it-sits"
+      },
+      "due": {
+        "key": "loan.due",
+        "label": "Due",
+        "type": "date",
+        "section": "loan"
+      }
+    },
+    "sections": {
+      "loan": {
+        "label": "Loan",
+        "hint": "what the loan says",
+        "icon": "calendar",
+        "color": "teal"
+      }
+    },
+    "presentations": {
+      "shelf": {
+        "property": "shelf",
+        "widget": "combo",
+        "empty": "not shelved",
+        "suggestFrom": "place.shelf"
+      },
+      "due": {
+        "property": "due",
+        "widget": "date",
+        "label": "Due back"
+      }
+    },
+    "schemas": {
+      "Book": {
+        "class": "structure",
+        "label": "Book",
+        "namePrefix": "BK",
+        "meaning": "one copy the library lends",
+        "properties": [
+          {
+            "presentation": "shelf",
+            "required": true
+          },
+          {
+            "presentation": "due"
+          }
+        ],
+        "sections": [
+          "values",
+          "links"
+        ],
+        "order": 3,
+        "output": {
+          "columns": [
+            "id",
+            "title",
+            "shelf"
+          ],
+          "wide": [
+            "due"
+          ]
+        },
+        "plannedBy": "a field a newer app adds"
+      }
+    },
+    "features": {
+      "reminders": {
+        "requires": [
+          "Book"
+        ],
+        "type": "panel",
+        "whenUndefined": "invisible",
+        "label": "Reminders",
+        "reason": "no kind Book",
+        "panel": {
+          "key": "r",
+          "width": "320px"
+        },
+        "selectors": {
+          "sends": {
+            "by": "link-label",
+            "values": [
+              "calls"
+            ]
+          }
+        },
+        "config": {
+          "namespace": "library.reminders"
+        }
+      }
+    },
+    "vocabulary": {
+      "shelf": [
+        "fiction",
+        "history",
+        {
+          "value": "reference",
+          "note": "not lent out yet"
+        }
+      ],
+      "status": [
+        {
+          "value": "returned",
+          "settled": true,
+          "with": {
+            "severity": "low"
+          }
+        }
+      ]
+    },
+    "settings": {
+      "exportTo": "docs/register.md",
+      "whereDocument": "docs/library.md",
+      "register": [
+        {
+          "kind": "Risk",
+          "heading": "Risks",
+          "marker": "R",
+          "columns": [
+            {
+              "label": "Id",
+              "from": "id"
+            },
+            {
+              "label": "Risk",
+              "from": "prose"
+            }
+          ]
+        }
+      ],
+      "diagrams": [
+        "Building blocks"
+      ]
+    },
+    "styles": {
+      "overdue": {
+        "fill": "bad-soft",
+        "border-color": "bad"
+      },
+      "quiet-overdue": [
+        "overdue",
+        {
+          "fade": "aside"
+        }
+      ]
+    },
+    "colors": {
+      "shelf-green": {
+        "light": "#2e8b57",
+        "dark": "#66cdaa"
+      }
+    },
+    "rules": [
+      {
+        "id": "overdue-books",
+        "description": "A book past its due date draws as overdue.",
+        "given": {
+          "kind": "Book"
+        },
+        "when": {
+          "status": "open"
+        },
+        "then": {
+          "styles": "overdue"
+        }
+      },
+      {
+        "id": "overdue-books",
+        "then": {}
+      }
+    ],
+    "shelves": {
+      "a": 1
+    }
+  }
+}
