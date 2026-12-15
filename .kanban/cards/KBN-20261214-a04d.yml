@@ -8,7 +8,7 @@ metadata:
 spec:
   column: done
   order: 0.5
-  summary: Accepted by the independent review rev-324-194 (APPROVE)
+  summary: Accepted by the independent review (APPROVE)
   tags: [feature, 'product:contracts', 'epic:designer-ui-styles', 'feature:status-badge-rule']
   work:
     agent: claude-opus-5-5
@@ -19,7 +19,7 @@ spec:
     # designer/v3: migrate says a status badge's rule
 
     ## Why
-    designer's status-badge-rule (designer card 2963) makes `project migrate`'s styles step write a vocabulary status's badge as a style label and its rule. The code it says that with must be described in the contract (CT-RULE-5), and the review of designer/v3 (rev-189-317, minor 2) asked that `tags_part_to_labels` say what happens where labels was already listed.
+    designer's status badge rule makes `project migrate`'s styles step write a vocabulary status's badge as a style label and its rule. The code it says that with must be described in the contract (CT-RULE-5), and a review of designer/v3 asked that `tags_part_to_labels` say what happens where labels was already listed.
 
     ## What
     - `designer/v3/project-migrate.schema.json` styles.said.code: `tags_part_to_labels` adds "where labels was listed, tags is dropped and nothing added"; new open word `status_badge_rule` described.

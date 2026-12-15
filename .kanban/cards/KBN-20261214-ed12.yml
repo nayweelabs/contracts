@@ -8,7 +8,7 @@ metadata:
 spec:
   column: done
   order: 0.5
-  summary: 'Accepted by the independent review rev-189-317 (APPROVE after re-review)'
+  summary: 'Accepted by the independent review (APPROVE after re-review)'
   tags: [feature, 'product:contracts', 'epic:designer-ui-styles', 'feature:designer-contract-v3']
   work:
     agent: claude-opus-5-5
@@ -19,7 +19,7 @@ spec:
     # designer/v3: style labels, icons, inspector tabs
 
     ## Why
-    The Designer UI MVP (designer epic KBN-20261214-ba12) draws style labels, icons from a design's icons/ folder and Properties in tabs. designer/v2 is released, so its shapes are closed (CT-RULE-1): the new fields go in a new contract, designer/v3.
+    The Designer UI MVP draws style labels, icons from a design's icons/ folder and Properties in tabs. designer/v2 is released, so its shapes are closed (CT-RULE-1): the new fields go in a new contract, designer/v3.
 
     ## What
     - `designer/v3/`: designer/v2 plus style `label` (defs styleLabel) and `icon` as emoji or icon name; `boxStyle.labels`; `ui.inspector.<kind>` as a list or tabs `{fields, links, flows, drawn}`; inspector sections `focus` and `labels`; node part `labels`; a definitions section's `icon` and `color` on a resolved property; problem codes `icon_unread`, `label_unbound`; board `icons`; `icon-list` for `GET …/icons`; explain `as` `style-property` and `icon` with each step's meaning; project-migrate's styles step codes.

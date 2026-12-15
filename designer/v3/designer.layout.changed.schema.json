@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v3/designer.layout.changed.schema.json",
   "title": "layout changed",
-  "description": "layout.yml moved: a box placed, a line shaped or a view arranged, so a board reads the positions again without reading the design. Sent while live events are on, from the revision's own fingerprint of the part (card 5f31 in e-designer).",
+  "description": "layout.yml moved: a box placed, a line shaped or a view arranged, so a board reads the positions again without reading the design. Sent while live events are on, from the revision's own fingerprint of the part.",
   "allOf": [
     {
       "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"

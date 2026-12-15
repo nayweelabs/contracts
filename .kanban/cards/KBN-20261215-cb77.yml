@@ -19,7 +19,7 @@ spec:
     # designer/v3: no finding rail setting
 
     ## Why
-    Decision 13 of the Designer UI MVP: the findings rail goes and the Notification center lists findings. `display.findingRail` in designer/v3's resolved board is now read by nothing. designer/v3 is not released, so it can still lose the field (CT-RULE-1).
+    The Designer UI MVP drops the findings rail: the Notification center lists findings. `display.findingRail` in designer/v3's resolved board is now read by nothing. designer/v3 is not released, so it can still lose the field (CT-RULE-1).
 
     ## What
     - `designer/v3/defs.schema.json` boardResolved.display: `findingRail` removed from properties and required.
