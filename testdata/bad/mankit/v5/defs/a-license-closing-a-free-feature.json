@@ -1,0 +1,10 @@
+{
+  "featureState": {
+    "id": "edit",
+    "title": "Change a file",
+    "covers": "creating and changing the app's files",
+    "tier": "free",
+    "on": false,
+    "by": "license"
+  }
+}

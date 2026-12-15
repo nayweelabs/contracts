@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/defs.schema.json",
+  "title": "shared shapes",
+  "description": "The shapes mankit gives every Go app on envelope/v3 from mankit/v5 on, written once and referenced with $ref; a shape not here is mankit/v4 defs' (CT-RULE-1). The document itself takes one of each, so its sample shows them.",
+  "type": "object",
+  "properties": {
+    "featureState": {
+      "$ref": "#/$defs/featureState"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "featureState": {
+      "description": "One feature an app can switch, and whether it is on on this machine: mankit/v4 defs' featureState, each field as it says, but its tier may be pro.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/id"
+        },
+        "title": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/title"
+        },
+        "covers": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/covers"
+        },
+        "needs": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/needs"
+        },
+        "startsOff": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/startsOff"
+        },
+        "tier": {
+          "$ref": "#/$defs/tier"
+        },
+        "on": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/on"
+        },
+        "by": {
+          "description": "What closed it; absent while it is on. An open word, as mankit/v1 defs' featureState by says, with the same known words, but license is a pro or enterprise feature that the active license does not open, while no trial runs (ADR-L2, L9).",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "missing": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/missing"
+        },
+        "variable": {
+          "$ref": "../v4/defs.schema.json#/$defs/featureState/properties/variable"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "covers",
+        "on"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/lockedHasTier"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/variableWithEnv"
+        }
+      ]
+    },
+    "tier": {
+      "description": "The feature's tier, so a reader knows whether a license can lock it (ADR-L2). The order of the tiers and what a tier opens are mankit/v5 license-payload's tier's to say (license-payload.schema.json#/$defs/product/properties/tier). free: it never needs a license; pro and enterprise: it is locked unless the active license opens it or the trial runs (ADR-L9). Absent means free, so an answer made before tiers stays valid.",
+      "enum": [
+        "free",
+        "pro",
+        "enterprise"
+      ]
+    },
+    "lockedHasTier": {
+      "description": "Only a pro or enterprise feature can be locked (ADR-L2), so a feature a license closes names its tier, pro or enterprise.",
+      "if": {
+        "required": [
+          "by"
+        ],
+        "properties": {
+          "by": {
+            "const": "license"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tier"
+        ],
+        "properties": {
+          "tier": {
+            "enum": [
+              "pro",
+              "enterprise"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
