@@ -1,0 +1,35 @@
+{
+  "apiVersion": "naywee/designer/app/v3",
+  "kind": "ProjectFacts",
+  "source": {
+    "name": "designer",
+    "app": "designer",
+    "version": "11.2.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "name": "parcel-locker",
+      "path": "/home/ada/src/parcel-locker",
+      "designs": 2,
+      "components": 34,
+      "openFindings": 3,
+      "problems": 0,
+      "lastChange": "2026-03-14T09:26:53Z"
+    },
+    {
+      "name": "garden",
+      "path": "/home/ada/.local/share/naywee/designer/projects/garden",
+      "designs": 1,
+      "components": 0,
+      "openFindings": 0,
+      "problems": 0
+    },
+    {
+      "name": "old-shop",
+      "path": "/home/ada/src/old-shop",
+      "unreadable": "/home/ada/src/old-shop holds no .designer/ folder"
+    }
+  ],
+  "errors": []
+}

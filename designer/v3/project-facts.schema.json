@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v3/project-facts.schema.json",
+  "title": "project facts",
+  "description": "The projects added on this machine with what each holds, from project list --facts and GET /api/projects/facts: the facts a person picks a project by, such as the board's start page shows on each project's card. It is a kind of its own beside ProjectList, which stays as released (CT-RULE-1); the rows are the same projects in the same order.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v3: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v3"
+        },
+        "kind": {
+          "description": "Always ProjectFacts, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProjectFacts"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v3, the contract version this schema belongs to.",
+              "const": "v3"
+            }
+          }
+        },
+        "data": {
+          "description": "One row per project, in the order project list gives them; empty when none is added.",
+          "type": "array",
+          "items": {
+            "description": "One project and what it holds. A project that cannot be read is still a row, saying why, so a reader shows every project and the rest carry on.",
+            "type": "object",
+            "required": [
+              "name",
+              "path"
+            ],
+            "properties": {
+              "name": {
+                "description": "The project's name on this machine, as project list names it (project-list.schema.json, its row's name).",
+                "$ref": "project-list.schema.json#/allOf/1/properties/data/items/properties/name"
+              },
+              "path": {
+                "description": "The project's folder on this machine, as project list gives it (project-list.schema.json, its row's path).",
+                "$ref": "project-list.schema.json#/allOf/1/properties/data/items/properties/path"
+              },
+              "designs": {
+                "description": "How many designs the project's .designer/ holds, a design whose design.yml cannot be read included, so a reader says how much there is without asking for each design.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "components": {
+                "description": "How many components all its designs hold together, each counted as design list counts its components (design-list.schema.json), so a reader says how big the project is.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "openFindings": {
+                "description": "How many findings of all its designs are open: a finding whose status the design's definitions do not mark settled, such as an open question or a risk, so a reader sees what still calls for someone.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "problems": {
+                "description": "How many files of all its designs cannot be read, and designs whose design.yml cannot be read, as the board lists them under Problems, so a reader sees a project that needs fixing before it is opened.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "lastChange": {
+                "description": "When a file of the project's .designer/ last changed, the newest of their modification times, in RFC 3339, so a reader says how fresh the project is; absent when .designer/ holds no file.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "unreadable": {
+                "description": "Why the project cannot be read, as project list says it (project-list.schema.json, its row's unreadable); present only then, and such a row gives no counts, since a zero would claim what nobody knows.",
+                "$ref": "project-list.schema.json#/allOf/1/properties/data/items/properties/unreadable"
+              }
+            },
+            "additionalProperties": false,
+            "if": {
+              "required": [
+                "unreadable"
+              ]
+            },
+            "then": {
+              "properties": {
+                "designs": false,
+                "components": false,
+                "openFindings": false,
+                "problems": false,
+                "lastChange": false
+              }
+            },
+            "else": {
+              "required": [
+                "designs",
+                "components",
+                "openFindings",
+                "problems"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
