@@ -388,7 +388,7 @@ func UpgradeHubmanV3(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, HubmanSchema("v3", kind))
 }
 
-// UpgradeHubmanConfig is the step from hubman's config.yaml in naywee/hubman/config/v1 to v2, read as JSON: v2 adds install, keys and markers, each optional. github: ssh in v1 also built each tag, which v2 says with install: build, so that config keeps installing the same way.
+// UpgradeHubmanConfig is the step from hubman's config.yaml in naywee/hubman/config/v1 to v2, read as JSON: v2 adds install, keys and markers, each optional. The upgrade leaves install unset, so the default release applies.
 func UpgradeHubmanConfig(v1 []byte) ([]byte, error) {
 	if err := Validate("hubman/v2/config.schema.json", v1); err != nil {
 		return nil, fmt.Errorf("not a naywee/hubman/config/v1 file: %w", err)
@@ -398,9 +398,6 @@ func UpgradeHubmanConfig(v1 []byte) ([]byte, error) {
 		return nil, err
 	}
 	doc["apiVersion"] = "naywee/hubman/config/v2"
-	if spec, ok := doc["spec"].(map[string]any); ok && spec["github"] == "ssh" {
-		spec["install"] = "build"
-	}
 	return encodeChecked(doc, "hubman/v3/config.schema.json")
 }
 
