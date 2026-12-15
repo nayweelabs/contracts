@@ -36,7 +36,7 @@
       "minLength": 1
     },
     "shell": {
-      "description": "Whether the line runs in sh, for a line that needs a shell (pipes, redirects, several commands); left out is false. Each value then reaches the line as data in the environment, MANKIT_V_<name>, which the line refers to as one quoted word in place of {name}; a value handed on to eval, sh -c or arithmetic would be read as code there.",
+      "description": "Whether the line runs in sh, for a line that needs a shell (pipes, redirects, several commands); left out is false. Each value then reaches the line as data in the environment, NW_MANKIT_V_<name> (MANKIT_V_<name> is also set for one release, mankit v5.5.0), which the line refers to as one quoted word in place of {name}; a value handed on to eval, sh -c or arithmetic would be read as code there.",
       "type": "boolean"
     },
     "ask": {
