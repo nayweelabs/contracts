@@ -1,0 +1,21 @@
+{
+  "apiVersion": "naywee/designer/app/v3",
+  "kind": "FocusSet",
+  "source": {
+    "name": "releases",
+    "app": "designer",
+    "version": "6.10.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "event": "updated",
+      "file": ".designer/releases/design.yml",
+      "kind": "Design",
+      "id": "releases",
+      "before": "7777777777777777777777777777777777777777777777777777777777777777",
+      "after": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ],
+  "errors": []
+}
