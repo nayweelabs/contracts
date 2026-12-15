@@ -33,7 +33,7 @@ func TestValidateListsEachFailureWithItsLocation(t *testing.T) {
 		}
 		at[f.Location] = true
 	}
-	for _, want := range []string{"", "/metadata/id", "/metadata/tags/1"} {
+	for _, want := range []string{"/colour", "/metadata/id", "/metadata/tags/1"} {
 		if !at[want] {
 			t.Errorf("no failure at %q in %+v", want, invalid.Failures)
 		}
@@ -56,5 +56,32 @@ func TestValidateNamesAFragmentThatNamesNothing(t *testing.T) {
 	var invalid *contracts.Invalid
 	if err == nil || errors.As(err, &invalid) || !strings.Contains(err.Error(), "/$defs/nothing") {
 		t.Fatalf("got %v, want an error naming the fragment", err)
+	}
+}
+
+func TestValidateGivesOneFailurePerExtraKeyWithItsKeyword(t *testing.T) {
+	doc := []byte(`{"apiVersion":"naywee/designer/design/v3","kind":"Note","metadata":{"id":"0123456789abcdef0123456789abcdef","name":"a-note","title":"A note"},"extra1":1,"extra2":2}`)
+	err := contracts.Validate(documentPart, doc)
+	var invalid *contracts.Invalid
+	if !errors.As(err, &invalid) {
+		t.Fatalf("got %v, want an *Invalid", err)
+	}
+	want := map[string]bool{"/extra1": true, "/extra2": true}
+	for _, f := range invalid.Failures {
+		if !want[f.Location] || f.Keyword != "additionalProperties" {
+			t.Errorf("unexpected failure %+v", f)
+		}
+		delete(want, f.Location)
+	}
+	if len(want) > 0 {
+		t.Errorf("no failure at %v in %+v", want, invalid.Failures)
+	}
+}
+
+func TestValidateNamesTheKeywordOfEachFailure(t *testing.T) {
+	err := contracts.Validate(documentPart, []byte(`{"apiVersion":"naywee/designer/design/v3","kind":"Note"}`))
+	var invalid *contracts.Invalid
+	if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Keyword != "required" {
+		t.Fatalf("got %v, want one failure of keyword required", err)
 	}
 }

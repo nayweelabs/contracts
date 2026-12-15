@@ -8,10 +8,12 @@ import (
 	"fmt"
 	"io/fs"
 	"path"
+	"slices"
 	"strings"
 	"sync"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
+	"github.com/santhosh-tekuri/jsonschema/v6/kind"
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
 )
@@ -58,6 +60,8 @@ type Invalid struct {
 type Failure struct {
 	// Location is the JSON pointer (RFC 6901) of the failing value in the document; "" is the whole document.
 	Location string
+	// Keyword is the schema keyword that failed, such as "required", "additionalProperties" or "pattern"; "" when the schema is false.
+	Keyword string
 	// Message says what is wrong, for people; it may change.
 	Message string
 }
@@ -88,10 +92,21 @@ func Validate(p string, doc []byte) error {
 // englishText prints a failure's message the way the validator's own error text does.
 var englishText = message.NewPrinter(language.English)
 
-// failures appends each leaf of e's tree: the leaves say what failed, the inner nodes only group them.
+// failures appends each leaf of e's tree: the leaves say what failed, the inner nodes only group them. A leaf of extra properties gives one failure per key, at that key, so a caller places each by data alone.
 func failures(e *jsonschema.ValidationError, found []Failure) []Failure {
 	if len(e.Causes) == 0 {
-		return append(found, Failure{Location: pointerOf(e.InstanceLocation), Message: e.ErrorKind.LocalizedString(englishText)})
+		var keyword string
+		if path := e.ErrorKind.KeywordPath(); len(path) > 0 {
+			keyword = path[len(path)-1]
+		}
+		if extra, ok := e.ErrorKind.(*kind.AdditionalProperties); ok {
+			for _, key := range extra.Properties {
+				one := &kind.AdditionalProperties{Properties: []string{key}}
+				found = append(found, Failure{Location: pointerOf(append(slices.Clip(e.InstanceLocation), key)), Keyword: keyword, Message: one.LocalizedString(englishText)})
+			}
+			return found
+		}
+		return append(found, Failure{Location: pointerOf(e.InstanceLocation), Keyword: keyword, Message: e.ErrorKind.LocalizedString(englishText)})
 	}
 	for _, c := range e.Causes {
 		found = failures(c, found)
