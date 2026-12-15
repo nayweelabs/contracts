@@ -34,6 +34,8 @@ var steps = map[string]struct {
 	// A released mankit file form and its naywee next version, each kind in the set it was released in.
 	"mankit-file/v1-v2": {contracts.UpgradeMankitFile, contracts.MankitFileSchema, mankitSchema("v4")},
 	"apiversion/v1-v2":  {contracts.UpgradeForms, fixed("apiversion/v1/forms.schema.json"), fixed("apiversion/v2/forms.schema.json")},
+	// A license payload, moved for nw-licenser to sign again, as a signed file cannot be.
+	"license-payload/v3-v4": {contracts.UpgradeLicensePayload, fixed("mankit/v3/license-payload.schema.json"), fixed("mankit/v5/license-payload.schema.json")},
 }
 
 func fixed(schema string) func(string) string { return func(string) string { return schema } }

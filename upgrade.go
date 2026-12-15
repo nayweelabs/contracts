@@ -894,6 +894,22 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 // licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
 const licenseFileV3 = "naywee/mankit/license/v3"
 
+// UpgradeLicensePayload is the step from the payload of a naywee/mankit/license/v3 file (mankit/v3 license-payload) to license/v4's (mankit/v5 license-payload): each product's feature list becomes its features, with no tier, so it opens the same features. A new payload needs a new signature, so it moves a payload for nw-licenser to sign again, never a signed file.
+func UpgradeLicensePayload(v3 []byte) ([]byte, error) {
+	if err := Validate("mankit/v3/license-payload.schema.json", v3); err != nil {
+		return nil, fmt.Errorf("not a license/v3 payload: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v3, &doc); err != nil {
+		return nil, err
+	}
+	products := doc["products"].(map[string]any)
+	for product, features := range products {
+		products[product] = map[string]any{"features": features}
+	}
+	return encodeChecked(doc, "mankit/v5/license-payload.schema.json")
+}
+
 // UpgradeForms is the step from the apiVersion forms table apiversion/v1 to v2: its own apiVersion takes naywee; every row is the same but for hubman's upgrade command, left out.
 func UpgradeForms(v1 []byte) ([]byte, error) {
 	if err := Validate("apiversion/v1/forms.schema.json", v1); err != nil {
