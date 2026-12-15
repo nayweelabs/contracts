@@ -23,7 +23,7 @@
       }
     },
     "spec": {
-      "description": "mankit's keys (mankit/v3 app-config $defs.spec: theme, background, confirm, commands, queue.wait, queue.limit, features) and hubman's own (prefix, check_updates, github, ssh_key). Every key may be left out: a key not set takes its default, as nw-hubman config list shows it.",
+      "description": "mankit's keys (mankit/v3 app-config $defs.spec: theme, background, confirm, commands, queue.wait, queue.limit, features) and hubman's own (prefix, check_updates, install, github, ssh_key). Every key may be left out: a key not set takes its default, as nw-hubman config list shows it.",
       "allOf": [
         {
           "$ref": "../../mankit/v3/app-config.schema.json#/$defs/spec"
@@ -42,8 +42,15 @@
             "never"
           ]
         },
+        "install": {
+          "description": "hubman's: where an install gets a product from. release downloads the release archive for this platform and checks it against the release's checksum file; build clones the tag into a fresh temporary folder, checks the clone is at the tag's commit, builds it and deletes the folder. One run can pick a build with --build. Its default is release.",
+          "enum": [
+            "release",
+            "build"
+          ]
+        },
         "github": {
-          "description": "hubman's: how hubman reaches GitHub: https downloads releases, with a token for private repos; ssh builds tags over the person's SSH key and uses no token (nw-hubman token show says which is in use). Its default is https.",
+          "description": "hubman's: how hubman reaches GitHub: https, with a token for private repos, or ssh, with the person's SSH key (nw-hubman token show says which is in use). It does not decide the install; install does. A private release archive needs a token whatever github is, and without one the install stops with the problem reason release_needs_token. Its default is https.",
           "enum": [
             "https",
             "ssh"
