@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v3/designer.meta.changed.schema.json",
   "title": "meta changed",
-  "description": "The version or the git facts moved, so a board reads them again. Sent while live events are on, from the revision's own fingerprint of the part (card 5f31 in e-designer).",
+  "description": "The version or the git facts moved, so a board reads them again. Sent while live events are on, from the revision's own fingerprint of the part.",
   "allOf": [
     {
       "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"

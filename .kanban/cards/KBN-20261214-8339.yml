@@ -18,7 +18,7 @@ spec:
     # designer/v3: migrate says the role icon rules
 
     ## Why
-    designer's box-card (decision 8a) gives every block its role's icon through app rules, and `project migrate`'s styles step writes the role-icon rules a design does not hold yet. The code it says that with must be described in the contract (CT-RULE-5).
+    designer's box card gives every block its role's icon through app rules, and `project migrate`'s styles step writes the role-icon rules a design does not hold yet. The code it says that with must be described in the contract (CT-RULE-5).
 
     ## What
     - `designer/v3/project-migrate.schema.json` styles.said.code: new open word `role_icon_rules` described.

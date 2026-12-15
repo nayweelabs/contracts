@@ -1151,7 +1151,14 @@
               "style": {
                 "border-color": "accent",
                 "border-width": "thick"
-              }
+              },
+              "labels": [
+                {
+                  "text": "picked",
+                  "color": "accent",
+                  "rule": "selected-stands-out"
+                }
+              ]
             }
           ]
         },
