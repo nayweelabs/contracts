@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v3/design-file.schema.json",
+  "title": "DesignFile",
+  "description": "A design's design.yml as it holds it: the v3 document of kind Design, whose spec says what the design is for, what it is focused on and how its board opens. The spec is the design user's and stays open (CT-RULE-4): every field e-designer reads is described here, so an editor can suggest and explain it, and a field it does not know still passes. Looks are not here: styles, colours and rules sit in definitions.yml (definitions-file.schema.json).",
+  "allOf": [
+    {
+      "$ref": "defs.schema.json#/$defs/document"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "kind": {
+      "description": "Always Design: design.yml is the design's one document of this kind.",
+      "const": "Design"
+    },
+    "spec": {
+      "description": "What the design says of itself. Every field is optional; e-designer fills in a default for each one left out.",
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "description": "What the design is for: one word from the purpose list of the definitions' vocabulary, built in plan, architecture, product and reference. Left out, it reads as reference and check warns.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "description": "What the design is about, in words for people.",
+          "type": "string"
+        },
+        "implementation": {
+          "description": "Where the design's code lives.",
+          "type": "object",
+          "properties": {
+            "root": {
+              "description": "The folder the code sits in, relative to the design's project, which code fields such as code.implements are read against.",
+              "type": "string"
+            }
+          }
+        },
+        "focus": {
+          "description": "What the design is focused on now, as written: the board marks each item with a star. e-designer refuses any other key here. The answer form, with names and titles, is defs focus.",
+          "type": "object",
+          "properties": {
+            "items": {
+              "description": "The focused blocks and groups, in order, each by its id; an id that names nothing is kept and shown as stale.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              }
+            },
+            "note": {
+              "description": "Why the design is focused so, in the user's words.",
+              "type": "string"
+            },
+            "since": {
+              "description": "Since when, as a date written year-month-day, such as 2026-03-01.",
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "board": {
+          "description": "How the board opens and draws what is not a look: canvas, display, views and ui. e-designer refuses a section it does not read.",
+          "type": "object",
+          "properties": {
+            "canvas": {
+              "description": "How the canvas draws.",
+              "type": "object",
+              "properties": {
+                "background": {
+                  "description": "The canvas colour, written as text, used only while the board shows the design's own theme.",
+                  "type": "string"
+                },
+                "theme": {
+                  "description": "The theme the design is drawn in: light or dark.",
+                  "enum": [
+                    "light",
+                    "dark"
+                  ]
+                },
+                "routing": {
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/canvas/properties/routing"
+                },
+                "boxes": {
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/canvas/properties/boxes"
+                },
+                "releaseLanes": {
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/canvas/properties/releaseLanes"
+                },
+                "requestAxis": {
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/canvas/properties/requestAxis",
+                  "description": "Which request axis a traced request token wears, as the design names it; left out, none, as only the design knows its axes."
+                }
+              }
+            },
+            "display": {
+              "description": "How the board opens: opinions that travel with the design, each still a toggle afterwards. e-designer refuses a key it does not read, and asks containersOpen to be renamed groupsOpen.",
+              "type": "object",
+              "properties": {
+                "groupsOpen": {
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/groupsOpen"
+                },
+                "allFindings": {
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/allFindings"
+                },
+                "focus": {
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/focus"
+                },
+                "follow": {
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/follow"
+                },
+                "layout": {
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/layout"
+                },
+                "hexagon": {
+                  "description": "The hexagon's bands, innermost first; left out, the built-in bands Core, Ports and Adapters.",
+                  "type": "array",
+                  "items": {
+                    "description": "One band, whose place in the list is its identity.",
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "description": "What the band is called; a band needs one.",
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "roles": {
+                        "description": "The roles that stand in the band: one role word, or a list of them.",
+                        "oneOf": [
+                          {
+                            "description": "One role word.",
+                            "type": "string"
+                          },
+                          {
+                            "description": "Several role words.",
+                            "type": "array",
+                            "items": {
+                              "description": "One role word.",
+                              "type": "string"
+                            }
+                          }
+                        ]
+                      },
+                      "arc": {
+                        "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/hexagon/items/properties/arc"
+                      }
+                    },
+                    "required": [
+                      "label"
+                    ]
+                  }
+                },
+                "spacing": {
+                  "description": "How far apart the board puts things: each dial multiplies one gap and is never a pixel count; a dial left out is the built-in one.",
+                  "type": "object",
+                  "properties": {
+                    "members": {
+                      "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/members"
+                    },
+                    "groups": {
+                      "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/groups"
+                    },
+                    "rings": {
+                      "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/rings"
+                    },
+                    "components": {
+                      "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/components"
+                    },
+                    "tidy": {
+                      "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/tidy"
+                    }
+                  }
+                }
+              }
+            },
+            "views": {
+              "description": "The design's views, by name, the key layout.yml files each view's positions under. Left out, the board draws the default views (defs defaultViews); written as {}, it draws none.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "One view.",
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "$ref": "defs.schema.json#/$defs/defaultViews/items/properties/title"
+                  },
+                  "question": {
+                    "$ref": "defs.schema.json#/$defs/defaultViews/items/properties/question"
+                  },
+                  "draws": {
+                    "description": "The kinds the view draws: one kind, or a list of them; left out, every kind, including kinds a design adds later; empty draws nothing until a component names the view in place.views.",
+                    "oneOf": [
+                      {
+                        "description": "One kind, by its name.",
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "$ref": "defs.schema.json#/$defs/defaultViews/items/properties/draws"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "title"
+                ]
+              }
+            },
+            "ui": {
+              "description": "What each kind's box and inspector show, only what is shown, never behaviour.",
+              "type": "object",
+              "properties": {
+                "node": {
+                  "description": "Each kind's box, by kind, read in any case, or default for every kind the design says nothing of.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "description": "One kind's box.",
+                    "type": "object",
+                    "properties": {
+                      "parts": {
+                        "$ref": "defs.schema.json#/$defs/boardResolved/properties/ui/properties/node/additionalProperties/properties/parts"
+                      }
+                    }
+                  }
+                },
+                "inspector": {
+                  "description": "Each kind's inspector sections, by kind, read in any case, or default: as one list, or in the tabs Properties shows.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "defs.schema.json#/$defs/boardResolved/properties/ui/properties/inspector/additionalProperties"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

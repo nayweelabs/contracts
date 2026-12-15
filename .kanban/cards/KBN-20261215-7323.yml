@@ -1,0 +1,39 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261215-7323
+  title: 'mankit/v4: FileSchema, FileCheck and Closure'
+  created_at: 2026-12-15T17:57:32.743Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: file schema answers and contracts.Closure
+  tags: [feature, 'product:contracts', 'product:mankit', 'epic:yaml-editor', 'feature:file-schema']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/file-schema/file-schema
+  description: |
+    #feature #product:contracts #product:mankit #epic:yaml-editor #feature:file-schema
+
+    # mankit/v4: FileSchema and FileCheck, and contracts.Closure
+
+    ## Why
+    An app's settings page edits files a person keeps by hand, such as config.yaml, as plain text: no hint which fields exist or what they mean, and a mistake shows only on save. A YAML editor can suggest and explain fields from the file's schema, and show the server's problems on their lines while the person types. mankit gives every app that answer, so its shapes belong in contracts; how a schema's $id maps to a file already lives here, so the closure over $ref lives here too and no app copies it.
+
+    ## What
+    - `mankit/v4/file-schema.schema.json`, kind `FileSchema`: data `{file, schema, schemas}`; file is the app's word for the file, schema the root's $id (with a JSON pointer fragment when the file meets a $defs entry), schemas every schema the root reaches by $ref, keyed by $id.
+    - `mankit/v4/file-check.schema.json`, kind `FileCheck`: data `{file, problems: [{line, path, detail}]}`; line from 1, 0 when unknown; path a JSON pointer; empty list when the text is good.
+    - Samples for both (CT-RULE-2); every field described (CT-RULE-5); new files in a released version only (CT-RULE-1).
+    - `contracts.Closure(path) (root, schemas, err)`: the schema at a contracts path, with an optional fragment, and every schema it reaches, each file's text by its $id, and also by the released address a $ref names it by when that differs.
+
+    ## Done when
+    - [x] Both samples meet their schemas.
+    - [x] Closure holds every $ref of every schema in the repository; refuses a missing file or fragment.
+    - [x] `go test ./...` green.
+
+    ## Open
+    none
+  lifecycle:
+    done_at: 2026-12-15T17:57:49.014Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
