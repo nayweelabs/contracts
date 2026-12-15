@@ -22,7 +22,7 @@ spec:
     designer/v3 described only the wrapper of design.yml and definitions.yml (`defs.schema.json#/$defs/document`, spec just an object) and some of their parts. The fields of the two files lived only in designer's readers, so an editor could not suggest or explain them and a reader had nothing to check them against.
 
     ## What
-    - `designer/v3/design-file.schema.json`: kind Design; spec describes purpose, description, implementation, focus and board (canvas, links, display, views, ui).
+    - `designer/v3/design-file.schema.json`: kind Design; spec describes purpose, description, implementation, focus and board (canvas, display, views, ui).
     - `designer/v3/definitions-file.schema.json`: kind Definitions; spec describes classes, properties, sections, presentations, schemas, features, vocabulary, settings, styles, colors and rules.
     - Both are allOf the v3 document plus the kind, and reuse the existing v3 pieces by `$ref`; nothing is restated. The spec stays open (CT-RULE-4): every known field is described, unknown ones pass.
     - Samples, good and bad testdata; README and the forms note name the two files. No released file changes (CT-RULE-1).
