@@ -60,7 +60,7 @@ type Invalid struct {
 type Failure struct {
 	// Location is the JSON pointer (RFC 6901) of the failing value in the document; "" is the whole document.
 	Location string
-	// Keyword is the schema keyword that failed, such as "required", "dependentRequired", "not" or "pattern"; "" when the schema is false, as for a key unevaluatedProperties refuses.
+	// Keyword is the schema keyword that failed, such as "required", "dependentRequired", "not" or "pattern"; "unevaluatedProperties" or "unevaluatedItems" for a key or item those refuse; "" when the schema is literally false elsewhere.
 	Keyword string
 	// Message says what is wrong, for people; it may change.
 	Message string
@@ -102,7 +102,24 @@ func Validate(p string, doc []byte) error {
 	if !errors.As(err, &cause) {
 		return err
 	}
-	return &Invalid{Failures: failures(cause, nil), cause: cause}
+	return &Invalid{Failures: reported(failures(cause, nil)), cause: cause}
+}
+
+// unevaluated are the keywords whose failures hold only when nothing else fails: a failed branch drops its annotations, so its good keys look unevaluated.
+var unevaluated = []string{"unevaluatedProperties", "unevaluatedItems"}
+
+// reported is found without repeats, as two allOf paths may check one value, and without the unevaluated failures when any other failure is found.
+func reported(found []Failure) []Failure {
+	var kept []Failure
+	for _, f := range found {
+		if !slices.Contains(kept, f) {
+			kept = append(kept, f)
+		}
+	}
+	if slices.IndexFunc(kept, func(f Failure) bool { return !slices.Contains(unevaluated, f.Keyword) }) < 0 {
+		return kept
+	}
+	return slices.DeleteFunc(kept, func(f Failure) bool { return slices.Contains(unevaluated, f.Keyword) })
 }
 
 // englishText prints a failure's message the way the validator's own error text does.
@@ -117,6 +134,11 @@ func failures(e *jsonschema.ValidationError, found []Failure) []Failure {
 		} else if _, ok := e.ErrorKind.(*kind.Not); ok {
 			// the validator names no keyword path for a failed not
 			keyword = "not"
+		} else if _, ok := e.ErrorKind.(*kind.FalseSchema); ok {
+			// a key unevaluated* refuses fails the false schema at that keyword's own location
+			if last := e.SchemaURL[strings.LastIndex(e.SchemaURL, "/")+1:]; slices.Contains(unevaluated, last) {
+				keyword = last
+			}
 		}
 		if extra, ok := e.ErrorKind.(*kind.AdditionalProperties); ok {
 			for _, key := range extra.Properties {

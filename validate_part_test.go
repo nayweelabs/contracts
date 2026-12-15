@@ -131,3 +131,24 @@ func TestAnInvalidMadeOutsideValidateStillReads(t *testing.T) {
 		}
 	}
 }
+
+func TestAKeyUnevaluatedPropertiesRefusesIsNamedOnlyWhenNothingElseFails(t *testing.T) {
+	const appConfig = "designer/v3/app-config.schema.json"
+	doc := func(spec string) []byte {
+		return []byte(`{"apiVersion":"naywee/designer/config/v1","kind":"Config","metadata":{"id":"designer"},"spec":{"theme":"nord",` + spec + `}}`)
+	}
+	for _, c := range []struct {
+		name, spec        string
+		location, keyword string
+	}{
+		{"bad value", `"background":"purple"`, "/spec/background", "enum"},
+		{"unknown key", `"colour":"red"`, "/spec/colour", "unevaluatedProperties"},
+		{"both", `"background":"purple","colour":"red"`, "/spec/background", "enum"},
+	} {
+		err := contracts.Validate(appConfig, doc(c.spec))
+		var invalid *contracts.Invalid
+		if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Location != c.location || invalid.Failures[0].Keyword != c.keyword {
+			t.Errorf("%s: got %v %+v, want one %s failure at %s", c.name, err, invalid, c.keyword, c.location)
+		}
+	}
+}
