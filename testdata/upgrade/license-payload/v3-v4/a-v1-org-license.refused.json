@@ -1,0 +1,13 @@
+{
+  "id": "lic-20261106-acme",
+  "kind": "org",
+  "for": "Example Ltd",
+  "products": {
+    "acme-app": [
+      "events"
+    ]
+  },
+  "issued": "2026-11-06",
+  "until": "2027-11-06",
+  "keyId": "test-2026"
+}
