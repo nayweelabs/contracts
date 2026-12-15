@@ -80,8 +80,8 @@
     "ok": true
   },
   "form": "naywee/designer/design/v3",
-  "commandId": "product.update",
-  "key": "u",
+  "commandId": "product.uninstall",
+  "key": "d",
   "markerState": "update",
   "color": "warn"
 }
