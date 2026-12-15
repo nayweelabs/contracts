@@ -60,7 +60,7 @@
               "$ref": "defs.schema.json#/$defs/version"
             },
             "source": {
-              "description": "How the installed version was installed; left out when the product is not installed.",
+              "description": "The installSource of the installed version; left out when the product is not installed.",
               "$ref": "defs.schema.json#/$defs/installSource"
             },
             "bin": {
