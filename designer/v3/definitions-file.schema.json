@@ -362,28 +362,6 @@
                         "type": "string",
                         "minLength": 1
                       }
-                    },
-                    "mark": {
-                      "description": "design/v2's character drawn before the word, or empty for none; since design/v3 a style draws it, written by nw-designer project migrate.",
-                      "type": "string",
-                      "maxLength": 2
-                    },
-                    "color": {
-                      "description": "design/v2's colour of the word, a theme name or a CSS colour; since design/v3 a style draws it, written by nw-designer project migrate.",
-                      "type": "string"
-                    },
-                    "recede": {
-                      "description": "design/v2's way a component whose status is no longer live steps back: aside or gone; since design/v3 a style draws it.",
-                      "enum": [
-                        "aside",
-                        "gone"
-                      ]
-                    },
-                    "badge": {
-                      "description": "design/v2's one-letter status badge; since design/v3 the style label of status-<value>, written by nw-designer project migrate.",
-                      "type": "string",
-                      "minLength": 1,
-                      "maxLength": 1
                     }
                   },
                   "required": [

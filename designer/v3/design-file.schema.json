@@ -60,7 +60,7 @@
           }
         },
         "board": {
-          "description": "How the board opens and draws what is not a look. e-designer reads only canvas, links, display, views and ui, and refuses every other section.",
+          "description": "How the board opens and draws what is not a look: canvas, display, views and ui. e-designer refuses a section it does not read.",
           "type": "object",
           "properties": {
             "canvas": {
@@ -90,40 +90,6 @@
                 "requestAxis": {
                   "$ref": "defs.schema.json#/$defs/boardResolved/properties/canvas/properties/requestAxis"
                 }
-              }
-            },
-            "links": {
-              "description": "How a line with each link label draws, by label, as design/v2 wrote it; nw-designer project migrate moves each into a style and a rule in definitions.yml (ADR-STYLE-1). A label that is no link-label word is said, as no line uses it.",
-              "type": "object",
-              "additionalProperties": {
-                "description": "How one label's lines draw, taken whole or not at all.",
-                "type": "object",
-                "properties": {
-                  "color": {
-                    "description": "The line's colour; without it the entry is refused, so the line is not drawn.",
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "dashed": {
-                    "description": "Whether the line is dashed.",
-                    "type": "boolean"
-                  },
-                  "label": {
-                    "description": "The text drawn on the line.",
-                    "type": "string"
-                  },
-                  "width": {
-                    "description": "How thick the line is.",
-                    "type": "number"
-                  },
-                  "meaning": {
-                    "description": "What a line with this label means, in words for people.",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "color"
-                ]
               }
             },
             "display": {
