@@ -26,6 +26,12 @@
       "problems": 0
     },
     {
+      "name": "locked-shed",
+      "path": "/home/ada/src/locked-shed",
+      "designs": 1,
+      "problems": 1
+    },
+    {
       "name": "old-shop",
       "path": "/home/ada/src/old-shop",
       "unreadable": "/home/ada/src/old-shop holds no .designer/ folder"

@@ -50,27 +50,27 @@
                 "$ref": "project-list.schema.json#/allOf/1/properties/data/items/properties/path"
               },
               "designs": {
-                "description": "How many designs the project has, the length of ProjectList's designs for the same row (project-list.schema.json), a design whose design.yml cannot be read included.",
+                "description": "How many designs the project has: every design folder, a design whose design.yml cannot be read included; the length of ProjectList's designs for the same row (project-list.schema.json).",
                 "type": "integer",
                 "minimum": 0
               },
               "components": {
-                "description": "How many components all its designs hold together, each counted as design list counts its components (design-list.schema.json), so a reader says how big the project is.",
+                "description": "How many components all its designs hold together, each counted as design list counts its components (design-list.schema.json). Left out, never 0, when it is unknown: a design's folder cannot be listed, its definitions.yml does not read, or its components cannot be counted.",
                 "type": "integer",
                 "minimum": 0
               },
               "openFindings": {
-                "description": "How many findings of all its designs are open: a finding whose status the design's definitions do not mark settled, compared without regard to case. A finding with no status counts as open.",
+                "description": "How many findings of all its designs are open: a finding whose status the design's definitions do not mark settled, compared without regard to case; a finding with no status counts as open. Left out, never 0, when it is unknown: a design's folder cannot be listed or its definitions.yml does not read.",
                 "type": "integer",
                 "minimum": 0
               },
               "problems": {
-                "description": "How many problems all its designs have: each file in DesignContents data.broken (design-contents.schema.json), plus one for each design whose design.yml cannot be read, or whose contents or components cannot be counted at all.",
+                "description": "How many problems all its designs have: each unreadable file in DesignContents data.broken (design-contents.schema.json), each problem of the design's definitions, one for a design in an old form, and one for a design whose folder cannot be listed or whose components cannot be counted.",
                 "type": "integer",
                 "minimum": 0
               },
               "lastChange": {
-                "description": "When a file of the project's .designer/ last changed, the newest of their modification times, in RFC 3339, so a reader says how fresh the project is; absent when .designer/ holds no file.",
+                "description": "When a file of the project's .designer/ last changed, the newest of their modification times, in RFC 3339, so a reader says how fresh the project is. Left out, never a guess, when .designer/ holds no file or cannot be fully walked.",
                 "type": "string",
                 "format": "date-time"
               },
@@ -97,8 +97,6 @@
             "else": {
               "required": [
                 "designs",
-                "components",
-                "openFindings",
                 "problems"
               ]
             }
