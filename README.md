@@ -62,7 +62,7 @@ import "go.naywee.com/contracts/v2"
 err := contracts.Validate("envelope/v2/envelope.schema.json", body)
 ```
 
-`contracts.FS` holds the files themselves.
+`contracts.FS` holds the files themselves. `contracts.Closure(path)` gives a schema and every schema it reaches by `$ref`, for mankit/v4's `FileSchema`.
 
 ## Test
 
@@ -80,7 +80,8 @@ The tests check that:
 - the `signature` of every license file in `testdata/` and the samples is a placeholder: it names key id `test-2026` but no key signed it, and nothing here checks it (mankit's tests sign with a throwaway key made per run), so reuse a file's shape, never its signature;
 - every file in `testdata/good/` meets its schema: the shapes a schema takes beyond its one sample;
 - every upgrade pair in `testdata/upgrade/<dir>/<from>-<to>/` (`<case>.<from>.json` and `<case>.<to>.json`) is a sample of the older version and the sample of the newer one its upgrade step makes, no file is without its partner, and every `<case>.refused.json` is refused by the step;
-- the apiVersion table lists each form once, and each old form in one row only; a row with old forms has its upgrade command.
+- the apiVersion table lists each form once, and each old form in one row only; a row with old forms has its upgrade command;
+- the closure of every schema holds every schema its `$ref`s name.
 
 ## License
 
