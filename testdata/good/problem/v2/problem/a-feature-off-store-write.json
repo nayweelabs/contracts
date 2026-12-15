@@ -1,0 +1,7 @@
+{
+  "apiVersion": "naywee/contracts/problem/v2",
+  "kind": "Problem",
+  "type": "refused",
+  "reason": "feature_off",
+  "detail": "the feature store-example keeps this scope and is closed by the owner's switch, so the scope is only read: nothing is written, and nothing goes to files instead"
+}
