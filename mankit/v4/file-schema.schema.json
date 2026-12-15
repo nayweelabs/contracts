@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v4/file-schema.schema.json",
+  "title": "file schema",
+  "description": "What GET /api/schemas/{file} and <app> schema show <file> answer, on envelope/v3: the schema one file the app keeps by hand must meet, with every schema it reaches by $ref, so an editor suggests fields and explains them without asking contracts. mankit makes it for every app from contracts' Closure, so every app answers it alike; the server, not the editor, decides whether a text is good (file-check.schema.json).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always FileSchema, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "FileSchema"
+        },
+        "data": {
+          "description": "One file's schema and all it reaches, so a reader holds everything it needs in one answer.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "schema",
+            "schemas"
+          ],
+          "properties": {
+            "file": {
+              "description": "The app's word for the file, such as config, as it names the file in the route and the command; lowercase words joined by hyphens, at most 32 characters.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+              "maxLength": 32
+            },
+            "schema": {
+              "description": "The address of the schema the file meets: a schema's $id, with a JSON pointer fragment when the file meets one part of it, such as an entry of its $defs. Its address without the fragment is a key of schemas.",
+              "type": "string",
+              "format": "uri"
+            },
+            "schemas": {
+              "description": "Every schema the file's schema reaches by $ref, itself included, each the file's text as contracts holds it, keyed by its $id; a schema a released $ref names by an older address is also keyed by that address, as that $ref's text never changes (CT-RULE-1). A reader resolves each $ref against its schema's $id and finds the target here.",
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "format": "uri"
+              },
+              "additionalProperties": {
+                "description": "One schema, a JSON Schema draft 2020-12 document with its $id.",
+                "type": "object",
+                "required": [
+                  "$id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

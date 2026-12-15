@@ -1,4 +1,33 @@
 package contracts
 
+import (
+	"bytes"
+	"strings"
+
+	"github.com/santhosh-tekuri/jsonschema/v6"
+)
+
 // Loader lets the tests compile and look up schemas the way Validate does.
 var Loader = loader
+
+// ValidateInline checks doc against an inline schema the way Validate does, for shapes no released schema has, such as unevaluatedItems or two unevaluated levels.
+func ValidateInline(schema string, doc []byte) error {
+	value, err := jsonschema.UnmarshalJSON(strings.NewReader(schema))
+	if err != nil {
+		return err
+	}
+	c := jsonschema.NewCompiler()
+	c.DefaultDraft(jsonschema.Draft2020)
+	if err := c.AddResource("inline.schema.json", value); err != nil {
+		return err
+	}
+	s, err := c.Compile("inline.schema.json")
+	if err != nil {
+		return err
+	}
+	parsed, err := jsonschema.UnmarshalJSON(bytes.NewReader(doc))
+	if err != nil {
+		return err
+	}
+	return invalidOf(s.Validate(parsed))
+}

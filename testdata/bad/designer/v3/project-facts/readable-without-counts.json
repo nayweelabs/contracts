@@ -1,0 +1,18 @@
+{
+  "apiVersion": "naywee/designer/app/v3",
+  "kind": "ProjectFacts",
+  "source": {
+    "name": "designer",
+    "app": "designer",
+    "version": "11.2.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "name": "garden",
+      "path": "/home/ada/src/garden",
+      "designs": 1
+    }
+  ],
+  "errors": []
+}
