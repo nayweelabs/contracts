@@ -86,6 +86,19 @@ func TestValidateNamesTheKeywordOfEachFailure(t *testing.T) {
 	}
 }
 
+func TestTheKeywordIsTheKeywordItselfNotItsArgument(t *testing.T) {
+	for _, c := range []struct{ path, doc, keyword string }{
+		{"designer/v3/defs.schema.json#/$defs/written", `{"event":"updated","file":"a/b.yml","before":null,"after":null,"id":"x"}`, "dependentRequired"},
+		{"designer/v3/defs.schema.json#/$defs/projectName", `".."`, "not"},
+	} {
+		err := contracts.Validate(c.path, []byte(c.doc))
+		var invalid *contracts.Invalid
+		if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Keyword != c.keyword {
+			t.Errorf("%s: got %v %+v, want one failure of keyword %s", c.path, err, invalid, c.keyword)
+		}
+	}
+}
+
 func TestAFragmentThatIsNotASchemaIsRefusedByName(t *testing.T) {
 	for _, p := range []string{"designer/v3/defs.schema.json#/$defs", "designer/v3/defs.schema.json#/$defs/document/properties"} {
 		err := contracts.Validate(p, []byte(`42`))

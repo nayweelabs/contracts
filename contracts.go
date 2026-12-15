@@ -60,7 +60,7 @@ type Invalid struct {
 type Failure struct {
 	// Location is the JSON pointer (RFC 6901) of the failing value in the document; "" is the whole document.
 	Location string
-	// Keyword is the schema keyword that failed, such as "required", "additionalProperties" or "pattern"; "" when the schema is false.
+	// Keyword is the schema keyword that failed, such as "required", "dependentRequired", "not" or "pattern"; "" when the schema is false, as for a key unevaluatedProperties refuses.
 	Keyword string
 	// Message says what is wrong, for people; it may change.
 	Message string
@@ -113,7 +113,10 @@ func failures(e *jsonschema.ValidationError, found []Failure) []Failure {
 	if len(e.Causes) == 0 {
 		var keyword string
 		if path := e.ErrorKind.KeywordPath(); len(path) > 0 {
-			keyword = path[len(path)-1]
+			keyword = path[0]
+		} else if _, ok := e.ErrorKind.(*kind.Not); ok {
+			// the validator names no keyword path for a failed not
+			keyword = "not"
 		}
 		if extra, ok := e.ErrorKind.(*kind.AdditionalProperties); ok {
 			for _, key := range extra.Properties {
