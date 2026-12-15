@@ -23,7 +23,7 @@
     "ssh_key": "~/.ssh/id_ed25519",
     "install": "release",
     "keys": {
-      "product.update": "u"
+      "product.uninstall": "d"
     },
     "markers": {
       "update": {
