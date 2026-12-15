@@ -66,7 +66,8 @@
                 "minLength": 1
               },
               "hint": {
-                "$ref": "defs.schema.json#/$defs/kindResolved/properties/properties/items/properties/hint"
+                "$ref": "defs.schema.json#/$defs/kindResolved/properties/properties/items/properties/hint",
+                "description": "What the value is for, in words for people."
               },
               "section": {
                 "description": "The id of the section, in sections, the inspector shows the value under.",
@@ -97,10 +98,12 @@
                 "type": "string"
               },
               "icon": {
-                "$ref": "defs.schema.json#/$defs/kindResolved/properties/properties/items/properties/sectionIcon"
+                "$ref": "defs.schema.json#/$defs/kindResolved/properties/properties/items/properties/sectionIcon",
+                "description": "The section icon, drawn on its card in Properties; left out, the built-in one for the section, if there is one."
               },
               "color": {
-                "$ref": "defs.schema.json#/$defs/kindResolved/properties/properties/items/properties/sectionColor"
+                "$ref": "defs.schema.json#/$defs/kindResolved/properties/properties/items/properties/sectionColor",
+                "description": "The colour of the tile the section icon is drawn on; left out, none."
               }
             },
             "required": [
@@ -174,10 +177,12 @@
                 }
               },
               "label": {
-                "$ref": "defs.schema.json#/$defs/kindResolved/properties/label"
+                "$ref": "defs.schema.json#/$defs/kindResolved/properties/label",
+                "description": "What the kind is called for people; left out, the kind itself."
               },
               "namePrefix": {
-                "$ref": "defs.schema.json#/$defs/kindResolved/properties/namePrefix"
+                "$ref": "defs.schema.json#/$defs/kindResolved/properties/namePrefix",
+                "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1); every kind the design adds needs one, and check refuses a kind without it."
               },
               "meaning": {
                 "description": "What the kind is for, so kinds can be told apart.",
@@ -193,7 +198,8 @@
                 }
               },
               "order": {
-                "$ref": "defs.schema.json#/$defs/kindResolved/properties/order"
+                "$ref": "defs.schema.json#/$defs/kindResolved/properties/order",
+                "description": "Where the kind sorts among the kinds; left out, its place in the declarations."
               },
               "output": {
                 "description": "The columns a list of the kind shows, in the terminal and on the board.",

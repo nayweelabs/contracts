@@ -88,7 +88,8 @@
                   "$ref": "defs.schema.json#/$defs/boardResolved/properties/canvas/properties/releaseLanes"
                 },
                 "requestAxis": {
-                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/canvas/properties/requestAxis"
+                  "$ref": "defs.schema.json#/$defs/boardResolved/properties/canvas/properties/requestAxis",
+                  "description": "Which request axis a traced request token wears, as the design names it; left out, none, as only the design knows its axes."
                 }
               }
             },
