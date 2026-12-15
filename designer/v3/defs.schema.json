@@ -2435,10 +2435,21 @@
         },
         "style": {
           "description": "What it adds over the final style; the style labels it lays on are given bound, in labels, never as a label here.",
-          "$ref": "#/$defs/styleProperties"
+          "allOf": [
+            {
+              "$ref": "#/$defs/styleProperties"
+            },
+            {
+              "not": {
+                "required": [
+                  "label"
+                ]
+              }
+            }
+          ]
         },
         "labels": {
-          "description": "The style labels it lays on a box while it holds, worked out by e-designer as a box's own are (drawnLabel), so the page binds nothing; a word the box already draws is left out, and a line's overlay gives none. Absent gives none.",
+          "description": "The style labels it lays on a box while it holds, worked out by e-designer as a box's own are (drawnLabel), so the page binds nothing; a word the box already draws is left out, and a line's overlay gives none. Absent gives none. An overlay's labels always repeat its own rule, so each holding overlay carries its own words.",
           "type": "array",
           "minItems": 1,
           "items": {
