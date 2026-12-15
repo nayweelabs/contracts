@@ -79,11 +79,12 @@
                           "type": "object",
                           "properties": {
                             "version": {
-                              "description": "The form of layout.yml, so a reader knows how to read views: 2, or 3, which adds each line's sides in the view.",
+                              "description": "The form of layout.yml, so a reader knows how to read views: 2; 3, which adds each line's sides in the view; or 4, which adds each line's label place.",
                               "type": "integer",
                               "enum": [
                                 2,
-                                3
+                                3,
+                                4
                               ]
                             },
                             "views": {

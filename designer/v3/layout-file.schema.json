@@ -150,6 +150,22 @@
                       },
                       "additionalProperties": false
                     },
+                    "label": {
+                      "description": "Where tidying put the line's label, clear of the boxes and of the labels placed before it, so the board draws it there: how far along the line by length. Held from layout version 4, as sides from version 3: a bare layout.yml (layout/v1) at version 3 or below with a label is refused until `project migrate` brings it to 4.",
+                      "type": "object",
+                      "required": [
+                        "along"
+                      ],
+                      "properties": {
+                        "along": {
+                          "description": "How far along the line, from 0 to 1, so the label travels with the line.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "additionalProperties": false
+                    },
                     "sides": {
                       "description": "The sides it leaves and meets its boxes by in this view, as <from>-<to>, so it keeps the sides a person chose; its Link's own sides win.",
                       "type": "string",

@@ -1482,12 +1482,13 @@
           "$ref": "#/$defs/resourceName"
         },
         "what": {
-          "description": "What changed: place (a box or group moved), size (it grew), bends (a line was routed anew) or badge (a line's label slid).",
+          "description": "What changed: place (a box or group moved), size (it grew), bends (a line was routed anew), badge (a line's badge slid) or label (a line's label was placed anew).",
           "enum": [
             "place",
             "size",
             "bends",
-            "badge"
+            "badge",
+            "label"
           ]
         },
         "from": {
