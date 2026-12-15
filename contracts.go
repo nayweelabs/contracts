@@ -144,7 +144,7 @@ func schemaAt(p string) (*jsonschema.Schema, error) {
 	if err != nil {
 		return nil, err
 	}
-	s, err := compiler.Compile(root)
+	s, err = compiler.Compile(root)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", p, err)
 	}
