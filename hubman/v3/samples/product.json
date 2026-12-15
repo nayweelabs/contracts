@@ -13,6 +13,7 @@
     "kind": "github-release",
     "status": "installed",
     "version": "v1.2.0",
+    "source": "release",
     "bin": "/home/user/.local/bin/nw-hubman",
     "repo": "nayweelabs/hubman",
     "help": [

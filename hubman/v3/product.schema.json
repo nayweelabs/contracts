@@ -59,6 +59,10 @@
               "description": "The version installed, as its own command reports it when it ran, else as hubman recorded it; left out when it is not installed.",
               "$ref": "defs.schema.json#/$defs/version"
             },
+            "source": {
+              "description": "The installSource of the installed version; left out when the product is not installed.",
+              "$ref": "defs.schema.json#/$defs/installSource"
+            },
             "bin": {
               "description": "The absolute path of the command hubman placed and ran for its help; left out when it places no command or is not installed.",
               "type": "string",
