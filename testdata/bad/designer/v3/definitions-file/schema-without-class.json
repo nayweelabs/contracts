@@ -82,12 +82,12 @@
     "features": {
       "reminders": {
         "requires": [
-          "structure"
+          "Book"
         ],
         "type": "panel",
         "whenUndefined": "invisible",
         "label": "Reminders",
-        "reason": "no kind of class structure",
+        "reason": "no kind Book",
         "panel": {
           "key": "r",
           "width": "320px"
