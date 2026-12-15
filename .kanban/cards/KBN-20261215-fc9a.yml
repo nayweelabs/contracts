@@ -6,8 +6,8 @@ metadata:
   created_at: 2026-12-15T14:37:13.648Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: backlog
-  order: 0.9999999850988388
+  column: done
+  order: 0.5
   summary: ProjectFacts kind in designer/v3
   tags: [feature, 'product:contracts', 'epic:designer-start', 'feature:start-page']
   work:
@@ -19,17 +19,20 @@ spec:
     # designer/v3: ProjectFacts, the facts of each project
 
     ## Why
-    Owner, 15 Dec: the board's first screen shows each project as a card with its facts (designs, components, open findings and problems, last change). designer's `project list` answers ProjectList, which designer/v3 released as it is: CT-RULE-1 lets a released version only gain a new schema file or a new open word, never a field (the same reason hubman#206 was closed for hubman/v3). So the facts are a new kind of designer/v3, beside ProjectList.
+    Owner, 15 Dec: the board's first screen shows each project as a card with its facts (designs, components, open findings and problems, last change). designer's `project list` answers ProjectList, which designer/v3 released as it is: CT-RULE-1 lets a released version only gain a new schema file or a new open word, never a field. So the facts are a new kind of designer/v3, beside ProjectList.
 
     ## What
-    - `designer/v3/project-facts.schema.json`, kind `ProjectFacts` (from `project list --facts` and `GET /api/projects/facts`): one row per project, name and path as ProjectList's; designs, components, openFindings, problems, and an optional lastChange; a row that cannot be read says why (unreadable) and gives no counts.
+    - `designer/v3/project-facts.schema.json`, kind `ProjectFacts` (from `project list --facts` and `GET /api/projects/facts`): one row per project, name and path as ProjectList's; designs and problems always, components, openFindings and lastChange left out when unknown, never 0; a row that cannot be read says why (unreadable) and gives no counts.
     - Sample (CT-RULE-2), two refused samples; every field described (CT-RULE-5).
     - `apiversion/v2/forms.yaml`: app/v3 lists the kind; README map.
-    - Not here: `projects.home`. designer/v3's app-config is released and closed, so a new config key is a new contract version (designer/v4 with config/v2, as hubman/v3), which is the owner's call.
+    - Not here: `projects.home`. designer/v3's app-config is released and closed, so a new config key is a new contract version (designer/v4 with config/v2), which is the owner's call.
 
     ## Done when
-    - [ ] The sample meets the schema; the refused samples are refused.
-    - [ ] `go test ./...` green.
+    - [x] The sample meets the schema; the refused samples are refused.
+    - [x] `go test ./...` green.
 
     ## Open
     none
+  lifecycle:
+    done_at: 2026-12-15T16:22:13.351Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
