@@ -52,6 +52,7 @@ var (
 
 // Invalid is a document a schema refused, with each failure as data, so a caller decides by where it failed, never by the text (G-STACK-15).
 type Invalid struct {
+	// Failures may be incomplete: a key or item unevaluatedProperties or unevaluatedItems refuses shows only once every other failure is fixed.
 	Failures []Failure
 	cause    *jsonschema.ValidationError
 }
@@ -60,7 +61,7 @@ type Invalid struct {
 type Failure struct {
 	// Location is the JSON pointer (RFC 6901) of the failing value in the document; "" is the whole document.
 	Location string
-	// Keyword is the schema keyword that failed, such as "required", "dependentRequired", "not" or "pattern"; "" when the schema is false, as for a key unevaluatedProperties refuses.
+	// Keyword is the schema keyword that failed, such as "required", "dependentRequired", "not" or "pattern"; "unevaluatedProperties" or "unevaluatedItems" for a key or item those refuse; "" when the schema is literally false elsewhere.
 	Keyword string
 	// Message says what is wrong, for people; it may change.
 	Message string
@@ -97,12 +98,36 @@ func Validate(p string, doc []byte) error {
 	if err != nil {
 		return fmt.Errorf("the document is not JSON: %w", err)
 	}
-	err = s.Validate(value)
+	return invalidOf(s.Validate(value))
+}
+
+// invalidOf turns the validator's error into an *Invalid; any other error, or nil, passes through.
+func invalidOf(err error) error {
 	var cause *jsonschema.ValidationError
 	if !errors.As(err, &cause) {
 		return err
 	}
-	return &Invalid{Failures: failures(cause, nil), cause: cause}
+	return &Invalid{Failures: reported(failures(cause, nil)), cause: cause}
+}
+
+// unevaluated are the keywords whose failures hold only when nothing else fails: a failed branch drops its annotations, so its good keys look unevaluated.
+var unevaluated = []string{"unevaluatedProperties", "unevaluatedItems"}
+
+// reported is found without repeats, as two allOf paths may check one value, and without the unevaluated failures when any other failure is found. Unevaluated failures alone come sorted by location, as the validator finds them in map order; one whose value holds another is left out, as the failure inside fails its branch and so hides its good keys.
+func reported(found []Failure) []Failure {
+	var kept []Failure
+	for _, f := range found {
+		if !slices.Contains(kept, f) {
+			kept = append(kept, f)
+		}
+	}
+	if slices.IndexFunc(kept, func(f Failure) bool { return !slices.Contains(unevaluated, f.Keyword) }) < 0 {
+		slices.SortStableFunc(kept, func(a, b Failure) int { return strings.Compare(a.Location, b.Location) })
+		return slices.DeleteFunc(slices.Clone(kept), func(f Failure) bool {
+			return slices.ContainsFunc(kept, func(g Failure) bool { return strings.HasPrefix(g.Location, f.Location+"/") })
+		})
+	}
+	return slices.DeleteFunc(kept, func(f Failure) bool { return slices.Contains(unevaluated, f.Keyword) })
 }
 
 // englishText prints a failure's message the way the validator's own error text does.
@@ -117,6 +142,11 @@ func failures(e *jsonschema.ValidationError, found []Failure) []Failure {
 		} else if _, ok := e.ErrorKind.(*kind.Not); ok {
 			// the validator names no keyword path for a failed not
 			keyword = "not"
+		} else if _, ok := e.ErrorKind.(*kind.FalseSchema); ok {
+			// a key unevaluated* refuses fails the false schema at that keyword's own location
+			if last := keywordAt(e.SchemaURL); slices.Contains(unevaluated, last) {
+				keyword = last
+			}
 		}
 		if extra, ok := e.ErrorKind.(*kind.AdditionalProperties); ok {
 			for _, key := range extra.Properties {
@@ -131,6 +161,27 @@ func failures(e *jsonschema.ValidationError, found []Failure) []Failure {
 		found = failures(c, found)
 	}
 	return found
+}
+
+// schemaMaps are the keywords whose value maps names to schemas, schemaLists those whose value lists schemas: the token after either is a name or an index, not a schema.
+var (
+	schemaMaps  = []string{"properties", "patternProperties", "$defs", "definitions", "dependentSchemas"}
+	schemaLists = []string{"allOf", "anyOf", "oneOf", "prefixItems"}
+)
+
+// keywordAt is the keyword a schema URL ends at, or "" when its last token is a name or an index, so a property called unevaluatedProperties is not taken for the keyword.
+func keywordAt(schemaURL string) string {
+	_, fragment, _ := strings.Cut(schemaURL, "#")
+	tokens := strings.Split(strings.TrimPrefix(fragment, "/"), "/")
+	for i := 0; i < len(tokens); i++ {
+		if i == len(tokens)-1 {
+			return tokens[i]
+		}
+		if slices.Contains(schemaMaps, tokens[i]) || slices.Contains(schemaLists, tokens[i]) {
+			i++
+		}
+	}
+	return ""
 }
 
 // pointerOf writes tokens as a JSON pointer.

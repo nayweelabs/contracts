@@ -2,6 +2,7 @@ package contracts_test
 
 import (
 	"errors"
+	"slices"
 	"strings"
 	"testing"
 
@@ -128,6 +129,80 @@ func TestAnInvalidMadeOutsideValidateStillReads(t *testing.T) {
 	for _, e := range []*contracts.Invalid{{}, {Failures: []contracts.Failure{{Location: "/a", Keyword: "type", Message: "got number, want string"}}}} {
 		if e.Error() == "" || errors.As(e, &cause) {
 			t.Errorf("%+v: text %q, cause %v", e, e.Error(), cause)
+		}
+	}
+}
+
+func TestAKeyUnevaluatedPropertiesRefusesIsNamedOnlyWhenNothingElseFails(t *testing.T) {
+	const appConfig = "designer/v3/app-config.schema.json"
+	doc := func(spec string) []byte {
+		return []byte(`{"apiVersion":"naywee/designer/config/v1","kind":"Config","metadata":{"id":"designer"},"spec":{"theme":"nord",` + spec + `}}`)
+	}
+	for _, c := range []struct {
+		name, spec        string
+		location, keyword string
+	}{
+		{"bad value", `"background":"purple"`, "/spec/background", "enum"},
+		{"unknown key", `"colour":"red"`, "/spec/colour", "unevaluatedProperties"},
+		{"both", `"background":"purple","colour":"red"`, "/spec/background", "enum"},
+	} {
+		err := contracts.Validate(appConfig, doc(c.spec))
+		var invalid *contracts.Invalid
+		if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Location != c.location || invalid.Failures[0].Keyword != c.keyword {
+			t.Errorf("%s: got %v %+v, want one %s failure at %s", c.name, err, invalid, c.keyword, c.location)
+		}
+	}
+}
+
+func TestUnevaluatedFailuresAloneAreNamedInnermostSortedAndOnce(t *testing.T) {
+	const schema = `{
+		"properties": {
+			"nested": {"allOf": [{"properties": {"inner": {"allOf": [{"properties": {"a": {}, "b": {}}}], "unevaluatedProperties": false}}}], "unevaluatedProperties": false},
+			"list": {"prefixItems": [{}, {}], "unevaluatedItems": false},
+			"twice": {"allOf": [{"$ref": "#/$defs/closed"}, {"$ref": "#/$defs/closed"}]}
+		},
+		"$defs": {"closed": {"properties": {"name": {"type": "string"}}, "additionalProperties": false}}
+	}`
+	for _, c := range []struct {
+		name, doc string
+		want      []contracts.Failure
+	}{
+		{"nested", `{"nested":{"inner":{"a":1,"b":"s","c":0}}}`, []contracts.Failure{{Location: "/nested/inner/c", Keyword: "unevaluatedProperties"}}},
+		{"items", `{"list":[1,2,3]}`, []contracts.Failure{{Location: "/list/2", Keyword: "unevaluatedItems"}}},
+		{"sorted", `{"nested":{"inner":{"a":1,"z":0,"m":0,"c":0}}}`, []contracts.Failure{
+			{Location: "/nested/inner/c", Keyword: "unevaluatedProperties"},
+			{Location: "/nested/inner/m", Keyword: "unevaluatedProperties"},
+			{Location: "/nested/inner/z", Keyword: "unevaluatedProperties"},
+		}},
+		{"once", `{"twice":{"name":1}}`, []contracts.Failure{{Location: "/twice/name", Keyword: "type"}}},
+	} {
+		for range 5 {
+			err := contracts.ValidateInline(schema, []byte(c.doc))
+			var invalid *contracts.Invalid
+			if !errors.As(err, &invalid) {
+				t.Fatalf("%s: got %v, want an *Invalid", c.name, err)
+			}
+			var got []contracts.Failure
+			for _, f := range invalid.Failures {
+				got = append(got, contracts.Failure{Location: f.Location, Keyword: f.Keyword})
+			}
+			if !slices.Equal(got, c.want) {
+				t.Fatalf("%s: got %+v, want %+v", c.name, got, c.want)
+			}
+		}
+	}
+}
+
+func TestAPropertyNamedLikeTheKeywordIsNotTakenForIt(t *testing.T) {
+	const schema = `{"properties": {"unevaluatedItems": false, "properties": {"unevaluatedProperties": false}}}`
+	for _, c := range []struct{ doc, location, keyword string }{
+		{`{"unevaluatedItems":1}`, "/unevaluatedItems", ""},
+		{`{"properties":{"unevaluatedProperties":1}}`, "/properties/unevaluatedProperties", "unevaluatedProperties"},
+	} {
+		err := contracts.ValidateInline(schema, []byte(c.doc))
+		var invalid *contracts.Invalid
+		if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Location != c.location || invalid.Failures[0].Keyword != c.keyword {
+			t.Errorf("%s: got %v %+v, want one %q failure at %s", c.doc, err, invalid, c.keyword, c.location)
 		}
 	}
 }
