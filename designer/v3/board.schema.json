@@ -112,7 +112,7 @@
               }
             },
             "icons": {
-              "description": "Every icon the board draws by name (iconName), by that name, with where its picture comes from, so the page fetches each once from GET …/designs/{design}/icons/{name} and keeps it by its sum; absent when no box draws an icon by name.",
+              "description": "Every icon the board draws by name (iconName), by that name, with where its picture comes from, so the page fetches each once from GET …/designs/{design}/icons/{name} and keeps it by its sum; absent when no box draws an icon by name and no kind the page lists has one.",
               "type": "object",
               "propertyNames": {
                 "$ref": "defs.schema.json#/$defs/iconName"
