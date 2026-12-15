@@ -66,10 +66,26 @@ type Failure struct {
 	Message string
 }
 
-func (e *Invalid) Error() string { return e.cause.Error() }
+// Error is the validator's own text; an Invalid made outside Validate, such as a test fake, is written from its Failures.
+func (e *Invalid) Error() string {
+	if e.cause != nil {
+		return e.cause.Error()
+	}
+	var b strings.Builder
+	b.WriteString("the document breaks its schema")
+	for _, f := range e.Failures {
+		b.WriteString("; at '" + f.Location + "': " + f.Message)
+	}
+	return b.String()
+}
 
-// Unwrap gives the validator's own error, so callers that read it keep working.
-func (e *Invalid) Unwrap() error { return e.cause }
+// Unwrap gives the validator's own error, so callers that read it keep working; nil for an Invalid made outside Validate.
+func (e *Invalid) Unwrap() error {
+	if e.cause == nil {
+		return nil
+	}
+	return e.cause
+}
 
 // Validate checks doc, a JSON document, against the schema at p, a path in FS with an optional JSON pointer fragment (as in Closure), such as envelope/v1/envelope.schema.json or designer/v3/defs.schema.json#/$defs/document. A document the schema refuses gives an *Invalid; many goroutines may call it at once.
 func Validate(p string, doc []byte) error {

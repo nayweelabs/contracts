@@ -109,3 +109,12 @@ func TestAFailureLocationEscapesTildeAndSlash(t *testing.T) {
 		t.Errorf("got %+v, want one minLength failure at /a~1b~0c", invalid.Failures)
 	}
 }
+
+func TestAnInvalidMadeOutsideValidateStillReads(t *testing.T) {
+	var cause *jsonschema.ValidationError
+	for _, e := range []*contracts.Invalid{{}, {Failures: []contracts.Failure{{Location: "/a", Keyword: "type", Message: "got number, want string"}}}} {
+		if e.Error() == "" || errors.As(e, &cause) {
+			t.Errorf("%+v: text %q, cause %v", e, e.Error(), cause)
+		}
+	}
+}
