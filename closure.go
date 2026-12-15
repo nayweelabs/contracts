@@ -3,104 +3,74 @@ package contracts
 import (
 	"encoding/json"
 	"fmt"
-	"io/fs"
 	"net/url"
-	"path"
 	"strconv"
 	"strings"
-	"sync"
 )
 
-// Closure is the schema at p, a path in FS with an optional JSON pointer fragment such as designer/v3/defs.schema.json#/$defs/document, and every schema it reaches by $ref: root is the $id of p's file with the fragment, and schemas holds each reached file's text by its $id, and also by the released address a $ref names it by when that differs (CT-RULE-1 keeps such a $ref's text), so a reader follows every $ref without contracts.
+// Closure is the schema at p, a path in FS with an optional JSON pointer fragment (RFC 6901, percent-encoded as in a URI) such as designer/v3/defs.schema.json#/$defs/document, and every schema it reaches by $ref: root is the $id of p's file with the fragment, and schemas holds each reached file's text by its $id, and also by the released address a $ref names it by when that differs (CT-RULE-1 keeps such a $ref's text), so a reader follows every $ref without contracts. A fragment root reaches only what its part of the file reaches.
 func Closure(p string) (root string, schemas map[string]json.RawMessage, err error) {
-	file, fragment, hasFragment := strings.Cut(p, "#")
-	id, doc, err := read(file)
+	file, fragment, _ := strings.Cut(p, "#")
+	idx, err := index()
 	if err != nil {
 		return "", nil, err
 	}
-	root = id
-	if hasFragment {
-		if err := point(doc, fragment); err != nil {
-			return "", nil, fmt.Errorf("%s: %w", p, err)
-		}
-		root += "#" + fragment
+	f, ok := idx.byPath[file]
+	if !ok {
+		return "", nil, fmt.Errorf("no schema %s in contracts", file)
 	}
-	ids, err := idIndex()
+	pointer, err := url.PathUnescape(fragment)
 	if err != nil {
-		return "", nil, err
+		return "", nil, fmt.Errorf("%s: %w", p, err)
+	}
+	if _, err := point(f.doc, pointer); err != nil {
+		return "", nil, fmt.Errorf("%s: %w", p, err)
+	}
+	root = f.id
+	if pointer != "" {
+		root += "#" + (&url.URL{Fragment: pointer}).EscapedFragment()
 	}
 	schemas = map[string]json.RawMessage{}
-	todo := []string{id}
+	// A part is one place a $ref names: the walk follows what each part holds, so it takes no more than the root reaches.
+	type part struct{ address, pointer string }
+	walked := map[part]bool{}
+	todo := []part{{f.id, pointer}}
 	for len(todo) > 0 {
-		address := todo[len(todo)-1]
+		at := todo[len(todo)-1]
 		todo = todo[:len(todo)-1]
-		if _, done := schemas[address]; done {
+		if walked[at] {
 			continue
 		}
-		file, ok := ids[address]
-		if !ok {
-			file = strings.TrimPrefix(address, releasedBase)
-		}
-		id, doc, err := read(file)
+		walked[at] = true
+		f, err := locate(at.address)
 		if err != nil {
 			return "", nil, err
 		}
-		text, err := FS.ReadFile(file)
+		schemas[at.address], schemas[f.id] = f.text, f.text
+		node, err := point(f.doc, at.pointer)
 		if err != nil {
-			return "", nil, err
+			return "", nil, fmt.Errorf("%s#%s: %w", f.path, at.pointer, err)
 		}
-		_, done := schemas[id]
-		schemas[address], schemas[id] = text, text
-		if done {
-			continue
+		base, err := url.Parse(f.id)
+		if err != nil {
+			return "", nil, fmt.Errorf("%s: %w", f.path, err)
 		}
-		for _, ref := range refs(doc, nil) {
-			next, err := target(id, ref, ids)
+		for _, ref := range refs(node, nil) {
+			r, err := url.Parse(ref)
 			if err != nil {
-				return "", nil, fmt.Errorf("%s: %w", file, err)
+				return "", nil, fmt.Errorf("%s: $ref %s: %w", f.path, ref, err)
 			}
-			if next != "" {
-				todo = append(todo, next)
+			u := base.ResolveReference(r)
+			next := part{pointer: u.Fragment}
+			u.Fragment, u.RawFragment = "", ""
+			next.address = u.String()
+			if _, err := locate(next.address); err != nil {
+				return "", nil, fmt.Errorf("%s: $ref %s: %w", f.path, ref, err)
 			}
+			todo = append(todo, next)
 		}
 	}
 	return root, schemas, nil
-}
-
-// idIndex maps every schema's $id to its path in FS, read once: a $ref names a schema by its $id.
-var idIndex = sync.OnceValues(func() (map[string]string, error) {
-	ids := map[string]string{}
-	err := fs.WalkDir(FS, ".", func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() || !strings.HasSuffix(p, schemaSuffix) || path.Base(path.Dir(p)) == "samples" {
-			return err
-		}
-		id, _, err := read(p)
-		ids[id] = p
-		return err
-	})
-	return ids, err
-})
-
-// target is the address of the file ref names, resolved against the $id base, or "" when ref stays in base's own file.
-func target(base, ref string, ids map[string]string) (string, error) {
-	b, err := url.Parse(base)
-	if err != nil {
-		return "", err
-	}
-	r, err := url.Parse(ref)
-	if err != nil {
-		return "", fmt.Errorf("$ref %s: %w", ref, err)
-	}
-	u := b.ResolveReference(r)
-	u.Fragment, u.RawFragment = "", ""
-	address := u.String()
-	if address == base {
-		return "", nil
-	}
-	if _, ok := ids[address]; ok || strings.HasPrefix(address, releasedBase) {
-		return address, nil
-	}
-	return "", fmt.Errorf("$ref %s: no schema %s in contracts", ref, address)
 }
 
 // refs appends every $ref value in node to found.
@@ -122,33 +92,33 @@ func refs(node any, found []string) []string {
 	return found
 }
 
-// point checks that the JSON pointer fragment names a part of doc, so a root never names what is not there.
-func point(doc any, fragment string) error {
-	if fragment == "" {
-		return nil
+// point is the part of doc the JSON pointer names, so a root never names what is not there.
+func point(doc any, pointer string) (any, error) {
+	if pointer == "" {
+		return doc, nil
 	}
-	if !strings.HasPrefix(fragment, "/") {
-		return fmt.Errorf("the fragment %q is not a JSON pointer", fragment)
+	if !strings.HasPrefix(pointer, "/") {
+		return nil, fmt.Errorf("the fragment %q is not a JSON pointer", pointer)
 	}
 	node := doc
-	for _, token := range strings.Split(fragment[1:], "/") {
+	for _, token := range strings.Split(pointer[1:], "/") {
 		token = strings.NewReplacer("~1", "/", "~0", "~").Replace(token)
 		switch n := node.(type) {
 		case map[string]any:
 			next, ok := n[token]
 			if !ok {
-				return fmt.Errorf("nothing at %s", fragment)
+				return nil, fmt.Errorf("nothing at %s", pointer)
 			}
 			node = next
 		case []any:
 			i, err := strconv.Atoi(token)
 			if err != nil || i < 0 || i >= len(n) {
-				return fmt.Errorf("nothing at %s", fragment)
+				return nil, fmt.Errorf("nothing at %s", pointer)
 			}
 			node = n[i]
 		default:
-			return fmt.Errorf("nothing at %s", fragment)
+			return nil, fmt.Errorf("nothing at %s", pointer)
 		}
 	}
-	return nil
+	return node, nil
 }

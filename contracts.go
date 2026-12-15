@@ -23,18 +23,17 @@ const schemaSuffix = ".schema.json"
 // releasedBase is the address base of the versions released before schemas.naywee.com. A released schema's relative $ref keeps its released text (CT-RULE-1), so it can name a file of a later version by this base: designer/v1 agent-instructions-show names designer/v2's agent-instructions so.
 const releasedBase = "https://github.com/ElderlyGate/contracts/"
 
-// loader reads a schema a compiler did not get by its $id: an address under the released base is the file at the same path in FS. A compiler that adds FS's schemas by their $id uses it (UseLoader), so every released $ref resolves.
+// loader reads a schema a compiler did not get by its $id (locate). A compiler that adds FS's schemas by their $id uses it (UseLoader), so every released $ref resolves.
 var loader jsonschema.URLLoader = releasedLoader{}
 
 type releasedLoader struct{}
 
 func (releasedLoader) Load(url string) (any, error) {
-	p, ok := strings.CutPrefix(url, releasedBase)
-	if !ok {
-		return nil, fmt.Errorf("no schema %s in contracts", url)
+	f, err := locate(url)
+	if err != nil {
+		return nil, err
 	}
-	_, doc, err := read(p)
-	return doc, err
+	return f.doc, nil
 }
 
 var (
@@ -67,24 +66,20 @@ func schemas() (map[string]*jsonschema.Schema, error) {
 		c.DefaultDraft(jsonschema.Draft2020)
 		c.AssertFormat()
 		c.UseLoader(loader)
-		ids := map[string]string{}
-		compileErr = fs.WalkDir(FS, ".", func(p string, d fs.DirEntry, err error) error {
-			if err != nil || d.IsDir() || !strings.HasSuffix(p, schemaSuffix) || path.Base(path.Dir(p)) == "samples" {
-				return err
-			}
-			id, doc, err := read(p)
-			if err != nil {
-				return err
-			}
-			ids[p] = id
-			return c.AddResource(id, doc)
-		})
-		if compileErr != nil {
+		idx, err := index()
+		if err != nil {
+			compileErr = err
 			return
 		}
+		for _, f := range idx.byPath {
+			if err := c.AddResource(f.id, f.doc); err != nil {
+				compileErr = err
+				return
+			}
+		}
 		all := map[string]*jsonschema.Schema{}
-		for p, id := range ids {
-			s, err := c.Compile(id)
+		for p, f := range idx.byPath {
+			s, err := c.Compile(f.id)
 			if err != nil {
 				compileErr = fmt.Errorf("%s: %w", p, err)
 				return
@@ -96,19 +91,60 @@ func schemas() (map[string]*jsonschema.Schema, error) {
 	return compiled, compileErr
 }
 
-// read is the schema at p and its $id.
-func read(p string) (string, any, error) {
-	data, err := FS.ReadFile(p)
+// indexedSchema is one schema file of FS: its path, its $id, its text and that text parsed.
+type indexedSchema struct {
+	path, id string
+	text     []byte
+	doc      any
+}
+
+// schemaIndex is every schema file of FS by its path and by its $id.
+type schemaIndex struct {
+	byPath, byID map[string]*indexedSchema
+}
+
+// index reads every schema file of FS once; Validate's compiler and Closure both look schemas up in it.
+var index = sync.OnceValues(func() (schemaIndex, error) {
+	idx := schemaIndex{byPath: map[string]*indexedSchema{}, byID: map[string]*indexedSchema{}}
+	err := fs.WalkDir(FS, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(p, schemaSuffix) || path.Base(path.Dir(p)) == "samples" {
+			return err
+		}
+		text, err := FS.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		doc, err := jsonschema.UnmarshalJSON(bytes.NewReader(text))
+		if err != nil {
+			return fmt.Errorf("%s: %w", p, err)
+		}
+		id, _ := doc.(map[string]any)["$id"].(string)
+		if id == "" {
+			return fmt.Errorf("%s: no $id", p)
+		}
+		if other, ok := idx.byID[id]; ok {
+			return fmt.Errorf("%s: $id %s is also %s's", p, id, other.path)
+		}
+		f := &indexedSchema{path: p, id: id, text: text, doc: doc}
+		idx.byPath[p], idx.byID[id] = f, f
+		return nil
+	})
+	return idx, err
+})
+
+// locate is the schema file at address: the file with that $id, or else, for an address under the released base, the file at the same path in FS.
+func locate(address string) (*indexedSchema, error) {
+	idx, err := index()
 	if err != nil {
-		return "", nil, fmt.Errorf("no schema %s in contracts: %w", p, err)
+		return nil, err
 	}
-	doc, err := jsonschema.UnmarshalJSON(bytes.NewReader(data))
-	if err != nil {
-		return "", nil, fmt.Errorf("%s: %w", p, err)
+	if f, ok := idx.byID[address]; ok {
+		return f, nil
 	}
-	id, _ := doc.(map[string]any)["$id"].(string)
-	if id == "" {
-		return "", nil, fmt.Errorf("%s: no $id", p)
+	if p, ok := strings.CutPrefix(address, releasedBase); ok {
+		if f, ok := idx.byPath[p]; ok {
+			return f, nil
+		}
 	}
-	return id, doc, nil
+	return nil, fmt.Errorf("no schema %s in contracts", address)
 }

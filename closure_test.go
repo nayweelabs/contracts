@@ -5,6 +5,8 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 	"testing"
 
 	"go.naywee.com/contracts/v2"
@@ -29,6 +31,30 @@ func refsIn(node any, found []string) []string {
 	return found
 }
 
+// partOf is the part of doc a decoded JSON pointer names, or nil.
+func partOf(doc any, pointer string) any {
+	if pointer == "" {
+		return doc
+	}
+	for _, token := range strings.Split(strings.TrimPrefix(pointer, "/"), "/") {
+		token = strings.NewReplacer("~1", "/", "~0", "~").Replace(token)
+		switch n := doc.(type) {
+		case map[string]any:
+			doc = n[token]
+		case []any:
+			i, err := strconv.Atoi(token)
+			if err != nil || i < 0 || i >= len(n) {
+				return nil
+			}
+			doc = n[i]
+		default:
+			return nil
+		}
+	}
+	return doc
+}
+
+// TestClosureHoldsEveryRefOfEverySchema follows every $ref from each root the way a reader would, with only schemas in hand.
 func TestClosureHoldsEveryRefOfEverySchema(t *testing.T) {
 	files, err := filepath.Glob("*/*/*" + schemaSuffix)
 	if err != nil || len(files) == 0 {
@@ -43,29 +69,45 @@ func TestClosureHoldsEveryRefOfEverySchema(t *testing.T) {
 		if want := schemaID(t, file); root != want {
 			t.Errorf("%s: root %s, want %s", file, root, want)
 		}
-		if _, ok := schemas[root]; !ok {
-			t.Errorf("%s: the root is not in schemas", file)
-		}
-		for key, text := range schemas {
+		type part struct{ address, pointer string }
+		seen := map[part]bool{}
+		todo := []part{{root, ""}}
+		for len(todo) > 0 {
+			at := todo[len(todo)-1]
+			todo = todo[:len(todo)-1]
+			if seen[at] {
+				continue
+			}
+			seen[at] = true
+			text, ok := schemas[at.address]
+			if !ok {
+				t.Errorf("%s: %s is not in schemas", file, at.address)
+				continue
+			}
 			var doc map[string]any
 			if err := json.Unmarshal(text, &doc); err != nil {
-				t.Fatalf("%s: %s: %v", file, key, err)
+				t.Fatalf("%s: %s: %v", file, at.address, err)
 			}
 			id, _ := doc["$id"].(string)
 			base, err := url.Parse(id)
 			if err != nil {
-				t.Fatalf("%s: %s: %v", file, key, err)
+				t.Fatalf("%s: %s: %v", file, at.address, err)
 			}
-			for _, ref := range refsIn(doc, nil) {
+			node := partOf(doc, at.pointer)
+			if node == nil {
+				t.Errorf("%s: nothing at %s#%s", file, at.address, at.pointer)
+				continue
+			}
+			for _, ref := range refsIn(node, nil) {
 				r, err := url.Parse(ref)
 				if err != nil {
 					t.Fatalf("%s: %s: %v", file, ref, err)
 				}
 				u := base.ResolveReference(r)
+				next := part{pointer: u.Fragment}
 				u.Fragment, u.RawFragment = "", ""
-				if _, ok := schemas[u.String()]; !ok {
-					t.Errorf("%s: %s's $ref %s is not in schemas", file, id, ref)
-				}
+				next.address = u.String()
+				todo = append(todo, next)
 			}
 		}
 	}
@@ -126,5 +168,42 @@ func TestClosureRefusesWhatIsNotThere(t *testing.T) {
 		if _, _, err := contracts.Closure(p); err == nil {
 			t.Errorf("%s: taken, want a refusal", p)
 		}
+	}
+}
+
+func TestClosureTakesAnEmptyFragmentAsTheWholeFile(t *testing.T) {
+	root, _, err := contracts.Closure("designer/v3/defs.schema.json#")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := schemaID(t, "designer/v3/defs.schema.json"); root != want {
+		t.Fatalf("root %s, want %s", root, want)
+	}
+}
+
+func TestClosureTakesAPercentEncodedPointer(t *testing.T) {
+	root, _, err := contracts.Closure("designer/v3/defs.schema.json#/%24defs/document")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := schemaID(t, "designer/v3/defs.schema.json") + "#/$defs/document"; root != want {
+		t.Fatalf("root %s, want %s", root, want)
+	}
+}
+
+func TestClosureOfAFragmentHoldsOnlyWhatThePartReaches(t *testing.T) {
+	_, schemas, err := contracts.Closure("designer/v3/defs.schema.json#/$defs/document")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := schemas["https://schemas.naywee.com/problem/v2/problem.schema.json"]; ok {
+		t.Error("a schema only the rest of the file reaches is in schemas")
+	}
+	_, schemas, err = contracts.Closure("mankit/v3/license-list.schema.json#/$defs/data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := schemas["https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json"]; !ok {
+		t.Error("a schema the part reaches through its own file is missing")
 	}
 }
