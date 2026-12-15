@@ -50,10 +50,15 @@ forms:
     app: hubman
     kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ProductMigrate, ReleaseList, ReleaseNotes, TokenShow, Doctor, Error]
     note: "Answers of nw-hubman, contract v2, on envelope/v3 with problem/v2 (hubman/v2): every kind of app/v1, a problem worked around given in data and errors only for a failed run (kind Error), and ReleaseNotes and ProductMigrate. Its feature list is mankit/v4's FeatureList and its config list and set, location list and confirm list answers are mankit/v4's ConfigList, LocationList and ConfirmList, with no hubman copy; its version answer is contracts version/v2, its help answer mankit/v4's Help and a change waiting for a yes question/v2. hubman v2 answers only v2, so --contract v1 gets unsupported_contract. The step from app/v1 is contracts UpgradeHubman"
-  - new: naywee/hubman/config/v1
+  - new: naywee/hubman/app/v3
+    app: hubman
+    kinds: [ProductList, Product, ProductPath, ProductCheck, ProductChanges, ProductMigrate, ReleaseList, ReleaseNotes, TokenShow, Doctor, Error]
+    note: "Answers of nw-hubman, contract v3, on envelope/v3 with problem/v2 (hubman/v3): every kind of app/v2, with build added to installSource, as hubman v3 installs from a release archive or a build of the tag (config/v2 install). Its feature list, config, location and confirm answers, version, help and question are app/v2's. The step from app/v2 is contracts UpgradeHubmanV3"
+  - new: naywee/hubman/config/v2
+    old: [naywee/hubman/config/v1]
     app: hubman
     kinds: [Config]
-    note: "hubman's config.yaml as a Resource (hubman/v2 config.schema.json, on mankit/v3 app-config): mankit's keys and hubman's in spec. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
+    note: "hubman's config.yaml as a Resource (hubman/v3 config.schema.json, on mankit/v3 app-config): mankit's keys and hubman's in spec, with install, keys and markers added. config/v1 (hubman/v2 config.schema.json) is the same without them; the step from it is contracts UpgradeHubmanConfig. The bare config.yaml before config/v1, the same keys at the top and no apiVersion, is moved into spec once by mankit itself"
   - new: naywee/hubman/catalog/v2
     old: [naywee/hubman/catalog/v1]
     app: hubman
