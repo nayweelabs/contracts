@@ -4,13 +4,18 @@ package contracts
 import (
 	"bytes"
 	"embed"
+	"errors"
 	"fmt"
 	"io/fs"
 	"path"
+	"slices"
 	"strings"
 	"sync"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
+	"github.com/santhosh-tekuri/jsonschema/v6/kind"
+	"golang.org/x/text/language"
+	"golang.org/x/text/message"
 )
 
 // FS is every schema (<dir>/<version>/<name>.schema.json), sample (<dir>/<version>/samples/<name>.json) and table (<dir>/<version>/<name>.yaml).
@@ -38,28 +43,135 @@ func (releasedLoader) Load(url string) (any, error) {
 
 var (
 	compileOnce sync.Once
+	compiler    *jsonschema.Compiler
 	compiled    map[string]*jsonschema.Schema
 	compileErr  error
+	// compileMu guards compiler and compiled after the first compile: a fragment is compiled the first time it is asked for, under the write lock; lookups share the read lock.
+	compileMu sync.RWMutex
 )
 
-// Validate checks doc, a JSON document, against the schema at path in FS, such as envelope/v1/envelope.schema.json; many goroutines may call it at once.
-func Validate(schema string, doc []byte) error {
-	all, err := schemas()
+// Invalid is a document a schema refused, with each failure as data, so a caller decides by where it failed, never by the text (G-STACK-15).
+type Invalid struct {
+	Failures []Failure
+	cause    *jsonschema.ValidationError
+}
+
+// Failure is one place a document breaks its schema.
+type Failure struct {
+	// Location is the JSON pointer (RFC 6901) of the failing value in the document; "" is the whole document.
+	Location string
+	// Keyword is the schema keyword that failed, such as "required", "dependentRequired", "not" or "pattern"; "" when the schema is false, as for a key unevaluatedProperties refuses.
+	Keyword string
+	// Message says what is wrong, for people; it may change.
+	Message string
+}
+
+// Error is the validator's own text; an Invalid made outside Validate, such as a test fake, is written from its Failures.
+func (e *Invalid) Error() string {
+	if e.cause != nil {
+		return e.cause.Error()
+	}
+	var b strings.Builder
+	b.WriteString("the document breaks its schema")
+	for _, f := range e.Failures {
+		b.WriteString("; at '" + f.Location + "': " + f.Message)
+	}
+	return b.String()
+}
+
+// Unwrap gives the validator's own error, so callers that read it keep working; nil for an Invalid made outside Validate.
+func (e *Invalid) Unwrap() error {
+	if e.cause == nil {
+		return nil
+	}
+	return e.cause
+}
+
+// Validate checks doc, a JSON document, against the schema at p, a path in FS with an optional JSON pointer fragment (as in Closure), such as envelope/v1/envelope.schema.json or designer/v3/defs.schema.json#/$defs/document. A document the schema refuses gives an *Invalid; many goroutines may call it at once.
+func Validate(p string, doc []byte) error {
+	s, err := schemaAt(p)
 	if err != nil {
 		return err
-	}
-	s, ok := all[schema]
-	if !ok {
-		return fmt.Errorf("no schema %s in contracts", schema)
 	}
 	value, err := jsonschema.UnmarshalJSON(bytes.NewReader(doc))
 	if err != nil {
 		return fmt.Errorf("the document is not JSON: %w", err)
 	}
-	return s.Validate(value)
+	err = s.Validate(value)
+	var cause *jsonschema.ValidationError
+	if !errors.As(err, &cause) {
+		return err
+	}
+	return &Invalid{Failures: failures(cause, nil), cause: cause}
 }
 
-// schemas compiles every schema once, by its path: the compiler is not safe for many goroutines, a compiled schema is.
+// englishText prints a failure's message the way the validator's own error text does.
+var englishText = message.NewPrinter(language.English)
+
+// failures appends each leaf of e's tree: the leaves say what failed, the inner nodes only group them. A leaf of extra properties gives one failure per key, at that key, so a caller places each by data alone.
+func failures(e *jsonschema.ValidationError, found []Failure) []Failure {
+	if len(e.Causes) == 0 {
+		var keyword string
+		if path := e.ErrorKind.KeywordPath(); len(path) > 0 {
+			keyword = path[0]
+		} else if _, ok := e.ErrorKind.(*kind.Not); ok {
+			// the validator names no keyword path for a failed not
+			keyword = "not"
+		}
+		if extra, ok := e.ErrorKind.(*kind.AdditionalProperties); ok {
+			for _, key := range extra.Properties {
+				one := &kind.AdditionalProperties{Properties: []string{key}}
+				found = append(found, Failure{Location: pointerOf(append(slices.Clip(e.InstanceLocation), key)), Keyword: keyword, Message: one.LocalizedString(englishText)})
+			}
+			return found
+		}
+		return append(found, Failure{Location: pointerOf(e.InstanceLocation), Keyword: keyword, Message: e.ErrorKind.LocalizedString(englishText)})
+	}
+	for _, c := range e.Causes {
+		found = failures(c, found)
+	}
+	return found
+}
+
+// pointerOf writes tokens as a JSON pointer.
+func pointerOf(tokens []string) string {
+	var b strings.Builder
+	escape := strings.NewReplacer("~", "~0", "/", "~1")
+	for _, t := range tokens {
+		b.WriteString("/" + escape.Replace(t))
+	}
+	return b.String()
+}
+
+// schemaAt is the compiled schema at p; a fragment is compiled by the same compiler as its file, once.
+func schemaAt(p string) (*jsonschema.Schema, error) {
+	if _, err := schemas(); err != nil {
+		return nil, err
+	}
+	compileMu.RLock()
+	s, ok := compiled[p]
+	compileMu.RUnlock()
+	if ok {
+		return s, nil
+	}
+	compileMu.Lock()
+	defer compileMu.Unlock()
+	if s, ok := compiled[p]; ok {
+		return s, nil
+	}
+	_, _, root, err := address(p)
+	if err != nil {
+		return nil, err
+	}
+	s, err = compiler.Compile(root)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", p, err)
+	}
+	compiled[p] = s
+	return s, nil
+}
+
+// schemas compiles every schema file once, by its path, so a broken schema fails at the first call: the compiler is not safe for many goroutines, a compiled schema is.
 func schemas() (map[string]*jsonschema.Schema, error) {
 	compileOnce.Do(func() {
 		c := jsonschema.NewCompiler()
@@ -86,7 +198,7 @@ func schemas() (map[string]*jsonschema.Schema, error) {
 			}
 			all[p] = s
 		}
-		compiled = all
+		compiler, compiled = c, all
 	})
 	return compiled, compileErr
 }
