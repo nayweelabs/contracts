@@ -85,3 +85,16 @@ func TestValidateNamesTheKeywordOfEachFailure(t *testing.T) {
 		t.Fatalf("got %v, want one failure of keyword required", err)
 	}
 }
+
+func TestAFragmentThatIsNotASchemaIsRefusedByName(t *testing.T) {
+	for _, p := range []string{"designer/v3/defs.schema.json#/$defs", "designer/v3/defs.schema.json#/$defs/document/properties"} {
+		err := contracts.Validate(p, []byte(`42`))
+		var invalid *contracts.Invalid
+		if err == nil || errors.As(err, &invalid) || !strings.Contains(err.Error(), "is not a schema") {
+			t.Errorf("Validate(%s): got %v, want it refused as not a schema", p, err)
+		}
+		if _, _, err := contracts.Closure(p); err == nil || !strings.Contains(err.Error(), "is not a schema") {
+			t.Errorf("Closure(%s): got %v, want it refused as not a schema", p, err)
+		}
+	}
+}

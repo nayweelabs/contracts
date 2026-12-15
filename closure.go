@@ -57,7 +57,7 @@ func Closure(p string) (root string, schemas map[string]json.RawMessage, err err
 	return root, schemas, nil
 }
 
-// address is the file of p, a path in FS with an optional JSON pointer fragment, the fragment's pointer, and p as an address: the file's $id with the fragment, which must name a part of the file.
+// address is the file of p, a path in FS with an optional JSON pointer fragment, the fragment's pointer, and p as an address: the file's $id with the fragment, which must name a schema in the file.
 func address(p string) (f *indexedSchema, pointer, root string, err error) {
 	file, fragment, _ := strings.Cut(p, "#")
 	idx, err := index()
@@ -72,8 +72,12 @@ func address(p string) (f *indexedSchema, pointer, root string, err error) {
 	if err != nil {
 		return nil, "", "", fmt.Errorf("%s: %w", p, err)
 	}
-	if _, err := point(f.doc, pointer); err != nil {
+	node, err := point(f.doc, pointer)
+	if err != nil {
 		return nil, "", "", fmt.Errorf("%s: %w", p, err)
+	}
+	if !schemaPlace(pointer, node) {
+		return nil, "", "", fmt.Errorf("%s: %s is not a schema", p, pointer)
 	}
 	root = f.id
 	if pointer != "" {
@@ -110,8 +114,7 @@ func point(doc any, pointer string) (any, error) {
 		return nil, fmt.Errorf("the fragment %q is not a JSON pointer", pointer)
 	}
 	node := doc
-	for _, token := range strings.Split(pointer[1:], "/") {
-		token = strings.NewReplacer("~1", "/", "~0", "~").Replace(token)
+	for _, token := range tokensOf(pointer) {
 		switch n := node.(type) {
 		case map[string]any:
 			next, ok := n[token]
@@ -130,4 +133,46 @@ func point(doc any, pointer string) (any, error) {
 		}
 	}
 	return node, nil
+}
+
+// tokensOf is a JSON pointer's tokens, unescaped.
+func tokensOf(pointer string) []string {
+	if pointer == "" {
+		return nil
+	}
+	tokens := strings.Split(pointer[1:], "/")
+	for i, t := range tokens {
+		tokens[i] = strings.NewReplacer("~1", "/", "~0", "~").Replace(t)
+	}
+	return tokens
+}
+
+// Draft 2020-12 keywords by what their value holds: one schema, an array of schemas, or schemas by name.
+var (
+	oneSchema    = map[string]bool{"items": true, "additionalProperties": true, "unevaluatedItems": true, "unevaluatedProperties": true, "not": true, "if": true, "then": true, "else": true, "contains": true, "propertyNames": true, "contentSchema": true}
+	schemaArray  = map[string]bool{"allOf": true, "anyOf": true, "oneOf": true, "prefixItems": true}
+	schemasByKey = map[string]bool{"$defs": true, "definitions": true, "properties": true, "patternProperties": true, "dependentSchemas": true}
+)
+
+// schemaPlace reports whether node, at pointer in a schema file, is a schema: an object or boolean reached through schema keywords only, so a fragment one token short (#/$defs) never validates nothing.
+func schemaPlace(pointer string, node any) bool {
+	const schema, many, other = 0, 1, 2
+	at := schema
+	for _, t := range tokensOf(pointer) {
+		switch {
+		case at == many:
+			at = schema
+		case at == schema && oneSchema[t]:
+			at = schema
+		case at == schema && (schemaArray[t] || schemasByKey[t]):
+			at = many
+		default:
+			at = other
+		}
+	}
+	switch node.(type) {
+	case map[string]any, bool:
+		return at == schema
+	}
+	return false
 }
