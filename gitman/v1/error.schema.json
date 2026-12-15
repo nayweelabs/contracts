@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/error.schema.json",
+  "title": "error",
+  "description": "What any gitman command answers with -o json when it failed: no data, and why in errors, so a reader tells a failed run from a good one by kind alone, whatever command it ran. A command that did its work answers its own kind.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always Error, the kind of a failed run's answer, so a reader knows there is no data to read.",
+          "const": "Error"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "Always null: a failed run has no answer to give.",
+          "type": "null"
+        },
+        "errors": {
+          "description": "Why the run failed, at least one Problem (problem/v2), so a reader decides by each one's type and reason.",
+          "minItems": 1
+        }
+      }
+    }
+  ]
+}

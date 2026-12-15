@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/gitman.branch.created.schema.json",
+  "title": "branch created",
+  "description": "A local branch was made. Sent on GET /api/events while live events are on.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the repository gitman serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always gitman.branch.created (ADR-E2).",
+          "const": "gitman.branch.created"
+        },
+        "subject": {
+          "description": "The new branch.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "What changed.",
+          "type": "object",
+          "required": [
+            "branch",
+            "commit"
+          ],
+          "properties": {
+            "branch": {
+              "description": "The new branch.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                }
+              ]
+            },
+            "commit": {
+              "description": "The commit it starts at.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

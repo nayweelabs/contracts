@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/gitman.branch.pushed.schema.json",
+  "title": "branch pushed",
+  "description": "A push from this clone took a local branch's commit to its remote: the remote-tracking branch moved to the commit the local branch holds, which did not move itself, and git's reflog for it says update by push. A fetch of a commit pushed from another clone is not one; with no reflog (core.logAllRefUpdates off) any such move counts. Sent on GET /api/events while live events are on.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the repository gitman serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always gitman.branch.pushed (ADR-E2).",
+          "const": "gitman.branch.pushed"
+        },
+        "subject": {
+          "description": "The local branch that was pushed.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "What changed.",
+          "type": "object",
+          "required": [
+            "branch",
+            "commit",
+            "upstream"
+          ],
+          "properties": {
+            "branch": {
+              "description": "The local branch that was pushed.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                }
+              ]
+            },
+            "commit": {
+              "description": "The commit the remote now holds.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                }
+              ]
+            },
+            "upstream": {
+              "description": "The remote-tracking branch that moved, such as origin/main.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

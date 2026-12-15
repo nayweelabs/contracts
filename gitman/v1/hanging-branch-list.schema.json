@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/hanging-branch-list.schema.json",
+  "title": "hanging branch list",
+  "description": "The local branches left behind, as `gitman branches --hanging -o json` gives them: merged into the base, or following an upstream deleted on the remote, so a person can clean them up (gitman branches clean). None left behind is an empty list.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always HangingBranchList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "HangingBranchList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The base and the branches left behind against it.",
+          "type": "object",
+          "required": [
+            "base",
+            "branches"
+          ],
+          "properties": {
+            "base": {
+              "description": "The branch merged is judged against.",
+              "$ref": "defs.schema.json#/$defs/branchName"
+            },
+            "branches": {
+              "description": "The branches left behind, newest first.",
+              "type": "array",
+              "items": {
+                "description": "One branch left behind and why: merged, or its row's upstream_gone, or both.",
+                "type": "object",
+                "required": [
+                  "branch",
+                  "merged"
+                ],
+                "properties": {
+                  "branch": {
+                    "description": "The branch's row.",
+                    "$ref": "defs.schema.json#/$defs/branch"
+                  },
+                  "merged": {
+                    "description": "Whether the base already holds everything on it.",
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

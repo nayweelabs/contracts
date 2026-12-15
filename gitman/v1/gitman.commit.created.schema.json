@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/gitman.commit.created.schema.json",
+  "title": "commit created",
+  "description": "A new commit at the tip of a local branch: one no ref reached before, as a commit, an amend, a cherry-pick or a merge commit makes. A move whose reflog reason is a rebase or a reset is gitman.branch.rebased or gitman.branch.reset instead; one to a commit some ref already reached is gitman.branch.moved, or gitman.branch.pulled when it moves to its upstream. Sent on GET /api/events while live events are on.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the repository gitman serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always gitman.commit.created (ADR-E2).",
+          "const": "gitman.commit.created"
+        },
+        "subject": {
+          "description": "The new commit.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "What changed.",
+          "type": "object",
+          "required": [
+            "commit",
+            "branch"
+          ],
+          "properties": {
+            "commit": {
+              "description": "The new commit, now the branch's tip.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                }
+              ]
+            },
+            "branch": {
+              "description": "The branch the commit was made on.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/gitman.tag.created.schema.json",
+  "title": "tag created",
+  "description": "A tag was made. Sent on GET /api/events while live events are on.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the repository gitman serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always gitman.tag.created (ADR-E2).",
+          "const": "gitman.tag.created"
+        },
+        "subject": {
+          "description": "The tag's name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "What changed.",
+          "type": "object",
+          "required": [
+            "tag",
+            "commit"
+          ],
+          "properties": {
+            "tag": {
+              "description": "The tag's name, such as v1.4.0.",
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "description": "The commit it names; for an annotated tag, the commit the tag points at.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

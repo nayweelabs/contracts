@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/gitman.branch.moved.schema.json",
+  "title": "branch moved",
+  "description": "A local branch moved with no new commit, for a reason gitman does not name otherwise: git update-ref, a fast-forward to another branch's commit, a forced fetch into a local branch, a branch forced to another commit or another tool. The fallback after gitman.branch.rebased, gitman.branch.reset, gitman.branch.pulled and gitman.commit.created. Sent on GET /api/events while live events are on.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the repository gitman serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always gitman.branch.moved (ADR-E2).",
+          "const": "gitman.branch.moved"
+        },
+        "subject": {
+          "description": "The local branch that moved.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "What changed.",
+          "type": "object",
+          "required": [
+            "branch",
+            "commit",
+            "from",
+            "reason"
+          ],
+          "properties": {
+            "branch": {
+              "description": "The local branch that moved.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/branchName"
+                }
+              ]
+            },
+            "commit": {
+              "description": "The commit the branch holds now.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                }
+              ]
+            },
+            "from": {
+              "description": "The commit the branch held before.",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/hash"
+                }
+              ]
+            },
+            "reason": {
+              "description": "The reason git wrote in the branch's reflog for this move, such as \"reset: moving to HEAD~1\"; empty when git wrote none.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/repo-list.schema.json",
+  "title": "repo list",
+  "description": "The repositories gitman knows, config.yaml's repos (app-config.schema.json), as `nw-gitman repo list -o json` gives them; repo add and repo remove answer the list after their change. None is an empty list.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always RepoList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RepoList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is gitman, as the answer is about the machine, not a repository.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The known repositories, in config.yaml's order.",
+          "type": "array",
+          "items": {
+            "description": "One known repository.",
+            "type": "object",
+            "required": [
+              "name",
+              "path",
+              "gone"
+            ],
+            "properties": {
+              "name": {
+                "description": "The name it shows under: config.yaml's name, else the folder's name.",
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "description": "Its absolute path, as config.yaml's repos holds it.",
+                "type": "string",
+                "pattern": "^/"
+              },
+              "gone": {
+                "description": "true when the folder is not there any more; it stays listed until it is removed.",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

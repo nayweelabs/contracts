@@ -1,0 +1,43 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "Branch",
+  "source": {
+    "name": "shop",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": {
+    "name": "feature/cart",
+    "current": true,
+    "upstream": {
+      "name": "origin/feature/cart",
+      "gone": false,
+      "ahead": 1,
+      "behind": 0
+    },
+    "base": {
+      "name": "main",
+      "ahead": 3,
+      "behind": 1,
+      "merged": false
+    },
+    "last_commit": {
+      "hash": "7b60bcc2a91f3e27c0d4b5e6f708192a3b4c5d6e",
+      "short": "7b60bcc",
+      "author": {
+        "name": "Ada Example",
+        "email": "ada@example.com",
+        "date": "2026-12-09T14:02:11+01:00"
+      },
+      "subject": "Add cart total"
+    },
+    "created_from": {
+      "branch": "main",
+      "hash": "2627b0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3",
+      "date": "2026-12-08T16:20:00+01:00"
+    },
+    "worktree": "/home/user/projects/shop"
+  },
+  "errors": []
+}

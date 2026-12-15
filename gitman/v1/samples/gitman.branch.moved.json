@@ -1,0 +1,16 @@
+{
+  "specversion": "1.0",
+  "id": "4f1c2a9e7b3d5c60-9",
+  "source": "/gitman/shop",
+  "type": "gitman.branch.moved",
+  "subject": "feature/cart",
+  "time": "2026-12-10T10:12:12Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "branch": "feature/cart",
+    "commit": "8e031104d2c7a9b16e5f4a3b2c1d0e9f8a7b6c5d",
+    "from": "7b60bcc1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7",
+    "reason": ""
+  },
+  "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b9c7c989f97918e1-01"
+}

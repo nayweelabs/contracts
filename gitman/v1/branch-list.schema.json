@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/branch-list.schema.json",
+  "title": "branch list",
+  "description": "Branches, local ones first and each group newest first, as `gitman branches -o json` gives them; with -a the remote-tracking ones too. An empty list is an answer.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always BranchList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "BranchList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is the repository's folder name.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The branches.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/branch"
+          }
+        }
+      }
+    }
+  ]
+}

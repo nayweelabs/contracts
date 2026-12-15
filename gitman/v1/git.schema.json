@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/git.schema.json",
+  "title": "git",
+  "description": "The git program gitman runs, as `nw-gitman git show -o json` gives it: which one, its version and where the choice came from. The version answer (version/v2) is the same for every app and holds no app's details, so the git gitman uses is this kind of gitman's own. A git that is missing or too old answers the Error kind instead, with the reason git_missing or git_too_old.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/gitman/app/v1: the form of gitman's answers (apiversion/v2/forms.yaml).",
+          "const": "naywee/gitman/app/v1"
+        },
+        "kind": {
+          "description": "Always Git, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Git"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here. Its name is gitman, as the answer is about the machine, not a repository.",
+          "properties": {
+            "app": {
+              "description": "Always gitman, its product ID, since only gitman gives this answer.",
+              "const": "gitman"
+            },
+            "contract": {
+              "description": "Always v1, the contract version this schema belongs to.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The git in use; what config.yaml's git key means is its description in app-config.schema.json.",
+          "type": "object",
+          "required": [
+            "path",
+            "version",
+            "from",
+            "needed"
+          ],
+          "properties": {
+            "path": {
+              "description": "The absolute path of the git program gitman runs.",
+              "type": "string",
+              "pattern": "^/"
+            },
+            "version": {
+              "description": "Its version, as git --version says it, such as 2.47.1.",
+              "type": "string",
+              "minLength": 1
+            },
+            "from": {
+              "description": "Where the choice came from: default, the git found first on PATH (config.yaml's git is default, empty or left out); config, the path config.yaml's git names.",
+              "enum": [
+                "default",
+                "config"
+              ]
+            },
+            "needed": {
+              "description": "The oldest git version gitman works with; an older git is refused at start with git_too_old.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/gitman/v1/gitman.stream.gapped.schema.json",
+  "title": "stream gapped",
+  "description": "A reader missed events and reads the repository again; the shared shape of mankit/v1, so a reader handles a gap the same way as every other app's.",
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/stream.gapped.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the repository gitman serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always gitman.stream.gapped (ADR-E2).",
+          "const": "gitman.stream.gapped"
+        }
+      }
+    }
+  ]
+}

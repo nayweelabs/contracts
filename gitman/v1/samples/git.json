@@ -1,0 +1,17 @@
+{
+  "apiVersion": "naywee/gitman/app/v1",
+  "kind": "Git",
+  "source": {
+    "name": "gitman",
+    "app": "gitman",
+    "version": "v3.0.0",
+    "contract": "v1"
+  },
+  "data": {
+    "path": "/usr/local/bin/git",
+    "version": "2.47.1",
+    "from": "default",
+    "needed": "2.23.0"
+  },
+  "errors": []
+}

@@ -1,0 +1,124 @@
+asyncapi: 3.0.0
+info:
+  title: gitman events
+  version: v1
+  description: What changed in a repository, sent on GET /api/events of nw-gitman serve as CloudEvents (event/v1) while live events are on; source /gitman/<repository folder>, subject the branch, commit, tag or path. The server watches git's own files while a stream is open, so a change shows however it was made.
+channels:
+  events:
+    address: /api/events
+    messages:
+      branchPushed:
+        $ref: '#/components/messages/branchPushed'
+      branchPulled:
+        $ref: '#/components/messages/branchPulled'
+      branchSwitched:
+        $ref: '#/components/messages/branchSwitched'
+      branchCreated:
+        $ref: '#/components/messages/branchCreated'
+      branchDeleted:
+        $ref: '#/components/messages/branchDeleted'
+      branchMoved:
+        $ref: '#/components/messages/branchMoved'
+      branchRebased:
+        $ref: '#/components/messages/branchRebased'
+      branchReset:
+        $ref: '#/components/messages/branchReset'
+      commitCreated:
+        $ref: '#/components/messages/commitCreated'
+      tagCreated:
+        $ref: '#/components/messages/tagCreated'
+      fileDeleted:
+        $ref: '#/components/messages/fileDeleted'
+      streamGapped:
+        $ref: '#/components/messages/streamGapped'
+operations:
+  sendEvents:
+    action: send
+    channel:
+      $ref: '#/channels/events'
+components:
+  messages:
+    branchPushed:
+      name: gitman.branch.pushed
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.pushed.schema.json
+    branchPulled:
+      name: gitman.branch.pulled
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.pulled.schema.json
+    branchSwitched:
+      name: gitman.branch.switched
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.switched.schema.json
+    branchCreated:
+      name: gitman.branch.created
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.created.schema.json
+    branchDeleted:
+      name: gitman.branch.deleted
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.deleted.schema.json
+    branchMoved:
+      name: gitman.branch.moved
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.moved.schema.json
+    branchRebased:
+      name: gitman.branch.rebased
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.rebased.schema.json
+    branchReset:
+      name: gitman.branch.reset
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.branch.reset.schema.json
+    commitCreated:
+      name: gitman.commit.created
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.commit.created.schema.json
+    tagCreated:
+      name: gitman.tag.created
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.tag.created.schema.json
+    fileDeleted:
+      name: gitman.file.deleted
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.file.deleted.schema.json
+    streamGapped:
+      name: gitman.stream.gapped
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: gitman.stream.gapped.schema.json
