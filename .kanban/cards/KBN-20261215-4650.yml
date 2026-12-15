@@ -12,16 +12,17 @@ spec:
   work:
     agent: claude-opus-5-5
     branch: feat/line-label-shape/pill-place
-  description: |
+  description: |+
     #feature #product:contracts #epic:designer-ui-styles #feature:line-label-shape
 
     # designer/v3: a line label's place in the layout
 
     ## Why
-    Designer card KBN-20261215-5aef: tidy places each line label clear of boxes and of the labels placed before it, and writes where it sits into layout.yml, as it does for a line badge, so the board draws the label where tidy put it (one home for the place). layout-file's line closes its properties, so designer/v3 (not released, CT-RULE-1) needs the field.
+    Designer's card for line labels kept apart: tidy places each line label clear of boxes and of the labels placed before it, and writes where it sits into layout.yml, as it does for a line badge, so the board draws the label where tidy put it (one home for the place). layout-file's line closes its properties, so designer/v3 (not released, CT-RULE-1) needs the field.
 
     ## What
     - `designer/v3/layout-file.schema.json` line: optional `label: {along}`, how far along the line its label sits, from 0 to 1.
+    - The label place holds from layout version 4, as sides from version 3: `designer/v3/design-contents.schema.json` lets a bare layout.yml say version 4.
     - `designer/v3/defs.schema.json` tidy move: `what` may be `label` (a line's label placed anew).
     - Samples: the v3 layout-file sample places one label; the v2-v3 upgrade adds nothing (v2 has neither).
 
@@ -31,3 +32,4 @@ spec:
 
     ## Open
     none
+
