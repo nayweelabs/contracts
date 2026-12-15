@@ -10,25 +10,9 @@ import (
 
 // Closure is the schema at p, a path in FS with an optional JSON pointer fragment (RFC 6901, percent-encoded as in a URI) such as designer/v3/defs.schema.json#/$defs/document, and every schema it reaches by $ref: root is the $id of p's file with the fragment, and schemas holds each reached file's text by its $id, and also by the released address a $ref names it by when that differs (CT-RULE-1 keeps such a $ref's text), so a reader follows every $ref without contracts. A fragment root reaches only what its part of the file reaches.
 func Closure(p string) (root string, schemas map[string]json.RawMessage, err error) {
-	file, fragment, _ := strings.Cut(p, "#")
-	idx, err := index()
+	f, pointer, root, err := address(p)
 	if err != nil {
 		return "", nil, err
-	}
-	f, ok := idx.byPath[file]
-	if !ok {
-		return "", nil, fmt.Errorf("no schema %s in contracts", file)
-	}
-	pointer, err := url.PathUnescape(fragment)
-	if err != nil {
-		return "", nil, fmt.Errorf("%s: %w", p, err)
-	}
-	if _, err := point(f.doc, pointer); err != nil {
-		return "", nil, fmt.Errorf("%s: %w", p, err)
-	}
-	root = f.id
-	if pointer != "" {
-		root += "#" + (&url.URL{Fragment: pointer}).EscapedFragment()
 	}
 	schemas = map[string]json.RawMessage{}
 	// A part is one place a $ref names: the walk follows what each part holds, so it takes no more than the root reaches.
@@ -71,6 +55,31 @@ func Closure(p string) (root string, schemas map[string]json.RawMessage, err err
 		}
 	}
 	return root, schemas, nil
+}
+
+// address is the file of p, a path in FS with an optional JSON pointer fragment, the fragment's pointer, and p as an address: the file's $id with the fragment, which must name a part of the file.
+func address(p string) (f *indexedSchema, pointer, root string, err error) {
+	file, fragment, _ := strings.Cut(p, "#")
+	idx, err := index()
+	if err != nil {
+		return nil, "", "", err
+	}
+	f, ok := idx.byPath[file]
+	if !ok {
+		return nil, "", "", fmt.Errorf("no schema %s in contracts", file)
+	}
+	pointer, err = url.PathUnescape(fragment)
+	if err != nil {
+		return nil, "", "", fmt.Errorf("%s: %w", p, err)
+	}
+	if _, err := point(f.doc, pointer); err != nil {
+		return nil, "", "", fmt.Errorf("%s: %w", p, err)
+	}
+	root = f.id
+	if pointer != "" {
+		root += "#" + (&url.URL{Fragment: pointer}).EscapedFragment()
+	}
+	return f, pointer, root, nil
 }
 
 // refs appends every $ref value in node to found.
