@@ -1,0 +1,25 @@
+{
+  "apiVersion": "naywee/hubman/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "hubman"
+  },
+  "spec": {
+    "theme": "nord",
+    "background": "auto",
+    "confirm": {
+      "delete": "name",
+      "settings": "never"
+    },
+    "queue.wait": "45s",
+    "features": {
+      "off": [
+        "release-notes"
+      ]
+    },
+    "prefix": "~/.local",
+    "check_updates": "daily",
+    "github": "ssh",
+    "ssh_key": "~/.ssh/id_ed25519"
+  }
+}

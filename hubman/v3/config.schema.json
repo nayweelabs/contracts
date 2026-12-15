@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ElderlyGate/contracts/hubman/v3/config.schema.json",
+  "title": "config",
+  "description": "hubman's config.yaml in the form naywee/hubman/config/v2: mankit/v3 app-config's header and keys, with hubman's own keys beside mankit's and nothing else, so a typo in a key is refused. spec is closed (CT-RULE-4) because two hubman versions never share this file: each form is read by the hubman that writes it. A bare config.yaml, the form before config/v1 with the same keys at the top and no apiVersion, is moved into spec by mankit, as mankit/v3 app-config says. config/v1 (hubman/v2 config.schema.json) is the same without install, keys and markers; contracts UpgradeHubmanConfig moves a v1 file up. A key mankit adds later is a new hubman config form. It takes mankit/v3 app-config's metadata and spec by $defs, not the whole schema, as that fixes the form at config/v1.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/hubman/config/v2, the form of hubman's config file (apiversion/v2/forms.yaml), so a reader knows which schema it meets.",
+      "const": "naywee/hubman/config/v2"
+    },
+    "kind": {
+      "description": "Always Config, the kind of this file.",
+      "const": "Config"
+    },
+    "metadata": {
+      "description": "What names the file, as mankit/v3 app-config's metadata, its id narrowed to hubman's.",
+      "allOf": [
+        {
+          "$ref": "../../mankit/v3/app-config.schema.json#/$defs/metadata"
+        }
+      ],
+      "properties": {
+        "id": {
+          "description": "Always hubman, hubman's product ID, so a config copied into another app's folder is refused rather than read as that app's.",
+          "const": "hubman"
+        }
+      }
+    },
+    "spec": {
+      "description": "mankit's keys (mankit/v3 app-config $defs.spec: theme, background, confirm, commands, queue.wait, queue.limit, features) and hubman's own (prefix, check_updates, github, ssh_key, install, keys, markers). Every key may be left out: a key not set takes its default, as nw-hubman config list shows it.",
+      "allOf": [
+        {
+          "$ref": "../../mankit/v3/app-config.schema.json#/$defs/spec"
+        }
+      ],
+      "properties": {
+        "prefix": {
+          "description": "hubman's: the install root hubman places products under; --prefix remembers one, and $PREFIX applies when it is unset. Its default is ~/.local; a leading ~ is the home folder.",
+          "type": "string",
+          "minLength": 1
+        },
+        "check_updates": {
+          "description": "hubman's: whether hubman says after a command that new releases are out: daily looks for them once a day, never does not look. Its default is daily.",
+          "enum": [
+            "daily",
+            "never"
+          ]
+        },
+        "github": {
+          "description": "hubman's: how hubman reaches GitHub: https, over HTTPS, with a token for private repos; ssh, git over the person's SSH key (nw-hubman token show says which is in use). It does not pick where a product comes from: install does. Its default is https.",
+          "enum": [
+            "https",
+            "ssh"
+          ]
+        },
+        "ssh_key": {
+          "description": "hubman's: the private key file git and ssh offer GitHub, and no other, for github: ssh and products cloned over SSH; a leading ~ is the home folder. hubman refuses a file that is not a usable private key. Left out, git and ssh choose as they would.",
+          "type": "string",
+          "minLength": 1
+        },
+        "install": {
+          "description": "hubman's: where an install or update takes a product from, by its installSource word (defs.schema.json installSource, where release and build are written): release or build. --build picks build for one run. A release archive of a private repo needs a GitHub token whatever github is; with none the install stops, with the problem reason release_needs_token (problem/v2). Its default is release.",
+          "enum": [
+            "release",
+            "build"
+          ]
+        },
+        "keys": {
+          "description": "hubman's: the key of any command, built-in or the person's, by its id, over its default or its own key; a key set here moves a built-in command. A command not named keeps its default.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "defs.schema.json#/$defs/commandId"
+          },
+          "additionalProperties": {
+            "$ref": "defs.schema.json#/$defs/key"
+          }
+        },
+        "markers": {
+          "description": "hubman's: how each state shows on a product's row, by its state name: a letter and a theme colour. A state not named, or a field left out, keeps its default.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "defs.schema.json#/$defs/markerState"
+          },
+          "additionalProperties": {
+            "description": "One state's marker.",
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "letter": {
+                "description": "The one character (one code point, so an emoji with a variation selector does not fit) the row shows for the state, such as ✓ or U.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1
+              },
+              "color": {
+                "description": "The colour it is drawn in.",
+                "$ref": "defs.schema.json#/$defs/color"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  },
+  "additionalProperties": false
+}
