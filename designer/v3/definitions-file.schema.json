@@ -255,7 +255,7 @@
                 ]
               },
               "whenUndefined": {
-                "description": "What its control does when what it requires is missing: disabled, greyed out (the default), or invisible.",
+                "description": "What its control does when what it requires is missing: disabled, shown greyed out with its reason, which is the default when left out; or invisible.",
                 "enum": [
                   "disabled",
                   "invisible"
