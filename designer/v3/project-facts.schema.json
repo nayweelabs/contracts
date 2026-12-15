@@ -65,7 +65,7 @@
                 "minimum": 0
               },
               "problems": {
-                "description": "How many problems all its designs have: each unreadable file in DesignContents data.broken (design-contents.schema.json), each problem of the design's definitions, one for a design in an old form, and one for a design whose folder cannot be listed or whose components cannot be counted.",
+                "description": "How many problems all its designs have: each unreadable file in DesignContents data.broken (design-contents.schema.json), each problem of the design's definitions, one for a design in an old form, and one for a design whose components cannot be counted. A design whose folder cannot be listed counts as one problem only, without its definitions problems.",
                 "type": "integer",
                 "minimum": 0
               },
