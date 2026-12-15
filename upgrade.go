@@ -578,8 +578,9 @@ func swapForm(v any, from, to string) any {
 
 const designerV3 = "naywee/designer/app/v3"
 
-// UpgradeDesignerV3 is the step from designer/app/v2 to v3: both are on envelope/v3, and v3 only adds fields, each optional, and the kind IconList, so every v2 answer keeps its data and takes v3's form and contract.
+// UpgradeDesignerV3 is the step from designer/app/v2 to v3: both are on envelope/v3, and v3 adds fields, each optional, and the kind IconList, so every v2 answer keeps its data and takes v3's form and contract.
 // A v2 icon is always a glyph of one or two characters, which v3 reads as a glyph too, as an icon name is three characters or more (defs iconName).
+// The one field v3 drops is a Board's display.findingRail, as the board has no finding rail any more; nothing else depends on it.
 func UpgradeDesignerV3(v2 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := json.Unmarshal(v2, &doc); err != nil {
@@ -592,9 +593,21 @@ func UpgradeDesignerV3(v2 []byte) ([]byte, error) {
 	if err := Validate(DesignerSchema("v2", kind), v2); err != nil {
 		return nil, fmt.Errorf("not a designer/app/v2 %s: %w", kind, err)
 	}
+	if kind == "Board" {
+		dropFindingRail(doc["data"])
+	}
 	doc["apiVersion"] = designerV3
 	doc["source"].(map[string]any)["contract"] = "v3"
 	return encodeChecked(doc, DesignerSchema("v3", kind))
+}
+
+// dropFindingRail takes display.findingRail out of a v2 Board's resolved board, which v2 requires and v3 does not have.
+func dropFindingRail(data any) {
+	board, _ := data.(map[string]any)
+	resolved, _ := board["resolved"].(map[string]any)
+	if display, ok := resolved["display"].(map[string]any); ok {
+		delete(display, "findingRail")
+	}
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2 and v3 on envelope/v3 with mankit/v4's answers.
