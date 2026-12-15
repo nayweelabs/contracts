@@ -1,0 +1,29 @@
+{
+  "apiVersion": "naywee/acme-app/app/v3",
+  "kind": "LocationList",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "key": "config",
+      "label": "This app's config",
+      "path": "/home/ada/.config/naywee/acme-app/config.yaml"
+    },
+    {
+      "key": "data",
+      "label": "This app's data",
+      "path": "/home/ada/.local/share/naywee/acme-app"
+    },
+    {
+      "key": "token",
+      "label": "The server's token",
+      "path": "/home/ada/.local/share/naywee/acme-app/servers/token",
+      "note": "its path only; the link signs a browser in"
+    }
+  ],
+  "errors": []
+}

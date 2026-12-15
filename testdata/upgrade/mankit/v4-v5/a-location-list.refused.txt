@@ -1,0 +1,1 @@
+no mankit/v5 form: kind "LocationList"

@@ -892,6 +892,30 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 }
 
 // licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
+// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow): v5 only adds the tier pro, so a v4 answer keeps its data, and a LicenseShow's counts take pro, 0 as v4 has no pro feature. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+func UpgradeMankitV5(v4 []byte) ([]byte, error) {
+	var head struct {
+		Kind string `json:"kind"`
+	}
+	if err := json.Unmarshal(v4, &head); err != nil {
+		return nil, err
+	}
+	if !mankitAnswerIn("v5", head.Kind) || !mankitAnswerIn("v4", head.Kind) {
+		return nil, fmt.Errorf("no mankit/v5 form: kind %q is not an answer mankit/v5 changes", head.Kind)
+	}
+	if err := Validate(MankitSchema("v4", head.Kind), v4); err != nil {
+		return nil, fmt.Errorf("not a mankit/v4 %s: %w", head.Kind, err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v4, &doc); err != nil {
+		return nil, err
+	}
+	if data, ok := doc["data"].(map[string]any); ok && head.Kind == "LicenseShow" {
+		data["counts"].(map[string]any)["pro"] = 0
+	}
+	return encodeChecked(doc, MankitSchema("v5", head.Kind))
+}
+
 const licenseFileV3 = "naywee/mankit/license/v3"
 
 // UpgradeLicensePayload is the step from the payload of a naywee/mankit/license/v3 file (mankit/v3 license-payload) to license/v4's (mankit/v5 license-payload): each product's feature list becomes its features, with no tier, so it opens the same features. A new payload needs a new signature, so it moves a payload for nw-licenser to sign again, never a signed file.
