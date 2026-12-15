@@ -1,0 +1,26 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "FileCheck",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "config",
+    "problems": [
+      {
+        "line": 1,
+        "path": "/theme",
+        "detail": "value must be one of 'nord', 'paper'"
+      },
+      {
+        "line": 4,
+        "path": "/sync/token",
+        "detail": "got number, want string"
+      }
+    ]
+  },
+  "errors": []
+}

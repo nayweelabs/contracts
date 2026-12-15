@@ -1,0 +1,56 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "FileSchema",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "config",
+    "schema": "https://schemas.example.com/example/v1/app-config.schema.json",
+    "schemas": {
+      "https://schemas.example.com/example/v1/app-config.schema.json": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://schemas.example.com/example/v1/app-config.schema.json",
+        "description": "The example app's config.yaml.",
+        "type": "object",
+        "required": [
+          "theme"
+        ],
+        "properties": {
+          "theme": {
+            "description": "The colours the app draws with.",
+            "enum": [
+              "nord",
+              "paper"
+            ]
+          },
+          "sync": {
+            "$ref": "defs.schema.json#/$defs/sync"
+          }
+        },
+        "additionalProperties": false
+      },
+      "https://schemas.example.com/example/v1/defs.schema.json": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://schemas.example.com/example/v1/defs.schema.json",
+        "$defs": {
+          "sync": {
+            "description": "Where the app copies its notes to.",
+            "type": "object",
+            "properties": {
+              "token": {
+                "description": "The key the sync server takes.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "errors": []
+}

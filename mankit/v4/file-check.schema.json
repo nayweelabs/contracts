@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v4/file-check.schema.json",
+  "title": "file check",
+  "description": "What POST /api/schemas/{file}/check and <app> schema check <file> answer, on envelope/v3: the problems the server finds in a text for one file the app keeps by hand, checked against that file's schema (file-schema.schema.json), each on its line, so an editor shows them as a person types. It changes nothing, so it never asks; the text goes in a POST only because it is too long for an address.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always FileCheck, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "FileCheck"
+        },
+        "data": {
+          "description": "The file checked and what is wrong with its text.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "problems"
+          ],
+          "properties": {
+            "file": {
+              "description": "The app's word for the file the text was checked as, the same word as in file-schema.schema.json's data.file.",
+              "$ref": "file-schema.schema.json#/allOf/1/properties/data/properties/file"
+            },
+            "problems": {
+              "description": "Every problem found in the text, in the order of their lines; empty when the text is good, so a reader checks one list.",
+              "type": "array",
+              "items": {
+                "description": "One problem and where it is.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "line",
+                  "path",
+                  "detail"
+                ],
+                "properties": {
+                  "line": {
+                    "description": "The line of the text the problem is on, counted from 1, so an editor marks it; 0 when no line is known.",
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "path": {
+                    "description": "Where in the file's data the problem is, as a JSON pointer, such as /spec/theme; empty for the whole file or a text that is not YAML.",
+                    "type": "string",
+                    "format": "json-pointer"
+                  },
+                  "detail": {
+                    "description": "What is wrong, for a person to read; a program never decides by it.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
