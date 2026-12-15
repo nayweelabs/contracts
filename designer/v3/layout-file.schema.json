@@ -151,7 +151,7 @@
                       "additionalProperties": false
                     },
                     "label": {
-                      "description": "Where tidying put the line's label, clear of the boxes and of the labels placed before it, so the board draws it there: how far along the line by length.",
+                      "description": "Where tidying put the line's label, clear of the boxes and of the labels placed before it, so the board draws it there: how far along the line by length. Held from layout version 4, as sides from version 3: a bare layout.yml (layout/v1) at version 3 or below with a label is refused until `project migrate` brings it to 4.",
                       "type": "object",
                       "required": [
                         "along"
