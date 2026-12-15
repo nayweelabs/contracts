@@ -134,6 +134,10 @@
             "text": "design.yml: spec.board.ui.inspector.block written in tabs"
           },
           {
+            "code": "finding_rail_dropped",
+            "text": "design.yml: spec.board.display.findingRail taken out; the board has no finding rail"
+          },
+          {
             "code": "tags_part_to_labels",
             "text": "design.yml: spec.board.ui.node.block.parts tags → labels"
           }

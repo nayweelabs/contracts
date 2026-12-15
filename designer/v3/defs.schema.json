@@ -2773,10 +2773,6 @@
               "description": "Whether every finding is shown, not only those of the opened block.",
               "type": "boolean"
             },
-            "findingRail": {
-              "description": "Whether an opened block's findings are listed in a rail beside the board rather than around it.",
-              "type": "boolean"
-            },
             "focus": {
               "description": "Whether the board starts in the design's focus.",
               "type": "boolean"
@@ -2871,7 +2867,6 @@
           "required": [
             "groupsOpen",
             "allFindings",
-            "findingRail",
             "focus",
             "follow",
             "layout",

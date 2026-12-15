@@ -721,7 +721,6 @@
       "display": {
         "groupsOpen": true,
         "allFindings": false,
-        "findingRail": true,
         "focus": false,
         "follow": true,
         "layout": "rows",
