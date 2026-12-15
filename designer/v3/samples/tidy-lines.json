@@ -31,6 +31,19 @@
           "x": 430,
           "y": 160
         }
+      },
+      {
+        "id": "d95b85c68bbca1999bb26c11e0c97a54",
+        "name": "CMP-API--calls--CMP-DB",
+        "what": "label",
+        "from": {
+          "x": 470,
+          "y": 160
+        },
+        "to": {
+          "x": 350,
+          "y": 160
+        }
       }
     ]
   },
