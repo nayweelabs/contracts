@@ -1,0 +1,34 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261215-bfc0
+  title: 'designer/v3: an overlay gives its style labels bound'
+  created_at: 2026-12-15T06:46:55.227Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999850988388
+  tags: [feature, 'product:contracts', 'epic:designer-ui-styles', 'feature:overlay-labels']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/overlay-labels/overlay-labels
+  description: |
+    #feature #product:contracts #epic:designer-ui-styles #feature:overlay-labels
+
+    # designer/v3: an overlay gives its style labels bound
+
+    ## Why
+    An overlay (a rule about an action or an event) gave its style label inside `style` as its styles write it, so a page would have to bind a property or the tags itself: a second home for the binding rule beside the one that gives a box its labels.
+
+    ## What
+    - `designer/v3/defs.schema.json`: `styleOverlay` gets `labels: [drawnLabel]` (optional, at least one), worked out as a box's own; `style` says its labels are given in `labels`.
+    - The board sample gives one overlay a label; a bad sample with empty labels is refused.
+    - Unreleased designer/v3; an added optional field (CT-RULE-1).
+
+    ## Done when
+    - [ ] `styleOverlay.labels` is in the schema, described (CT-RULE-5).
+    - [ ] The sample holds it; the empty list is refused.
+    - [ ] `go test ./...` green.
+
+    ## Open
+    none
