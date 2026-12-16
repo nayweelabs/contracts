@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v4/app-config.schema.json",
   "title": "app config",
-  "description": "Designer's config.yaml in the form naywee/designer/config/v1, as designer/v3 app-config gives it, with one change: spec, each of mankit's keys (mankit/v4 app-config), projects and a project's sample may be empty (null), as a YAML key with nothing under it is, and Designer reads an empty one as left out, so every config Designer applies meets it. The form is the same, so a file of designer/v3 app-config meets this one and needs no step. A typo in a key is still refused. mankit moves a bare config.yaml into it once, by itself.",
+  "description": "Designer's config.yaml in the form naywee/designer/config/v1, as designer/v3 app-config gives it, with two changes, so it takes exactly the keys Designer applies: spec, each of mankit's keys Designer reads (mankit/v4 app-config), projects and a project's sample may be empty (null), as a YAML key with nothing under it is, and Designer reads an empty one as left out; and theme, background and commands, which Designer does not read and apply refuses, are refused here too. The form is the same, so it needs no step: every file Designer applied meets it. A typo in a key is still refused. mankit moves a bare config.yaml into it once, by itself.",
   "allOf": [
     {
       "$ref": "https://schemas.naywee.com/mankit/v4/app-config.schema.json"
@@ -30,6 +30,18 @@
         }
       ],
       "properties": {
+        "theme": {
+          "description": "Not a Designer key: Designer has no terminal theme, so apply refuses it, empty or not.",
+          "not": {}
+        },
+        "background": {
+          "description": "Not a Designer key: it goes with theme, which Designer does not read, so apply refuses it, empty or not.",
+          "not": {}
+        },
+        "commands": {
+          "description": "Not a Designer key: Designer has no palette commands of the person's own, so apply refuses it, empty or not.",
+          "not": {}
+        },
         "projects": {
           "description": "The projects added on this machine, in the order project list shows them; the board serves each. Empty lists none.",
           "type": [

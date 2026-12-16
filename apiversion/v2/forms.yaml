@@ -33,7 +33,7 @@ forms:
   - new: naywee/designer/config/v1
     app: designer
     kinds: [Config]
-    note: "Designer's config.yaml as a Resource (designer/v2 app-config.schema.json, on mankit/v3 app-config): mankit's keys and Designer's in spec. designer/v4 app-config.schema.json, on mankit/v4 app-config, is the same form with an empty (null) spec, key, projects or sample read as left out, as Designer reads them; it is the one to check a file against. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
+    note: "Designer's config.yaml as a Resource (designer/v2 app-config.schema.json, on mankit/v3 app-config): mankit's keys and Designer's in spec. designer/v4 app-config.schema.json, on mankit/v4 app-config, is the same form with an empty (null) spec, key, projects or sample read as left out and theme, background and commands refused, as Designer reads them; it is the one to check a file against. The bare config.yaml before it, the same keys at the top and no apiVersion, is moved into spec once by mankit itself, so it has no upgrade step"
   - new: naywee/designer/agent/v1
     app: designer
     kinds: [AgentInstructions]
