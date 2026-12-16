@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261216-bd82
+  title: 'yaml-editor: a schema answer names the document by apiVersion and kind'
+  created_at: 2026-12-16T09:06:41.179Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: in-progress
+  order: 0.5
+  summary: DocumentSchema and DocumentCheck answers in mankit/v4
+  tags: [feature, 'product:contracts', 'epic:yaml-editor', 'feature:document-schema']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/document-schema/document-schema
+  description: |
+    #feature #product:contracts #epic:yaml-editor #feature:document-schema
+
+    # yaml-editor: a schema answer names the document by apiVersion and kind
+
+    ## Why
+    mankit/v4's FileSchema and FileCheck name a document by the app's own file word (`config`). The one schema command (`schema show --kind [<apiVersion>:]<kind>`, `schema check` reading the text's header) names a document by its apiVersion and kind, so an editor opens any document by its header. The released FileSchema and FileCheck stay as they are (CT-RULE-1).
+
+    ## What
+    - `mankit/v4/document-schema.schema.json`: kind DocumentSchema; data `apiVersion`, `kind`, `schema` (root $id) and `schemas` (closure), as FileSchema has.
+    - `mankit/v4/document-check.schema.json`: kind DocumentCheck; data `apiVersion`, `kind` and `problems`, because FileCheck names the file word.
+    - Samples for both. No list answer: the known pairs go in an error's detail, and the default version is the app's choice.
+
+    ## Done when
+    - [ ] Both schemas compile, every field has a description, every `$ref` resolves in Closure.
+    - [ ] Both samples validate; Go tests show it.
+    - [ ] Lint, build and the changed tests green locally; CI runs the full suite.
+  lifecycle:
+    active_at: 2026-12-16T09:06:44.153Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
