@@ -37,9 +37,8 @@
           "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/on"
         },
         "by": {
-          "description": "What closed it; absent while it is on. An open word, as mankit/v1 defs' featureState by says, with the same known words, but license is a pro or enterprise feature that the active license does not open, while no trial runs (ADR-L2, L9).",
-          "type": "string",
-          "pattern": "^[a-z][a-z0-9_]*$"
+          "description": "mankit/v1's by, but the word license now also covers a pro feature: a pro or enterprise feature the active license does not open, while no trial runs (ADR-L2, L9).",
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/by"
         },
         "missing": {
           "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/featureState/properties/missing"

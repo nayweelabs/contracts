@@ -122,12 +122,8 @@
           "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/missing"
         },
         "from": {
-          "description": "Where the feature is unlocked from, worked out with state (ADR-L8, L9). license: the active license runs and opens it; trial: the active license does not run or does not open it, and the trial runs; none: nothing opens it, as a free feature needs nothing and a pro or enterprise feature with none is locked.",
-          "enum": [
-            "license",
-            "trial",
-            "none"
-          ]
+          "description": "mankit/v3's from, but a pro feature, like an enterprise one, is opened by a license or the trial and is locked with none (ADR-L8, L9).",
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/from"
         },
         "until": {
           "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/properties/until"
@@ -148,24 +144,8 @@
           "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/allOf/2"
         },
         {
-          "description": "A license or the trial opens only pro and enterprise features, so a free feature is never unlocked from one (ADR-L2, L9).",
-          "if": {
-            "required": [
-              "tier"
-            ],
-            "properties": {
-              "tier": {
-                "const": "free"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "from": {
-                "const": "none"
-              }
-            }
-          }
+          "description": "mankit/v3's rule that a free feature is never unlocked from a license or the trial; a license or the trial now opens pro features too (ADR-L2, L9).",
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/feature/allOf/3"
         },
         {
           "$ref": "defs.schema.json#/$defs/featureState/allOf/1"
@@ -198,9 +178,8 @@
           "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/license-show.schema.json#/$defs/data/properties/counts/properties/on"
         },
         "locked": {
-          "description": "The pro and enterprise features a license closes, those with by license.",
-          "type": "integer",
-          "minimum": 0
+          "description": "mankit/v1's locked, but it counts the pro features a license closes too.",
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/license-show.schema.json#/$defs/data/properties/counts/properties/locked"
         }
       },
       "additionalProperties": false
