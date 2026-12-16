@@ -1,0 +1,8 @@
+{
+  "apiVersion": "naywee/designer/design/v3",
+  "kind": "Design",
+  "metadata": {
+    "id": "lending"
+  },
+  "spec": {}
+}
