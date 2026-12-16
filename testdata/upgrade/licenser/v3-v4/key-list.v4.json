@@ -1,0 +1,18 @@
+{
+  "apiVersion": "naywee/licenser/app/v4",
+  "kind": "KeyList",
+  "source": {
+    "name": "licenser",
+    "app": "licenser",
+    "version": "3.0.0",
+    "contract": "v4"
+  },
+  "data": [
+    {
+      "id": "test-2026",
+      "publicKey": "MXwMNVD+eoKdIoXea6uVQ7iVQhg00STa1fXCmVmXgx8=",
+      "signer": "file"
+    }
+  ],
+  "errors": []
+}

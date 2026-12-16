@@ -233,6 +233,7 @@ const (
 	licenserV1 = "elderlygate/licenser/app/v1"
 	licenserV2 = "elderlygate/licenser/app/v2"
 	licenserV3 = "naywee/licenser/app/v3"
+	licenserV4 = "naywee/licenser/app/v4"
 )
 
 // licenseKindV2 is the kind licenser/v2 signs for each licenser/v1 kind it has one for; a trial or release-trial is not a license in mankit/v3 (ADR-L9), so it has none.
@@ -301,6 +302,34 @@ func UpgradeLicenserV3(v2 []byte) ([]byte, error) {
 	doc["apiVersion"] = licenserV3
 	doc["source"].(map[string]any)["contract"] = "v3"
 	return encodeChecked(doc, LicenserSchema("v3", head.Kind))
+}
+
+// UpgradeLicenserV4 is the step from licenser/app/v3 to v4, both on envelope/v3: the app's own form and contract for a KeyList.
+// A LicenseCreate is refused, as UpgradeLicenser refuses a trial: it names the license/v3 file nw-licenser signed, a v4 one names a license/v4 file, and no step signs a file again.
+func UpgradeLicenserV4(v3 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v3, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != licenserV3 {
+		return nil, fmt.Errorf("not a licenser/app/v3 answer: apiVersion is %q", head.APIVersion)
+	}
+	if err := Validate(LicenserSchema("v3", head.Kind), v3); err != nil {
+		return nil, fmt.Errorf("not a licenser/app/v3 %s: %w", head.Kind, err)
+	}
+	if head.Kind == "LicenseCreate" {
+		return nil, fmt.Errorf("a licenser/app/v3 LicenseCreate names a license/v3 file it signed; licenser/app/v4 answers only for a license/v4 file")
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v3, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = licenserV4
+	doc["source"].(map[string]any)["contract"] = "v4"
+	return encodeChecked(doc, LicenserSchema("v4", head.Kind))
 }
 
 // LicenserSchema is the schema of a licenser answer kind.

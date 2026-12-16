@@ -1,0 +1,12 @@
+{
+  "apiVersion": "naywee/licenser/app/v4",
+  "kind": "KeyList",
+  "source": {
+    "name": "licenser",
+    "app": "licenser",
+    "version": "3.1.0",
+    "contract": "v4"
+  },
+  "data": [],
+  "errors": []
+}

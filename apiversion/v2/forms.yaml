@@ -83,6 +83,10 @@ forms:
     app: licenser
     kinds: [KeyList, LicenseCreate]
     note: "Answers of nw-licenser, contract v3, on envelope/v3 with problem/v2 (ADR-L7), from mankit v5 on. The license file it writes is mankit's, naywee/mankit/license/v3. Its version answer is contracts version/v2, a change waiting for a yes question/v2, and its help answer mankit/v4's Help; answer kinds not listed here (key create) are in the envelope only for now. contracts UpgradeLicenserV3 moves a v2 answer"
+  - new: naywee/licenser/app/v4
+    app: licenser
+    kinds: [KeyList, LicenseCreate]
+    note: "Answers of nw-licenser, contract v4, on envelope/v3 with problem/v2 (ADR-L7). The license file it writes is mankit's, naywee/mankit/license/v4 (mankit/v5 license-file, which names the mankit that reads it). Its version answer is contracts version/v2, a change waiting for a yes question/v2, and its help answer mankit/v4's Help; answer kinds not listed here (key create) are in the envelope only for now. The step from app/v3 is contracts UpgradeLicenserV4; it refuses a LicenseCreate, whose file is a license/v3 nw-licenser signed and no step signs again"
   - new: naywee/licenser/config/v1
     app: licenser
     kinds: [Config]
