@@ -900,7 +900,7 @@ func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 		return nil, err
 	}
 	if !mankitAnswerIn("v5", head.Kind) || !mankitAnswerIn("v4", head.Kind) {
-		return nil, fmt.Errorf("no mankit/v5 form: kind %q is not an answer mankit/v5 changes", head.Kind)
+		return nil, fmt.Errorf("no mankit/v5 answer: kind %q is not an answer mankit/v5 changes", head.Kind)
 	}
 	if err := Validate(MankitSchema("v4", head.Kind), v4); err != nil {
 		return nil, fmt.Errorf("not a mankit/v4 %s: %w", head.Kind, err)

@@ -1,1 +1,1 @@
-no mankit/v5 form: kind "LocationList"
+no mankit/v5 answer: kind "LocationList"
