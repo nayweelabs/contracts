@@ -304,7 +304,8 @@ func UpgradeLicenserV3(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, LicenserSchema("v3", head.Kind))
 }
 
-// UpgradeLicenserV4 is the step from licenser/app/v3 to v4, both on envelope/v3: the app's own form and contract, and a LicenseCreate's license moved as UpgradeLicensePayload moves a payload, its file kept.
+// UpgradeLicenserV4 is the step from licenser/app/v3 to v4, both on envelope/v3: the app's own form and contract for a KeyList.
+// A LicenseCreate is refused, as UpgradeLicenser refuses a trial: it names the license/v3 file nw-licenser signed, a v4 one names a license/v4 file, and no step signs a file again.
 func UpgradeLicenserV4(v3 []byte) ([]byte, error) {
 	var head struct {
 		APIVersion string `json:"apiVersion"`
@@ -319,31 +320,15 @@ func UpgradeLicenserV4(v3 []byte) ([]byte, error) {
 	if err := Validate(LicenserSchema("v3", head.Kind), v3); err != nil {
 		return nil, fmt.Errorf("not a licenser/app/v3 %s: %w", head.Kind, err)
 	}
+	if head.Kind == "LicenseCreate" {
+		return nil, fmt.Errorf("a licenser/app/v3 LicenseCreate names a license/v3 file it signed; licenser/app/v4 answers only for a license/v4 file")
+	}
 	var doc map[string]any
 	if err := json.Unmarshal(v3, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = licenserV4
 	doc["source"].(map[string]any)["contract"] = "v4"
-	if head.Kind == "LicenseCreate" {
-		data := doc["data"].(map[string]any)
-		file := data["file"]
-		delete(data, "file")
-		payload, err := json.Marshal(data)
-		if err != nil {
-			return nil, err
-		}
-		moved, err := UpgradeLicensePayload(payload)
-		if err != nil {
-			return nil, err
-		}
-		var next map[string]any
-		if err := json.Unmarshal(moved, &next); err != nil {
-			return nil, err
-		}
-		next["file"] = file
-		doc["data"] = next
-	}
 	return encodeChecked(doc, LicenserSchema("v4", head.Kind))
 }
 
