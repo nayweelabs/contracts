@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261215-7468
+  title: 'problem/v2: feature_off for a closed database'
+  created_at: 2026-12-15T16:00:35.043Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: feature_off joins problem/v2's reason words; feature_locked and feature_env_off cover a write to a closed database scope
+  tags: [feature, 'epic:store-databases', 'feature:store-sqlite', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/problem-feature-off/store-sqlite
+  description: |
+    ## Why
+
+    The SQLite adapter (mankit a422) refuses writes to a scope a closed database feature keeps (storage-port Q15). When the owner's switch keeps the feature off, its reason is feature_off. What a reason means is written once, in its schema description (CT-RULE-5), and problem/v2 does not list feature_off yet.
+
+    ## What
+
+    problem/v2: feature_off joins the known reason words (CT-RULE-1: only adding); its entry says the same write is refused as feature_locked or feature_env_off when a lock or this machine's variable closes the feature, and that a mankit/v4 link's closed says feature_off for either off switch. The listed words do not change. One good sample.
+
+    ## Done when
+
+    - [ ] problem/v2's reason description lists feature_off; no listed word changes.
+    - [ ] A good sample with reason feature_off passes the suite.
+
+    ## Open
+
+    none
+  lifecycle:
+    done_at: 2026-12-15T16:04:09.594Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
