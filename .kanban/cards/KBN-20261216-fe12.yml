@@ -1,0 +1,31 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261216-fe12
+  title: 'Forms note: mankit set per app'
+  created_at: 2026-12-16T09:31:33.140Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999925494194
+  summary: The forms note says an app on envelope/v3 answers mankit/v4 unless it declares v5
+  tags: ['epic:contracts-tier', 'feature:license-tier-format', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: docs/forms-note/license-tier-format
+  description: |
+    ## Why
+
+    The forms note added with the tier pro says an app on envelope/v3 answers mankit's answers by mankit/v5, while the app rows of the same table say designer, hubman and licenser answer mankit/v4. mankit's review (mankit#187) found the contradiction: an app answers the mankit set its own contract declares.
+
+    ## What
+
+    - apiversion/v2/forms.yaml, first note: mankit/v4 on envelope/v3, and mankit/v5 when the app's contract declares mankit v5. Text only; no schema changes, no release.
+
+    ## Done when
+
+    - [x] The note says the same as the app rows.
+
+    ## Open
+
+    none
