@@ -1,0 +1,9 @@
+{
+  "featureState": {
+    "id": "sync",
+    "title": "Sync",
+    "covers": "keeping files the same on several machines",
+    "on": false,
+    "by": "license"
+  }
+}

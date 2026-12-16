@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/feature-list.schema.json",
+  "title": "feature list",
+  "description": "The FeatureList answer on envelope/v3 from mankit/v5 on. What it answers is mankit/v3's feature-list.schema.json; its data is its own, since each row is mankit/v5 defs' featureState, whose tier may be pro. mankit/v4's FeatureList is the answer before it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/feature-list.schema.json#/allOf/1/properties/kind"
+        },
+        "data": {
+          "description": "Every feature of the app, in the order the app lists them; each row is mankit/v5 defs' featureState, the one home of a feature's fields.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/featureState"
+          }
+        }
+      }
+    }
+  ]
+}

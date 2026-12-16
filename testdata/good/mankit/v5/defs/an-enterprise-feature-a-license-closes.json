@@ -1,0 +1,10 @@
+{
+  "featureState": {
+    "id": "share",
+    "title": "Share a file",
+    "covers": "sharing with others",
+    "tier": "enterprise",
+    "on": false,
+    "by": "license"
+  }
+}

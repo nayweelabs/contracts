@@ -1,0 +1,21 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "FeatureList",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": [
+    {
+      "id": "edit",
+      "title": "Change a file",
+      "covers": "creating and changing the app's files",
+      "tier": "free",
+      "on": false,
+      "by": "license"
+    }
+  ],
+  "errors": []
+}
