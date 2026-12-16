@@ -68,7 +68,7 @@
           "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/for"
         },
         "products": {
-          "description": "What the license opens, per product id, as its signed payload says, so a reader shows the tier and features it gives each product. A license/v3 or license/v2 file names features alone, so its products give their features and no tier. Absent only in an answer moved up from mankit/v4, whose row did not give it.",
+          "description": "What the license opens, per product id, as its signed payload says, so a reader shows the tier and features it gives each product. A license/v3 or license/v2 file gives them as UpgradeLicensePayload moves its payload. Absent only in an answer moved up from mankit/v4, whose row did not give it.",
           "$ref": "license-payload.schema.json#/properties/products"
         },
         "lines": {
