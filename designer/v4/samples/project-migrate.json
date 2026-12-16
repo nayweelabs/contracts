@@ -114,7 +114,8 @@
       "styles": {
         "moves": [
           "definitions.yml",
-          "design.yml"
+          "design.yml",
+          "block/44c9b2e1a64cccba976ea3dbdcece900.yml"
         ],
         "said": [
           {
@@ -148,6 +149,10 @@
           {
             "code": "tags_part_to_labels",
             "text": "design.yml: spec.board.ui.node.block.parts tags → labels"
+          },
+          {
+            "code": "fill_renamed",
+            "text": "block/44c9b2e1a64cccba976ea3dbdcece900.yml: spec.ui-design.styles[0].fill: sec → good"
           }
         ]
       }
