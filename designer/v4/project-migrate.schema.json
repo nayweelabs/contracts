@@ -71,21 +71,21 @@
                       ],
                       "properties": {
                         "from": {
-                          "description": "The file in its form before the step, by its path inside the design's folder: <kind>/<old id>.yml, or design.yml, definitions.yml or layout.yml.",
+                          "description": "The file in its form before the step, by its path inside the design's folder: <kind>/<old id>.yml, or design.yml or definitions.yml.",
                           "type": "string",
                           "minLength": 1
                         },
                         "to": {
-                          "description": "The file after the step, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml, definitions.yml and layout.yml stay where they are. Absent when the step drops the file: a Link whose from or to names nothing the design holds, as a design/v3 Link needs both ends and an end holds an id; said holds what makes it again (reference_unresolved), and id and name are absent, as the file has none in design/v3.",
+                          "description": "The file after the step, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml and definitions.yml stay where they are. Absent when the step drops the file: a Link whose from or to names nothing the design holds, as a design/v3 Link needs both ends and an end holds an id; said holds what makes it again (reference_unresolved), and id and name are absent, as the file has none in design/v3.",
                           "type": "string",
                           "minLength": 1
                         },
                         "id": {
-                          "description": "The resource's new id (ADR-ID-3); absent for design.yml, definitions.yml and layout.yml, which keep theirs.",
+                          "description": "The resource's new id (ADR-ID-3); absent for design.yml and definitions.yml, which keep theirs.",
                           "$ref": "defs.schema.json#/$defs/resourceId"
                         },
                         "name": {
-                          "description": "The resource's name in design/v3 (ADR-ID-3): its id in design/v2; a Link's next counter name, such as LNK-14; or, for a name two kinds shared, the name with the kind after it, such as checkout-request. Absent for design.yml, definitions.yml and layout.yml.",
+                          "description": "The resource's name in design/v3 (ADR-ID-3): its id in design/v2; a Link's next counter name, such as LNK-14; or, for a name two kinds shared, the name with the kind after it, such as checkout-request. Absent for design.yml and definitions.yml.",
                           "$ref": "defs.schema.json#/$defs/resourceName"
                         }
                       },

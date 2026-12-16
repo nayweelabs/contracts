@@ -660,6 +660,8 @@ var oldLook = map[string]string{"accent": "emphasis", "settled": "soft", "pendin
 var colourKeys = map[string]bool{"fill": true, "border-color": true, "text-color": true, "edge-color": true, "line-color": true, "icon-color": true, "color": true, "sectionColor": true}
 
 // UpgradeDesignerV4 is the step from designer/app/v3 to v4: both are on envelope/v3, and v4 adds the style property icon-color, optional, and moves the theme to Set B, so every v3 answer keeps its data and takes v4's form and contract.
+// The limit: the step cannot tell a colour or look a design declared itself (its spec.colors and spec.styles) from a built-in name, so it renames both and keeps uses and declarations matched inside the answer; nw-designer project migrate, which reads each design whole, is the authority for a design's own names.
+// A design file an answer carries is read twice: document is the file in the current form, moved here, and text is the file as it is on disk, which no step rewrites, as the file stays design/v3 until project migrate moves it.
 // The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v3 to design/v4, and the data changes where it names a colour or a look v4 dropped or reuses: a colour under a colour key, a colour of the colors map and a look in a style list or in a Config's styles take the name oldColour and oldLook give, so a v4 answer says only Set B.
 func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
 	var doc map[string]any
@@ -689,6 +691,7 @@ func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
 func renameOld(v any) {
 	switch t := v.(type) {
 	case map[string]any:
+		renameDeclaredLooks(t)
 		for k, x := range t {
 			switch {
 			case colourKeys[k] && isString(x):
@@ -710,6 +713,22 @@ func renameOld(v any) {
 			renameOld(x)
 		}
 	}
+}
+
+// renameDeclaredLooks renames the looks a Definitions file carried in an answer declares in spec.styles, and the names a written style lists, as renameKeys does a Config's styles, so its uses (renamed under their styles key) stay matched.
+func renameDeclaredLooks(file map[string]any) {
+	if file["kind"] != "Definitions" {
+		return
+	}
+	spec, _ := file["spec"].(map[string]any)
+	styles, ok := spec["styles"].(map[string]any)
+	if !ok {
+		return
+	}
+	for name, written := range styles {
+		styles[name] = renameLooks(written)
+	}
+	spec["styles"] = renameKeys(styles, oldLook)
 }
 
 func isString(v any) bool { _, ok := v.(string); return ok }

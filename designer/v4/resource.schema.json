@@ -55,7 +55,7 @@
               "type": "string"
             },
             "text": {
-              "description": "The whole file in the form this contract reads, every document in it, since writing back one document of a file would drop the rest. A file in an older form is answered upgraded, so its bytes on disk come from describe --raw.",
+              "description": "The whole file as it is on disk, every document in it, since writing back one document of a file would drop the rest. It is never rewritten by a contract step, so a file in an older form (design/v3) stays as it is until nw-designer project migrate moves it; document is the file read in the current form.",
               "type": "string"
             },
             "document": {
