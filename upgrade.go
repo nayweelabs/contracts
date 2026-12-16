@@ -233,6 +233,7 @@ const (
 	licenserV1 = "elderlygate/licenser/app/v1"
 	licenserV2 = "elderlygate/licenser/app/v2"
 	licenserV3 = "naywee/licenser/app/v3"
+	licenserV4 = "naywee/licenser/app/v4"
 )
 
 // licenseKindV2 is the kind licenser/v2 signs for each licenser/v1 kind it has one for; a trial or release-trial is not a license in mankit/v3 (ADR-L9), so it has none.
@@ -301,6 +302,49 @@ func UpgradeLicenserV3(v2 []byte) ([]byte, error) {
 	doc["apiVersion"] = licenserV3
 	doc["source"].(map[string]any)["contract"] = "v3"
 	return encodeChecked(doc, LicenserSchema("v3", head.Kind))
+}
+
+// UpgradeLicenserV4 is the step from licenser/app/v3 to v4, both on envelope/v3: the app's own form and contract, and a LicenseCreate's license moved as UpgradeLicensePayload moves a payload, its file kept.
+func UpgradeLicenserV4(v3 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v3, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != licenserV3 {
+		return nil, fmt.Errorf("not a licenser/app/v3 answer: apiVersion is %q", head.APIVersion)
+	}
+	if err := Validate(LicenserSchema("v3", head.Kind), v3); err != nil {
+		return nil, fmt.Errorf("not a licenser/app/v3 %s: %w", head.Kind, err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v3, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = licenserV4
+	doc["source"].(map[string]any)["contract"] = "v4"
+	if head.Kind == "LicenseCreate" {
+		data := doc["data"].(map[string]any)
+		file := data["file"]
+		delete(data, "file")
+		payload, err := json.Marshal(data)
+		if err != nil {
+			return nil, err
+		}
+		moved, err := UpgradeLicensePayload(payload)
+		if err != nil {
+			return nil, err
+		}
+		var next map[string]any
+		if err := json.Unmarshal(moved, &next); err != nil {
+			return nil, err
+		}
+		next["file"] = file
+		doc["data"] = next
+	}
+	return encodeChecked(doc, LicenserSchema("v4", head.Kind))
 }
 
 // LicenserSchema is the schema of a licenser answer kind.

@@ -23,6 +23,7 @@ var steps = map[string]struct {
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
 	"licenser/v2-v3":       {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
+	"licenser/v3-v4":       {contracts.UpgradeLicenserV4, licenserSchema("v3"), licenserSchema("v4")},
 	"hubman/v1-v2":         {contracts.UpgradeHubman, hubmanSchema("v1"), hubmanSchema("v2")},
 	"hubman-catalog/v1-v2": {contracts.UpgradeHubmanCatalog, fixed("hubman/v1/catalog.schema.json"), fixed("hubman/v2/catalog.schema.json")},
 	"license-file/v2-v3":   {contracts.UpgradeLicenseFile, fixed("mankit/v3/license-file.schema.json"), fixed("mankit/v4/license-file.schema.json")},

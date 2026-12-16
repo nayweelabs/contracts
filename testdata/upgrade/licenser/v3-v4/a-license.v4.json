@@ -1,0 +1,31 @@
+{
+  "apiVersion": "naywee/licenser/app/v4",
+  "kind": "LicenseCreate",
+  "source": {
+    "name": "licenser",
+    "app": "licenser",
+    "version": "3.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "file": "ada.license",
+    "id": "lic-20261201-ada",
+    "kind": "license",
+    "for": "Ada Lovelace",
+    "products": {
+      "acme-app": {
+        "features": [
+          "export"
+        ]
+      }
+    },
+    "lines": {
+      "acme-app": [
+        1
+      ]
+    },
+    "issued": "2026-12-01",
+    "keyId": "test-2026"
+  },
+  "errors": []
+}
