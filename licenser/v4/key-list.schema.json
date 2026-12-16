@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/licenser/v4/key-list.schema.json",
   "title": "key list",
-  "description": "The KeyList answer for a reader that asks nw-licenser for contract v4: licenser/v3's key-list.schema.json, the one home of what it answers, under the form and contract v4. licenser/v3's KeyList is the answer before it.",
+  "description": "The KeyList answer for a reader that asks nw-licenser for contract v4: what it answers, and each key, are licenser/v1's key-list.schema.json, the one home, as licenser/v3 already points, under the form and contract v4. licenser/v3's KeyList is the answer before it.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
