@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v4/app-config.schema.json",
+  "title": "app config",
+  "description": "An app's config.yaml in its form <org>/<app>/config/v1, as mankit/v3 app-config gives it, with one change: spec and each of mankit's keys may be empty (null), as a YAML key with nothing under it is, and mankit reads an empty one as left out, so a config every app applies meets its schema. The form is the same, so a file of mankit/v3 app-config meets this one and needs no step. This schema is the part every app shares; each app's own schema (such as designer/v4 app-config) refs $defs.spec and closes spec with its keys.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the file is in, naywee/<app>/config/v1, one per app so each app versions its own keys (apiversion/v2/forms.yaml), so a reader knows which schema it meets.",
+      "type": "string",
+      "pattern": "^naywee/[a-z][a-z0-9-]*/config/v1$"
+    },
+    "kind": {
+      "description": "Always Config, the kind of this file.",
+      "const": "Config"
+    },
+    "metadata": {
+      "description": "What names the file, as mankit/v3 app-config's metadata; never empty, as it names whose config it is.",
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "$ref": "#/$defs/spec"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "spec": {
+      "description": "mankit's own keys, which every app has; an app's schema refs this from its spec, adds its own keys and closes spec. Every key may be left out or left empty (null): such a key takes its default, as config list shows it (mankit/v3 config-list). An empty spec holds no key.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "theme": {
+          "description": "The colour theme of the app's terminal views, an open word as palettes may be added; --theme overrides it and NO_COLOR forces mono; empty is the default. Known words: default, nord, gruvbox, solarized, high-contrast, mono.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "background": {
+          "description": "Which variant of the theme: auto asks the terminal, dark or light picks one; empty is auto.",
+          "enum": [
+            "auto",
+            "dark",
+            "light",
+            null
+          ]
+        },
+        "confirm": {
+          "description": "How each type of change asks on this machine, a style per type; a type not listed asks in its default way (G-STACK-13), and confirm list shows them (mankit/v3 confirm-list). Empty lists none.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "propertyNames": {
+            "description": "A type of change, an open word as types may be added. Known words: create, edit, move, focus, archive, close, delete, settings, connect, run.",
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/confirm-list.schema.json#/$defs/confirmStyle"
+          }
+        },
+        "commands": {
+          "description": "The person's own palette commands, each with a palette entry, a key when it is free, and a shell line run with the selection filled in; <app> command check says what each adds. Empty holds none.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json#/$defs/command"
+          }
+        },
+        "queue.wait": {
+          "description": "How long a change to a served thing waits for its turn before it gives up (ADR-S14), a key written flat, dot and all, as config set queue.wait takes it: a Go duration such as 45s or 2m0s, never zero; mankit takes whole seconds of at least one and refuses the rest. Empty is the default. mankit/v1 queue-settings shows the value in use.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "not": {
+            "type": "string",
+            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
+          },
+          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "queue.limit": {
+          "description": "How long a change may hold its turn before it is stopped, written flat like queue.wait and in the same form, never zero; empty is the default.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "not": {
+            "type": "string",
+            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
+          },
+          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "features": {
+          "description": "The features switched on this machine, each by its id as feature list shows it (mankit/v3 feature-list): a feature not named is as it starts. mankit's features package keeps it for every app. Empty switches none.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "off": {
+              "description": "The features switched off here; empty is none.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "on": {
+              "description": "The features that start off and were switched on here; empty is none.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}
