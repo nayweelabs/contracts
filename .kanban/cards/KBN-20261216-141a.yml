@@ -1,0 +1,41 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261216-141a
+  title: 'yaml-editor: an empty config section reads as absent'
+  created_at: 2026-12-16T12:35:40.587Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: new mankit/v4 and designer/v4 app-config take null sections as absent
+  tags: [fix, 'product:contracts', 'epic:yaml-editor', 'feature:config-empty-section']
+  work:
+    agent: claude-opus-5-5
+    branch: fix/config-empty-section/config-empty-section
+  description: |
+    #fix #product:contracts #epic:yaml-editor #feature:config-empty-section
+
+    # yaml-editor: an empty config section reads as absent
+
+    ## Why
+
+    Designer applies a config.yaml whose section has nothing under it (`confirm:`, `features:`, `projects:`), which YAML reads as null, and takes it as the section left out. The released designer/v3 app-config and mankit/v3 app-config refuse null there, so the editor marks a config designer applies as wrong, and designer's writes cannot be checked against the schema. Released schemas never change (CT-RULE-1), so the fix is a new version of each.
+
+    ## What
+
+    - `mankit/v4/app-config.schema.json`, a new file in mankit/v4: mankit/v3's app-config with every mankit key and spec itself taking null as absent.
+    - `designer/v4/app-config.schema.json`: designer's config/v1 on mankit/v4 app-config, `projects` and a project's `sample` taking null too.
+    - Samples, good cases (a config with empty sections) and bad cases for both; forms note and README lines.
+
+    ## Done when
+
+    - [x] designer/v3 and mankit/v3 files are byte for byte the same.
+    - [x] Every new field has a description (CT-RULE-5).
+    - [x] Every null section designer applies passes the new schemas; the same refusals as before stay.
+    - [x] Invented data only.
+  lifecycle:
+    active_at: 2026-12-16T12:37:13.052Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-16T12:37:26.327Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

@@ -1,0 +1,39 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "DocumentSchema",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "What note list prints with -o json.",
+    "type": "object",
+    "required": [
+      "apiVersion",
+      "kind",
+      "data"
+    ],
+    "properties": {
+      "apiVersion": {
+        "description": "The answer's form.",
+        "const": "naywee/example/app/v3"
+      },
+      "kind": {
+        "description": "Always NoteList.",
+        "const": "NoteList"
+      },
+      "data": {
+        "description": "The notes.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "description": "A note's title."
+        }
+      }
+    }
+  },
+  "errors": []
+}

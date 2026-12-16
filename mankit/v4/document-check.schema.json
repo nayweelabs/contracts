@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v4/document-check.schema.json",
+  "title": "document check",
+  "description": "What the check route of /api/schemas and <app> schema check answer, on envelope/v3: the problems the server finds in a text, checked against the schema of the document its header names (document-schema.schema.json), each on its line, so an editor shows them as a person types. It names the document as file-check.schema.json names a file by the app's word; that answer stays as released (CT-RULE-1). It changes nothing, so it never asks.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always DocumentCheck, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "DocumentCheck"
+        },
+        "data": {
+          "description": "The document the text was checked as and what is wrong with the text.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "apiVersion",
+            "kind",
+            "problems"
+          ],
+          "properties": {
+            "apiVersion": {
+              "description": "The form the text was checked as, from its header or, for a text without one, the question; the same as document-schema.schema.json's data.apiVersion.",
+              "$ref": "document-schema.schema.json#/allOf/1/properties/data/properties/apiVersion"
+            },
+            "kind": {
+              "description": "The kind the text was checked as, from its header or, for a text without one, the question; the same as document-schema.schema.json's data.kind.",
+              "$ref": "document-schema.schema.json#/allOf/1/properties/data/properties/kind"
+            },
+            "problems": {
+              "description": "Every problem found in the text, in the order of their lines, each as file-check.schema.json gives it; empty when the text is good, so a reader checks one list.",
+              "$ref": "file-check.schema.json#/allOf/1/properties/data/properties/problems"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
