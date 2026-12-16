@@ -1,0 +1,29 @@
+{
+  "apiVersion": "naywee/licenser/app/v3",
+  "kind": "LicenseCreate",
+  "source": {
+    "name": "licenser",
+    "app": "licenser",
+    "version": "3.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "example-ltd.license",
+    "id": "lic-20261201-example",
+    "kind": "license",
+    "for": "Example Ltd",
+    "products": {
+      "acme-app": [
+        "export",
+        "sync"
+      ],
+      "acme-board": [
+        "events"
+      ]
+    },
+    "issued": "2026-12-01",
+    "until": "2027-11-30",
+    "keyId": "test-2026"
+  },
+  "errors": []
+}

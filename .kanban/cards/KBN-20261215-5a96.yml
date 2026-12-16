@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Epic
+metadata:
+  id: KBN-20261215-5a96
+  title: License tier format
+  created_at: 2026-12-15T21:22:37.103Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: 'Done: cards 0325, 4a35, f2c2, 7349 merged into epic/licenses-by-tier; released with the epic''s merge to main'
+  tags: ['mvp:licenses-by-tier', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  key: contracts-tier
+  description: |
+    ## Why
+
+    The MVP Licenses by tier (090a): a license names a tier per product (free < pro < enterprise), so the contracts need a license format that says it.
+
+    ## What
+
+    Epic id: contracts-tier
+    Features: license-tier-format
+
+    ## Done when
+
+    - [x] Every card of license-tier-format is Done and contracts is released with them, no new major.
+
+    ## Open
+
+    none
+  lifecycle:
+    done_at: 2026-12-16T07:45:04.953Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

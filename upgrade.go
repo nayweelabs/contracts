@@ -233,6 +233,7 @@ const (
 	licenserV1 = "elderlygate/licenser/app/v1"
 	licenserV2 = "elderlygate/licenser/app/v2"
 	licenserV3 = "naywee/licenser/app/v3"
+	licenserV4 = "naywee/licenser/app/v4"
 )
 
 // licenseKindV2 is the kind licenser/v2 signs for each licenser/v1 kind it has one for; a trial or release-trial is not a license in mankit/v3 (ADR-L9), so it has none.
@@ -301,6 +302,34 @@ func UpgradeLicenserV3(v2 []byte) ([]byte, error) {
 	doc["apiVersion"] = licenserV3
 	doc["source"].(map[string]any)["contract"] = "v3"
 	return encodeChecked(doc, LicenserSchema("v3", head.Kind))
+}
+
+// UpgradeLicenserV4 is the step from licenser/app/v3 to v4, both on envelope/v3: the app's own form and contract for a KeyList.
+// A LicenseCreate is refused, as UpgradeLicenser refuses a trial: it names the license/v3 file nw-licenser signed, a v4 one names a license/v4 file, and no step signs a file again.
+func UpgradeLicenserV4(v3 []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+		Kind       string `json:"kind"`
+	}
+	if err := json.Unmarshal(v3, &head); err != nil {
+		return nil, err
+	}
+	if head.APIVersion != licenserV3 {
+		return nil, fmt.Errorf("not a licenser/app/v3 answer: apiVersion is %q", head.APIVersion)
+	}
+	if err := Validate(LicenserSchema("v3", head.Kind), v3); err != nil {
+		return nil, fmt.Errorf("not a licenser/app/v3 %s: %w", head.Kind, err)
+	}
+	if head.Kind == "LicenseCreate" {
+		return nil, fmt.Errorf("a licenser/app/v3 LicenseCreate names a license/v3 file it signed; licenser/app/v4 answers only for a license/v4 file")
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v3, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = licenserV4
+	doc["source"].(map[string]any)["contract"] = "v4"
+	return encodeChecked(doc, LicenserSchema("v4", head.Kind))
 }
 
 // LicenserSchema is the schema of a licenser answer kind.
@@ -891,8 +920,48 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, "mankit/v4/license-file.schema.json")
 }
 
+// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License): v5 only adds the tier pro and a license row's products, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, and a LicenseShow's counts take pro, 0 as v4 has no pro feature. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+func UpgradeMankitV5(v4 []byte) ([]byte, error) {
+	var head struct {
+		Kind string `json:"kind"`
+	}
+	if err := json.Unmarshal(v4, &head); err != nil {
+		return nil, err
+	}
+	if !mankitAnswerIn("v5", head.Kind) || !mankitAnswerIn("v4", head.Kind) {
+		return nil, fmt.Errorf("no mankit/v5 answer: kind %q is not an answer mankit/v5 changes", head.Kind)
+	}
+	if err := Validate(MankitSchema("v4", head.Kind), v4); err != nil {
+		return nil, fmt.Errorf("not a mankit/v4 %s: %w", head.Kind, err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v4, &doc); err != nil {
+		return nil, err
+	}
+	if data, ok := doc["data"].(map[string]any); ok && head.Kind == "LicenseShow" {
+		data["counts"].(map[string]any)["pro"] = 0
+	}
+	return encodeChecked(doc, MankitSchema("v5", head.Kind))
+}
+
 // licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
 const licenseFileV3 = "naywee/mankit/license/v3"
+
+// UpgradeLicensePayload is the step from the payload of a naywee/mankit/license/v3 file (mankit/v3 license-payload) to license/v4's (mankit/v5 license-payload): each product's feature list becomes its features, with no tier, so it opens the same features. A new payload needs a new signature, so it moves a payload for nw-licenser to sign again, never a signed file.
+func UpgradeLicensePayload(v3 []byte) ([]byte, error) {
+	if err := Validate("mankit/v3/license-payload.schema.json", v3); err != nil {
+		return nil, fmt.Errorf("not a license/v3 payload: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v3, &doc); err != nil {
+		return nil, err
+	}
+	products := doc["products"].(map[string]any)
+	for product, features := range products {
+		products[product] = map[string]any{"features": features}
+	}
+	return encodeChecked(doc, "mankit/v5/license-payload.schema.json")
+}
 
 // UpgradeForms is the step from the apiVersion forms table apiversion/v1 to v2: its own apiVersion takes naywee; every row is the same but for hubman's upgrade command, left out.
 func UpgradeForms(v1 []byte) ([]byte, error) {

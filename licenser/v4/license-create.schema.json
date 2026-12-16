@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/licenser/v4/license-create.schema.json",
+  "title": "license create",
+  "description": "What nw-licenser license create answers with -o json, on envelope/v3, once it has signed a license of naywee/mankit/license/v4 (mankit/v5's license-file.schema.json) and written it to a new file. What it answers is licenser/v2's license-create.schema.json, the one home; only the payload is mankit/v5's. licenser/v3's LicenseCreate is the answer before it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "$ref": "key-list.schema.json#/allOf/1/properties/apiVersion"
+        },
+        "kind": {
+          "$ref": "../v3/license-create.schema.json#/allOf/1/properties/kind"
+        },
+        "source": {
+          "$ref": "key-list.schema.json#/allOf/1/properties/source"
+        },
+        "data": {
+          "description": "licenser/v2's LicenseCreate data (its one home), the payload's fields meaning what mankit/v5's license-payload.schema.json says: file, then the payload's own fields, and no other field. It is written out again, as licenser/v2's was against licenser/v1's, because only the payload differs from licenser/v2's.",
+          "type": "object",
+          "required": [
+            "file"
+          ],
+          "allOf": [
+            {
+              "$ref": "../../mankit/v5/license-payload.schema.json"
+            }
+          ],
+          "properties": {
+            "file": {
+              "$ref": "https://github.com/ElderlyGate/contracts/licenser/v1/license-create.schema.json#/allOf/1/properties/data/properties/file"
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/license-list.schema.json",
+  "title": "license list",
+  "description": "The LicenseList answer on envelope/v3 from mankit/v5 on: mankit/v3's license-list.schema.json, each field as it says, but each license row names what it opens per product, a tier, features or both, so a person sees which tier a license gives. Its licenses come from license files of naywee/mankit/license/v4, naywee/mankit/license/v3 and elderlygate/mankit/license/v2 alike (mankit/v5 license-file). mankit/v4's LicenseList is the answer before it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/allOf/1/properties/kind"
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "data": {
+      "description": "The data of mankit/v3's license list, each field as it says, with each license row mankit/v5's.",
+      "type": "object",
+      "required": [
+        "licenses",
+        "refused"
+      ],
+      "properties": {
+        "licenses": {
+          "description": "mankit/v3's licenses, as it says, each row mankit/v5's license; at most one of them active.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/license"
+          },
+          "contains": {
+            "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/data/properties/licenses/contains"
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        "refused": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/data/properties/refused"
+        }
+      },
+      "additionalProperties": false
+    },
+    "license": {
+      "description": "One license file the app read and took, a row of license list and the one shape license show and license show <id> give a license in: mankit/v3's license, each field as it says, with what it opens per product.",
+      "type": "object",
+      "required": [
+        "id",
+        "place",
+        "for",
+        "issued",
+        "ended",
+        "keyId",
+        "active"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/id"
+        },
+        "place": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/place"
+        },
+        "for": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/for"
+        },
+        "products": {
+          "description": "What the license opens, per product id, as its signed payload says, so a reader shows the tier and features it gives each product. A license/v3 or license/v2 file gives them as UpgradeLicensePayload moves its payload. Absent only in an answer moved up from mankit/v4, whose row did not give it.",
+          "$ref": "license-payload.schema.json#/properties/products"
+        },
+        "lines": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/lines"
+        },
+        "issued": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/issued"
+        },
+        "until": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/until"
+        },
+        "daysLeft": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/daysLeft"
+        },
+        "ended": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/ended"
+        },
+        "keyId": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/keyId"
+        },
+        "window": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/window"
+        },
+        "active": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/properties/active"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/allOf/0"
+        },
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/allOf/1"
+        },
+        {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-list.schema.json#/$defs/license/allOf/2"
+        }
+      ]
+    }
+  }
+}
