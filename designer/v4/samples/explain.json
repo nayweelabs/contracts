@@ -1,0 +1,69 @@
+{
+  "apiVersion": "naywee/designer/app/v4",
+  "kind": "Explain",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v4"
+  },
+  "data": [
+    {
+      "as": "property",
+      "steps": [
+        {
+          "namespace": "vocabulary",
+          "name": "severity",
+          "section": "vocabulary",
+          "source": "built-in",
+          "selected": false,
+          "via": "values"
+        },
+        {
+          "namespace": "property",
+          "name": "severity",
+          "section": "properties",
+          "source": "built-in",
+          "selected": true
+        }
+      ]
+    },
+    {
+      "as": "resource",
+      "steps": [
+        {
+          "namespace": "resource",
+          "name": "f66a32b5234c46eb408ce45e62ab6d43",
+          "file": "block/f66a32b5234c46eb408ce45e62ab6d43.yml",
+          "selected": true
+        }
+      ]
+    },
+    {
+      "as": "style-property",
+      "steps": [
+        {
+          "namespace": "style-property",
+          "name": "label",
+          "source": "built-in",
+          "selected": true,
+          "meaning": "The style label this style gives a box (styleLabel)."
+        }
+      ]
+    },
+    {
+      "as": "icon",
+      "steps": [
+        {
+          "namespace": "icon",
+          "name": "queue",
+          "file": "icons/queue.svg",
+          "source": "design",
+          "selected": true,
+          "meaning": "An icon by name, drawn as a picture in the style's colours, never in a colour of its own: a built-in line icon (person, screen, service, plug, database, server, globe, queue, function, job, cloud, code, lock, document, question, risk, open, contradiction, suggestion and decision) or the name of a file in the design's own icons folder, .designer/<design>/icons/<name>.svg or .png, without its extension. A name is three characters or more, so a glyph of one or two characters (styleIcon) is never read as a name. The design's file wins over a built-in icon of the same name. A file e-designer cannot draw (too large, not a picture, or an SVG holding script, foreignObject, an on* attribute or an outside reference) is the board problem icon_unread, naming the file and why, and the box draws no icon. The board answer's icons says where each name the board draws comes from."
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
