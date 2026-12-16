@@ -16,6 +16,11 @@
       "id": "lic-20261201-ada",
       "place": "app",
       "for": "ada@acme.example",
+      "products": {
+        "acme-app": {
+          "tier": "pro"
+        }
+      },
       "lines": {
         "acme-app": [
           1

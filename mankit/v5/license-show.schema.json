@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/mankit/v5/license-show.schema.json",
   "title": "license show",
-  "description": "The LicenseShow answer on envelope/v3 from mankit/v5 on: mankit/v4's license-show.schema.json, each field as it says, but a feature's tier may be pro, so its counts count pro features and its trial and features say what opens a pro one. Its licenses come from license files of naywee/mankit/license/v4, naywee/mankit/license/v3 and elderlygate/mankit/license/v2 alike (mankit/v5 license-file). mankit/v4's LicenseShow is the answer before it.",
+  "description": "The LicenseShow answer on envelope/v3 from mankit/v5 on: mankit/v4's license-show.schema.json, each field as it says, but a feature's tier may be pro, so its counts count pro features and its trial and features say what opens a pro one, and its license is mankit/v5 license list's row, which names what it opens per product. Its licenses come from license files of naywee/mankit/license/v4, naywee/mankit/license/v3 and elderlygate/mankit/license/v2 alike (mankit/v5 license-file). mankit/v4's LicenseShow is the answer before it.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -20,7 +20,7 @@
   ],
   "$defs": {
     "data": {
-      "description": "The data of mankit/v4's license show, each field as it says, with its counts, trial and features mankit/v5's.",
+      "description": "The data of mankit/v4's license show, each field as it says, with its license, counts, trial and features mankit/v5's.",
       "type": "object",
       "required": [
         "state",
@@ -45,7 +45,15 @@
           "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/build"
         },
         "license": {
-          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/license"
+          "description": "mankit/v3's active license, as it says, but as mankit/v5 license list's row gives it, so it names what it opens per product.",
+          "allOf": [
+            {
+              "$ref": "license-list.schema.json#/$defs/license"
+            },
+            {
+              "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-show.schema.json#/$defs/data/properties/license/allOf/1"
+            }
+          ]
         },
         "trial": {
           "description": "The app's trial: mankit/v3's trial, each field as it says, but it opens every pro and enterprise feature of the app (ADR-L9).",
