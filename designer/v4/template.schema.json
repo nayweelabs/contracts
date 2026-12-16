@@ -35,7 +35,7 @@
           "type": "object",
           "properties": {
             "text": {
-              "description": "One YAML document in the design form (naywee/designer/design/v3): a resource of that kind to fill in, under the name asked for and with no id, as create gives a resource its id (ADR-ID-1), each key with a comment hinting what it takes.",
+              "description": "One YAML document in the design form (naywee/designer/design/v4): a resource of that kind to fill in, under the name asked for and with no id, as create gives a resource its id (ADR-ID-1), each key with a comment hinting what it takes.",
               "type": "string",
               "minLength": 1
             }

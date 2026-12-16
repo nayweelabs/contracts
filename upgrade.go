@@ -401,6 +401,7 @@ const (
 	designerV2   = "naywee/designer/app/v2"
 	designFormV2 = "elderlygate/designer/design/v2"
 	designFormV3 = "naywee/designer/design/v3"
+	designFormV4 = "naywee/designer/design/v4"
 )
 
 // UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, kind and label styles, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
@@ -659,7 +660,7 @@ var oldLook = map[string]string{"accent": "emphasis", "settled": "soft", "pendin
 var colourKeys = map[string]bool{"fill": true, "border-color": true, "text-color": true, "edge-color": true, "line-color": true, "icon-color": true, "color": true, "sectionColor": true}
 
 // UpgradeDesignerV4 is the step from designer/app/v3 to v4: both are on envelope/v3, and v4 adds the style property icon-color, optional, and moves the theme to Set B, so every v3 answer keeps its data and takes v4's form and contract.
-// The data changes only where it names a colour or a look v4 dropped or reuses: a colour under a colour key, a colour of the colors map and a look in a style list or in a Config's styles take the name oldColour and oldLook give, so a v4 answer says only Set B.
+// The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v3 to design/v4, and the data changes where it names a colour or a look v4 dropped or reuses: a colour under a colour key, a colour of the colors map and a look in a style list or in a Config's styles take the name oldColour and oldLook give, so a v4 answer says only Set B.
 func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := json.Unmarshal(v3, &doc); err != nil {
@@ -672,6 +673,7 @@ func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
 	if err := Validate(DesignerSchema("v3", kind), v3); err != nil {
 		return nil, fmt.Errorf("not a designer/app/v3 %s: %w", kind, err)
 	}
+	doc["data"] = swapForm(doc["data"], designFormV3, designFormV4)
 	renameOld(doc["data"])
 	if data, ok := doc["data"].(map[string]any); ok && kind == "Config" {
 		if styles, ok := data["styles"].(map[string]any); ok {
@@ -683,13 +685,10 @@ func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
 	return encodeChecked(doc, DesignerSchema("v4", kind))
 }
 
-// renameOld rewrites every old name in v, at any depth but inside a design file (isDesignFile): a colour held by a colour key, the keys of a colors map, and the looks listed under a styles key.
+// renameOld rewrites every old name in v, at any depth, a design file carried in an answer included: a colour held by a colour key, the keys of a colors map, and the looks listed under a styles key.
 func renameOld(v any) {
 	switch t := v.(type) {
 	case map[string]any:
-		if isDesignFile(t) {
-			return
-		}
 		for k, x := range t {
 			switch {
 			case colourKeys[k] && isString(x):
@@ -711,14 +710,6 @@ func renameOld(v any) {
 			renameOld(x)
 		}
 	}
-}
-
-// isDesignFile is whether m is one file of a design carried in an answer (defs document): it keeps its form, design/v3, and only nw-designer project migrate moves it, so the step never reads inside it.
-// A Config's own apiVersion names the same form but has no kind and metadata, so it is not one.
-func isDesignFile(m map[string]any) bool {
-	_, kind := m["kind"].(string)
-	_, meta := m["metadata"].(map[string]any)
-	return m["apiVersion"] == "naywee/designer/design/v3" && kind && meta
 }
 
 func isString(v any) bool { _, ok := v.(string); return ok }

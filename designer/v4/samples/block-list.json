@@ -9,7 +9,7 @@
   },
   "data": [
     {
-      "apiVersion": "naywee/designer/design/v3",
+      "apiVersion": "naywee/designer/design/v4",
       "kind": "Block",
       "metadata": {
         "id": "81f66f907c1842e2885e39818b2c91f8",
@@ -27,7 +27,7 @@
       }
     },
     {
-      "apiVersion": "naywee/designer/design/v3",
+      "apiVersion": "naywee/designer/design/v4",
       "kind": "Block",
       "metadata": {
         "id": "44c9b2e1a64cccba976ea3dbdcece900",

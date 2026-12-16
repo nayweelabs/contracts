@@ -16,7 +16,7 @@
           "path": "block/81f66f907c1842e2885e39818b2c91f8.yml",
           "changedAt": 1794556277962,
           "document": {
-            "apiVersion": "naywee/designer/design/v3",
+            "apiVersion": "naywee/designer/design/v4",
             "kind": "Block",
             "metadata": {
               "id": "81f66f907c1842e2885e39818b2c91f8",
@@ -40,7 +40,7 @@
           "path": "block/f66a32b5234c46eb408ce45e62ab6d43.yml",
           "changedAt": 1794556277962,
           "document": {
-            "apiVersion": "naywee/designer/design/v3",
+            "apiVersion": "naywee/designer/design/v4",
             "kind": "Block",
             "metadata": {
               "id": "f66a32b5234c46eb408ce45e62ab6d43",
@@ -80,7 +80,7 @@
           "path": "design.yml",
           "changedAt": 1794556277984,
           "document": {
-            "apiVersion": "naywee/designer/design/v3",
+            "apiVersion": "naywee/designer/design/v4",
             "kind": "Design",
             "metadata": {
               "id": "default",

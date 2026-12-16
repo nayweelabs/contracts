@@ -1,0 +1,15 @@
+{
+  "apiVersion": "naywee/designer/design/v4",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "styles": {
+      "role-adapter": {
+        "icon": "plug",
+        "icon-color": "warn"
+      }
+    }
+  }
+}
