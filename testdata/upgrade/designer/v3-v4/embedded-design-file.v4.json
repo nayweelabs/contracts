@@ -2,7 +2,7 @@
   "apiVersion": "naywee/designer/app/v4",
   "data": {
     "document": {
-      "apiVersion": "naywee/designer/design/v3",
+      "apiVersion": "naywee/designer/design/v4",
       "kind": "Block",
       "metadata": {
         "id": "44c9b2e1a64cccba976ea3dbdcece900",
@@ -15,7 +15,7 @@
           "service": "locker.locks"
         },
         "colors": {
-          "accent": {
+          "warn": {
             "dark": "#ffaa55",
             "light": "#aa5500"
           }
@@ -30,12 +30,12 @@
         },
         "ui-design": {
           "styles": [
-            "accent",
+            "emphasis",
             {
-              "border-color": "blue",
-              "fill": "accent",
-              "icon-color": "warn",
-              "text-color": "sec"
+              "border-color": "accent",
+              "fill": "warn",
+              "icon-color": "caution",
+              "text-color": "good"
             }
           ]
         }

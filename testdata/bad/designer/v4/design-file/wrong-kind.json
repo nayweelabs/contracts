@@ -1,5 +1,5 @@
 {
-  "apiVersion": "naywee/designer/design/v3",
+  "apiVersion": "naywee/designer/design/v4",
   "kind": "Definitions",
   "metadata": {
     "id": "lending",

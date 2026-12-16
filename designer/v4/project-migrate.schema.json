@@ -34,7 +34,7 @@
           "description": "One entry per design of the project, in the order they were migrated, so a reader sees what each step did or would do in each design.",
           "type": "array",
           "items": {
-            "description": "One design: its id, and what each step of the migration (links, layout, design files, then styles, in that order, since the design files step reads what the links and layout steps leave and the styles step reads design/v3) found or did in it.",
+            "description": "One design: its id, and what each step of the migration (links, layout, design files, then styles, in that order, since the design files step reads what the links and layout steps leave and the styles step reads design/v4) found or did in it.",
             "type": "object",
             "required": [
               "design",
@@ -49,14 +49,14 @@
                 "minLength": 1
               },
               "designFiles": {
-                "description": "The design files step: each resource file, design.yml, definitions.yml and layout.yml brought from design/v2 to design/v3 (apiversion/v2/forms.yaml), each file rewritten whole where it stands, with its old style fields moved to styles, colours and rules; or why there was nothing to do.",
+                "description": "The design files step: each resource file, design.yml and definitions.yml brought to the current form, design/v4, from design/v3 or straight from design/v2 (apiversion/v2/forms.yaml), each file rewritten whole where it stands, with its old style fields moved to styles, colours and rules; or why there was nothing to do.",
                 "type": "object",
                 "required": [
                   "moves"
                 ],
                 "properties": {
                   "nothing": {
-                    "description": "Why this step had nothing to do, in words for people: every file of the design is already design/v3; present only then, and then moves is empty and steps absent.",
+                    "description": "Why this step had nothing to do, in words for people: every file of the design is already design/v4; present only then, and then moves is empty and steps absent.",
                     "type": "string",
                     "minLength": 1
                   },
@@ -71,21 +71,21 @@
                       ],
                       "properties": {
                         "from": {
-                          "description": "The file in design/v2, by its path inside the design's folder: <kind>/<old id>.yml, or design.yml, definitions.yml or layout.yml.",
+                          "description": "The file in its form before the step, by its path inside the design's folder: <kind>/<old id>.yml, or design.yml or definitions.yml.",
                           "type": "string",
                           "minLength": 1
                         },
                         "to": {
-                          "description": "The file in design/v3, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml, definitions.yml and layout.yml stay where they are. Absent when the step drops the file: a Link whose from or to names nothing the design holds, as a design/v3 Link needs both ends and an end holds an id; said holds what makes it again (reference_unresolved), and id and name are absent, as the file has none in design/v3.",
+                          "description": "The file after the step, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml and definitions.yml stay where they are. Absent when the step drops the file: a Link whose from or to names nothing the design holds, as a design/v3 Link needs both ends and an end holds an id; said holds what makes it again (reference_unresolved), and id and name are absent, as the file has none in design/v3.",
                           "type": "string",
                           "minLength": 1
                         },
                         "id": {
-                          "description": "The resource's new id (ADR-ID-3); absent for design.yml, definitions.yml and layout.yml, which keep theirs.",
+                          "description": "The resource's new id (ADR-ID-3); absent for design.yml and definitions.yml, which keep theirs.",
                           "$ref": "defs.schema.json#/$defs/resourceId"
                         },
                         "name": {
-                          "description": "The resource's name in design/v3 (ADR-ID-3): its id in design/v2; a Link's next counter name, such as LNK-14; or, for a name two kinds shared, the name with the kind after it, such as checkout-request. Absent for design.yml, definitions.yml and layout.yml.",
+                          "description": "The resource's name in design/v3 (ADR-ID-3): its id in design/v2; a Link's next counter name, such as LNK-14; or, for a name two kinds shared, the name with the kind after it, such as checkout-request. Absent for design.yml and definitions.yml.",
                           "$ref": "defs.schema.json#/$defs/resourceName"
                         }
                       },

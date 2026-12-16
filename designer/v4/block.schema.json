@@ -59,7 +59,7 @@
               "type": "string"
             },
             "text": {
-              "description": "The file as written, comments and all, for a reader that shows the file itself rather than the block as read.",
+              "description": "The file as it is on disk, comments and all, for a reader that shows the file itself rather than the block as read. It is never rewritten by a contract step, so it stays in its own form (design/v3) until nw-designer project migrate moves it; document is the file read in the current form.",
               "type": "string"
             },
             "document": {

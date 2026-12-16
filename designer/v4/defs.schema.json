@@ -137,8 +137,8 @@
       "type": "object",
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/design/v3, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
-          "const": "naywee/designer/design/v3"
+          "description": "Always naywee/designer/design/v4, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+          "const": "naywee/designer/design/v4"
         },
         "kind": {
           "description": "The resource's kind, a built-in kind or one the design declares.",
