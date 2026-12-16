@@ -1,5 +1,5 @@
 apiVersion: app/kanban/v1
-kind: Card
+kind: Feature
 metadata:
   id: KBN-20261216-7a82
   title: projects_home in designer/v4 app-config
@@ -12,6 +12,7 @@ spec:
   tags: [feature, 'product:contracts', 'epic:designer-start', 'feature:project-home']
   work:
     agent: claude-opus-5-5
+    branch: feat/designer-start/projects-home
   description: |
     #feature #product:contracts #epic:designer-start #feature:project-home
 
