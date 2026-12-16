@@ -1,0 +1,20 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "FeatureList",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": [
+    {
+      "id": "sync",
+      "title": "Sync",
+      "covers": "keeping files the same on several machines",
+      "on": false,
+      "by": "license"
+    }
+  ],
+  "errors": []
+}

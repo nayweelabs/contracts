@@ -1,0 +1,11 @@
+{
+  "apiVersion": "naywee/mankit/license/v4",
+  "kind": "License",
+  "metadata": {
+    "id": "lic-20261215-cy"
+  },
+  "spec": {
+    "payload": "eyJpZCI6ImxpYy0yMDI2MTIxNS1jeSIsImtpbmQiOiJsaWNlbnNlIiwiZm9yIjoiRXhhbXBsZSBMdGQiLCJwcm9kdWN0cyI6eyJhY21lLWFwcCI6eyJ0aWVyIjoiZW50ZXJwcmlzZSJ9LCJhY21lLWJvYXJkIjp7InRpZXIiOiJwcm8iLCJmZWF0dXJlcyI6WyJleHBvcnQiXX19LCJpc3N1ZWQiOiIyMDI2LTEyLTE1Iiwia2V5SWQiOiJ0ZXN0LTIwMjYiLCJsaW5lcyI6eyJhY21lLWFwcCI6WzFdLCJhY21lLWJvYXJkIjpbM119fQ==",
+    "signature": "vzojYobrpvbrlppJ/nbZ2Vbe1wQuU2S+HxTC/rF90U8fYv5sdEvRMHVps+o/755D8G1oN1Wm8Z6hOh9tIVzHAA=="
+  }
+}

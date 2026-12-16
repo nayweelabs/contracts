@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/license.schema.json",
+  "title": "license show <id>",
+  "description": "The License answer on envelope/v3 from mankit/v5 on: mankit/v3's license.schema.json, as it says, but its license is mankit/v5 license list's row, which names what it opens per product. mankit/v4's License is the answer before it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license.schema.json#/allOf/1/properties/kind"
+        },
+        "data": {
+          "description": "The license the id names, as mankit/v5 license list's row gives it.",
+          "$ref": "license-list.schema.json#/$defs/license"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "LicenseShow",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "state": "free",
+    "build": {
+      "release": true
+    },
+    "counts": {
+      "free": 1,
+      "pro": 1,
+      "enterprise": 0,
+      "on": 1,
+      "locked": 1
+    },
+    "features": [
+      {
+        "id": "edit",
+        "title": "Change a file",
+        "covers": "creating and changing the app's files",
+        "tier": "free",
+        "on": true,
+        "from": "none"
+      },
+      {
+        "id": "export",
+        "title": "Export and import",
+        "covers": "export, import and PDF",
+        "tier": "pro",
+        "on": false,
+        "by": "license",
+        "from": "none"
+      }
+    ],
+    "warn": false
+  },
+  "errors": []
+}

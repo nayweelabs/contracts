@@ -143,10 +143,10 @@ func TestATicketTakesNewSpecFieldsButNoNewHeader(t *testing.T) {
 }
 
 // licenseFileVersions is every mankit folder with a license file schema.
-var licenseFileVersions = []string{"v1", "v3", "v4"}
+var licenseFileVersions = []string{"v1", "v3", "v4", "v5"}
 
 // licensePayloadOf is the mankit folder of the payload schema each license file folder's payload meets: mankit/v4's file holds mankit/v3's payload.
-var licensePayloadOf = map[string]string{"v1": "v1", "v3": "v3", "v4": "v3"}
+var licensePayloadOf = map[string]string{"v1": "v1", "v3": "v3", "v4": "v3", "v5": "v5"}
 
 // licenseFileProblem checks what the license file schema of mankit/<version> cannot say, as the payload sits inside the signed base64: the payload meets its schema and names the file's id. In v1 only a release-trial's file has spec.started, its day never after the payload's until; from v3 on until is never before issued, and a license's lines name exactly the products that products names.
 func licenseFileProblem(version string, raw []byte) error {
@@ -168,12 +168,12 @@ func licenseFileProblem(version string, raw []byte) error {
 		return fmt.Errorf("its payload: %w", err)
 	}
 	var payload struct {
-		ID       string              `json:"id"`
-		Kind     string              `json:"kind"`
-		Issued   string              `json:"issued"`
-		Until    string              `json:"until"`
-		Products map[string][]string `json:"products"`
-		Lines    map[string][]int    `json:"lines"`
+		ID       string                     `json:"id"`
+		Kind     string                     `json:"kind"`
+		Issued   string                     `json:"issued"`
+		Until    string                     `json:"until"`
+		Products map[string]json.RawMessage `json:"products"`
+		Lines    map[string][]int           `json:"lines"`
 	}
 	if err := json.Unmarshal(file.Spec.Payload, &payload); err != nil {
 		return err
