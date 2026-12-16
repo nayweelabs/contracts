@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v4/document-schema.schema.json",
+  "title": "document schema",
+  "description": "What GET /api/schemas and <app> schema show --kind answer, on envelope/v3: the schema one kind of document the app reads must meet, named by the document's apiVersion and kind as its header names it, with every schema it reaches by $ref, so an editor opens any document by its header and suggests fields and explains them without asking contracts. It names the document as file-schema.schema.json names a file by the app's word; that answer stays as released (CT-RULE-1). The server, not the editor, decides whether a text is good (document-check.schema.json).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always DocumentSchema, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "DocumentSchema"
+        },
+        "data": {
+          "description": "One document kind's schema and all it reaches, so a reader holds everything it needs in one answer.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "apiVersion",
+            "kind",
+            "schema",
+            "schemas"
+          ],
+          "properties": {
+            "apiVersion": {
+              "description": "The document's form, as its header's apiVersion writes it, such as <org>/<app>/<family>/v<n>; with kind it names the document, and it is the version the app writes when the question named the kind alone.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)*/v[0-9]+$"
+            },
+            "kind": {
+              "description": "The document's kind, as its header's kind writes it, such as Design; with apiVersion it names the document.",
+              "type": "string",
+              "pattern": "^[A-Z][A-Za-z0-9]*$"
+            },
+            "schema": {
+              "description": "The address of the schema the document meets: a schema's $id, with a JSON pointer fragment when the document meets one part of it, such as an entry of its $defs. Its address without the fragment is a key of schemas.",
+              "$ref": "file-schema.schema.json#/allOf/1/properties/data/properties/schema"
+            },
+            "schemas": {
+              "description": "Every schema the document's schema reaches by $ref, itself included, keyed by its $id, as file-schema.schema.json's data.schemas holds them.",
+              "$ref": "file-schema.schema.json#/allOf/1/properties/data/properties/schemas"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
