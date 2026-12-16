@@ -396,6 +396,40 @@ func UpgradeHubmanCatalog(v1 []byte) ([]byte, error) {
 	return encodeChecked(doc, "hubman/v2/catalog.schema.json")
 }
 
+const hubmanV3 = "naywee/hubman/app/v3"
+
+// UpgradeHubmanV3 is the step from hubman/app/v2 to v3: both are on envelope/v3, and v3 only adds the installSource word build, so every v2 answer keeps its data and takes v3's form and contract.
+// A v2 answer's source release stays release, though over github: ssh v2 built the tag: the answer does not say which way it came.
+func UpgradeHubmanV3(v2 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(v2, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != hubmanV2 {
+		return nil, fmt.Errorf("not a hubman/app/v2 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(HubmanSchema("v2", kind), v2); err != nil {
+		return nil, fmt.Errorf("not a hubman/app/v2 %s: %w", kind, err)
+	}
+	doc["apiVersion"] = hubmanV3
+	doc["source"].(map[string]any)["contract"] = "v3"
+	return encodeChecked(doc, HubmanSchema("v3", kind))
+}
+
+// UpgradeHubmanConfig is the step from hubman's config.yaml in naywee/hubman/config/v1 to v2, read as JSON: v2 adds install, keys and markers, each optional. The upgrade leaves install unset, so the default release applies.
+func UpgradeHubmanConfig(v1 []byte) ([]byte, error) {
+	if err := Validate("hubman/v2/config.schema.json", v1); err != nil {
+		return nil, fmt.Errorf("not a naywee/hubman/config/v1 file: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v1, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = "naywee/hubman/config/v2"
+	return encodeChecked(doc, "hubman/v3/config.schema.json")
+}
+
 const (
 	designerV1   = "elderlygate/designer/app/v1"
 	designerV2   = "naywee/designer/app/v2"

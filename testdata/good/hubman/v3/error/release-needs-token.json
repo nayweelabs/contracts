@@ -1,0 +1,20 @@
+{
+  "apiVersion": "naywee/hubman/app/v3",
+  "kind": "Error",
+  "source": {
+    "name": "fleet",
+    "app": "hubman",
+    "version": "v3.0.0",
+    "contract": "v3"
+  },
+  "data": null,
+  "errors": [
+    {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "kind": "Problem",
+      "type": "refused",
+      "reason": "release_needs_token",
+      "detail": "example/designer is private: its release archive needs a GitHub token, or install it with --build"
+    }
+  ]
+}

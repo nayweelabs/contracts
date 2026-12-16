@@ -1,0 +1,12 @@
+{
+  "apiVersion": "naywee/hubman/app/v3",
+  "kind": "Error",
+  "source": {
+    "name": "fleet",
+    "app": "hubman",
+    "version": "v2.0.0",
+    "contract": "v3"
+  },
+  "data": null,
+  "errors": []
+}

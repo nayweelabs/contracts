@@ -1,0 +1,1 @@
+no schema hubman/v2/installed.schema.json
