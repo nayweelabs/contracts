@@ -42,5 +42,5 @@ spec:
 
     ## Open
 
-    - Release: a minor, v2.17.0 (v2.16.0 if it lands first). It touches the same files as contracts#209 (hubman/v3: forms.yaml, upgrade.go, README), so merge it after #209 to avoid conflicts.
+    - Release: the next contracts minor release. It touches the same files as contracts#209 (hubman/v3: forms.yaml, upgrade.go, README), so merge it after #209 to avoid conflicts.
     - The designer card (Go: config/v2, move step, projects_home key) waits for this release.
