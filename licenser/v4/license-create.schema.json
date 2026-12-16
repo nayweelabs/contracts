@@ -19,7 +19,7 @@
           "$ref": "key-list.schema.json#/allOf/1/properties/source"
         },
         "data": {
-          "description": "licenser/v2's LicenseCreate data (its one home), the payload's fields meaning what mankit/v5's license-payload.schema.json says: file, then the payload's own fields, and no other field.",
+          "description": "licenser/v2's LicenseCreate data (its one home), the payload's fields meaning what mankit/v5's license-payload.schema.json says: file, then the payload's own fields, and no other field. It is written out again, as licenser/v2's was against licenser/v1's, because only the payload differs from licenser/v2's.",
           "type": "object",
           "required": [
             "file"
