@@ -518,8 +518,8 @@
         "fade": "none"
       },
       "Contradiction": {
-        "fill": "warn-soft",
-        "border-color": "warn",
+        "fill": "caution-soft",
+        "border-color": "caution",
         "border-style": "solid",
         "border-width": "normal",
         "text-color": "ink",
@@ -534,8 +534,8 @@
         "fade": "none"
       },
       "Decision": {
-        "fill": "divider",
-        "border-color": "muted",
+        "fill": "good-soft",
+        "border-color": "good",
         "border-style": "solid",
         "border-width": "normal",
         "text-color": "ink",
@@ -692,7 +692,7 @@
           "label": {
             "text": "two words"
           },
-          "text-color": "muted"
+          "text-color": "good"
         },
         "source": "built-in"
       }

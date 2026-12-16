@@ -1120,7 +1120,7 @@
             "labels": [
               {
                 "text": "decided",
-                "color": "muted",
+                "color": "good",
                 "rule": "status-decided"
               },
               {
@@ -1169,7 +1169,7 @@
           "style": {
             "fill": "panel",
             "border-color": "ink",
-            "text-color": "muted",
+            "text-color": "good",
             "border-style": "solid",
             "border-width": "normal",
             "fade": "none",
@@ -1372,7 +1372,7 @@
           "style": {
             "fill": "panel",
             "border-color": "ink",
-            "text-color": "muted",
+            "text-color": "good",
             "border-style": "solid",
             "border-width": "normal",
             "fade": "none",

@@ -270,27 +270,27 @@
         "text-color": "ink"
       },
       "Contradiction": {
-        "border-color": "warn",
+        "border-color": "caution",
         "border-style": "solid",
         "border-width": "normal",
         "fade": "none",
-        "fill": "warn-soft",
+        "fill": "caution-soft",
         "text-color": "ink"
       },
       "Decision": {
-        "border-color": "sec",
+        "border-color": "good",
         "border-style": "solid",
         "border-width": "normal",
         "fade": "none",
-        "fill": "sec-soft",
+        "fill": "good-soft",
         "text-color": "ink"
       },
       "Question": {
-        "border-color": "blue",
+        "border-color": "accent",
         "border-style": "solid",
         "border-width": "normal",
         "fade": "none",
-        "fill": "blue-soft",
+        "fill": "accent-soft",
         "text-color": "ink"
       },
       "Risk": {
@@ -673,11 +673,11 @@
       "ticked": {
         "properties": {
           "label": {
-            "color": "sec",
+            "color": "good",
             "text": "\"D\""
           },
           "mark": "✓",
-          "text-color": "sec"
+          "text-color": "good"
         },
         "source": "built-in"
       }

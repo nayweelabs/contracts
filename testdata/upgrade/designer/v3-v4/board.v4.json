@@ -1367,7 +1367,7 @@
             "fade": "none",
             "fill": "panel",
             "mark": "✓",
-            "text-color": "sec"
+            "text-color": "good"
           }
         }
       },
@@ -1597,7 +1597,7 @@
             "fade": "none",
             "fill": "panel",
             "mark": "✓",
-            "text-color": "sec"
+            "text-color": "good"
           }
         },
         "fb69409b91401fe946337d62e762ce91": {
@@ -1642,7 +1642,7 @@
             "icon": "queue",
             "labels": [
               {
-                "color": "sec",
+                "color": "good",
                 "rule": "status-decided",
                 "text": "decided"
               },

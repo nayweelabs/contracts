@@ -1,41 +1,22 @@
 {
   "apiVersion": "naywee/designer/app/v4",
-  "kind": "Config",
-  "source": {
-    "name": "default",
-    "app": "designer",
-    "version": "6.3.0",
-    "contract": "v4"
-  },
   "data": {
-    "sections": [
-      {
-        "section": "classes",
-        "design": "definitions.yml",
-        "entries": {
-          "action": "built-in",
-          "document": "built-in",
-          "structure": "built-in"
-        }
+    "apiVersion": "naywee/designer/design/v3",
+    "colors": {
+      "ink": {
+        "dark": "#e8ecf2",
+        "light": "#1b2430",
+        "source": "built-in"
       },
-      {
-        "section": "properties",
-        "design": "definitions.yml",
-        "entries": {
-          "answered": "design",
-          "badge-description": "built-in",
-          "badge-text": "built-in",
-          "caption": "built-in"
-        }
-      }
-    ],
-    "settings": {
-      "design": "definitions.yml",
-      "entries": {
-        "diagrams": "built-in",
-        "exportTo": "built-in",
-        "register": "built-in",
-        "whereDocument": "built-in"
+      "lagoon": {
+        "dark": "#5fd3c8",
+        "light": "#11756f",
+        "source": "design"
+      },
+      "lagoon-soft": {
+        "dark": "#123533",
+        "light": "#dff4f2",
+        "source": "design"
       }
     },
     "definitions": {
@@ -113,9 +94,9 @@
         "Block": {
           "class": "action",
           "glyph": "⬛",
-          "namePrefix": "BLK",
           "label": "Building block",
           "meaning": "a part of the system itself",
+          "namePrefix": "BLK",
           "order": 6,
           "output": {
             "columns": [
@@ -210,9 +191,9 @@
         "Contradiction": {
           "class": "document",
           "glyph": "🔴",
-          "namePrefix": "CTR",
           "label": "Contradiction",
           "meaning": "two parts of the design say different things",
+          "namePrefix": "CTR",
           "order": 0,
           "output": {
             "columns": [
@@ -279,7 +260,198 @@
         ]
       }
     },
+    "kindStyles": {
+      "Block": {
+        "border-color": "ink",
+        "border-style": "solid",
+        "border-width": "normal",
+        "fade": "none",
+        "fill": "panel",
+        "text-color": "ink"
+      },
+      "Contradiction": {
+        "border-color": "caution",
+        "border-style": "solid",
+        "border-width": "normal",
+        "fade": "none",
+        "fill": "caution-soft",
+        "text-color": "ink"
+      },
+      "Decision": {
+        "border-color": "good",
+        "border-style": "solid",
+        "border-width": "normal",
+        "fade": "none",
+        "fill": "good-soft",
+        "text-color": "ink"
+      },
+      "Question": {
+        "border-color": "accent",
+        "border-style": "solid",
+        "border-width": "normal",
+        "fade": "none",
+        "fill": "accent-soft",
+        "text-color": "ink"
+      },
+      "Risk": {
+        "border-color": "bad",
+        "border-style": "solid",
+        "border-width": "normal",
+        "fade": "none",
+        "fill": "bad-soft",
+        "icon": "🟠",
+        "text-color": "ink"
+      },
+      "Suggestion": {
+        "border-color": "teal",
+        "border-style": "solid",
+        "border-width": "normal",
+        "fade": "none",
+        "fill": "teal-soft",
+        "text-color": "ink"
+      }
+    },
+    "kinds": {
+      "Block": {
+        "finding": false,
+        "label": "Block",
+        "namePrefix": "BLK",
+        "order": 0,
+        "properties": [
+          {
+            "key": "place.group",
+            "label": "Group",
+            "path": [
+              "place",
+              "group"
+            ],
+            "section": "where-it-sits",
+            "sectionColor": "lagoon",
+            "sectionIcon": "server",
+            "sectionLabel": "Where it sits",
+            "type": "text",
+            "widget": "group"
+          },
+          {
+            "key": "place.role",
+            "label": "Role",
+            "path": [
+              "place",
+              "role"
+            ],
+            "type": "enum",
+            "values": [
+              "actor",
+              "interface",
+              "adapter",
+              "handler"
+            ],
+            "widget": "combo"
+          },
+          {
+            "empty": "nothing said yet",
+            "key": "description",
+            "label": "Description",
+            "path": [
+              "description"
+            ],
+            "type": "markdown",
+            "widget": "markdown"
+          }
+        ]
+      },
+      "Risk": {
+        "finding": true,
+        "label": "Risk",
+        "namePrefix": "RSK",
+        "order": 5,
+        "properties": [
+          {
+            "key": "state.severity",
+            "label": "Severity",
+            "path": [
+              "state",
+              "severity"
+            ],
+            "required": true,
+            "type": "enum",
+            "values": [
+              "blocker",
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "widget": "combo"
+          },
+          {
+            "key": "tags",
+            "label": "Tags",
+            "path": [
+              "tags"
+            ],
+            "suggestFrom": "tags",
+            "type": "list",
+            "widget": "multi-select"
+          }
+        ]
+      }
+    },
+    "labelStyles": {
+      "affects": {
+        "fade": "none",
+        "line-color": "bad",
+        "line-style": "dashed",
+        "line-width": "normal"
+      },
+      "calls": {
+        "fade": "none",
+        "line-color": "muted",
+        "line-style": "solid",
+        "line-width": "normal"
+      },
+      "related": {
+        "fade": "none",
+        "line-color": "violet",
+        "line-style": "dotted",
+        "line-width": "thin"
+      }
+    },
+    "moved": [],
+    "origins": {
+      "Adr": "built-in",
+      "Block": "built-in",
+      "Contradiction": "built-in",
+      "Design": "built-in"
+    },
+    "problems": [],
+    "purposes": {
+      "default": "reference",
+      "entries": [
+        {
+          "note": "the work for a road item; has a goal, and ends when it is done",
+          "value": "plan"
+        },
+        {
+          "note": "how things are and must stay; its decisions are ADRs",
+          "value": "architecture"
+        },
+        {
+          "note": "a product's own design; its roadmap is its releases",
+          "value": "product"
+        },
+        {
+          "note": "anything else, such as a map of the organisation",
+          "value": "reference"
+        }
+      ],
+      "notSet": "reference (not set)"
+    },
     "readings": {
+      "annotates": [
+        "affects",
+        "related"
+      ],
       "components": [
         "Block",
         "Risk",
@@ -288,417 +460,245 @@
         "Suggestion",
         "Decision"
       ],
-      "writesInto": [
-        "store"
-      ],
-      "traverses": [
-        "calls"
-      ],
-      "annotates": [
-        "affects",
-        "related"
-      ],
-      "linkLabels": [
-        "calls",
-        "affects",
-        "related"
-      ],
-      "statuses": [
-        {
-          "value": "open",
-          "settled": false,
-          "note": "outstanding; drawn unmarked, so the board reads as what is left"
-        },
-        {
-          "value": "decided",
-          "settled": true,
-          "note": "settled, ticked"
-        },
-        {
-          "value": "parked",
-          "settled": true,
-          "note": "set aside, dashed border"
-        },
-        {
-          "value": "dropped",
-          "settled": true,
-          "note": "gone, struck through and faded hardest"
-        }
-      ],
       "hexagon": {
-        "inside": [
-          "domain"
+        "adapter": [
+          "adapter"
         ],
         "boundary": [
           "port"
         ],
-        "adapter": [
-          "adapter"
+        "inside": [
+          "domain"
         ],
         "outside": [
           "actor",
           "external"
         ]
       },
+      "linkLabels": [
+        "calls",
+        "affects",
+        "related"
+      ],
       "notACall": [
         "caller"
+      ],
+      "statuses": [
+        {
+          "note": "outstanding; drawn unmarked, so the board reads as what is left",
+          "settled": false,
+          "value": "open"
+        },
+        {
+          "note": "settled, ticked",
+          "settled": true,
+          "value": "decided"
+        },
+        {
+          "note": "set aside, dashed border",
+          "settled": true,
+          "value": "parked"
+        },
+        {
+          "note": "gone, struck through and faded hardest",
+          "settled": true,
+          "value": "dropped"
+        }
+      ],
+      "traverses": [
+        "calls"
+      ],
+      "writesInto": [
+        "store"
       ]
     },
-    "problems": [],
-    "moved": [],
     "releaseLanes": [
       "rows",
       "columns"
     ],
-    "purposes": {
-      "entries": [
-        {
-          "value": "plan",
-          "note": "the work for a road item; has a goal, and ends when it is done"
-        },
-        {
-          "value": "architecture",
-          "note": "how things are and must stay; its decisions are ADRs"
-        },
-        {
-          "value": "product",
-          "note": "a product's own design; its roadmap is its releases"
-        },
-        {
-          "value": "reference",
-          "note": "anything else, such as a map of the organisation"
-        }
-      ],
-      "default": "reference",
-      "notSet": "reference (not set)"
-    },
-    "apiVersion": "naywee/designer/design/v3",
-    "origins": {
-      "Adr": "built-in",
-      "Block": "built-in",
-      "Contradiction": "built-in",
-      "Design": "built-in"
-    },
-    "kinds": {
-      "Block": {
-        "label": "Block",
-        "namePrefix": "BLK",
-        "order": 0,
-        "finding": false,
-        "properties": [
-          {
-            "key": "place.group",
-            "path": [
-              "place",
-              "group"
-            ],
-            "label": "Group",
-            "type": "text",
-            "widget": "group",
-            "section": "where-it-sits",
-            "sectionLabel": "Where it sits",
-            "sectionIcon": "server",
-            "sectionColor": "lagoon"
-          },
-          {
-            "key": "place.role",
-            "path": [
-              "place",
-              "role"
-            ],
-            "label": "Role",
-            "type": "enum",
-            "widget": "combo",
-            "values": [
-              "actor",
-              "interface",
-              "adapter",
-              "handler"
-            ]
-          },
-          {
-            "key": "description",
-            "path": [
-              "description"
-            ],
-            "label": "Description",
-            "type": "markdown",
-            "widget": "markdown",
-            "empty": "nothing said yet"
-          }
-        ]
-      },
-      "Risk": {
-        "label": "Risk",
-        "namePrefix": "RSK",
-        "order": 5,
-        "finding": true,
-        "properties": [
-          {
-            "key": "state.severity",
-            "path": [
-              "state",
-              "severity"
-            ],
-            "label": "Severity",
-            "type": "enum",
-            "widget": "combo",
-            "values": [
-              "blocker",
-              "critical",
-              "high",
-              "medium",
-              "low"
-            ],
-            "required": true
-          },
-          {
-            "key": "tags",
-            "path": [
-              "tags"
-            ],
-            "label": "Tags",
-            "type": "list",
-            "widget": "multi-select",
-            "suggestFrom": "tags"
-          }
-        ]
-      }
-    },
-    "unavailable": {
-      "code": {
-        "state": "disabled",
-        "reason": "needs Request, which this design does not declare"
-      },
-      "components": {
-        "state": "invisible"
-      }
-    },
-    "colors": {
-      "ink": {
-        "light": "#1b2430",
-        "dark": "#e8ecf2",
-        "source": "built-in"
-      },
-      "lagoon": {
-        "light": "#11756f",
-        "dark": "#5fd3c8",
-        "source": "design"
-      },
-      "lagoon-soft": {
-        "light": "#dff4f2",
-        "dark": "#123533",
-        "source": "design"
-      }
-    },
-    "kindStyles": {
-      "Block": {
-        "fill": "panel",
-        "border-color": "ink",
-        "border-style": "solid",
-        "border-width": "normal",
-        "text-color": "ink",
-        "fade": "none"
-      },
-      "Risk": {
-        "fill": "bad-soft",
-        "border-color": "bad",
-        "border-style": "solid",
-        "border-width": "normal",
-        "text-color": "ink",
-        "icon": "🟠",
-        "fade": "none"
-      },
-      "Question": {
-        "fill": "accent-soft",
-        "border-color": "accent",
-        "border-style": "solid",
-        "border-width": "normal",
-        "text-color": "ink",
-        "fade": "none"
-      },
-      "Contradiction": {
-        "fill": "warn-soft",
-        "border-color": "warn",
-        "border-style": "solid",
-        "border-width": "normal",
-        "text-color": "ink",
-        "fade": "none"
-      },
-      "Suggestion": {
-        "fill": "teal-soft",
-        "border-color": "teal",
-        "border-style": "solid",
-        "border-width": "normal",
-        "text-color": "ink",
-        "fade": "none"
-      },
-      "Decision": {
-        "fill": "divider",
-        "border-color": "muted",
-        "border-style": "solid",
-        "border-width": "normal",
-        "text-color": "ink",
-        "fade": "none"
-      }
-    },
-    "labelStyles": {
-      "calls": {
-        "line-color": "muted",
-        "line-style": "solid",
-        "line-width": "normal",
-        "fade": "none"
-      },
-      "affects": {
-        "line-color": "bad",
-        "line-style": "dashed",
-        "line-width": "normal",
-        "fade": "none"
-      },
-      "related": {
-        "line-color": "violet",
-        "line-style": "dotted",
-        "line-width": "thin",
-        "fade": "none"
-      }
-    },
     "rules": [
       {
-        "id": "groups-quiet",
         "description": "Every group is drawn quietly.",
         "given": {
           "kind": "Group"
         },
-        "when": "*",
+        "id": "groups-quiet",
+        "source": "design",
         "then": {
           "styles": "quiet"
         },
-        "source": "design"
+        "when": "*"
       },
       {
-        "id": "later-is-planned",
         "description": "A part of a later release is drawn as planned.",
         "given": {
           "kind": "Block"
+        },
+        "id": "later-is-planned",
+        "source": "design",
+        "then": {
+          "styles": [
+            "planned"
+          ]
         },
         "when": {
           "release": [
             "beta",
             "later"
           ]
-        },
-        "then": {
-          "styles": [
-            "planned"
-          ]
-        },
-        "source": "design"
+        }
       },
       {
-        "id": "decided-is-ticked",
         "description": "A decided thing is ticked.",
         "given": "*",
-        "when": {
-          "status": "decided"
-        },
+        "id": "decided-is-ticked",
+        "source": "design",
         "then": {
           "styles": "ticked"
         },
-        "source": "design"
+        "when": {
+          "status": "decided"
+        }
       },
       {
-        "id": "settled-off-block",
         "description": "Every settled thing is off the blocks it is attached to.",
         "given": "*",
-        "when": {
-          "settled": true
-        },
+        "id": "settled-off-block",
+        "source": "design",
         "then": {
           "onBlock": "hidden"
         },
-        "source": "design"
+        "when": {
+          "settled": true
+        }
       },
       {
-        "id": "kitchen-in-lagoon",
         "description": "The kitchen group stands out.",
         "given": {
-          "kind": "Group",
-          "group": "43d4795cd52f4470b1c9358c4c136e5e"
+          "group": "43d4795cd52f4470b1c9358c4c136e5e",
+          "kind": "Group"
         },
-        "when": "*",
+        "id": "kitchen-in-lagoon",
+        "source": "design",
         "then": {
           "styles": [
             "quiet",
             "lagoon"
           ]
         },
-        "source": "design"
+        "when": "*"
       },
       {
-        "id": "just-changed",
         "description": "What a write just changed is lit up.",
         "given": "*",
-        "when": {
-          "event": "designer.board.changed"
-        },
+        "id": "just-changed",
+        "source": "design",
         "then": {
+          "for": "3s",
           "styles": {
             "border-color": "warn",
             "border-width": "thick"
-          },
-          "for": "3s"
+          }
         },
-        "source": "design"
+        "when": {
+          "event": "designer.board.changed"
+        }
       },
       {
-        "id": "selected-stands-out",
         "description": "A selected thing stands out.",
         "given": "*",
+        "id": "selected-stands-out",
+        "source": "design",
+        "then": {},
         "when": {
           "action": "selected"
-        },
-        "then": {},
-        "source": "design"
+        }
       }
     ],
+    "sections": [
+      {
+        "design": "definitions.yml",
+        "entries": {
+          "action": "built-in",
+          "document": "built-in",
+          "structure": "built-in"
+        },
+        "section": "classes"
+      },
+      {
+        "design": "definitions.yml",
+        "entries": {
+          "answered": "design",
+          "badge-description": "built-in",
+          "badge-text": "built-in",
+          "caption": "built-in"
+        },
+        "section": "properties"
+      }
+    ],
+    "settings": {
+      "design": "definitions.yml",
+      "entries": {
+        "diagrams": "built-in",
+        "exportTo": "built-in",
+        "register": "built-in",
+        "whereDocument": "built-in"
+      }
+    },
     "styles": {
-      "quiet": {
-        "properties": {
-          "fill": "bg",
-          "border-color": "line"
-        },
-        "source": "built-in"
-      },
-      "planned": {
-        "properties": {
-          "border-style": "dashed",
-          "border-color": "muted",
-          "fade": "aside"
-        },
-        "source": "built-in"
-      },
       "lagoon": {
         "properties": {
-          "fill": "lagoon-soft",
           "border-color": "lagoon",
           "border-width": "thick",
+          "fill": "lagoon-soft",
           "icon": "database",
           "icon-color": "#6941c6"
         },
         "source": "design"
       },
+      "planned": {
+        "properties": {
+          "border-color": "muted",
+          "border-style": "dashed",
+          "fade": "aside"
+        },
+        "source": "built-in"
+      },
+      "quiet": {
+        "properties": {
+          "border-color": "line",
+          "fill": "bg"
+        },
+        "source": "built-in"
+      },
       "ticked": {
         "properties": {
-          "mark": "✓",
           "label": {
-            "text": "\"D\"",
-            "color": "muted"
+            "color": "good",
+            "text": "\"D\""
           },
-          "text-color": "muted"
+          "mark": "✓",
+          "text-color": "good"
         },
         "source": "built-in"
       }
+    },
+    "unavailable": {
+      "code": {
+        "reason": "needs Request, which this design does not declare",
+        "state": "disabled"
+      },
+      "components": {
+        "state": "invisible"
+      }
     }
   },
-  "errors": []
+  "errors": [],
+  "kind": "Config",
+  "source": {
+    "app": "designer",
+    "contract": "v4",
+    "name": "default",
+    "version": "6.3.0"
+  }
 }

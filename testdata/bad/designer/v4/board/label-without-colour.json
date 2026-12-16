@@ -1153,7 +1153,7 @@
           "style": {
             "fill": "panel",
             "border-color": "ink",
-            "text-color": "muted",
+            "text-color": "good",
             "border-style": "solid",
             "border-width": "normal",
             "fade": "none",
@@ -1356,7 +1356,7 @@
           "style": {
             "fill": "panel",
             "border-color": "ink",
-            "text-color": "muted",
+            "text-color": "good",
             "border-style": "solid",
             "border-width": "normal",
             "fade": "none",

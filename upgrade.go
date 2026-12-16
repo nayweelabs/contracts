@@ -641,15 +641,25 @@ func dropFindingRail(data any) {
 
 const designerV4 = "naywee/designer/app/v4"
 
-// oldColour is a designer/v3 theme name that means another colour in v4, by the owner's decision D3: accent was orange and is blue now, so an old accent becomes warn.
-// The other names v4's theme drops are settled by the designer's own migrate; a step never guesses a colour for them.
-var oldColour = map[string]string{"accent": "warn", "accent-soft": "warn-soft"}
+// oldColour is every colour name designer/v3's theme had that v4's Set B does not mean the same, each with the name it is now (owner decisions D3 and D4, the table designer's project migrate rewrites designs by): the names that went, and accent and warn, which Set B reuses for other colours, so an old accent (orange) is warn and an old warn (amber) is caution.
+// Every answer of designer/v3 is old, so the reused names are rewritten too; the rewrite is by one lookup, never chained.
+var oldColour = map[string]string{
+	"sec": "good", "sec-soft": "good-soft",
+	"blue": "accent", "blue-soft": "accent-soft",
+	"bg-soft": "ground", "panel-soft": "raised", "line-soft": "divider",
+	"ink-soft": "line", "muted-soft": "line", "dots": "faint",
+	"accent": "warn", "accent-soft": "warn-soft",
+	"warn": "caution", "warn-soft": "caution-soft",
+}
 
-// colourKeys is every key of an answer that holds a colour name: the style properties that do (defs styleProperties and boxStyle) and a style label's colour.
-var colourKeys = map[string]bool{"fill": true, "border-color": true, "text-color": true, "edge-color": true, "line-color": true, "icon-color": true, "color": true}
+// oldLook is each built-in look designer/v3 had that v4 drops, with the look that takes its place.
+var oldLook = map[string]string{"accent": "emphasis", "settled": "soft", "pending": "plain", "problem": "emphasis"}
+
+// colourKeys is every key of an answer that holds a colour name: the style properties that do (defs styleProperties and boxStyle), a style label's colour and a section's tile colour.
+var colourKeys = map[string]bool{"fill": true, "border-color": true, "text-color": true, "edge-color": true, "line-color": true, "icon-color": true, "color": true, "sectionColor": true}
 
 // UpgradeDesignerV4 is the step from designer/app/v3 to v4: both are on envelope/v3, and v4 adds the style property icon-color, optional, and moves the theme to Set B, so every v3 answer keeps its data and takes v4's form and contract.
-// The one change to the data is a colour named accent, which is blue in v4 where it was orange: it becomes warn, and accent-soft warn-soft, wherever a style or a style label names a colour.
+// The data changes only where it names a colour or a look v4 dropped or reuses: a colour under a colour key, a colour of the colors map and a look in a style list or in a Config's styles take the name oldColour and oldLook give, so a v4 answer says only Set B.
 func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := json.Unmarshal(v3, &doc); err != nil {
@@ -662,30 +672,88 @@ func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
 	if err := Validate(DesignerSchema("v3", kind), v3); err != nil {
 		return nil, fmt.Errorf("not a designer/app/v3 %s: %w", kind, err)
 	}
-	renameColours(doc["data"])
+	renameOld(doc["data"])
+	if data, ok := doc["data"].(map[string]any); ok && kind == "Config" {
+		if styles, ok := data["styles"].(map[string]any); ok {
+			data["styles"] = renameKeys(styles, oldLook)
+		}
+	}
 	doc["apiVersion"] = designerV4
 	doc["source"].(map[string]any)["contract"] = "v4"
 	return encodeChecked(doc, DesignerSchema("v4", kind))
 }
 
-// renameColours rewrites every old colour name held under a colour key, at any depth.
-func renameColours(v any) {
+// renameOld rewrites every old name in v, at any depth: a colour held by a colour key, the keys of a colors map, and the looks listed under a styles key.
+func renameOld(v any) {
 	switch t := v.(type) {
 	case map[string]any:
 		for k, x := range t {
-			if name, ok := x.(string); ok && colourKeys[k] {
-				if to, old := oldColour[name]; old {
+			switch {
+			case colourKeys[k] && isString(x):
+				if to, old := oldColour[x.(string)]; old {
 					t[k] = to
 				}
-				continue
+			case k == "colors" && isMap(x):
+				t[k] = renameKeys(x.(map[string]any), oldColour)
+				renameOld(t[k])
+			case k == "styles":
+				t[k] = renameLooks(x)
+				renameOld(t[k])
+			default:
+				renameOld(x)
 			}
-			renameColours(x)
 		}
 	case []any:
 		for _, x := range t {
-			renameColours(x)
+			renameOld(x)
 		}
 	}
+}
+
+func isString(v any) bool { _, ok := v.(string); return ok }
+func isMap(v any) bool    { _, ok := v.(map[string]any); return ok }
+
+// renameLooks renames the looks in a style list or a lone style name; a map of properties, or a board's styles by view, is left to renameOld.
+func renameLooks(v any) any {
+	switch t := v.(type) {
+	case string:
+		if to, old := oldLook[t]; old {
+			return to
+		}
+	case []any:
+		for i, x := range t {
+			if name, ok := x.(string); ok {
+				if to, old := oldLook[name]; old {
+					t[i] = to
+				}
+			}
+		}
+	}
+	return v
+}
+
+// renameKeys gives m the names to gives its keys, all at once; a key that is already there under its new name keeps its own entry, as a design's own entry replaces a built-in one.
+func renameKeys(m map[string]any, to map[string]string) map[string]any {
+	out := make(map[string]any, len(m))
+	for k, v := range m {
+		if _, moves := to[k]; !moves {
+			out[k] = v
+		}
+	}
+	// In name order, so two old names taking one new name always give it to the same entry.
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		if name, moves := to[k]; moves {
+			if _, taken := out[name]; !taken {
+				out[name] = m[k]
+			}
+		}
+	}
+	return out
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers.
