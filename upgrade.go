@@ -639,8 +639,57 @@ func dropFindingRail(data any) {
 	}
 }
 
-// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2 and v3 on envelope/v3 with mankit/v4's answers.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}}
+const designerV4 = "naywee/designer/app/v4"
+
+// oldColour is a designer/v3 theme name that means another colour in v4, by the owner's decision D3: accent was orange and is blue now, so an old accent becomes warn.
+// The other names v4's theme drops are settled by the designer's own migrate; a step never guesses a colour for them.
+var oldColour = map[string]string{"accent": "warn", "accent-soft": "warn-soft"}
+
+// colourKeys is every key of an answer that holds a colour name: the style properties that do (defs styleProperties and boxStyle) and a style label's colour.
+var colourKeys = map[string]bool{"fill": true, "border-color": true, "text-color": true, "edge-color": true, "line-color": true, "icon-color": true, "color": true}
+
+// UpgradeDesignerV4 is the step from designer/app/v3 to v4: both are on envelope/v3, and v4 adds the style property icon-color, optional, and moves the theme to Set B, so every v3 answer keeps its data and takes v4's form and contract.
+// The one change to the data is a colour named accent, which is blue in v4 where it was orange: it becomes warn, and accent-soft warn-soft, wherever a style or a style label names a colour.
+func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(v3, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV3 {
+		return nil, fmt.Errorf("not a designer/app/v3 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v3", kind), v3); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v3 %s: %w", kind, err)
+	}
+	renameColours(doc["data"])
+	doc["apiVersion"] = designerV4
+	doc["source"].(map[string]any)["contract"] = "v4"
+	return encodeChecked(doc, DesignerSchema("v4", kind))
+}
+
+// renameColours rewrites every old colour name held under a colour key, at any depth.
+func renameColours(v any) {
+	switch t := v.(type) {
+	case map[string]any:
+		for k, x := range t {
+			if name, ok := x.(string); ok && colourKeys[k] {
+				if to, old := oldColour[name]; old {
+					t[k] = to
+				}
+				continue
+			}
+			renameColours(x)
+		}
+	case []any:
+		for _, x := range t {
+			renameColours(x)
+		}
+	}
+}
+
+// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}}
 
 // DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's, of the newest mankit version the designer version takes it from.
 func DesignerSchema(version, kind string) string {
