@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v4/command-schema.schema.json",
+  "title": "command schema",
+  "description": "What GET /api/schemas?command= and <app> schema show --command answer, on envelope/v3: the JSON Schema of what one command of the app prints with -o json, as the app gives it, so an editor or a reader checks a command's answer without asking contracts. Unlike document-schema.schema.json, whose data names a document and holds the schemas it reaches, this answer's data is the command's schema itself, which the app owns and mankit only passes on. A command the app has no schema for is a not_found error, a question that names both a command and a kind, or neither, is refused with the reason wrong_args (problem/v2).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always CommandSchema, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "CommandSchema"
+        },
+        "data": {
+          "description": "The JSON Schema of the command's answer, exactly as the app gives it; the app decides which keywords it uses, so any keyword is allowed, and it is never empty, as an empty schema says nothing about the answer.",
+          "type": "object",
+          "minProperties": 1
+        }
+      }
+    }
+  ]
+}

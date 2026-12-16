@@ -1,0 +1,34 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261216-7225
+  title: 'yaml-editor: a command''s answer schema and the schema reasons'
+  created_at: 2026-12-16T09:20:48.462Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: CommandSchema answer and the schema reasons
+  tags: [feature, 'product:contracts', 'epic:yaml-editor', 'feature:command-schema']
+  work:
+    agent: claude-sonnet-5-5
+    branch: feat/command-schema/command-schema
+  description: |
+    #feature #product:contracts #epic:yaml-editor #feature:command-schema
+
+    # yaml-editor: a command's answer schema and the schema reasons
+
+    ## Why
+    mankit's schema command answers `schema show --command "<command>"` with the JSON Schema of what that command prints. That answer has no schema of its own yet, and the two new refusals of `schema check` (`no_header`, `header_mismatch`) are not among the known reason words. Used by: mankit's schema command and its routes, and the ui-kit editor that reads them.
+
+    ## What
+    - `mankit/v4/command-schema.schema.json`: kind CommandSchema; data is the command's JSON Schema itself, as the app gives it.
+    - A sample, and bad cases in testdata/bad/mankit/v4/command-schema.
+    - problem/v2: the reason words `no_header` and `header_mismatch` added to the known words (additive, CT-RULE-1).
+
+    ## Done when
+    - [x] The schema compiles, every field has a description, the sample validates and the bad cases fail.
+    - [x] Lint, build and the tests green locally; CI runs the full suite.
+  lifecycle:
+    done_at: 2026-12-16T09:20:51.527Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

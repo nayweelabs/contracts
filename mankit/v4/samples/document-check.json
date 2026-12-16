@@ -1,0 +1,27 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "DocumentCheck",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "apiVersion": "naywee/example/note/v1",
+    "kind": "Note",
+    "problems": [
+      {
+        "line": 3,
+        "path": "/theme",
+        "detail": "value must be one of 'nord', 'paper'"
+      },
+      {
+        "line": 6,
+        "path": "/sync/token",
+        "detail": "got number, want string"
+      }
+    ]
+  },
+  "errors": []
+}

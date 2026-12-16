@@ -2,45 +2,38 @@ apiVersion: app/kanban/v1
 kind: Card
 metadata:
   id: KBN-20261216-7a82
-  title: designer config/v2 with projects_home
+  title: projects_home in designer/v4 app-config
   created_at: 2026-12-16T08:40:44.732Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: backlog
-  order: 0.9999999850988388
-  summary: designer/v4 holds config/v2 with the projects_home key; answers stay v3
+  column: done
+  order: 0.5
+  summary: designer/v4 app-config takes the optional projects_home key
   tags: [feature, 'product:contracts', 'epic:designer-start', 'feature:project-home']
   work:
-    agent: claude-sonnet-5-5
+    agent: claude-opus-5-5
   description: |
     #feature #product:contracts #epic:designer-start #feature:project-home
 
-    # designer config/v2 with projects_home
+    # projects_home in designer/v4 app-config
 
     ## Why
 
-    Owner, 16 Dec: the projects home is a setting in the designer's config, in MVP Designer start (designer v11.2.0). designer/v3's app-config is released and closed (CT-RULE-1, CT-RULE-4), so a new key needs a new form: designer config/v2, in designer/v4.
+    Owner, 16 Dec: the projects home is a setting in the designer's config, in MVP Designer start. designer/v4 is not released yet (contracts v2.18.0 = contracts#232), so the key goes into designer/v4's app-config, form naywee/designer/config/v1; adding it before the release is allowed (CT-RULE-1). An optional key in the same form needs no step.
 
     ## What
 
-    - `designer/v4/app-config.schema.json`: v3's file with apiVersion `naywee/designer/config/v2`, `metadata` and `spec` taken from the mankit/v3 `$defs` (as hubman/v3 config does, because mankit/v3 pins config/v1), and one new key `projects_home`: a string, `^/` (an absolute path), described per CT-RULE-5. The key is flat; `projects` stays the list.
-    - `designer/v4/` holds only this config schema and its sample. The answers stay `naywee/designer/app/v3`; there is no app/v4 and no `--contract v4`.
-    - `designer/v4/samples/app-config.json`, invented data only.
-    - `apiversion/v2/forms.yaml`: row `new: naywee/designer/config/v2, old: [naywee/designer/config/v1]`, with a note that v4 holds only the config.
-    - `UpgradeDesignerConfig` in upgrade.go: validate against the v3 schema, set the apiVersion, validate against v4.
-    - upgrade_test.go `designer-config/v1-v2` and samples in `testdata/upgrade/designer-config/v1-v2/` (a bare file, one with projects, one refused) (CT-RULE-3).
-    - `testdata/good|bad/designer/v4/`: bad = a relative home, an unknown key.
-    - One README line for designer/v4.
+    - `designer/v4/app-config.schema.json`: `spec.projects_home`, a string or null, `^/` (absolute), described per CT-RULE-5. Left out or empty uses the data folder's projects/ (G-STACK-8).
+    - `designer/v4/samples/app-config.json`: an invented value.
+    - `testdata/good/designer/v4/app-config/`: projects-home.json, empty-projects-home.json; `testdata/bad/designer/v4/app-config/relative-projects-home.json`.
+    - `apiversion/v2/forms.yaml` designer config/v1 note and the README designer/v4 line name the key.
 
     ## Done when
 
-    - [ ] `go test ./...` passes (on CI).
-    - [ ] The designer/v3 files are byte for byte the same.
-    - [ ] Every v4 field has a description.
-    - [ ] The samples hold invented data only (G-GIT-13).
-    - [ ] The upgrade step has its test and samples (CT-RULE-3).
-
-    ## Open
-
-    - Release: the next contracts minor release. It touches the same files as contracts#209 (hubman/v3: forms.yaml, upgrade.go, README), so merge it after #209 to avoid conflicts.
-    - The designer card (Go: config/v2, move step, projects_home key) waits for this release.
+    - [x] The schema, sample and testdata tests pass.
+    - [x] The designer/v3 files and every released file are unchanged (CT-RULE-1).
+    - [x] The new key has a description (CT-RULE-5).
+    - [x] The samples hold invented data only (G-GIT-13).
+  lifecycle:
+    done_at: 2026-12-16T12:46:55.148Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
