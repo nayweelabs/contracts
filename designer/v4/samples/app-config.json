@@ -1,0 +1,29 @@
+{
+  "apiVersion": "naywee/designer/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "designer"
+  },
+  "spec": {
+    "theme": "gruvbox",
+    "confirm": null,
+    "features": {
+      "off": [
+        "export"
+      ],
+      "on": null
+    },
+    "queue.wait": null,
+    "projects": [
+      {
+        "name": "shop",
+        "path": "/home/ada/src/shop"
+      },
+      {
+        "name": "garden",
+        "path": "/home/ada/src/garden",
+        "sample": null
+      }
+    ]
+  }
+}
