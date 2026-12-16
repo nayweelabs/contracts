@@ -1,0 +1,68 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "DocumentSchema",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "apiVersion": "naywee/example/note/v1",
+    "kind": "Note",
+    "schema": "https://schemas.example.com/example/v1/note-file.schema.json",
+    "schemas": {
+      "https://schemas.example.com/example/v1/note-file.schema.json": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://schemas.example.com/example/v1/note-file.schema.json",
+        "description": "The example app's note document.",
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "kind",
+          "theme"
+        ],
+        "properties": {
+          "apiVersion": {
+            "description": "The note form.",
+            "const": "naywee/example/note/v1"
+          },
+          "kind": {
+            "description": "Always Note.",
+            "const": "Note"
+          },
+          "theme": {
+            "description": "The colours the app draws with.",
+            "enum": [
+              "nord",
+              "paper"
+            ]
+          },
+          "sync": {
+            "$ref": "defs.schema.json#/$defs/sync"
+          }
+        },
+        "additionalProperties": false
+      },
+      "https://schemas.example.com/example/v1/defs.schema.json": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://schemas.example.com/example/v1/defs.schema.json",
+        "$defs": {
+          "sync": {
+            "description": "Where the app copies its notes to.",
+            "type": "object",
+            "properties": {
+              "token": {
+                "description": "The key the sync server takes.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "file": "config"
+  },
+  "errors": []
+}

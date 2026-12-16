@@ -25,7 +25,7 @@
           ],
           "properties": {
             "apiVersion": {
-              "description": "The document's form, as its header's apiVersion writes it, such as <org>/<app>/<family>/v<n>; with kind it names the document, and it is the version the app writes when the question named the kind alone.",
+              "description": "The document's form, as its header's apiVersion writes it, such as <org>/<app>/<family>/v<n> (older documents write fewer parts, such as <app>/<family>/v<n>, and are named as written); with kind it names the document, and it is the version the app writes when the question named the kind alone.",
               "type": "string",
               "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)*/v[0-9]+$"
             },

@@ -21,6 +21,8 @@ spec:
     ## Why
     mankit/v4's FileSchema and FileCheck name a document by the app's own file word (`config`). The one schema command (`schema show --kind [<apiVersion>:]<kind>`, `schema check` reading the text's header) names a document by its apiVersion and kind, so an editor opens any document by its header. The released FileSchema and FileCheck stay as they are (CT-RULE-1).
 
+    Used by: mankit's schema command and its routes (`schema show --kind`, `schema check`), which answer with these two kinds; the ui-kit editor reads them.
+
     ## What
     - `mankit/v4/document-schema.schema.json`: kind DocumentSchema; data `apiVersion`, `kind`, `schema` (root $id) and `schemas` (closure), as FileSchema has.
     - `mankit/v4/document-check.schema.json`: kind DocumentCheck; data `apiVersion`, `kind` and `problems`, because FileCheck names the file word.
@@ -28,7 +30,7 @@ spec:
 
     ## Done when
     - [x] Both schemas compile, every field has a description, every `$ref` resolves in Closure.
-    - [x] Both samples validate; Go tests show it.
+    - [x] Both samples validate, and the bad cases in testdata/bad/mankit/v4 fail; Go tests show it.
     - [x] Lint, build and the changed tests green locally; CI runs the full suite.
   lifecycle:
     active_at: 2026-12-16T09:06:44.153Z

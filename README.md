@@ -62,7 +62,7 @@ import "go.naywee.com/contracts/v2"
 err := contracts.Validate("envelope/v2/envelope.schema.json", body)
 ```
 
-`contracts.FS` holds the files themselves. `contracts.Closure(path)` gives a schema and every schema it reaches by `$ref`, for mankit/v4's `FileSchema`.
+`contracts.FS` holds the files themselves. `contracts.Closure(path)` gives a schema and every schema it reaches by `$ref`, for mankit/v4's `FileSchema` and `DocumentSchema`.
 
 ## Test
 
