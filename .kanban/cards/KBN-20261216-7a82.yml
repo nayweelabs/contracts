@@ -1,0 +1,39 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261216-7a82
+  title: projects_home in designer/v4 app-config
+  created_at: 2026-12-16T08:40:44.732Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: designer/v4 app-config takes the optional projects_home key
+  tags: [feature, 'product:contracts', 'epic:designer-start', 'feature:project-home']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    #feature #product:contracts #epic:designer-start #feature:project-home
+
+    # projects_home in designer/v4 app-config
+
+    ## Why
+
+    Owner, 16 Dec: the projects home is a setting in the designer's config, in MVP Designer start. designer/v4 is not released yet (contracts v2.18.0 = contracts#232), so the key goes into designer/v4's app-config, form naywee/designer/config/v1; adding it before the release is allowed (CT-RULE-1). An optional key in the same form needs no step.
+
+    ## What
+
+    - `designer/v4/app-config.schema.json`: `spec.projects_home`, a string or null, `^/` (absolute), described per CT-RULE-5. Left out or empty uses the data folder's projects/ (G-STACK-8).
+    - `designer/v4/samples/app-config.json`: an invented value.
+    - `testdata/good/designer/v4/app-config/`: projects-home.json, empty-projects-home.json; `testdata/bad/designer/v4/app-config/relative-projects-home.json`.
+    - `apiversion/v2/forms.yaml` designer config/v1 note and the README designer/v4 line name the key.
+
+    ## Done when
+
+    - [x] The schema, sample and testdata tests pass.
+    - [x] The designer/v3 files and every released file are unchanged (CT-RULE-1).
+    - [x] The new key has a description (CT-RULE-5).
+    - [x] The samples hold invented data only (G-GIT-13).
+  lifecycle:
+    done_at: 2026-12-16T12:46:55.148Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

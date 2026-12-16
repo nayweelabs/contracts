@@ -13,6 +13,7 @@
       "on": null
     },
     "queue.wait": null,
+    "projects_home": "/home/sam/designs",
     "projects": [
       {
         "name": "shop",
