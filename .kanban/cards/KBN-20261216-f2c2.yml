@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261216-f2c2
+  title: License list with tiers
+  created_at: 2026-12-16T07:21:09.896Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: in-progress
+  order: 0.5
+  summary: mankit/v5 license rows name a tier per product
+  tags: ['epic:contracts-tier', 'feature:license-tier-format', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/license-list-tier/license-tier-format
+  description: |
+    ## Why
+
+    MVP Licenses by tier (090a): a license/v4 names a tier per product, but the license rows that `<app> license list`, `license show` and `license show <id>` answer still carry only feature ids per product (mankit/v3 license-list), so a tier license would show no tier.
+
+    ## What
+
+    - mankit/v5: the license row (license-list, License, and the active license in license-show) names per product its tier and its features, as license/v4's payload does, pointing to that payload for their meaning.
+    - Samples and good and bad cases, invented data only; the upgrade step from the mankit/v4 rows with pairs of both versions (CT-RULE-3).
+
+    ## Done when
+
+    - [ ] The new schemas, samples, cases and upgrade step pass CI.
+
+    ## Open
+
+    none
+  lifecycle:
+    active_at: 2026-12-16T07:21:15.801Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
