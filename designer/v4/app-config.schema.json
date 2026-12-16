@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v4/app-config.schema.json",
   "title": "app config",
-  "description": "Designer's config.yaml in the form naywee/designer/config/v1, as designer/v3 app-config gives it, with two changes, so it takes exactly the keys Designer applies: spec, each of mankit's keys Designer reads (mankit/v4 app-config), projects and a project's sample may be empty (null), as a YAML key with nothing under it is, and Designer reads an empty one as left out; and theme, background and commands, which Designer does not read and apply refuses, are refused here too. The form is the same, so it needs no step: every file Designer applied meets it. A typo in a key is still refused. mankit moves a bare config.yaml into it once, by itself.",
+  "description": "Designer's config.yaml in the form naywee/designer/config/v1, as designer/v3 app-config gives it, with two changes, so it takes exactly the keys Designer applies: spec, each of mankit's keys Designer reads (mankit/v4 app-config), projects and a project's sample may be empty (null), as a YAML key with nothing under it is, and Designer reads an empty one as left out; and theme, background and commands, which Designer does not read and apply refuses, are refused here too. It also adds one optional key, projects_home. The form is the same, so it needs no step: every file Designer applied meets it. A typo in a key is still refused. mankit moves a bare config.yaml into it once, by itself.",
   "allOf": [
     {
       "$ref": "https://schemas.naywee.com/mankit/v4/app-config.schema.json"
@@ -23,7 +23,7 @@
       }
     },
     "spec": {
-      "description": "mankit's keys (mankit/v4 app-config $defs.spec) and Designer's own: the projects added on this machine. Empty holds no key.",
+      "description": "mankit's keys (mankit/v4 app-config $defs.spec) and Designer's own: the projects added on this machine and the folder new projects go in. Empty holds no key.",
       "allOf": [
         {
           "$ref": "https://schemas.naywee.com/mankit/v4/app-config.schema.json#/$defs/spec"
@@ -44,6 +44,14 @@
         },
         "projects": {
           "$ref": "#/$defs/projects"
+        },
+        "projects_home": {
+          "description": "The folder where project create --name and the page's New project make a project that has no folder of its own; absolute. Left out or empty uses the data folder's projects/ (G-STACK-8). Projects already added keep their own path.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^/"
         }
       },
       "unevaluatedProperties": false
