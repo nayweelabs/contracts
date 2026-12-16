@@ -19,7 +19,8 @@
       "products": {
         "acme-app": {
           "features": [
-            "export"
+            "export",
+            "sync"
           ]
         }
       },
