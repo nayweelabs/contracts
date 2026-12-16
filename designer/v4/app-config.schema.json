@@ -43,42 +43,50 @@
           "not": {}
         },
         "projects": {
-          "description": "The projects added on this machine, in the order project list shows them; the board serves each. Empty lists none.",
-          "type": [
-            "array",
-            "null"
-          ],
-          "items": {
-            "description": "One project.",
-            "type": "object",
-            "required": [
-              "name",
-              "path"
-            ],
-            "properties": {
-              "name": {
-                "description": "The project's name, what project list and every route name it by; its form is designer/v3 defs projectName.",
-                "$ref": "https://schemas.naywee.com/designer/v3/defs.schema.json#/$defs/projectName"
-              },
-              "path": {
-                "description": "The project's folder on this machine, absolute, where its .designer/ folder is.",
-                "type": "string",
-                "pattern": "^/"
-              },
-              "sample": {
-                "description": "The built-in design config apply copies into the project while it has none; left out or empty makes an empty design.",
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "minLength": 1
-              }
-            },
-            "additionalProperties": false
-          }
+          "$ref": "#/$defs/projects"
         }
       },
       "unevaluatedProperties": false
+    }
+  },
+  "$defs": {
+    "projects": {
+      "description": "The projects added on this machine, in the order project list shows them; the board serves each. Empty lists none. A later form refs it here.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    },
+    "project": {
+      "description": "One project; a later form refs it here.",
+      "type": "object",
+      "required": [
+        "name",
+        "path"
+      ],
+      "properties": {
+        "name": {
+          "description": "The project's name, what project list and every route name it by; its form is designer/v3 defs projectName.",
+          "$ref": "https://schemas.naywee.com/designer/v3/defs.schema.json#/$defs/projectName"
+        },
+        "path": {
+          "description": "The project's folder on this machine, absolute, where its .designer/ folder is.",
+          "type": "string",
+          "pattern": "^/"
+        },
+        "sample": {
+          "description": "The built-in design config apply copies into the project while it has none; left out or empty makes an empty design.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
