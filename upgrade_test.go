@@ -23,6 +23,7 @@ var steps = map[string]struct {
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
 	"licenser/v2-v3":       {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
+	"licenser/v3-v4":       {contracts.UpgradeLicenserV4, licenserSchema("v3"), licenserSchema("v4")},
 	"hubman/v1-v2":         {contracts.UpgradeHubman, hubmanSchema("v1"), hubmanSchema("v2")},
 	"hubman-catalog/v1-v2": {contracts.UpgradeHubmanCatalog, fixed("hubman/v1/catalog.schema.json"), fixed("hubman/v2/catalog.schema.json")},
 	"license-file/v2-v3":   {contracts.UpgradeLicenseFile, fixed("mankit/v3/license-file.schema.json"), fixed("mankit/v4/license-file.schema.json")},
@@ -31,9 +32,12 @@ var steps = map[string]struct {
 	"question/v1-v2":       {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
 	"version/v1-v2":        {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
 	"mankit/v3-v4":         {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
+	"mankit/v4-v5":         {contracts.UpgradeMankitV5, mankitSchema("v4"), mankitSchema("v5")},
 	// A released mankit file form and its naywee next version, each kind in the set it was released in.
 	"mankit-file/v1-v2": {contracts.UpgradeMankitFile, contracts.MankitFileSchema, mankitSchema("v4")},
 	"apiversion/v1-v2":  {contracts.UpgradeForms, fixed("apiversion/v1/forms.schema.json"), fixed("apiversion/v2/forms.schema.json")},
+	// A license payload, moved for nw-licenser to sign again, as a signed file cannot be.
+	"license-payload/v3-v4": {contracts.UpgradeLicensePayload, fixed("mankit/v3/license-payload.schema.json"), fixed("mankit/v5/license-payload.schema.json")},
 }
 
 func fixed(schema string) func(string) string { return func(string) string { return schema } }

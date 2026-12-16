@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/license-payload.schema.json",
+  "title": "license payload",
+  "description": "What a license file of naywee/mankit/license/v4 signs (license-file.schema.json's spec.payload, once decoded): mankit/v3's license payload, but each product names a tier, extra features or both. nw-licenser writes it and mankit's licenses package reads it. Open (CT-RULE-4, ADR-S15).",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "for",
+    "products",
+    "issued",
+    "keyId"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/properties/id"
+    },
+    "kind": {
+      "description": "The one kind of license, license: what the owner signs with nw-licenser for a person or an org; it opens the tiers and features it names (ADR-L2, L8, L10). An org license is one that names several products (ADR-L8). The trial is not a license, so no kind names it (ADR-L9).",
+      "const": "license"
+    },
+    "for": {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/properties/for"
+    },
+    "products": {
+      "description": "What the license opens, per product id, so an app opens only what its own product id names (ADR-L2).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/productId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/product"
+      },
+      "minProperties": 1
+    },
+    "lines": {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/properties/lines"
+    },
+    "issued": {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/properties/issued"
+    },
+    "until": {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/properties/until"
+    },
+    "keyId": {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/properties/keyId"
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/allOf/0"
+    }
+  ],
+  "$defs": {
+    "productId": {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/$defs/productId"
+    },
+    "featureId": {
+      "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/$defs/featureId"
+    },
+    "product": {
+      "description": "What the license opens in one product: a tier, extra features, or both, so one license can sell a tier and add a feature from above it. At least one of the two.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "tier": {
+          "description": "The tier the license opens in the product. Tiers are ordered free < pro < enterprise, and a tier opens every feature of its tier and of the tiers below it, those the product has now and those it adds later. Which features are of which tier is the product's own feature list's to say (G-STACK-17), never the license's. A license never names free, which every install has without one.",
+          "enum": [
+            "pro",
+            "enterprise"
+          ]
+        },
+        "features": {
+          "description": "Feature ids the license opens on top of its tier, each once, as the product's feature list names them; a feature its tier already opens need not be named.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/featureId"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

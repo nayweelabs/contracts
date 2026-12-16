@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/license-file.schema.json",
+  "title": "license file",
+  "description": "A license file of naywee/mankit/license/v4 on disk: mankit/v4's license-file, the same shape, but its payload meets mankit/v5's license-payload.schema.json, which names a tier per product. nw-licenser writes only this form, from licenser/v4 on. A license signed as v4 opens only apps on the mankit release that adds the tier and later; an app on an older mankit reads only license/v3 and license/v2 and refuses it. mankit reads naywee/mankit/license/v3 and elderlygate/mankit/license/v2 as well and never rewrites them: an issued license is signed bytes, passed on and kept as it was (ADR-S15). A file that is none of these shapes is refused as unreadable.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v2/forms.yaml). naywee/mankit/license/v3 is mankit/v4's license-file.",
+      "const": "naywee/mankit/license/v4"
+    },
+    "kind": {
+      "$ref": "../v4/license-file.schema.json#/properties/kind"
+    },
+    "metadata": {
+      "$ref": "../v4/license-file.schema.json#/properties/metadata"
+    },
+    "spec": {
+      "description": "The signed license: the payload's bytes and the signature over them. Open: a newer nw-licenser or app may add fields here, and an older app accepts them (CT-RULE-4).",
+      "type": "object",
+      "required": [
+        "payload",
+        "signature"
+      ],
+      "properties": {
+        "payload": {
+          "description": "The signed bytes, standard base64: JSON that meets mankit/v5's license-payload.schema.json. Kept as bytes, not as an object, so the signature is checked over exactly what was signed.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "contentEncoding": "base64",
+          "contentMediaType": "application/json",
+          "contentSchema": {
+            "$ref": "license-payload.schema.json"
+          }
+        },
+        "signature": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-file.schema.json#/properties/spec/properties/signature"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

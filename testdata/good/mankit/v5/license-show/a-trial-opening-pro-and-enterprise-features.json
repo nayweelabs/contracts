@@ -1,0 +1,70 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "LicenseShow",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "state": "trial",
+    "build": {
+      "release": true
+    },
+    "counts": {
+      "free": 1,
+      "pro": 2,
+      "enterprise": 1,
+      "on": 4,
+      "locked": 0
+    },
+    "features": [
+      {
+        "id": "edit",
+        "title": "Change a file",
+        "covers": "creating and changing the app's files",
+        "tier": "free",
+        "on": true,
+        "from": "none"
+      },
+      {
+        "id": "export",
+        "title": "Export and import",
+        "covers": "export, import and PDF",
+        "tier": "pro",
+        "on": true,
+        "from": "trial",
+        "until": "2026-12-28"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "covers": "keeping files the same on several machines",
+        "tier": "pro",
+        "startsOff": true,
+        "on": true,
+        "from": "trial",
+        "until": "2026-12-28"
+      },
+      {
+        "id": "share",
+        "title": "Share a file",
+        "covers": "sharing with others",
+        "tier": "enterprise",
+        "startsOff": true,
+        "on": true,
+        "from": "trial",
+        "until": "2026-12-28"
+      }
+    ],
+    "warn": false,
+    "sentence": "Trial: 10 days left, until 2026-12-28",
+    "trial": {
+      "until": "2026-12-28",
+      "daysLeft": 10,
+      "ended": false
+    }
+  },
+  "errors": []
+}

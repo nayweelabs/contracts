@@ -1,0 +1,11 @@
+{
+  "apiVersion": "naywee/mankit/license/v4",
+  "kind": "License",
+  "metadata": {
+    "id": "lic-20261215-ada"
+  },
+  "spec": {
+    "payload": "eyJpZCI6ImxpYy0yMDI2MTIxNS1hZGEiLCJraW5kIjoibGljZW5zZSIsImZvciI6IkFkYSBMb3ZlbGFjZSIsInByb2R1Y3RzIjp7ImFjbWUtYXBwIjp7InRpZXIiOiJlbnRlcnByaXNlIn0sImFjbWUtYm9hcmQiOnsidGllciI6InBybyIsImZlYXR1cmVzIjpbImV4cG9ydCJdfX0sImlzc3VlZCI6IjIwMjYtMTItMTUiLCJ1bnRpbCI6IjIwMjYtMTItMDEiLCJrZXlJZCI6InRlc3QtMjAyNiJ9",
+    "signature": "Scn+Gg5WCJZwoMPs+8ExCL3JqbHa4F3orfXHR4Vw1qMP9xxGCLwCUgOUwtezi8s5p3lxRxbQI1U4Ds+uVXLVCA=="
+  }
+}
