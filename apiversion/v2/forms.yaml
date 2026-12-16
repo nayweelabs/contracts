@@ -33,7 +33,7 @@ forms:
   - new: naywee/designer/app/v4
     app: designer
     kinds: [DesignList, BlockList, ResourceList, Block, Resource, ProjectList, Config, ConfigPaths, RawFile, DesignContents, Views, Board, Revision, Meta, Changed, Changes, Apply, FocusSet, FocusClear, Focus, TidyLayout, TidyLines, ArrangeLayout, ProjectMigrate, AgentInstructionsShow, Check, Coverage, ConformanceReport, ContractReport, EdgesReport, HexagonReport, RoundtripReport, Export, Template, Where, Validate, FormatCheck, Explain, IconList, ProjectFacts]
-    note: "Answers and events of nw-designer, contract v4, on envelope/v3 with problem/v2, for naywee/designer/design/v3: every kind of app/v3 with the style property icon-color (the colour of a box's role icon; without it the icon takes the text colour) and the colour names of Set B (32 names; accent is blue). designer still answers v3 to a reader that asks for it, without what v4 adds. The step from app/v3 is contracts UpgradeDesignerV4: an accent colour becomes warn and accent-soft warn-soft. designer/v4 holds the design schemas beside its own config, which epic yaml-editor adds"
+    note: "Answers and events of nw-designer, contract v4, on envelope/v3 with problem/v2, for naywee/designer/design/v3: every kind of app/v3, with the style property icon-color and the colour names of Set B, as designer/v4 defs.schema.json says. designer still answers v3 to a reader that asks for it. The step from app/v3 is contracts UpgradeDesignerV4"
   - new: naywee/designer/config/v1
     app: designer
     kinds: [Config]
