@@ -683,10 +683,13 @@ func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
 	return encodeChecked(doc, DesignerSchema("v4", kind))
 }
 
-// renameOld rewrites every old name in v, at any depth: a colour held by a colour key, the keys of a colors map, and the looks listed under a styles key.
+// renameOld rewrites every old name in v, at any depth but inside a design file (isDesignFile): a colour held by a colour key, the keys of a colors map, and the looks listed under a styles key.
 func renameOld(v any) {
 	switch t := v.(type) {
 	case map[string]any:
+		if isDesignFile(t) {
+			return
+		}
 		for k, x := range t {
 			switch {
 			case colourKeys[k] && isString(x):
@@ -708,6 +711,14 @@ func renameOld(v any) {
 			renameOld(x)
 		}
 	}
+}
+
+// isDesignFile is whether m is one file of a design carried in an answer (defs document): it keeps its form, design/v3, and only nw-designer project migrate moves it, so the step never reads inside it.
+// A Config's own apiVersion names the same form but has no kind and metadata, so it is not one.
+func isDesignFile(m map[string]any) bool {
+	_, kind := m["kind"].(string)
+	_, meta := m["metadata"].(map[string]any)
+	return m["apiVersion"] == "naywee/designer/design/v3" && kind && meta
 }
 
 func isString(v any) bool { _, ok := v.(string); return ok }

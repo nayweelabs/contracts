@@ -1812,7 +1812,7 @@
       "additionalProperties": false
     },
     "colorName": {
-      "description": "A colour by name, never a CSS colour, so a style reads the same in light and dark: one of the theme's 32 names (the neutrals bg, ground, panel, raised, divider, line, faint, connector, muted, ink and badge, and the hues accent (blue), bad, warn, caution, good, violet and teal, each as name for its strong tone, name-text for its text tone and name-soft for its soft tone, such as warn, warn-text and warn-soft) or a name the design adds in colors. A theme name of designer/v3 that is not listed is no theme name any more (accent was orange and is blue now, so migrate moves an old accent to warn); a design that names one is moved by nw-designer project migrate.",
+      "description": "A colour by name, never a CSS colour, so a style reads the same in light and dark: one of the theme's 32 names (the neutrals bg, ground, panel, raised, divider, line, faint, connector, muted, ink and badge, and the hues accent (blue), bad, warn, caution, good, violet and teal, each as name for its strong tone, name-text for its text tone and name-soft for its soft tone, such as warn, warn-text and warn-soft) or a name the design adds in colors. A theme name of designer/v3 that is not listed, or that meant another colour there (accent was orange), is no theme name of v4: UpgradeDesignerV4 moves an answer's and nw-designer project migrate a design's.",
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
