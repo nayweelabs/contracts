@@ -19,6 +19,7 @@ var steps = map[string]struct {
 	"envelope/v1-v2":       {contracts.UpgradeEnvelope, fixed("envelope/v1/envelope.schema.json"), fixed("envelope/v2/envelope.schema.json")},
 	"designer/v1-v2":       {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
 	"designer/v2-v3":       {contracts.UpgradeDesignerV3, designerSchema("v2"), designerSchema("v3")},
+	"designer/v3-v4":       {contracts.UpgradeDesignerV4, designerSchema("v3"), designerSchema("v4")},
 	"mankit/v1-v2":         {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},

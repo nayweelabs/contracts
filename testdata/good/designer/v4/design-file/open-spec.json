@@ -1,0 +1,110 @@
+{
+  "apiVersion": "naywee/designer/design/v4",
+  "kind": "Design",
+  "metadata": {
+    "id": "lending",
+    "title": "Lending library"
+  },
+  "spec": {
+    "purpose": "architecture",
+    "description": "How the lending library takes a loan and sends a reminder.",
+    "implementation": {
+      "root": "src"
+    },
+    "focus": {
+      "items": [
+        "0e26162d7dca515e3238f80e7eea946f",
+        "9bcccaab5ee86bc6d675cf9ca5e710a4"
+      ],
+      "note": "Reminders first, loans after.",
+      "since": "2026-03-01"
+    },
+    "board": {
+      "canvas": {
+        "theme": "light",
+        "routing": "curve",
+        "boxes": "components",
+        "releaseLanes": "rows",
+        "requestAxis": "member"
+      },
+      "display": {
+        "groupsOpen": true,
+        "allFindings": false,
+        "focus": true,
+        "follow": true,
+        "layout": "hexagon",
+        "hexagon": [
+          {
+            "label": "Core",
+            "roles": "handler"
+          },
+          {
+            "label": "Edges",
+            "roles": [
+              "interface",
+              "adapter"
+            ],
+            "arc": "top"
+          }
+        ],
+        "spacing": {
+          "members": 1,
+          "groups": 1.5,
+          "tidy": 0.8
+        }
+      },
+      "views": {},
+      "ui": {
+        "node": {
+          "default": {
+            "parts": [
+              "kindBadge",
+              "icon",
+              "title",
+              "labels"
+            ]
+          },
+          "block": {
+            "parts": [
+              "title",
+              "status",
+              "findings"
+            ]
+          }
+        },
+        "inspector": {
+          "default": [
+            "values",
+            "links",
+            "body"
+          ],
+          "block": {
+            "fields": [
+              "values",
+              "status"
+            ],
+            "links": [
+              "links"
+            ],
+            "flows": [
+              "flows"
+            ],
+            "drawn": [
+              "labels"
+            ]
+          }
+        }
+      },
+      "links": {
+        "calls": {
+          "color": "#3a7",
+          "dashed": false,
+          "label": "calls",
+          "width": 2,
+          "meaning": "one part calls another"
+        }
+      }
+    },
+    "plannedBy": "a field a newer app adds"
+  }
+}

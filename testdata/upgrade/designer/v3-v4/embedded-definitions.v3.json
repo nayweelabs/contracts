@@ -1,0 +1,50 @@
+{
+  "apiVersion": "naywee/designer/app/v3",
+  "kind": "Resource",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.3.0",
+    "contract": "v3"
+  },
+  "data": {
+    "kind": "Definitions",
+    "id": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+    "name": "definitions",
+    "path": "definitions/0a1b2c3d4e5f60718293a4b5c6d7e8f9.yml",
+    "text": "apiVersion: naywee/designer/design/v3\nkind: Definitions\nmetadata:\n  id: definitions\nspec:\n  styles:\n    accent:\n      fill: accent-soft\n      border-color: accent\n",
+    "document": {
+      "apiVersion": "naywee/designer/design/v3",
+      "kind": "Definitions",
+      "metadata": {
+        "id": "definitions"
+      },
+      "spec": {
+        "styles": {
+          "accent": {
+            "fill": "accent-soft",
+            "border-color": "accent"
+          },
+          "quiet-accent": [
+            "accent",
+            {
+              "fade": "aside"
+            }
+          ],
+          "alias": "settled"
+        },
+        "rules": [
+          {
+            "id": "accents",
+            "given": "*",
+            "when": "*",
+            "then": {
+              "styles": "accent"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "errors": []
+}
