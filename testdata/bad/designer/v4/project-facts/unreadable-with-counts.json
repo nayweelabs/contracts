@@ -1,0 +1,22 @@
+{
+  "apiVersion": "naywee/designer/app/v4",
+  "kind": "ProjectFacts",
+  "source": {
+    "name": "designer",
+    "app": "designer",
+    "version": "11.2.0",
+    "contract": "v4"
+  },
+  "data": [
+    {
+      "name": "old-shop",
+      "path": "/home/ada/src/old-shop",
+      "designs": 0,
+      "components": 0,
+      "openFindings": 0,
+      "problems": 0,
+      "unreadable": "/home/ada/src/old-shop holds no .designer/ folder"
+    }
+  ],
+  "errors": []
+}

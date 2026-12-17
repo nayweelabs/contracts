@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v4/icon-list.schema.json",
+  "title": "icon-list",
+  "description": "Every icon a design may name in a style (defs iconName), from GET …/designs/{design}/icons: the built-in line icons and the files of the design's icons folder, so a person picks one and the board fetches each picture by its name.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v4: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v4"
+        },
+        "kind": {
+          "description": "Always IconList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "IconList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v4, the contract version this schema belongs to.",
+              "const": "v4"
+            }
+          }
+        },
+        "data": {
+          "description": "The icons a style may name, and the files of the icons folder that cannot be drawn.",
+          "type": "object",
+          "properties": {
+            "icons": {
+              "description": "Every icon by name, in name order, each once: where a design's file and a built-in icon share a name, the design's file, which wins.",
+              "type": "array",
+              "items": {
+                "description": "One icon.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "The name a style writes (defs iconName).",
+                    "$ref": "defs.schema.json#/$defs/iconName"
+                  },
+                  "source": {
+                    "description": "Where the picture comes from (defs iconSource).",
+                    "$ref": "defs.schema.json#/$defs/iconSource/properties/source"
+                  },
+                  "sha256": {
+                    "description": "The picture's sum (defs iconSource).",
+                    "$ref": "defs.schema.json#/$defs/iconSource/properties/sha256"
+                  },
+                  "file": {
+                    "description": "The design's file, relative to the design, such as icons/queue.svg; absent for a built-in icon.",
+                    "type": "string",
+                    "pattern": "^icons/[a-z][a-z0-9-]*\\.(svg|png)$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "source",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "refused": {
+              "description": "Each file of the icons folder that cannot be drawn, as the board problem icon_unread, naming the file and why; empty when every file draws.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/boardProblem"
+              }
+            }
+          },
+          "required": [
+            "icons",
+            "refused"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

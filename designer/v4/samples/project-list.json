@@ -1,0 +1,26 @@
+{
+  "apiVersion": "naywee/designer/app/v4",
+  "kind": "ProjectList",
+  "source": {
+    "name": "designer",
+    "app": "designer",
+    "version": "6.1.0",
+    "contract": "v4"
+  },
+  "data": [
+    {
+      "name": "parcel-locker",
+      "path": "/home/ada/src/parcel-locker",
+      "designs": [
+        "default",
+        "next"
+      ]
+    },
+    {
+      "name": "old-shop",
+      "path": "/home/ada/src/old-shop",
+      "unreadable": "/home/ada/src/old-shop holds no .designer/ folder"
+    }
+  ],
+  "errors": []
+}

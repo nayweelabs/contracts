@@ -1,0 +1,28 @@
+{
+  "apiVersion": "naywee/designer/app/v4",
+  "kind": "HexagonReport",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.18.0",
+    "contract": "v4"
+  },
+  "data": {
+    "findings": [
+      {
+        "rule": "undrawn_hop",
+        "flow": "32556cd899089c4ccaa04e5833ec3b4d",
+        "step": "store",
+        "blocks": [
+          "1684a71719b86a3f63ec6a9006ac0f27",
+          "a555d67d6bd04d4cfbfd068444908856"
+        ],
+        "message": "the request goes from CMP-API to CMP-STORE and no link is drawn between them"
+      }
+    ],
+    "flows": [
+      "32556cd899089c4ccaa04e5833ec3b4d"
+    ]
+  },
+  "errors": []
+}
