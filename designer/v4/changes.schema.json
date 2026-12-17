@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v4/changes.schema.json",
+  "title": "changes",
+  "description": "What a write answers when it has no answer of its own: every file it touched, each with the id and name of the resource it holds, so one reader reads them all and a create says the id and name it gave. These writes answer it: resource create, edit, delete and move; link create, delete and sides unset; design create, edit, rename, move and delete; layout box set and unset, layout line set and layout view set; view set; vocabulary add, edit, move, remove and rename; flow step edit; config apply. A write with an answer of its own gives that instead: apply (Apply), focus set and unset (FocusSet, FocusClear), layout tidy, line tidy and arrange (TidyLayout, TidyLines, ArrangeLayout), project add, create, rename, move and remove (ProjectList), project migrate (ProjectMigrate), and mankit's for features, licenses, the queue, the store and the servers.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v4: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v4"
+        },
+        "kind": {
+          "description": "Always Changes, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Changes"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v4, the contract version this schema belongs to.",
+              "const": "v4"
+            }
+          }
+        },
+        "data": {
+          "description": "One entry per file the write touched, in the order the files were first touched; empty when nothing was written. A refusal that changed nothing has an empty list, and a write that failed halfway still lists what it changed.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/written"
+          }
+        }
+      }
+    }
+  ]
+}
