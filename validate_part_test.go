@@ -206,3 +206,41 @@ func TestAPropertyNamedLikeTheKeywordIsNotTakenForIt(t *testing.T) {
 		}
 	}
 }
+
+func TestAFailedOneOfOrAnyOfNamesOnlyWhatIsWrongInside(t *testing.T) {
+	const branches = `[{"$ref": "#/$defs/name"}, {"$ref": "#/$defs/fields"}, {"type": "array"}]`
+	const defs = `"$defs": {"name": {"type": "string", "pattern": "^[a-z]+$"}, "fields": {"type": "object", "properties": {"tint": {"type": "string", "pattern": "^[a-z]+$"}}}}`
+	for _, of := range []string{"oneOf", "anyOf"} {
+		schema := `{"properties": {"look": {"` + of + `": ` + branches + `}}, ` + defs + `}`
+		for _, c := range []struct {
+			name, doc string
+			want      []contracts.Failure
+		}{
+			{"bad field", `{"look":{"tint":"Not Lowercase"}}`, []contracts.Failure{{Location: "/look/tint", Keyword: "pattern"}}},
+			{"field of a wrong type", `{"look":{"tint":7}}`, []contracts.Failure{{Location: "/look/tint", Keyword: "type"}}},
+			{"bad name", `{"look":"Not Lowercase"}`, []contracts.Failure{{Location: "/look", Keyword: "pattern"}}},
+			{"no branch's type", `{"look":7}`, []contracts.Failure{{Location: "/look", Keyword: "type"}}},
+		} {
+			err := contracts.ValidateInline(schema, []byte(c.doc))
+			var invalid *contracts.Invalid
+			if !errors.As(err, &invalid) {
+				t.Fatalf("%s %s: got %v, want an *Invalid", of, c.name, err)
+			}
+			var got []contracts.Failure
+			for _, f := range invalid.Failures {
+				got = append(got, contracts.Failure{Location: f.Location, Keyword: f.Keyword})
+			}
+			if !slices.Equal(got, c.want) {
+				t.Errorf("%s %s: got %+v, want %+v", of, c.name, got, c.want)
+			}
+		}
+	}
+}
+
+func TestAOneOfMatchedTwiceIsStillNamed(t *testing.T) {
+	err := contracts.ValidateInline(`{"oneOf": [{"type": "string"}, {"maxLength": 3}]}`, []byte(`"ab"`))
+	var invalid *contracts.Invalid
+	if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Keyword != "oneOf" || invalid.Failures[0].Location != "" {
+		t.Errorf("got %v %+v, want one oneOf failure at the top", err, invalid)
+	}
+}
