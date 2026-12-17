@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v4/coverage.schema.json",
+  "title": "coverage",
+  "description": "Which blocks a flow describes a use for, from describe coverage, or for one flow with describe coverage --flow <id>: every block in a bucket, visited, touched or dark. The numbers are not a target.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v4: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml), apart from the files they describe.",
+          "const": "naywee/designer/app/v4"
+        },
+        "kind": {
+          "description": "Always Coverage, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Coverage"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v4, the contract version this schema belongs to.",
+              "const": "v4"
+            }
+          }
+        },
+        "data": {
+          "description": "Every block's bucket, the counts and the flows read.",
+          "type": "object",
+          "properties": {
+            "blocks": {
+              "description": "One per block, in the design's order.",
+              "type": "array",
+              "items": {
+                "description": "One block.",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "description": "The block's id.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  },
+                  "name": {
+                    "description": "The block's name, as the CLI shows it.",
+                    "$ref": "defs.schema.json#/$defs/resourceName"
+                  },
+                  "title": {
+                    "description": "Its title.",
+                    "type": "string"
+                  },
+                  "group": {
+                    "description": "The title of the group it sits in, else the group's name; absent outside any group.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "bucket": {
+                    "description": "What the flows do with it: visited when a flow visits it (see defs visitedBy), touched when flows only touch it (see defs touchedBy), dark when no flow names it.",
+                    "enum": [
+                      "visited",
+                      "touched",
+                      "dark"
+                    ]
+                  },
+                  "visitedBy": {
+                    "$ref": "defs.schema.json#/$defs/visitedBy"
+                  },
+                  "touchedBy": {
+                    "$ref": "defs.schema.json#/$defs/touchedBy"
+                  },
+                  "unclaimed": {
+                    "description": "It names no service and could, since it is not outside the system.",
+                    "type": "boolean"
+                  },
+                  "actor": {
+                    "description": "Its kind is one the design casts as outside the system, a caller rather than part of it.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "title",
+                  "bucket",
+                  "visitedBy",
+                  "touchedBy",
+                  "unclaimed",
+                  "actor"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "counts": {
+              "description": "How many blocks in each bucket.",
+              "type": "object",
+              "properties": {
+                "total": {
+                  "description": "Every block.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "visited": {
+                  "description": "Visited.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "touched": {
+                  "description": "Touched.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "dark": {
+                  "description": "Dark.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unclaimed": {
+                  "description": "Unclaimed.",
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "total",
+                "visited",
+                "touched",
+                "dark",
+                "unclaimed"
+              ],
+              "additionalProperties": false
+            },
+            "flows": {
+              "description": "The ids of the flows read: every flow, or the one asked for.",
+              "type": "array",
+              "items": {
+                "description": "A flow's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              }
+            }
+          },
+          "required": [
+            "blocks",
+            "counts",
+            "flows"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

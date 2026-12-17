@@ -1,0 +1,27 @@
+{
+  "apiVersion": "naywee/designer/app/v4",
+  "kind": "EdgesReport",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.18.0",
+    "contract": "v4"
+  },
+  "data": {
+    "findings": [
+      {
+        "rule": "dangling",
+        "link": "4ac19889f47991810054893e3e17662d",
+        "end": "to",
+        "id": "f6ad56517fbe3bd0f960d7f3c960cfdc",
+        "message": "CMP-API--calls--CMP-GONE points to at CMP-GONE, which is not on the board"
+      },
+      {
+        "rule": "unread",
+        "id": "mentions",
+        "message": "2 edge(s) are drawn as `mentions`, and no check reads them"
+      }
+    ]
+  },
+  "errors": []
+}
