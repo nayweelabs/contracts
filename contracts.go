@@ -177,7 +177,10 @@ func failures(e *jsonschema.ValidationError, found []Failure, above []*jsonschem
 // mostChoices is the most choices a refused value's message lists; past it the list is too long to read.
 const mostChoices = 8
 
-// messageOf says what is wrong at leaf e. A value a pattern, enum or const refuses is named by what it should be, "'thik' is not a border width (thin, normal, thick)", as a pattern means nothing to a person; any other failure keeps the validator's words.
+// longestValue is the most runes of a value a message shows; a longer one is cut, so one value cannot flood a line.
+const longestValue = 60
+
+// messageOf says what is wrong at leaf e. A value a pattern, enum or const refuses is named by what it should be, as a pattern means nothing to a person: by the schema's noun, "'thik' is not a border width (thin, normal, thick)", else by its place, "'thik' is not allowed for border-width"; any other failure keeps the validator's words.
 func messageOf(e *jsonschema.ValidationError, above []*jsonschema.ValidationError, docOf func(base string) any) string {
 	var got any
 	var choices []any
@@ -191,12 +194,23 @@ func messageOf(e *jsonschema.ValidationError, above []*jsonschema.ValidationErro
 	default:
 		return e.ErrorKind.LocalizedString(englishText)
 	}
-	noun := nounOf(e, above, docOf)
-	article := "a "
-	if strings.ContainsAny(noun[:1], "aeiou") {
-		article = "an "
+	chain := append(slices.Clip(above), e)
+	noun, named := nounOf(chain, docOf)
+	key := keyOf(chain, e.InstanceLocation)
+	if words := keyWords(key); !named && (noun == words || strings.HasSuffix(noun, " "+words)) {
+		// a $defs entry named after its property says the key again, which may be no noun ("a when", "a rule when")
+		noun = ""
 	}
-	text := "'" + shown(got) + "' is not " + article + noun
+	text := shown(got) + " is not allowed here"
+	if noun != "" {
+		article := "a "
+		if strings.ContainsAny(noun[:1], "aeiou") {
+			article = "an "
+		}
+		text = shown(got) + " is not " + article + noun
+	} else if key != "" {
+		text = shown(got) + " is not allowed for " + key
+	}
 	if len(choices) > 0 && len(choices) <= mostChoices {
 		words := make([]string, len(choices))
 		for i, c := range choices {
@@ -207,53 +221,94 @@ func messageOf(e *jsonschema.ValidationError, above []*jsonschema.ValidationErro
 	return text
 }
 
-// nounOf names what the value at leaf e should be: the title of the nearest schema checking that same value, the leaf's own or one that reached it, such as a $ref'd definition; else the value's key in words, a list item's being its list's key made singular.
-func nounOf(e *jsonschema.ValidationError, above []*jsonschema.ValidationError, docOf func(base string) any) string {
-	for _, n := range slices.Backward(append(slices.Clip(above), e)) {
-		if !slices.Equal(n.InstanceLocation, e.InstanceLocation) {
+// nounOf names what the value at the end of chain should be, from its schema alone: the title of the nearest schema checking that value (titled true), else the name of the $defs entry it was checked by, in words; "" when the schema names nothing. A key is never a noun: a key the user writes, or a verb or a plural, does not say what a value is.
+func nounOf(chain []*jsonschema.ValidationError, docOf func(base string) any) (noun string, titled bool) {
+	leaf := chain[len(chain)-1]
+	for _, n := range slices.Backward(chain) {
+		if !slices.Equal(n.InstanceLocation, leaf.InstanceLocation) {
 			break
 		}
-		if title := titleAt(n.SchemaURL, docOf); title != "" {
-			return strings.ToLower(title)
+		urls := []string{n.SchemaURL}
+		if ref, ok := n.ErrorKind.(*kind.Reference); ok {
+			// the target is checked inside the reference, so it is the nearer schema
+			urls = []string{ref.URL, n.SchemaURL}
+		}
+		for _, u := range urls {
+			// a document's own title names the document, not a value in it
+			if len(leaf.InstanceLocation) > 0 || len(fragmentOf(u)) > 0 {
+				if title := titleAt(u, docOf); title != "" {
+					return strings.ToLower(title), true
+				}
+			}
+			if tokens := fragmentOf(u); len(tokens) >= 2 && slices.Contains([]string{"$defs", "definitions"}, tokens[len(tokens)-2]) {
+				return keyWords(tokens[len(tokens)-1]), false
+			}
 		}
 	}
-	at := e.InstanceLocation
+	return "", false
+}
+
+// keyOf is the property name, as written, of the value at at, or of the list holding it for a list item; "" for a key the user chose (a map entry), for the whole document, or where the schema does not say. It is read from the schemas that checked the value, so a number written as a map key is not taken for a list index.
+func keyOf(chain []*jsonschema.ValidationError, at []string) string {
 	item := false
-	for len(at) > 0 && isIndex(at[len(at)-1]) {
-		at, item = at[:len(at)-1], true
+	for _, n := range chain {
+		if !slices.Equal(n.InstanceLocation, at) {
+			continue
+		}
+		tokens, place := fragmentOf(n.SchemaURL), at
+		for len(place) > 0 {
+			last := len(tokens) - 1
+			switch {
+			case last >= 1 && tokens[last-1] == "properties" && tokens[last] == place[len(place)-1]:
+				return place[len(place)-1]
+			case last >= 0 && tokens[last] == "items":
+				tokens, place, item = tokens[:last], place[:len(place)-1], true
+			case last >= 1 && tokens[last-1] == "prefixItems":
+				tokens, place, item = tokens[:last-1], place[:len(place)-1], true
+			default:
+				place = nil
+			}
+		}
 	}
-	if len(at) == 0 || at[len(at)-1] == "" {
-		return "allowed value"
-	}
-	words := keyWords(at[len(at)-1])
 	if item {
-		words = singular(words)
+		// the list itself may have been reached by a $ref, whose node sits at the list's own place
+		return keyOf(chain, at[:len(at)-1])
 	}
-	return words
+	return ""
+}
+
+// fragmentOf is the JSON pointer tokens of a schema URL's fragment, unescaped; none for a file's root.
+func fragmentOf(schemaURL string) []string {
+	_, fragment, _ := strings.Cut(schemaURL, "#")
+	if fragment == "" || fragment == "/" {
+		return nil
+	}
+	tokens := strings.Split(strings.TrimPrefix(fragment, "/"), "/")
+	for i, t := range tokens {
+		if unescaped, err := url.PathUnescape(t); err == nil {
+			t = unescaped
+		}
+		tokens[i] = strings.NewReplacer("~1", "/", "~0", "~").Replace(t)
+	}
+	return tokens
 }
 
 // titleAt is the title of the schema at schemaURL, read from its file; "" when it has none or the file is unknown.
 func titleAt(schemaURL string, docOf func(base string) any) string {
-	base, fragment, _ := strings.Cut(schemaURL, "#")
+	base, _, _ := strings.Cut(schemaURL, "#")
 	v := docOf(base)
-	if fragment != "" {
-		for _, t := range strings.Split(strings.TrimPrefix(fragment, "/"), "/") {
-			if unescaped, err := url.PathUnescape(t); err == nil {
-				t = unescaped
-			}
-			t = strings.NewReplacer("~1", "/", "~0", "~").Replace(t)
-			switch node := v.(type) {
-			case map[string]any:
-				v = node[t]
-			case []any:
-				i, err := strconv.Atoi(t)
-				if err != nil || i < 0 || i >= len(node) {
-					return ""
-				}
-				v = node[i]
-			default:
+	for _, t := range fragmentOf(schemaURL) {
+		switch node := v.(type) {
+		case map[string]any:
+			v = node[t]
+		case []any:
+			i, err := strconv.Atoi(t)
+			if err != nil || i < 0 || i >= len(node) {
 				return ""
 			}
+			v = node[i]
+		default:
+			return ""
 		}
 	}
 	schema, _ := v.(map[string]any)
@@ -261,54 +316,46 @@ func titleAt(schemaURL string, docOf func(base string) any) string {
 	return title
 }
 
-// isIndex tells whether a token of an instance location is a list index.
-func isIndex(token string) bool {
-	_, err := strconv.Atoi(token)
-	return err == nil
-}
-
-// keyWords writes a key as lower-case words: "border-width", "border_width" and "borderWidth" are all "border width".
+// keyWords writes a name as lower-case words: "color-name", "color_name" and "colorName" are all "color name".
 func keyWords(key string) string {
 	var b strings.Builder
-	for i, r := range key {
+	var last rune
+	for _, r := range key {
 		switch {
 		case r == '-' || r == '_':
 			b.WriteRune(' ')
 		case unicode.IsUpper(r):
-			if i > 0 {
+			if unicode.IsLower(last) || unicode.IsDigit(last) {
 				b.WriteRune(' ')
 			}
 			b.WriteRune(unicode.ToLower(r))
 		default:
 			b.WriteRune(r)
 		}
+		last = r
 	}
 	return b.String()
 }
 
-// singular is a plural key's last word made singular, so a list item reads "a tag", not "a tags".
-func singular(words string) string {
-	switch {
-	case strings.HasSuffix(words, "ies"):
-		return strings.TrimSuffix(words, "ies") + "y"
-	case strings.HasSuffix(words, "sses"), strings.HasSuffix(words, "xes"), strings.HasSuffix(words, "ches"), strings.HasSuffix(words, "shes"):
-		return strings.TrimSuffix(words, "es")
-	case strings.HasSuffix(words, "s") && !strings.HasSuffix(words, "ss"):
-		return strings.TrimSuffix(words, "s")
-	}
-	return words
-}
-
-// shown is a value as a message writes it: a string as it is, anything else as JSON.
+// shown is a value as a message writes it: a string quoted the way the validator quotes, with control characters escaped; anything else as bare JSON, which escapes its own control characters, so 2 and null are told from '2' and 'null'. A long value is cut.
 func shown(v any) string {
-	if s, ok := v.(string); ok {
-		return s
+	text, isString := v.(string)
+	if !isString {
+		raw, err := json.Marshal(v)
+		if err != nil {
+			raw = []byte(fmt.Sprint(v))
+		}
+		text = string(raw)
 	}
-	text, err := json.Marshal(v)
-	if err != nil {
-		return fmt.Sprint(v)
+	if runes := []rune(text); len(runes) > longestValue {
+		text = string(runes[:longestValue]) + "…"
 	}
-	return string(text)
+	if !isString {
+		return text
+	}
+	quoted := strconv.Quote(text)
+	quoted = strings.ReplaceAll(quoted[1:len(quoted)-1], `\"`, `"`)
+	return "'" + strings.ReplaceAll(quoted, "'", `\'`) + "'"
 }
 
 // branches are e's causes, less, for a failed oneOf or anyOf, each branch that only wants another type for the value: it says nothing of what is wrong inside. When every branch is such, wanted is the one type failure that names every type the branches take.
