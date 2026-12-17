@@ -157,53 +157,64 @@ func failures(e *jsonschema.ValidationError, found []Failure) []Failure {
 		}
 		return append(found, Failure{Location: pointerOf(e.InstanceLocation), Keyword: keyword, Message: e.ErrorKind.LocalizedString(englishText)})
 	}
-	for _, c := range branches(e) {
+	causes, wanted := branches(e)
+	if wanted != nil {
+		return append(found, Failure{Location: pointerOf(e.InstanceLocation), Keyword: "type", Message: englishText.Sprintf("got %s, want %s", wanted.Got, listed(wanted.Want))})
+	}
+	for _, c := range causes {
 		found = failures(c, found)
 	}
 	return found
 }
 
-// branches are e's causes, less, for a failed oneOf or anyOf, each branch that only wants another type for the value: it says nothing of what is wrong inside. When every branch is such, the deepest one stays.
-func branches(e *jsonschema.ValidationError) []*jsonschema.ValidationError {
+// branches are e's causes, less, for a failed oneOf or anyOf, each branch that only wants another type for the value: it says nothing of what is wrong inside. When every branch is such, wanted is the one type failure that names every type the branches take.
+func branches(e *jsonschema.ValidationError) (causes []*jsonschema.ValidationError, wanted *kind.Type) {
 	switch e.ErrorKind.(type) {
 	case *kind.OneOf, *kind.AnyOf:
 	default:
-		return e.Causes
+		return e.Causes, nil
 	}
-	kept := slices.DeleteFunc(slices.Clone(e.Causes), func(c *jsonschema.ValidationError) bool { return wantsAnotherType(c, e.InstanceLocation) })
-	if len(kept) > 0 {
-		return kept
-	}
-	deepest := e.Causes[0]
-	for _, c := range e.Causes[1:] {
-		if depth(c) > depth(deepest) {
-			deepest = c
+	wanted = &kind.Type{}
+	for _, c := range e.Causes {
+		if !typeMisses(c, e.InstanceLocation, wanted) {
+			causes = append(causes, c)
 		}
 	}
-	return []*jsonschema.ValidationError{deepest}
+	if len(causes) > 0 {
+		return causes, nil
+	}
+	return nil, wanted
 }
 
-// wantsAnotherType tells whether every leaf of e is a type mismatch at the place at.
-func wantsAnotherType(e *jsonschema.ValidationError, at []string) bool {
+// typeMisses tells whether every leaf of e is a type failure at the place at, and adds each such leaf's types to wanted.
+func typeMisses(e *jsonschema.ValidationError, at []string, wanted *kind.Type) bool {
 	if len(e.Causes) == 0 {
-		_, ok := e.ErrorKind.(*kind.Type)
-		return ok && slices.Equal(e.InstanceLocation, at)
+		miss, ok := e.ErrorKind.(*kind.Type)
+		if !ok || !slices.Equal(e.InstanceLocation, at) {
+			return false
+		}
+		wanted.Got = miss.Got
+		for _, w := range miss.Want {
+			if !slices.Contains(wanted.Want, w) {
+				wanted.Want = append(wanted.Want, w)
+			}
+		}
+		return true
 	}
 	for _, c := range e.Causes {
-		if !wantsAnotherType(c, at) {
+		if !typeMisses(c, at, wanted) {
 			return false
 		}
 	}
 	return true
 }
 
-// depth is how deep in the value e's deepest leaf is.
-func depth(e *jsonschema.ValidationError) int {
-	deepest := len(e.InstanceLocation)
-	for _, c := range e.Causes {
-		deepest = max(deepest, depth(c))
+// listed names words the way a sentence lists them: "a", "a or b", "a, b or c".
+func listed(words []string) string {
+	if len(words) < 2 {
+		return strings.Join(words, "")
 	}
-	return deepest
+	return strings.Join(words[:len(words)-1], ", ") + " or " + words[len(words)-1]
 }
 
 // schemaMaps are the keywords whose value maps names to schemas, schemaLists those whose value lists schemas: the token after either is a name or an index, not a schema.

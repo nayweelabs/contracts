@@ -219,7 +219,7 @@ func TestAFailedOneOfOrAnyOfNamesOnlyWhatIsWrongInside(t *testing.T) {
 			{"bad field", `{"look":{"tint":"Not Lowercase"}}`, []contracts.Failure{{Location: "/look/tint", Keyword: "pattern"}}},
 			{"field of a wrong type", `{"look":{"tint":7}}`, []contracts.Failure{{Location: "/look/tint", Keyword: "type"}}},
 			{"bad name", `{"look":"Not Lowercase"}`, []contracts.Failure{{Location: "/look", Keyword: "pattern"}}},
-			{"no branch's type", `{"look":7}`, []contracts.Failure{{Location: "/look", Keyword: "type"}}},
+			{"no branch's type", `{"look":7}`, []contracts.Failure{{Location: "/look", Keyword: "type", Message: "got number, want string, object or array"}}},
 		} {
 			err := contracts.ValidateInline(schema, []byte(c.doc))
 			var invalid *contracts.Invalid
@@ -227,13 +227,42 @@ func TestAFailedOneOfOrAnyOfNamesOnlyWhatIsWrongInside(t *testing.T) {
 				t.Fatalf("%s %s: got %v, want an *Invalid", of, c.name, err)
 			}
 			var got []contracts.Failure
-			for _, f := range invalid.Failures {
-				got = append(got, contracts.Failure{Location: f.Location, Keyword: f.Keyword})
+			for i, f := range invalid.Failures {
+				if i < len(c.want) && c.want[i].Message == "" {
+					f.Message = ""
+				}
+				got = append(got, f)
 			}
 			if !slices.Equal(got, c.want) {
 				t.Errorf("%s %s: got %+v, want %+v", of, c.name, got, c.want)
 			}
 		}
+	}
+}
+
+func TestAOneOfInsideAnAnyOfNamesOnlyWhatIsWrongInside(t *testing.T) {
+	const schema = `{"anyOf": [{"oneOf": [{"type": "string"}, {"type": "array"}]}, {"type": "object", "properties": {"size": {"type": "string"}}}]}`
+	for _, c := range []struct {
+		name, doc string
+		want      contracts.Failure
+	}{
+		{"bad field", `{"size":1}`, contracts.Failure{Location: "/size", Keyword: "type", Message: "got number, want string"}},
+		{"no branch's type", `true`, contracts.Failure{Location: "", Keyword: "type", Message: "got boolean, want string, array or object"}},
+	} {
+		err := contracts.ValidateInline(schema, []byte(c.doc))
+		var invalid *contracts.Invalid
+		if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0] != c.want {
+			t.Errorf("%s: got %v %+v, want only %+v", c.name, err, invalid, c.want)
+		}
+	}
+}
+
+func TestAKeyAOneOfBranchLeavesUnevaluatedIsNamedPastTheOtherBranchesType(t *testing.T) {
+	const schema = `{"oneOf": [{"type": "string"}, {"type": "object", "properties": {"size": {}}, "unevaluatedProperties": false}]}`
+	err := contracts.ValidateInline(schema, []byte(`{"size":1,"shade":2}`))
+	var invalid *contracts.Invalid
+	if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Location != "/shade" || invalid.Failures[0].Keyword != "unevaluatedProperties" {
+		t.Errorf("got %v %+v, want one unevaluatedProperties failure at /shade", err, invalid)
 	}
 }
 
