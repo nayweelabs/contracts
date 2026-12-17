@@ -29,5 +29,5 @@ func ValidateInline(schema string, doc []byte) error {
 	if err != nil {
 		return err
 	}
-	return invalidOf(s.Validate(parsed))
+	return invalidOf(s.Validate(parsed), func(string) any { return value })
 }

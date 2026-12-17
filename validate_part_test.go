@@ -2,6 +2,8 @@ package contracts_test
 
 import (
 	"errors"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -271,5 +273,130 @@ func TestAOneOfMatchedTwiceIsStillNamed(t *testing.T) {
 	var invalid *contracts.Invalid
 	if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Keyword != "oneOf" || invalid.Failures[0].Location != "" {
 		t.Errorf("got %v %+v, want one oneOf failure at the top", err, invalid)
+	}
+}
+
+func TestARefusedValueIsNamedByWhatItsSchemaSays(t *testing.T) {
+	schema := `{"title": "Box", "properties": {
+		"colour": {"title": "Colour name", "type": "string", "pattern": "^[a-z]+$"},
+		"fill": {"$ref": "#/$defs/colorName"},
+		"border-width": {"$ref": "#/$defs/width"},
+		"look": {"oneOf": [{"type": "number"}, {"title": "Icon name", "type": "string", "pattern": "^[a-z]+$"}]},
+		"edges": {"items": {"$ref": "#/$defs/colorName"}},
+		"steps": {"$ref": "#/$defs/stepList"}
+	}, "$defs": {
+		"stepList": {"type": "array", "items": {"enum": ["go", "stop"]}},
+		"colorName": {"pattern": "^[a-z]+$"},
+		"width": {"title": "Border width", "allOf": [{"enum": ["thin", "normal", "thick"]}]}
+	}}`
+	for _, c := range []struct{ name, doc, location, keyword, message string }{
+		{"the failing schema's title", `{"colour":"Not A Colour"}`, "/colour", "pattern", "'Not A Colour' is not a colour name"},
+		{"the $defs name it came from", `{"fill":"Red"}`, "/fill", "pattern", "'Red' is not a color name"},
+		{"a title around the failing schema, with choices", `{"border-width":"thik"}`, "/border-width", "enum", "'thik' is not a border width ('thin', 'normal', 'thick')"},
+		{"a oneOf branch's title", `{"look":"Not An Icon"}`, "/look", "pattern", "'Not An Icon' is not an icon name"},
+		{"a list item by its item schema", `{"edges":["red","Blue"]}`, "/edges/1", "pattern", "'Blue' is not a color name"},
+		{"an item of a list reached by $ref, by its list's key", `{"steps":["run"]}`, "/steps/0", "enum", "'run' is not allowed for steps ('go', 'stop')"},
+	} {
+		assertOneFailure(t, c.name, schema, c.doc, contracts.Failure{Location: c.location, Keyword: c.keyword, Message: c.message})
+	}
+}
+
+func TestARefusedValueWithoutASchemaNounIsNamedByItsPlace(t *testing.T) {
+	schema := `{"title": "Box", "properties": {
+		"lineStyle": {"pattern": "^[a-z]+$"},
+		"shade": {"enum": ["a", "b", "c", "d", "e", "f", "g", "h", "i"]},
+		"tags": {"items": {"pattern": "^[a-z]+$"}},
+		"pair": {"prefixItems": [{"const": "from"}]},
+		"kind": {"const": "Box"},
+		"size": {"enum": [1, true, null, "", "null"]},
+		"colours": {"additionalProperties": {"pattern": "^#[0-9a-f]{6}$"}},
+		"days": {"patternProperties": {"^[0-9]+$": {"const": "open"}}},
+		"on_fail": {"$ref": "#/$defs/onFail"},
+		"when": {"$ref": "#/$defs/ruleWhen"}
+	}, "$defs": {"onFail": {"enum": ["stop", "continue"]}, "ruleWhen": {"const": "*"}}}`
+	for _, c := range []struct{ name, doc, location, keyword, message string }{
+		{"a property by its key as written", `{"lineStyle":"Dotted"}`, "/lineStyle", "pattern", "'Dotted' is not allowed for lineStyle"},
+		{"no choices past 8", `{"shade":"z"}`, "/shade", "enum", "'z' is not allowed for shade"},
+		{"a list item by its list", `{"tags":["ok","Not Ok"]}`, "/tags/1", "pattern", "'Not Ok' is not allowed for tags"},
+		{"a prefix item by its list", `{"pair":["to"]}`, "/pair/0", "const", "'to' is not allowed for pair ('from')"},
+		{"const", `{"kind":"Circle"}`, "/kind", "const", "'Circle' is not allowed for kind ('Box')"},
+		{"values that are not strings stay bare", `{"size":2}`, "/size", "enum", "2 is not allowed for size (1, true, null, '', 'null')"},
+		{"a $defs entry named after its property", `{"on_fail":"go"}`, "/on_fail", "enum", "'go' is not allowed for on_fail ('stop', 'continue')"},
+		{"a $defs entry ending in its property's name", `{"when":"now"}`, "/when", "const", "'now' is not allowed for when ('*')"},
+		{"a map entry the user named", `{"colours":{"dark":"green"}}`, "/colours/dark", "pattern", "'green' is not allowed here"},
+		{"a number as a map key", `{"days":{"2024":"shut"}}`, "/days/2024", "const", "'shut' is not allowed here ('open')"},
+	} {
+		assertOneFailure(t, c.name, schema, c.doc, contracts.Failure{Location: c.location, Keyword: c.keyword, Message: c.message})
+	}
+	assertOneFailure(t, "the whole document", `{"title": "Box", "pattern": "^[a-z]+$"}`, `"X"`, contracts.Failure{Location: "", Keyword: "pattern", Message: "'X' is not allowed here"})
+}
+
+func TestARefusedValueIsEscapedAndCut(t *testing.T) {
+	schema := `{"properties": {"name": {"pattern": "^[a-z]+$"}}}`
+	long := strings.Repeat("X", 70)
+	for _, c := range []struct{ name, value, message string }{
+		{"quotes and a line break", `"it's \"x\"\nline2\u001b[31m"`, `'it\'s "x"\nline2\x1b[31m' is not allowed for name`},
+		{"a long value", `"` + long + `"`, "'" + strings.Repeat("X", 60) + "…' is not allowed for name"},
+	} {
+		assertOneFailure(t, c.name, schema, `{"name":`+c.value+`}`, contracts.Failure{Location: "/name", Keyword: "pattern", Message: c.message})
+	}
+}
+
+func TestARealSchemaNamesAValueByItsDefinition(t *testing.T) {
+	doc, err := os.ReadFile("testdata/bad/designer/v3/design-file/focus-by-name.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = contracts.Validate("designer/v3/design-file.schema.json", doc)
+	var invalid *contracts.Invalid
+	if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Message != "'BLK-1' is not a resource id" {
+		t.Errorf("got %v %+v, want 'BLK-1' is not a resource id", err, invalid)
+	}
+}
+
+func TestTheDesignerBadCasesKeepOneFailureInPlainWords(t *testing.T) {
+	want := map[string]string{
+		"config/label-text-neither-quoted-nor-a-name.json": "'two words' is not allowed for text",
+		"definitions-file/color-not-hex.json":              "'green' is not allowed for dark",
+		"definitions-file/lowercase-name-prefix.json":      "'bk-' is not allowed for namePrefix",
+		"definitions-file/register-unknown-source.json":    "'name' is not allowed for from ('id', 'title', 'severity', 'where', 'prose')",
+		"definitions-file/unknown-feature-type.json":       "'button' is not allowed for type ('check', 'panel', 'reading', 'concept')",
+		"definitions-file/unknown-property-type.json":      "'timestamp' is not allowed for type ('text', 'enum', 'list', 'markdown', 'code', 'flag', 'number', 'date')",
+		"definitions-file/wrong-kind.json":                 "'Design' is not allowed for kind ('Definitions')",
+		"design-file/focus-by-name.json":                   "'BLK-1' is not a resource id",
+		"design-file/unknown-layout.json":                  "'grid' is not allowed for layout ('rows', 'hexagon')",
+		"design-file/unknown-part.json":                    "'colour' is not allowed for parts",
+		"design-file/wrong-kind.json":                      "'Definitions' is not allowed for kind ('Design')",
+	}
+	for _, k := range []string{"config", "definitions-file", "design-file", "layout-file"} {
+		cases, _ := filepath.Glob("testdata/bad/designer/v3/" + k + "/*.json")
+		if len(cases) == 0 {
+			t.Fatalf("no bad %s cases", k)
+		}
+		for _, file := range cases {
+			doc, err := os.ReadFile(file)
+			if err != nil {
+				t.Fatal(err)
+			}
+			err = contracts.Validate("designer/v3/"+k+".schema.json", doc)
+			var invalid *contracts.Invalid
+			if !errors.As(err, &invalid) || len(invalid.Failures) != 1 {
+				t.Errorf("%s: got %v %+v, want one failure", file, err, invalid)
+				continue
+			}
+			if message, ok := want[k+"/"+filepath.Base(file)]; ok && invalid.Failures[0].Message != message {
+				t.Errorf("%s: got %q, want %q", file, invalid.Failures[0].Message, message)
+			}
+		}
+	}
+}
+
+// assertOneFailure checks that doc fails schema with want alone.
+func assertOneFailure(t *testing.T, name, schema, doc string, want contracts.Failure) {
+	t.Helper()
+	err := contracts.ValidateInline(schema, []byte(doc))
+	var invalid *contracts.Invalid
+	if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0] != want {
+		t.Errorf("%s: got %v %+v, want only %+v", name, err, invalid, want)
 	}
 }
