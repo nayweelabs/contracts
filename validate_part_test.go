@@ -2,6 +2,8 @@ package contracts_test
 
 import (
 	"errors"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -271,5 +273,62 @@ func TestAOneOfMatchedTwiceIsStillNamed(t *testing.T) {
 	var invalid *contracts.Invalid
 	if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0].Keyword != "oneOf" || invalid.Failures[0].Location != "" {
 		t.Errorf("got %v %+v, want one oneOf failure at the top", err, invalid)
+	}
+}
+
+func TestARefusedValueIsNamedByWhatItShouldBe(t *testing.T) {
+	const defs = `"$defs": {
+		"width": {"title": "Border width", "allOf": [{"enum": ["thin", "normal", "thick"]}]},
+		"shade": {"enum": ["a", "b", "c", "d", "e", "f", "g", "h", "i"]}
+	}`
+	schema := `{"title": "Box", "properties": {
+		"colour": {"title": "Colour name", "type": "string", "pattern": "^[a-z]+$"},
+		"border-width": {"$ref": "#/$defs/width"},
+		"lineStyle": {"pattern": "^[a-z]+$"},
+		"shade": {"$ref": "#/$defs/shade"},
+		"tags": {"items": {"pattern": "^[a-z]+$"}},
+		"kind": {"const": "Box"},
+		"": {"pattern": "^[a-z]+$"}
+	}, ` + defs + `}`
+	for _, c := range []struct{ name, doc, location, keyword, message string }{
+		{"pattern with a title", `{"colour":"Not A Colour"}`, "/colour", "pattern", "'Not A Colour' is not a colour name"},
+		{"enum with its definition's title and choices", `{"border-width":"thik"}`, "/border-width", "enum", "'thik' is not a border width (thin, normal, thick)"},
+		{"pattern named by its key", `{"lineStyle":"Dotted"}`, "/lineStyle", "pattern", "'Dotted' is not a line style"},
+		{"enum with too many choices to list", `{"shade":"z"}`, "/shade", "enum", "'z' is not a shade"},
+		{"list item named by its list", `{"tags":["ok","Not Ok"]}`, "/tags/1", "pattern", "'Not Ok' is not a tag"},
+		{"const", `{"kind":"Circle"}`, "/kind", "const", "'Circle' is not a kind (Box)"},
+		{"value that is not a string", `{"border-width":2}`, "/border-width", "enum", "'2' is not a border width (thin, normal, thick)"},
+		{"key without words", `{"":"X"}`, "/", "pattern", "'X' is not an allowed value"},
+	} {
+		err := contracts.ValidateInline(schema, []byte(c.doc))
+		var invalid *contracts.Invalid
+		want := contracts.Failure{Location: c.location, Keyword: c.keyword, Message: c.message}
+		if !errors.As(err, &invalid) || len(invalid.Failures) != 1 || invalid.Failures[0] != want {
+			t.Errorf("%s: got %v %+v, want only %+v", c.name, err, invalid, want)
+		}
+	}
+}
+
+func TestTheDesignerBadCasesKeepOneFailureInPlainWords(t *testing.T) {
+	for _, k := range []string{"config", "definitions-file", "design-file", "layout-file"} {
+		cases, _ := filepath.Glob("testdata/bad/designer/v3/" + k + "/*.json")
+		if len(cases) == 0 {
+			t.Fatalf("no bad %s cases", k)
+		}
+		for _, file := range cases {
+			doc, err := os.ReadFile(file)
+			if err != nil {
+				t.Fatal(err)
+			}
+			err = contracts.Validate("designer/v3/"+k+".schema.json", doc)
+			var invalid *contracts.Invalid
+			if !errors.As(err, &invalid) || len(invalid.Failures) != 1 {
+				t.Errorf("%s: got %v %+v, want one failure", file, err, invalid)
+				continue
+			}
+			if f := invalid.Failures[0]; slices.Contains([]string{"pattern", "enum", "const"}, f.Keyword) && !strings.Contains(f.Message, "' is not a") {
+				t.Errorf("%s: %q is not in plain words", file, f.Message)
+			}
+		}
 	}
 }

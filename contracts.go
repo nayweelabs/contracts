@@ -4,13 +4,17 @@ package contracts
 import (
 	"bytes"
 	"embed"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
+	"net/url"
 	"path"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
+	"unicode"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"github.com/santhosh-tekuri/jsonschema/v6/kind"
@@ -98,16 +102,19 @@ func Validate(p string, doc []byte) error {
 	if err != nil {
 		return fmt.Errorf("the document is not JSON: %w", err)
 	}
-	return invalidOf(s.Validate(value))
+	return invalidOf(s.Validate(value), func(base string) any {
+		doc, _ := loader.Load(base)
+		return doc
+	})
 }
 
-// invalidOf turns the validator's error into an *Invalid; any other error, or nil, passes through.
-func invalidOf(err error) error {
+// invalidOf turns the validator's error into an *Invalid; any other error, or nil, passes through. docOf is the parsed schema file at an address, nil when unknown; a failure's words come from its titles.
+func invalidOf(err error, docOf func(base string) any) error {
 	var cause *jsonschema.ValidationError
 	if !errors.As(err, &cause) {
 		return err
 	}
-	return &Invalid{Failures: reported(failures(cause, nil)), cause: cause}
+	return &Invalid{Failures: reported(failures(cause, nil, nil, docOf)), cause: cause}
 }
 
 // unevaluated are the keywords whose failures hold only when nothing else fails: a failed branch drops its annotations, so its good keys look unevaluated.
@@ -133,8 +140,8 @@ func reported(found []Failure) []Failure {
 // englishText prints a failure's message the way the validator's own error text does.
 var englishText = message.NewPrinter(language.English)
 
-// failures appends each leaf of e's tree: the leaves say what failed, the inner nodes only group them. A leaf of extra properties gives one failure per key, at that key, so a caller places each by data alone.
-func failures(e *jsonschema.ValidationError, found []Failure) []Failure {
+// failures appends each leaf of e's tree: the leaves say what failed, the inner nodes only group them. A leaf of extra properties gives one failure per key, at that key, so a caller places each by data alone. above is e's ancestors, outermost first.
+func failures(e *jsonschema.ValidationError, found []Failure, above []*jsonschema.ValidationError, docOf func(base string) any) []Failure {
 	if len(e.Causes) == 0 {
 		var keyword string
 		if path := e.ErrorKind.KeywordPath(); len(path) > 0 {
@@ -155,16 +162,153 @@ func failures(e *jsonschema.ValidationError, found []Failure) []Failure {
 			}
 			return found
 		}
-		return append(found, Failure{Location: pointerOf(e.InstanceLocation), Keyword: keyword, Message: e.ErrorKind.LocalizedString(englishText)})
+		return append(found, Failure{Location: pointerOf(e.InstanceLocation), Keyword: keyword, Message: messageOf(e, above, docOf)})
 	}
 	causes, wanted := branches(e)
 	if wanted != nil {
 		return append(found, Failure{Location: pointerOf(e.InstanceLocation), Keyword: "type", Message: englishText.Sprintf("got %s, want %s", wanted.Got, listed(wanted.Want))})
 	}
 	for _, c := range causes {
-		found = failures(c, found)
+		found = failures(c, found, append(slices.Clip(above), e), docOf)
 	}
 	return found
+}
+
+// mostChoices is the most choices a refused value's message lists; past it the list is too long to read.
+const mostChoices = 8
+
+// messageOf says what is wrong at leaf e. A value a pattern, enum or const refuses is named by what it should be, "'thik' is not a border width (thin, normal, thick)", as a pattern means nothing to a person; any other failure keeps the validator's words.
+func messageOf(e *jsonschema.ValidationError, above []*jsonschema.ValidationError, docOf func(base string) any) string {
+	var got any
+	var choices []any
+	switch k := e.ErrorKind.(type) {
+	case *kind.Pattern:
+		got = k.Got
+	case *kind.Enum:
+		got, choices = k.Got, k.Want
+	case *kind.Const:
+		got, choices = k.Got, []any{k.Want}
+	default:
+		return e.ErrorKind.LocalizedString(englishText)
+	}
+	noun := nounOf(e, above, docOf)
+	article := "a "
+	if strings.ContainsAny(noun[:1], "aeiou") {
+		article = "an "
+	}
+	text := "'" + shown(got) + "' is not " + article + noun
+	if len(choices) > 0 && len(choices) <= mostChoices {
+		words := make([]string, len(choices))
+		for i, c := range choices {
+			words[i] = shown(c)
+		}
+		text += " (" + strings.Join(words, ", ") + ")"
+	}
+	return text
+}
+
+// nounOf names what the value at leaf e should be: the title of the nearest schema checking that same value, the leaf's own or one that reached it, such as a $ref'd definition; else the value's key in words, a list item's being its list's key made singular.
+func nounOf(e *jsonschema.ValidationError, above []*jsonschema.ValidationError, docOf func(base string) any) string {
+	for _, n := range slices.Backward(append(slices.Clip(above), e)) {
+		if !slices.Equal(n.InstanceLocation, e.InstanceLocation) {
+			break
+		}
+		if title := titleAt(n.SchemaURL, docOf); title != "" {
+			return strings.ToLower(title)
+		}
+	}
+	at := e.InstanceLocation
+	item := false
+	for len(at) > 0 && isIndex(at[len(at)-1]) {
+		at, item = at[:len(at)-1], true
+	}
+	if len(at) == 0 || at[len(at)-1] == "" {
+		return "allowed value"
+	}
+	words := keyWords(at[len(at)-1])
+	if item {
+		words = singular(words)
+	}
+	return words
+}
+
+// titleAt is the title of the schema at schemaURL, read from its file; "" when it has none or the file is unknown.
+func titleAt(schemaURL string, docOf func(base string) any) string {
+	base, fragment, _ := strings.Cut(schemaURL, "#")
+	v := docOf(base)
+	if fragment != "" {
+		for _, t := range strings.Split(strings.TrimPrefix(fragment, "/"), "/") {
+			if unescaped, err := url.PathUnescape(t); err == nil {
+				t = unescaped
+			}
+			t = strings.NewReplacer("~1", "/", "~0", "~").Replace(t)
+			switch node := v.(type) {
+			case map[string]any:
+				v = node[t]
+			case []any:
+				i, err := strconv.Atoi(t)
+				if err != nil || i < 0 || i >= len(node) {
+					return ""
+				}
+				v = node[i]
+			default:
+				return ""
+			}
+		}
+	}
+	schema, _ := v.(map[string]any)
+	title, _ := schema["title"].(string)
+	return title
+}
+
+// isIndex tells whether a token of an instance location is a list index.
+func isIndex(token string) bool {
+	_, err := strconv.Atoi(token)
+	return err == nil
+}
+
+// keyWords writes a key as lower-case words: "border-width", "border_width" and "borderWidth" are all "border width".
+func keyWords(key string) string {
+	var b strings.Builder
+	for i, r := range key {
+		switch {
+		case r == '-' || r == '_':
+			b.WriteRune(' ')
+		case unicode.IsUpper(r):
+			if i > 0 {
+				b.WriteRune(' ')
+			}
+			b.WriteRune(unicode.ToLower(r))
+		default:
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
+}
+
+// singular is a plural key's last word made singular, so a list item reads "a tag", not "a tags".
+func singular(words string) string {
+	switch {
+	case strings.HasSuffix(words, "ies"):
+		return strings.TrimSuffix(words, "ies") + "y"
+	case strings.HasSuffix(words, "sses"), strings.HasSuffix(words, "xes"), strings.HasSuffix(words, "ches"), strings.HasSuffix(words, "shes"):
+		return strings.TrimSuffix(words, "es")
+	case strings.HasSuffix(words, "s") && !strings.HasSuffix(words, "ss"):
+		return strings.TrimSuffix(words, "s")
+	}
+	return words
+}
+
+// shown is a value as a message writes it: a string as it is, anything else as JSON.
+func shown(v any) string {
+	if s, ok := v.(string); ok {
+		return s
+	}
+	text, err := json.Marshal(v)
+	if err != nil {
+		return fmt.Sprint(v)
+	}
+	return string(text)
 }
 
 // branches are e's causes, less, for a failed oneOf or anyOf, each branch that only wants another type for the value: it says nothing of what is wrong inside. When every branch is such, wanted is the one type failure that names every type the branches take.
