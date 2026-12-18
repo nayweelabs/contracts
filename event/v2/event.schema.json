@@ -79,17 +79,18 @@
       "type": "string"
     },
     "actor": {
-      "description": "Who caused the event: the name in NW_ACTOR of the shell that started the server (an agent's name), else the git user (user.name), else the user the system knows. A reader shows it beside what happened, so a person sees who did what. Left out only on an event upgraded from event/v1, which did not say.",
+      "description": "Who caused the event: the actor of the change it reports, as the store recorded it (mankit/v5 store-changes) or as the request that made it named it; else who runs the server. An actor is the name in NW_ACTOR of the shell that ran the writer (an agent's name), else the git user (user.name), else the user the system knows, or the NW-Actor header of a signed-in request. A reader shows it beside what happened, so a person sees who did what. Left out only on an event upgraded from event/v1, which did not say.",
       "type": "string",
       "minLength": 1,
       "maxLength": 128
     },
     "actorsource": {
-      "description": "Where actor was read: env (NW_ACTOR), git (git's user.name) or os (the system's user name). A reader tells a name someone set on purpose from one taken from the machine.",
+      "description": "Where actor was read: env (NW_ACTOR), git (git's user.name), os (the system's user name) or header (the NW-Actor header of a request that passed the server's token guard). A reader tells a name someone set on purpose from one taken from the machine.",
       "enum": [
         "env",
         "git",
-        "os"
+        "os",
+        "header"
       ]
     }
   },

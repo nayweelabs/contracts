@@ -126,6 +126,10 @@ forms:
     app: mankit
     kinds: [StoreJournal, StoreJournalChange]
     note: "The store's journal (mankit store, ADR-S22, mankit/v4): StoreJournal, its first line naming its writer and scope, and StoreJournalChange, each write after it, JSON lines in the user's own data folder. A journal in elderlygate/mankit/store/v1 lives only until its change is put back and the next run may be another version, so mankit reads it and never rewrites it"
+  - new: naywee/mankit/changes/v1
+    app: mankit
+    kinds: [StoreChanges]
+    note: "Who made the last changes in a turn, .changes.json in a served folder's .queue/ (mankit store, mankit/v5 store-changes): the last 32, each with its actor, app, time and the digest of what it left at each key, so a server names who made a change it did not make itself (event/v2 actor)"
   - new: elderlygate/mankit/license/v1
     app: mankit
     kinds: [License]
