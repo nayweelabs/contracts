@@ -1,0 +1,38 @@
+{
+  "apiVersion": "naywee/mankit/changes/v1",
+  "kind": "StoreChanges",
+  "spec": {
+    "changes": [
+      {
+        "id": "17666100000001234567",
+        "at": "2026-12-18T12:00:00Z",
+        "actor": "builder-ada",
+        "actorSource": "env",
+        "app": "shop",
+        "keys": [
+          {
+            "key": "orders/order-1.yml",
+            "digest": "sha256:3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f"
+          }
+        ]
+      },
+      {
+        "id": "17666100050007654321",
+        "at": "2026-12-18T12:00:05Z",
+        "actor": "builder-lin",
+        "actorSource": "header",
+        "app": "shop",
+        "keys": [
+          {
+            "key": "orders/order-1.yml",
+            "digest": "sha256:a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0"
+          },
+          {
+            "key": "orders/order-2.yml",
+            "digest": ""
+          }
+        ]
+      }
+    ]
+  }
+}
