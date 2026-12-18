@@ -30,6 +30,7 @@ var steps = map[string]struct {
 	"license-file/v2-v3":   {contracts.UpgradeLicenseFile, fixed("mankit/v3/license-file.schema.json"), fixed("mankit/v4/license-file.schema.json")},
 	"envelope/v2-v3":       {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
 	"problem/v1-v2":        {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
+	"event/v1-v2":          {contracts.UpgradeEvent, fixed("event/v1/event.schema.json"), fixed("event/v2/event.schema.json")},
 	"question/v1-v2":       {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
 	"version/v1-v2":        {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
 	"mankit/v3-v4":         {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},

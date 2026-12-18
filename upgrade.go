@@ -905,6 +905,18 @@ func UpgradeProblem(v1 []byte) ([]byte, error) {
 	return encodeChecked(doc, "problem/v2/problem.schema.json")
 }
 
+// UpgradeEvent is the step from event/v1 to event/v2: the event is the same, as event/v2 only adds who caused it (actor, actorsource), which an event/v1 event never said, so the step leaves them out.
+func UpgradeEvent(v1 []byte) ([]byte, error) {
+	if err := Validate("event/v1/event.schema.json", v1); err != nil {
+		return nil, fmt.Errorf("not an event/v1 event: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v1, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, "event/v2/event.schema.json")
+}
+
 // UpgradeQuestion is the step from question/v1, on envelope/v1 or v2, to question/v2 on envelope/v3: the envelope steps, then the question's own form. The data is the same in both.
 func UpgradeQuestion(v1 []byte) ([]byte, error) {
 	return upContractsAnswer(v1, "question/v1/question.schema.json", questionV1, questionV2, "question/v2/question.schema.json")

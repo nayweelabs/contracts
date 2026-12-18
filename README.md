@@ -7,6 +7,7 @@ The rules and the layout of the folders are in `constitution/tech-stack.md`; the
 ## What is here
 
 - `envelope/v1/`, `error/v1/`, `event/v1/`: the shapes every answer, error and event shares.
+- `event/v2/`: event/v1 with who caused the event, `actor` and `actorsource` (env, git or os), as two flat CloudEvents extension attributes (G-STACK-20); `UpgradeEvent` is the step from v1. mankit/v5's `stream.gapped` is the gapped event on it.
 - `envelope/v2/`: the envelope with `source` for where an answer comes from and each error a Problem (`problem/v1`). An app moves to it with its next contract version; envelope/v1 stays until each app moves, and `version/v1` stays on envelope/v1 for good.
 - `envelope/v3/`: envelope/v2 with each error a problem/v2 (its schema; forms row naywee/contracts/problem/v2).
 - `problem/v2/`, `question/v2/`, `version/v2/`: the shared shapes for a contract on envelope/v3 (each schema; their forms rows).
