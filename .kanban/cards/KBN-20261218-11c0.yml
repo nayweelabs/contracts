@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261218-11c0
+  title: Designer events on event/v2
+  created_at: 2026-12-18T18:22:18.557Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999850988388
+  summary: 'designer/v5: designer''s events on event/v2, with the actor'
+  tags: [feature, 'product:contracts', 'feature:actor-events']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/actor-events/designer-actor-events
+  description: |
+    ## Why
+
+    Owner, 18 Dec: you can't see which agent changed what or when (MVP "See who does what"). Designer's events must name who made each change, but designer/v4's event schemas build on event/v1, which takes no field beyond its own.
+
+    ## What
+
+    - `designer/v5/`: designer's live events on event/v2 (`events.asyncapi.yaml`, the five part events and the gapped one on mankit/v5's), with samples. designer/v4 is released, so its files stay as they are (CT-RULE-1); designer's other answers stay as designer/v4 gives them.
+    - The event catalog test takes event/v2 events; an upgrade pair of a designer event (UpgradeEvent).
+    - README names the folder.
+
+    ## Done when
+
+    - [x] designer/v5 holds every designer event on event/v2, each with a sample.
+    - [x] The catalog test checks event/v2 catalogs and finds an event schema a catalog leaves out.
+    - [x] UpgradeEvent has a designer event pair.
+
+    ## Open
+
+    none
