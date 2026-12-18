@@ -777,8 +777,41 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 	return out
 }
 
-// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}}
+// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
+// and designer/app/v5 with mankit/v5's, or mankit/v4's where v5 has none.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}}
+
+const designerV5 = "naywee/designer/app/v5"
+
+// UpgradeDesignerV5 is the step from designer/app/v4 to v5: both are on envelope/v3 and v5 changes no answer of designer's own, so each keeps its data and takes v5's form and contract;
+// mankit's own answers move to mankit/v5, a FeatureList, LicenseShow, LicenseList, License or ConfigList by UpgradeMankitV5's step, the rest as mankit/v4 gives them (v5 has none of its own).
+// v5 came so Designer could list a pro feature, such as the page's console (owner, 18 Dec 2026): a pro tier is mankit/v5's alone.
+func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(v4, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV4 {
+		return nil, fmt.Errorf("not a designer/app/v4 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v4", kind), v4); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v4 %s: %w", kind, err)
+	}
+	if mankitAnswerIn("v5", kind) && mankitAnswerIn("v4", kind) {
+		moved, err := UpgradeMankitV5(v4)
+		if err != nil {
+			return nil, err
+		}
+		doc = nil
+		if err := json.Unmarshal(moved, &doc); err != nil {
+			return nil, err
+		}
+	}
+	doc["apiVersion"] = designerV5
+	doc["source"].(map[string]any)["contract"] = "v5"
+	return encodeChecked(doc, DesignerSchema("v5", kind))
+}
 
 // DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's, of the newest mankit version the designer version takes it from.
 func DesignerSchema(version, kind string) string {
