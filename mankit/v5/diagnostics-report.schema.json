@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/mankit/v5/diagnostics-report.schema.json",
   "title": "diagnostics report",
-  "description": "The report a command writes when it is given --diagnose, which every command of every app on mankit takes: what ran, where, how it went and with which settings, so a person can share it when a command fails on their machine. mankit writes it for every app, whether the command worked or failed, as diagnostics/<metadata.id>.json in the app's own data folder (G-STACK-8), readable only by its user, and keeps the last ten. It is meant to be shared, so it never holds the contents of a file, a token, a license key or the license text: a value is written as [redacted] when its flag's, variable's or setting's name holds token, key, secret, password, passwd, pass, auth, credential or license, when the command marks the argument secret (such as the key of license add), and the user and password of a URL in an argument are taken out; when its setting is secret, and for every NW_ variable outside the safe list (spec.variables); a redacted value is also taken out of every other field, such as an error that quotes it; and the home folder is written as ~. spec.leftOut says what was left out. One mankit version writes a report and people and tools read it later, so its shapes allow no fields beyond those listed (CT-RULE-4), but for each product's facts, which are the product's own.",
+  "description": "The report a command writes when it is given --diagnose, which every command of every app on mankit takes: what ran, where, how it went and with which settings, so a person can share it when a command fails on their machine. mankit writes it for every app, whether the command worked or failed, as diagnostics/<metadata.id>.json in the app's own data folder (G-STACK-8), readable only by its user, and keeps the last ten. It is meant to be shared, so it never holds the contents of a file, a token, a license key or the license text: in the command line, a flag's value is written as [redacted] when its name holds token, key, secret, password, passwd, pass, auth, credential or license, as is an argument the command marks secret (such as the key of license add), and the user and password of a URL in an argument are taken out; a setting's or a variable's value is left out and marked redacted when its name holds one of those words, when the setting is secret, and for every NW_ variable outside the safe list (spec.variables); a redacted value is also taken out of every other field, such as an error that quotes it; and the home folder is written as ~. spec.leftOut says what was left out. One mankit version writes a report and people and tools read it later, so its shapes allow no fields beyond those listed (CT-RULE-4), but for each product's facts, which are the product's own.",
   "type": "object",
   "required": [
     "apiVersion",
@@ -318,8 +318,8 @@
             "type": "object",
             "required": [
               "key",
-              "value",
-              "source"
+              "source",
+              "redacted"
             ],
             "properties": {
               "key": {
@@ -328,7 +328,7 @@
                 "minLength": 1
               },
               "value": {
-                "description": "The value in use, or [redacted] for a secret setting or one whose key holds token, key, secret or password.",
+                "description": "The value in use; left out when redacted.",
                 "type": "string"
               },
               "source": {
@@ -339,9 +339,35 @@
                   "file",
                   "default"
                 ]
+              },
+              "redacted": {
+                "description": "True when the value was left out: the setting is secret, or its key holds token, key, secret, password, passwd, pass, auth, credential or license.",
+                "type": "boolean"
               }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "redacted": {
+                  "const": true
+                }
+              },
+              "required": [
+                "redacted"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "value"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "value"
+              ]
+            }
           }
         },
         "variables": {
