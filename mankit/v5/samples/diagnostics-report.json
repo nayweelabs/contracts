@@ -20,7 +20,7 @@
     },
     "command": {
       "program": "nw-acme-app",
-      "line": "nw-acme-app thing show --diagnose --token=[redacted] sample-thing",
+      "line": "nw-acme-app thing show --diagnose --token=[redacted] https://example.com/things sample-thing",
       "start": "2026-12-18T15:30:11.900000000Z",
       "end": "2026-12-18T15:30:12.123456789Z",
       "durationMs": 223
@@ -81,19 +81,22 @@
     "variables": [
       {
         "name": "NW_ACME_APP_THEME",
-        "value": "nord"
+        "value": "nord",
+        "redacted": false
       },
       {
         "name": "NW_ACTOR",
-        "value": "sample-actor"
+        "value": "sample-actor",
+        "redacted": false
       },
       {
         "name": "NW_LICENSE_KEY",
-        "value": "[redacted]"
+        "redacted": true
       }
     ],
     "facts": {
       "acme-app": {
+        "form": "naywee/acme-app/diagnose-facts/v1",
         "things": 3,
         "forms": {
           "naywee/acme-app/thing/v2": 2,
@@ -103,7 +106,9 @@
     },
     "leftOut": [
       "the contents of every file",
-      "the values of flags whose name holds token, key, secret or password",
+      "the values of flags whose name holds token, key, secret, password, passwd, pass, auth, credential or license",
+      "the arguments a command marks secret, such as a license key",
+      "the user and password of a URL",
       "the values of NW_ variables outside the safe list",
       "license keys and the license text",
       "the values of secret settings",
