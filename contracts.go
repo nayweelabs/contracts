@@ -42,15 +42,13 @@ func (releasedLoader) Load(url string) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	return f.doc, nil
+	return f.doc()
 }
 
 var (
-	compileOnce sync.Once
-	compiler    *jsonschema.Compiler
-	compiled    map[string]*jsonschema.Schema
-	compileErr  error
-	// compileMu guards compiler and compiled after the first compile: a fragment is compiled the first time it is asked for, under the write lock; lookups share the read lock.
+	// compiled holds each schema Validate has compiled, by the path it was asked for.
+	compiled = map[string]*jsonschema.Schema{}
+	// compileMu guards compiled and the compiler: the compiler is not safe for many goroutines, so a schema is compiled under the write lock; lookups share the read lock.
 	compileMu sync.RWMutex
 )
 
@@ -439,27 +437,24 @@ func pointerOf(tokens []string) string {
 	return b.String()
 }
 
-// schemaAt is the compiled schema at p; a fragment is compiled by the same compiler as its file, once.
+// schemaAt is the compiled schema at p, compiled the first time it is asked for with what it refers to, so a call pays only for the schemas it uses.
 func schemaAt(p string) (*jsonschema.Schema, error) {
-	if _, err := schemas(); err != nil {
-		return nil, err
-	}
 	compileMu.RLock()
 	s, ok := compiled[p]
 	compileMu.RUnlock()
 	if ok {
 		return s, nil
 	}
+	_, _, root, err := address(p)
+	if err != nil {
+		return nil, err
+	}
 	compileMu.Lock()
 	defer compileMu.Unlock()
 	if s, ok := compiled[p]; ok {
 		return s, nil
 	}
-	_, _, root, err := address(p)
-	if err != nil {
-		return nil, err
-	}
-	s, err = compiler.Compile(root)
+	s, err = compiler().Compile(root)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", p, err)
 	}
@@ -467,43 +462,20 @@ func schemaAt(p string) (*jsonschema.Schema, error) {
 	return s, nil
 }
 
-// schemas compiles every schema file once, by its path, so a broken schema fails at the first call: the compiler is not safe for many goroutines, a compiled schema is.
-func schemas() (map[string]*jsonschema.Schema, error) {
-	compileOnce.Do(func() {
-		c := jsonschema.NewCompiler()
-		c.DefaultDraft(jsonschema.Draft2020)
-		c.AssertFormat()
-		c.UseLoader(loader)
-		idx, err := index()
-		if err != nil {
-			compileErr = err
-			return
-		}
-		for _, f := range idx.byPath {
-			if err := c.AddResource(f.id, f.doc); err != nil {
-				compileErr = err
-				return
-			}
-		}
-		all := map[string]*jsonschema.Schema{}
-		for p, f := range idx.byPath {
-			s, err := c.Compile(f.id)
-			if err != nil {
-				compileErr = fmt.Errorf("%s: %w", p, err)
-				return
-			}
-			all[p] = s
-		}
-		compiler, compiled = c, all
-	})
-	return compiled, compileErr
-}
+// compiler is Validate's one compiler, so a schema shared by many is compiled once; it reads a file through loader only when a schema needs it.
+var compiler = sync.OnceValue(func() *jsonschema.Compiler {
+	c := jsonschema.NewCompiler()
+	c.DefaultDraft(jsonschema.Draft2020)
+	c.AssertFormat()
+	c.UseLoader(loader)
+	return c
+})
 
-// indexedSchema is one schema file of FS: its path, its $id, its text and that text parsed.
+// indexedSchema is one schema file of FS: its path, its $id, its text and that text parsed, the first time it is needed.
 type indexedSchema struct {
 	path, id string
 	text     []byte
-	doc      any
+	doc      func() (any, error)
 }
 
 // schemaIndex is every schema file of FS by its path and by its $id.
@@ -511,7 +483,7 @@ type schemaIndex struct {
 	byPath, byID map[string]*indexedSchema
 }
 
-// index reads every schema file of FS once; Validate's compiler and Closure both look schemas up in it.
+// index reads every schema file's $id once, not its whole text, so a first call does not parse every schema; Validate's compiler and Closure both look schemas up in it.
 var index = sync.OnceValues(func() (schemaIndex, error) {
 	idx := schemaIndex{byPath: map[string]*indexedSchema{}, byID: map[string]*indexedSchema{}}
 	err := fs.WalkDir(FS, ".", func(p string, d fs.DirEntry, err error) error {
@@ -522,23 +494,51 @@ var index = sync.OnceValues(func() (schemaIndex, error) {
 		if err != nil {
 			return err
 		}
-		doc, err := jsonschema.UnmarshalJSON(bytes.NewReader(text))
+		id, err := idOf(text)
 		if err != nil {
 			return fmt.Errorf("%s: %w", p, err)
-		}
-		id, _ := doc.(map[string]any)["$id"].(string)
-		if id == "" {
-			return fmt.Errorf("%s: no $id", p)
 		}
 		if other, ok := idx.byID[id]; ok {
 			return fmt.Errorf("%s: $id %s is also %s's", p, id, other.path)
 		}
-		f := &indexedSchema{path: p, id: id, text: text, doc: doc}
+		f := &indexedSchema{path: p, id: id, text: text, doc: sync.OnceValues(func() (any, error) {
+			doc, err := jsonschema.UnmarshalJSON(bytes.NewReader(text))
+			if err != nil {
+				return nil, fmt.Errorf("%s: %w", p, err)
+			}
+			return doc, nil
+		})}
 		idx.byPath[p], idx.byID[id] = f, f
 		return nil
 	})
 	return idx, err
 })
+
+// idOf is the top-level $id of a schema file's text, read without parsing the rest of the file once it is found.
+func idOf(text []byte) (string, error) {
+	d := json.NewDecoder(bytes.NewReader(text))
+	if t, err := d.Token(); err != nil || t != json.Delim('{') {
+		return "", errors.New("not a JSON object")
+	}
+	for d.More() {
+		key, err := d.Token()
+		if err != nil {
+			return "", err
+		}
+		if key == "$id" {
+			var id string
+			if err := d.Decode(&id); err != nil || id == "" {
+				return "", errors.New("no $id")
+			}
+			return id, nil
+		}
+		var skipped json.RawMessage
+		if err := d.Decode(&skipped); err != nil {
+			return "", err
+		}
+	}
+	return "", errors.New("no $id")
+}
 
 // locate is the schema file at address: the file with that $id, or else, for an address under the released base, the file at the same path in FS.
 func locate(address string) (*indexedSchema, error) {
