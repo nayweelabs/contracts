@@ -13,6 +13,7 @@
       {
         "key": "theme",
         "value": "nord",
+        "redacted": false,
         "set": true,
         "source": "file",
         "default": "default",
@@ -30,6 +31,7 @@
       {
         "key": "background",
         "value": "auto",
+        "redacted": false,
         "set": false,
         "source": "default",
         "default": "auto",
@@ -44,6 +46,7 @@
       {
         "key": "commands",
         "value": "2 commands",
+        "redacted": false,
         "set": true,
         "source": "file",
         "default": "",
@@ -52,7 +55,7 @@
       },
       {
         "key": "token",
-        "value": "<hidden>",
+        "redacted": true,
         "set": true,
         "source": "file",
         "default": "",
