@@ -32,8 +32,12 @@
                     "minLength": 1
                   },
                   "value": {
-                    "description": "The value in use, from the source the row names; a secret's is shown as <hidden>, never itself, and a block such as commands is shown in short.",
+                    "description": "The value in use, from the source the row names; left out when redacted. A block such as commands is shown in short.",
                     "type": "string"
+                  },
+                  "redacted": {
+                    "description": "True when the key is secret, so its value is left out whether anything sets it or not, as the diagnostics report leaves out a secret setting's; false when value is given.",
+                    "type": "boolean"
                   },
                   "set": {
                     "description": "Whether the file sets the key, whichever source is in use, so a page shows which ones the user changed in the file.",
@@ -72,14 +76,36 @@
                 },
                 "required": [
                   "key",
-                  "value",
+                  "redacted",
                   "set",
                   "source",
                   "default",
                   "readOnly",
                   "help"
                 ],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "if": {
+                  "properties": {
+                    "redacted": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "redacted"
+                  ]
+                },
+                "then": {
+                  "not": {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                },
+                "else": {
+                  "required": [
+                    "value"
+                  ]
+                }
               }
             }
           },
