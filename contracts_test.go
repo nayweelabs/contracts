@@ -197,11 +197,15 @@ func resolves(doc any, ref string) bool {
 
 func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 	c := compiler(t)
+	// A version's events on a newer envelope sit one folder down, such as designer/v4/events-v2/.
 	catalogs, _ := filepath.Glob("*/*/events.asyncapi.yaml")
+	deeper, _ := filepath.Glob("*/*/*/events.asyncapi.yaml")
+	catalogs = append(catalogs, deeper...)
 	if len(catalogs) == 0 {
 		t.Fatal("no events catalog found")
 	}
-	eventSchema, err := c.Compile(schemaID(t, "event/v1/event.schema.json"))
+	// event/v2 only adds who caused an event, so every event/v1 event meets it too, and one check takes both envelopes.
+	eventSchema, err := c.Compile(schemaID(t, "event/v2/event.schema.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -259,7 +263,8 @@ func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if strings.Contains(string(raw), "event/v1/event.schema.json") && !listed[filepath.Base(path)] {
+			isEvent := strings.Contains(string(raw), "event/v1/event.schema.json") || strings.Contains(string(raw), "event/v2/event.schema.json")
+			if isEvent && !listed[filepath.Base(path)] {
 				t.Errorf("%s is an event schema that %s does not list", path, catalog)
 			}
 		}
