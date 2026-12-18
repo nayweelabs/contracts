@@ -1,0 +1,16 @@
+{
+  "apiVersion": "naywee/designer/app/v5",
+  "kind": "ArrangeLayout",
+  "source": {
+    "name": "releases",
+    "app": "designer",
+    "version": "6.10.0",
+    "contract": "v5"
+  },
+  "data": {
+    "view": "structure",
+    "direction": "left-right",
+    "placed": 4
+  },
+  "errors": []
+}

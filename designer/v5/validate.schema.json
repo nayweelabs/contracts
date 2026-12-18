@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/validate.schema.json",
+  "title": "validate",
+  "description": "What design check found: how many files it checked and its warnings. Each problem is an error of the envelope and makes the exit code non-zero, so a reader decides by the errors and shows the warnings. In contract v5 (designer/app/v5), its data as designer/v4's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers with mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v5"
+        },
+        "kind": {
+          "description": "Always Validate, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Validate"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v5, the contract version this schema belongs to.",
+              "const": "v5"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v4's validate answer: v5 changes no answer of designer's own (designer/v4/validate.schema.json).",
+          "$ref": "../v4/validate.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}
