@@ -1,0 +1,32 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261214-0bd0
+  title: CI skips draft pull requests
+  created_at: 2026-12-14T22:48:42.213Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: in-progress
+  order: 0.5
+  summary: CI runs on a pull request only once it is ready
+  tags: [feature, 'product:contracts', 'epic:upkeep', 'feature:draft-ci-skip']
+  work:
+    agent: claude-sonnet-5-5
+    branch: ci/draft-ci-skip/draft-ci-skip
+  description: |
+    #feature #product:contracts #epic:upkeep #feature:draft-ci-skip
+
+    # CI skips draft pull requests
+
+    ## Why
+    A draft is work in progress and the builder has run the full check locally; the shared runner is overloaded, so CI waits until the pull request is marked ready.
+
+    ## What
+    `.github/workflows/ci.yml`: the `pull_request` trigger lists `opened, synchronize, reopened, ready_for_review`, and each job skips a draft pull request. Pushes, tags and manual runs are unchanged.
+
+    ## Done when
+    - [ ] a draft pull request starts no job
+    - [ ] marking it ready starts the jobs
+
+    ## Open
+    none
