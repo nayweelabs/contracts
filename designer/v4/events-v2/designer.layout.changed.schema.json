@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.naywee.com/designer/v5/designer.layout.changed.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v4/events-v2/designer.layout.changed.schema.json",
   "title": "layout changed",
   "description": "layout.yml moved: a box placed, a line shaped or a view arranged, so a board reads the positions again without reading the design. Sent while live events are on, from the revision's own fingerprint of the part. On event/v2, it names who made the change (actor), when the store's change log knows.",
   "allOf": [
     {
-      "$ref": "../../event/v2/event.schema.json"
+      "$ref": "../../../event/v2/event.schema.json"
     },
     {
       "properties": {
         "source": {
           "description": "Where the event comes from: the project e-designer serves.",
-          "$ref": "../v4/defs.schema.json#/$defs/eventSource"
+          "$ref": "../defs.schema.json#/$defs/eventSource"
         },
         "type": {
           "description": "Always designer.layout.changed (ADR-E2).",
@@ -26,7 +26,7 @@
           "description": "The part that moved and its fingerprint now, and the ids the write changed.",
           "allOf": [
             {
-              "$ref": "../v4/defs.schema.json#/$defs/partChanged"
+              "$ref": "../defs.schema.json#/$defs/partChanged"
             }
           ],
           "properties": {
