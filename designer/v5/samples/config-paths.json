@@ -1,0 +1,14 @@
+{
+  "apiVersion": "naywee/designer/app/v5",
+  "kind": "ConfigPaths",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.3.0",
+    "contract": "v5"
+  },
+  "data": [
+    "/home/user/project/.designer/default/definitions.yml"
+  ],
+  "errors": []
+}
