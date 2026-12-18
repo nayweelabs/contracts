@@ -140,6 +140,10 @@ forms:
     app: mankit
     kinds: [TrialStarted]
     note: "The plain, unsigned note in an app's own folder saying when and on which install its trial started (mankit/v4 trial-started, ADR-L9); the trial is a rule in mankit, not a license. mankit rewrites a v1 note once"
+  - new: naywee/mankit/diagnostics/v1
+    app: mankit
+    kinds: [DiagnosticsReport]
+    note: "The report a command writes when given --diagnose (mankit/v5 diagnostics-report), in the app's own data folder; it is safe to share, and what it leaves out is in that schema's description. A new form with no old one, so no step"
   - new: naywee/contracts/problem/v2
     old: [elderlygate/contracts/problem/v1]
     app: contracts
