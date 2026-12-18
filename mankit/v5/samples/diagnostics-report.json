@@ -60,22 +60,25 @@
       {
         "key": "theme",
         "value": "nord",
-        "source": "environment"
+        "source": "environment",
+        "redacted": false
       },
       {
         "key": "colour",
         "value": "teal",
-        "source": "flag"
+        "source": "flag",
+        "redacted": false
       },
       {
         "key": "api-token",
-        "value": "[redacted]",
-        "source": "file"
+        "source": "file",
+        "redacted": true
       },
       {
         "key": "background",
         "value": "auto",
-        "source": "default"
+        "source": "default",
+        "redacted": false
       }
     ],
     "variables": [
