@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/store-last-change.schema.json",
+  "title": "store last change",
+  "description": "Who made the last change in a turn, a file .last-change.json that mankit's store writes in the .queue/ folder of every turn a change held (the served folder's own and each thing's, ADR-S14), once the change is made and read back, before the turn is given up. A dot-file, so the change queue's rules leave it alone. Each change replaces it whole. A server reads it when it finds a change no request of its own made, such as a file a CLI wrote, so the event it sends names who made it (event/v2 actor). It names only the last change: a reader that looks later than the next change sees that one.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form of the file, so a reader knows how to read it (ADR-S15).",
+      "const": "naywee/mankit/last-change/v1"
+    },
+    "kind": {
+      "description": "Always StoreLastChange.",
+      "const": "StoreLastChange"
+    },
+    "metadata": {
+      "description": "Which change it was.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "The change's id: 20 digits made like a mark's id, from the time and a random part, so two changes are told apart, and one whose mark was written has its mark's id.",
+          "type": "string",
+          "pattern": "^[0-9]{20}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "Who made the change, when, and what it wrote.",
+      "type": "object",
+      "required": [
+        "actor",
+        "actorSource",
+        "app",
+        "at",
+        "keys"
+      ],
+      "properties": {
+        "actor": {
+          "description": "Who made the change: the request's NW-Actor header when a server made it for a signed-in request, else NW_ACTOR of the process that wrote, else its git user, else its system user. The same name an event carries (event/v2 actor).",
+          "$ref": "../../event/v2/event.schema.json#/properties/actor"
+        },
+        "actorSource": {
+          "description": "Where actor was read, as event/v2's actorsource says: env, git, os or header.",
+          "$ref": "../../event/v2/event.schema.json#/properties/actorsource"
+        },
+        "app": {
+          "description": "The product ID of the app that made the change, so a reader tells a change of its own app from another's.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "at": {
+          "description": "When the change was made and read back, as an RFC 3339 time.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "keys": {
+          "description": "Every key the change wrote, made or took away, in the turn's scope, so a reader knows which things it was about.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/defs.schema.json#/$defs/storeKey"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
