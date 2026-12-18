@@ -8,7 +8,7 @@ metadata:
 spec:
   column: done
   order: 0.5
-  summary: event/v2 header source; store-last-change schema
+  summary: event/v2 header source; store-changes schema
   tags: [feature, 'product:contracts', 'feature:actor-events']
   work:
     agent: claude-opus-5-5
@@ -22,7 +22,7 @@ spec:
 
     ## What
     - event/v2 actorsource takes `header`: the NW-Actor header of a signed-in request.
-    - mankit/v5 `store-last-change`: `.last-change.json` in a turn's .queue/, who made the last change there; form naywee/mankit/last-change/v1.
+    - mankit/v5 `store-changes`: `.changes.json` in a turn's .queue/, the last 32 changes there with their actor and the digest of each key they wrote; form naywee/mankit/changes/v1.
 
     ## Done when
     - The schemas, samples and forms row pass CI, and mankit pins the epic head.
