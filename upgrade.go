@@ -777,8 +777,41 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 	return out
 }
 
-// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}}
+// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
+// and designer/app/v5 with mankit/v5's, or mankit/v4's where v5 has none.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}}
+
+const designerV5 = "naywee/designer/app/v5"
+
+// UpgradeDesignerV5 is the step from designer/app/v4 to v5: both are on envelope/v3 and v5 changes no answer of designer's own, so each keeps its data and takes v5's form and contract;
+// mankit's own answers move to mankit/v5, a FeatureList, LicenseShow, LicenseList, License or ConfigList by UpgradeMankitV5's step, the rest as mankit/v4 gives them (v5 has none of its own).
+// v5 came so Designer could list a pro feature, such as the page's console (owner, 18 Dec 2026): a pro tier is mankit/v5's alone.
+func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(v4, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV4 {
+		return nil, fmt.Errorf("not a designer/app/v4 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v4", kind), v4); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v4 %s: %w", kind, err)
+	}
+	if mankitAnswerIn("v5", kind) && mankitAnswerIn("v4", kind) {
+		moved, err := UpgradeMankitV5(v4)
+		if err != nil {
+			return nil, err
+		}
+		doc = nil
+		if err := json.Unmarshal(moved, &doc); err != nil {
+			return nil, err
+		}
+	}
+	doc["apiVersion"] = designerV5
+	doc["source"].(map[string]any)["contract"] = "v5"
+	return encodeChecked(doc, DesignerSchema("v5", kind))
+}
 
 // DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's, of the newest mankit version the designer version takes it from.
 func DesignerSchema(version, kind string) string {
@@ -903,6 +936,18 @@ func UpgradeProblem(v1 []byte) ([]byte, error) {
 	}
 	doc["apiVersion"] = problemV2
 	return encodeChecked(doc, "problem/v2/problem.schema.json")
+}
+
+// UpgradeEvent is the step from event/v1 to event/v2: the event is the same, as event/v2 only adds who caused it (actor, actorsource), which an event/v1 event never said, so the step leaves them out.
+func UpgradeEvent(v1 []byte) ([]byte, error) {
+	if err := Validate("event/v1/event.schema.json", v1); err != nil {
+		return nil, fmt.Errorf("not an event/v1 event: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v1, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, "event/v2/event.schema.json")
 }
 
 // UpgradeQuestion is the step from question/v1, on envelope/v1 or v2, to question/v2 on envelope/v3: the envelope steps, then the question's own form. The data is the same in both.
@@ -1058,7 +1103,7 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, "mankit/v4/license-file.schema.json")
 }
 
-// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License): v5 only adds the tier pro and a license row's products, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, and a LicenseShow's counts take pro, 0 as v4 has no pro feature. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License, ConfigList): v5 only adds the tier pro, a license row's products and a config row's source, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, a LicenseShow's counts take pro, 0 as v4 has no pro feature, and a ConfigList row's source is file when the file sets it, else default, as v4 read no flag or variable, and a secret v4 showed as <hidden> is redacted, its value left out. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
 func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	var head struct {
 		Kind string `json:"kind"`
@@ -1078,6 +1123,20 @@ func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	}
 	if data, ok := doc["data"].(map[string]any); ok && head.Kind == "LicenseShow" {
 		data["counts"].(map[string]any)["pro"] = 0
+	}
+	if data, ok := doc["data"].(map[string]any); ok && head.Kind == "ConfigList" {
+		for _, row := range data["rows"].([]any) {
+			r := row.(map[string]any)
+			r["source"] = "default"
+			if r["set"] == true {
+				r["source"] = "file"
+			}
+			// v5 hides a secret as the diagnostics report does, by leaving its value out, never as <hidden>.
+			r["redacted"] = r["value"] == "<hidden>"
+			if r["redacted"] == true {
+				delete(r, "value")
+			}
+		}
 	}
 	return encodeChecked(doc, MankitSchema("v5", head.Kind))
 }
