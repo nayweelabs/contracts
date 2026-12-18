@@ -8,7 +8,7 @@ metadata:
 spec:
   column: done
   order: 0.5
-  summary: 'designer/v5: designer''s events on event/v2, with the actor'
+  summary: 'designer/v4/events-v2: Designer''s events on event/v2, with the actor'
   tags: [feature, 'product:contracts', 'feature:actor-events']
   work:
     agent: claude-opus-5-5
@@ -20,13 +20,13 @@ spec:
 
     ## What
 
-    - `designer/v5/`: designer's live events on event/v2 (`events.asyncapi.yaml`, the five part events and the gapped one on mankit/v5's), with samples. designer/v4 is released, so its files stay as they are (CT-RULE-1); designer's other answers stay as designer/v4 gives them.
-    - The event catalog test takes event/v2 events; an upgrade pair of a designer event (UpgradeEvent).
-    - README names the folder.
+    - `designer/v4/events-v2/`: Designer contract v4's live events on event/v2 (`events.asyncapi.yaml`, the five part events and the gapped one on mankit/v5's), with samples. designer/v4 is released, so its own files stay as they are (CT-RULE-1); no new major.
+    - The event catalog test takes event/v2 events and catalogs one folder down; the embed takes that folder; an upgrade pair of a designer event (UpgradeEvent).
+    - README and the app/v4 forms note name the folder.
 
     ## Done when
 
-    - [x] designer/v5 holds every designer event on event/v2, each with a sample.
+    - [x] designer/v4/events-v2 holds every designer event on event/v2, each with a sample.
     - [x] The catalog test checks event/v2 catalogs and finds an event schema a catalog leaves out.
     - [x] UpgradeEvent has a designer event pair.
 
