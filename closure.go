@@ -31,7 +31,11 @@ func Closure(p string) (root string, schemas map[string]json.RawMessage, err err
 			return "", nil, err
 		}
 		schemas[at.address], schemas[f.id] = f.text, f.text
-		node, err := point(f.doc, at.pointer)
+		doc, err := f.doc()
+		if err != nil {
+			return "", nil, err
+		}
+		node, err := point(doc, at.pointer)
 		if err != nil {
 			return "", nil, fmt.Errorf("%s#%s: %w", f.path, at.pointer, err)
 		}
@@ -72,7 +76,11 @@ func address(p string) (f *indexedSchema, pointer, root string, err error) {
 	if err != nil {
 		return nil, "", "", fmt.Errorf("%s: %w", p, err)
 	}
-	node, err := point(f.doc, pointer)
+	doc, err := f.doc()
+	if err != nil {
+		return nil, "", "", err
+	}
+	node, err := point(doc, pointer)
 	if err != nil {
 		return nil, "", "", fmt.Errorf("%s: %w", p, err)
 	}
