@@ -1070,7 +1070,7 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, "mankit/v4/license-file.schema.json")
 }
 
-// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License): v5 only adds the tier pro and a license row's products, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, and a LicenseShow's counts take pro, 0 as v4 has no pro feature. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License, ConfigList): v5 only adds the tier pro, a license row's products and a config row's source, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, a LicenseShow's counts take pro, 0 as v4 has no pro feature, and a ConfigList row's source is file when the file sets it, else default, as v4 read no flag or variable. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
 func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	var head struct {
 		Kind string `json:"kind"`
@@ -1090,6 +1090,15 @@ func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	}
 	if data, ok := doc["data"].(map[string]any); ok && head.Kind == "LicenseShow" {
 		data["counts"].(map[string]any)["pro"] = 0
+	}
+	if data, ok := doc["data"].(map[string]any); ok && head.Kind == "ConfigList" {
+		for _, row := range data["rows"].([]any) {
+			r := row.(map[string]any)
+			r["source"] = "default"
+			if r["set"] == true {
+				r["source"] = "file"
+			}
+		}
 	}
 	return encodeChecked(doc, MankitSchema("v5", head.Kind))
 }
