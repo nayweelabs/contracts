@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/mankit/v5/log-record.schema.json",
   "title": "log record",
-  "description": "One record of an app's log, in OpenTelemetry's log data model, as mankit's logs writes it: one JSON object a line in a detached server's log file, and the data of each frame of GET /api/logs, the server's own log as Server-Sent Events for the page (the feature console, pro and enterprise). The stream sends the records of the log file and the files rotated from it, oldest first, with each record's place in the log as its id, <generation>:<offset>: the first 12 hex digits of the sha256 of its file's first line, which a rotation's rename keeps and a new file changes, and the byte offset just past the record in that file. Two places never collide, so a page that comes back with Last-Event-ID gets exactly the records after it though the log rotated since, and every record kept when that file is rotated away, then a replayed comment, then each new record as it is written. It sends only records, each with every secret taken out as server logs prints it (mankit redact), so a line that is no record, such as what a crash wrote, never reaches the page. No apiVersion: the shape is OpenTelemetry's, read by a collector as it is.",
+  "description": "One record of an app's log, in OpenTelemetry's log data model, as mankit's logs writes it: one JSON object a line in a detached server's log file, and the data of each frame of GET /api/logs, the server's own log as Server-Sent Events for the page (the feature console, pro and enterprise). The stream sends the records of the log file and the files rotated from it, oldest first, with each record's place in the log as its id, <generation>:<offset>: the first 12 hex digits of the sha256 of the first line of the file the record is in (the line itself, the file's first record), which a rotation's rename keeps and a new file changes, and the byte offset just past the record in that file. Two places never collide, so a page that comes back with Last-Event-ID gets exactly the records after it though the log rotated since, and every record kept when that file is rotated away, then a replayed comment, then each new record as it is written. It sends only records, each with every secret taken out as server logs prints it (mankit redact), so a line that is no record, such as what a crash wrote, never reaches the page. No apiVersion: the shape is OpenTelemetry's, read by a collector as it is.",
   "type": "object",
   "required": [
     "timestamp",
@@ -45,7 +45,7 @@
           "$ref": "../../event/v2/event.schema.json#/properties/actor"
         },
         "actorsource": {
-          "description": "Where actor was read: env, git or os, as event/v2's actorsource says.",
+          "description": "Where the process's actor name was read, the first that gave one: env (NW_ACTOR), git (git's user.name) or os (the system's user name). event/v2's actorsource also has header, the NW-Actor header of a request; a process has none, so a record does not use it.",
           "$ref": "../../event/v2/event.schema.json#/properties/actorsource"
         }
       },

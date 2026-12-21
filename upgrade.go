@@ -810,22 +810,121 @@ func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
 		}
 	}
 	doc["apiVersion"] = designerV5
-	doc["source"].(map[string]any)["contract"] = "v5"
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v4 %s has no source", kind)
+	}
+	source["contract"] = "v5"
 	if data, ok := doc["data"].(map[string]any); ok {
-		for _, path := range problemsInV5[kind] {
+		paths, err := problemListsIn(kind)
+		if err != nil {
+			return nil, err
+		}
+		for _, path := range paths {
 			weighAsWarning(data, path)
 		}
 	}
 	return encodeChecked(doc, DesignerSchema("v5", kind))
 }
 
-// problemsInV5 is, by kind, where in its data a designer/app/v5 answer keeps problems that carry a level (designer/v5 defs' problem and boardProblem).
-var problemsInV5 = map[string][][]string{
-	"Board":          {{"problems"}, {"contents", "board", "problems"}, {"contents", "focus", "problems"}},
-	"DesignContents": {{"board", "problems"}, {"focus", "problems"}},
-	"Config":         {{"problems"}},
-	"Focus":          {{"problems"}},
-	"IconList":       {{"refused"}},
+// problemListsIn is where in its data a designer/app/v5 answer of kind keeps lists of problems that carry a level (designer/v5 defs' problem and boardProblem), found by reading the kind's schema, so the schemas are the one place that says it. Each path names the keys from the answer's data to a list.
+func problemListsIn(kind string) ([][]string, error) {
+	idx, err := index()
+	if err != nil {
+		return nil, err
+	}
+	f, ok := idx.byPath[DesignerSchema("v5", kind)]
+	if !ok {
+		return nil, fmt.Errorf("no schema %s in contracts", DesignerSchema("v5", kind))
+	}
+	doc, err := f.doc()
+	if err != nil {
+		return nil, err
+	}
+	var found [][]string
+	if err := walkProblemLists(f, doc, nil, map[string]bool{}, &found); err != nil {
+		return nil, err
+	}
+	// The envelope's data holds the answer; the paths run from it.
+	var inData [][]string
+	for _, path := range found {
+		if path[0] == "data" {
+			inData = append(inData, path[1:])
+		}
+	}
+	return inData, nil
+}
+
+// refTarget is the file and JSON pointer a $ref in file f names.
+func refTarget(f *indexedSchema, ref string) (*indexedSchema, string, error) {
+	base, err := url.Parse(f.id)
+	if err != nil {
+		return nil, "", err
+	}
+	r, err := url.Parse(ref)
+	if err != nil {
+		return nil, "", err
+	}
+	u := base.ResolveReference(r)
+	pointer := u.Fragment
+	u.Fragment, u.RawFragment = "", ""
+	target, err := locate(u.String())
+	return target, pointer, err
+}
+
+// walkProblemLists follows node, a schema in file f, through $ref, allOf and properties, and adds to found the path of each array whose items are a v5 problem.
+func walkProblemLists(f *indexedSchema, node any, path []string, seen map[string]bool, found *[][]string) error {
+	n, ok := node.(map[string]any)
+	if !ok {
+		return nil
+	}
+	if ref, ok := n["$ref"].(string); ok {
+		target, pointer, err := refTarget(f, ref)
+		if err != nil {
+			return err
+		}
+		key := strings.Join(path, "/") + "|" + target.id + "#" + pointer
+		if !seen[key] {
+			seen[key] = true
+			doc, err := target.doc()
+			if err != nil {
+				return err
+			}
+			next, err := point(doc, pointer)
+			if err != nil {
+				return err
+			}
+			if err := walkProblemLists(target, next, path, seen, found); err != nil {
+				return err
+			}
+		}
+	}
+	if all, ok := n["allOf"].([]any); ok {
+		for _, part := range all {
+			if err := walkProblemLists(f, part, path, seen, found); err != nil {
+				return err
+			}
+		}
+	}
+	if props, ok := n["properties"].(map[string]any); ok {
+		for key, prop := range props {
+			if err := walkProblemLists(f, prop, append(append([]string{}, path...), key), seen, found); err != nil {
+				return err
+			}
+		}
+	}
+	if items, ok := n["items"].(map[string]any); ok {
+		if ref, ok := items["$ref"].(string); ok {
+			target, pointer, err := refTarget(f, ref)
+			if err != nil {
+				return err
+			}
+			if target.path == "designer/v5/defs.schema.json" && (pointer == "/$defs/problem" || pointer == "/$defs/boardProblem") {
+				*found = append(*found, path)
+			}
+		}
+	}
+	return nil
 }
 
 // weighAsWarning gives each problem in the list at path the level warning.

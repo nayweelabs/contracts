@@ -66,6 +66,7 @@
               "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/colors"
             },
             "icons": {
+              "description": "Every icon the board needs by name (iconName), by that name, with where its picture comes from: the icons the boxes draw, and the icons of the styles the design declares that no box wears, so the look picker shows them. The page fetches each once from GET …/designs/{design}/icons/{name} and keeps it by its sum; absent when no box draws an icon by name and no style or kind the page lists has one.",
               "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/icons"
             },
             "groupMembers": {

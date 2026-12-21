@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"sort"
 	"strings"
 	"testing"
 
@@ -245,6 +246,29 @@ func TestReasonOfAndTakenFileAreTheOneMapping(t *testing.T) {
 	for file, taken := range map[string]bool{"block/a.yml": true, "/home/me/a.yml": false, "C:/a.yml": false, "../a.yml": false, "~/a.yml": false} {
 		if contracts.TakenFile(file) != taken {
 			t.Errorf("TakenFile(%q) = %v", file, !taken)
+		}
+	}
+}
+
+// TestProblemListsInV5 holds that the schemas say where a designer/app/v5 answer keeps problems with a level.
+func TestProblemListsInV5(t *testing.T) {
+	want := map[string][][]string{
+		"Board":          {{"problems"}, {"contents", "board", "problems"}, {"contents", "focus", "problems"}},
+		"DesignContents": {{"board", "problems"}, {"focus", "problems"}},
+		"Config":         {{"problems"}},
+		"Focus":          {{"problems"}},
+		"IconList":       {{"refused"}},
+		"Block":          nil,
+	}
+	for kind, paths := range want {
+		got, err := contracts.ProblemListsIn(kind)
+		if err != nil {
+			t.Fatalf("%s: %v", kind, err)
+		}
+		sort.Slice(got, func(i, j int) bool { return strings.Join(got[i], "/") < strings.Join(got[j], "/") })
+		sort.Slice(paths, func(i, j int) bool { return strings.Join(paths[i], "/") < strings.Join(paths[j], "/") })
+		if !reflect.DeepEqual(got, paths) {
+			t.Errorf("%s: problems are kept at %v, want %v", kind, got, paths)
 		}
 	}
 }
