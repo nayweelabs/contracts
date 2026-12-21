@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v5/board.schema.json",
   "title": "board",
-  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v5 (designer/app/v5), each problem also says its level and, when it is about one resource, its target (designer/v5/defs.schema.json).",
+  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v5 (designer/app/v5), its data as designer/v4's, but each problem also says its level and, when it is about one resource, its target (designer/v5/defs.schema.json).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -10,7 +10,7 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers with mankit's own answers on mankit/v5.",
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
           "const": "naywee/designer/app/v5"
         },
         "kind": {
@@ -31,246 +31,75 @@
           }
         },
         "data": {
-          "description": "The design's contents and what the board takes from them.",
+          "description": "designer/v4's board data (designer/v4/board.schema.json), each field referred to there, but its problems are designer/v5's, each with its level.",
           "type": "object",
           "properties": {
             "contents": {
-              "description": "The design as read, the same data describe design answers, so the board answer holds the documents once.",
+              "description": "designer/v5's design contents data, the design as read, so the board answer holds the documents once and its problems are v5's.",
               "$ref": "design-contents.schema.json#/allOf/1/properties/data"
             },
             "resolved": {
-              "description": "design.yml's spec.board resolved, every default filled (defs boardResolved).",
-              "$ref": "../v4/defs.schema.json#/$defs/boardResolved"
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/resolved"
             },
             "components": {
-              "description": "Every component of the design as read, by id (defs component); when two files claim one id, config readings.components says which wins, and the other is a refused file.",
-              "type": "object",
-              "propertyNames": {
-                "description": "A component's id.",
-                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-              },
-              "additionalProperties": {
-                "$ref": "../v4/defs.schema.json#/$defs/component"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/components"
             },
             "groups": {
-              "description": "Every Group of the design as read, by id (defs group), so the page and the layout engine read no Group document.",
-              "type": "object",
-              "additionalProperties": {
-                "$ref": "../v4/defs.schema.json#/$defs/group"
-              },
-              "propertyNames": {
-                "description": "A group's id.",
-                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/groups"
             },
             "layoutSha256": {
-              "description": "The sha256 of layout.yml's bytes on disk, in lower-case hex, or of no bytes when the design has no layout.yml, the sum --replaces takes, so a layout write names the file it changes and one changed since is refused. Absent only when layout.yml is in contents.broken, version 1 or unreadable, and then no layout write is allowed.",
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/layoutSha256"
             },
             "defaultViews": {
-              "description": "The views the board draws when design.yml says nothing about views, as defs defaultViews describes; always given, so a reader never keeps its own list.",
-              "$ref": "../v4/defs.schema.json#/$defs/defaultViews"
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/defaultViews"
             },
             "openView": {
-              "description": "The view the board opens on, and the one a layout request naming no view is filed under: the first view design.yml declares; when design.yml says nothing about views, the first of defaultViews; empty when it declares an empty views list, a design with no views. Always given, so a reader with no view chosen, or one whose choice the design no longer declares, opens this one and decides no default of its own.",
-              "type": "string"
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/openView"
             },
             "layoutPages": {
-              "description": "Each view the board draws, by name, with the page of layout.yml its positions are read from now, so a reader looks a view up and keeps no rule of its own: the view's own page; for the view the board opens on, the file's default page when the file holds no page of that name, since a write files that page under the view. When design.yml says nothing about views, the views are defaultViews; when it declares an empty views list, there is one entry, under the empty name: the file's first page, else default. Always given.",
-              "type": "object",
-              "additionalProperties": {
-                "description": "The page of layout.yml, a key under its views, as written in the file.",
-                "type": "string",
-                "minLength": 1
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/layoutPages"
             },
             "styles": {
-              "description": "How every block, group and line is drawn, per view the board draws, by the view's name and then the thing's id, worked out by e-designer from the styles, colours and rules of every layer and each thing's own ui-design.styles, so the page draws it and decides nothing.",
-              "type": "object",
-              "additionalProperties": {
-                "description": "One view's things, by id.",
-                "type": "object",
-                "additionalProperties": {
-                  "$ref": "../v4/defs.schema.json#/$defs/elementStyle"
-                },
-                "propertyNames": {
-                  "description": "A block's, group's or Link's id.",
-                  "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-                }
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/styles"
             },
             "colors": {
-              "description": "Every colour name the styles may use, with what it draws as on a light and a dark canvas, after both layers, so the page needs no table of its own.",
-              "type": "object",
-              "propertyNames": {
-                "$ref": "../v4/defs.schema.json#/$defs/colorName"
-              },
-              "additionalProperties": {
-                "$ref": "../v4/defs.schema.json#/$defs/colorPair"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/colors"
             },
             "icons": {
-              "description": "Every icon the board draws by name (iconName), by that name, with where its picture comes from, so the page fetches each once from GET …/designs/{design}/icons/{name} and keeps it by its sum; absent when no box draws an icon by name and no kind the page lists has one.",
-              "type": "object",
-              "propertyNames": {
-                "$ref": "../v4/defs.schema.json#/$defs/iconName"
-              },
-              "additionalProperties": {
-                "$ref": "../v4/defs.schema.json#/$defs/iconSource"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/icons"
             },
             "groupMembers": {
-              "description": "Which blocks each group holds, at any depth, per view and per flow walked ('' for none), by the view's name, the flow's id and the group's id, worked out by e-designer, so the page counts nothing.",
-              "type": "object",
-              "additionalProperties": {
-                "description": "One view's groups, per flow walked.",
-                "type": "object",
-                "additionalProperties": {
-                  "description": "Each group with its blocks, in the order the board draws them.",
-                  "type": "object",
-                  "additionalProperties": {
-                    "description": "The ids of the blocks inside, at any depth.",
-                    "type": "array",
-                    "uniqueItems": true,
-                    "items": {
-                      "description": "A block's id.",
-                      "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-                    }
-                  },
-                  "propertyNames": {
-                    "description": "A group's id.",
-                    "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-                  }
-                },
-                "propertyNames": {
-                  "description": "A walked flow's id, or '' for no flow walked.",
-                  "anyOf": [
-                    {
-                      "description": "No flow walked.",
-                      "const": ""
-                    },
-                    {
-                      "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-                    }
-                  ]
-                }
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/groupMembers"
             },
             "flows": {
-              "description": "The flows the board takes, in id order; a flow it refuses is in refused instead.",
-              "type": "array",
-              "items": {
-                "$ref": "../v4/defs.schema.json#/$defs/flow"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/flows"
             },
             "blockRoles": {
-              "description": "What each id the flows name does across every flow the board takes, worked out by e-designer from the flows and never declared, so the board draws roles and coverage counts them from one rule. The keys are the ids the flows name, which may name no block; an id no flow names is left out.",
-              "type": "object",
-              "propertyNames": {
-                "description": "An id a flow names.",
-                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-              },
-              "additionalProperties": {
-                "description": "One id's part.",
-                "type": "object",
-                "properties": {
-                  "visitedBy": {
-                    "$ref": "../v4/defs.schema.json#/$defs/visitedBy"
-                  },
-                  "touchedBy": {
-                    "$ref": "../v4/defs.schema.json#/$defs/touchedBy"
-                  }
-                },
-                "required": [
-                  "visitedBy",
-                  "touchedBy"
-                ],
-                "additionalProperties": false
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/blockRoles"
             },
             "journeys": {
-              "description": "Where each id first comes in each flow, so a view can be laid along the request.",
-              "type": "object",
-              "propertyNames": {
-                "description": "A flow's id.",
-                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-              },
-              "additionalProperties": {
-                "description": "One flow's journey, by the ids it names.",
-                "type": "object",
-                "propertyNames": {
-                  "description": "An id the flow names.",
-                  "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-                },
-                "additionalProperties": {
-                  "description": "Where the id first comes: the place of the first step standing on it, from 0; an id a step only sends to comes half a step after the step whose emitted object first lands on it, the first leg of the send. A step with no at places nothing.",
-                  "type": "number",
-                  "minimum": 0
-                }
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/journeys"
             },
             "legs": {
-              "description": "Each flow's legs, worked out by e-designer from the flows and the design's links and never declared, so the board draws a whole flow over its links without deciding which link a step rides. The keys are the ids of the flows the board takes; a flow with fewer than two steps has an empty list.",
-              "type": "object",
-              "propertyNames": {
-                "description": "A flow's id.",
-                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-              },
-              "additionalProperties": {
-                "description": "One flow's legs, in step order: one for each step whose step before it and itself both stand on a block (at); a step either of the two leaves without at has no leg.",
-                "type": "array",
-                "items": {
-                  "$ref": "../v4/defs.schema.json#/$defs/leg"
-                }
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/legs"
             },
             "requests": {
-              "description": "The saved requests the board takes, in id order; a request it refuses is in refused instead.",
-              "type": "array",
-              "items": {
-                "$ref": "../v4/defs.schema.json#/$defs/request"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/requests"
             },
             "suites": {
-              "description": "The suites the board takes, in id order; a suite it refuses is in refused instead.",
-              "type": "array",
-              "items": {
-                "$ref": "../v4/defs.schema.json#/$defs/suite"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/suites"
             },
             "bindings": {
-              "description": "Which flow each request enters, by request id, one entry per request in requests, so a reader shows a request no flow or several flows cover.",
-              "type": "object",
-              "additionalProperties": {
-                "$ref": "../v4/defs.schema.json#/$defs/binding"
-              },
-              "propertyNames": {
-                "description": "A request's id.",
-                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/bindings"
             },
             "findings": {
-              "description": "What is attached to each block and shown on it, by block id, as the rules' onBlock decides in Go; a block with nothing shown is left out.",
-              "type": "object",
-              "additionalProperties": {
-                "$ref": "../v4/defs.schema.json#/$defs/blockFindings"
-              },
-              "propertyNames": {
-                "description": "A block's id.",
-                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/findings"
             },
             "refused": {
-              "description": "Every file e-designer read but the board does not take, and why: a flow, request or suite it refuses. Files that could not be read at all, and a version 1 layout.yml, are in contents.broken, so no file is said twice (G-CODE-6).",
-              "type": "array",
-              "items": {
-                "$ref": "../v4/defs.schema.json#/$defs/refusal"
-              }
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/refused"
             },
             "problems": {
-              "description": "Every entry the board does not draw as written, and why: an old line word, a size left on a Group file, a style the design does not declare, a part of a flow, request or suite it cannot read. Each says where by its at and what by its code.",
+              "description": "designer/v4 board's problems, as its description says, each a designer/v5 boardProblem with its level and target.",
               "type": "array",
               "items": {
                 "$ref": "defs.schema.json#/$defs/boardProblem"

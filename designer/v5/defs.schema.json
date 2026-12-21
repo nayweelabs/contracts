@@ -18,7 +18,7 @@
   "additionalProperties": false,
   "$defs": {
     "level": {
-      "description": "How much a problem weighs, decided by e-designer for each problem by its kind, so a reader sorts, counts and filters problems without deciding it (G-STACK-7). error: the thing is not taken or not drawn at all until it is fixed; warning: it is taken or drawn, but without the part the problem names; notice: nothing is wrong, the user may want to know it, such as a newer version to update to. Absent only in an answer UpgradeDesignerV5 made from designer/app/v4, which never said it; nw-designer gives it on every problem from designer/app/v5 on.",
+      "description": "How much a problem weighs, decided by e-designer for each problem by its kind, so a reader sorts, counts and filters problems without deciding it (G-STACK-7). error: the thing is not taken or not drawn at all until it is fixed; warning: it is taken or drawn, but without the part the problem names; notice: nothing is wrong, the user may want to know it, such as a newer version to update to. UpgradeDesignerV5 gives every designer/app/v4 problem warning: v4 never weighed a problem, and none of them stopped its answer.",
       "enum": [
         "error",
         "warning",
@@ -45,7 +45,8 @@
       },
       "required": [
         "at",
-        "says"
+        "says",
+        "level"
       ],
       "additionalProperties": false
     },
@@ -73,63 +74,26 @@
       "required": [
         "code",
         "at",
-        "says"
+        "says",
+        "level"
       ],
       "additionalProperties": false
     },
     "focus": {
-      "description": "What the design is focused on now, the blocks and groups marked with a star. As designer/v4 defs' focus, but each problem is designer/v5's, with its level and target.",
+      "description": "designer/v4 defs' focus, each field as it says, but each problem is designer/v5's, with its level and target.",
       "type": "object",
       "properties": {
         "items": {
-          "description": "The focused items, in order.",
-          "type": "array",
-          "items": {
-            "description": "One focused block or group.",
-            "type": "object",
-            "properties": {
-              "order": {
-                "description": "Its place in the focus, counted from 1, as the board numbers the stars.",
-                "type": "integer",
-                "minimum": 1
-              },
-              "id": {
-                "description": "Its id, so a reader marks the right box.",
-                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-              },
-              "name": {
-                "description": "Its name, so a reader lists the focus without the documents.",
-                "$ref": "../v4/defs.schema.json#/$defs/resourceName"
-              },
-              "kind": {
-                "description": "Its kind, Block or Group, so a reader draws it as one; its id alone names it (ADR-ID-1).",
-                "type": "string"
-              },
-              "title": {
-                "description": "Its title, else its name, so a reader can list the focus without the documents.",
-                "type": "string"
-              }
-            },
-            "required": [
-              "order",
-              "id",
-              "name",
-              "kind",
-              "title"
-            ],
-            "additionalProperties": false
-          }
+          "$ref": "../v4/defs.schema.json#/$defs/focus/properties/items"
         },
         "note": {
-          "description": "Why the design is focused so, in the user's words; absent when nothing is said.",
-          "type": "string"
+          "$ref": "../v4/defs.schema.json#/$defs/focus/properties/note"
         },
         "since": {
-          "description": "Since when, as the user wrote it; absent when nothing is said.",
-          "type": "string"
+          "$ref": "../v4/defs.schema.json#/$defs/focus/properties/since"
         },
         "problems": {
-          "description": "Every focus entry that names nothing the design holds, so a reader shows the stale entry instead of dropping it.",
+          "description": "designer/v4 defs' focus problems, as their description says, each a designer/v5 problem with its level and target.",
           "type": "array",
           "items": {
             "$ref": "#/$defs/problem"
