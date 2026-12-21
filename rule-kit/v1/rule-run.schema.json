@@ -186,7 +186,7 @@
           ],
           "properties": {
             "code": {
-              "description": "What went wrong, as a word a program decides by (G-STACK-15), such as exit_status for a program that ended with a status other than 0, not_found for a program that is not there, or dash_value for a value from the event that starts with '-', refused as rule-kit/v1 rule's template says. An open word field: a new word is added here (CT-RULE-1).",
+              "description": "What went wrong, as a word a program decides by (G-STACK-15), such as exit_status for a program that ended with a status other than 0, not_found for a program that is not there, dash_value for a value from the event that starts with '-', refused as rule-kit/v1 rule's template says, or no_value for a placeholder with nothing to write, as the template says too. An open word field: a new word is added here (CT-RULE-1).",
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]*$"
             }

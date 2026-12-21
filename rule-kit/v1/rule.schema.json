@@ -110,7 +110,7 @@
   "additionalProperties": false,
   "$defs": {
     "template": {
-      "description": "A text that may hold placeholders, each filled in with a value of the event when the action runs: {id}, {type}, {source} and {subject} of the event, and {data.<path>} for a value in its data, such as {data.number}. A value fills its place inside this one text, so it never becomes another argument or shell text. A value from the event that starts with '-' is refused when it runs, as mankit's runner refuses it (mankit/v4 user-command), so an event never hands a program a flag: the action fails with error code dash_value. {{ writes one { and }} writes one }, so a text such as a jq filter can hold braces. Any other brace is refused, so a mistyped placeholder is caught when the rule is read.",
+      "description": "A text that may hold placeholders, each filled in with a value of the event when the action runs: {id}, {type}, {source} and {subject} of the event, and {data.<path>} for a value in its data, such as {data.number}. A value fills its place inside this one text, so it never becomes another argument or shell text. A value from the event that starts with '-' is refused when it runs, as mankit's runner refuses it (mankit/v4 user-command), so an event never hands a program a flag: the action fails with error code dash_value. A text value is written as it is, a number, true or false as its JSON text (7, true); a value that is missing, null, an object or an array has nothing to write, so the action fails with error code no_value and the run log says so. {{ writes one { and }} writes one }, so a text such as a jq filter can hold braces. Any other brace is refused, so a mistyped placeholder is caught when the rule is read.",
       "type": "string",
       "pattern": "^([^{}]|\\{\\{|\\}\\}|\\{(id|type|source|subject|data(\\.[A-Za-z_][A-Za-z0-9_-]*)+)\\})*$"
     },
@@ -165,7 +165,7 @@
               "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
             },
             "data": {
-              "description": "The data of the event sent; left out is an empty object. Its shape is the event type's own schema, so it is open here; a text in it may hold placeholders, as in a template.",
+              "description": "The data of the event sent; left out is an empty object. Its shape is the event type's own schema, so it is open here; a text in it may hold placeholders, filled in as in a template, and stays a text even when it is one whole placeholder. The schema cannot check those texts here, so rule check, and rule-kit when it reads the rule, refuse one that breaks the template's form.",
               "type": "object"
             }
           },
