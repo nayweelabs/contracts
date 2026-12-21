@@ -10,12 +10,10 @@
     {
       "properties": {
         "source": {
-          "$ref": "../v4/defs.schema.json#/$defs/eventSource",
-          "description": "Where the event comes from: the project e-designer serves."
+          "$ref": "../v4/designer.stream.gapped.schema.json#/allOf/1/properties/source"
         },
         "type": {
-          "description": "Always designer.stream.gapped (ADR-E2).",
-          "const": "designer.stream.gapped"
+          "$ref": "../v4/designer.stream.gapped.schema.json#/allOf/1/properties/type"
         }
       }
     }
