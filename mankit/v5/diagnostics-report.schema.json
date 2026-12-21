@@ -341,7 +341,7 @@
                 ]
               },
               "redacted": {
-                "description": "True when the value was left out: the setting is secret, or its key holds token, key, secret, password, passwd, pass, auth, credential or license. A secret setting's default is \"\" (nothing), and its value is never written as the string [redacted]: redacted true is the one sign, as for a variable.",
+                "description": "True when the value was left out: the setting is secret, or its key holds token, key, secret, password, passwd, pass, auth, credential or license.",
                 "type": "boolean"
               }
             },

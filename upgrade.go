@@ -848,7 +848,7 @@ func problemListsIn(kind string) ([][]string, error) {
 	// The envelope's data holds the answer; the paths run from it.
 	var inData [][]string
 	for _, path := range found {
-		if path[0] == "data" {
+		if len(path) > 0 && path[0] == "data" {
 			inData = append(inData, path[1:])
 		}
 	}
@@ -872,7 +872,7 @@ func refTarget(f *indexedSchema, ref string) (*indexedSchema, string, error) {
 	return target, pointer, err
 }
 
-// walkProblemLists follows node, a schema in file f, through $ref, allOf and properties, and adds to found the path of each array whose items are a v5 problem.
+// walkProblemLists adds to found the path of each array whose items are a v5 problem, following node, a schema in file f, through these shapes only: $ref, allOf, properties, and items with a $ref. A list in any other shape, such as under oneOf, is not found; TestProblemListsInV5 fails when a kind refers to a problem and the walk finds none.
 func walkProblemLists(f *indexedSchema, node any, path []string, seen map[string]bool, found *[][]string) error {
 	n, ok := node.(map[string]any)
 	if !ok {

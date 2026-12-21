@@ -272,3 +272,37 @@ func TestProblemListsInV5(t *testing.T) {
 		}
 	}
 }
+
+// TestEveryV5KindWithProblemsIsFound holds that the walk misses no kind whose schema refers to a problem, so a list in a shape it does not follow fails here.
+func TestEveryV5KindWithProblemsIsFound(t *testing.T) {
+	files, err := filepath.Glob("designer/v5/*.schema.json")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("no designer/v5 schemas: %v", err)
+	}
+	for _, f := range files {
+		name := filepath.Base(f)
+		if name == "defs.schema.json" {
+			continue
+		}
+		raw, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := string(raw)
+		refers := strings.Contains(text, "defs.schema.json#/$defs/problem\"") || strings.Contains(text, "defs.schema.json#/$defs/boardProblem\"") || strings.Contains(text, "defs.schema.json#/$defs/focus\"")
+		var kind string
+		for _, word := range strings.Split(strings.TrimSuffix(name, ".schema.json"), "-") {
+			kind += strings.ToUpper(word[:1]) + word[1:]
+		}
+		got, err := contracts.ProblemListsIn(kind)
+		if err != nil {
+			t.Fatalf("%s: %v", kind, err)
+		}
+		if refers && len(got) == 0 {
+			t.Errorf("%s refers to a problem but no list of problems is found in it", kind)
+		}
+		if !refers && len(got) > 0 {
+			t.Errorf("%s has problem lists %v but does not refer to a problem", kind, got)
+		}
+	}
+}
