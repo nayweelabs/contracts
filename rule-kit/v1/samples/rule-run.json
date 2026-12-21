@@ -1,0 +1,53 @@
+{
+  "apiVersion": "naywee/rule-kit/log/v1",
+  "kind": "RuleRun",
+  "metadata": {
+    "rule": "card-done-on-merge",
+    "event": "0001"
+  },
+  "spec": {
+    "type": "control-room.pull.merged",
+    "source": "/designer/shop",
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+    "startedAt": "2026-11-11T12:00:00Z",
+    "endedAt": "2026-11-11T12:00:01Z",
+    "actions": [
+      {
+        "run": {
+          "program": "nw-kanban",
+          "args": [
+            "card",
+            "move",
+            "card-17",
+            "done",
+            "--yes"
+          ],
+          "env": [
+            "SHOP_EVENT_ID"
+          ]
+        },
+        "result": "failed",
+        "error": {
+          "code": "exit_status"
+        }
+      },
+      {
+        "event": {
+          "type": "designer.card.closed",
+          "data": {
+            "card": "card-17",
+            "from": "/designer/shop"
+          }
+        },
+        "result": "skipped"
+      },
+      {
+        "notify": {
+          "to": "owner",
+          "text": "Change 7 merged, card card-17 is done"
+        },
+        "result": "skipped"
+      }
+    ]
+  }
+}

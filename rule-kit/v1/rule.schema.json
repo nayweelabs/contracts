@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/rule.schema.json",
+  "title": "rule",
+  "description": "One rule a person writes for rule-kit, the Rule engine every product carries: given what it is about and when an event says so, then run these actions in order, stopping at the first that fails. Rules that run anything are this machine's own, read from the product's config folder, never from a repository, as a rule in a repository would run its author's commands on anyone who clones it. A value from the event is always data inside one argument, an environment value or a text, never shell text.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/rule-kit/rule/v1, the form of a rule file (apiversion/v2/forms.yaml), so a reader knows which schema it meets.",
+      "const": "naywee/rule-kit/rule/v1"
+    },
+    "kind": {
+      "description": "Always Rule, the kind of this file.",
+      "const": "Rule"
+    },
+    "metadata": {
+      "description": "What names the rule.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "The rule's id, unique among the machine's rules and never changed once written, as the run log and every event an action sends name the rule by it; that is how a rule is kept from firing again from its own event chain.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "What the rule watches for and what it does.",
+      "type": "object",
+      "required": [
+        "description",
+        "given",
+        "when",
+        "then"
+      ],
+      "properties": {
+        "description": {
+          "description": "What the rule is for, in plain words, so a person reading rule list knows why it exists.",
+          "type": "string",
+          "minLength": 1
+        },
+        "given": {
+          "description": "What the rule is about: which events it looks at at all, before when is asked.",
+          "type": "object",
+          "required": [
+            "source"
+          ],
+          "properties": {
+            "source": {
+              "description": "The event's source it takes, as event/v1's /<product-id>/<thing>, where * stands for any run of characters inside one part: /designer/* takes every thing of designer, /*/* every source.",
+              "type": "string",
+              "pattern": "^/([a-z][a-z0-9-]*|\\*)/[A-Za-z0-9._*-]+$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "when": {
+          "description": "Which of those events fire the rule: its type, and what its data must say.",
+          "type": "object",
+          "required": [
+            "event"
+          ],
+          "properties": {
+            "event": {
+              "description": "The CloudEvents type the event must have, in event/v1's form, matched whole.",
+              "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
+            },
+            "data": {
+              "description": "Values the event's data must equal, each under its field; left out, any data fires the rule. A field inside another is named by its path with dots, such as pull.base, so a rule names one value without repeating the shape around it.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A field of the event's data, or a path to one with dots.",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*)*$"
+              },
+              "additionalProperties": {
+                "description": "The value the field must equal, compared as JSON: a text, a number, true, false or null.",
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "then": {
+          "description": "The actions, run in the order written; at the first that fails the rest are skipped, and the run log says so.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "template": {
+      "description": "A text that may hold placeholders, each filled in with a value of the event when the action runs: {id}, {type} and {source} of the event, and {data.<path>} for a value in its data, such as {data.number}. A value fills its place inside this one text, so it never becomes another argument or shell text. Any other brace is refused, so a mistyped placeholder is caught when the rule is read.",
+      "type": "string",
+      "pattern": "^([^{}]|\\{(id|type|source|data(\\.[A-Za-z_][A-Za-z0-9_-]*)+)\\})*$"
+    },
+    "action": {
+      "description": "One action of then: exactly one of run, event and notify, each handed to its own port.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "run": {
+          "description": "Run a program through mankit's one command runner, with no shell. A write it makes still asks y/N as the program always does: a rule says yes only by writing --yes among args, and the run log shows it there.",
+          "type": "object",
+          "required": [
+            "program"
+          ],
+          "properties": {
+            "program": {
+              "description": "The program started, by name on PATH or by path. It holds no placeholder, so an event never chooses what runs.",
+              "type": "string",
+              "pattern": "^[^{}\\s]+$"
+            },
+            "args": {
+              "description": "Its arguments, in order, each passed as one argument whatever its value holds; left out is none.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/template"
+              }
+            },
+            "env": {
+              "description": "Environment values added for the program, each under its name; left out is none. A value the program needs as data, not as an argument, goes here.",
+              "type": "object",
+              "propertyNames": {
+                "description": "An environment variable's name.",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/template"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "event": {
+          "description": "Send a CloudEvent from the product that carries rule-kit. It carries the rule's id and the trace of the event that fired the rule, so no rule fires again from its own chain.",
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "description": "The type of the event sent, in event/v1's form.",
+              "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
+            },
+            "data": {
+              "description": "The data of the event sent; left out is an empty object. Its shape is the event type's own schema, so it is open here; a text in it may hold placeholders, as in a template.",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        },
+        "notify": {
+          "description": "Tell a person something, through the notify port the product gives.",
+          "type": "object",
+          "required": [
+            "to",
+            "text"
+          ],
+          "properties": {
+            "to": {
+              "description": "Who is told, as the notify port names them, such as owner.",
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "description": "What they are told.",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/template"
+                }
+              ],
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
