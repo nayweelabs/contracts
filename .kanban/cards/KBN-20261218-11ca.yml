@@ -23,7 +23,7 @@ spec:
     ## What
     - designer/v5: every answer of designer/v4 with the same data, each schema referring to designer/v4's; mankit's answers on mankit/v5. Samples for each.
     - `UpgradeDesignerV5`, the step from v4, with pairs; forms row and README.
-    - The live events stay in designer/v4/events-v2 (Designer reads them there), and the design files and config.yaml stay designer/v4's.
+    - The live events moved to designer/v5 (card b5b6), and the design files and config.yaml stay designer/v4's.
 
     ## Done when
     - The schemas, samples, step and pairs pass CI, and Designer answers v5.

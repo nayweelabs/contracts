@@ -22,9 +22,9 @@ import (
 	"golang.org/x/text/message"
 )
 
-// FS is every schema (<dir>/<version>/<name>.schema.json), sample (<dir>/<version>/samples/<name>.json) and table (<dir>/<version>/<name>.yaml), and the same one folder down, such as a version's events on a newer envelope (designer/v4/events-v2/).
+// FS is every schema (<dir>/<version>/<name>.schema.json), sample (<dir>/<version>/samples/<name>.json) and table (<dir>/<version>/<name>.yaml).
 //
-//go:embed */v*/*.schema.json */v*/samples/*.json */v*/*.yaml */v*/*/*.schema.json */v*/*/samples/*.json */v*/*/*.yaml
+//go:embed */v*/*.schema.json */v*/samples/*.json */v*/*.yaml
 var FS embed.FS
 
 const schemaSuffix = ".schema.json"
