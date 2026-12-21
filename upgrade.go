@@ -783,7 +783,8 @@ var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4
 
 const designerV5 = "naywee/designer/app/v5"
 
-// UpgradeDesignerV5 is the step from designer/app/v4 to v5: both are on envelope/v3 and v5 changes no answer of designer's own, so each keeps its data and takes v5's form and contract;
+// UpgradeDesignerV5 is the step from designer/app/v4 to v5: both are on envelope/v3, so each answer keeps its data and takes v5's form and contract;
+// v5's problems may say a level and a target, which a v4 problem never did, and the step adds neither: a problem's level is e-designer's to decide, not this step's.
 // mankit's own answers move to mankit/v5, a FeatureList, LicenseShow, LicenseList, License or ConfigList by UpgradeMankitV5's step, the rest as mankit/v4 gives them (v5 has none of its own).
 // v5 came so Designer could list a pro feature, such as the page's console (owner, 18 Dec 2026): a pro tier is mankit/v5's alone.
 func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
