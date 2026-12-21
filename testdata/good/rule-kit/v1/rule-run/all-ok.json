@@ -30,6 +30,8 @@
       },
       {
         "event": {
+          "id": "0002",
+          "source": "/designer/shop",
           "type": "designer.card.closed",
           "data": {
             "card": "card-17",

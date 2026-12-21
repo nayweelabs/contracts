@@ -137,6 +137,14 @@
             "data"
           ],
           "properties": {
+            "id": {
+              "description": "Its id, event/v1's id, so a person follows the chain to the run that event caused; left out when it was never sent (failed, skipped or dry).",
+              "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/id"
+            },
+            "source": {
+              "description": "Its source, event/v1's source, as an event's id is unique only within its source; left out when id is.",
+              "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/source"
+            },
             "type": {
               "description": "Its type, event/v1's type.",
               "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
@@ -145,6 +153,14 @@
               "description": "Its data with every value filled in; its shape is the event type's own schema, so it is open here.",
               "type": "object"
             }
+          },
+          "dependentRequired": {
+            "id": [
+              "source"
+            ],
+            "source": [
+              "id"
+            ]
           },
           "additionalProperties": false
         },
