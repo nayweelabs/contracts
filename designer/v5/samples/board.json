@@ -1151,7 +1151,15 @@
       {
         "at": "definitions.yml: spec.rules.later-is-planned",
         "code": "matches_nothing",
-        "says": "later-is-planned is about blocks of release beta, and no block of this design is in it"
+        "says": "later-is-planned is about blocks of release beta, and no block of this design is in it",
+        "level": "warning"
+      },
+      {
+        "code": "undeclared_style",
+        "at": "block/f66a32b5234c46eb408ce45e62ab6d43.yml: spec.ui-design.styles",
+        "says": "ui-design.styles: glass is not a style this design declares",
+        "level": "warning",
+        "target": "f66a32b5234c46eb408ce45e62ab6d43"
       }
     ],
     "refused": [],

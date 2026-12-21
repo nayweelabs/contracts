@@ -424,7 +424,13 @@
       "Contradiction": "built-in",
       "Design": "built-in"
     },
-    "problems": [],
+    "problems": [
+      {
+        "at": "definitions.yml: spec.kinds.Block.properties.owner",
+        "says": "type person is not a property type the board knows, so owner is shown as text",
+        "level": "warning"
+      }
+    ],
     "purposes": {
       "default": "reference",
       "entries": [
