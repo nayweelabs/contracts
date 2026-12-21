@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/defs.schema.json",
+  "title": "shared shapes",
+  "description": "The shapes designer's answers share from designer/app/v5 on, written once and referenced with $ref; a shape not here is designer/v4 defs' (CT-RULE-1). The document itself takes one of each, so its sample shows them.",
+  "type": "object",
+  "properties": {
+    "problem": {
+      "$ref": "#/$defs/problem"
+    },
+    "boardProblem": {
+      "$ref": "#/$defs/boardProblem"
+    },
+    "focus": {
+      "$ref": "#/$defs/focus"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "level": {
+      "description": "How much a problem weighs, decided by e-designer for each problem by its kind, so a reader sorts, counts and filters problems without deciding it (G-STACK-7). error: the thing is not taken or not drawn at all until it is fixed; warning: it is taken or drawn, but without the part the problem names; notice: nothing is wrong, the user may want to know it, such as a newer version to update to. UpgradeDesignerV5 gives every designer/app/v4 problem warning: v4 never weighed a problem, and none of them stopped its answer.",
+      "enum": [
+        "error",
+        "warning",
+        "notice"
+      ]
+    },
+    "problem": {
+      "description": "designer/v4 defs' problem, each field as it says, with its level and, when it is about one resource, its target.",
+      "type": "object",
+      "properties": {
+        "at": {
+          "$ref": "../v4/defs.schema.json#/$defs/problem/properties/at"
+        },
+        "says": {
+          "$ref": "../v4/defs.schema.json#/$defs/problem/properties/says"
+        },
+        "level": {
+          "$ref": "#/$defs/level"
+        },
+        "target": {
+          "description": "The one resource the problem is about, by its id, so a reader jumps to it; absent when the problem is about no single resource, such as a rule, a style or the design's own settings.",
+          "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+        }
+      },
+      "required": [
+        "at",
+        "says",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "boardProblem": {
+      "description": "designer/v4 defs' boardProblem, each field as it says, with its level and, when it is about one resource, its target.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/code"
+        },
+        "at": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/at"
+        },
+        "says": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/says"
+        },
+        "level": {
+          "$ref": "#/$defs/level"
+        },
+        "target": {
+          "description": "The one resource the problem is about, by its id, so a reader jumps to it; absent when the problem is about no single resource, such as a rule, a style or the design's own settings.",
+          "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+        }
+      },
+      "required": [
+        "code",
+        "at",
+        "says",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "focus": {
+      "description": "designer/v4 defs' focus, each field as it says, but each problem is designer/v5's, with its level and target.",
+      "type": "object",
+      "properties": {
+        "items": {
+          "$ref": "../v4/defs.schema.json#/$defs/focus/properties/items"
+        },
+        "note": {
+          "$ref": "../v4/defs.schema.json#/$defs/focus/properties/note"
+        },
+        "since": {
+          "$ref": "../v4/defs.schema.json#/$defs/focus/properties/since"
+        },
+        "problems": {
+          "description": "designer/v4 defs' focus problems, as their description says, each a designer/v5 problem with its level and target.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/problem"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "problems"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

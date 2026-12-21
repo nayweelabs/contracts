@@ -1,0 +1,7 @@
+{
+  "boardProblem": {
+    "code": "matches_nothing",
+    "at": "definitions.yml: spec.rules.later-is-planned",
+    "says": "the rule draws nothing"
+  }
+}

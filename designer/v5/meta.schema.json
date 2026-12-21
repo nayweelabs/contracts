@@ -10,7 +10,7 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers with mankit's own answers on mankit/v5.",
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
           "const": "naywee/designer/app/v5"
         },
         "kind": {
@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v4's meta answer: v5 changes no answer of designer's own (designer/v4/meta.schema.json).",
+          "description": "The same data as designer/v4's meta answer (designer/v4/meta.schema.json).",
           "$ref": "../v4/meta.schema.json#/allOf/1/properties/data"
         }
       }

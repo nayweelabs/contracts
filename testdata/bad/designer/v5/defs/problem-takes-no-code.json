@@ -1,0 +1,8 @@
+{
+  "problem": {
+    "code": "undeclared_style",
+    "at": "spec.board.display.layout",
+    "says": "layout is not a word the board knows",
+    "level": "warning"
+  }
+}

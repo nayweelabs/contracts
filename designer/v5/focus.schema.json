@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v5/focus.schema.json",
   "title": "focus",
-  "description": "What the design focuses on now, from focus show: the blocks and groups marked with a star, most important first, the same reading design show gives, so a reader asks for the focus alone. In contract v5 (designer/app/v5), its data as designer/v4's.",
+  "description": "What the design focuses on now, from focus show: the blocks and groups marked with a star, most important first, the same reading design show gives, so a reader asks for the focus alone. In contract v5 (designer/app/v5), its data as designer/v4's, but each problem also says its level and, when it is about one resource, its target (designer/v5/defs.schema.json).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -10,7 +10,7 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers with mankit's own answers on mankit/v5.",
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
           "const": "naywee/designer/app/v5"
         },
         "kind": {
@@ -31,8 +31,8 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v4's focus answer: v5 changes no answer of designer's own (designer/v4/focus.schema.json).",
-          "$ref": "../v4/focus.schema.json#/allOf/1/properties/data"
+          "description": "The focus as design.yml says it (designer/v5 defs.schema.json focus).",
+          "$ref": "defs.schema.json#/$defs/focus"
         }
       }
     }

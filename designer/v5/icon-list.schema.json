@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v5/icon-list.schema.json",
   "title": "icon-list",
-  "description": "Every icon a design may name in a style (defs iconName), from GET …/designs/{design}/icons: the built-in line icons and the files of the design's icons folder, so a person picks one and the board fetches each picture by its name. In contract v5 (designer/app/v5), its data as designer/v4's.",
+  "description": "Every icon a design may name in a style (defs iconName), from GET …/designs/{design}/icons: the built-in line icons and the files of the design's icons folder, so a person picks one and the board fetches each picture by its name. In contract v5 (designer/app/v5), its data as designer/v4's, but each problem also says its level and, when it is about one resource, its target (designer/v5/defs.schema.json).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -10,7 +10,7 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers with mankit's own answers on mankit/v5.",
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
           "const": "naywee/designer/app/v5"
         },
         "kind": {
@@ -31,8 +31,25 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v4's icon-list answer: v5 changes no answer of designer's own (designer/v4/icon-list.schema.json).",
-          "$ref": "../v4/icon-list.schema.json#/allOf/1/properties/data"
+          "description": "designer/v4's icon list data (designer/v4/icon-list.schema.json), each field referred to there, but its problems are designer/v5's, each with its level.",
+          "type": "object",
+          "properties": {
+            "icons": {
+              "$ref": "../v4/icon-list.schema.json#/allOf/1/properties/data/properties/icons"
+            },
+            "refused": {
+              "description": "designer/v4 icon list's refused, as its description says, each a designer/v5 boardProblem with its level and target.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/boardProblem"
+              }
+            }
+          },
+          "required": [
+            "icons",
+            "refused"
+          ],
+          "additionalProperties": false
         }
       }
     }

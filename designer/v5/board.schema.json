@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v5/board.schema.json",
   "title": "board",
-  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v5 (designer/app/v5), its data as designer/v4's.",
+  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v5 (designer/app/v5), its data as designer/v4's, but each problem also says its level and, when it is about one resource, its target (designer/v5/defs.schema.json).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -10,7 +10,7 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers with mankit's own answers on mankit/v5.",
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
           "const": "naywee/designer/app/v5"
         },
         "kind": {
@@ -31,8 +31,100 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v4's board answer: v5 changes no answer of designer's own (designer/v4/board.schema.json).",
-          "$ref": "../v4/board.schema.json#/allOf/1/properties/data"
+          "description": "designer/v4's board data (designer/v4/board.schema.json), each field referred to there, but its problems are designer/v5's, each with its level.",
+          "type": "object",
+          "properties": {
+            "contents": {
+              "description": "designer/v5's design contents data, the design as read, so the board answer holds the documents once and its problems are v5's.",
+              "$ref": "design-contents.schema.json#/allOf/1/properties/data"
+            },
+            "resolved": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/resolved"
+            },
+            "components": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/components"
+            },
+            "groups": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/groups"
+            },
+            "layoutSha256": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/layoutSha256"
+            },
+            "defaultViews": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/defaultViews"
+            },
+            "openView": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/openView"
+            },
+            "layoutPages": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/layoutPages"
+            },
+            "styles": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/styles"
+            },
+            "colors": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/colors"
+            },
+            "icons": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/icons"
+            },
+            "groupMembers": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/groupMembers"
+            },
+            "flows": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/flows"
+            },
+            "blockRoles": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/blockRoles"
+            },
+            "journeys": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/journeys"
+            },
+            "legs": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/legs"
+            },
+            "requests": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/requests"
+            },
+            "suites": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/suites"
+            },
+            "bindings": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/bindings"
+            },
+            "findings": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/findings"
+            },
+            "refused": {
+              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/refused"
+            },
+            "problems": {
+              "description": "designer/v4 board's problems, as its description says, each a designer/v5 boardProblem with its level and target.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/boardProblem"
+              }
+            }
+          },
+          "required": [
+            "contents",
+            "resolved",
+            "components",
+            "groups",
+            "openView",
+            "layoutPages",
+            "styles",
+            "colors",
+            "groupMembers",
+            "flows",
+            "requests",
+            "suites",
+            "bindings",
+            "findings",
+            "refused",
+            "problems"
+          ],
+          "additionalProperties": false
         }
       }
     }

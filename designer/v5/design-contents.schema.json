@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v5/design-contents.schema.json",
   "title": "design contents",
-  "description": "The whole design as read, from describe design: every document grouped by kind, the files that could not be read, the board section as taken, the focus, the purpose and how the design is kept, so a reader can draw the design from one answer. In contract v5 (designer/app/v5), its data as designer/v4's.",
+  "description": "The whole design as read, from describe design: every document grouped by kind, the files that could not be read, the board section as taken, the focus, the purpose and how the design is kept, so a reader can draw the design from one answer. In contract v5 (designer/app/v5), its data as designer/v4's, but each problem also says its level and, when it is about one resource, its target (designer/v5/defs.schema.json).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -10,7 +10,7 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers with mankit's own answers on mankit/v5.",
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
           "const": "naywee/designer/app/v5"
         },
         "kind": {
@@ -31,8 +31,56 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v4's design contents answer: v5 changes no answer of designer's own (designer/v4/design-contents.schema.json).",
-          "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data"
+          "description": "designer/v4's design contents data (designer/v4/design-contents.schema.json), each field referred to there, but its problems are designer/v5's, each with its level.",
+          "type": "object",
+          "properties": {
+            "kinds": {
+              "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/kinds"
+            },
+            "broken": {
+              "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/broken"
+            },
+            "board": {
+              "description": "designer/v4 design contents' board, each field referred to there, but its problems are designer/v5's.",
+              "type": "object",
+              "properties": {
+                "section": {
+                  "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/board/properties/section"
+                },
+                "problems": {
+                  "description": "designer/v4 design contents' board problems, as their description says, each a designer/v5 problem with its level and target.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "defs.schema.json#/$defs/problem"
+                  }
+                }
+              },
+              "required": [
+                "section",
+                "problems"
+              ],
+              "additionalProperties": false
+            },
+            "focus": {
+              "description": "What the design is focused on now, as designer/v5 defs' focus, whose problems carry their level.",
+              "$ref": "defs.schema.json#/$defs/focus"
+            },
+            "purpose": {
+              "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/purpose"
+            },
+            "storage": {
+              "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/storage"
+            }
+          },
+          "required": [
+            "kinds",
+            "broken",
+            "board",
+            "focus",
+            "purpose",
+            "storage"
+          ],
+          "additionalProperties": false
         }
       }
     }

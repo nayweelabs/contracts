@@ -25,7 +25,8 @@
       {
         "code": "icon_unread",
         "at": "icons/kiosk.svg",
-        "says": "icons/kiosk.svg holds a script, which an icon may not, so no box draws it"
+        "says": "icons/kiosk.svg holds a script, which an icon may not, so no box draws it",
+        "level": "warning"
       }
     ]
   },
