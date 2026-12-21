@@ -20,7 +20,7 @@
       "const": "RuleRun"
     },
     "metadata": {
-      "description": "What names the run: a rule fires at most once for an event, so the two ids together name it.",
+      "description": "What names the run: a rule fires at most once for an event, and an event's id is unique only within its source, so rule, event and spec.source together name it.",
       "type": "object",
       "required": [
         "rule",
