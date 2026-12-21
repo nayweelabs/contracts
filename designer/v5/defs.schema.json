@@ -26,7 +26,7 @@
       ]
     },
     "problem": {
-      "description": "designer/v4 defs' problem, each field as it says, with its level and, when it is about one resource, its target, and, optional here, a code.",
+      "description": "designer/v4 defs' problem, each field as it says, with its level, when it is about one resource its target, and optionally boardProblem's code.",
       "type": "object",
       "properties": {
         "code": {

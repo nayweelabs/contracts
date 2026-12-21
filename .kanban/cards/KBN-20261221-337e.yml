@@ -2,7 +2,7 @@ apiVersion: app/kanban/v1
 kind: Card
 metadata:
   id: KBN-20261221-337e
-  title: Config problems may carry a code
+  title: 'fix: config problems carry a code'
   created_at: 2026-12-21T18:50:29.301Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
@@ -15,13 +15,18 @@ spec:
   description: |
     #fix #product:contracts #feature:problems-panel #epic:events-in-designer
 
-    # Config problems may carry a code
+    # Config problems carry a code
 
     ## Why
     Designer's config problems carry a `code` (definitions_unread), a program decides by it (G-STACK-15), but designer/v5 `problem` forbids it. v5 is unreleased.
 
     ## What
     - designer/v5 `problem` gains an optional `code`, referring to designer/v4's boardProblem code. A config sample shows one.
+    - designer/v4's code description lists definitions_unread (a new word in an open word field, CT-RULE-1).
 
     ## Done when
-    - The contracts tests pass and the PR is merged.
+    - [ ] designer/v5 problem accepts an optional code; a sample shows one; the bad sample checks the pattern
+    - [ ] contracts#265 is merged
+
+    ## Open
+    none
