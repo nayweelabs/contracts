@@ -27,7 +27,7 @@
       ],
       "properties": {
         "id": {
-          "description": "The rule's id, unique among the machine's rules and never changed once written, as the run log and every event an action sends name the rule by it; that is how a rule is kept from firing again from its own event chain.",
+          "description": "The rule's id, unique among the machine's rules and never changed once written, as the run log and every event an action sends name the rule by it, the event in its tracestate; that is how a rule is kept from firing again from its own event chain.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*$"
         }
@@ -154,7 +154,7 @@
           "additionalProperties": false
         },
         "event": {
-          "description": "Send a CloudEvent from the product that carries rule-kit. It carries the rule's id and the trace of the event that fired the rule, so no rule fires again from its own chain.",
+          "description": "Send a CloudEvent from the product that carries rule-kit. It carries the traceparent of the event that fired the rule, and the rule's id as the entry rulekit=<rule id> of its tracestate (event/v1's tracestate, W3C trace state); rule-kit reads both on every event it takes, so no rule fires again from its own chain.",
           "type": "object",
           "required": [
             "type"

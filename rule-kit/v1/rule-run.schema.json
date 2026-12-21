@@ -59,7 +59,7 @@
           "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/source"
         },
         "traceparent": {
-          "description": "The trace of the event that fired the rule, event/v1's traceparent. Every event an action sends carries it, so a person follows a chain of rules across products, and rule-kit keeps a rule from firing again from its own chain.",
+          "description": "The trace of the event that fired the rule, event/v1's traceparent. Every event an action sends carries it, with the rule's id in its tracestate, so a person follows a chain of rules across products, and rule-kit keeps a rule from firing again from its own chain.",
           "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/traceparent"
         },
         "startedAt": {
