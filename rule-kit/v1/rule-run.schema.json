@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/rule-kit/v1/rule-run.schema.json",
   "title": "rule run",
-  "description": "One record of rule-kit's run log: one rule fired by one event, and what became of each action of its then, so a person sees what a rule did, what it said yes to (a --yes among a run's args) and where it stopped. rule-kit writes it once the run ends; rule log reads it.",
+  "description": "One record of rule-kit's run log: one rule fired by one event, and what became of each action of its then, so a person sees what a rule did, what it said yes to (a --yes among a run's args) and where it stopped. rule-kit writes it once the run ends; rule log reads it. rule test answers in this shape too, every action dry, and writes nothing to the log.",
   "type": "object",
   "required": [
     "apiVersion",
@@ -170,11 +170,12 @@
           "additionalProperties": false
         },
         "result": {
-          "description": "What became of it: ok, it did what it said; failed, it did not, and error says why; skipped, it never ran, as an action before it failed.",
+          "description": "What became of it: ok, it did what it said; failed, it did not, and error says why; skipped, it never ran, as an action before it failed; dry, rule test's answer: it would run, and nothing ran.",
           "enum": [
             "ok",
             "failed",
-            "skipped"
+            "skipped",
+            "dry"
           ]
         },
         "error": {
