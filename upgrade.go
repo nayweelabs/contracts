@@ -784,7 +784,7 @@ var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4
 const designerV5 = "naywee/designer/app/v5"
 
 // UpgradeDesignerV5 is the step from designer/app/v4 to v5: both are on envelope/v3, so each answer keeps its data and takes v5's form and contract;
-// v5's problems may say a level and a target, which a v4 problem never did, and the step adds neither: a problem's level is e-designer's to decide, not this step's.
+// every problem a v5 answer carries says its level, which a v4 problem never did: the step gives each one warning, as v4 never weighed a problem and none stopped its answer (v5 defs' level); a target it cannot know, so it adds none.
 // mankit's own answers move to mankit/v5, a FeatureList, LicenseShow, LicenseList, License or ConfigList by UpgradeMankitV5's step, the rest as mankit/v4 gives them (v5 has none of its own).
 // v5 came so Designer could list a pro feature, such as the page's console (owner, 18 Dec 2026): a pro tier is mankit/v5's alone.
 func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
@@ -811,7 +811,39 @@ func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
 	}
 	doc["apiVersion"] = designerV5
 	doc["source"].(map[string]any)["contract"] = "v5"
+	if data, ok := doc["data"].(map[string]any); ok {
+		for _, path := range problemsInV5[kind] {
+			weighAsWarning(data, path)
+		}
+	}
 	return encodeChecked(doc, DesignerSchema("v5", kind))
+}
+
+// problemsInV5 is, by kind, where in its data a designer/app/v5 answer keeps problems that carry a level (designer/v5 defs' problem and boardProblem).
+var problemsInV5 = map[string][][]string{
+	"Board":          {{"problems"}, {"contents", "board", "problems"}, {"contents", "focus", "problems"}},
+	"DesignContents": {{"board", "problems"}, {"focus", "problems"}},
+	"Config":         {{"problems"}},
+	"Focus":          {{"problems"}},
+	"IconList":       {{"refused"}},
+}
+
+// weighAsWarning gives each problem in the list at path the level warning.
+func weighAsWarning(data map[string]any, path []string) {
+	var at any = data
+	for _, key := range path {
+		m, ok := at.(map[string]any)
+		if !ok {
+			return
+		}
+		at = m[key]
+	}
+	list, _ := at.([]any)
+	for _, p := range list {
+		if problem, ok := p.(map[string]any); ok {
+			problem["level"] = "warning"
+		}
+	}
 }
 
 // DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's, of the newest mankit version the designer version takes it from.
