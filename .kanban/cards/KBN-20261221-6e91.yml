@@ -8,10 +8,11 @@ metadata:
 spec:
   column: done
   order: 0.5
-  tags: ['product:contracts', chore]
+  tags: ['product:contracts', chore, 'feature:logs-events-page', 'epic:mankit/actor-and-watching']
   work:
     agent: claude-sonnet-5-5
-  description: ""
+    branch: chore/6e91/tidy-v5-contracts
+  description: "#chore #product:contracts #feature:logs-events-page #epic:mankit/actor-and-watching\n\n# Tidy v5 contracts\n\n## Why\nThe reviews of contracts#251, #258, #259 and #260 left small wording and upgrade-step items.\n\n## What\n- Fix the v5 wording, derive the problem lists from the schemas, and add the missing ok check (contracts#262).\n\n## Done when\n- [x] contracts#262 is merged.\n"
   lifecycle:
     done_at: 2026-12-21T15:12:33.093Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
