@@ -12,7 +12,7 @@ spec:
   tags: [feature, 'product:contracts', 'feature:events-console', 'epic:events-in-designer']
   work:
     agent: claude-opus-5-5
-  description: |+
+  description: |
     #feature #product:contracts #feature:events-console #epic:events-in-designer
 
     # designer/app/v5: Designer's contract on mankit/v5
@@ -27,7 +27,6 @@ spec:
 
     ## Done when
     - The schemas, samples, step and pairs pass CI, and Designer answers v5.
-
   lifecycle:
     done_at: 2026-12-18T19:37:26.406Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
