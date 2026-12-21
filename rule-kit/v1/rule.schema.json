@@ -57,7 +57,7 @@
           ],
           "properties": {
             "source": {
-              "description": "The event's source it takes, as event/v1's /<product-id>/<thing>, where * stands for any run of characters inside one part: /designer/* takes every thing of designer, /*/* every source.",
+              "description": "The event's source it takes, as event/v1's /<product-id>/<thing>, where the product part is a name or a whole *, and a * in the thing part stands for any run of characters: /designer/* takes every thing of designer, /designer/shop-* every thing whose name starts with shop-, /*/* every source.",
               "type": "string",
               "pattern": "^/([a-z][a-z0-9-]*|\\*)/[A-Za-z0-9._*-]+$"
             }
