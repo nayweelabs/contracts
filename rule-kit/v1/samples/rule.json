@@ -44,7 +44,7 @@
       {
         "notify": {
           "to": "owner",
-          "text": "Change {data.number} merged, card {data.card} is done"
+          "text": "Change {data.number} to {subject} merged, card {data.card} is done"
         }
       }
     ]

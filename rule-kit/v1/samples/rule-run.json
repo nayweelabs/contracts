@@ -44,7 +44,7 @@
       {
         "notify": {
           "to": "owner",
-          "text": "Change 7 merged, card card-17 is done"
+          "text": "Change 7 to shop merged, card card-17 is done"
         },
         "result": "skipped"
       }
