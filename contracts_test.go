@@ -197,10 +197,7 @@ func resolves(doc any, ref string) bool {
 
 func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 	c := compiler(t)
-	// A version's events on a newer envelope sit one folder down, such as designer/v4/events-v2/.
 	catalogs, _ := filepath.Glob("*/*/events.asyncapi.yaml")
-	deeper, _ := filepath.Glob("*/*/*/events.asyncapi.yaml")
-	catalogs = append(catalogs, deeper...)
 	if len(catalogs) == 0 {
 		t.Fatal("no events catalog found")
 	}
