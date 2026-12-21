@@ -76,7 +76,7 @@
               "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
             },
             "data": {
-              "description": "Values the event's data must equal, each under its field; left out, any data fires the rule. A field inside another is named by its path with dots, such as pull.base, so a rule names one value without repeating the shape around it.",
+              "description": "Values the event's data must equal, each under its field; left out, any data fires the rule. A field inside another is named by its path with dots, such as pull.base, so a rule names one value without repeating the shape around it. A field whose name holds a dot cannot be named, nor an item of an array, as each part starts with a letter or _. A field the data lacks matches no value, not even null; null matches only a field that is null.",
               "type": "object",
               "propertyNames": {
                 "description": "A field of the event's data, or a path to one with dots.",
