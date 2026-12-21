@@ -206,12 +206,12 @@
         {
           "at": "spec.board.views.sketch.draws",
           "says": "must be a kind or a list of kinds, so this view is dropped",
-          "level": "warning"
+          "level": "error"
         },
         {
           "at": "spec.board.views.broken",
           "says": "must be a map with title, question and draws",
-          "level": "warning"
+          "level": "error"
         }
       ]
     },

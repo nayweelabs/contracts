@@ -1,8 +1,4 @@
 {
-  "problem": {
-    "at": "spec.board.display.layout",
-    "says": "layout is not a word the board knows"
-  },
   "boardProblem": {
     "code": "matches_nothing",
     "at": "definitions.yml: spec.rules.later-is-planned",
