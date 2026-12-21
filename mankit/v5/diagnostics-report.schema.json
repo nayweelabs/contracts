@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/mankit/v5/diagnostics-report.schema.json",
   "title": "diagnostics report",
-  "description": "The report a command writes when it is given --diagnose, which every command of every app on mankit takes: what ran, where, how it went and with which settings, so a person can share it when a command fails on their machine. mankit writes it for every app, whether the command worked or failed, as diagnostics/<metadata.id>.json in the app's own data folder (G-STACK-8), readable only by its user, and keeps the last ten. It is meant to be shared, so it never holds the contents of a file, a token, a license key or the license text: in the command line, a flag's value is written as [redacted] when its name holds token, key, secret, password, passwd, pass, auth, credential or license, as is an argument the command marks secret (such as the key of license add), and the user and password of a URL in an argument are taken out; a setting's or a variable's value is left out and marked redacted when its name holds one of those words, when the setting is secret, and for every NW_ variable outside the safe list (spec.variables); a redacted value is also taken out of every other field, such as an error that quotes it; and the home folder is written as ~. spec.leftOut says what was left out. One mankit version writes a report and people and tools read it later, so its shapes allow no fields beyond those listed (CT-RULE-4), but for each product's facts, which are the product's own.",
+  "description": "The report a command writes when it is given --diagnose, which every command of every app on mankit takes: what ran, where, how it went and with which settings, so a person can share it when a command fails on their machine. mankit writes it for every app, whether the command worked or failed, as diagnostics/<metadata.id>.json in the app's own data folder (G-STACK-8), readable only by its user, and keeps the last ten. It is meant to be shared, so it never holds the contents of a file, a token, a license key or the license text: a value is left out when mankit's redact rules mark its name secret (the redact package of mankit is the one home of which names those are); in the command line, a flag's value is written as [redacted] when its name is secret, as is an argument the command marks secret (such as the key of license add), and the user and password of a URL in an argument are taken out; a setting's or a variable's value is left out and marked redacted when its name is secret, when the setting is secret, and for every NW_ variable outside the safe list (spec.variables); a redacted value is also taken out of every other field, such as an error that quotes it; and the home folder is written as ~. spec.leftOut says what was left out. One mankit version writes a report and people and tools read it later, so its shapes allow no fields beyond those listed (CT-RULE-4), but for each product's facts, which are the product's own.",
   "type": "object",
   "required": [
     "apiVersion",
@@ -136,7 +136,7 @@
               "minLength": 1
             },
             "line": {
-              "description": "The command as it was understood: the command's path, each flag given as --name or --name=value, then its arguments. A flag whose name holds token, key, secret, password, passwd, pass, auth, credential or license shows [redacted] as its value; an argument the command marks secret, such as the key of license add, is [redacted]; a URL keeps its scheme, host and path, its user and password taken out.",
+              "description": "The command as it was understood: the command's path, each flag given as --name or --name=value, then its arguments. A flag whose name is secret shows [redacted] as its value; an argument the command marks secret, such as the key of license add, is [redacted]; a URL keeps its scheme, host and path, its user and password taken out.",
               "type": "string",
               "minLength": 1
             },
@@ -341,7 +341,7 @@
                 ]
               },
               "redacted": {
-                "description": "True when the value was left out: the setting is secret, or its key holds token, key, secret, password, passwd, pass, auth, credential or license.",
+                "description": "True when the value was left out: the setting is secret, or its key is a secret name.",
                 "type": "boolean"
               }
             },
@@ -371,7 +371,7 @@
           }
         },
         "variables": {
-          "description": "Every environment variable whose name starts with NW_, by name. Its value is written only when the name is on the safe list, NW_ACTOR, so the report names who ran the command, and names ending in _DEBUG, _THEME or _BACKGROUND, and never when the name holds token, key, secret, password, passwd, pass, auth, credential or license; otherwise it is redacted and its value left out.",
+          "description": "Every environment variable whose name starts with NW_, by name. Its value is written only when the name is on the safe list, NW_ACTOR, so the report names who ran the command, and names ending in _DEBUG, _THEME or _BACKGROUND, and never when the name is secret; otherwise it is redacted and its value left out.",
           "type": "array",
           "items": {
             "description": "One variable.",
