@@ -36,7 +36,7 @@
                     "type": "string"
                   },
                   "redacted": {
-                    "description": "True when the key is secret, so its value is left out whether anything sets it or not, as the diagnostics report leaves out a secret setting's; false when value is given.",
+                    "description": "True when the key is secret, so its value is left out whether anything sets it or not, as the diagnostics report leaves out a secret setting's; false when value is given. A secret key's default is \"\" (nothing), and its value is never written as the string [redacted]: redacted true is the one sign, as in the diagnostics report's settings and variables.",
                     "type": "boolean"
                   },
                   "set": {
