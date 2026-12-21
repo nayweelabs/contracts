@@ -1,0 +1,40 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261221-538e
+  title: Rule kind and run log record
+  created_at: 2026-12-21T20:28:43.575Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: 'rule-kit/v1: the Rule kind a person writes and the RuleRun record of the run log'
+  tags: ['epic:rule-engine', 'feature:rule-schema', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/rule-kind/rule-schema
+  description: |
+    ## Why
+
+    The Rule engine (rule-kit) reads rule files and writes a run log. Both need one written shape, checked the same way by rule-kit and by anyone who reads them, so a field means one thing in one place (CT-RULE-5).
+
+    ## What
+
+    - rule-kit/v1: the kind `Rule` (a rule file a person writes: id, description, given, when, then with run, event and notify actions) and the run log record `RuleRun` (event id, type, source, rule id, traceparent, each action with what it ran and its result, start and end).
+    - An invented sample for each; their rows in apiversion/v2/forms.yaml; a line in the README map.
+
+    ## Done when
+
+    - [x] rule-kit/v1 rule.schema.json and rule-run.schema.json, every field described, no extra fields
+    - [x] a sample for each, and broken samples the schemas refuse
+    - [x] the forms rows for both apiVersions
+    - [x] go vet and the contracts tests for them pass
+
+    ## Open
+
+    none
+  lifecycle:
+    active_at: 2026-12-21T20:28:46.316Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-21T20:31:10.107Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

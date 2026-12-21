@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/rule-run.schema.json",
+  "title": "rule run",
+  "description": "One record of rule-kit's run log: one rule fired by one event, and what became of each action of its then, so a person sees what a rule did, what it said yes to (a --yes among a run's args) and where it stopped. rule-kit writes it once the run ends; rule log reads it. rule test answers in this shape too, every action dry, and writes nothing to the log.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/rule-kit/log/v1, the form of a run log record (apiversion/v2/forms.yaml), so a reader knows which schema it meets.",
+      "const": "naywee/rule-kit/log/v1"
+    },
+    "kind": {
+      "description": "Always RuleRun, the kind of this record.",
+      "const": "RuleRun"
+    },
+    "metadata": {
+      "description": "What names the run: a rule fires at most once for an event, and an event's id is unique only within its source, so rule, event and spec.source together name it.",
+      "type": "object",
+      "required": [
+        "rule",
+        "event"
+      ],
+      "properties": {
+        "rule": {
+          "description": "The id of the rule that fired, rule-kit/v1 rule's metadata.id.",
+          "$ref": "rule.schema.json#/properties/metadata/properties/id"
+        },
+        "event": {
+          "description": "The id of the event that fired it, event/v1's id, unique within its source.",
+          "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "The event, the trace and what each action did.",
+      "type": "object",
+      "required": [
+        "type",
+        "source",
+        "traceparent",
+        "startedAt",
+        "endedAt",
+        "actions"
+      ],
+      "properties": {
+        "type": {
+          "description": "The type of the event that fired the rule, event/v1's type, so a person sees what happened without finding the event.",
+          "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
+        },
+        "source": {
+          "description": "The source of the event that fired the rule, event/v1's source; with metadata.event it names the event, as an event's id is unique only within its source.",
+          "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/source"
+        },
+        "traceparent": {
+          "description": "The trace of the event that fired the rule, event/v1's traceparent. Every event an action sends carries it, with the rule's id in its tracestate, so a person follows a chain of rules across products, and rule-kit keeps a rule from firing again from its own chain.",
+          "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/traceparent"
+        },
+        "startedAt": {
+          "description": "When the first action started, as an RFC 3339 time.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "description": "When the last action that ran ended, as an RFC 3339 time, so a person sees how long the run took.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "actions": {
+          "description": "Every action of the rule's then, in its order, each with what it was and its result; after the first that failed, every one is skipped.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "action": {
+      "description": "One action as it ran, or would have run: exactly one of run, event and notify, the rule's own with its placeholders filled in, and its result.",
+      "type": "object",
+      "required": [
+        "result"
+      ],
+      "minProperties": 2,
+      "maxProperties": 3,
+      "properties": {
+        "run": {
+          "description": "The program run and what it was given, after placeholders were filled.",
+          "type": "object",
+          "required": [
+            "program",
+            "args"
+          ],
+          "properties": {
+            "program": {
+              "description": "The program started, as the rule names it.",
+              "type": "string",
+              "minLength": 1
+            },
+            "args": {
+              "description": "Each argument it was given, in order, with every value filled in; a --yes here is the rule saying yes to a write.",
+              "type": "array",
+              "items": {
+                "description": "One argument, as the program got it.",
+                "type": "string"
+              }
+            },
+            "env": {
+              "description": "The names of the environment values the rule added, without their values, as a value may be a secret and the log is read by anyone who may read the config folder.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "description": "An environment variable's name.",
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "event": {
+          "description": "The event sent.",
+          "type": "object",
+          "required": [
+            "type",
+            "data"
+          ],
+          "properties": {
+            "id": {
+              "description": "Its id, event/v1's id, so a person follows the chain to the run that event caused; left out when it was never sent (failed, skipped or dry).",
+              "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/id"
+            },
+            "source": {
+              "description": "Its source, event/v1's source, as an event's id is unique only within its source; left out when id is.",
+              "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/source"
+            },
+            "type": {
+              "description": "Its type, event/v1's type.",
+              "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
+            },
+            "data": {
+              "description": "Its data with every value filled in; its shape is the event type's own schema, so it is open here.",
+              "type": "object"
+            }
+          },
+          "dependentRequired": {
+            "id": [
+              "source"
+            ],
+            "source": [
+              "id"
+            ]
+          },
+          "additionalProperties": false
+        },
+        "notify": {
+          "description": "Who was told what.",
+          "type": "object",
+          "required": [
+            "to",
+            "text"
+          ],
+          "properties": {
+            "to": {
+              "description": "Who was told, as the notify port names them.",
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "description": "What they were told, with every value filled in.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "result": {
+          "description": "What became of it: ok, it did what it said; failed, it did not, and error says why; skipped, it never ran, as an action before it failed; dry, rule test's answer: it would run, and nothing ran.",
+          "enum": [
+            "ok",
+            "failed",
+            "skipped",
+            "dry"
+          ]
+        },
+        "error": {
+          "description": "Why it failed, only for a failed action.",
+          "type": "object",
+          "required": [
+            "code"
+          ],
+          "properties": {
+            "code": {
+              "description": "What went wrong, as a word a program decides by (G-STACK-15), such as exit_status for a program that ended with a status other than 0, not_found for a program that is not there, dash_value for a value from the event that starts with '-', refused as rule-kit/v1 rule's template says, or no_value for a placeholder with nothing to write, as the template says too. An open word field: a new word is added here (CT-RULE-1).",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "run"
+          ]
+        },
+        {
+          "required": [
+            "event"
+          ]
+        },
+        {
+          "required": [
+            "notify"
+          ]
+        }
+      ],
+      "if": {
+        "properties": {
+          "result": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "error"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
