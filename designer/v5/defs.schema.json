@@ -26,9 +26,12 @@
       ]
     },
     "problem": {
-      "description": "designer/v4 defs' problem, each field as it says, with its level and, when it is about one resource, its target.",
+      "description": "designer/v4 defs' problem, each field as it says, with its level and, when it is about one resource, its target, and, optional here, a code.",
       "type": "object",
       "properties": {
+        "code": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/code"
+        },
         "at": {
           "$ref": "../v4/defs.schema.json#/$defs/problem/properties/at"
         },
