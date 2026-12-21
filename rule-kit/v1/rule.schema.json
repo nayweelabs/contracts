@@ -133,7 +133,7 @@
               "pattern": "^[^{}\\s]+$"
             },
             "args": {
-              "description": "Its arguments, in order, each passed as one argument whatever its value holds; left out is none.",
+              "description": "Its arguments, in order, each passed as one argument whatever its value holds; left out is none. The run log keeps every argument whole, so a secret goes in env, never here.",
               "type": "array",
               "items": {
                 "$ref": "#/$defs/template"
