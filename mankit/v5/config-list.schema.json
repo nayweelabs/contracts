@@ -36,7 +36,7 @@
                     "type": "string"
                   },
                   "redacted": {
-                    "description": "True when the key is secret, so its value is left out whether anything sets it or not, as the diagnostics report leaves out a secret setting's; false when value is given.",
+                    "description": "True when the key is secret, so its value is left out whether anything sets it or not, as the diagnostics report leaves out a secret setting's; false when value is given. In v5 a redacted row has no value (it is left out, never the string [redacted]); redacted: true is the sign. A row is redacted when its key is secret or its name looks like a secret's. A secret key should have no default, since the default is shown as is.",
                     "type": "boolean"
                   },
                   "set": {

@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"sort"
 	"strings"
 	"testing"
 
@@ -245,6 +246,63 @@ func TestReasonOfAndTakenFileAreTheOneMapping(t *testing.T) {
 	for file, taken := range map[string]bool{"block/a.yml": true, "/home/me/a.yml": false, "C:/a.yml": false, "../a.yml": false, "~/a.yml": false} {
 		if contracts.TakenFile(file) != taken {
 			t.Errorf("TakenFile(%q) = %v", file, !taken)
+		}
+	}
+}
+
+// TestProblemListsInV5 holds that the schemas say where a designer/app/v5 answer keeps problems with a level.
+func TestProblemListsInV5(t *testing.T) {
+	want := map[string][][]string{
+		"Board":          {{"problems"}, {"contents", "board", "problems"}, {"contents", "focus", "problems"}},
+		"DesignContents": {{"board", "problems"}, {"focus", "problems"}},
+		"Config":         {{"problems"}},
+		"Focus":          {{"problems"}},
+		"IconList":       {{"refused"}},
+		"Block":          nil,
+	}
+	for kind, paths := range want {
+		got, err := contracts.ProblemListsIn(kind)
+		if err != nil {
+			t.Fatalf("%s: %v", kind, err)
+		}
+		sort.Slice(got, func(i, j int) bool { return strings.Join(got[i], "/") < strings.Join(got[j], "/") })
+		sort.Slice(paths, func(i, j int) bool { return strings.Join(paths[i], "/") < strings.Join(paths[j], "/") })
+		if !reflect.DeepEqual(got, paths) {
+			t.Errorf("%s: problems are kept at %v, want %v", kind, got, paths)
+		}
+	}
+}
+
+// TestEveryV5KindWithProblemsIsFound holds that the walk misses no kind whose schema refers to a problem, so a list in a shape it does not follow fails here.
+func TestEveryV5KindWithProblemsIsFound(t *testing.T) {
+	files, err := filepath.Glob("designer/v5/*.schema.json")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("no designer/v5 schemas: %v", err)
+	}
+	for _, f := range files {
+		name := filepath.Base(f)
+		if name == "defs.schema.json" {
+			continue
+		}
+		raw, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := string(raw)
+		refers := strings.Contains(text, "defs.schema.json#/$defs/problem\"") || strings.Contains(text, "defs.schema.json#/$defs/boardProblem\"") || strings.Contains(text, "defs.schema.json#/$defs/focus\"")
+		var kind string
+		for _, word := range strings.Split(strings.TrimSuffix(name, ".schema.json"), "-") {
+			kind += strings.ToUpper(word[:1]) + word[1:]
+		}
+		got, err := contracts.ProblemListsIn(kind)
+		if err != nil {
+			t.Fatalf("%s: %v", kind, err)
+		}
+		if refers && len(got) == 0 {
+			t.Errorf("%s refers to a problem but no list of problems is found in it", kind)
+		}
+		if !refers && len(got) > 0 {
+			t.Errorf("%s has problem lists %v but does not refer to a problem", kind, got)
 		}
 	}
 }
