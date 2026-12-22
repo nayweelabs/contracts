@@ -109,7 +109,7 @@
     },
     "leftOut": [
       "the contents of every file",
-      "the values of flags whose name holds a secret word: password, passwd, passphrase, secret, credential, pwd, apikey, privatekey, accesskey, secretkey, sshkey, signingkey, encryptionkey or token anywhere (not tokens); pass, auth, authorization, authorisation, cookie, dsn or session-id as a whole word; a key after another word (api-key, not public-key); a bare key under a parent that is no harmless one (api.key, not store.key)",
+      "the values of flags whose name holds a secret word: password, passwd, passphrase, secret, credential, pwd, apikey, privatekey, accesskey, secretkey, sshkey, signingkey, encryptionkey or token anywhere (not tokens); pass, auth, authorization, authorisation, cookie, dsn, sessionid or session-id as a word; key as the last word after another (api-key, not public-key) or under a parent other than store, settings, config, sort, public, primary, map, cache, keys (api.key, not store.key)",
       "the arguments a command marks secret, such as a license key",
       "the user and password of a URL",
       "the values of NW_ variables outside the safe list",
