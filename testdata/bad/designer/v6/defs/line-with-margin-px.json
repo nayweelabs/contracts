@@ -1,0 +1,29 @@
+{
+  "elementStyle": {
+    "applied": [
+      {
+        "rule": "lines-plain",
+        "styles": [
+          "plain-line"
+        ]
+      },
+      {
+        "rule": "related-is-dashed",
+        "styles": [
+          {
+            "line-color": "muted",
+            "line-style": "dashed"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "style": {
+      "fade": "none",
+      "line-color": "muted",
+      "line-style": "dashed",
+      "line-width": "normal"
+    },
+    "marginPx": 21
+  }
+}

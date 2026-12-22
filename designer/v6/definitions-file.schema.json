@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/definitions-file.schema.json",
   "title": "DefinitionsFile",
-  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and spec referred to there, on the design/v5 document (designer/v6 defs.schema.json). layout.yml stays designer/v4's layout-file (layout/v2).",
+  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and each spec section referred to there, on the design/v5 document (designer/v6 defs.schema.json), but its styles and rules take margin and padding, and its settings the spacing-unit. layout.yml stays designer/v4's layout-file (layout/v2).",
   "allOf": [
     {
       "$ref": "defs.schema.json#/$defs/document"
@@ -14,7 +14,73 @@
       "$ref": "../v4/definitions-file.schema.json#/properties/kind"
     },
     "spec": {
-      "$ref": "../v4/definitions-file.schema.json#/properties/spec"
+      "description": "The design's declarations, each section a map by name or id that adds to or replaces the built-in entries of the same name.",
+      "type": "object",
+      "properties": {
+        "classes": {
+          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/classes"
+        },
+        "properties": {
+          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/properties"
+        },
+        "sections": {
+          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/sections"
+        },
+        "presentations": {
+          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/presentations"
+        },
+        "schemas": {
+          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/schemas"
+        },
+        "features": {
+          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/features"
+        },
+        "vocabulary": {
+          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/vocabulary"
+        },
+        "settings": {
+          "description": "How the design is exported and seeded. layout is no longer a setting and is refused.",
+          "type": "object",
+          "properties": {
+            "exportTo": {
+              "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/settings/properties/exportTo"
+            },
+            "whereDocument": {
+              "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/settings/properties/whereDocument"
+            },
+            "register": {
+              "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/settings/properties/register"
+            },
+            "diagrams": {
+              "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/settings/properties/diagrams"
+            },
+            "spacing-unit": {
+              "description": "The design's spacing unit in pixels, the one length margin, padding and the spacing dials are shares of (designer/v6 defs spaceStep); left out, the built-in 42.",
+              "$ref": "defs.schema.json#/$defs/spacingUnit"
+            }
+          }
+        },
+        "styles": {
+          "description": "The design's styles, by name, added to the built-in ones; base-box and base-line are the app's own (ADR-STYLE-1).",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/styles/propertyNames"
+          },
+          "additionalProperties": {
+            "$ref": "defs.schema.json#/$defs/styleWritten"
+          }
+        },
+        "colors": {
+          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/colors"
+        },
+        "rules": {
+          "description": "The design's rules, read top to bottom, the only link between what a thing is and how it looks. Whether for goes with an event is checked on the rules in use (defs ruleForEvent), not here, since a later rule with the same id may write then alone.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/rule"
+          }
+        }
+      }
     }
   }
 }

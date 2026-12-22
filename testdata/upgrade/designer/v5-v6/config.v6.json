@@ -267,7 +267,9 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "panel",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       },
       "Contradiction": {
         "border-color": "caution",
@@ -275,7 +277,9 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "caution-soft",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       },
       "Decision": {
         "border-color": "good",
@@ -283,7 +287,19 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "good-soft",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
+      },
+      "Group": {
+        "border-color": "ink",
+        "border-style": "solid",
+        "border-width": "normal",
+        "fade": "none",
+        "fill": "panel",
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "normal"
       },
       "Question": {
         "border-color": "accent",
@@ -291,7 +307,9 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "accent-soft",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       },
       "Risk": {
         "border-color": "bad",
@@ -300,7 +318,9 @@
         "fade": "none",
         "fill": "bad-soft",
         "icon": "🟠",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       },
       "Suggestion": {
         "border-color": "teal",
@@ -308,7 +328,9 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "teal-soft",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       }
     },
     "kinds": {
@@ -654,8 +676,10 @@
         "diagrams": "built-in",
         "exportTo": "built-in",
         "register": "built-in",
-        "whereDocument": "built-in"
-      }
+        "whereDocument": "built-in",
+        "spacing-unit": "built-in"
+      },
+      "spacingUnit": 42
     },
     "styles": {
       "lagoon": {

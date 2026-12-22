@@ -267,7 +267,9 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "panel",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       },
       "Contradiction": {
         "border-color": "caution",
@@ -275,7 +277,9 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "caution-soft",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       },
       "Decision": {
         "border-color": "good",
@@ -283,7 +287,9 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "good-soft",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       },
       "Question": {
         "border-color": "accent",
@@ -291,7 +297,9 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "accent-soft",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       },
       "Risk": {
         "border-color": "bad",
@@ -300,7 +308,9 @@
         "fade": "none",
         "fill": "bad-soft",
         "icon": "🟠",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       },
       "Suggestion": {
         "border-color": "teal",
@@ -308,7 +318,9 @@
         "border-width": "normal",
         "fade": "none",
         "fill": "teal-soft",
-        "text-color": "ink"
+        "text-color": "ink",
+        "margin": "normal",
+        "padding": "none"
       }
     },
     "kinds": {
@@ -542,6 +554,20 @@
         "when": "*"
       },
       {
+        "description": "A group keeps normal air between its wall and its members.",
+        "given": {
+          "kind": "Group"
+        },
+        "id": "group-padding",
+        "source": "design",
+        "then": {
+          "styles": {
+            "padding": "normal"
+          }
+        },
+        "when": "*"
+      },
+      {
         "description": "A part of a later release is drawn as planned.",
         "given": {
           "kind": "Block"
@@ -654,8 +680,10 @@
         "diagrams": "built-in",
         "exportTo": "built-in",
         "register": "built-in",
+        "spacing-unit": "built-in",
         "whereDocument": "built-in"
-      }
+      },
+      "spacingUnit": 42
     },
     "styles": {
       "lagoon": {
@@ -682,6 +710,13 @@
           "fill": "bg"
         },
         "source": "built-in"
+      },
+      "roomy": {
+        "properties": {
+          "margin": "wide",
+          "padding": "tight"
+        },
+        "source": "design"
       },
       "ticked": {
         "properties": {

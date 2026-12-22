@@ -147,7 +147,8 @@
       ],
       "diagrams": [
         "Building blocks"
-      ]
+      ],
+      "spacing-unit": 36
     },
     "styles": {
       "overdue": {
@@ -164,6 +165,10 @@
         "icon": "person",
         "icon-color": "violet",
         "text-color": "ink"
+      },
+      "roomy": {
+        "margin": "wide",
+        "padding": "tight"
       }
     },
     "colors": {
@@ -184,6 +189,20 @@
         },
         "then": {
           "styles": "overdue"
+        }
+      },
+      {
+        "id": "shelves-roomy",
+        "description": "A shelf group keeps wide air inside its wall.",
+        "given": {
+          "kind": "Group"
+        },
+        "then": {
+          "styles": [
+            {
+              "padding": "wide"
+            }
+          ]
         }
       },
       {

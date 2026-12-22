@@ -64,5 +64,153 @@
         }
       ]
     }
+  },
+  "boardResolved": {
+    "canvas": {
+      "boxes": "diagram",
+      "releaseLanes": "rows",
+      "routing": "square"
+    },
+    "display": {
+      "allFindings": false,
+      "focus": false,
+      "follow": true,
+      "groupsOpen": true,
+      "hexagon": [
+        {
+          "arc": "full",
+          "label": "Core",
+          "roles": [
+            "handler"
+          ]
+        },
+        {
+          "arc": "full",
+          "label": "Ports",
+          "roles": [
+            "interface"
+          ]
+        },
+        {
+          "arc": "full",
+          "label": "Adapters",
+          "roles": [
+            "adapter"
+          ]
+        }
+      ],
+      "layout": "rows",
+      "spacing": {
+        "rings": 1,
+        "tidy": 1
+      }
+    },
+    "ui": {
+      "inspector": {
+        "block": {
+          "drawn": [
+            "labels",
+            "focus",
+            "source"
+          ],
+          "fields": [
+            "values",
+            "contract",
+            "tags"
+          ],
+          "flows": [
+            "flows",
+            "code"
+          ],
+          "links": [
+            "links"
+          ]
+        },
+        "default": [
+          "values",
+          "tags",
+          "links",
+          "source"
+        ]
+      },
+      "node": {
+        "block": {
+          "parts": [
+            "kindBadge",
+            "start",
+            "trace",
+            "severity",
+            "status",
+            "title",
+            "labels",
+            "caption",
+            "group",
+            "code",
+            "findings"
+          ]
+        },
+        "default": {
+          "parts": [
+            "severity",
+            "status",
+            "icon",
+            "title",
+            "tags"
+          ]
+        }
+      }
+    }
+  },
+  "elementStyle": {
+    "applied": [
+      {
+        "rule": "blocks-plain",
+        "styles": [
+          "plain"
+        ]
+      },
+      {
+        "own": true,
+        "styles": [
+          {
+            "border-style": "dashed",
+            "fade": "aside",
+            "margin": "wide"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "action": "selected",
+        "rule": "selected-stands-out",
+        "style": {
+          "border-color": "warn",
+          "border-width": "thick"
+        }
+      },
+      {
+        "event": "designer.board.changed",
+        "for": "3s",
+        "rule": "just-changed",
+        "style": {
+          "border-color": "warn",
+          "border-width": "thick"
+        },
+        "waits": false
+      }
+    ],
+    "style": {
+      "border-color": "ink",
+      "border-style": "dashed",
+      "border-width": "normal",
+      "fade": "aside",
+      "fill": "panel",
+      "text-color": "ink",
+      "margin": "wide",
+      "padding": "none"
+    },
+    "marginPx": 31.5,
+    "paddingPx": 0
   }
 }

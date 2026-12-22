@@ -1,0 +1,97 @@
+{
+  "boardResolved": {
+    "canvas": {
+      "boxes": "diagram",
+      "releaseLanes": "rows",
+      "routing": "square"
+    },
+    "display": {
+      "allFindings": false,
+      "focus": false,
+      "follow": true,
+      "groupsOpen": true,
+      "hexagon": [
+        {
+          "arc": "full",
+          "label": "Core",
+          "roles": [
+            "handler"
+          ]
+        },
+        {
+          "arc": "full",
+          "label": "Ports",
+          "roles": [
+            "interface"
+          ]
+        },
+        {
+          "arc": "full",
+          "label": "Adapters",
+          "roles": [
+            "adapter"
+          ]
+        }
+      ],
+      "layout": "rows",
+      "spacing": {
+        "tidy": 1
+      }
+    },
+    "ui": {
+      "inspector": {
+        "block": {
+          "drawn": [
+            "labels",
+            "focus",
+            "source"
+          ],
+          "fields": [
+            "values",
+            "contract",
+            "tags"
+          ],
+          "flows": [
+            "flows",
+            "code"
+          ],
+          "links": [
+            "links"
+          ]
+        },
+        "default": [
+          "values",
+          "tags",
+          "links",
+          "source"
+        ]
+      },
+      "node": {
+        "block": {
+          "parts": [
+            "kindBadge",
+            "start",
+            "trace",
+            "severity",
+            "status",
+            "title",
+            "labels",
+            "caption",
+            "group",
+            "code",
+            "findings"
+          ]
+        },
+        "default": {
+          "parts": [
+            "severity",
+            "status",
+            "icon",
+            "title",
+            "tags"
+          ]
+        }
+      }
+    }
+  }
+}

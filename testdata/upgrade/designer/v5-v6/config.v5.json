@@ -285,6 +285,14 @@
         "fill": "good-soft",
         "text-color": "ink"
       },
+      "Group": {
+        "border-color": "ink",
+        "border-style": "solid",
+        "border-width": "normal",
+        "fade": "none",
+        "fill": "panel",
+        "text-color": "ink"
+      },
       "Question": {
         "border-color": "accent",
         "border-style": "solid",
