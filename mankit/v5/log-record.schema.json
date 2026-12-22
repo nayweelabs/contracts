@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/log-record.schema.json",
+  "title": "log record",
+  "description": "One record of an app's log, in OpenTelemetry's log data model, as mankit's logs writes it: one JSON object a line in a detached server's log file, and the data of each frame of GET /api/logs, the server's own log as Server-Sent Events for the page (the feature console, pro and enterprise). The stream sends the records of the log file and the files rotated from it, oldest first, with each record's place in the log as its id, <generation>:<offset>: the first 12 hex digits of the sha256 of the file's first record (the first line that is a record, as written, without its newline; a line before it that is no record, such as a crash's, is skipped), which a rotation's rename keeps and a new file changes, and the byte offset just past the record in that file. Two places never collide, so a page that comes back with Last-Event-ID gets exactly the records after it though the log rotated since, and every record kept when that file is rotated away, then a replayed comment, then each new record as it is written. It sends only records, each with every secret taken out as server logs prints it (mankit redact), so a line that is no record, such as what a crash wrote, never reaches the page. No apiVersion: the shape is OpenTelemetry's, read by a collector as it is.",
+  "type": "object",
+  "required": [
+    "timestamp",
+    "severityText",
+    "severityNumber",
+    "body",
+    "resource"
+  ],
+  "properties": {
+    "timestamp": {
+      "description": "When the record was written, an RFC 3339 time in UTC with nanoseconds.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "severityText": {
+      "description": "The level in OpenTelemetry's words, the one a page shows and filters by; it agrees with severityNumber.",
+      "enum": [
+        "DEBUG",
+        "INFO",
+        "WARN",
+        "ERROR"
+      ]
+    },
+    "severityNumber": {
+      "description": "The level as OpenTelemetry numbers it, in the range mankit writes: DEBUG 5 to 8, INFO 9 to 12, WARN 13 to 16, ERROR 17 to 20, the first of each its own level and the rest the levels between. ?level= keeps the records at or above debug 5, info 9, warn 13 or error 17.",
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 20
+    },
+    "body": {
+      "description": "What happened, in words a person reads.",
+      "type": "string"
+    },
+    "attributes": {
+      "description": "The record's attributes, flat, a group's keys joined by dots, as OpenTelemetry keeps them; left out when it has none. actor and actorsource are who runs the process and where that name was read (event/v2), on every record mankit writes, always together. A Problem is the one nested value: an attribute in its own shape (problem/v2), so a reader decides by its type and reason; every other value is flat. Open, as each app logs its own attributes; a secret is never written: its value is [redacted], or the attribute is left out.",
+      "type": "object",
+      "properties": {
+        "actor": {
+          "description": "Who runs the process that wrote the record, the actor events name (event/v2 actor).",
+          "$ref": "../../event/v2/event.schema.json#/properties/actor"
+        },
+        "actorsource": {
+          "description": "Where the process's actor name was read, the first that gave one: env (NW_ACTOR), git (git's user.name) or os (the system's user name). event/v2's actorsource also has header, the NW-Actor header of a request; a process has none, so a record does not use it.",
+          "$ref": "../../event/v2/event.schema.json#/properties/actorsource"
+        }
+      },
+      "dependentRequired": {
+        "actor": [
+          "actorsource"
+        ],
+        "actorsource": [
+          "actor"
+        ]
+      }
+    },
+    "resource": {
+      "description": "The app that wrote the record, as OpenTelemetry names a service.",
+      "type": "object",
+      "required": [
+        "service.name",
+        "service.version"
+      ],
+      "properties": {
+        "service.name": {
+          "description": "The app's product ID.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "service.version": {
+          "description": "The app's version, as its build names it.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": {
+        "description": "Another resource attribute, as a string.",
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "severityText": {
+            "const": "DEBUG"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "severityNumber": {
+            "minimum": 5,
+            "maximum": 8
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "severityText": {
+            "const": "INFO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "severityNumber": {
+            "minimum": 9,
+            "maximum": 12
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "severityText": {
+            "const": "WARN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "severityNumber": {
+            "minimum": 13,
+            "maximum": 16
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "severityText": {
+            "const": "ERROR"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "severityNumber": {
+            "minimum": 17,
+            "maximum": 20
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

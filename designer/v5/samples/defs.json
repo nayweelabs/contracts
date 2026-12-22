@@ -1,0 +1,31 @@
+{
+  "problem": {
+    "at": "spec.board.display.layout",
+    "says": "layout is not a word the board knows",
+    "level": "warning"
+  },
+  "boardProblem": {
+    "code": "old_layout_version",
+    "at": "layout.yml",
+    "says": "layout.yml is older than layout/v1, so the board places nothing from it; hubman product migrate designer <folder> brings it up",
+    "level": "error"
+  },
+  "focus": {
+    "items": [
+      {
+        "order": 1,
+        "id": "f66a32b5234c46eb408ce45e62ab6d43",
+        "name": "CMP-KIOSK",
+        "kind": "Block",
+        "title": "The kiosk"
+      }
+    ],
+    "problems": [
+      {
+        "at": "design.yml: spec.focus.1",
+        "says": "CMP-GONE names nothing this design holds",
+        "level": "warning"
+      }
+    ]
+  }
+}
