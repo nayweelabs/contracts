@@ -32,13 +32,11 @@
       "by": "license"
     },
     {
-      "id": "events",
-      "title": "Live events",
-      "covers": "the /api/events stream",
-      "tier": "enterprise",
-      "startsOff": true,
-      "on": false,
-      "by": "license"
+      "id": "streaming-events",
+      "title": "Streaming events",
+      "covers": "GET /api/events, the live stream of the server's own events",
+      "tier": "free",
+      "on": true
     },
     {
       "id": "telemetry",
@@ -54,6 +52,13 @@
           "purpose": "where traces and metrics are sent"
         }
       ]
+    },
+    {
+      "id": "streaming-logs",
+      "title": "Streaming logs",
+      "covers": "GET /api/logs, the live stream of the server's own log",
+      "tier": "free",
+      "on": true
     }
   ],
   "errors": []
