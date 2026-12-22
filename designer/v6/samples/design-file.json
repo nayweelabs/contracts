@@ -48,8 +48,6 @@
           }
         ],
         "spacing": {
-          "members": 1,
-          "groups": 1.5,
           "tidy": 0.8
         }
       },

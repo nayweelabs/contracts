@@ -2,11 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v6 on, written once and referenced with $ref; a shape not here is designer/v5 defs', or designer/v4 defs' where v5 has none (CT-RULE-1). The document itself takes one of each, so its sample shows them.",
+  "description": "The shapes designer's answers share from designer/app/v6 on, written once and referenced with $ref; a shape not here is designer/v5 defs', or designer/v4 defs' where v5 has none (CT-RULE-1). v6 adds the air around and inside a box: the style properties margin and padding in the steps of spaceStep, and each box's air in the board answer. The document itself takes one of each, so its sample shows them.",
   "type": "object",
   "properties": {
     "document": {
       "$ref": "#/$defs/document"
+    },
+    "boardResolved": {
+      "$ref": "#/$defs/boardResolved"
+    },
+    "elementStyle": {
+      "$ref": "#/$defs/elementStyle"
     }
   },
   "additionalProperties": false,
@@ -58,6 +64,483 @@
           "$ref": "../v4/defs.schema.json#/$defs/document/allOf/6"
         }
       ]
+    },
+    "spaceStep": {
+      "description": "How much air a margin or a padding gives, on each side of a box, as a step of the design's spacing unit (definitions.yml settings.spacing-unit, its value in spacingUnit): none 0, tighter 1/8, tight 1/4, normal 1/2, wide 3/4 and wider 1 unit. A margin is the air outside a box's border: two boxes side by side stand apart by both their margins added. A padding is the air inside a box's border, between the wall and what the box holds, so a member stands from its group's wall by the group's padding and its own margin. This is the one place the steps and their fractions are written.",
+      "enum": [
+        "none",
+        "tighter",
+        "tight",
+        "normal",
+        "wide",
+        "wider"
+      ]
+    },
+    "styleProperties": {
+      "description": "designer/v4 defs' styleProperties, each property as it says, with margin and padding: what a style says about how a thing is drawn, each property one the board knows how to draw; a property a style leaves out is left to the layer before it. The values are fixed here and nowhere else.",
+      "type": "object",
+      "properties": {
+        "fill": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/fill"
+        },
+        "border-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-color"
+        },
+        "text-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/text-color"
+        },
+        "edge-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/edge-color"
+        },
+        "icon": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/icon"
+        },
+        "icon-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/icon-color"
+        },
+        "line-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-color"
+        },
+        "border-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-style"
+        },
+        "border-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-width"
+        },
+        "line-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-width"
+        },
+        "line-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-style"
+        },
+        "mark": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/mark"
+        },
+        "badge": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/badge"
+        },
+        "label": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/label"
+        },
+        "fade": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/fade"
+        },
+        "text": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/text"
+        },
+        "margin": {
+          "description": "The air outside a box's border, on each side, as a step of the spacing unit (spaceStep).",
+          "$ref": "#/$defs/spaceStep"
+        },
+        "padding": {
+          "description": "The air inside a box's border, on each side, between its wall and what it holds, as a step of the spacing unit (spaceStep).",
+          "$ref": "#/$defs/spaceStep"
+        }
+      },
+      "additionalProperties": false
+    },
+    "styleWritten": {
+      "description": "designer/v4 defs' styleWritten on the v6 styleProperties: a style as a design writes it: one style by name, its own properties, or a list of style names and properties taken in order, where the last to say a property wins.",
+      "oneOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/styleName"
+        },
+        {
+          "$ref": "#/$defs/styleProperties"
+        },
+        {
+          "description": "Style names and properties, in order; the last to say a property wins.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "A style by name, or properties of its own.",
+            "oneOf": [
+              {
+                "$ref": "../v4/defs.schema.json#/$defs/styleName"
+              },
+              {
+                "$ref": "#/$defs/styleProperties"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ruleThen": {
+      "description": "designer/v4 defs' ruleThen, each field as it says, its styles on the v6 styleWritten: what a rule draws.",
+      "type": "object",
+      "properties": {
+        "styles": {
+          "description": "The style the rule gives what it matches.",
+          "$ref": "#/$defs/styleWritten"
+        },
+        "for": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/for"
+        },
+        "onBlock": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/onBlock"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rule": {
+      "description": "designer/v4 defs' rule, each field as it says, its then the v6 ruleThen: one rule, the only link between what a thing is and how it looks.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/rule/properties/id"
+        },
+        "description": {
+          "$ref": "../v4/defs.schema.json#/$defs/rule/properties/description"
+        },
+        "given": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleGiven"
+        },
+        "when": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleWhen"
+        },
+        "then": {
+          "$ref": "#/$defs/ruleThen"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "elementStyles": {
+      "description": "designer/v4 defs' elementStyles on the v6 styleProperties: how one block, group or line asks for its own look, in its spec.ui-design.styles: style names and properties in order, the last to say a property wins, taken after every rule.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "description": "A style by name, or properties of its own.",
+        "oneOf": [
+          {
+            "$ref": "../v4/defs.schema.json#/$defs/styleName"
+          },
+          {
+            "$ref": "#/$defs/styleProperties"
+          }
+        ]
+      }
+    },
+    "styleOverlay": {
+      "description": "designer/v4 defs' styleOverlay, each field as it says, its style on the v6 styleProperties: a rule whose when holds only while something happens on the board (an action) or after an event, given as what it adds over the final style.",
+      "type": "object",
+      "properties": {
+        "rule": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/rule"
+        },
+        "action": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/action"
+        },
+        "event": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/event"
+        },
+        "style": {
+          "description": "What it adds over the final style; the style labels it lays on are given bound, in labels, never as a label here.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/styleProperties"
+            },
+            {
+              "not": {
+                "required": [
+                  "label"
+                ]
+              }
+            }
+          ]
+        },
+        "labels": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/labels"
+        },
+        "for": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/for"
+        },
+        "waits": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/waits"
+        }
+      },
+      "required": [
+        "rule",
+        "style"
+      ],
+      "oneOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/oneOf/0"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/oneOf/1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "boxStyle": {
+      "description": "designer/v4 defs' boxStyle, each property as it says, with margin and padding, which base-box and the built-in group rule always give: how a box (a block, a finding or a group) is drawn once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing.",
+      "type": "object",
+      "properties": {
+        "fill": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/fill"
+        },
+        "border-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/border-color"
+        },
+        "border-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/border-style"
+        },
+        "border-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/border-width"
+        },
+        "text-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/text-color"
+        },
+        "edge-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/edge-color"
+        },
+        "icon": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/icon"
+        },
+        "icon-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/icon-color"
+        },
+        "mark": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/mark"
+        },
+        "badge": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/badge"
+        },
+        "labels": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/labels"
+        },
+        "fade": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/fade"
+        },
+        "margin": {
+          "description": "The air outside the box's border, on each side (spaceStep); base-box gives normal.",
+          "$ref": "#/$defs/spaceStep"
+        },
+        "padding": {
+          "description": "The air inside the box's border, on each side, between its wall and what it holds (spaceStep); a group's built-in rule gives normal, every other box none.",
+          "$ref": "#/$defs/spaceStep"
+        }
+      },
+      "required": [
+        "fill",
+        "border-color",
+        "border-style",
+        "border-width",
+        "text-color",
+        "fade",
+        "margin",
+        "padding"
+      ],
+      "additionalProperties": false
+    },
+    "elementStyle": {
+      "description": "designer/v4 defs' elementStyle, each field as it says, on the v6 boxStyle, elementStyles and styleOverlay, and with a box's air in pixels: how one block, group or line is drawn in one view.",
+      "type": "object",
+      "properties": {
+        "style": {
+          "description": "The final style: a box style for a block, a finding or a group, a line style for a line.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/boxStyle"
+            },
+            {
+              "$ref": "../v4/defs.schema.json#/$defs/lineStyle"
+            }
+          ]
+        },
+        "applied": {
+          "description": "Each step that made the final style, in the order it was taken, with the styles it brought, so an inspector shows why the thing looks so: a rule by its id, or the thing's own ui-design.styles.",
+          "type": "array",
+          "items": {
+            "description": "One step.",
+            "oneOf": [
+              {
+                "description": "A rule.",
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "$ref": "../v4/defs.schema.json#/$defs/elementStyle/properties/applied/items/oneOf/0/properties/rule"
+                  },
+                  "styles": {
+                    "description": "The styles the rule brought, as a list: a lone name or map in its then is one item.",
+                    "$ref": "#/$defs/elementStyles"
+                  }
+                },
+                "required": [
+                  "rule",
+                  "styles"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "description": "The thing's own styles.",
+                "type": "object",
+                "properties": {
+                  "own": {
+                    "$ref": "../v4/defs.schema.json#/$defs/elementStyle/properties/applied/items/oneOf/1/properties/own"
+                  },
+                  "styles": {
+                    "description": "The styles the thing names itself.",
+                    "$ref": "#/$defs/elementStyles"
+                  }
+                },
+                "required": [
+                  "own",
+                  "styles"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "rules": {
+          "description": "The overlays for actions and events, in rule order; empty when none. Each thing carries its own, the same overlay repeated on every thing it reaches, so the page decides nothing.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/styleOverlay"
+          }
+        },
+        "marginPx": {
+          "description": "The box's margin in pixels, on each side: its style's margin step times the spacing unit (spaceStep), worked out by e-designer so the page lays the board out and decides nothing. Given for a box, never for a line.",
+          "type": "number",
+          "minimum": 0
+        },
+        "paddingPx": {
+          "description": "The box's padding in pixels, on each side: its style's padding step times the spacing unit (spaceStep), worked out by e-designer so the page lays the board out and decides nothing. Given for a box, never for a line.",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "style",
+        "applied",
+        "rules"
+      ],
+      "oneOf": [
+        {
+          "description": "A box: its air in pixels.",
+          "properties": {
+            "style": {
+              "description": "A box style, which always gives margin and padding.",
+              "required": [
+                "margin",
+                "padding"
+              ]
+            }
+          },
+          "required": [
+            "marginPx",
+            "paddingPx"
+          ]
+        },
+        {
+          "description": "A line: no air.",
+          "properties": {
+            "style": {
+              "description": "A line style, which has no margin.",
+              "not": {
+                "required": [
+                  "margin"
+                ]
+              }
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "marginPx"
+                ]
+              },
+              {
+                "required": [
+                  "paddingPx"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "boardResolved": {
+      "description": "designer/v4 defs' boardResolved, each field as it says, but its display's spacing holds only rings and tidy: design.yml's spec.board with every default filled in by e-designer, so the page holds no default of its own.",
+      "type": "object",
+      "properties": {
+        "display": {
+          "description": "How the board opens: opinions that travel with the design, each still a toggle afterwards.",
+          "type": "object",
+          "properties": {
+            "groupsOpen": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/groupsOpen"
+            },
+            "allFindings": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/allFindings"
+            },
+            "focus": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/focus"
+            },
+            "follow": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/follow"
+            },
+            "layout": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/layout"
+            },
+            "hexagon": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/hexagon"
+            },
+            "spacing": {
+              "description": "How far apart the board puts what margin and padding do not: each dial multiplies one gap of the spacing unit and is never a pixel count. The air around and inside each box is its style's margin and padding (spaceStep); the dials members, groups and components of designer/v5 went into them.",
+              "type": "object",
+              "properties": {
+                "rings": {
+                  "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/rings"
+                },
+                "tidy": {
+                  "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/tidy"
+                }
+              },
+              "required": [
+                "rings",
+                "tidy"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "groupsOpen",
+            "allFindings",
+            "focus",
+            "follow",
+            "layout",
+            "hexagon",
+            "spacing"
+          ],
+          "additionalProperties": false
+        },
+        "canvas": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/canvas"
+        },
+        "ui": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/ui"
+        }
+      },
+      "required": [
+        "display",
+        "canvas",
+        "ui"
+      ],
+      "additionalProperties": false
+    },
+    "spacingUnit": {
+      "description": "The design's spacing unit in pixels, the one length every step of spaceStep and every spacing dial is a share of: definitions.yml settings.spacing-unit, built in as 42.",
+      "type": "number",
+      "default": 42,
+      "exclusiveMinimum": 0
     }
   }
 }

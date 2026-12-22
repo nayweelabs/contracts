@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/design-file.schema.json",
   "title": "DesignFile",
-  "description": "A design's design.yml in the form naywee/designer/design/v5: designer/v4's design-file (designer/v4/design-file.schema.json), its kind and spec referred to there, on the design/v5 document (designer/v6 defs.schema.json). layout.yml stays designer/v4's layout-file (layout/v2).",
+  "description": "A design's design.yml in the form naywee/designer/design/v5: designer/v4's design-file (designer/v4/design-file.schema.json), its kind and each spec field referred to there, on the design/v5 document (designer/v6 defs.schema.json), but its board's spacing describes only the dials rings and tidy, as margin and padding took the others. layout.yml stays designer/v4's layout-file (layout/v2).",
   "allOf": [
     {
       "$ref": "defs.schema.json#/$defs/document"
@@ -14,7 +14,73 @@
       "$ref": "../v4/design-file.schema.json#/properties/kind"
     },
     "spec": {
-      "$ref": "../v4/design-file.schema.json#/properties/spec"
+      "description": "What the design says of itself. Every field is optional; e-designer fills in a default for each one left out.",
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "$ref": "../v4/design-file.schema.json#/properties/spec/properties/purpose"
+        },
+        "description": {
+          "$ref": "../v4/design-file.schema.json#/properties/spec/properties/description"
+        },
+        "implementation": {
+          "$ref": "../v4/design-file.schema.json#/properties/spec/properties/implementation"
+        },
+        "focus": {
+          "$ref": "../v4/design-file.schema.json#/properties/spec/properties/focus"
+        },
+        "board": {
+          "description": "How the board opens and draws what is not a look: canvas, display, views and ui. e-designer refuses a section it does not read.",
+          "type": "object",
+          "properties": {
+            "canvas": {
+              "$ref": "../v4/design-file.schema.json#/properties/spec/properties/board/properties/canvas"
+            },
+            "display": {
+              "description": "How the board opens: opinions that travel with the design, each still a toggle afterwards. e-designer refuses a key it does not read, and asks containersOpen to be renamed groupsOpen.",
+              "type": "object",
+              "properties": {
+                "groupsOpen": {
+                  "$ref": "../v4/design-file.schema.json#/properties/spec/properties/board/properties/display/properties/groupsOpen"
+                },
+                "allFindings": {
+                  "$ref": "../v4/design-file.schema.json#/properties/spec/properties/board/properties/display/properties/allFindings"
+                },
+                "focus": {
+                  "$ref": "../v4/design-file.schema.json#/properties/spec/properties/board/properties/display/properties/focus"
+                },
+                "follow": {
+                  "$ref": "../v4/design-file.schema.json#/properties/spec/properties/board/properties/display/properties/follow"
+                },
+                "layout": {
+                  "$ref": "../v4/design-file.schema.json#/properties/spec/properties/board/properties/display/properties/layout"
+                },
+                "hexagon": {
+                  "$ref": "../v4/design-file.schema.json#/properties/spec/properties/board/properties/display/properties/hexagon"
+                },
+                "spacing": {
+                  "description": "How far apart the board puts what margin and padding do not: each dial multiplies one gap of the spacing unit and is never a pixel count; a dial left out is the built-in one. The air around and inside each box is its style's margin and padding (designer/v6 defs spaceStep); the dials members, groups and components of design/v4 went into them, and nw-designer project migrate moves them.",
+                  "type": "object",
+                  "properties": {
+                    "rings": {
+                      "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/rings"
+                    },
+                    "tidy": {
+                      "$ref": "defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/tidy"
+                    }
+                  }
+                }
+              }
+            },
+            "views": {
+              "$ref": "../v4/design-file.schema.json#/properties/spec/properties/board/properties/views"
+            },
+            "ui": {
+              "$ref": "../v4/design-file.schema.json#/properties/spec/properties/board/properties/ui"
+            }
+          }
+        }
+      }
     }
   }
 }

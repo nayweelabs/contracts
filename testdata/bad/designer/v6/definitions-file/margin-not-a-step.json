@@ -1,0 +1,14 @@
+{
+  "apiVersion": "naywee/designer/design/v5",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "styles": {
+      "roomy": {
+        "margin": "huge"
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/board.schema.json",
   "title": "board",
-  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v6 (designer/app/v6), its data as designer/v5's, but each document it carries is in the design form naywee/designer/design/v5 (designer/v6 defs.schema.json document).",
+  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v6 (designer/app/v6), its data as designer/v5's, but each document it carries is in the design form naywee/designer/design/v5 (designer/v6 defs.schema.json document), each box carries its margin and padding, as a step and in pixels, the spacing dials are only rings and tidy, and the answer gives the spacing unit.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v5's board data (designer/v5/board.schema.json), each field referred to there, but its contents are designer/v6's, each document a design/v5 one.",
+          "description": "designer/v5's board data (designer/v5/board.schema.json), each field referred to there, but its contents are designer/v6's, each document a design/v5 one, its resolved board and styles designer/v6 defs', and it gives the spacing unit.",
           "type": "object",
           "properties": {
             "contents": {
@@ -39,7 +39,8 @@
               "$ref": "design-contents.schema.json#/allOf/1/properties/data"
             },
             "resolved": {
-              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/resolved"
+              "description": "design.yml's spec.board resolved, every default filled (designer/v6 defs boardResolved).",
+              "$ref": "defs.schema.json#/$defs/boardResolved"
             },
             "components": {
               "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/components"
@@ -60,7 +61,18 @@
               "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/layoutPages"
             },
             "styles": {
-              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/styles"
+              "description": "How every block, group and line is drawn, per view the board draws, by the view's name and then the thing's id, worked out by e-designer from the styles, colours and rules of every layer and each thing's own ui-design.styles, so the page draws it and decides nothing.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "One view's things, by id.",
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "defs.schema.json#/$defs/elementStyle"
+                },
+                "propertyNames": {
+                  "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/styles/additionalProperties/propertyNames"
+                }
+              }
             },
             "colors": {
               "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/colors"
@@ -100,6 +112,10 @@
             },
             "problems": {
               "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/problems"
+            },
+            "spacingUnit": {
+              "description": "The spacing unit the board is laid out in, in pixels (designer/v6 defs spacingUnit), so the page multiplies the rings and tidy dials by it and keeps no unit of its own.",
+              "$ref": "defs.schema.json#/$defs/spacingUnit"
             }
           },
           "required": [
@@ -118,7 +134,8 @@
             "bindings",
             "findings",
             "refused",
-            "problems"
+            "problems",
+            "spacingUnit"
           ],
           "additionalProperties": false
         }

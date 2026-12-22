@@ -1227,9 +1227,6 @@
         ],
         "layout": "rows",
         "spacing": {
-          "components": 2,
-          "groups": 1,
-          "members": 1,
           "rings": 1,
           "tidy": 1
         }
@@ -1329,8 +1326,12 @@
             "border-width": "normal",
             "fade": "none",
             "fill": "panel",
-            "text-color": "ink"
-          }
+            "text-color": "ink",
+            "margin": "normal",
+            "padding": "none"
+          },
+          "marginPx": 21,
+          "paddingPx": 0
         },
         "f66a32b5234c46eb408ce45e62ab6d43": {
           "applied": [
@@ -1375,8 +1376,12 @@
             "fade": "none",
             "fill": "panel",
             "mark": "✓",
-            "text-color": "good"
-          }
+            "text-color": "good",
+            "margin": "normal",
+            "padding": "none"
+          },
+          "marginPx": 21,
+          "paddingPx": 0
         }
       },
       "structure": {
@@ -1419,7 +1424,8 @@
               "styles": [
                 {
                   "border-style": "dashed",
-                  "fade": "aside"
+                  "fade": "aside",
+                  "margin": "wide"
                 }
               ]
             }
@@ -1450,8 +1456,12 @@
             "border-width": "normal",
             "fade": "aside",
             "fill": "panel",
-            "text-color": "ink"
-          }
+            "text-color": "ink",
+            "margin": "wide",
+            "padding": "none"
+          },
+          "marginPx": 31.5,
+          "paddingPx": 0
         },
         "44c9b2e1a64cccba976ea3dbdcece900": {
           "applied": [
@@ -1488,8 +1498,12 @@
             "border-width": "normal",
             "fade": "none",
             "fill": "panel",
-            "text-color": "ink"
-          }
+            "text-color": "ink",
+            "margin": "normal",
+            "padding": "none"
+          },
+          "marginPx": 21,
+          "paddingPx": 0
         },
         "821bec057626f8e306a4bcbd7a4e277d": {
           "applied": [
@@ -1559,8 +1573,12 @@
             "border-width": "normal",
             "fade": "none",
             "fill": "bg",
-            "text-color": "ink"
-          }
+            "text-color": "ink",
+            "margin": "normal",
+            "padding": "normal"
+          },
+          "marginPx": 21,
+          "paddingPx": 21
         },
         "f66a32b5234c46eb408ce45e62ab6d43": {
           "applied": [
@@ -1605,8 +1623,12 @@
             "fade": "none",
             "fill": "panel",
             "mark": "✓",
-            "text-color": "good"
-          }
+            "text-color": "good",
+            "margin": "normal",
+            "padding": "none"
+          },
+          "marginPx": 21,
+          "paddingPx": 0
         },
         "fb69409b91401fe946337d62e762ce91": {
           "applied": [
@@ -1660,8 +1682,12 @@
               }
             ],
             "text-color": "ink",
-            "icon-color": "teal"
-          }
+            "icon-color": "teal",
+            "margin": "normal",
+            "padding": "normal"
+          },
+          "marginPx": 21,
+          "paddingPx": 21
         }
       }
     },
@@ -1705,7 +1731,8 @@
         ],
         "title": "A full bank refuses rather than picking a door twice"
       }
-    ]
+    ],
+    "spacingUnit": 42
   },
   "errors": [],
   "kind": "Board",
