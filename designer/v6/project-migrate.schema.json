@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/project-migrate.schema.json",
   "title": "project migrate",
-  "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written. In contract v6 (designer/app/v6), its data as designer/v5's.",
+  "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written. In contract v6 (designer/app/v6), its data as designer/v5's, but its design files step brings a design to the form design/v5 and says how it moved the spacing dials that went into margin and padding.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,8 +31,83 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v5's project migrate answer (designer/v5/project-migrate.schema.json).",
-          "$ref": "../v5/project-migrate.schema.json#/allOf/1/properties/data"
+          "description": "designer/v5's project migrate data, which is designer/v4's (designer/v4/project-migrate.schema.json), each field referred to there, but its design files step is designer/v6's.",
+          "type": "array",
+          "items": {
+            "description": "One design: its id, and what each step of the migration (links, layout, design files, then styles, in that order, since the design files step reads what the links and layout steps leave and the styles step reads design/v5) found or did in it.",
+            "type": "object",
+            "required": [
+              "design",
+              "designFiles",
+              "links",
+              "layout"
+            ],
+            "properties": {
+              "design": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/design"
+              },
+              "designFiles": {
+                "description": "The design files step: each resource file, design.yml and definitions.yml brought to the current form, design/v5, from the form before it (apiversion/v2/forms.yaml), each file rewritten whole where it stands; from design/v4, design.yml's spacing dials members, groups and components move to rules in definitions.yml that give margin and padding (designer/v6 defs spaceStep); or why there was nothing to do.",
+                "type": "object",
+                "required": [
+                  "moves"
+                ],
+                "properties": {
+                  "nothing": {
+                    "description": "Why this step had nothing to do, in words for people: every file of the design is already design/v5; present only then, and then moves is empty and steps absent.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "moves": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/moves"
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): each word designer/v4's design files step says, meaning what its code says there, and from design/v4: spacing_to_margin, a design.yml spacing dial, groups or components, moved to the margin of a rule in definitions.yml (a rule given \"*\" for components, given kind Group for groups), since the gap the dial gave is now the margins of the two boxes added; spacing_to_padding, the dial members moved to the padding of a rule given kind Group, the air between a group's wall and its members; spacing_rounded, a dial whose gap no step gives exactly, written as the nearest step (spaceStep) and said with the dial's value and the step, so a person can check the look; each dial leaves design.yml once moved.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/said/items/properties/text"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "steps": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/steps"
+                  }
+                },
+                "if": {
+                  "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/if"
+                },
+                "then": {
+                  "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/then"
+                },
+                "additionalProperties": false
+              },
+              "links": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/links"
+              },
+              "layout": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/layout"
+              },
+              "styles": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles"
+              }
+            },
+            "additionalProperties": false
+          }
         }
       }
     }
