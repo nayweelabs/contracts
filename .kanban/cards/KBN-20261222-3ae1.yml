@@ -1,0 +1,28 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261222-3ae1
+  title: mankit v5 samples match mankit epic
+  created_at: 2026-12-22T11:38:23.541Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: review
+  order: 0.5
+  tags: [fix, 'product:contracts', 'feature:diagnose', 'epic:mankit/actor-and-watching']
+  work:
+    agent: claude-sonnet-5-5
+    branch: fix/mankit-v5-samples/diagnose
+  description: |
+    #fix #product:contracts #feature:diagnose #epic:mankit/actor-and-watching
+
+    # mankit/v5 samples match mankit's epic
+
+    ## Why
+    ADR-E9 retired the feature id `events`: `streaming-events` and `streaming-logs` are free and start on. The diagnostics sample's left-out words must follow mankit's redact rule.
+
+    ## What
+    - feature-list sample: `events` becomes `streaming-events`, and `streaming-logs` is added, both free and on.
+    - diagnostics-report sample: the secret-word line follows the redact package's words.
+
+    ## Done when
+    - [ ] The contracts pull request is merged.
