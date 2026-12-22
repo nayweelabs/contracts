@@ -1,0 +1,14 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261222-bcb1
+  title: One form for epic tags on cards
+  created_at: 2026-12-22T14:47:11.506Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999850988388
+  tags: [chore, 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: "## Why\nAuditor run 2 (MVP See who does what, ca60), note 5: the contracts cards for that MVP carry `epic:mankit/actor-and-watching`, while their pull requests carry the label `epic:actor-and-watching`.\n\n## What\n- Settle one form for an epic tag on contracts cards, and make the cards and labels match it.\n\n## Done when\n- [ ] Cards and pull request labels use the same epic form.\n"
