@@ -108,6 +108,14 @@ forms:
     app: kanban
     kinds: [Help]
     note: "Answers of nw-kanban, contract v1, on envelope/v3 with problem/v2, from mankit v5 on. Its version answer is contracts version/v2 and its help answer mankit/v4's Help; its other answers have no schema of their own yet"
+  - new: naywee/rule-kit/rule/v1
+    app: rule-kit
+    kinds: [Rule]
+    note: "A rule file a person writes for rule-kit, the Rule engine a product carries (rule-kit/v1 rule): given, when and then, its actions run, event and notify. Read only from the product's config folder on this machine, never from a repository"
+  - new: naywee/rule-kit/log/v1
+    app: rule-kit
+    kinds: [RuleRun]
+    note: "rule-kit's run log, one RuleRun per rule fired by an event (rule-kit/v1 rule-run): the event, its trace and each action with its result; rule log reads it"
   - new: elderlygate/work-records/log/v1
     old: [org/work-record/v1]
     app: work-records

@@ -1,0 +1,30 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v1",
+  "kind": "Rule",
+  "metadata": {
+    "id": "card-to-file"
+  },
+  "spec": {
+    "description": "When a card is closed, write its id as JSON for the shop's report.",
+    "given": {
+      "source": "/designer/shop"
+    },
+    "when": {
+      "event": "designer.card.closed"
+    },
+    "then": [
+      {
+        "run": {
+          "program": "jq",
+          "args": [
+            "-n",
+            "--arg",
+            "card",
+            "{data.card}",
+            "{{card: $card}}"
+          ]
+        }
+      }
+    ]
+  }
+}

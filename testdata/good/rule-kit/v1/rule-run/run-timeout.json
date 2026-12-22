@@ -1,0 +1,27 @@
+{
+  "apiVersion": "naywee/rule-kit/log/v1",
+  "kind": "RuleRun",
+  "metadata": {
+    "rule": "slow-sync",
+    "event": "0002"
+  },
+  "spec": {
+    "type": "control-room.pull.merged",
+    "source": "/designer/shop",
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+    "startedAt": "2026-11-11T12:00:00Z",
+    "endedAt": "2026-11-11T12:01:00Z",
+    "actions": [
+      {
+        "run": {
+          "program": "sync-shop",
+          "args": []
+        },
+        "result": "failed",
+        "error": {
+          "code": "timeout"
+        }
+      }
+    ]
+  }
+}
