@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"sort"
 	"strings"
 	"testing"
 
@@ -20,6 +21,7 @@ var steps = map[string]struct {
 	"designer/v1-v2":       {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
 	"designer/v2-v3":       {contracts.UpgradeDesignerV3, designerSchema("v2"), designerSchema("v3")},
 	"designer/v3-v4":       {contracts.UpgradeDesignerV4, designerSchema("v3"), designerSchema("v4")},
+	"designer/v4-v5":       {contracts.UpgradeDesignerV5, designerSchema("v4"), designerSchema("v5")},
 	"mankit/v1-v2":         {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
@@ -30,6 +32,7 @@ var steps = map[string]struct {
 	"license-file/v2-v3":   {contracts.UpgradeLicenseFile, fixed("mankit/v3/license-file.schema.json"), fixed("mankit/v4/license-file.schema.json")},
 	"envelope/v2-v3":       {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
 	"problem/v1-v2":        {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
+	"event/v1-v2":          {contracts.UpgradeEvent, fixed("event/v1/event.schema.json"), fixed("event/v2/event.schema.json")},
 	"question/v1-v2":       {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
 	"version/v1-v2":        {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
 	"mankit/v3-v4":         {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
@@ -243,6 +246,63 @@ func TestReasonOfAndTakenFileAreTheOneMapping(t *testing.T) {
 	for file, taken := range map[string]bool{"block/a.yml": true, "/home/me/a.yml": false, "C:/a.yml": false, "../a.yml": false, "~/a.yml": false} {
 		if contracts.TakenFile(file) != taken {
 			t.Errorf("TakenFile(%q) = %v", file, !taken)
+		}
+	}
+}
+
+// TestProblemListsInV5 holds that the schemas say where a designer/app/v5 answer keeps problems with a level.
+func TestProblemListsInV5(t *testing.T) {
+	want := map[string][][]string{
+		"Board":          {{"problems"}, {"contents", "board", "problems"}, {"contents", "focus", "problems"}},
+		"DesignContents": {{"board", "problems"}, {"focus", "problems"}},
+		"Config":         {{"problems"}},
+		"Focus":          {{"problems"}},
+		"IconList":       {{"refused"}},
+		"Block":          nil,
+	}
+	for kind, paths := range want {
+		got, err := contracts.ProblemListsIn(kind)
+		if err != nil {
+			t.Fatalf("%s: %v", kind, err)
+		}
+		sort.Slice(got, func(i, j int) bool { return strings.Join(got[i], "/") < strings.Join(got[j], "/") })
+		sort.Slice(paths, func(i, j int) bool { return strings.Join(paths[i], "/") < strings.Join(paths[j], "/") })
+		if !reflect.DeepEqual(got, paths) {
+			t.Errorf("%s: problems are kept at %v, want %v", kind, got, paths)
+		}
+	}
+}
+
+// TestEveryV5KindWithProblemsIsFound holds that the walk misses no kind whose schema refers to a problem, so a list in a shape it does not follow fails here.
+func TestEveryV5KindWithProblemsIsFound(t *testing.T) {
+	files, err := filepath.Glob("designer/v5/*.schema.json")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("no designer/v5 schemas: %v", err)
+	}
+	for _, f := range files {
+		name := filepath.Base(f)
+		if name == "defs.schema.json" {
+			continue
+		}
+		raw, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := string(raw)
+		refers := strings.Contains(text, "defs.schema.json#/$defs/problem\"") || strings.Contains(text, "defs.schema.json#/$defs/boardProblem\"") || strings.Contains(text, "defs.schema.json#/$defs/focus\"")
+		var kind string
+		for _, word := range strings.Split(strings.TrimSuffix(name, ".schema.json"), "-") {
+			kind += strings.ToUpper(word[:1]) + word[1:]
+		}
+		got, err := contracts.ProblemListsIn(kind)
+		if err != nil {
+			t.Fatalf("%s: %v", kind, err)
+		}
+		if refers && len(got) == 0 {
+			t.Errorf("%s refers to a problem but no list of problems is found in it", kind)
+		}
+		if !refers && len(got) > 0 {
+			t.Errorf("%s has problem lists %v but does not refer to a problem", kind, got)
 		}
 	}
 }

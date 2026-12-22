@@ -1,0 +1,32 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261218-11e0
+  title: 'event/v2: who caused an event'
+  created_at: 2026-12-18T17:11:23.909Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: 'Events say who caused them: actor and actorsource'
+  tags: [feature, 'product:contracts', 'feature:actor-events']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    #feature #product:contracts #feature:actor-events
+
+    # event/v2: who caused an event
+
+    ## Why
+    The owner wants to see who did what, live (G-STACK-20: NW_ACTOR names who runs a command). event/v1 allows no field beyond its list, so an event cannot say who caused it.
+
+    ## What
+    - `event/v2/event.schema.json`: event/v1 with `actor` and `actorsource` (env, git, os), two flat CloudEvents extension attributes, each needing the other.
+    - `UpgradeEvent`, the step from event/v1, with its upgrade pair.
+    - `mankit/v5/stream.gapped.schema.json`: the gapped event on event/v2.
+
+    ## Done when
+    - The samples, bad files and the upgrade pair pass CI, and mankit can pin the release.
+  lifecycle:
+    done_at: 2026-12-18T17:11:49.366Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

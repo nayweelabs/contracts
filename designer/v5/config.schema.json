@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/config.schema.json",
+  "title": "config",
+  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v5 (designer/app/v5), its data as designer/v4's, but each problem also says its level and, when it is about one resource, its target (designer/v5/defs.schema.json).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v5"
+        },
+        "kind": {
+          "description": "Always Config, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Config"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v5, the contract version this schema belongs to.",
+              "const": "v5"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v4's config data (designer/v4/config.schema.json), each field referred to there, but its problems are designer/v5's, each with its level.",
+          "type": "object",
+          "properties": {
+            "sections": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/sections"
+            },
+            "settings": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/settings"
+            },
+            "definitions": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/definitions"
+            },
+            "readings": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings"
+            },
+            "styles": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/styles"
+            },
+            "colors": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/colors"
+            },
+            "kindStyles": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/kindStyles"
+            },
+            "labelStyles": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/labelStyles"
+            },
+            "rules": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/rules"
+            },
+            "problems": {
+              "description": "designer/v4 config's problems, as its description says, each a designer/v5 problem with its level and target.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/problem"
+              }
+            },
+            "moved": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/moved"
+            },
+            "releaseLanes": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/releaseLanes"
+            },
+            "purposes": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/purposes"
+            },
+            "apiVersion": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/apiVersion"
+            },
+            "origins": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/origins"
+            },
+            "kinds": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/kinds"
+            },
+            "unavailable": {
+              "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/unavailable"
+            }
+          },
+          "required": [
+            "sections",
+            "definitions",
+            "styles",
+            "colors",
+            "kindStyles",
+            "labelStyles",
+            "rules",
+            "problems",
+            "moved",
+            "releaseLanes",
+            "purposes",
+            "apiVersion",
+            "origins",
+            "unavailable",
+            "kinds"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

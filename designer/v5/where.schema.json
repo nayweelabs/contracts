@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/where.schema.json",
+  "title": "where",
+  "description": "Which design the flags, the environment and the current folder pick, where it is kept and how it was found, from design path. It only reads, so a script learns the design's folder without parsing the sentence other commands print. In contract v5 (designer/app/v5), its data as designer/v4's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v5"
+        },
+        "kind": {
+          "description": "Always Where, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Where"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v5, the contract version this schema belongs to.",
+              "const": "v5"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v4's where answer (designer/v4/where.schema.json).",
+          "$ref": "../v4/where.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}

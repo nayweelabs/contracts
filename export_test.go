@@ -31,3 +31,6 @@ func ValidateInline(schema string, doc []byte) error {
 	}
 	return invalidOf(s.Validate(parsed), func(string) any { return value })
 }
+
+// ProblemListsIn lets the tests ask where a designer/app/v5 answer keeps problems with a level.
+var ProblemListsIn = problemListsIn

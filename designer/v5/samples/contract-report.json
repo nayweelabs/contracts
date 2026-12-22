@@ -1,0 +1,39 @@
+{
+  "apiVersion": "naywee/designer/app/v5",
+  "kind": "ContractReport",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.18.0",
+    "contract": "v5"
+  },
+  "data": {
+    "findings": [
+      {
+        "rule": "undeclared",
+        "block": "a555d67d6bd04d4cfbfd068444908856",
+        "name": "CMP-STORE",
+        "title": "Store",
+        "fields": [
+          "status"
+        ],
+        "flows": [
+          "32556cd899089c4ccaa04e5833ec3b4d"
+        ],
+        "message": "a flow writes status into CMP-STORE and its block does not say so. The journey knows something the block does not."
+      }
+    ],
+    "counts": {
+      "declared": 2,
+      "unstated": 1,
+      "undeclared": 1,
+      "unexercised": 0,
+      "misplaced": 0,
+      "unknown": 0
+    },
+    "flows": [
+      "32556cd899089c4ccaa04e5833ec3b4d"
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,8 @@
+{
+  "boardProblem": {
+    "code": "update_available",
+    "at": "design.yml",
+    "says": "nw-designer 5.1.0 is out",
+    "level": "notice"
+  }
+}

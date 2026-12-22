@@ -1,0 +1,9 @@
+{
+  "boardProblem": {
+    "code": "undeclared_style",
+    "at": "block/f66a32b5234c46eb408ce45e62ab6d43.yml: spec.ui-design.styles",
+    "says": "glass is not declared",
+    "level": "warning",
+    "target": "CMP-KIOSK"
+  }
+}
