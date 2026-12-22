@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/designer.meta.changed.schema.json",
+  "title": "meta changed",
+  "description": "The version or the git facts moved, so a board reads them again. Sent while live events are on, from the revision's own fingerprint of the part. On event/v2 (designer/v5), it names who made the change (actor), when the store's change log knows.",
+  "allOf": [
+    {
+      "$ref": "../../event/v2/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "$ref": "../v4/designer.meta.changed.schema.json#/allOf/1/properties/source"
+        },
+        "type": {
+          "$ref": "../v4/designer.meta.changed.schema.json#/allOf/1/properties/type"
+        },
+        "subject": {
+          "$ref": "../v4/designer.meta.changed.schema.json#/allOf/1/properties/subject"
+        },
+        "data": {
+          "$ref": "../v4/designer.meta.changed.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}

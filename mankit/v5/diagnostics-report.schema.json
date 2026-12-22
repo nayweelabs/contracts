@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/diagnostics-report.schema.json",
+  "title": "diagnostics report",
+  "description": "The report a command writes when it is given --diagnose, which every command of every app on mankit takes: what ran, where, how it went and with which settings, so a person can share it when a command fails on their machine. mankit writes it for every app, whether the command worked or failed, as diagnostics/<metadata.id>.json in the app's own data folder (G-STACK-8), readable only by its user, and keeps the last ten. It is meant to be shared, so it never holds the contents of a file, a token, a license key or the license text: a value is left out when mankit's redact rules mark its name secret (the redact package of mankit is the one home of which names those are); in the command line, a flag's value is written as [redacted] when its name is secret, as is an argument the command marks secret (such as the key of license add), and the user and password of a URL in an argument are taken out; a setting's or a variable's value is left out and marked redacted when its name is secret, when the setting is secret, and for every NW_ variable outside the safe list (spec.variables); a redacted value is also taken out of every other field, such as an error that quotes it; and the home folder is written as ~. spec.leftOut says what was left out. One mankit version writes a report and people and tools read it later, so its shapes allow no fields beyond those listed (CT-RULE-4), but for each product's facts, which are the product's own.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the report is in, so a reader knows which schema it meets (ADR-S15, apiversion/v2/forms.yaml).",
+      "const": "naywee/mankit/diagnostics/v1"
+    },
+    "kind": {
+      "description": "Always DiagnosticsReport, the kind of this document.",
+      "const": "DiagnosticsReport"
+    },
+    "metadata": {
+      "description": "Which report this is: its name, when it was written, and the tool and version that wrote it.",
+      "type": "object",
+      "required": [
+        "id",
+        "time",
+        "tool",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "description": "The report's name, also its file name without .json: the time the run ended in UTC (yyyymmdd-hhmmss.nnnnnnnnn), so names sort oldest first, then the command's words joined by hyphens, such as 20261218-153012.123456789-nw-acme-thing-show.",
+          "type": "string",
+          "pattern": "^[0-9]{8}-[0-9]{6}\\.[0-9]{9}-[a-z0-9-]+$"
+        },
+        "time": {
+          "description": "When the run ended and the report was written, RFC 3339 in UTC.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "tool": {
+          "description": "The product id of the app that ran (G-PLAN-12), which names the data folder the report is in.",
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/$defs/productId"
+        },
+        "version": {
+          "description": "The app's version as it gives it, such as 1.4.0, or what Go's build information says for a dev build, such as (devel).",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "The run: the machine and build it ran on, the command, its steps and result, the folders, settings and variables it used, the app's own facts, and what the report left out.",
+      "type": "object",
+      "required": [
+        "environment",
+        "command",
+        "steps",
+        "result",
+        "paths",
+        "settings",
+        "variables",
+        "facts",
+        "leftOut"
+      ],
+      "properties": {
+        "environment": {
+          "description": "The machine and the build the command ran on.",
+          "type": "object",
+          "required": [
+            "os",
+            "arch",
+            "wsl",
+            "go",
+            "line",
+            "released"
+          ],
+          "properties": {
+            "os": {
+              "description": "The operating system, as Go names it, such as linux or darwin.",
+              "type": "string",
+              "minLength": 1
+            },
+            "arch": {
+              "description": "The processor architecture, as Go names it, such as amd64 or arm64.",
+              "type": "string",
+              "minLength": 1
+            },
+            "wsl": {
+              "description": "True when the program ran under Windows Subsystem for Linux, as /proc/version says, where the clipboard, the browser and paths act differently.",
+              "type": "boolean"
+            },
+            "go": {
+              "description": "The Go version the program was built with, such as go1.26.0.",
+              "type": "string",
+              "minLength": 1
+            },
+            "line": {
+              "description": "The product line the build was stamped with (V-10), such as 1; 0 for a build stamped with none, such as a dev build.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "released": {
+              "description": "True for a release build, stamped with a release tag (ADR-L5); false for a dev build, which keeps its own folders.",
+              "type": "boolean"
+            },
+            "commit": {
+              "description": "The source commit the program was built from, as Go's build information gives it, with +dirty when the tree had changes; left out when the build has none.",
+              "type": "string",
+              "minLength": 1
+            },
+            "mankit": {
+              "description": "The version of mankit built into the program, such as v5.12.0; left out when the build information names none.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "command": {
+          "description": "The command that ran and how long it took.",
+          "type": "object",
+          "required": [
+            "program",
+            "line",
+            "start",
+            "end",
+            "durationMs"
+          ],
+          "properties": {
+            "program": {
+              "description": "The program's name on the command line, such as nw-acme (G-STACK-10).",
+              "type": "string",
+              "minLength": 1
+            },
+            "line": {
+              "description": "The command as it was understood: the command's path, each flag given as --name or --name=value, then its arguments. A flag whose name is secret shows [redacted] as its value; an argument the command marks secret, such as the key of license add, is [redacted]; a URL keeps its scheme, host and path, its user and password taken out.",
+              "type": "string",
+              "minLength": 1
+            },
+            "start": {
+              "description": "When the command started, RFC 3339 in UTC.",
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "description": "When the command ended, RFC 3339 in UTC.",
+              "type": "string",
+              "format": "date-time"
+            },
+            "durationMs": {
+              "description": "How long the command took, in milliseconds, from start to end.",
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "steps": {
+          "description": "The steps the app and mankit marked while the command ran, in the order they ended, each with its timing, so a slow or failing part shows. At most 1000 are kept; stepsLeftOut counts the rest.",
+          "type": "array",
+          "items": {
+            "description": "One step.",
+            "type": "object",
+            "required": [
+              "name",
+              "start",
+              "durationMs"
+            ],
+            "properties": {
+              "name": {
+                "description": "What the step did, in the app's words, such as read designs.",
+                "type": "string",
+                "minLength": 1
+              },
+              "start": {
+                "description": "When the step started, RFC 3339 in UTC.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "durationMs": {
+                "description": "How long the step took, in milliseconds.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "error": {
+                "description": "The step's error, as a person reads it; left out when the step worked.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "stepsLeftOut": {
+          "description": "How many steps past the first 1000 were not kept, so a long-running server's report stays small; left out when none were.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "result": {
+          "description": "How the command ended: ok, or its error with the codes a program decides by (G-STACK-15). ok true means exit 0 and no error.",
+          "type": "object",
+          "required": [
+            "ok",
+            "exit"
+          ],
+          "properties": {
+            "ok": {
+              "description": "True when the command did what was asked: it exited 0 with no error.",
+              "type": "boolean"
+            },
+            "exit": {
+              "description": "The exit code the command gave: 0 when it went well, 1 for a failure, 2 for a usage mistake, 3 for a change that was refused.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "error": {
+              "description": "The error as a person reads it; left out when the command worked.",
+              "type": "string",
+              "minLength": 1
+            },
+            "codes": {
+              "description": "The type and reason of each Problem in the error (problem/v2), the words a program decides by; left out when the error is no Problem.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "description": "One Problem's code.",
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "description": "The Problem's type, as problem/v2 names it.",
+                    "$ref": "../../problem/v2/problem.schema.json#/properties/type"
+                  },
+                  "reason": {
+                    "description": "The Problem's reason, when it has one, as problem/v2 names it.",
+                    "$ref": "../../problem/v2/problem.schema.json#/properties/reason"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "ok": {
+                "const": true
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          },
+          "then": {
+            "properties": {
+              "exit": {
+                "const": 0
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "error"
+                  ]
+                },
+                {
+                  "required": [
+                    "codes"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "paths": {
+          "description": "The folders and files the app uses (G-STACK-8), with the home folder as ~; a path that could not be named is left out.",
+          "type": "object",
+          "properties": {
+            "config": {
+              "description": "The app's config folder.",
+              "type": "string",
+              "minLength": 1
+            },
+            "data": {
+              "description": "The app's data folder, which holds the reports.",
+              "type": "string",
+              "minLength": 1
+            },
+            "logs": {
+              "description": "The app's logs folder.",
+              "type": "string",
+              "minLength": 1
+            },
+            "configFile": {
+              "description": "The app's config.yaml, the one file of the app a person edits.",
+              "type": "string",
+              "minLength": 1
+            },
+            "project": {
+              "description": "The project folder the command worked in, when the app has one and tells mankit.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "settings": {
+          "description": "Every setting the app told mankit about, with the value in use and where it came from; empty when the app told none or its config.yaml could not be read.",
+          "type": "array",
+          "items": {
+            "description": "One setting.",
+            "type": "object",
+            "required": [
+              "key",
+              "source",
+              "redacted"
+            ],
+            "properties": {
+              "key": {
+                "description": "The setting's key in config.yaml, such as theme.",
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "description": "The value in use; left out when redacted.",
+                "type": "string"
+              },
+              "source": {
+                "description": "Where the value came from, the strongest first as G-STACK-19 orders them: flag, the command line; environment, the variable NW_{PRODUCT}_{KEY} (G-STACK-20); file, config.yaml; default, the app's built-in value.",
+                "enum": [
+                  "flag",
+                  "environment",
+                  "file",
+                  "default"
+                ]
+              },
+              "redacted": {
+                "description": "True when the value was left out: the setting is secret, or its key is a secret name.",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "redacted": {
+                  "const": true
+                }
+              },
+              "required": [
+                "redacted"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "value"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        "variables": {
+          "description": "Every environment variable whose name starts with NW_, by name. Its value is written only when the name is on the safe list, NW_ACTOR, so the report names who ran the command, and names ending in _DEBUG, _THEME or _BACKGROUND, and never when the name is secret; otherwise it is redacted and its value left out.",
+          "type": "array",
+          "items": {
+            "description": "One variable.",
+            "type": "object",
+            "required": [
+              "name",
+              "redacted"
+            ],
+            "properties": {
+              "name": {
+                "description": "The variable's name.",
+                "type": "string",
+                "pattern": "^NW_"
+              },
+              "value": {
+                "description": "Its value; left out when redacted.",
+                "type": "string"
+              },
+              "redacted": {
+                "description": "True when the value was left out, as the name is not on the safe list.",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "redacted": {
+                  "const": true
+                }
+              },
+              "required": [
+                "redacted"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "value"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        "facts": {
+          "description": "What only the app knows, each under the product id of the app that adds it, such as the form of each file it read. Each product's facts name their own form, so they are versioned by the product without a new version of this report; past form, their shape is the product's own and stays open. They never hold file contents, tokens or license keys. Empty when the app adds none.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/license-payload.schema.json#/$defs/productId"
+          },
+          "additionalProperties": {
+            "description": "One product's facts: its form, then its own open fields.",
+            "type": "object",
+            "required": [
+              "form"
+            ],
+            "properties": {
+              "form": {
+                "description": "The form of this product's facts, as <org>/<app>/<family>/v<n>, such as naywee/acme-app/diagnose-facts/v1, so a reader knows which fields to expect and the product can change them in a new form.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+              }
+            }
+          }
+        },
+        "leftOut": {
+          "description": "What the report left out on purpose, in words a person reads, so the reader knows what it cannot tell them, such as the contents of every file.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "One thing left out.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

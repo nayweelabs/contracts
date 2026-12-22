@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/project-facts.schema.json",
+  "title": "project facts",
+  "description": "The projects added on this machine with what each holds, from project list --facts and GET /api/projects/facts: the facts a person picks a project by, such as the board's start page shows on each project's card. It is a kind of its own beside ProjectList, which stays as released (CT-RULE-1); the rows are the same projects in the same order. In contract v5 (designer/app/v5), its data as designer/v4's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v5"
+        },
+        "kind": {
+          "description": "Always ProjectFacts, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProjectFacts"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v5, the contract version this schema belongs to.",
+              "const": "v5"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v4's project facts answer (designer/v4/project-facts.schema.json).",
+          "$ref": "../v4/project-facts.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "apiVersion": "naywee/mankit/diagnostics/v1",
+  "kind": "DiagnosticsReport",
+  "metadata": {
+    "id": "20261218-153012.123456789-nw-acme-app-thing-show",
+    "time": "2026-12-18T15:30:12.123456789Z",
+    "tool": "acme-app",
+    "version": "1.4.0"
+  },
+  "spec": {
+    "environment": {
+      "os": "linux",
+      "arch": "amd64",
+      "wsl": true,
+      "go": "go1.26.0",
+      "line": 1,
+      "released": true,
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "mankit": "v5.12.0"
+    },
+    "command": {
+      "program": "nw-acme-app",
+      "line": "nw-acme-app thing show --diagnose --token=[redacted] https://example.com/things sample-thing",
+      "start": "2026-12-18T15:30:11.900000000Z",
+      "end": "2026-12-18T15:30:12.123456789Z",
+      "durationMs": 223
+    },
+    "steps": [
+      {
+        "name": "read things",
+        "start": "2026-12-18T15:30:11.910000000Z",
+        "durationMs": 120
+      },
+      {
+        "name": "check thing",
+        "start": "2026-12-18T15:30:12.030000000Z",
+        "durationMs": 80,
+        "error": "sample-thing: field colour is not a colour"
+      }
+    ],
+    "result": {
+      "ok": false,
+      "exit": 1,
+      "error": "sample-thing: field colour is not a colour",
+      "codes": [
+        {
+          "type": "refused",
+          "reason": "bad_colour"
+        }
+      ]
+    },
+    "paths": {
+      "config": "~/.config/naywee/acme-app",
+      "data": "~/.local/share/naywee/acme-app",
+      "logs": "~/.local/state/naywee/acme-app",
+      "configFile": "~/.config/naywee/acme-app/config.yaml",
+      "project": "~/work/sample-project"
+    },
+    "settings": [
+      {
+        "key": "theme",
+        "value": "nord",
+        "source": "environment",
+        "redacted": false
+      },
+      {
+        "key": "colour",
+        "value": "teal",
+        "source": "flag",
+        "redacted": false
+      },
+      {
+        "key": "api-token",
+        "source": "file",
+        "redacted": true
+      },
+      {
+        "key": "background",
+        "value": "auto",
+        "source": "default",
+        "redacted": false
+      }
+    ],
+    "variables": [
+      {
+        "name": "NW_ACME_APP_THEME",
+        "value": "nord",
+        "redacted": false
+      },
+      {
+        "name": "NW_ACTOR",
+        "value": "sample-actor",
+        "redacted": false
+      },
+      {
+        "name": "NW_LICENSE_KEY",
+        "redacted": true
+      }
+    ],
+    "facts": {
+      "acme-app": {
+        "form": "naywee/acme-app/diagnose-facts/v1",
+        "things": 3,
+        "forms": {
+          "naywee/acme-app/thing/v2": 2,
+          "naywee/acme-app/thing/v1": 1
+        }
+      }
+    },
+    "leftOut": [
+      "the contents of every file",
+      "the values of flags whose name holds a secret word: password, passwd, passphrase, secret, credential, pwd, apikey, privatekey, accesskey, secretkey, sshkey, signingkey, encryptionkey or token anywhere (not tokens); pass, auth, cookie, dsn, a key after another word (api-key, not public-key) or session-id as a word",
+      "the arguments a command marks secret, such as a license key",
+      "the user and password of a URL",
+      "the values of NW_ variables outside the safe list",
+      "license keys and the license text",
+      "the values of secret settings",
+      "the home folder, written as ~"
+    ]
+  }
+}
