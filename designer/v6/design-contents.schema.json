@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/design-contents.schema.json",
+  "title": "design contents",
+  "description": "The whole design as read, from describe design: every document grouped by kind, the files that could not be read, the board section as taken, the focus, the purpose and how the design is kept, so a reader can draw the design from one answer. In contract v6 (designer/app/v6), its data as designer/v5's, but each document it carries is in the design form naywee/designer/design/v5 (designer/v6 defs.schema.json document).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always DesignContents, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "DesignContents"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v5's design contents data (designer/v5/design-contents.schema.json), each field referred to there, but each document a kind holds is a design/v5 document.",
+          "type": "object",
+          "properties": {
+            "kinds": {
+              "description": "Every kind the design holds, with its documents, design.yml, definitions.yml and layout.yml included.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "The kind's documents, in id order.",
+                "type": "array",
+                "items": {
+                  "description": "One document.",
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/kinds/additionalProperties/items/properties/kind"
+                    },
+                    "id": {
+                      "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/kinds/additionalProperties/items/properties/id"
+                    },
+                    "name": {
+                      "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/kinds/additionalProperties/items/properties/name"
+                    },
+                    "path": {
+                      "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/kinds/additionalProperties/items/properties/path"
+                    },
+                    "changedAt": {
+                      "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/kinds/additionalProperties/items/properties/changedAt"
+                    },
+                    "document": {
+                      "description": "The document as its file holds it: a resource, or for the kind Layout, layout.yml, as the layout/v2 Resource or the bare form layout/v1 before it.",
+                      "oneOf": [
+                        {
+                          "$ref": "defs.schema.json#/$defs/document"
+                        },
+                        {
+                          "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/kinds/additionalProperties/items/properties/document/oneOf/1"
+                        },
+                        {
+                          "$ref": "../v4/design-contents.schema.json#/allOf/1/properties/data/properties/kinds/additionalProperties/items/properties/document/oneOf/2"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id",
+                    "path",
+                    "changedAt",
+                    "document"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "broken": {
+              "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/broken"
+            },
+            "board": {
+              "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/board"
+            },
+            "focus": {
+              "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/focus"
+            },
+            "purpose": {
+              "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/purpose"
+            },
+            "storage": {
+              "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/storage"
+            }
+          },
+          "required": [
+            "kinds",
+            "broken",
+            "board",
+            "focus",
+            "purpose",
+            "storage"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

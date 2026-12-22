@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/apply.schema.json",
+  "title": "apply",
+  "description": "What apply answers: every file the documents it took were written to, so a reader knows each resource's file and sha256 after the write. In contract v6 (designer/app/v6), its data as designer/v5's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always Apply, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Apply"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v5's apply answer (designer/v5/apply.schema.json).",
+          "$ref": "../v5/apply.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/defs.schema.json",
+  "title": "shared shapes",
+  "description": "The shapes designer's answers share from designer/app/v6 on, written once and referenced with $ref; a shape not here is designer/v5 defs', or designer/v4 defs' where v5 has none (CT-RULE-1). The document itself takes one of each, so its sample shows them.",
+  "type": "object",
+  "properties": {
+    "document": {
+      "$ref": "#/$defs/document"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "document": {
+      "description": "designer/v4 defs' document, each field and rule as it says, in the form naywee/designer/design/v5: one file of a design as it holds it, design.yml (kind Design), definitions.yml (kind Definitions), or a resource of any other kind, filed as <kind>/<id>.yml (ADR-ID-2).",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/design/v5, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+          "const": "naywee/designer/design/v5"
+        },
+        "kind": {
+          "$ref": "../v4/defs.schema.json#/$defs/document/properties/kind"
+        },
+        "metadata": {
+          "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata"
+        },
+        "spec": {
+          "$ref": "../v4/defs.schema.json#/$defs/document/properties/spec"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "metadata"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/0"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/1"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/2"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/3"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/4"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/5"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/6"
+        }
+      ]
+    }
+  }
+}
