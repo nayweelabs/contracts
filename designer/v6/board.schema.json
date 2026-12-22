@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/board.schema.json",
+  "title": "board",
+  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v6 (designer/app/v6), its data as designer/v5's, but each document it carries is in the design form naywee/designer/design/v5 (designer/v6 defs.schema.json document).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always Board, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Board"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v5's board data (designer/v5/board.schema.json), each field referred to there, but its contents are designer/v6's, each document a design/v5 one.",
+          "type": "object",
+          "properties": {
+            "contents": {
+              "description": "designer/v6's design contents data, the design as read, so the board answer holds the documents once and each is a design/v5 document.",
+              "$ref": "design-contents.schema.json#/allOf/1/properties/data"
+            },
+            "resolved": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/resolved"
+            },
+            "components": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/components"
+            },
+            "groups": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/groups"
+            },
+            "layoutSha256": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/layoutSha256"
+            },
+            "defaultViews": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/defaultViews"
+            },
+            "openView": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/openView"
+            },
+            "layoutPages": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/layoutPages"
+            },
+            "styles": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/styles"
+            },
+            "colors": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/colors"
+            },
+            "icons": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/icons"
+            },
+            "groupMembers": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/groupMembers"
+            },
+            "flows": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/flows"
+            },
+            "blockRoles": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/blockRoles"
+            },
+            "journeys": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/journeys"
+            },
+            "legs": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/legs"
+            },
+            "requests": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/requests"
+            },
+            "suites": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/suites"
+            },
+            "bindings": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/bindings"
+            },
+            "findings": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/findings"
+            },
+            "refused": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/refused"
+            },
+            "problems": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/problems"
+            }
+          },
+          "required": [
+            "contents",
+            "resolved",
+            "components",
+            "groups",
+            "openView",
+            "layoutPages",
+            "styles",
+            "colors",
+            "groupMembers",
+            "flows",
+            "requests",
+            "suites",
+            "bindings",
+            "findings",
+            "refused",
+            "problems"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

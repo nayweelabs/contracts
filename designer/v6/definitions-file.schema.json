@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/definitions-file.schema.json",
+  "title": "DefinitionsFile",
+  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and spec referred to there, on the design/v5 document (designer/v6 defs.schema.json). layout.yml stays designer/v4's layout-file (layout/v2).",
+  "allOf": [
+    {
+      "$ref": "defs.schema.json#/$defs/document"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "../v4/definitions-file.schema.json#/properties/kind"
+    },
+    "spec": {
+      "$ref": "../v4/definitions-file.schema.json#/properties/spec"
+    }
+  }
+}

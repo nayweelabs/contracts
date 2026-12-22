@@ -402,6 +402,7 @@ const (
 	designFormV2 = "elderlygate/designer/design/v2"
 	designFormV3 = "naywee/designer/design/v3"
 	designFormV4 = "naywee/designer/design/v4"
+	designFormV5 = "naywee/designer/design/v5"
 )
 
 // UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, kind and label styles, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
@@ -778,8 +779,8 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
-// and designer/app/v5 with mankit/v5's, or mankit/v4's where v5 has none.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}}
+// and designer/app/v5 and v6 with mankit/v5's, or mankit/v4's where v5 has none.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}}
 
 const designerV5 = "naywee/designer/app/v5"
 
@@ -825,6 +826,32 @@ func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
 		}
 	}
 	return encodeChecked(doc, DesignerSchema("v5", kind))
+}
+
+const designerV6 = "naywee/designer/app/v6"
+
+// UpgradeDesignerV6 is the step from designer/app/v5 to v6: both are on envelope/v3 with mankit/v5's answers, so each answer keeps its data and takes v6's form and contract.
+// The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v4 to design/v5; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it.
+func UpgradeDesignerV6(v5 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(v5, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV5 {
+		return nil, fmt.Errorf("not a designer/app/v5 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v5", kind), v5); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v5 %s: %w", kind, err)
+	}
+	doc["data"] = swapForm(doc["data"], designFormV4, designFormV5)
+	doc["apiVersion"] = designerV6
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v5 %s has no source", kind)
+	}
+	source["contract"] = "v6"
+	return encodeChecked(doc, DesignerSchema("v6", kind))
 }
 
 // problemListsIn is where in its data a designer/app/v5 answer of kind keeps lists of problems that carry a level (designer/v5 defs' problem and boardProblem), found by reading the kind's schema, so the schemas are the one place that says it. Each path names the keys from the answer's data to a list.
