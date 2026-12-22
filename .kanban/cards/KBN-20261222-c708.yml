@@ -1,0 +1,19 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261222-c708
+  title: Margin, padding and spacing-unit in designer/v6
+  created_at: 2026-12-22T13:22:15.214Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: in-progress
+  order: 0.5
+  tags: [feat, 'product:contracts', 'feature:air-properties', 'epic:margin-padding', 'mvp:margin-padding']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/margin-padding/air-properties
+  description: "## Why\n\ndesigner/v6 now stands on the form design/v5 (1a34) but says nothing new. This card adds what the MVP is for: margin and padding as style properties in named steps, the spacing-unit setting, and each item's air in the board answer, so e-designer can read and give them.\n\n## What\n\n- v6 defs: `spaceStep` (none, tighter, tight, normal, wide, wider = 0, 1/8, 1/4, 1/2, 3/4, 1 spacing unit per side, described there once); `styleProperties` with `margin` and `padding`; the shapes that lead to it (styleWritten, ruleThen, rule, elementStyles, styleOverlay) point at the v6 one.\n- `boxStyle` carries margin and padding, both required; `elementStyle` also gives them in px (`marginPx`, `paddingPx`), worked out from the step and the unit.\n- `boardResolved.display.spacing` keeps only rings and tidy; the board answer and config carry `spacingUnit` (px).\n- definitions-file: `settings.spacing-unit`, a number above 0 in px, built in as 42; design-file: spacing describes only rings and tidy.\n- project-migrate: open words for moving the dials (e.g. spacing_to_margin, spacing_to_padding, spacing_rounded).\n- The v6 export, template and project-migrate descriptions, and the v6 samples whose text still says design/v4, say design/v5 (review of 1a34).\n- UpgradeDesignerV6 also drops members, groups and components, adds spacingUnit 42, and gives every box margin normal and padding (normal for a group, none otherwise), with its limit written as UpgradeDesignerV4's.\n- Samples and good and bad testdata for each new field.\n\n## Done when\n\n- [ ] A definitions file with margin and padding in a style, a rule and the spacing-unit setting passes v6; a step word that is not one of the six, and a spacing-unit of 0, are refused.\n- [ ] A v6 board answer gives every box its margin and padding as step and px, and spacingUnit; one without them is refused.\n- [ ] UpgradeDesignerV6 turns each v5 testdata answer into its v6 file with the dials gone and the built-in air added.\n- [ ] No v6 text or sample says design/v4 where it means the v6 form; no designer/v5 or mankit/v5 file changed; the contracts tests pass on CI.\n\n## Open\n\nnone\n"
+  summary: margin, padding and the spacing unit in designer/v6
+  lifecycle:
+    active_at: 2026-12-22T13:22:15.404Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
