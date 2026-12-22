@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-18T09:00:00Z",
+  "severityText": "INFO",
+  "severityNumber": 9,
+  "body": "serving on 127.0.0.1:7420",
+  "resource": {
+    "service.name": "shop",
+    "service.version": "1.4.2"
+  },
+  "attributes": {
+    "actorsource": "env"
+  }
+}

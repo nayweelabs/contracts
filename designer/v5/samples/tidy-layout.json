@@ -1,0 +1,46 @@
+{
+  "apiVersion": "naywee/designer/app/v5",
+  "kind": "TidyLayout",
+  "source": {
+    "name": "releases",
+    "app": "designer",
+    "version": "6.10.0",
+    "contract": "v5"
+  },
+  "data": {
+    "view": "structure",
+    "moves": [
+      {
+        "id": "1684a71719b86a3f63ec6a9006ac0f27",
+        "name": "CMP-API",
+        "what": "place",
+        "from": {
+          "x": 300,
+          "y": 140
+        },
+        "to": {
+          "x": 320,
+          "y": 140
+        }
+      },
+      {
+        "id": "92935535ab65450eca537189d86e8979",
+        "name": "GRP-CORE",
+        "what": "size",
+        "from": {
+          "x": 0,
+          "y": 0,
+          "width": 400,
+          "height": 200
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "width": 440,
+          "height": 200
+        }
+      }
+    ]
+  },
+  "errors": []
+}

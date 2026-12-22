@@ -777,8 +777,173 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 	return out
 }
 
-// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}}
+// mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
+// and designer/app/v5 with mankit/v5's, or mankit/v4's where v5 has none.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}}
+
+const designerV5 = "naywee/designer/app/v5"
+
+// UpgradeDesignerV5 is the step from designer/app/v4 to v5: both are on envelope/v3, so each answer keeps its data and takes v5's form and contract;
+// every problem a v5 answer carries says its level, which a v4 problem never did: the step gives each one warning, as v4 never weighed a problem and none stopped its answer (v5 defs' level); a target it cannot know, so it adds none.
+// mankit's own answers move to mankit/v5, a FeatureList, LicenseShow, LicenseList, License or ConfigList by UpgradeMankitV5's step, the rest as mankit/v4 gives them (v5 has none of its own).
+// v5 came so Designer could list a pro feature, such as the page's console (owner, 18 Dec 2026): a pro tier is mankit/v5's alone.
+func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(v4, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV4 {
+		return nil, fmt.Errorf("not a designer/app/v4 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v4", kind), v4); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v4 %s: %w", kind, err)
+	}
+	if mankitAnswerIn("v5", kind) && mankitAnswerIn("v4", kind) {
+		moved, err := UpgradeMankitV5(v4)
+		if err != nil {
+			return nil, err
+		}
+		doc = nil
+		if err := json.Unmarshal(moved, &doc); err != nil {
+			return nil, err
+		}
+	}
+	doc["apiVersion"] = designerV5
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v4 %s has no source", kind)
+	}
+	source["contract"] = "v5"
+	if data, ok := doc["data"].(map[string]any); ok {
+		paths, err := problemListsIn(kind)
+		if err != nil {
+			return nil, err
+		}
+		for _, path := range paths {
+			weighAsWarning(data, path)
+		}
+	}
+	return encodeChecked(doc, DesignerSchema("v5", kind))
+}
+
+// problemListsIn is where in its data a designer/app/v5 answer of kind keeps lists of problems that carry a level (designer/v5 defs' problem and boardProblem), found by reading the kind's schema, so the schemas are the one place that says it. Each path names the keys from the answer's data to a list.
+func problemListsIn(kind string) ([][]string, error) {
+	idx, err := index()
+	if err != nil {
+		return nil, err
+	}
+	f, ok := idx.byPath[DesignerSchema("v5", kind)]
+	if !ok {
+		return nil, fmt.Errorf("no schema %s in contracts", DesignerSchema("v5", kind))
+	}
+	doc, err := f.doc()
+	if err != nil {
+		return nil, err
+	}
+	var found [][]string
+	if err := walkProblemLists(f, doc, nil, map[string]bool{}, &found); err != nil {
+		return nil, err
+	}
+	// The envelope's data holds the answer; the paths run from it.
+	var inData [][]string
+	for _, path := range found {
+		if len(path) > 0 && path[0] == "data" {
+			inData = append(inData, path[1:])
+		}
+	}
+	return inData, nil
+}
+
+// refTarget is the file and JSON pointer a $ref in file f names.
+func refTarget(f *indexedSchema, ref string) (*indexedSchema, string, error) {
+	base, err := url.Parse(f.id)
+	if err != nil {
+		return nil, "", err
+	}
+	r, err := url.Parse(ref)
+	if err != nil {
+		return nil, "", err
+	}
+	u := base.ResolveReference(r)
+	pointer := u.Fragment
+	u.Fragment, u.RawFragment = "", ""
+	target, err := locate(u.String())
+	return target, pointer, err
+}
+
+// walkProblemLists adds to found the path of each array whose items are a v5 problem, following node, a schema in file f, through these shapes only: $ref, allOf, properties, and items with a $ref. A list in any other shape, such as under oneOf, is not found; TestProblemListsInV5 fails when a kind refers to a problem and the walk finds none.
+func walkProblemLists(f *indexedSchema, node any, path []string, seen map[string]bool, found *[][]string) error {
+	n, ok := node.(map[string]any)
+	if !ok {
+		return nil
+	}
+	if ref, ok := n["$ref"].(string); ok {
+		target, pointer, err := refTarget(f, ref)
+		if err != nil {
+			return err
+		}
+		key := strings.Join(path, "/") + "|" + target.id + "#" + pointer
+		if !seen[key] {
+			seen[key] = true
+			doc, err := target.doc()
+			if err != nil {
+				return err
+			}
+			next, err := point(doc, pointer)
+			if err != nil {
+				return err
+			}
+			if err := walkProblemLists(target, next, path, seen, found); err != nil {
+				return err
+			}
+		}
+	}
+	if all, ok := n["allOf"].([]any); ok {
+		for _, part := range all {
+			if err := walkProblemLists(f, part, path, seen, found); err != nil {
+				return err
+			}
+		}
+	}
+	if props, ok := n["properties"].(map[string]any); ok {
+		for key, prop := range props {
+			if err := walkProblemLists(f, prop, append(append([]string{}, path...), key), seen, found); err != nil {
+				return err
+			}
+		}
+	}
+	if items, ok := n["items"].(map[string]any); ok {
+		if ref, ok := items["$ref"].(string); ok {
+			target, pointer, err := refTarget(f, ref)
+			if err != nil {
+				return err
+			}
+			if target.path == "designer/v5/defs.schema.json" && (pointer == "/$defs/problem" || pointer == "/$defs/boardProblem") {
+				*found = append(*found, path)
+			}
+		}
+	}
+	return nil
+}
+
+// weighAsWarning gives each problem in the list at path the level warning.
+func weighAsWarning(data map[string]any, path []string) {
+	var at any = data
+	for _, key := range path {
+		m, ok := at.(map[string]any)
+		if !ok {
+			return
+		}
+		at = m[key]
+	}
+	list, _ := at.([]any)
+	for _, p := range list {
+		if problem, ok := p.(map[string]any); ok {
+			problem["level"] = "warning"
+		}
+	}
+}
 
 // DesignerSchema is the schema of a designer answer kind: designer's own, or for an answer mankit gives every app mankit's, of the newest mankit version the designer version takes it from.
 func DesignerSchema(version, kind string) string {
@@ -903,6 +1068,18 @@ func UpgradeProblem(v1 []byte) ([]byte, error) {
 	}
 	doc["apiVersion"] = problemV2
 	return encodeChecked(doc, "problem/v2/problem.schema.json")
+}
+
+// UpgradeEvent is the step from event/v1 to event/v2: the event is the same, as event/v2 only adds who caused it (actor, actorsource), which an event/v1 event never said, so the step leaves them out.
+func UpgradeEvent(v1 []byte) ([]byte, error) {
+	if err := Validate("event/v1/event.schema.json", v1); err != nil {
+		return nil, fmt.Errorf("not an event/v1 event: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v1, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, "event/v2/event.schema.json")
 }
 
 // UpgradeQuestion is the step from question/v1, on envelope/v1 or v2, to question/v2 on envelope/v3: the envelope steps, then the question's own form. The data is the same in both.
@@ -1058,7 +1235,7 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, "mankit/v4/license-file.schema.json")
 }
 
-// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License): v5 only adds the tier pro and a license row's products, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, and a LicenseShow's counts take pro, 0 as v4 has no pro feature. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License, ConfigList): v5 only adds the tier pro, a license row's products and a config row's source, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, a LicenseShow's counts take pro, 0 as v4 has no pro feature, and a ConfigList row's source is file when the file sets it, else default, as v4 read no flag or variable, and a secret v4 showed as <hidden> is redacted, its value left out. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
 func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	var head struct {
 		Kind string `json:"kind"`
@@ -1078,6 +1255,20 @@ func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	}
 	if data, ok := doc["data"].(map[string]any); ok && head.Kind == "LicenseShow" {
 		data["counts"].(map[string]any)["pro"] = 0
+	}
+	if data, ok := doc["data"].(map[string]any); ok && head.Kind == "ConfigList" {
+		for _, row := range data["rows"].([]any) {
+			r := row.(map[string]any)
+			r["source"] = "default"
+			if r["set"] == true {
+				r["source"] = "file"
+			}
+			// v5 hides a secret as the diagnostics report does, by leaving its value out, never as <hidden>.
+			r["redacted"] = r["value"] == "<hidden>"
+			if r["redacted"] == true {
+				delete(r, "value")
+			}
+		}
 	}
 	return encodeChecked(doc, MankitSchema("v5", head.Kind))
 }

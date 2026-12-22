@@ -1,0 +1,31 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261218-1700
+  title: 'Who made a change: header actor and last change'
+  created_at: 2026-12-18T17:31:58.033Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: event/v2 header source; store-changes schema
+  tags: [feature, 'product:contracts', 'feature:actor-events']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    #feature #product:contracts #feature:actor-events
+
+    # Who made a change: header actor and last change
+
+    ## Why
+    A server must name who really made a change, also one it did not make itself (a CLI writing files), not only who started the server.
+
+    ## What
+    - event/v2 actorsource takes `header`: the NW-Actor header of a signed-in request.
+    - mankit/v5 `store-changes`: `.changes.json` in a turn's .queue/, the last 32 changes there with their actor and the digest of each key they wrote; form naywee/mankit/changes/v1.
+
+    ## Done when
+    - The schemas, samples and forms row pass CI, and mankit pins the epic head.
+  lifecycle:
+    done_at: 2026-12-18T17:32:01.924Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

@@ -1,0 +1,33 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261221-b5b6
+  title: Designer events in v5
+  created_at: 2026-12-21T18:49:56.237Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [fix, 'product:contracts', 'feature:events-asyncapi', 'epic:mankit/actor-and-watching']
+  description: |
+    ## Why
+
+    Designer's events moved to event/v2 (with `actor`) but sit in `designer/v4/events-v2/`, so the released designer/v4 has two catalogs that disagree, and the folder breaks the contracts Layout (`<app>/<version>/events.asyncapi.yaml`).
+
+    ## What
+
+    - Move the catalog, the five event schemas, the gapped one and the samples to `designer/v5/`; info.version v5.
+    - The v5 event schemas `$ref` designer/v4's source, type, subject and data instead of copying.
+    - Drop the one-folder-down glob and embed pattern; update README, forms notes and card 252b.
+
+    ## Done when
+
+    - [ ] designer/v4 has only its released files.
+    - [ ] designer/v5/events.asyncapi.yaml lists every event, each with a sample; tests pass.
+  summary: Designer's events catalog moves to designer/v5
+  work:
+    agent: claude-sonnet-5-5
+    branch: fix/b5b6/events-in-v5
+  lifecycle:
+    done_at: 2026-12-21T19:00:12.134Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

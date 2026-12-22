@@ -1,0 +1,54 @@
+{
+  "apiVersion": "naywee/designer/app/v5",
+  "kind": "BlockList",
+  "source": {
+    "name": "designer",
+    "app": "designer",
+    "version": "5.0.0",
+    "contract": "v5"
+  },
+  "data": [
+    {
+      "apiVersion": "naywee/designer/design/v4",
+      "kind": "Block",
+      "metadata": {
+        "id": "81f66f907c1842e2885e39818b2c91f8",
+        "name": "CMP-INTERIOR-COMMENT",
+        "title": "A comment in the middle of the document"
+      },
+      "spec": {
+        "place": {
+          "group": "92935535ab65450eca537189d86e8979",
+          "role": "handler"
+        },
+        "state": {
+          "status": "open"
+        }
+      }
+    },
+    {
+      "apiVersion": "naywee/designer/design/v4",
+      "kind": "Block",
+      "metadata": {
+        "id": "44c9b2e1a64cccba976ea3dbdcece900",
+        "name": "CMP-LOCKS",
+        "title": "The lock controller"
+      },
+      "spec": {
+        "place": {
+          "group": "92935535ab65450eca537189d86e8979",
+          "role": "handler"
+        },
+        "state": {
+          "status": "open"
+        },
+        "code": {
+          "service": "locker.locks",
+          "implements": "internal/locks/controller.go#Controller"
+        },
+        "description": "Opens one door at a time and refuses to open a second while the first is\nstill ajar.\n\nThe refusal is the interesting half. A door that will not open is a\ncomplaint somebody makes; a bank of doors all open at once is a story in\nthe local paper.\n"
+      }
+    }
+  ],
+  "errors": []
+}

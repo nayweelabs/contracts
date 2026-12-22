@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/agent-instructions-show.schema.json",
+  "title": "agent instructions show",
+  "description": "The rules e-designer gives an AI agent, merged from the three levels of AgentInstructions documents (built-in, machine, project; their merge is that schema's to say), from agent show; the Settings page reads the same answer over HTTP. Each rule names the level it came from, and the answer lists the levels read, so a person sees where a rule came from and which file to change. In contract v5 (designer/app/v5), its data as designer/v4's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v5"
+        },
+        "kind": {
+          "description": "Always AgentInstructionsShow, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "AgentInstructionsShow"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v5, the contract version this schema belongs to.",
+              "const": "v5"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v4's agent instructions show answer (designer/v4/agent-instructions-show.schema.json).",
+          "$ref": "../v4/agent-instructions-show.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}
