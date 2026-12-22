@@ -55,7 +55,7 @@
               "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/settings/properties/diagrams"
             },
             "spacing-unit": {
-              "description": "The design's spacing unit in pixels, the one length margin, padding and the spacing dials are shares of (designer/v6 defs spaceStep); left out, the built-in 42.",
+              "description": "The design's spacing unit in pixels, the one length margin, padding and the spacing dials are shares of (designer/v6 defs spaceStep); left out, the built-in one (designer/v6 defs spacingUnit).",
               "$ref": "defs.schema.json#/$defs/spacingUnit"
             }
           }

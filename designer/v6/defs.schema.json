@@ -66,7 +66,7 @@
       ]
     },
     "spaceStep": {
-      "description": "How much air a margin or a padding gives, on each side of a box, as a step of the design's spacing unit (definitions.yml settings.spacing-unit, built in as 42 px): none 0, tighter 1/8, tight 1/4, normal 1/2, wide 3/4 and wider 1 unit. A margin is the air outside a box's border: two boxes side by side stand apart by both their margins added. A padding is the air inside a box's border, between the wall and what the box holds, so a member stands from its group's wall by the group's padding and its own margin. This is the one place the steps and their fractions are written.",
+      "description": "How much air a margin or a padding gives, on each side of a box, as a step of the design's spacing unit (definitions.yml settings.spacing-unit, its value in spacingUnit): none 0, tighter 1/8, tight 1/4, normal 1/2, wide 3/4 and wider 1 unit. A margin is the air outside a box's border: two boxes side by side stand apart by both their margins added. A padding is the air inside a box's border, between the wall and what the box holds, so a member stands from its group's wall by the group's padding and its own margin. This is the one place the steps and their fractions are written.",
       "enum": [
         "none",
         "tighter",
@@ -539,6 +539,7 @@
     "spacingUnit": {
       "description": "The design's spacing unit in pixels, the one length every step of spaceStep and every spacing dial is a share of: definitions.yml settings.spacing-unit, built in as 42.",
       "type": "number",
+      "default": 42,
       "exclusiveMinimum": 0
     }
   }
