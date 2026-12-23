@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v4/markers-file.schema.json",
+  "title": "MarkersFile",
+  "description": "A design's markers.yml, next to its definitions.yml (.designer/<design>/markers.yml), as it holds it: the design's marker rules, each putting on a block a marker that counts the block's linked items of one look or one kind, so a person sees how many there are without opening the block. A block's linked items are the components a link whose label annotates ties to it, either way; a link between two blocks counts on both its ends, for markers only, so the finding chips (defs blockFindings) keep their from-to count and their text. The file is optional: a design without it draws no markers. Its spec is the design user's and stays open (CT-RULE-4): every field e-designer reads is described here, and a field it does not know still passes. What the board draws from it is designer/v5 board-markers.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/designer/design/v4, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+      "const": "naywee/designer/design/v4"
+    },
+    "kind": {
+      "description": "Always Markers: markers.yml is the design's one document of this kind.",
+      "const": "Markers"
+    },
+    "metadata": {
+      "description": "What names the file. Like definitions.yml it is no resource in the design, so it takes no name.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Always the word markers, as definitions.yml's is the word definitions.",
+          "const": "markers"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "The design's marker rules.",
+      "type": "object",
+      "properties": {
+        "markers": {
+          "description": "The marker rules, in the order a block draws their markers. A rule that counts no linked item on a block draws nothing there; of two rules counting the same items (the same look or the same kind) the later wins.",
+          "type": "array",
+          "items": {
+            "description": "One marker rule: what it counts and how its marker draws.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "The fixed name of the marker rule, in kebab case, unique in the file, so the board answer names the rule that gave each marker.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+              },
+              "description": {
+                "description": "What the marker rule is for, in words for people.",
+                "type": "string",
+                "minLength": 1
+              },
+              "linked": {
+                "description": "Which linked items of a block the marker counts: those of one look or those of one kind, never both.",
+                "oneOf": [
+                  {
+                    "description": "The linked items of one look.",
+                    "type": "object",
+                    "properties": {
+                      "look": {
+                        "description": "A look is an item's first style, the first name its own ui-design.styles writes; an item that writes none has no look. A name that is no style of the design counts nothing, and check says so.",
+                        "$ref": "defs.schema.json#/$defs/styleName"
+                      }
+                    },
+                    "required": [
+                      "look"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "description": "The linked items of one kind.",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "description": "The name of a kind, built in or declared in the design's definitions, such as Question, matched without regard to upper and lower case. A name that is no kind of the design counts nothing, and check says so.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "marker": {
+                "description": "How the marker draws its count on the block.",
+                "type": "object",
+                "properties": {
+                  "icon": {
+                    "description": "The icon drawn beside the count, one the design may name; none draws the count alone.",
+                    "$ref": "defs.schema.json#/$defs/iconName"
+                  },
+                  "color": {
+                    "description": "The colour the marker draws in, one the design has; left out, the marker takes no colour of its own.",
+                    "$ref": "defs.schema.json#/$defs/colorName"
+                  },
+                  "place": {
+                    "description": "Where on the block the marker draws: inside the box, or on its border.",
+                    "enum": [
+                      "inside",
+                      "border"
+                    ]
+                  }
+                },
+                "required": [
+                  "place"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "linked",
+              "marker"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}
