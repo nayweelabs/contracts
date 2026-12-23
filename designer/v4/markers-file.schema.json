@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v4/markers-file.schema.json",
   "title": "MarkersFile",
-  "description": "A design's markers.yml, next to its definitions.yml (.designer/<design>/markers.yml), as it holds it: the design's marker rules, each putting on a block a marker that counts the block's linked items of one look or one kind, so a person sees how many there are without opening the block. A block's linked items are the components a link whose label annotates ties to it, either way; a link between two blocks counts on both its ends, for markers only, so the finding chips (defs blockFindings) keep their from-to count and their text. The file is optional: a design without it draws no markers. Its spec is the design user's and stays open (CT-RULE-4): every field e-designer reads is described here, and a field it does not know still passes. What the board draws from it is designer/v5 board-markers.",
+  "description": "A design's markers.yml, next to its definitions.yml (.designer/<design>/markers.yml), as it holds it: the design's marker rules, each putting on a block a marker that counts the block's linked items of one look or one kind, so a person sees how many there are without opening the block. A block's linked items are the components a link whose label annotates ties to it, either way; a link between two blocks counts on both its ends, for markers only, so the finding chips (defs blockFindings) keep their from-to count and their text. The file is optional: a design without it draws no markers. Its spec stays open (CT-RULE-4): a field beside markers that e-designer does not read still passes; a marker rule takes only the fields described here. What the board draws from it is designer/v5 board-markers.",
   "type": "object",
   "properties": {
     "apiVersion": {
@@ -56,7 +56,7 @@
                     "type": "object",
                     "properties": {
                       "look": {
-                        "description": "A look is a block's first style, the first name its own ui-design.styles writes. A name that is no style of the design puts the marker on no block, and check says so.",
+                        "description": "A look is a block's first style, the first name its own ui-design.styles writes. It is matched exactly, as a style name is. A name that is no style of the design puts the marker on no block, and check says so.",
                         "$ref": "defs.schema.json#/$defs/styleName"
                       }
                     },
@@ -90,7 +90,7 @@
                     "type": "object",
                     "properties": {
                       "look": {
-                        "description": "A look is an item's first style, the first name its own ui-design.styles writes; an item that writes none has no look. A name that is no style of the design counts nothing, and check says so.",
+                        "description": "A look is an item's first style, the first name its own ui-design.styles writes; an item that writes none has no look. It is matched exactly, as a style name is. A name that is no style of the design counts nothing, and check says so.",
                         "$ref": "defs.schema.json#/$defs/styleName"
                       }
                     },
