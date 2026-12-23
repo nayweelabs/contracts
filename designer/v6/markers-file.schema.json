@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/markers-file.schema.json",
   "title": "MarkersFile",
-  "description": "A design's markers.yml in the form naywee/designer/design/v5: designer/v4's markers-file (designer/v4/markers-file.schema.json), its kind and metadata referred to there and each field of its spec as it says, but a marker rule names a look by designer/v6 defs lookId (a built-in word or a custom look's id) and its icon is a designer/v6 iconName. What the board draws from it is designer/v6 board-markers.",
+  "description": "A design's markers.yml in the form naywee/designer/design/v5: designer/v4's markers-file (designer/v4/markers-file.schema.json), its kind and metadata referred to there and each field of its spec as it says, but a marker rule names a look by designer/v6 defs lookId (a built-in word or a custom look's id), its icon is a designer/v6 iconName, its on may name any kind the design draws as a box, and its via may name the link labels it counts by. What the board draws from it is designer/v6 board-markers.",
   "type": "object",
   "properties": {
     "apiVersion": {
@@ -16,14 +16,14 @@
       "$ref": "../v4/markers-file.schema.json#/properties/metadata"
     },
     "spec": {
-      "description": "designer/v4 markers-file's spec, each field as it says, but on and linked name a look by lookId and a marker's icon is a designer/v6 iconName.",
+      "description": "designer/v4 markers-file's spec, each field as it says, but on and linked name a look by lookId, on may name any kind drawn as a box, a rule may count by via, and a marker's icon is a designer/v6 iconName.",
       "type": "object",
       "properties": {
         "markers": {
           "description": "designer/v4 markers-file's marker rules, in the order a block draws their markers.",
           "type": "array",
           "items": {
-            "description": "One marker rule: what it counts and how its marker draws.",
+            "description": "One marker rule: which boxes wear it, what it counts, by which links, and how its marker draws.",
             "type": "object",
             "properties": {
               "id": {
@@ -33,14 +33,14 @@
                 "$ref": "../v4/markers-file.schema.json#/properties/spec/properties/markers/items/properties/description"
               },
               "on": {
-                "description": "designer/v4 markers-file's on, but a look is named by designer/v6 defs lookId.",
+                "description": "Which boxes wear the marker: those of one look or those of one kind, never both. Without it every box wears it, so a box linked to the counted items shows their count wherever it sits. designer/v4 markers-file's on, but a look is named by designer/v6 defs lookId and a kind may be any kind the design draws as a box, not Block alone.",
                 "oneOf": [
                   {
-                    "description": "The blocks of one look.",
+                    "description": "The boxes of one look.",
                     "type": "object",
                     "properties": {
                       "look": {
-                        "description": "A look is the block's first look, the first one its own ui-design.styles names: a built-in look's kebab word or a custom look's id (designer/v6 defs lookId), matched exactly. A look nobody defines puts the marker on no block, and check says so.",
+                        "description": "A look is the box's first look, the first one its own ui-design.styles names: a built-in look's kebab word or a custom look's id (designer/v6 defs lookId), matched exactly. A look nobody defines puts the marker on no box, and check says so.",
                         "$ref": "defs.schema.json#/$defs/lookId"
                       }
                     },
@@ -50,7 +50,19 @@
                     "additionalProperties": false
                   },
                   {
-                    "$ref": "../v4/markers-file.schema.json#/properties/spec/properties/markers/items/properties/on/oneOf/1"
+                    "description": "The boxes of one kind.",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "description": "The name of a kind the design draws as a box, built in or declared in the design's definitions, such as Block or a declared Mvp, matched without regard to upper and lower case. A name that is no kind of the design, or a kind it never draws as a box, puts the marker on no box, and check says so.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
                   }
                 ]
               },
@@ -75,6 +87,17 @@
                     "$ref": "../v4/markers-file.schema.json#/properties/spec/properties/markers/items/properties/linked/oneOf/1"
                   }
                 ]
+              },
+              "via": {
+                "description": "The link labels whose links tie a box to the items this rule counts, each once, matched without regard to upper and lower case, such as [has]. Without it the rule counts the items tied by a link whose label annotates, as designer/v4 does. It names what this rule counts only: which links annotate, and so a box's finding chips and attached items, stay as the design's definitions say. A link between two boxes counts on both its ends. A label no link of the design has counts nothing, and check says so.",
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "description": "One link label, as a link's label writes it.",
+                  "type": "string",
+                  "minLength": 1
+                }
               },
               "marker": {
                 "description": "designer/v4 markers-file's marker, but its icon is a designer/v6 iconName.",
