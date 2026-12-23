@@ -62,6 +62,9 @@
         },
         {
           "$ref": "../v4/defs.schema.json#/$defs/document/allOf/6"
+        },
+        {
+          "description": "Since design/v5 the built-in finding kinds of the document class are Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker: a Blocker is a finding that holds up the thing a Link from it reaches, its generated names prefixed BKR (BLK is Block's), drawn with the built-in icon lock; its status and note are those of every finding (designer/v4 defs document, spec.state.note), so a Blocker moved to a settled status needs a note and stops holding the thing up."
         }
       ]
     },
@@ -135,6 +138,10 @@
         "padding": {
           "description": "The air inside a box's border, on each side, between its wall and what it holds, as a step of the spacing unit (spaceStep).",
           "$ref": "#/$defs/spaceStep"
+        },
+        "pulse": {
+          "description": "Whether a box pulses: while true its edge pulses slowly, about once in two seconds, and without end, such as a card a Blocker holds up; a page draws no pulse when the reader asks for reduced motion.",
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -197,7 +204,7 @@
           "$ref": "../v4/defs.schema.json#/$defs/ruleGiven"
         },
         "when": {
-          "$ref": "../v4/defs.schema.json#/$defs/ruleWhen"
+          "$ref": "#/$defs/ruleWhen"
         },
         "then": {
           "$ref": "#/$defs/ruleThen"
@@ -323,6 +330,10 @@
         "padding": {
           "description": "The air inside the box's border, on each side, between its wall and what it holds (spaceStep); a group's built-in rule gives normal, every other box none.",
           "$ref": "#/$defs/spaceStep"
+        },
+        "pulse": {
+          "description": "Whether the box pulses: while true its edge pulses slowly, about once in two seconds, and without end; given only when something says it: absent draws no pulse. A page draws no pulse when the reader asks for reduced motion.",
+          "type": "boolean"
         }
       },
       "required": [
@@ -541,6 +552,121 @@
       "type": "number",
       "default": 42,
       "exclusiveMinimum": 0
+    },
+    "ruleWhen": {
+      "description": "designer/v4 defs' ruleWhen, each condition as it says, with linkedFrom: when a rule holds, \"*\" always; otherwise every condition written must hold, and an empty map never holds.",
+      "oneOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/0"
+        },
+        {
+          "type": "object",
+          "description": "The conditions on the state of the thing, and on what links to it.",
+          "properties": {
+            "status": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/status"
+            },
+            "label": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/label"
+            },
+            "severity": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/severity"
+            },
+            "release": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/release"
+            },
+            "settled": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/settled"
+            },
+            "action": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/action"
+            },
+            "event": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/event"
+            },
+            "linkedFrom": {
+              "description": "Holds for a thing some Link reaches whose from-resource meets every condition written, so a rule can draw a thing by what points at it, such as a card an unsettled Blocker is linked to; every condition must hold of one and the same linking thing, and an empty map never holds.",
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "description": "The kind of the linking thing, such as Blocker.",
+                  "oneOf": [
+                    {
+                      "description": "Every value.",
+                      "const": "*"
+                    },
+                    {
+                      "description": "One value, as the design writes it; \"*\" is every value, the branch before.",
+                      "type": "string",
+                      "minLength": 1,
+                      "not": {
+                        "const": "*"
+                      }
+                    },
+                    {
+                      "description": "Any of these values.",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "description": "One value, as the design writes it.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "status": {
+                  "description": "The linking thing's status, as the vocabulary lists it, in the value forms of designer/v4 ruleWhen's status.",
+                  "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/status"
+                },
+                "settled": {
+                  "description": "Whether the linking thing's status is one the vocabulary marks settled, as settled says of the thing itself, so a settled Blocker stops the rule; a linking thing with no status is not settled.",
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "not": {
+            "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/not"
+          }
+        }
+      ]
+    },
+    "group": {
+      "description": "designer/v4 defs' group, each field as it says, with links: one Group as e-designer reads it from its file, the one reader of a group, so the page reads no Group document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/id"
+        },
+        "name": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/name"
+        },
+        "label": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/label"
+        },
+        "order": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/order"
+        },
+        "parent": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/parent"
+        },
+        "links": {
+          "description": "The Links that leave the group, each with where it goes, so a line can be drawn from a container.",
+          "type": "array",
+          "items": {
+            "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "label"
+      ],
+      "additionalProperties": false
     }
   }
 }

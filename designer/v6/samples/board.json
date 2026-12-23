@@ -1102,7 +1102,16 @@
         "id": "fb69409b91401fe946337d62e762ce91",
         "label": "The edge",
         "name": "GRP-EDGE",
-        "order": 1
+        "order": 1,
+        "links": [
+          {
+            "id": "5d7f9b1c3e5a7c9e1b3d5f7a9c1e3b5d",
+            "name": "LNK-12",
+            "to": "92935535ab65450eca537189d86e8979",
+            "label": "calls",
+            "sides": "r-l"
+          }
+        ]
       }
     },
     "icons": {
@@ -1470,6 +1479,12 @@
               "styles": [
                 "plain"
               ]
+            },
+            {
+              "rule": "held-books",
+              "styles": [
+                "held-up"
+              ]
             }
           ],
           "rules": [
@@ -1500,7 +1515,9 @@
             "fill": "panel",
             "text-color": "ink",
             "margin": "normal",
-            "padding": "none"
+            "padding": "none",
+            "edge-color": "bad",
+            "pulse": true
           },
           "marginPx": 21,
           "paddingPx": 0

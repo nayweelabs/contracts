@@ -169,6 +169,10 @@
       "roomy": {
         "margin": "wide",
         "padding": "tight"
+      },
+      "held-up": {
+        "edge-color": "bad",
+        "pulse": true
       }
     },
     "colors": {
@@ -208,6 +212,22 @@
       {
         "id": "overdue-books",
         "then": {}
+      },
+      {
+        "id": "held-books",
+        "description": "A book an unsettled Blocker is linked to draws as held up.",
+        "given": {
+          "kind": "Book"
+        },
+        "when": {
+          "linkedFrom": {
+            "kind": "Blocker",
+            "settled": false
+          }
+        },
+        "then": {
+          "styles": "held-up"
+        }
       }
     ]
   }

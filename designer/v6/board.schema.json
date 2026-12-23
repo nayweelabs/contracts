@@ -46,7 +46,14 @@
               "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/components"
             },
             "groups": {
-              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/groups"
+              "description": "Every Group of the design as read, by id (designer/v6 defs group, with the Links that leave it), so the page and the layout engine read no Group document.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/group"
+              },
+              "propertyNames": {
+                "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/groups/propertyNames"
+              }
             },
             "layoutSha256": {
               "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/layoutSha256"

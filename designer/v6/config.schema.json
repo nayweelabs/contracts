@@ -139,7 +139,7 @@
                     "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/rules/items/properties/given"
                   },
                   "when": {
-                    "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/rules/items/properties/when"
+                    "$ref": "defs.schema.json#/$defs/ruleWhen"
                   },
                   "then": {
                     "$ref": "defs.schema.json#/$defs/ruleThen"

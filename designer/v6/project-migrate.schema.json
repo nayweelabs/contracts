@@ -103,7 +103,53 @@
                 "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/layout"
               },
               "styles": {
-                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles"
+                "description": "designer/v4's styles step, each field as it says there, but its said codes are designer/v6's, so migrate can say what it wrote for Blocker.",
+                "type": "object",
+                "required": [
+                  "moves",
+                  "said"
+                ],
+                "properties": {
+                  "nothing": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/nothing"
+                  },
+                  "moves": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/moves"
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): each word designer/v4's styles step says, meaning what its code says there, and since designer/v6 also: blocked_card_rule, the app rule blocked-card written into definitions.yml where the design has no rule of that id, so a thing an unsettled Blocker is linked to draws blocked, its edge red and pulsing; kind_blocker_rule, the app rule kind-blocker written into definitions.yml where the design has no rule of that id, so a Blocker shows its kind's icon, lock, before its title; blocker_status_rules, Blocker added to the kinds of the app's status rules in definitions.yml where a rule of the same id lists the finding kinds without it, so a Blocker's status draws as every other finding's does; each said once per place, naming the file and where in it.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/said/items/properties/text"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "steps": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/steps"
+                  }
+                },
+                "if": {
+                  "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/if"
+                },
+                "then": {
+                  "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/then"
+                },
+                "additionalProperties": false
               }
             },
             "additionalProperties": false

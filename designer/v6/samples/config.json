@@ -651,6 +651,26 @@
         "when": {
           "action": "selected"
         }
+      },
+      {
+        "description": "A book an unsettled Blocker is linked to draws as held up.",
+        "given": {
+          "kind": "Book"
+        },
+        "id": "held-books",
+        "source": "design",
+        "then": {
+          "styles": "held-up"
+        },
+        "when": {
+          "linkedFrom": {
+            "kind": [
+              "Blocker"
+            ],
+            "status": "*",
+            "settled": false
+          }
+        }
       }
     ],
     "sections": [
@@ -728,6 +748,13 @@
           "text-color": "good"
         },
         "source": "built-in"
+      },
+      "held-up": {
+        "properties": {
+          "edge-color": "bad",
+          "pulse": true
+        },
+        "source": "design"
       }
     },
     "unavailable": {
