@@ -31,8 +31,96 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v4's project migrate answer (designer/v4/project-migrate.schema.json).",
-          "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data"
+          "description": "One entry per design of the project, in the order they were migrated, so a reader sees what each step did or would do in each design. The same data as designer/v4's project migrate answer (designer/v4/project-migrate.schema.json), each field referred to there, but the styles step's said codes are designer/v5's, so migrate can say what it added for Blocker.",
+          "type": "array",
+          "items": {
+            "description": "One design: its id, and what each step of the migration (links, layout, design files, then styles, in that order, since the design files step reads what the links and layout steps leave and the styles step reads design/v4) found or did in it.",
+            "type": "object",
+            "required": [
+              "design",
+              "designFiles",
+              "links",
+              "layout"
+            ],
+            "properties": {
+              "design": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/design"
+              },
+              "designFiles": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles"
+              },
+              "links": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/links"
+              },
+              "layout": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/layout"
+              },
+              "styles": {
+                "description": "The styles step: definitions.yml and design.yml rewritten where a design/v3 file still says a look the way before style labels and Properties' tabs (badge in its own styles, no tags-labels rule, a kind's inspector as one list, a finding rail setting the board no longer has), each change said with its code; or why there was nothing to do. A design not migrated keeps working: badge draws as a style label and a list inspector shows in default tabs. Absent when the migration ran no styles step, as before designer/v3. In designer/v5 its said codes also name the Blocker rules.",
+                "type": "object",
+                "required": [
+                  "moves",
+                  "said"
+                ],
+                "properties": {
+                  "nothing": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/nothing"
+                  },
+                  "moves": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/moves"
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): badge_to_label, a style of the design's own, or a rule's own styles, that wrote badge, rewritten to the style label of the same letter (styleLabel), so it draws as before; tags_labels_rule, the app rule tags-labels written into definitions.yml, so the labels a user writes on a thing (metadata.tags) show as style labels; inspector_tabs, a kind's inspector list in design.yml's spec.board.ui.inspector rewritten into Properties' tabs, each section in the tab it shows in, so the kind's Properties keeps its sections; tags_part_to_labels, a kind's parts in design.yml listed tags, replaced by labels where labels was not listed, so the box keeps showing the user's labels, and where labels was listed, tags is dropped and nothing added; role_icon_rules, the app rules that give a block its role's icon (role-interface, role-handler, role-adapter) written into definitions.yml, those the design has no rule of the same id for and whose role its list has, so a block shows its role's icon before its title; block_icon_rule, the app rule kind-block-icon written into definitions.yml where the design has no rule of that id, so a block shows the plain block's icon where no rule by its role gives another, and every list that names its kind, such as the board's Components window, draws that icon; status_badge_rule, a status in definitions.yml's vocabulary that still wrote badge, which design/v3 does not draw, its letter written as the style label of the style status-<value> (made from the built-in style of that name when the design had none, since a design's style replaces it whole) and the rule of the same id written to draw it where the design had none, unless a style of the design's own already gave that style a letter, and badge taken out; finding_rail_dropped, design.yml's spec.board.display.findingRail taken out, as the board lists findings in its Notification center and has no finding rail to open; look_renamed, a built-in look that went (accent, settled, pending, problem) rewritten to the look that takes its place; fill_renamed, border_renamed, text_renamed and line_renamed, a colour name that went or now means another colour, in the fill, border, text or line colour of a style or a rule, rewritten to its Set B name; label_colour_renamed, the same in a style label's colour; section_colour_renamed, the same in a section's tile colour; status_colour_renamed, the same in the colours of a status's style. Since designer/v5 also: blocked_card_rule, the app rule blocked-card written into definitions.yml where the design has no rule of that id, so a thing an unsettled Blocker is linked to draws blocked, its edge red and pulsing; kind_blocker_rule, the app rule kind-blocker written into definitions.yml where the design has no rule of that id, so a Blocker shows its kind's icon, lock, before its title; blocker_status_rules, Blocker added to the kinds of the app's status rules in definitions.yml where a rule of the same id lists the finding kinds without it, so a Blocker's status draws as every other finding's does; each said once per place, naming the file and where in it.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/said/items/properties/text"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "steps": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/steps"
+                  }
+                },
+                "if": {
+                  "required": [
+                    "nothing"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "moves": {
+                      "maxItems": 0
+                    },
+                    "said": {
+                      "maxItems": 0
+                    }
+                  },
+                  "not": {
+                    "required": [
+                      "steps"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
         }
       }
     }
