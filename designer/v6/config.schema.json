@@ -77,17 +77,17 @@
               "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/readings"
             },
             "styles": {
-              "description": "Every style in use after both layers, by name, with its properties taken in order (a style written as a list is given as what it comes to) and where it came from, so a reader shows a style without reading the layers.",
+              "description": "Every look in use after both layers, by its built-in kebab word or its custom look's id (designer/v6 defs lookId), with its properties taken in order (a look written as a list is given as what it comes to) and where it came from, so a reader shows a look without reading the layers.",
               "type": "object",
               "propertyNames": {
-                "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/styles/propertyNames"
+                "$ref": "defs.schema.json#/$defs/lookId"
               },
               "additionalProperties": {
-                "description": "One style in use.",
+                "description": "One look in use.",
                 "type": "object",
                 "properties": {
                   "properties": {
-                    "description": "What the style comes to.",
+                    "description": "What the look comes to.",
                     "$ref": "defs.schema.json#/$defs/styleProperties"
                   },
                   "source": {
@@ -142,7 +142,7 @@
                     "$ref": "defs.schema.json#/$defs/ruleWhen"
                   },
                   "then": {
-                    "$ref": "defs.schema.json#/$defs/ruleThen"
+                    "$ref": "defs.schema.json#/$defs/ruleThenWritten"
                   },
                   "source": {
                     "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/rules/items/properties/source"

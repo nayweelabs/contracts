@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/markers-file.schema.json",
   "title": "MarkersFile",
-  "description": "A design's markers.yml in the form naywee/designer/design/v5: designer/v4's markers-file (designer/v4/markers-file.schema.json), its kind, metadata and spec referred to there, as margin and padding change nothing in it. What the board draws from it is designer/v6 board-markers.",
+  "description": "A design's markers.yml in the form naywee/designer/design/v5: designer/v4's markers-file (designer/v4/markers-file.schema.json), its kind and metadata referred to there and each field of its spec as it says, but a marker rule names a look by designer/v6 defs lookId (a built-in word or a custom look's id) and its icon is a designer/v6 iconName. What the board draws from it is designer/v6 board-markers.",
   "type": "object",
   "properties": {
     "apiVersion": {
@@ -16,30 +16,91 @@
       "$ref": "../v4/markers-file.schema.json#/properties/metadata"
     },
     "spec": {
-      "description": "designer/v4 markers-file's spec.",
-      "allOf": [
-        {
-          "$ref": "../v4/markers-file.schema.json#/properties/spec"
-        },
-        {
-          "properties": {
-            "markers": {
-              "items": {
-                "properties": {
-                  "marker": {
+      "description": "designer/v4 markers-file's spec, each field as it says, but on and linked name a look by lookId and a marker's icon is a designer/v6 iconName.",
+      "type": "object",
+      "properties": {
+        "markers": {
+          "description": "designer/v4 markers-file's marker rules, in the order a block draws their markers.",
+          "type": "array",
+          "items": {
+            "description": "One marker rule: what it counts and how its marker draws.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "../v4/markers-file.schema.json#/properties/spec/properties/markers/items/properties/id"
+              },
+              "description": {
+                "$ref": "../v4/markers-file.schema.json#/properties/spec/properties/markers/items/properties/description"
+              },
+              "on": {
+                "description": "designer/v4 markers-file's on, but a look is named by designer/v6 defs lookId.",
+                "oneOf": [
+                  {
+                    "description": "The blocks of one look.",
+                    "type": "object",
+                    "properties": {
+                      "look": {
+                        "description": "A look is the block's first look, the first one its own ui-design.styles names: a built-in look's kebab word or a custom look's id (designer/v6 defs lookId), matched exactly. A look nobody defines puts the marker on no block, and check says so.",
+                        "$ref": "defs.schema.json#/$defs/lookId"
+                      }
+                    },
+                    "required": [
+                      "look"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "$ref": "../v4/markers-file.schema.json#/properties/spec/properties/markers/items/properties/on/oneOf/1"
+                  }
+                ]
+              },
+              "linked": {
+                "description": "designer/v4 markers-file's linked, but a look is named by designer/v6 defs lookId.",
+                "oneOf": [
+                  {
+                    "description": "The linked items of one look.",
+                    "type": "object",
+                    "properties": {
+                      "look": {
+                        "description": "A look is the item's first look, the first one its own ui-design.styles names: a built-in look's kebab word or a custom look's id (designer/v6 defs lookId), matched exactly. A look nobody defines counts nothing, and check says so.",
+                        "$ref": "defs.schema.json#/$defs/lookId"
+                      }
+                    },
+                    "required": [
+                      "look"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "$ref": "../v4/markers-file.schema.json#/properties/spec/properties/markers/items/properties/linked/oneOf/1"
+                  }
+                ]
+              },
+              "marker": {
+                "description": "designer/v4 markers-file's marker, but its icon is a designer/v6 iconName.",
+                "allOf": [
+                  {
+                    "$ref": "../v4/markers-file.schema.json#/properties/spec/properties/markers/items/properties/marker"
+                  },
+                  {
                     "properties": {
                       "icon": {
                         "$ref": "defs.schema.json#/$defs/iconName"
                       }
                     }
                   }
-                }
+                ]
               }
-            }
-          },
-          "description": "A marker's icon is a designer/v6 iconName."
+            },
+            "required": [
+              "id",
+              "linked",
+              "marker"
+            ],
+            "additionalProperties": false
+          }
         }
-      ]
+      }
     }
   },
   "required": [

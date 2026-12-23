@@ -173,52 +173,8 @@
       "$ref": "#/$defs/styleParts",
       "unevaluatedProperties": false
     },
-    "styleWritten": {
-      "description": "designer/v4 defs' styleWritten on the v6 styleProperties: a style as a design writes it: one style by name, its own properties, or a list of style names and properties taken in order, where the last to say a property wins.",
-      "oneOf": [
-        {
-          "$ref": "../v4/defs.schema.json#/$defs/styleName"
-        },
-        {
-          "$ref": "#/$defs/styleProperties"
-        },
-        {
-          "description": "Style names and properties, in order; the last to say a property wins.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "description": "A style by name, or properties of its own.",
-            "oneOf": [
-              {
-                "$ref": "../v4/defs.schema.json#/$defs/styleName"
-              },
-              {
-                "$ref": "#/$defs/styleProperties"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "ruleThen": {
-      "description": "designer/v4 defs' ruleThen, each field as it says, its styles on the v6 styleWritten: what a rule draws.",
-      "type": "object",
-      "properties": {
-        "styles": {
-          "description": "The style the rule gives what it matches.",
-          "$ref": "#/$defs/styleWritten"
-        },
-        "for": {
-          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/for"
-        },
-        "onBlock": {
-          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/onBlock"
-        }
-      },
-      "additionalProperties": false
-    },
     "ruleThenWritten": {
-      "description": "ruleThen as definitions.yml writes it since design/v5: what a rule draws. Its looks name a look by built-in word or by id (lookId), as a custom look lives in look/<id>.yml alone (ADR-LOOK-5, ADR-ID-2), or give properties of the rule's own, such as its margin and padding; an empty then switches the rule off; an answer's rules keep ruleThen's styles.",
+      "description": "What a rule draws, as definitions.yml writes it since design/v5 and as an answer gives it since designer/app/v6 (config's rules). Its looks name a look by built-in word or by id (lookId), as a custom look lives in look/<id>.yml alone (ADR-LOOK-5, ADR-ID-2), or give properties of the rule's own, such as its margin and padding; an empty then switches the rule off.",
       "type": "object",
       "properties": {
         "looks": {

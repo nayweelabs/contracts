@@ -559,7 +559,7 @@
         "id": "groups-quiet",
         "source": "design",
         "then": {
-          "styles": "quiet"
+          "looks": "quiet"
         },
         "when": "*"
       },
@@ -571,7 +571,7 @@
         "id": "later-is-planned",
         "source": "design",
         "then": {
-          "styles": [
+          "looks": [
             "planned"
           ]
         },
@@ -588,7 +588,7 @@
         "id": "decided-is-ticked",
         "source": "design",
         "then": {
-          "styles": "ticked"
+          "looks": "ticked"
         },
         "when": {
           "status": "decided"
@@ -615,7 +615,7 @@
         "id": "kitchen-in-lagoon",
         "source": "design",
         "then": {
-          "styles": [
+          "looks": [
             "quiet",
             "lagoon"
           ]
@@ -629,7 +629,7 @@
         "source": "design",
         "then": {
           "for": "3s",
-          "styles": {
+          "looks": {
             "border-color": "warn",
             "border-width": "thick"
           }

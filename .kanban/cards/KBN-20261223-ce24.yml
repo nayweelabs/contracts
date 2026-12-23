@@ -22,7 +22,7 @@ spec:
 
     - `designer/v6/look-file.schema.json`: one look, kind Look (LOK, 32-hex id, no icon); its spec is the v6 style properties plus an optional `base` (a built-in look word or a custom look's id). No rules, no animation yet.
     - v6 definitions.yml holds no `styles:` and no `looks:` map: a custom look lives only in `look/<id>.yml`; a rule's `then.styles` becomes `then.looks`, naming a built-in look's word or a custom look's id; the definitions-level `look` is removed. v5 is untouched (CT-RULE-1).
-    - The design/v5 forms note says the move to look files, done by `nw-designer project migrate --styles-to-looks` only.
+    - The design/v5 forms note says the move to look files, done by plain `nw-designer project migrate` (no option): in the same run it writes each styles: entry to look/<id>.yml, rewrites then.styles to then.looks, lists every move and exits 0.
     - Samples and broken-on-purpose cases fit one look.
 
     ## Done when
