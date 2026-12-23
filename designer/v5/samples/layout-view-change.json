@@ -1,0 +1,46 @@
+{
+  "boxes": {
+    "0e26162d7dca515e3238f80e7eea946f": {
+      "read": {
+        "x": 40,
+        "y": 80
+      },
+      "write": {
+        "x": 60,
+        "y": 120
+      }
+    },
+    "9bcccaab5ee86bc6d675cf9ca5e710a4": {
+      "read": {
+        "x": 320,
+        "y": 80
+      },
+      "write": {
+        "x": 320,
+        "y": 80,
+        "w": 200,
+        "h": 90
+      }
+    },
+    "b77b22b5cf22ce27dbe31a36b30f4577": {
+      "read": null,
+      "write": {
+        "x": 0,
+        "y": 240
+      }
+    }
+  },
+  "lines": {
+    "55f4bb0accb0a1dff6431cd9a48a9e6d": {
+      "read": {
+        "bends": [
+          {
+            "x": 280,
+            "y": 110
+          }
+        ]
+      },
+      "write": null
+    }
+  }
+}

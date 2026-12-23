@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/layout-view-change.schema.json",
+  "title": "layout-view-change",
+  "description": "What a writer sends to change some boxes and lines of one view at once: `nw-designer layout view set -f` without --replaces, and the board's PUT .../layout/view without replaces=. It holds only the boxes and lines it changes, each with what the writer read for it, so a change elsewhere in layout.yml, by any other writer, never refuses it. Every box and line it names must still hold what was read, or nothing is written: the answer's errors then hold one Problem (problem/v2) per box or line that differs, of reason changed, each at the place it names, file layout.yml and path spec.views.<view>.boxes.<id> or spec.views.<view>.lines.<id>, so the writer reads that box or line again. The answer is the one layout view set gives (changes). The whole view with --replaces, layout.yml's sha256, stays as it was.",
+  "type": "object",
+  "minProperties": 1,
+  "properties": {
+    "boxes": {
+      "description": "The boxes this write changes, by id; a box it leaves out keeps whatever layout.yml holds for it, so another writer's change to it stands.",
+      "type": "object",
+      "propertyNames": {
+        "description": "The id the view files the box under in layout.yml, as layout view set takes it.",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "description": "One box: what the writer read for it, and what it writes.",
+        "type": "object",
+        "required": [
+          "read",
+          "write"
+        ],
+        "properties": {
+          "read": {
+            "description": "The box's place as the writer read it in this view, so the write is refused when layout.yml holds anything else for it now; null when the view held no place for it.",
+            "oneOf": [
+              {
+                "$ref": "../v4/layout-file.schema.json#/properties/spec/properties/views/additionalProperties/properties/boxes/additionalProperties"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "write": {
+            "description": "The place the box is given in this view; null takes its place out, so the board works one out again.",
+            "oneOf": [
+              {
+                "$ref": "../v4/layout-file.schema.json#/properties/spec/properties/views/additionalProperties/properties/boxes/additionalProperties"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "lines": {
+      "description": "The lines this write changes, by id; a line it leaves out keeps whatever layout.yml holds for it, so another writer's change to it stands.",
+      "type": "object",
+      "propertyNames": {
+        "description": "The id the view files the line under in layout.yml, as layout view set takes it.",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "description": "One line: what the writer read for it, and what it writes.",
+        "type": "object",
+        "required": [
+          "read",
+          "write"
+        ],
+        "properties": {
+          "read": {
+            "description": "The line's shape as the writer read it in this view, so the write is refused when layout.yml holds anything else for it now; null when nobody had shaped it.",
+            "oneOf": [
+              {
+                "$ref": "../v4/layout-file.schema.json#/properties/spec/properties/views/additionalProperties/properties/lines/additionalProperties"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "write": {
+            "description": "The shape the line is given in this view; null takes its shape out, so it follows its boxes again.",
+            "oneOf": [
+              {
+                "$ref": "../v4/layout-file.schema.json#/properties/spec/properties/views/additionalProperties/properties/lines/additionalProperties"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
