@@ -32,7 +32,25 @@
         },
         "data": {
           "description": "The same data as designer/v5's icon list answer (designer/v5/icon-list.schema.json).",
-          "$ref": "../v5/icon-list.schema.json#/allOf/1/properties/data"
+          "allOf": [
+            {
+              "$ref": "../v5/icon-list.schema.json#/allOf/1/properties/data"
+            },
+            {
+              "properties": {
+                "icons": {
+                  "items": {
+                    "properties": {
+                      "name": {
+                        "$ref": "defs.schema.json#/$defs/iconName"
+                      }
+                    }
+                  }
+                }
+              },
+              "description": "Each icon's name is a designer/v6 iconName."
+            }
+          ]
         }
       }
     }

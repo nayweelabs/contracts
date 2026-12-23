@@ -85,7 +85,18 @@
               "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/colors"
             },
             "icons": {
-              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/icons"
+              "description": "designer/v5's board icons.",
+              "allOf": [
+                {
+                  "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/icons"
+                },
+                {
+                  "propertyNames": {
+                    "$ref": "defs.schema.json#/$defs/iconName"
+                  },
+                  "description": "Each icon's name is a designer/v6 iconName."
+                }
+              ]
             },
             "groupMembers": {
               "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/groupMembers"

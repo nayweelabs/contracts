@@ -24,7 +24,22 @@
           "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/properties"
         },
         "sections": {
-          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/sections"
+          "description": "designer/v4 definitions' sections.",
+          "allOf": [
+            {
+              "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/sections"
+            },
+            {
+              "additionalProperties": {
+                "properties": {
+                  "icon": {
+                    "$ref": "defs.schema.json#/$defs/styleIcon"
+                  }
+                }
+              },
+              "description": "A section's icon is a designer/v6 styleIcon."
+            }
+          ]
         },
         "presentations": {
           "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/presentations"

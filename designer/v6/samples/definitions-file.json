@@ -173,6 +173,10 @@
       "held-up": {
         "edge-color": "bad",
         "pulse": true
+      },
+      "kind-mvp": {
+        "icon": "flag",
+        "icon-color": "violet"
       }
     },
     "colors": {
