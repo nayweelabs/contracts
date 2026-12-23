@@ -2,31 +2,19 @@
   "apiVersion": "naywee/designer/design/v5",
   "kind": "Look",
   "metadata": {
-    "id": "x",
+    "id": "LOK-1-calm-card",
     "name": "LOK-1",
-    "title": "Calm"
+    "title": "Calm card"
   },
   "spec": {
-    "description": "Softer fills for the library, the same marks.",
-    "base": "set-b",
-    "colors": {
-      "accent": {
-        "light": "#3b6fd6",
-        "dark": "#86aef0"
-      },
-      "bad-soft": {
-        "light": "#fdf6f5",
-        "dark": "#2c1a19"
-      }
-    },
-    "styles": {
-      "kind-risk": {
-        "fill": "warn-soft",
-        "border-color": "caution"
-      },
-      "link-calls": {
-        "line-color": "muted"
-      }
-    }
+    "base": "kind-risk",
+    "fill": "warn-soft",
+    "border-color": "caution",
+    "border-style": "dashed",
+    "border-width": "thin",
+    "text-color": "ink",
+    "icon": "flag",
+    "icon-color": "violet",
+    "line-color": "muted"
   }
 }

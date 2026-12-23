@@ -150,31 +150,6 @@
       ],
       "spacing-unit": 36
     },
-    "styles": {
-      "overdue": {
-        "fill": "bad-soft",
-        "border-color": "bad"
-      },
-      "quiet-overdue": [
-        "overdue",
-        {
-          "fade": "aside"
-        }
-      ],
-      "role-person": {
-        "icon": "person",
-        "icon-color": "violet",
-        "text-color": "ink"
-      },
-      "roomy": {
-        "margin": "wide",
-        "padding": "tight"
-      },
-      "held-up": {
-        "edge-color": "bad",
-        "pulse": "slow"
-      }
-    },
     "colors": {
       "shelf-green": {
         "light": "#2e8b57",
@@ -202,11 +177,7 @@
           "kind": "Group"
         },
         "then": {
-          "styles": [
-            {
-              "padding": "wide"
-            }
-          ]
+          "looks": "kind-risk"
         }
       },
       {
@@ -226,7 +197,7 @@
           }
         },
         "then": {
-          "styles": "held-up"
+          "looks": "held-up"
         }
       }
     ]
