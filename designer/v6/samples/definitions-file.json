@@ -195,7 +195,7 @@
           "kind": "Book"
         },
         "when": {
-          "linkedFrom": {
+          "linkedBy": {
             "kind": "Blocker",
             "settled": false
           }

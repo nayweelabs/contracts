@@ -587,7 +587,7 @@
       "exclusiveMinimum": 0
     },
     "ruleWhen": {
-      "description": "designer/v4 defs' ruleWhen, each condition as it says, with linkedFrom: when a rule holds, \"*\" always; otherwise every condition written must hold, and an empty map never holds.",
+      "description": "designer/v4 defs' ruleWhen, each condition as it says, with linkedBy: when a rule holds, \"*\" always; otherwise every condition written must hold, and an empty map never holds.",
       "oneOf": [
         {
           "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/0"
@@ -617,7 +617,7 @@
             "event": {
               "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/event"
             },
-            "linkedFrom": {
+            "linkedBy": {
               "description": "Holds for a thing some Link reaches whose from-resource meets every condition written, so a rule can draw a thing by what points at it, such as a card an unsettled Blocker is linked to; every condition must hold of one and the same linking thing, and an empty map never holds.",
               "type": "object",
               "properties": {

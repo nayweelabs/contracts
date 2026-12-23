@@ -191,7 +191,7 @@
           "kind": "Book"
         },
         "when": {
-          "linkedFrom": {
+          "linkedBy": {
             "kind": [],
             "settled": false
           }
