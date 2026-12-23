@@ -18,10 +18,10 @@
           "const": "Error"
         },
         "source": {
-          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it; this contract fixes only the contract version.",
+          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it. contract is rule-kit's contract version, never the product's own, read together with apiVersion: designer with contract v1 under naywee/rule-kit/app/v1 is rule-kit's contract v1, not designer's; this contract fixes only the contract version.",
           "properties": {
             "contract": {
-              "description": "Always v1, the version of rule-kit's contract this schema belongs to (rule-kit/v1).",
+              "description": "Always v1, the version of rule-kit's contract this schema belongs to (rule-kit/v1), not the carrying product's contract version.",
               "const": "v1"
             }
           }
