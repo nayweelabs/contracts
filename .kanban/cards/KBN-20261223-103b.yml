@@ -1,0 +1,39 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261223-103b
+  title: Rule route answers in contracts
+  created_at: 2026-12-23T21:46:47.062Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: refined
+  order: 0.75
+  summary: Schemas for rule-kit's rule routes and the product menu (S1 of Rule Engine UI)
+  tags: [feature, 'epic:contracts-rule-ui', 'feature:rule-answers', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/rule-route-answers/rule-answers
+  description: |
+    ## Why
+
+    S1 of MVP Rule Engine UI (constitution KBN-20261223-571c, plan https://claude.ai/artifact/DbDNSqmstbhgX8PXd5vQvz). rule-kit gets an `http` package (list, show, check, test, log, create, edit, delete) and a menu route (owner, 23 Dec). Their answers need schemas first (CT-RULE-2: a sample can come before the app).
+
+    ## What
+
+    New schema files in rule-kit/v1, each with a sample and bad cases, on envelope/v3 with problem/v2:
+
+    - the answers of rule list, show, check, test and log, and of create, edit and delete; create and edit take a Rule (rule.schema.json) as they are, no new request shape;
+    - the menu answer: what the product calls its thing and which things exist, its events with their data fields and a plain name, its own commands with a plain name, and where a note can go;
+    - one apiVersion form for these answers in apiversion/v2/forms.yaml, with its kinds.
+
+    Only adding (CT-RULE-1): rule.schema.json and rule-run.schema.json do not change; an answer refers to them by $ref. Every field described (CT-RULE-5), no extra fields (CT-RULE-4), field names per CT-RULE-6.
+
+    ## Done when
+
+    - [ ] The new schemas, samples and bad cases are in rule-kit/v1; the Go tests pass on CI.
+    - [ ] The form is in apiversion/v2/forms.yaml.
+    - [ ] Released rule-kit/v1 files are unchanged.
+
+    ## Open
+
+    none
