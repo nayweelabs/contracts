@@ -16,7 +16,7 @@ spec:
   description: |
     ## Why
 
-    A design whose MVPs, epics and PRs are kinds of their own, tied by `has` links, cannot count them with markers. Rules sit on Block boxes alone, and they count annotating links alone (jarvis-D174, designer card KBN-20261223-e7b0). The released v4 markers-file allows no unknown field, so the change goes into v6 (CT-RULE-1, D138).
+    A design whose MVPs, epics and PRs are kinds of their own, tied by `has` links, cannot count them with markers. Rules sit on Block boxes alone, and they count annotating links alone. The released v4 markers-file allows no unknown field, so the change goes into v6 (CT-RULE-1).
 
     ## What
 

@@ -20,7 +20,7 @@
       "type": "object",
       "properties": {
         "markers": {
-          "description": "designer/v4 markers-file's marker rules, in the order a block draws their markers.",
+          "description": "designer/v4 markers-file's marker rules, in the order a box draws their markers.",
           "type": "array",
           "items": {
             "description": "One marker rule: which boxes wear it, what it counts, by which links, and how its marker draws.",
@@ -67,7 +67,7 @@
                 ]
               },
               "linked": {
-                "description": "designer/v4 markers-file's linked, but a look is named by designer/v6 defs lookId.",
+                "description": "designer/v4 markers-file's linked, but a look is named by designer/v6 defs lookId, and the linked items are those tied by an annotating link, or, when the rule has via, by a link of one of those labels.",
                 "oneOf": [
                   {
                     "description": "The linked items of one look.",
@@ -89,18 +89,19 @@
                 ]
               },
               "via": {
-                "description": "The link labels whose links tie a box to the items this rule counts, each once, matched without regard to upper and lower case, such as [has]. Without it the rule counts the items tied by a link whose label annotates, as designer/v4 does. It names what this rule counts only: which links annotate, and so a box's finding chips and attached items, stay as the design's definitions say. A link between two boxes counts on both its ends. A label no link of the design has counts nothing, and check says so.",
+                "description": "The link labels whose links tie a box to the items this rule counts, each once, matched without regard to upper and lower case, such as [has]; a label written twice, in any case, is refused by check. Without it the rule counts the items tied by a link whose label annotates, as designer/v4 does. It names what this rule counts only: which links annotate, and so a box's finding chips and attached items, stay as the design's definitions say. A link between two boxes counts on both its ends. A label no link of the design has counts nothing, and check says so.",
                 "type": "array",
                 "minItems": 1,
                 "uniqueItems": true,
                 "items": {
-                  "description": "One link label, as a link's label writes it.",
+                  "description": "One link label, as a link's label writes it, never blank.",
                   "type": "string",
-                  "minLength": 1
+                  "minLength": 1,
+                  "pattern": "\\S"
                 }
               },
               "marker": {
-                "description": "designer/v4 markers-file's marker, but its icon is a designer/v6 iconName.",
+                "description": "designer/v4 markers-file's marker, drawn on the box, of whatever kind, that wears it, but its icon is a designer/v6 iconName.",
                 "allOf": [
                   {
                     "$ref": "../v4/markers-file.schema.json#/properties/spec/properties/markers/items/properties/marker"
