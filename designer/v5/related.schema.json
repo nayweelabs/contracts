@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/related.schema.json",
+  "title": "related",
+  "description": "What one selected component of a design is related to, from GET …/designs/{design}/related/{id}?depth=: every component within depth steps of it over the design's links, either way, so the board lights them when the component is selected and the walk is Go's alone. A depth that is no number from 1 nor all is refused as bad_request, and an id that is no component as not_found, each in the answer's errors.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v5"
+        },
+        "kind": {
+          "description": "Always Related, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Related"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v5, the contract version this schema belongs to.",
+              "const": "v5"
+            }
+          }
+        },
+        "data": {
+          "description": "The component, the depth walked and what it reached.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "The id of the component the walk starts at, as asked.",
+              "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+            },
+            "depth": {
+              "description": "How many steps the walk took over the links: a whole number from 1, or all to walk until nothing new is reached, so a cycle is visited once. 1 when the request names none; the page offers 1, 2, 3 and all.",
+              "type": "string",
+              "pattern": "^([1-9][0-9]*|all)$"
+            },
+            "ids": {
+              "description": "The component itself and every resource reached within depth, each once, sorted; an end a link names that is no component is reached but not walked from.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "description": "A reached resource's id.",
+                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "depth",
+            "ids"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
