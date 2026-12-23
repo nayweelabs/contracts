@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/rule-log.schema.json",
+  "title": "rule log",
+  "description": "What rule log answers: the run log's records, so a person sees what each rule did and where it stopped.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/rule-kit/app/v1: the form of the answers of rule-kit's rule and menu routes (apiversion/v2/forms.yaml). It is rule-kit's own form, not the carrying product's, so one reader, such as ui-kit's RulesPanel, reads the same answer from every product that carries rule-kit, whatever that product's own contract version is.",
+          "const": "naywee/rule-kit/app/v1"
+        },
+        "kind": {
+          "description": "Always RuleLog, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RuleLog"
+        },
+        "source": {
+          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it; this contract fixes only the contract version.",
+          "properties": {
+            "contract": {
+              "description": "Always v1, the version of rule-kit's contract this schema belongs to (rule-kit/v1).",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The runs, newest first, each rule-kit/v1 rule-run as the log holds it; only the rule asked for when one is named, and empty when there are none.",
+          "type": "array",
+          "items": {
+            "$ref": "rule-run.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/rule-list.schema.json",
+  "title": "rule list",
+  "description": "What rule list answers, over the rule route and as the command: every rule the product reads from its config folder's rules/, one row each, so a page lists, finds and filters them without reading each rule file. A rule file that cannot be read has no row here; rule check names it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/rule-kit/app/v1: the form of the answers of rule-kit's rule and menu routes (apiversion/v2/forms.yaml). It is rule-kit's own form, not the carrying product's, so one reader, such as ui-kit's RulesPanel, reads the same answer from every product that carries rule-kit, whatever that product's own contract version is.",
+          "const": "naywee/rule-kit/app/v1"
+        },
+        "kind": {
+          "description": "Always RuleList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RuleList"
+        },
+        "source": {
+          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it; this contract fixes only the contract version.",
+          "properties": {
+            "contract": {
+              "description": "Always v1, the version of rule-kit's contract this schema belongs to (rule-kit/v1).",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The rules, in the order of their ids; empty when there are none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "row": {
+      "description": "One rule as the list shows it: each field the rule's own, so a page finds a rule by any of them without opening it.",
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "event",
+        "source",
+        "runs"
+      ],
+      "properties": {
+        "id": {
+          "description": "The rule's id, rule-kit/v1 rule's metadata.id, by which rule show, edit, delete and log name it.",
+          "$ref": "rule.schema.json#/properties/metadata/properties/id"
+        },
+        "description": {
+          "description": "What the rule is for, rule-kit/v1 rule's spec.description.",
+          "$ref": "rule.schema.json#/properties/spec/properties/description"
+        },
+        "event": {
+          "description": "The event type that fires it, rule-kit/v1 rule's spec.when.event.",
+          "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
+        },
+        "source": {
+          "description": "The sources it takes, rule-kit/v1 rule's spec.given.source.",
+          "$ref": "rule.schema.json#/properties/spec/properties/given/properties/source"
+        },
+        "tags": {
+          "description": "The rule's tags from its metadata.tags, metadata/v1's tags, so a page filters rules by them; left out when the rule has none, as every rule has until the Rule kind takes tags.",
+          "$ref": "../../metadata/v1/tags.schema.json"
+        },
+        "runs": {
+          "description": "How many runs of this rule the run log holds, so a page shows which rules ever fired without reading the log.",
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

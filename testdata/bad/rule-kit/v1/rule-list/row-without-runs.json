@@ -1,0 +1,29 @@
+{
+  "apiVersion": "naywee/rule-kit/app/v1",
+  "kind": "RuleList",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.15.0",
+    "contract": "v1"
+  },
+  "data": [
+    {
+      "id": "card-done-on-merge",
+      "description": "When a change to the shop design is merged into main, move its card to Done and tell the owner.",
+      "event": "control-room.pull.merged",
+      "source": "/designer/*",
+      "tags": [
+        "shop"
+      ]
+    },
+    {
+      "id": "tell-owner",
+      "description": "Tell the owner when a design changes.",
+      "event": "designer.design.changed",
+      "source": "/designer/shop",
+      "runs": 0
+    }
+  ],
+  "errors": []
+}

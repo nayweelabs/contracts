@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/rule-test.schema.json",
+  "title": "rule test",
+  "description": "What rule test answers for the event it is given: each rule that event would fire and what each of its actions would do, with nothing run, nothing sent and nothing written to the run log, so a person tries a rule safely.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/rule-kit/app/v1: the form of the answers of rule-kit's rule and menu routes (apiversion/v2/forms.yaml). It is rule-kit's own form, not the carrying product's, so one reader, such as ui-kit's RulesPanel, reads the same answer from every product that carries rule-kit, whatever that product's own contract version is.",
+          "const": "naywee/rule-kit/app/v1"
+        },
+        "kind": {
+          "description": "Always RuleTest, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RuleTest"
+        },
+        "source": {
+          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it; this contract fixes only the contract version.",
+          "properties": {
+            "contract": {
+              "description": "Always v1, the version of rule-kit's contract this schema belongs to (rule-kit/v1).",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The rules the event would fire, in the order rule-kit would run them; empty when it fires none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dryRun"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "dryRun": {
+      "description": "One rule the event would fire, rule-kit/v1 rule-run with every action dry: what it would do with every value filled in.",
+      "allOf": [
+        {
+          "$ref": "rule-run.schema.json"
+        },
+        {
+          "properties": {
+            "spec": {
+              "description": "The run as rule-kit/v1 rule-run gives it, but dry.",
+              "properties": {
+                "actions": {
+                  "description": "Every action of the rule's then, each dry.",
+                  "items": {
+                    "properties": {
+                      "result": {
+                        "description": "Always dry: rule test runs nothing and sends nothing.",
+                        "const": "dry"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

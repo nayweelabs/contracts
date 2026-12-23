@@ -116,6 +116,10 @@ forms:
     app: rule-kit
     kinds: [RuleRun]
     note: "rule-kit's run log, one RuleRun per rule fired by an event (rule-kit/v1 rule-run): the event, its trace and each action with its result; rule log reads it"
+  - new: naywee/rule-kit/app/v1
+    app: rule-kit
+    kinds: [RuleList, RuleShow, RuleCheck, RuleTest, RuleLog, RuleSaved, RuleDeleted, Menu, Error]
+    note: "Answers of rule-kit's rule routes and commands, contract v1, on envelope/v3 with problem/v2 (rule-kit/v1): rule list, show, check, test (nothing run), log, create and edit (RuleSaved), delete (RuleDeleted), the menu route (Menu: each product's word for its thing, its things, events, commands and where a note can go) and errors only for a failed call (kind Error). rule-kit is a library a product carries, so the carrying product answers in this form, with its own product ID as source.app, whatever its own contract version; create and edit take a whole Rule (naywee/rule-kit/rule/v1) and a change waiting for a yes is question/v2"
   - new: elderlygate/work-records/log/v1
     old: [org/work-record/v1]
     app: work-records

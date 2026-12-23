@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/rule-show.schema.json",
+  "title": "rule show",
+  "description": "What rule show answers: one rule whole, the file it is read from and what rule check says of it, so a page shows the rule in a form or as text with its problems beside it. A rule whose file is not there, or does not meet rule-kit/v1 rule, answers Error instead.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/rule-kit/app/v1: the form of the answers of rule-kit's rule and menu routes (apiversion/v2/forms.yaml). It is rule-kit's own form, not the carrying product's, so one reader, such as ui-kit's RulesPanel, reads the same answer from every product that carries rule-kit, whatever that product's own contract version is.",
+          "const": "naywee/rule-kit/app/v1"
+        },
+        "kind": {
+          "description": "Always RuleShow, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RuleShow"
+        },
+        "source": {
+          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it; this contract fixes only the contract version.",
+          "properties": {
+            "contract": {
+              "description": "Always v1, the version of rule-kit's contract this schema belongs to (rule-kit/v1).",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The rule, its file and its check.",
+          "type": "object",
+          "required": [
+            "rule",
+            "file",
+            "problems"
+          ],
+          "properties": {
+            "rule": {
+              "description": "The rule as its file holds it, rule-kit/v1 rule.",
+              "$ref": "rule.schema.json"
+            },
+            "file": {
+              "description": "The rule's file, as a path inside the product's config folder, such as rules/card-done-on-merge.yaml, so a page opens that file in its text editor.",
+              "allOf": [
+                {
+                  "$ref": "../../problem/v2/problem.schema.json#/$defs/place/properties/file"
+                }
+              ]
+            },
+            "problems": {
+              "description": "What rule check finds wrong with the rule beyond its schema, such as a placeholder an event's data cannot fill, one Problem each (problem/v2); empty when the check passes.",
+              "type": "array",
+              "items": {
+                "$ref": "../../problem/v2/problem.schema.json"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
