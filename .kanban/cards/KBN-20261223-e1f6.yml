@@ -8,7 +8,7 @@ metadata:
 spec:
   column: done
   order: 0.5
-  summary: designer/v6 config and board answers take look ids and then.looks
+  summary: designer/v6 config answer and markers-file take look ids and then.looks; board unchanged
   tags: [fix, 'epic:margin-padding', 'feature:look', 'product:contracts']
   work:
     agent: claude-opus-5-5
