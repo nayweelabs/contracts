@@ -142,7 +142,7 @@
                     "$ref": "defs.schema.json#/$defs/ruleWhen"
                   },
                   "then": {
-                    "$ref": "defs.schema.json#/$defs/ruleThen"
+                    "$ref": "defs.schema.json#/$defs/ruleThenWritten"
                   },
                   "source": {
                     "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/rules/items/properties/source"

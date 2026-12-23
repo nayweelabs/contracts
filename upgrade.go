@@ -842,6 +842,7 @@ var oldDials = []string{"members", "groups", "components"}
 
 // UpgradeDesignerV6 is the step from designer/app/v5 to v6: both are on envelope/v3 with mankit/v5's answers, so each answer keeps its data and takes v6's form and contract.
 // The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v4 to design/v5; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it.
+// v6 names looks, not styles: a Config's rules give then.looks where v5 gave then.styles, each item kept as written.
 // v6 adds the air around and inside a box: a Board's resolved spacing drops the dials members, groups and components, the Board and a Config's settings give the built-in spacing unit, and every box style, a Board's and a Config's kind styles, takes the built-in air: margin normal, and padding normal for a group and none for any other box, with a Board box's air in pixels.
 // The limit: the step cannot see a design's own rules, nor how its old dials would round to steps, so it gives every answer the built-in air and unit; nw-designer project migrate, which reads each design whole and moves its dials to rules, is the authority for a design's own air.
 func UpgradeDesignerV6(v5 []byte) ([]byte, error) {
@@ -869,6 +870,7 @@ func UpgradeDesignerV6(v5 []byte) ([]byte, error) {
 			upBoardAir(data)
 		case "Config":
 			upConfigAir(data)
+			upConfigLooks(data)
 		}
 	}
 	return encodeChecked(doc, DesignerSchema("v6", kind))
@@ -919,6 +921,19 @@ func upConfigAir(data map[string]any) {
 	for kind, s := range kinds {
 		if style, ok := s.(map[string]any); ok {
 			giveAir(style, kind == "Group")
+		}
+	}
+}
+
+// upConfigLooks moves each v5 Config rule's then.styles to then.looks (designer/v6 defs ruleThenWritten): a v5 style name is a built-in look's word, and its own properties stay the rule's own.
+func upConfigLooks(data map[string]any) {
+	rules, _ := data["rules"].([]any)
+	for _, r := range rules {
+		rule, _ := r.(map[string]any)
+		then, _ := rule["then"].(map[string]any)
+		if styles, ok := then["styles"]; ok {
+			then["looks"] = styles
+			delete(then, "styles")
 		}
 	}
 }
