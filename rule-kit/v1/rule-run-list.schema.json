@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/rule-run-list.schema.json",
+  "title": "rule runs",
+  "description": "What rule test and rule log answer, over the rule route and as the commands: runs of rules, each a rule-kit/v1 rule-run. rule test answers, for the event it is given, each rule that event would fire in the order rule-kit would run them, with nothing run, nothing sent and nothing written to the run log: each action dry when it would run, failed when it cannot even be filled in (its error says why, such as no_value), and skipped after one that failed. rule log answers the run log's records, oldest first, only the rule asked for when one is named. A run on a practice copy or a real run, such as Try it out starts, answers this kind like any other.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/rule-kit/app/v1: the form of the answers of rule-kit's rule and menu routes (apiversion/v2/forms.yaml). It is rule-kit's own form, not the carrying product's, so one reader, such as ui-kit's RulesPanel, reads the same answer from every product that carries rule-kit, whatever that product's own contract version is.",
+          "const": "naywee/rule-kit/app/v1"
+        },
+        "kind": {
+          "description": "Always RuleRunList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RuleRunList"
+        },
+        "source": {
+          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it. contract is rule-kit's contract version, never the product's own, read together with apiVersion: designer with contract v1 under naywee/rule-kit/app/v1 is rule-kit's contract v1, not designer's; this contract fixes only the contract version.",
+          "properties": {
+            "contract": {
+              "description": "Always v1, the version of rule-kit's contract this schema belongs to (rule-kit/v1), not the carrying product's contract version.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "The runs, each rule-kit/v1 rule-run, in the order the description gives for each command; empty when there are none.",
+          "type": "array",
+          "items": {
+            "$ref": "rule-run.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}
