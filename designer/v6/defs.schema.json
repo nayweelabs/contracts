@@ -656,6 +656,40 @@
           }
         }
       ]
+    },
+    "group": {
+      "description": "designer/v4 defs' group, each field as it says, with links: one Group as e-designer reads it from its file, the one reader of a group, so the page reads no Group document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/id"
+        },
+        "name": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/name"
+        },
+        "label": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/label"
+        },
+        "order": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/order"
+        },
+        "parent": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/parent"
+        },
+        "links": {
+          "description": "The Links that leave the group, each with where it goes, so a line can be drawn from a container.",
+          "type": "array",
+          "items": {
+            "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "label"
+      ],
+      "additionalProperties": false
     }
   }
 }
