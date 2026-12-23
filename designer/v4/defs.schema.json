@@ -274,7 +274,7 @@
                   "description": "Where the resource stands: its status, severity and note; written by the design's user, so only note is checked here.",
                   "properties": {
                     "note": {
-                      "description": "Why a finding has its status, in the person's words: for a question its answer, for a risk how it is handled, for a contradiction how it was settled. A finding of any kind the definitions give the document class has one, the built-in Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker too. A finding moved to a status the definitions mark settled needs a note, given with the move or kept from before, on the page and in the CLI; a move that would leave it without one is refused as note_needed (problem/v2), and so is taking the note from a settled finding. A finding written new, as an import writes it, is no move. An open finding may have none. It is one text: a new note replaces the old one, a status change without one keeps it, and git keeps the history. A settled finding stays in the design with its note.",
+                      "description": "Why a finding has its status, in the person's words: for a question its answer, for a risk how it is handled, for a contradiction how it was settled. A finding of any kind the definitions give the document class has one, the built-in Question, Risk, Open, Contradiction, Suggestion and Adr too. A finding moved to a status the definitions mark settled needs a note, given with the move or kept from before, on the page and in the CLI; a move that would leave it without one is refused as note_needed (problem/v2), and so is taking the note from a settled finding. A finding written new, as an import writes it, is no move. An open finding may have none. It is one text: a new note replaces the old one, a status change without one keeps it, and git keeps the history. A settled finding stays in the design with its note.",
                       "type": "string",
                       "minLength": 1
                     }
@@ -1919,10 +1919,6 @@
             "gone"
           ]
         },
-        "pulse": {
-          "description": "Whether a box pulses: while true it pulses slowly and without end, such as a card a Blocker holds up; a page draws no pulse when the reader asks for reduced motion.",
-          "type": "boolean"
-        },
         "text": {
           "description": "A short text drawn on a line, its label as the picture shows it, such as SQL.",
           "$ref": "#/$defs/lineText"
@@ -2259,71 +2255,6 @@
                   }
                 }
               ]
-            },
-            "linkedFrom": {
-              "description": "Holds for a thing some Link reaches whose from-resource meets every condition written, so a rule can draw a thing by what points at it, such as a card an unsettled Blocker is linked to; every condition must hold of one and the same linking thing, and an empty map never holds.",
-              "type": "object",
-              "properties": {
-                "kind": {
-                  "description": "The kind of the linking thing, such as Blocker.",
-                  "oneOf": [
-                    {
-                      "description": "Every value.",
-                      "const": "*"
-                    },
-                    {
-                      "description": "One value, as the design writes it; \"*\" is every value, the branch before.",
-                      "type": "string",
-                      "minLength": 1,
-                      "not": {
-                        "const": "*"
-                      }
-                    },
-                    {
-                      "description": "Any of these values.",
-                      "type": "array",
-                      "minItems": 1,
-                      "items": {
-                        "description": "One value, as the design writes it.",
-                        "type": "string",
-                        "minLength": 1
-                      }
-                    }
-                  ]
-                },
-                "status": {
-                  "description": "The linking thing's status, as the vocabulary lists it.",
-                  "oneOf": [
-                    {
-                      "description": "Every value.",
-                      "const": "*"
-                    },
-                    {
-                      "description": "One value, as the design writes it; \"*\" is every value, the branch before.",
-                      "type": "string",
-                      "minLength": 1,
-                      "not": {
-                        "const": "*"
-                      }
-                    },
-                    {
-                      "description": "Any of these values.",
-                      "type": "array",
-                      "minItems": 1,
-                      "items": {
-                        "description": "One value, as the design writes it.",
-                        "type": "string",
-                        "minLength": 1
-                      }
-                    }
-                  ]
-                },
-                "settled": {
-                  "description": "Whether the linking thing's status is one the vocabulary marks settled, as settled says of the thing itself, so a settled Blocker stops the rule; a linking thing with no status is not settled.",
-                  "type": "boolean"
-                }
-              },
-              "additionalProperties": false
             }
           },
           "additionalProperties": false,
@@ -2665,7 +2596,7 @@
       "additionalProperties": false
     },
     "boxStyle": {
-      "description": "How a box (a block, a finding or a group) is drawn once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing. It starts from the built-in style base-box, which gives every property and which a design may not redefine; a rule changes the base, such as one with given \"*\". mark, badge, labels, edge-color, icon, icon-color and pulse are given only when something says them: absent draws none.",
+      "description": "How a box (a block, a finding or a group) is drawn once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing. It starts from the built-in style base-box, which gives every property and which a design may not redefine; a rule changes the base, such as one with given \"*\". mark, badge, labels, edge-color, icon and icon-color are given only when something says them: absent draws none.",
       "type": "object",
       "properties": {
         "fill": {
@@ -2736,10 +2667,6 @@
             "aside",
             "gone"
           ]
-        },
-        "pulse": {
-          "description": "Whether the box pulses: while true it pulses slowly and without end; given only when something says it: absent draws no pulse. A page draws no pulse when the reader asks for reduced motion.",
-          "type": "boolean"
         }
       },
       "required": [
