@@ -20,7 +20,7 @@ spec:
     ## What
 
     - project-migrate styles said code blocked_card_rule becomes blocker_linked_rule: the blocker-linked rule, so a thing a Blocker links to draws with the blocker-linked style.
-    - New design files said code risk_blocker_kind: every Risk with severity blocker became kind Blocker; its id, name, links and layout are kept. It sits beside the step's existing words.
+    - New design files said codes, beside the step's existing words: risk_blocker_kind, a notice that a Risk has severity blocker and that migrate makes it a Blocker with --risks-to-blockers; risks_to_blockers, a Risk that became kind Blocker (--risks-to-blockers), its id, name, links and layout kept. The turn is opt-in, so UpgradeDesignerV6 is unchanged.
     - Other "blocked" wording in v6 samples and the forms note becomes Blocker wording.
 
     ## Done when
