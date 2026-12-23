@@ -150,7 +150,7 @@
       ],
       "spacing-unit": 36
     },
-    "styles": {
+    "looks": {
       "overdue": {
         "fill": "bad-soft",
         "border-color": "bad"
@@ -188,7 +188,7 @@
           "status": "open"
         },
         "then": {
-          "styles": "overdue"
+          "looks": "overdue"
         }
       },
       {
@@ -198,7 +198,7 @@
           "kind": "Group"
         },
         "then": {
-          "styles": [
+          "looks": [
             {
               "padding": "wide"
             }

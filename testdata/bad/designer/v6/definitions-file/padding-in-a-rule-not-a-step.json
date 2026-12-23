@@ -12,7 +12,7 @@
           "kind": "Group"
         },
         "then": {
-          "styles": {
+          "looks": {
             "padding": "loose"
           }
         }

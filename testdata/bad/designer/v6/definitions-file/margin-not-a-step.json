@@ -5,7 +5,7 @@
     "id": "definitions"
   },
   "spec": {
-    "styles": {
+    "looks": {
       "roomy": {
         "margin": "huge"
       }

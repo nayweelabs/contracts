@@ -150,7 +150,7 @@
       ],
       "spacing-unit": 36
     },
-    "styles": {
+    "looks": {
       "overdue": {
         "fill": "bad-soft",
         "border-color": "bad"
@@ -185,7 +185,6 @@
         "dark": "#66cdaa"
       }
     },
-    "look": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
     "rules": [
       {
         "id": "overdue-books",
@@ -197,7 +196,7 @@
           "status": "open"
         },
         "then": {
-          "styles": "overdue"
+          "looks": "overdue"
         }
       },
       {
@@ -207,7 +206,7 @@
           "kind": "Group"
         },
         "then": {
-          "styles": [
+          "looks": [
             {
               "padding": "wide"
             }
@@ -231,7 +230,7 @@
           }
         },
         "then": {
-          "styles": "held-up"
+          "looks": "held-up"
         }
       }
     ]

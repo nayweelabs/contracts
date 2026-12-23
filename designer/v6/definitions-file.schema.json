@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/definitions-file.schema.json",
   "title": "DefinitionsFile",
-  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and each spec section referred to there, on the design/v5 document (designer/v6 defs.schema.json), but its styles and rules take margin and padding, and its settings the spacing-unit. layout.yml stays designer/v4's layout-file (layout/v2).",
+  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and each spec section referred to there, on the design/v5 document (designer/v6 defs.schema.json), but its styles are looks (spec.looks, a rule's then.looks), its looks and rules take margin and padding, and its settings the spacing-unit. layout.yml stays designer/v4's layout-file (layout/v2).",
   "allOf": [
     {
       "$ref": "defs.schema.json#/$defs/document"
@@ -75,8 +75,8 @@
             }
           }
         },
-        "styles": {
-          "description": "The design's styles, by name, added to the built-in ones; base-box and base-line are the app's own (ADR-STYLE-1).",
+        "looks": {
+          "description": "The design's looks, by name, added to the built-in ones: each the appearance of one thing, what a style was before design/v5; base-box and base-line are the app's own (ADR-STYLE-1).",
           "type": "object",
           "propertyNames": {
             "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/styles/propertyNames"
@@ -88,10 +88,6 @@
         "colors": {
           "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/colors"
         },
-        "look": {
-          "description": "The look the whole design wears, one for the design (look-file); left out, the built-in Set B, so the design draws as before.",
-          "$ref": "defs.schema.json#/$defs/lookId"
-        },
         "rules": {
           "description": "The design's rules, read top to bottom, the only link between what a thing is and how it looks. Whether for goes with an event is checked on the rules in use (defs ruleForEvent), not here, since a later rule with the same id may write then alone.",
           "type": "array",
@@ -99,6 +95,12 @@
             "$ref": "defs.schema.json#/$defs/rule"
           }
         }
+      },
+      "not": {
+        "description": "styles is design/v4's name for looks and is refused; nw-designer project migrate --styles-to-looks renames it.",
+        "required": [
+          "styles"
+        ]
       }
     }
   }

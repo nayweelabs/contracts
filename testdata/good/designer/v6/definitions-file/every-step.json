@@ -5,7 +5,7 @@
     "id": "definitions"
   },
   "spec": {
-    "styles": {
+    "looks": {
       "none": {
         "margin": "none",
         "padding": "none"
