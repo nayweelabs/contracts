@@ -73,6 +73,34 @@
           }
         ]
       }
+    },
+    {
+      "apiVersion": "naywee/designer/design/v5",
+      "kind": "Blocker",
+      "metadata": {
+        "id": "7b1e0c4a9d2f4e6b8a3c5d7e9f1a2b3c",
+        "name": "BKR-1",
+        "title": "The door motor is not delivered"
+      },
+      "spec": {
+        "state": {
+          "status": "open"
+        },
+        "body": "The locker cannot open a door until the motor arrives."
+      }
+    },
+    {
+      "apiVersion": "naywee/designer/design/v5",
+      "kind": "Link",
+      "metadata": {
+        "id": "2c4e6a8b0d1f3a5c7e9b1d3f5a7c9e0b",
+        "name": "LNK-9",
+        "title": "BKR-1 holds up the doors"
+      },
+      "spec": {
+        "from": "7b1e0c4a9d2f4e6b8a3c5d7e9f1a2b3c",
+        "to": "44c9b2e1a64cccba976ea3dbdcece900"
+      }
     }
   ],
   "errors": []
