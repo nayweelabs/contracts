@@ -65,6 +65,9 @@
         },
         {
           "description": "Since design/v5 the built-in finding kinds of the document class are Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker: a Blocker is a finding that holds up the thing a Link from it reaches, its generated names prefixed BKR (BLK is Block's), drawn with the built-in icon lock; its status and note are those of every finding (designer/v4 defs document, spec.state.note), so a Blocker moved to a settled status needs a note and stops holding the thing up."
+        },
+        {
+          "description": "Since design/v5 a design may hold looks: kind Look, filed as look/<id>.yml and described whole by designer/v6 look-file.schema.json, its generated names prefixed LOK, with no built-in icon; definitions.yml says which one the design wears (definitions-file spec.look), and with none it wears the built-in Set B, drawn as before. definitions.yml spec.look and a Look spec.base hold a look id (lookId), a resource id when the look is the project's, so they join the fields that hold an id (ADR-ID-2)."
         }
       ]
     },
@@ -668,6 +671,45 @@
         "name",
         "label"
       ],
+      "additionalProperties": false
+    },
+    "lookId": {
+      "description": "A look by its id: the metadata.id of a Look in the same project (a resource id), or a built-in look by its word, an open word: set-b today; Designer reports a word it does not know as a problem, so a new built-in look needs no new contract.",
+      "anyOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+        },
+        {
+          "description": "A built-in look, in kebab case.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        }
+      ]
+    },
+    "lookStyle": {
+      "description": "The colour parts of one style, as a look gives them: each a colour name, as designer/v4 defs styleProperties says; nothing else of a style, so a look never changes a shape, a mark or a space.",
+      "type": "object",
+      "properties": {
+        "fill": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/fill"
+        },
+        "border-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-color"
+        },
+        "text-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/text-color"
+        },
+        "edge-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/edge-color"
+        },
+        "icon-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/icon-color"
+        },
+        "line-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-color"
+        }
+      },
+      "minProperties": 1,
       "additionalProperties": false
     },
     "iconName": {
