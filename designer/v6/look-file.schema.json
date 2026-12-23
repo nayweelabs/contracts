@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/look-file.schema.json",
+  "title": "LookFile",
+  "description": "A look of a design, filed as look/<id>.yml in the form naywee/designer/design/v5: one named set of colours the whole design can wear (definitions-file spec.look). A look gives values to theme colour names and the colour parts of styles that exist; it never says which thing wears which style, as rules alone do that (ADR-STYLE-1). It names no other resource of the design, so the same look reads the same in any design.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/designer/design/v5, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+      "const": "naywee/designer/design/v5"
+    },
+    "kind": {
+      "description": "Always Look.",
+      "const": "Look"
+    },
+    "metadata": {
+      "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata"
+    },
+    "spec": {
+      "description": "What the look changes from the look it starts from. Every field is optional; a look with none wears its base unchanged.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "What the look is for, in a sentence, shown beside it where looks are picked.",
+          "type": "string"
+        },
+        "base": {
+          "description": "The look this one starts from: a built-in look or a look of the same project (ADR-LOOK-2); left out, the built-in Set B.",
+          "$ref": "defs.schema.json#/$defs/lookId"
+        },
+        "colors": {
+          "description": "Theme colour names, or names the design adds in colors, each with what it draws as on a light and on a dark canvas; a name left out keeps its base's value.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../v4/defs.schema.json#/$defs/colorName"
+          },
+          "additionalProperties": {
+            "$ref": "../v4/defs.schema.json#/$defs/colorPair"
+          }
+        },
+        "styles": {
+          "description": "Styles by name, built-in or the design's, each with only its colour parts; a part left out keeps its base's value. A style no definitions declare is passed over with a notice naming it (ADR-LOOK-1).",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../v4/defs.schema.json#/$defs/styleName"
+          },
+          "additionalProperties": {
+            "$ref": "defs.schema.json#/$defs/lookStyle"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata"
+  ],
+  "additionalProperties": false
+}

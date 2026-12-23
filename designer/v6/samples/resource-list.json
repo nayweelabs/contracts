@@ -101,6 +101,38 @@
         "from": "7b1e0c4a9d2f4e6b8a3c5d7e9f1a2b3c",
         "to": "44c9b2e1a64cccba976ea3dbdcece900"
       }
+    },
+    {
+      "apiVersion": "naywee/designer/design/v5",
+      "kind": "Look",
+      "metadata": {
+        "id": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+        "name": "LOK-1",
+        "title": "Calm"
+      },
+      "spec": {
+        "description": "Softer fills for the library, the same marks.",
+        "base": "set-b",
+        "colors": {
+          "accent": {
+            "light": "#3b6fd6",
+            "dark": "#86aef0"
+          },
+          "bad-soft": {
+            "light": "#fdf6f5",
+            "dark": "#2c1a19"
+          }
+        },
+        "styles": {
+          "kind-risk": {
+            "fill": "warn-soft",
+            "border-color": "caution"
+          },
+          "link-calls": {
+            "line-color": "muted"
+          }
+        }
+      }
     }
   ],
   "errors": []
