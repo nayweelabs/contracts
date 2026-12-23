@@ -32,7 +32,27 @@
         },
         "data": {
           "description": "The same data as designer/v5's board markers answer (designer/v5/board-markers.schema.json).",
-          "$ref": "../v5/board-markers.schema.json#/allOf/1/properties/data"
+          "allOf": [
+            {
+              "$ref": "../v5/board-markers.schema.json#/allOf/1/properties/data"
+            },
+            {
+              "properties": {
+                "markers": {
+                  "additionalProperties": {
+                    "items": {
+                      "properties": {
+                        "icon": {
+                          "$ref": "defs.schema.json#/$defs/iconName"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "description": "A marker's icon is a designer/v6 iconName."
+            }
+          ]
         }
       }
     }

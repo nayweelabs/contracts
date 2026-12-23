@@ -2,7 +2,7 @@ apiVersion: app/kanban/v1
 kind: Feature
 metadata:
   id: KBN-20261223-18d4
-  title: 'designer/v6: four built-in work icons'
+  title: 'designer/v6: four built-in work icons (18d4)'
   created_at: 2026-12-23T15:00:07.429Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:

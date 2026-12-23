@@ -178,7 +178,28 @@
               "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/origins"
             },
             "kinds": {
-              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/kinds"
+              "description": "designer/v5's kinds, each kind resolved.",
+              "allOf": [
+                {
+                  "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/kinds"
+                },
+                {
+                  "additionalProperties": {
+                    "properties": {
+                      "properties": {
+                        "items": {
+                          "properties": {
+                            "sectionIcon": {
+                              "$ref": "defs.schema.json#/$defs/styleIcon"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "description": "A section's icon is a designer/v6 styleIcon."
+                }
+              ]
             },
             "unavailable": {
               "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/unavailable"
