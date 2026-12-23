@@ -31,14 +31,6 @@
           {
             "code": "layout_entry_dropped",
             "text": "layout.yml: views.runtime.boxes.CMP-GONE names nothing the design holds, so it is left out"
-          },
-          {
-            "code": "risk_blocker_kind",
-            "text": "risk/RSK-4.yml: Risk RSK-4 has severity blocker; with --risks-to-blockers migrate makes it a Blocker"
-          },
-          {
-            "code": "risks_to_blockers",
-            "text": "risk/RSK-7.yml: Risk RSK-7 is now kind Blocker (--risks-to-blockers); its id, name, links and layout are kept"
           }
         ],
         "steps": [
