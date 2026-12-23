@@ -663,7 +663,7 @@
           "styles": "held-up"
         },
         "when": {
-          "linkedFrom": {
+          "linkedBy": {
             "kind": [
               "Blocker"
             ],
