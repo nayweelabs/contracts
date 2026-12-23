@@ -199,12 +199,23 @@
       "additionalProperties": false
     },
     "ruleThenWritten": {
-      "description": "ruleThen as definitions.yml writes it since design/v5: what a rule draws, its styles called looks, as a look is what a style was; an answer's rules keep ruleThen's styles.",
+      "description": "ruleThen as definitions.yml writes it since design/v5: what a rule draws. Its looks name looks only, by built-in word or by id (lookId), as a custom look lives in look/<id>.yml alone (ADR-LOOK-5, ADR-ID-2); an answer's rules keep ruleThen's styles.",
       "type": "object",
       "properties": {
         "looks": {
-          "description": "The look the rule gives what it matches: a look by name, its own parts, or a list of both, the last to say a part winning.",
-          "$ref": "#/$defs/styleWritten"
+          "description": "The look the rule gives what it matches: one look, or a list of looks taken in order, the last to say a part winning; each a built-in look's kebab word or a custom look's id (lookId).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/lookId"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/lookId"
+              }
+            }
+          ]
         },
         "for": {
           "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/for"
@@ -695,7 +706,7 @@
       "additionalProperties": false
     },
     "lookId": {
-      "description": "A look by its id: the metadata.id of a Look in the same project (a resource id), or a built-in look by its word, an open word; Designer reports a word it does not know as a problem, so a new built-in look needs no new contract.",
+      "description": "A look, by one definition for every field that names one (a rule's then.looks and a Look's base): a built-in look by its kebab word, an open word that Designer reports as a problem when it does not know it, so a new built-in look needs no new contract; or a custom look by its id, the metadata.id of a Look in the same project (a resource id, ADR-ID-2).",
       "anyOf": [
         {
           "$ref": "../v4/defs.schema.json#/$defs/resourceId"
@@ -708,16 +719,15 @@
       ]
     },
     "lookParts": {
-      "description": "What one look says, the spec of a Look: the parts of a style (styleParts), each left to the look before it when left out, and the look it starts from; nothing else, so a look holds no rules and names no thing.",
+      "description": "What one look says, the spec of a Look: the parts of a style (styleParts), each left to the look before it when left out, and the look it starts from. The spec stays open (CT-RULE-4): the parts known here are typed, a key not known is allowed and left as written.",
       "type": "object",
       "$ref": "#/$defs/styleParts",
       "properties": {
         "base": {
-          "description": "The look this one starts from: a built-in look or a look of the same project (ADR-LOOK-2); left out, it starts from nothing, as a style does.",
+          "description": "The look this one starts from: a built-in look's kebab word or a custom look's id of the same project (ADR-LOOK-2); left out, it starts from nothing, as a style does.",
           "$ref": "#/$defs/lookId"
         }
-      },
-      "unevaluatedProperties": false
+      }
     },
     "iconName": {
       "description": "designer/v4 defs' iconName, the same pattern, with four more built-in icons. An icon by name, drawn as a picture in the style's colours, never in a colour of its own: a built-in line icon (person, screen, service, plug, database, server, globe, queue, function, job, cloud, code, lock, document, question, risk, open, contradiction, suggestion, decision, and since contract v6 flag, layers, card and merge) or the name of a file in the design's own icons folder, .designer/<design>/icons/<name>.svg or .png, without its extension. A name is three characters or more, so a glyph of one or two characters (styleIcon) is never read as a name. The design's file wins over a built-in icon of the same name. A file e-designer cannot draw (too large, not a picture, or an SVG holding script, foreignObject, an on* attribute or an outside reference) is the board problem icon_unread, naming the file and why, and the box draws no icon. The board answer's icons says where each name the board draws comes from.",

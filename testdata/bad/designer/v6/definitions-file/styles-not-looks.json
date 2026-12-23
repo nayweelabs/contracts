@@ -152,31 +152,7 @@
     },
     "styles": {
       "overdue": {
-        "fill": "bad-soft",
-        "border-color": "bad"
-      },
-      "quiet-overdue": [
-        "overdue",
-        {
-          "fade": "aside"
-        }
-      ],
-      "role-person": {
-        "icon": "person",
-        "icon-color": "violet",
-        "text-color": "ink"
-      },
-      "roomy": {
-        "margin": "wide",
-        "padding": "tight"
-      },
-      "held-up": {
-        "edge-color": "bad",
-        "pulse": true
-      },
-      "kind-mvp": {
-        "icon": "flag",
-        "icon-color": "violet"
+        "fill": "bad-soft"
       }
     },
     "colors": {
@@ -196,7 +172,7 @@
           "status": "open"
         },
         "then": {
-          "looks": "overdue"
+          "looks": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"
         }
       },
       {
@@ -206,11 +182,7 @@
           "kind": "Group"
         },
         "then": {
-          "looks": [
-            {
-              "padding": "wide"
-            }
-          ]
+          "looks": "kind-risk"
         }
       },
       {

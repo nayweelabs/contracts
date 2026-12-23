@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/definitions-file.schema.json",
   "title": "DefinitionsFile",
-  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and each spec section referred to there, on the design/v5 document (designer/v6 defs.schema.json), but its styles are looks (spec.looks, a rule's then.looks), its looks and rules take margin and padding, and its settings the spacing-unit. layout.yml stays designer/v4's layout-file (layout/v2).",
+  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and each spec section referred to there, on the design/v5 document (designer/v6 defs.schema.json), but with no styles and no looks map (a custom look is its own file, look-file), its rules' then.looks naming a built-in look's word or a custom look's id, its rules taking margin and padding through those looks, and its settings the spacing-unit. layout.yml stays designer/v4's layout-file (layout/v2).",
   "allOf": [
     {
       "$ref": "defs.schema.json#/$defs/document"
@@ -75,16 +75,6 @@
             }
           }
         },
-        "looks": {
-          "description": "The design's looks, by name, added to the built-in ones: each the appearance of one thing, what a style was before design/v5; base-box and base-line are the app's own (ADR-STYLE-1).",
-          "type": "object",
-          "propertyNames": {
-            "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/styles/propertyNames"
-          },
-          "additionalProperties": {
-            "$ref": "defs.schema.json#/$defs/styleWritten"
-          }
-        },
         "colors": {
           "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/colors"
         },
@@ -97,9 +87,18 @@
         }
       },
       "not": {
-        "description": "styles is design/v4's name for looks and is refused; nw-designer project migrate --styles-to-looks renames it.",
-        "required": [
-          "styles"
+        "description": "A custom look lives in look/<id>.yml alone, so definitions.yml holds neither looks nor styles (ADR-LOOK-5): looks is refused, and so is design/v4's styles, which nw-designer project migrate --styles-to-looks writes to look/<id>.yml, rewriting the rules to name those ids.",
+        "anyOf": [
+          {
+            "required": [
+              "looks"
+            ]
+          },
+          {
+            "required": [
+              "styles"
+            ]
+          }
         ]
       }
     }

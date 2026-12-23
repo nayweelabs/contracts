@@ -9,13 +9,6 @@
   "spec": {
     "base": "kind-risk",
     "fill": "warn-soft",
-    "border-color": "caution",
-    "border-style": "dashed",
-    "border-width": "thin",
-    "text-color": "ink",
-    "icon": "flag",
-    "icon-color": "violet",
-    "line-color": "muted",
-    "shadow": "soft"
+    "x-note": "kept as written"
   }
 }
