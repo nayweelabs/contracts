@@ -1,0 +1,37 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261223-0300
+  title: 'designer/v6: rule links, pulse and Blocker'
+  created_at: 2026-12-23T14:38:04.055Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: review
+  order: 0.5
+  tags: [feature, 'mvp:blocked-cards', 'epic:margin-padding', 'feature:rule-links', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/blocked-cards/designer-v6
+  description: |
+    ## Why
+
+    MVP Blocked cards needs contracts that let a design say a thing is held up by a Blocker. Per ADR tony-BC5 and tony-BC6, these land as an addition to the unreleased designer/v6 of the Margin and padding epic, with base epic/margin-padding, so the org keeps one v6 and one v5 to v6 upgrade step.
+
+    ## What
+
+    - Rule condition `when.linkedFrom` {kind, status, settled}; status refers to designer/v4 ruleWhen status.
+    - Style property `pulse` (boolean): a continuous pulse of the edge, none under reduced motion.
+    - Blocker as a built-in finding kind: names prefixed BKR, built-in icon lock.
+    - The board answer's group takes optional `links`, shaped like a component's link item.
+    - project-migrate said codes blocked_card_rule, kind_blocker_rule and blocker_status_rules.
+
+    ## Done when
+
+    - [x] The five items are in designer/v6, additive to the epic's v6, with no released file changed.
+    - [x] Each item has a sample and a broken-on-purpose sample, and go vet, build and test pass.
+    - [x] The forms design/v5 note lists Blocker among the built-in kinds.
+    - [ ] The PR is reviewed and merged into epic/margin-padding.
+
+    ## Open
+
+    - None.
