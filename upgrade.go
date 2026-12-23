@@ -925,7 +925,7 @@ func upConfigAir(data map[string]any) {
 	}
 }
 
-// upConfigLooks moves each v5 Config rule's then.styles to then.looks (designer/v6 defs ruleThenWritten): a v5 style name is a built-in look's word, and its own properties stay the rule's own.
+// upConfigLooks moves each v5 Config rule's then.styles to then.looks (designer/v6 defs ruleThenWritten): each v5 style name is kept as written, a kebab word lookId takes; a design's own name is a custom look, which the step cannot give an id (nw-designer project migrate does), and a rule's own properties stay its own.
 func upConfigLooks(data map[string]any) {
 	rules, _ := data["rules"].([]any)
 	for _, r := range rules {
