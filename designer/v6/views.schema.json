@@ -66,7 +66,7 @@
                     "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/views/items/properties/drawsUnreadable"
                   },
                   "filter": {
-                    "description": "The view's default filter, what the view opens with (D178), so each view can start on the work it is about. Left out, the view opens unfiltered.",
+                    "description": "The view's default filter, what the view opens with (D178), so each view can start on the work it is about. Left out, the view opens unfiltered; absent when the view is unreadable, as its entry is not read.",
                     "type": "object",
                     "properties": {
                       "query": {
@@ -74,8 +74,7 @@
                         "$ref": "defs.schema.json#/$defs/filterQuery"
                       },
                       "dim": {
-                        "description": "True when what does not match is dimmed, still drawn but faded, so it is seen in its place; left out or false, what does not match is hidden.",
-                        "type": "boolean"
+                        "$ref": "defs.schema.json#/$defs/filterDim"
                       }
                     },
                     "required": [
@@ -100,17 +99,17 @@
                 "type": "object",
                 "properties": {
                   "name": {
-                    "description": "What the filter is called, the one way a person picks it and the key that tells it apart from the design's other saved filters.",
+                    "description": "What the filter is called, the one way a person picks it and the key that tells it apart from the design's other saved filters. Never empty or blank.",
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "pattern": "\\S"
                   },
                   "query": {
                     "description": "Which items the filter keeps, as defs filterQuery writes it.",
                     "$ref": "defs.schema.json#/$defs/filterQuery"
                   },
                   "dim": {
-                    "description": "True when what does not match is dimmed, still drawn but faded, so it is seen in its place; left out or false, what does not match is hidden.",
-                    "type": "boolean"
+                    "$ref": "defs.schema.json#/$defs/filterDim"
                   }
                 },
                 "required": [
@@ -118,7 +117,8 @@
                   "query"
                 ],
                 "additionalProperties": false
-              }
+              },
+              "minItems": 1
             },
             "defaultViews": {
               "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/defaultViews"
