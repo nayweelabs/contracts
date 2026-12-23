@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/check.schema.json",
   "title": "check",
-  "description": "Which checks ran, from check -o json with no check named: each one's exit and whether that is ok. Each named check answers its own report instead, with its findings. In contract v6 (designer/app/v6), its data as designer/v5's.",
+  "description": "Which checks ran, from check -o json with no check named: each one's exit and whether that is ok. Each named check answers its own report instead, with its findings. In contract v6 (designer/app/v6), its data as designer/v5's, but each check may say the fixes it offers.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,8 +31,75 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v5's check answer (designer/v5/check.schema.json).",
-          "$ref": "../v5/check.schema.json#/allOf/1/properties/data"
+          "description": "designer/v5's check data, the same as designer/v4's (designer/v4/check.schema.json), each field referred to there, but each check may also list the fixes it offers.",
+          "type": "array",
+          "items": {
+            "description": "One check.",
+            "type": "object",
+            "properties": {
+              "check": {
+                "$ref": "../v4/check.schema.json#/allOf/1/properties/data/items/properties/check"
+              },
+              "exit": {
+                "$ref": "../v4/check.schema.json#/allOf/1/properties/data/items/properties/exit"
+              },
+              "ok": {
+                "$ref": "../v4/check.schema.json#/allOf/1/properties/data/items/properties/ok"
+              },
+              "fixes": {
+                "description": "The fixes this check offers for what it found, each one a change nw-designer can make, so a reader can offer it (a button) and decides nothing about it. Left out or empty when the check offers none.",
+                "type": "array",
+                "items": {
+                  "description": "One fix.",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "description": "The fix's id, a stable lowercase word such as rename-field, never reused for another fix, so a reader or a script can ask for this fix by it.",
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                    },
+                    "name": {
+                      "description": "Short words for the fix, to show on its button.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "says": {
+                      "description": "One line on what the fix changes, so a person knows before choosing it.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "count": {
+                      "description": "How many items the fix would change; 0 when it would change none.",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "keys": {
+                      "description": "The items the fix touches, by their keys, so a reader can show which ones before it runs. Left out when the fix does not name them.",
+                      "type": "array",
+                      "items": {
+                        "description": "One item's key.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "says",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "check",
+              "exit",
+              "ok"
+            ],
+            "additionalProperties": false
+          }
         }
       }
     }

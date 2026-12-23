@@ -1,0 +1,41 @@
+{
+  "apiVersion": "naywee/designer/app/v6",
+  "kind": "Check",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.18.0",
+    "contract": "v6"
+  },
+  "data": [
+    {
+      "check": "contract",
+      "exit": 0,
+      "ok": true
+    },
+    {
+      "check": "edges",
+      "exit": 1,
+      "ok": false,
+      "fixes": [
+        {
+          "id": "rename-field",
+          "name": "Rename colour",
+          "says": "Renames the field colour to color in every box that has it.",
+          "count": 2,
+          "keys": [
+            "shop",
+            "cart"
+          ]
+        },
+        {
+          "id": "drop-empty",
+          "name": "Drop empty",
+          "says": "Removes the empty field colour.",
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
