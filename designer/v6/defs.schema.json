@@ -311,9 +311,16 @@
           ]
         },
         "labels": {
-          "description": "The style labels it lays on a box while it holds, worked out by e-designer as a box's own are (drawnLabel), so the page binds nothing; a word the box already draws is left out, and a line's overlay gives none. Absent gives none. An overlay's labels always repeat its own rule, so each holding overlay carries its own words. Each is designer/v6 defs' drawnLabel, which may mark the label that shows the box's state.",
+          "description": "The style labels it lays on a box while it holds, worked out by e-designer as a box's own are (drawnLabel), so the page binds nothing; a word the box already draws is left out, and a line's overlay gives none. Absent gives none. An overlay's labels always repeat its own rule, so each holding overlay carries its own words. Each is designer/v6 defs' drawnLabel; at most one marks the label that shows the box's state, and only when the box's own labels mark none, so a box has one state label in all.",
           "type": "array",
           "minItems": 1,
+          "contains": {
+            "required": [
+              "state"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1,
           "items": {
             "$ref": "#/$defs/drawnLabel"
           }
@@ -375,9 +382,16 @@
           "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/badge"
         },
         "labels": {
-          "description": "The style labels drawn beside the box's title, in the order they are drawn; given only when something gives one: absent draws none. Each is designer/v6 defs' drawnLabel, which may mark the label that shows the box's state.",
+          "description": "The style labels drawn beside the box's title, in the order they are drawn; given only when something gives one: absent draws none. Each is designer/v6 defs' drawnLabel; at most one of them marks the label that shows the box's state.",
           "type": "array",
           "minItems": 1,
+          "contains": {
+            "required": [
+              "state"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1,
           "items": {
             "$ref": "#/$defs/drawnLabel"
           }
@@ -860,8 +874,8 @@
           "$ref": "../v4/defs.schema.json#/$defs/drawnLabel/properties/rule"
         },
         "state": {
-          "description": "True on the one label of a box that shows the box's state, worked out by e-designer, so the reader draws it in the box's fixed state spot and never has to name the field it came from. Left out on every other label.",
-          "type": "boolean"
+          "description": "True on the one label of a box that shows the box's state, worked out by e-designer, so the reader draws it in the box's fixed state spot and never has to name the field it came from. Left out on every other label; it is never false.",
+          "const": true
         }
       },
       "required": [
