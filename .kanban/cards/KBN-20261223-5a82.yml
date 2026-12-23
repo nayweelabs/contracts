@@ -1,0 +1,34 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261223-5a82
+  title: Tag meaning in designer v6
+  created_at: 2026-12-23T17:54:32.029Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999925494194
+  summary: v6 metadata.tags refers to the shared tag definition
+  tags: [feature, 'product:contracts', 'mvp:tags', 'feature:tag-meaning']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/tags/tag-meaning
+  description: |
+    ## Why
+
+    MVP Tags (constitution board, KBN-20261222-6138; epic KBN-20261223-ccb7), step S1b. A tag's one meaning lives in metadata/v1/tags.schema.json (contracts#287, v2.24.0). designer/v6, which isn't released yet, still takes its document metadata whole from v4, and that describes tags again (CT-RULE-5).
+
+    ## What
+
+    - designer/v6/defs.schema.json `document.metadata` becomes v6's own object. id, name and title still `$ref` v4's, and tags `$ref`s ../../metadata/v1/tags.schema.json.
+    - Released versions v1–v5 stay as they are (CT-RULE-1).
+
+    ## Done when
+
+    - [ ] v6's metadata.tags is a `$ref` to the shared definition, and every other metadata field is unchanged.
+    - [ ] The schema tests pass, and the v6 samples still validate.
+    - [ ] Review passes and CI is green.
+
+    ## Open
+
+    - The board component's `tags` ("Its metadata.tags") comes to v6 through v5 from v4. It moves to the `$ref` when v6 defines its own component, which this step doesn't do.
