@@ -62,6 +62,9 @@
         },
         {
           "$ref": "../v4/defs.schema.json#/$defs/document/allOf/6"
+        },
+        {
+          "description": "Since design/v5 the built-in finding kinds of the document class are Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker: a Blocker is a finding that holds up the thing a Link from it reaches, its generated names prefixed BKR (BLK is Block's), drawn with the built-in icon lock; its status and note are those of every finding (designer/v4 defs document, spec.state.note), so a Blocker moved to a settled status needs a note and stops holding the thing up."
         }
       ]
     },
