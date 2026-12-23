@@ -311,7 +311,12 @@
           ]
         },
         "labels": {
-          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/labels"
+          "description": "The style labels it lays on a box while it holds, worked out by e-designer as a box's own are (drawnLabel), so the page binds nothing; a word the box already draws is left out, and a line's overlay gives none. Absent gives none. An overlay's labels always repeat its own rule, so each holding overlay carries its own words. Each is designer/v6 defs' drawnLabel, which may mark the label that shows the box's state.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/drawnLabel"
+          }
         },
         "for": {
           "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/for"
@@ -370,7 +375,12 @@
           "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/badge"
         },
         "labels": {
-          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/labels"
+          "description": "The style labels drawn beside the box's title, in the order they are drawn; given only when something gives one: absent draws none. Each is designer/v6 defs' drawnLabel, which may mark the label that shows the box's state.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/drawnLabel"
+          }
         },
         "fade": {
           "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/fade"
@@ -835,6 +845,30 @@
           "$ref": "../v4/defs.schema.json#/$defs/written/allOf/2"
         }
       ]
+    },
+    "drawnLabel": {
+      "description": "designer/v4 defs' drawnLabel, each field as it says, with state: one style label as a box draws it, and whether it is the label that shows the box's state.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "../v4/defs.schema.json#/$defs/drawnLabel/properties/text"
+        },
+        "color": {
+          "$ref": "../v4/defs.schema.json#/$defs/drawnLabel/properties/color"
+        },
+        "rule": {
+          "$ref": "../v4/defs.schema.json#/$defs/drawnLabel/properties/rule"
+        },
+        "state": {
+          "description": "True on the one label of a box that shows the box's state, worked out by e-designer, so the reader draws it in the box's fixed state spot and never has to name the field it came from. Left out on every other label.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "color"
+      ],
+      "additionalProperties": false
     }
   }
 }
