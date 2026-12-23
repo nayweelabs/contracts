@@ -6,9 +6,9 @@ metadata:
   created_at: 2026-12-23T14:38:04.055Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: review
+  column: done
   order: 0.5
-  tags: [feature, 'mvp:blocked-cards', 'epic:margin-padding', 'feature:rule-links', 'product:contracts']
+  tags: [feature, 'epic:margin-padding', 'feature:rule-links', 'product:contracts']
   work:
     agent: claude-opus-5-5
     branch: feat/blocked-cards/designer-v6
@@ -35,3 +35,6 @@ spec:
     ## Open
 
     - None.
+  lifecycle:
+    done_at: 2026-12-23T14:40:40.919Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
