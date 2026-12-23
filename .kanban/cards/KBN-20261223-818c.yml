@@ -1,0 +1,39 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261223-818c
+  title: Tag reader
+  created_at: 2026-12-23T15:33:29.646Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: One tag definition and one Go reader, shared
+  tags: [feature, 'product:contracts', 'mvp:tags']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/tags/tag-reader
+  description: |
+    ## Why
+
+    MVP Tags (constitution board, KBN-20261222-6138; epic Tags, KBN-20261223-ccb7), step S1a (jarvis D76, D79). Today a tag has no one definition. designer/v1–v5 call it "Labels", Go reads `metadata.tags` by name in several places, and donatello's rule-kit will need the same field. The meaning needs one home, and so does the reader.
+
+    ## What
+
+    - A new shared schema, `metadata/v1/tags.schema.json`, beside `envelope/`: the tags field, an array of strings, with the tag's one description (CT-RULE-5), and a sample. Only adding: nothing released changes (CT-RULE-1).
+    - A Go package in this module, `go.naywee.com/contracts/v2/metadata`, with the one reader of a resource's tags from its metadata.
+    - Released as the next contracts minor.
+
+    ## Done when
+
+    - [x] `metadata/v1/tags.schema.json` and its sample are there; the schema tests check the sample; no released file changed. Proof: metadata/v1/tags.schema.json + samples/tags.json; TestEverySampleMeetsItsSchema and TestEverySchemaHasASample fail when the sample breaks or goes (review); no released file in the diff.
+    - [x] `metadata.Tags` reads the tags of a metadata map: none, some, and a wrong shape each have a test. Proof: metadata/metadata_test.go, table cases none, some (decoded, built in Go), empty, wrong shape, non-string items.
+    - [x] The README map names the new folder and package. Proof: README.md, one map line for metadata/.
+    - [x] Review passes and CI is green. Proof: review PASS (adda71f, ri/rev-contracts-287.md); the LOW wording and empty-list points fixed; CI on the head before the merge.
+
+    ## Open
+
+    - designer/v6 refers to the definition in a PR into scotty's epic/margin-padding (S1b), not in this card.
+  lifecycle:
+    done_at: 2026-12-23T15:39:10.316Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
