@@ -67,7 +67,7 @@
           "description": "Since design/v5 the built-in finding kinds of the document class are Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker: a Blocker is a finding that holds up the thing a Link from it reaches, its generated names prefixed BKR (BLK is Block's), drawn with the built-in icon lock; its status and note are those of every finding (designer/v4 defs document, spec.state.note), so a Blocker moved to a settled status needs a note and stops holding the thing up."
         },
         {
-          "description": "Since design/v5 a design may hold looks: kind Look, filed as look/<id>.yml and described whole by designer/v6 look-file.schema.json, its generated names prefixed LOK, with no built-in icon; definitions.yml says which one the design wears (definitions-file spec.look), and with none it wears the built-in Set B, drawn as before. definitions.yml spec.look and a Look spec.base hold a look id (lookId), a resource id when the look is the project's, so they join the fields that hold an id (ADR-ID-2)."
+          "description": "Since design/v5 a design may hold looks of its own: kind Look, filed as look/<id>.yml and described whole by designer/v6 look-file.schema.json, its generated names prefixed LOK, with no built-in icon. A look is the appearance of one thing, the parts a style gives (lookParts); a box wears it as a rule's then.looks or its own ui-design.styles say. A Look spec.base holds a look id (lookId), a resource id when the look is the project's, so it joins the fields that hold an id (ADR-ID-2)."
         }
       ]
     },
@@ -82,8 +82,8 @@
         "wider"
       ]
     },
-    "styleProperties": {
-      "description": "designer/v4 defs' styleProperties, each property as it says, with margin and padding: what a style says about how a thing is drawn, each property one the board knows how to draw; a property a style leaves out is left to the layer before it. The values are fixed here and nowhere else.",
+    "styleParts": {
+      "description": "The parts of a style, each as styleProperties says, open so a look can add its base beside them (lookParts); styleProperties closes them.",
       "type": "object",
       "properties": {
         "fill": {
@@ -147,8 +147,12 @@
           "description": "Whether a box pulses: while true its edge pulses slowly, about once in two seconds, and without end, such as a card a Blocker holds up; a page draws no pulse when the reader asks for reduced motion.",
           "type": "boolean"
         }
-      },
-      "additionalProperties": false
+      }
+    },
+    "styleProperties": {
+      "description": "designer/v4 defs' styleProperties, each property as it says, with margin and padding: what a style says about how a thing is drawn, each property one the board knows how to draw; a property a style leaves out is left to the layer before it. The values are fixed here and nowhere else.",
+      "$ref": "#/$defs/styleParts",
+      "unevaluatedProperties": false
     },
     "styleWritten": {
       "description": "designer/v4 defs' styleWritten on the v6 styleProperties: a style as a design writes it: one style by name, its own properties, or a list of style names and properties taken in order, where the last to say a property wins.",
@@ -194,8 +198,25 @@
       },
       "additionalProperties": false
     },
+    "ruleThenWritten": {
+      "description": "ruleThen as definitions.yml writes it since design/v5: what a rule draws, its styles called looks, as a look is what a style was; an answer's rules keep ruleThen's styles.",
+      "type": "object",
+      "properties": {
+        "looks": {
+          "description": "The look the rule gives what it matches: a look by name, its own parts, or a list of both, the last to say a part winning.",
+          "$ref": "#/$defs/styleWritten"
+        },
+        "for": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/for"
+        },
+        "onBlock": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/onBlock"
+        }
+      },
+      "additionalProperties": false
+    },
     "rule": {
-      "description": "designer/v4 defs' rule, each field as it says, its then the v6 ruleThen: one rule, the only link between what a thing is and how it looks.",
+      "description": "designer/v4 defs' rule, each field as it says, its then the v6 ruleThenWritten: one rule as definitions.yml writes it, the only link between what a thing is and how it looks.",
       "type": "object",
       "properties": {
         "id": {
@@ -211,7 +232,7 @@
           "$ref": "#/$defs/ruleWhen"
         },
         "then": {
-          "$ref": "#/$defs/ruleThen"
+          "$ref": "#/$defs/ruleThenWritten"
         }
       },
       "required": [
@@ -674,7 +695,7 @@
       "additionalProperties": false
     },
     "lookId": {
-      "description": "A look by its id: the metadata.id of a Look in the same project (a resource id), or a built-in look by its word, an open word: set-b today; Designer reports a word it does not know as a problem, so a new built-in look needs no new contract.",
+      "description": "A look by its id: the metadata.id of a Look in the same project (a resource id), or a built-in look by its word, an open word; Designer reports a word it does not know as a problem, so a new built-in look needs no new contract.",
       "anyOf": [
         {
           "$ref": "../v4/defs.schema.json#/$defs/resourceId"
@@ -686,31 +707,17 @@
         }
       ]
     },
-    "lookStyle": {
-      "description": "The colour parts of one style, as a look gives them: each a colour name, as designer/v4 defs styleProperties says; nothing else of a style, so a look never changes a shape, a mark or a space.",
+    "lookParts": {
+      "description": "What one look says, the spec of a Look: the parts of a style (styleParts), each left to the look before it when left out, and the look it starts from; nothing else, so a look holds no rules and names no thing.",
       "type": "object",
+      "$ref": "#/$defs/styleParts",
       "properties": {
-        "fill": {
-          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/fill"
-        },
-        "border-color": {
-          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-color"
-        },
-        "text-color": {
-          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/text-color"
-        },
-        "edge-color": {
-          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/edge-color"
-        },
-        "icon-color": {
-          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/icon-color"
-        },
-        "line-color": {
-          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-color"
+        "base": {
+          "description": "The look this one starts from: a built-in look or a look of the same project (ADR-LOOK-2); left out, it starts from nothing, as a style does.",
+          "$ref": "#/$defs/lookId"
         }
       },
-      "minProperties": 1,
-      "additionalProperties": false
+      "unevaluatedProperties": false
     },
     "iconName": {
       "description": "designer/v4 defs' iconName, the same pattern, with four more built-in icons. An icon by name, drawn as a picture in the style's colours, never in a colour of its own: a built-in line icon (person, screen, service, plug, database, server, globe, queue, function, job, cloud, code, lock, document, question, risk, open, contradiction, suggestion, decision, and since contract v6 flag, layers, card and merge) or the name of a file in the design's own icons folder, .designer/<design>/icons/<name>.svg or .png, without its extension. A name is three characters or more, so a glyph of one or two characters (styleIcon) is never read as a name. The design's file wins over a built-in icon of the same name. A file e-designer cannot draw (too large, not a picture, or an SVG holding script, foreignObject, an on* attribute or an outside reference) is the board problem icon_unread, naming the file and why, and the box draws no icon. The board answer's icons says where each name the board draws comes from.",
