@@ -208,6 +208,20 @@
       {
         "id": "overdue-books",
         "then": {}
+      },
+      {
+        "id": "held-books",
+        "description": "A book an unsettled Blocker is linked to draws as held up.",
+        "given": {
+          "kind": "Book"
+        },
+        "when": {
+          "linkedFrom": {
+            "kind": "Blocker",
+            "settled": false
+          }
+        },
+        "then": {}
       }
     ]
   }
