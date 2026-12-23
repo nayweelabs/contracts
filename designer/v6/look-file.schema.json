@@ -3,6 +3,12 @@
   "$id": "https://schemas.naywee.com/designer/v6/look-file.schema.json",
   "title": "LookFile",
   "description": "A look of a design, filed as look/<id>.yml in the form naywee/designer/design/v5: one named set of colours the whole design can wear (definitions-file spec.look). A look gives values to theme colour names and the colour parts of styles that exist; it never says which thing wears which style, as rules alone do that (ADR-STYLE-1). It names no other resource of the design, so the same look reads the same in any design.",
+  "allOf": [
+    {
+      "description": "A Look is a resource of the design: checked as defs document, so its id is a resource id and it has a name (ADR-ID-1).",
+      "$ref": "defs.schema.json#/$defs/document"
+    }
+  ],
   "type": "object",
   "properties": {
     "apiVersion": {
@@ -17,7 +23,7 @@
       "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata"
     },
     "spec": {
-      "description": "What the look changes from the look it starts from. Every field is optional; a look with none wears its base unchanged.",
+      "description": "What the look changes from the look it starts from. Every field is optional; a look with none wears its base unchanged. The spec stays open, as every spec a design user writes does (CT-RULE-4), but a look never holds rules, as rules alone say which thing wears which style (ADR-STYLE-1).",
       "type": "object",
       "properties": {
         "description": {
@@ -29,14 +35,8 @@
           "$ref": "defs.schema.json#/$defs/lookId"
         },
         "colors": {
-          "description": "Theme colour names, or names the design adds in colors, each with what it draws as on a light and on a dark canvas; a name left out keeps its base's value.",
-          "type": "object",
-          "propertyNames": {
-            "$ref": "../v4/defs.schema.json#/$defs/colorName"
-          },
-          "additionalProperties": {
-            "$ref": "../v4/defs.schema.json#/$defs/colorPair"
-          }
+          "description": "Theme colour names, or names the design adds in colors, each with what it draws as on a light and on a dark canvas, the shape of definitions.yml colors; a name left out keeps its base value.",
+          "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/colors"
         },
         "styles": {
           "description": "Styles by name, built-in or the design's, each with only its colour parts; a part left out keeps its base's value. A style no definitions declare is passed over with a notice naming it (ADR-LOOK-1).",
@@ -49,7 +49,12 @@
           }
         }
       },
-      "additionalProperties": false
+      "not": {
+        "description": "A look holds no rules.",
+        "required": [
+          "rules"
+        ]
+      }
     }
   },
   "required": [
