@@ -7,11 +7,14 @@ import "slices"
 // TagsField is the name of the metadata field that holds a resource's tags (metadata/v1/tags.schema.json).
 const TagsField = "tags"
 
-// Tags returns the tags in a resource's metadata. It returns nil when the field is missing or is not a list, and skips any item that is not a string.
+// Tags returns the tags in a resource's metadata. It returns nil when the field is missing, empty or not a list, and skips any item that is not a string.
 func Tags(meta map[string]any) []string {
 	var items []any
 	switch field := meta[TagsField].(type) {
 	case []string:
+		if len(field) == 0 {
+			return nil
+		}
 		return slices.Clone(field)
 	case []any:
 		items = field
