@@ -67,7 +67,7 @@
           "description": "Since design/v5 the built-in finding kinds of the document class are Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker: a Blocker is a finding that holds up the thing a Link from it reaches, its generated names prefixed BKR (BLK is Block's), drawn with the built-in icon lock; its status and note are those of every finding (designer/v4 defs document, spec.state.note), so a Blocker moved to a settled status needs a note and stops holding the thing up."
         },
         {
-          "description": "Since design/v5 a design may hold looks of its own: kind Look, filed as look/<id>.yml and described whole by designer/v6 look-file.schema.json, its generated names prefixed LOK, with no built-in icon. A look is the appearance of one thing, the parts a style gives (lookParts); a box wears it as a rule's then.looks or its own ui-design.styles say. A Look spec.base holds a look id (lookId), a resource id when the look is the project's, so it joins the fields that hold an id (ADR-ID-2)."
+          "description": "Since design/v5 a design may hold looks of its own: kind Look, filed as look/<id>.yml and described whole by designer/v6 look-file.schema.json, its generated names prefixed LOK, with no built-in icon. A look is the appearance of one thing, the parts a style gives (lookParts); a box wears it as a rule's then.looks names it or as its own ui-design.styles names it, both by lookId. A Look spec.base holds a look id (lookId), a resource id when the look is the project's, so it joins the fields that hold an id (ADR-ID-2)."
         }
       ]
     },
@@ -83,7 +83,7 @@
       ]
     },
     "styleParts": {
-      "description": "The parts of a style, each as styleProperties says, open so a look can add its base beside them (lookParts); styleProperties closes them.",
+      "description": "designer/v4 defs' styleProperties, each property as it says, with margin and padding: what a style says about how a thing is drawn, each property one the board knows how to draw; a property a style leaves out is left to the layer before it. The values are fixed here and nowhere else. The parts are open so a look can add its base beside them (lookParts); styleProperties closes them.",
       "type": "object",
       "properties": {
         "fill": {
@@ -150,7 +150,7 @@
       }
     },
     "styleProperties": {
-      "description": "designer/v4 defs' styleProperties, each property as it says, with margin and padding: what a style says about how a thing is drawn, each property one the board knows how to draw; a property a style leaves out is left to the layer before it. The values are fixed here and nowhere else.",
+      "description": "The parts of a style as styleParts says, closed: a style allows no part beyond them (CT-RULE-4).",
       "$ref": "#/$defs/styleParts",
       "unevaluatedProperties": false
     },
@@ -199,7 +199,7 @@
       "additionalProperties": false
     },
     "ruleThenWritten": {
-      "description": "ruleThen as definitions.yml writes it since design/v5: what a rule draws. Its looks name looks only, by built-in word or by id (lookId), as a custom look lives in look/<id>.yml alone (ADR-LOOK-5, ADR-ID-2); an answer's rules keep ruleThen's styles.",
+      "description": "ruleThen as definitions.yml writes it since design/v5: what a rule draws. Its looks name looks only, by built-in word or by id (lookId), as a custom look lives in look/<id>.yml alone (ADR-LOOK-5, ADR-ID-2); an empty then switches the rule off; an answer's rules keep ruleThen's styles.",
       "type": "object",
       "properties": {
         "looks": {
@@ -252,14 +252,14 @@
       "additionalProperties": false
     },
     "elementStyles": {
-      "description": "designer/v4 defs' elementStyles on the v6 styleProperties: how one block, group or line asks for its own look, in its spec.ui-design.styles: style names and properties in order, the last to say a property wins, taken after every rule.",
+      "description": "designer/v4 defs' elementStyles on the v6 styleProperties and lookId: how one block, group or line asks for its own look, in its spec.ui-design.styles (the field keeps its name): looks and properties in order, each look a built-in look's word or a custom look's id (lookId), the last to say a property wins, taken after every rule.",
       "type": "array",
       "minItems": 1,
       "items": {
-        "description": "A style by name, or properties of its own.",
+        "description": "A look by built-in word or custom id (lookId), or properties of its own.",
         "oneOf": [
           {
-            "$ref": "../v4/defs.schema.json#/$defs/styleName"
+            "$ref": "#/$defs/lookId"
           },
           {
             "$ref": "#/$defs/styleProperties"
@@ -706,7 +706,7 @@
       "additionalProperties": false
     },
     "lookId": {
-      "description": "A look, by one definition for every field that names one (a rule's then.looks and a Look's base): a built-in look by its kebab word, an open word that Designer reports as a problem when it does not know it, so a new built-in look needs no new contract; or a custom look by its id, the metadata.id of a Look in the same project (a resource id, ADR-ID-2).",
+      "description": "A look, by one definition for every field that names one (a rule's then.looks and a Look's base): a built-in look by its kebab word, an open word, so a new built-in look needs no new contract; or a custom look by its id, the metadata.id of a Look in the same project (a resource id, ADR-ID-2). A word or an id that nobody defines is not a schema error: Designer reports it as a problem of level notice naming it, never an error (ADR-LOOK-1).",
       "anyOf": [
         {
           "$ref": "../v4/defs.schema.json#/$defs/resourceId"
@@ -722,6 +722,12 @@
       "description": "What one look says, the spec of a Look: the parts of a style (styleParts), each left to the look before it when left out, and the look it starts from. The spec stays open (CT-RULE-4): the parts known here are typed, a key not known is allowed and left as written.",
       "type": "object",
       "$ref": "#/$defs/styleParts",
+      "not": {
+        "description": "A look holds no rules: a rule is the only link between a thing and its look and lives in definitions.yml (ADR-STYLE-1).",
+        "required": [
+          "rules"
+        ]
+      },
       "properties": {
         "base": {
           "description": "The look this one starts from: a built-in look's kebab word or a custom look's id of the same project (ADR-LOOK-2); left out, it starts from nothing, as a style does.",
