@@ -48,6 +48,40 @@
                 "type": "string",
                 "minLength": 1
               },
+              "on": {
+                "description": "Which blocks wear the marker: those of one look or those of one kind, never both. Without it every block wears it, so a block linked to the counted items shows their count wherever it sits.",
+                "oneOf": [
+                  {
+                    "description": "The blocks of one look.",
+                    "type": "object",
+                    "properties": {
+                      "look": {
+                        "description": "A look is a block's first style, the first name its own ui-design.styles writes. A name that is no style of the design puts the marker on no block, and check says so.",
+                        "$ref": "defs.schema.json#/$defs/styleName"
+                      }
+                    },
+                    "required": [
+                      "look"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "description": "The blocks of one kind.",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "description": "The name of a kind, built in or declared in the design's definitions, matched without regard to upper and lower case. A name that is no kind of the design puts the marker on no block, and check says so.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
               "linked": {
                 "description": "Which linked items of a block the marker counts: those of one look or those of one kind, never both.",
                 "oneOf": [

@@ -25,6 +25,9 @@
         },
         "marker": {
           "place": "inside"
+        },
+        "on": {
+          "look": "branch"
         }
       }
     ]
