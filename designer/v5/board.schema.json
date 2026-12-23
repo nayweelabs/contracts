@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v4's board data (designer/v4/board.schema.json), each field referred to there, but its problems are designer/v5's, each with its level.",
+          "description": "designer/v4's board data (designer/v4/board.schema.json), each field referred to there, but its problems are designer/v5's, each with its level; its styles are designer/v5's, so a box may pulse.",
           "type": "object",
           "properties": {
             "contents": {
@@ -60,7 +60,18 @@
               "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/layoutPages"
             },
             "styles": {
-              "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/styles"
+              "description": "How every block, group and line is drawn, per view the board draws, by the view's name and then the thing's id, worked out by e-designer from the styles, colours and rules of every layer and each thing's own ui-design.styles, so the page draws it and decides nothing. Each is designer/v5's elementStyle, so a box may pulse.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "One view's things, by id.",
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/styles/additionalProperties/propertyNames"
+                },
+                "additionalProperties": {
+                  "$ref": "defs.schema.json#/$defs/elementStyle"
+                }
+              }
             },
             "colors": {
               "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/colors"

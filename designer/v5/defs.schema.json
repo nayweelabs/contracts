@@ -108,6 +108,406 @@
         "problems"
       ],
       "additionalProperties": false
+    },
+    "styleProperties": {
+      "description": "designer/v4 defs' styleProperties, each property as it says, and pulse, so a style can make a box pulse.",
+      "type": "object",
+      "properties": {
+        "fill": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/fill"
+        },
+        "border-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-color"
+        },
+        "text-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/text-color"
+        },
+        "edge-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/edge-color"
+        },
+        "icon": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/icon"
+        },
+        "icon-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/icon-color"
+        },
+        "line-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-color"
+        },
+        "border-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-style"
+        },
+        "border-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-width"
+        },
+        "line-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-width"
+        },
+        "line-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-style"
+        },
+        "mark": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/mark"
+        },
+        "badge": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/badge"
+        },
+        "label": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/label"
+        },
+        "fade": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/fade"
+        },
+        "text": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/text"
+        },
+        "pulse": {
+          "description": "Whether a box pulses: while true it pulses slowly and without end, such as a card a Blocker holds up; a page draws no pulse when the reader asks for reduced motion.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "styleWritten": {
+      "description": "designer/v4 defs' styleWritten, as it says, but its properties are designer/v5's, so a written style may say pulse.",
+      "oneOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/styleName"
+        },
+        {
+          "$ref": "#/$defs/styleProperties"
+        },
+        {
+          "description": "Style names and properties, in order; the last to say a property wins.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "A style by name, or properties of its own.",
+            "oneOf": [
+              {
+                "$ref": "../v4/defs.schema.json#/$defs/styleName"
+              },
+              {
+                "$ref": "#/$defs/styleProperties"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "elementStyles": {
+      "description": "designer/v4 defs' elementStyles, as it says, but its properties are designer/v5's.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "description": "A style by name, or properties of its own.",
+        "oneOf": [
+          {
+            "$ref": "../v4/defs.schema.json#/$defs/styleName"
+          },
+          {
+            "$ref": "#/$defs/styleProperties"
+          }
+        ]
+      }
+    },
+    "ruleWhen": {
+      "description": "designer/v4 defs' ruleWhen, each condition as it says, and linkedFrom, a condition on what links to the thing: \"*\" is always; otherwise every condition written must hold, and an empty map never holds.",
+      "oneOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/0"
+        },
+        {
+          "type": "object",
+          "description": "The conditions on the state of the thing, and on the things that link to it.",
+          "properties": {
+            "status": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/status"
+            },
+            "label": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/label"
+            },
+            "severity": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/severity"
+            },
+            "release": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/release"
+            },
+            "settled": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/settled"
+            },
+            "action": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/action"
+            },
+            "event": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/event"
+            },
+            "linkedFrom": {
+              "description": "Holds for a thing some Link reaches whose from-resource meets every condition written, so a rule can draw a thing by what points at it, such as a card an unsettled Blocker is linked to; every condition must hold of one and the same linking thing, and an empty map never holds.",
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "description": "The kind of the linking thing, such as Blocker.",
+                  "oneOf": [
+                    {
+                      "description": "Every value.",
+                      "const": "*"
+                    },
+                    {
+                      "description": "One value, as the design writes it; \"*\" is every value, the branch before.",
+                      "type": "string",
+                      "minLength": 1,
+                      "not": {
+                        "const": "*"
+                      }
+                    },
+                    {
+                      "description": "Any of these values.",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "description": "One value, as the design writes it.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "status": {
+                  "description": "The linking thing's status, as the vocabulary lists it.",
+                  "oneOf": [
+                    {
+                      "description": "Every value.",
+                      "const": "*"
+                    },
+                    {
+                      "description": "One value, as the design writes it; \"*\" is every value, the branch before.",
+                      "type": "string",
+                      "minLength": 1,
+                      "not": {
+                        "const": "*"
+                      }
+                    },
+                    {
+                      "description": "Any of these values.",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "description": "One value, as the design writes it.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "settled": {
+                  "description": "Whether the linking thing's status is one the vocabulary marks settled, as settled says of the thing itself, so a settled Blocker stops the rule; a linking thing with no status is not settled.",
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "not": {
+            "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/not"
+          }
+        }
+      ]
+    },
+    "ruleThen": {
+      "description": "designer/v4 defs' ruleThen, each part as it says, but its styles are designer/v5's, so a rule may say pulse.",
+      "type": "object",
+      "properties": {
+        "styles": {
+          "$ref": "#/$defs/styleWritten"
+        },
+        "for": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/for"
+        },
+        "onBlock": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/onBlock"
+        }
+      },
+      "additionalProperties": false
+    },
+    "boxStyle": {
+      "description": "designer/v4 defs' boxStyle, each property as it says, and pulse, given only when something says it.",
+      "type": "object",
+      "properties": {
+        "fill": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/fill"
+        },
+        "border-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/border-color"
+        },
+        "border-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/border-style"
+        },
+        "border-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/border-width"
+        },
+        "text-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/text-color"
+        },
+        "edge-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/edge-color"
+        },
+        "icon": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/icon"
+        },
+        "icon-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/icon-color"
+        },
+        "mark": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/mark"
+        },
+        "badge": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/badge"
+        },
+        "labels": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/labels"
+        },
+        "fade": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/fade"
+        },
+        "pulse": {
+          "description": "Whether the box pulses: while true it pulses slowly and without end; given only when something says it: absent draws no pulse. A page draws no pulse when the reader asks for reduced motion.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fill",
+        "border-color",
+        "border-style",
+        "border-width",
+        "text-color",
+        "fade"
+      ],
+      "additionalProperties": false
+    },
+    "styleOverlay": {
+      "description": "designer/v4 defs' styleOverlay, each field as it says, but its style is designer/v5's, so an overlay may say pulse.",
+      "type": "object",
+      "properties": {
+        "rule": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/rule"
+        },
+        "action": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/action"
+        },
+        "event": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/event"
+        },
+        "style": {
+          "description": "What it adds over the final style; the style labels it lays on are given bound, in labels, never as a label here. Its properties are designer/v5's.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/styleProperties"
+            },
+            {
+              "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/style/allOf/1"
+            }
+          ]
+        },
+        "labels": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/labels"
+        },
+        "for": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/for"
+        },
+        "waits": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/waits"
+        }
+      },
+      "required": [
+        "rule",
+        "style"
+      ],
+      "oneOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/oneOf/0"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/oneOf/1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "elementStyle": {
+      "description": "designer/v4 defs' elementStyle, each field as it says, but its box style, styles and overlays are designer/v5's, so a box may pulse.",
+      "type": "object",
+      "properties": {
+        "style": {
+          "description": "The final style: a box style for a block, a finding or a group, a line style for a line.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/boxStyle"
+            },
+            {
+              "$ref": "../v4/defs.schema.json#/$defs/lineStyle"
+            }
+          ]
+        },
+        "applied": {
+          "description": "Each step that made the final style, in the order it was taken, with the styles it brought, so an inspector shows why the thing looks so: a rule by its id, or the thing's own ui-design.styles.",
+          "type": "array",
+          "items": {
+            "description": "One step.",
+            "oneOf": [
+              {
+                "description": "A rule.",
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "$ref": "../v4/defs.schema.json#/$defs/elementStyle/properties/applied/items/oneOf/0/properties/rule"
+                  },
+                  "styles": {
+                    "description": "The styles the rule brought, as a list: a lone name or map in its then is one item.",
+                    "$ref": "#/$defs/elementStyles"
+                  }
+                },
+                "required": [
+                  "rule",
+                  "styles"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "description": "The thing's own styles.",
+                "type": "object",
+                "properties": {
+                  "own": {
+                    "$ref": "../v4/defs.schema.json#/$defs/elementStyle/properties/applied/items/oneOf/1/properties/own"
+                  },
+                  "styles": {
+                    "description": "The styles the thing names itself.",
+                    "$ref": "#/$defs/elementStyles"
+                  }
+                },
+                "required": [
+                  "own",
+                  "styles"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "rules": {
+          "description": "The overlays for actions and events, in rule order; empty when none. Each thing carries its own, the same overlay repeated on every thing it reaches, so the page decides nothing.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/styleOverlay"
+          }
+        }
+      },
+      "required": [
+        "style",
+        "applied",
+        "rules"
+      ],
+      "additionalProperties": false
     }
   }
 }
