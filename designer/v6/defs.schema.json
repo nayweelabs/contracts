@@ -616,31 +616,8 @@
                   ]
                 },
                 "status": {
-                  "description": "The linking thing's status, as the vocabulary lists it.",
-                  "oneOf": [
-                    {
-                      "description": "Every value.",
-                      "const": "*"
-                    },
-                    {
-                      "description": "One value, as the design writes it; \"*\" is every value, the branch before.",
-                      "type": "string",
-                      "minLength": 1,
-                      "not": {
-                        "const": "*"
-                      }
-                    },
-                    {
-                      "description": "Any of these values.",
-                      "type": "array",
-                      "minItems": 1,
-                      "items": {
-                        "description": "One value, as the design writes it.",
-                        "type": "string",
-                        "minLength": 1
-                      }
-                    }
-                  ]
+                  "description": "The linking thing's status, as the vocabulary lists it, in the value forms of designer/v4 ruleWhen's status.",
+                  "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/status"
                 },
                 "settled": {
                   "description": "Whether the linking thing's status is one the vocabulary marks settled, as settled says of the thing itself, so a settled Blocker stops the rule; a linking thing with no status is not settled.",
