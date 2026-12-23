@@ -1,0 +1,33 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261223-2242
+  title: Apply answer may carry warnings in v6
+  created_at: 2026-12-23T19:23:53.593Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999925494194
+  tags: [feature, 'product:designer', 'epic:margin-padding']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+
+    Designer card 106b gives a warning one shape, `warning: file:line: message`. An agent reading `nw-designer apply -o json` should get the same warnings design check gives, but v4's `$defs/written` forbids any field it doesn't name (additionalProperties false). So the field comes first, here, in v6 (CT-RULE-1). scotty agreed, on the same terms as #295.
+
+    ## What
+
+    - designer v6: each written entry in apply's answer may carry `warnings`, a list of strings in the `warning: file:line: message` shape. Optional, left out when empty.
+    - Additions only; v2–v5 are untouched.
+    - One good sample and bad samples (not a string, not a list).
+
+    ## Done when
+
+    - [ ] the v6 apply answer accepts an entry with `warnings` and one without; v5 still refuses `warnings`
+    - [ ] the bad samples fail
+    - [ ] go test ./... passes
+
+    ## Open
+
+    None.
