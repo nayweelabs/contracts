@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/apply.schema.json",
   "title": "apply",
-  "description": "What apply answers: every file the documents it took were written to, so a reader knows each resource's file and sha256 after the write. In contract v6 (designer/app/v6), its data as designer/v5's.",
+  "description": "What apply answers: every file the documents it took were written to, so a reader knows each resource's file and sha256 after the write. In contract v6 (designer/app/v6), its data as designer/v5's, but each file may carry the warnings the write raised.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,8 +31,11 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v5's apply answer (designer/v5/apply.schema.json).",
-          "$ref": "../v5/apply.schema.json#/allOf/1/properties/data"
+          "description": "designer/v5's apply data, the same as designer/v4's (designer/v4/apply.schema.json), but each entry is designer/v6 defs' written, which may carry warnings.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/written"
+          }
         }
       }
     }

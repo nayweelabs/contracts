@@ -1,0 +1,34 @@
+{
+  "apiVersion": "naywee/designer/app/v6",
+  "kind": "Apply",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "6.18.0",
+    "contract": "v6"
+  },
+  "data": [
+    {
+      "event": "updated",
+      "file": ".designer/shop/block/5a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d.yml",
+      "kind": "Block",
+      "id": "5a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d",
+      "name": "CART",
+      "before": "1111111111111111111111111111111111111111111111111111111111111111",
+      "after": "2222222222222222222222222222222222222222222222222222222222222222",
+      "warnings": [
+        "warning: .designer/shop/block/5a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d.yml:4: view kept is not declared"
+      ]
+    },
+    {
+      "event": "created",
+      "file": ".designer/shop/block/6b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e.yml",
+      "kind": "Block",
+      "id": "6b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e",
+      "name": "SHOP",
+      "before": null,
+      "after": "3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  ],
+  "errors": []
+}
