@@ -26,12 +26,14 @@ spec:
     - UpgradeDesignerV6 moves a Config's rules then.styles to then.looks; samples and upgrade pair follow.
     - Good and bad samples for config (v6 only).
     - apiversion/v2/forms.yaml and README: plain project migrate moves styles to looks (D-LOOK-10); no option.
+    - designer/v6 markers-file.schema.json: a marker rule's on.look and linked.look name a look by defs lookId (no upgrade step covers markers).
     - Nothing under designer/v5 or older changes.
 
     ## Done when
 
     - [x] Config v6 takes a digit-leading look id as a styles key and a rule with then.looks.
     - [x] Config v6 refuses a key that is neither a word nor an id, and a then with an unknown field.
+    - [x] v6 markers-file takes a digit-leading look id and refuses a look that is neither a word nor an id.
     - [x] forms.yaml and card ce24 say plain project migrate.
     - [x] go vet, build and the targeted tests pass locally.
     - [ ] Reviewed and merged into epic/margin-padding.
