@@ -73,6 +73,10 @@
         "colors": {
           "$ref": "../v4/definitions-file.schema.json#/properties/spec/properties/colors"
         },
+        "look": {
+          "description": "The look the whole design wears, one for the design (look-file); left out, the built-in Set B, so the design draws as before.",
+          "$ref": "defs.schema.json#/$defs/lookId"
+        },
         "rules": {
           "description": "The design's rules, read top to bottom, the only link between what a thing is and how it looks. Whether for goes with an event is checked on the rules in use (defs ruleForEvent), not here, since a later rule with the same id may write then alone.",
           "type": "array",
