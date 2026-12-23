@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v6 on, written once and referenced with $ref; a shape not here is designer/v5 defs', or designer/v4 defs' where v5 has none (CT-RULE-1). v6 adds the air around and inside a box: the style properties margin and padding in the steps of spaceStep, and each box's air in the board answer. The document itself takes one of each, so its sample shows them.",
+  "description": "The shapes designer's answers share from designer/app/v6 on, written once and referenced with $ref; a shape not here is designer/v5 defs', or designer/v4 defs' where v5 has none (CT-RULE-1). v6 adds the air around and inside a box: the style properties margin and padding in the steps of spaceStep, and each box's air in the board answer; and filterQuery, the one written form of a filter that views take. The document itself takes one of each, so its sample shows them.",
   "type": "object",
   "properties": {
     "document": {
@@ -839,6 +839,12 @@
         "color"
       ],
       "additionalProperties": false
+    },
+    "filterQuery": {
+      "description": "A filter, written once as a GitHub-style query, so the board, the CLI (resource list --query) and the API (?q=) read it alike and a filter saved on the board means the same on the command line. Conditions are field:value, separated by spaces, and all must hold (AND). A leading - means not (-status:done). A comma inside one value means any of them for that field (OR: status:todo,doing). A value with spaces is written in double quotes (title:\"open work\"). A field is a property the resource's kind declares in the schema, or kind, tag or status. The schema checks only that the query is not blank; parsing it, and a field or value nobody declares, are the reader's, which reports them.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     }
   }
 }
