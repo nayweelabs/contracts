@@ -1,0 +1,40 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261224-4c77
+  title: v6 views take a filter and saved filters
+  created_at: 2026-12-23T23:32:38.071Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: 'designer/v6: defs filterQuery; a view''s default filter and named saved filters in views'
+  tags: ['product:contracts', 'mvp:filters', 'feature:filters']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/filters/view-filter
+  description: |
+    ## Why
+
+    MVP Filters (constitution KBN-20261222-8624), step 1, owner's freeze exception F20. The board, the CLI and the API need one written filter query, a view's default filter (D178), and named saved filters kept in the design.
+
+    ## What
+
+    - designer/v6 defs `filterQuery`: a GitHub-style query string, with its grammar in the description: `field:value` conditions joined by AND, `-` meaning not, a comma meaning OR within one field, and quotes for a value with spaces.
+    - designer/v6 views: an optional `filter` on a view (its default: `query`, optional `dim`), and optional named saved filters (`filters`: `name`, `query`, optional `dim`).
+    - Good and bad samples for each. Every field has a description. All of it is optional and additive.
+
+    ## Done when
+
+    - [ ] defs filterQuery, a view's filter and saved filters are in designer/v6, each with a description.
+    - [ ] Good and bad samples prove each, and CI is green.
+    - [ ] Reviewed by scotty and merged into epic/margin-padding.
+
+    ## Open
+
+    none
+  lifecycle:
+    active_at: 2026-12-23T23:44:45.903Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-23T23:48:03.955Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

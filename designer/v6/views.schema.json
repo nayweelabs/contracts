@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/views.schema.json",
   "title": "views",
-  "description": "The views design.yml declares, from describe views, as a form edits them, so a reader can change a view and write back only what it changed. In contract v6 (designer/app/v6), its data as designer/v5's.",
+  "description": "The views design.yml declares, from describe views, as a form edits them, so a reader can change a view and write back only what it changed. In contract v6 (designer/app/v6), its data as designer/v5's (which is designer/v4's), with a view's default filter and the design's saved filters added.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,8 +31,116 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v5's views answer (designer/v5/views.schema.json).",
-          "$ref": "../v5/views.schema.json#/allOf/1/properties/data"
+          "description": "The views, and what a form needs to write them back: designer/v4's views data, each field as it says, with a view's default filter and the saved filters.",
+          "type": "object",
+          "properties": {
+            "declared": {
+              "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/declared"
+            },
+            "viewsUnreadable": {
+              "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/viewsUnreadable"
+            },
+            "views": {
+              "description": "The views in the file's order, each as written, unreadable ones too, so a view that cannot be read is shown to be fixed.",
+              "type": "array",
+              "items": {
+                "description": "One view, by its key in design.yml, with what the file says of it: designer/v4's view, each field as it says, and its default filter.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/views/items/properties/name"
+                  },
+                  "unreadable": {
+                    "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/views/items/properties/unreadable"
+                  },
+                  "title": {
+                    "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/views/items/properties/title"
+                  },
+                  "question": {
+                    "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/views/items/properties/question"
+                  },
+                  "draws": {
+                    "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/views/items/properties/draws"
+                  },
+                  "drawsUnreadable": {
+                    "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/views/items/properties/drawsUnreadable"
+                  },
+                  "filter": {
+                    "description": "The view's default filter, what the view opens with (D178), so each view can start on the work it is about. Left out, the view opens unfiltered; absent when the view is unreadable, as its entry is not read.",
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "description": "Which items the view opens showing, as defs filterQuery writes it.",
+                        "$ref": "defs.schema.json#/$defs/filterQuery"
+                      },
+                      "dim": {
+                        "$ref": "defs.schema.json#/$defs/filterDim"
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "filters": {
+              "description": "The design's saved filters, in the file's order, each kept under a name so a person can pick it again on any view instead of typing its query. Each name is used once in the list; JSON Schema refuses only two filters that are the same throughout, so a name used twice is for the writer to refuse. Left out when the design saves none.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "description": "One saved filter: its name, its query and whether it dims or hides.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "What the filter is called, the one way a person picks it and the key that tells it apart from the design's other saved filters. Never empty or blank.",
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "query": {
+                    "description": "Which items the filter keeps, as defs filterQuery writes it.",
+                    "$ref": "defs.schema.json#/$defs/filterQuery"
+                  },
+                  "dim": {
+                    "$ref": "defs.schema.json#/$defs/filterDim"
+                  }
+                },
+                "required": [
+                  "name",
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "defaultViews": {
+              "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/defaultViews"
+            },
+            "namePattern": {
+              "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/namePattern"
+            },
+            "nameRule": {
+              "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/nameRule"
+            },
+            "sha256": {
+              "$ref": "../v4/views.schema.json#/allOf/1/properties/data/properties/sha256"
+            }
+          },
+          "required": [
+            "declared",
+            "views",
+            "namePattern",
+            "nameRule",
+            "sha256"
+          ],
+          "additionalProperties": false
         }
       }
     }
