@@ -22,7 +22,7 @@ spec:
 
     - defs `ruleThenWritten.looks`: each item is a look (lookId) or properties of its own, as in a box's own styles, so a rule keeps its margin and padding.
     - Bad case padding-in-a-rule-not-a-step and good rule cases (Group padding wide, "*" margin wider) back under then.looks; sample rule shelves-roomy keeps padding wide with its old text.
-    - forms.yaml design/v5 note: where margin and padding go, and what becomes of design/v5 files that hold styles: (project migrate --styles-to-looks, reading design/v4's and design/v5's styles:).
+    - forms.yaml design/v5 note: where margin and padding go, and what becomes of design/v5 files that hold styles: (plain project migrate, no option, reading design/v4's and design/v5's styles:).
     - A second good look file held-up (edge colour bad, pulse true); sample rule held-books names it again.
 
     ## Done when
