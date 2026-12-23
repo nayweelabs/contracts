@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/metadata/v1/tags.schema.json",
+  "title": "tags",
+  "description": "A resource's tags, kept in its metadata.tags. A tag is a short name a user puts on a resource, such as billing or mvp:tags, so a reader can find it and filter by it. Tags are metadata: they say nothing about what the resource is or does. This is the one meaning of a tag; an app's schema refers to it with $ref instead of describing tags again.",
+  "type": "array",
+  "items": {
+    "description": "One tag, as the user wrote it.",
+    "type": "string"
+  }
+}
