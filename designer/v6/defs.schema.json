@@ -135,6 +135,10 @@
         "padding": {
           "description": "The air inside a box's border, on each side, between its wall and what it holds, as a step of the spacing unit (spaceStep).",
           "$ref": "#/$defs/spaceStep"
+        },
+        "pulse": {
+          "description": "Whether a box pulses: while true its edge pulses slowly, about once in two seconds, and without end, such as a card a Blocker holds up; a page draws no pulse when the reader asks for reduced motion.",
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -323,6 +327,10 @@
         "padding": {
           "description": "The air inside the box's border, on each side, between its wall and what it holds (spaceStep); a group's built-in rule gives normal, every other box none.",
           "$ref": "#/$defs/spaceStep"
+        },
+        "pulse": {
+          "description": "Whether the box pulses: while true its edge pulses slowly, about once in two seconds, and without end; given only when something says it: absent draws no pulse. A page draws no pulse when the reader asks for reduced motion.",
+          "type": "boolean"
         }
       },
       "required": [
