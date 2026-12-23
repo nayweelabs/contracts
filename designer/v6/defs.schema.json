@@ -199,21 +199,17 @@
       "additionalProperties": false
     },
     "ruleThenWritten": {
-      "description": "ruleThen as definitions.yml writes it since design/v5: what a rule draws. Its looks name looks only, by built-in word or by id (lookId), as a custom look lives in look/<id>.yml alone (ADR-LOOK-5, ADR-ID-2); an empty then switches the rule off; an answer's rules keep ruleThen's styles.",
+      "description": "ruleThen as definitions.yml writes it since design/v5: what a rule draws. Its looks name a look by built-in word or by id (lookId), as a custom look lives in look/<id>.yml alone (ADR-LOOK-5, ADR-ID-2), or give properties of the rule's own, such as its margin and padding; an empty then switches the rule off; an answer's rules keep ruleThen's styles.",
       "type": "object",
       "properties": {
         "looks": {
-          "description": "The look the rule gives what it matches: one look, or a list of looks taken in order, the last to say a part winning; each a built-in look's kebab word or a custom look's id (lookId).",
+          "description": "What the rule gives what it matches: one item, or a list of items taken in order, the last to say a part winning; each item as one item of elementStyles says, a look (a built-in look's kebab word or a custom look's id, lookId) or properties of the rule's own (styleProperties), so a rule gives a Group its padding or every box its margin.",
           "anyOf": [
             {
-              "$ref": "#/$defs/lookId"
+              "$ref": "#/$defs/elementStyles/items"
             },
             {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "$ref": "#/$defs/lookId"
-              }
+              "$ref": "#/$defs/elementStyles"
             }
           ]
         },

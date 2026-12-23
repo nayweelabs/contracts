@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/definitions-file.schema.json",
   "title": "DefinitionsFile",
-  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and each spec section referred to there, on the design/v5 document (designer/v6 defs.schema.json), but with no styles and no looks map (a custom look is its own file, look-file), its rules' then.looks naming a built-in look's word or a custom look's id, its rules taking margin and padding through those looks, and its settings the spacing-unit. layout.yml stays designer/v4's layout-file (layout/v2).",
+  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and each spec section referred to there, on the design/v5 document (designer/v6 defs.schema.json), but with no styles and no looks map (a custom look is its own file, look-file), its rules' then.looks naming a built-in look's word or a custom look's id or giving the rule's own properties, margin and padding among them, and its settings the spacing-unit. layout.yml stays designer/v4's layout-file (layout/v2).",
   "allOf": [
     {
       "$ref": "defs.schema.json#/$defs/document"
@@ -87,7 +87,7 @@
         }
       },
       "not": {
-        "description": "A custom look lives in look/<id>.yml alone, so definitions.yml holds neither looks nor styles (ADR-LOOK-5): looks is refused, and so is design/v4's styles, which nw-designer project migrate --styles-to-looks writes to look/<id>.yml, rewriting the rules to name those ids.",
+        "description": "A custom look lives in look/<id>.yml alone, so definitions.yml holds neither looks nor styles (ADR-LOOK-5): looks is refused, and so is styles, as design/v4 and earlier design/v5 files wrote it; the design/v5 note of apiversion/v2/forms.yaml says the step that moves it.",
         "anyOf": [
           {
             "required": [

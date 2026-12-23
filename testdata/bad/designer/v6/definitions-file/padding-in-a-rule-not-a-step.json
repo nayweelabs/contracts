@@ -1,0 +1,24 @@
+{
+  "apiVersion": "naywee/designer/design/v5",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "id": "groups-breathe",
+        "given": {
+          "kind": "Group"
+        },
+        "then": {
+          "looks": [
+            {
+              "padding": "loose"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
