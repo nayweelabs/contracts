@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v5/board-markers.schema.json",
   "title": "board-markers",
-  "description": "The markers each block of a design draws, worked out by Go from the design's markers.yml (designer/v4 markers-file.schema.json), so the page reads it beside the board answer (board.schema.json) and draws each marker as given, deciding nothing (G-STACK-7). A marker counts a block's linked items that its rule picks: the components a link whose label annotates ties to the block, either way, each once; a link between two blocks counts on both its ends, for markers only, so the board's finding chips (designer/v4 defs blockFindings) keep their from-to count and their text.",
+  "description": "The markers each block of a design draws, from GET …/designs/{design}/board/markers, worked out by Go from the design's markers.yml (designer/v4 markers-file.schema.json), so the page reads it beside the board answer (board.schema.json) and draws each marker as given, deciding nothing (G-STACK-7). A marker counts a block's linked items that its rule picks: the components a link whose label annotates ties to the block, either way, each once; a link between two blocks counts on both its ends, for markers only, so the board's finding chips (designer/v4 defs blockFindings) keep their from-to count and their text.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
