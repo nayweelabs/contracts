@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v5/board-markers.schema.json",
+  "title": "board-markers",
+  "description": "The markers each block of a design draws, from GET …/designs/{design}/board/markers, worked out by Go from the design's markers.yml (designer/v4 markers-file.schema.json), so the page reads it beside the board answer (board.schema.json) and draws each marker as given, deciding nothing (G-STACK-7). A marker counts a block's linked items that its rule picks: the components a link whose label annotates ties to the block, either way, each once; a link between two blocks counts on both its ends, for markers only, so the board's finding chips (designer/v4 defs blockFindings) keep their from-to count and their text.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v5"
+        },
+        "kind": {
+          "description": "Always BoardMarkers, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "BoardMarkers"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v5, the contract version this schema belongs to.",
+              "const": "v5"
+            }
+          }
+        },
+        "data": {
+          "description": "The markers, by block.",
+          "type": "object",
+          "properties": {
+            "markers": {
+              "description": "Each block that draws at least one marker, by its id; a block that draws none is left out.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A block's id.",
+                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+              },
+              "additionalProperties": {
+                "description": "The block's markers, in the order of the marker rules in markers.yml.",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "description": "One marker the block draws.",
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "description": "The id of the marker rule in markers.yml that gave the marker, so a person finds the rule to change it.",
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                    },
+                    "count": {
+                      "description": "How many of the block's linked items the rule picks; a rule that picks none gives no marker, so it is never 0.",
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "icon": {
+                      "description": "The icon the marker draws beside its count, as the rule names it; left out when the rule names none.",
+                      "$ref": "../v4/defs.schema.json#/$defs/iconName"
+                    },
+                    "color": {
+                      "description": "The colour the marker draws in, as the rule names it; left out when the rule names none.",
+                      "$ref": "../v4/defs.schema.json#/$defs/colorName"
+                    },
+                    "place": {
+                      "description": "Where on the block the marker draws, as the rule says: inside the box, or on its border.",
+                      "enum": [
+                        "inside",
+                        "border"
+                      ]
+                    },
+                    "title": {
+                      "description": "What the marker says on hover: the count, what it counts and the rule that gave it, in words made by Go, so the page makes no words of its own.",
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "count",
+                    "place",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "required": [
+            "markers"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

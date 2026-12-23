@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/markers-file.schema.json",
+  "title": "MarkersFile",
+  "description": "A design's markers.yml in the form naywee/designer/design/v5: designer/v4's markers-file (designer/v4/markers-file.schema.json), its kind, metadata and spec referred to there, as margin and padding change nothing in it. What the board draws from it is designer/v6 board-markers.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/designer/design/v5, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+      "const": "naywee/designer/design/v5"
+    },
+    "kind": {
+      "$ref": "../v4/markers-file.schema.json#/properties/kind"
+    },
+    "metadata": {
+      "$ref": "../v4/markers-file.schema.json#/properties/metadata"
+    },
+    "spec": {
+      "$ref": "../v4/markers-file.schema.json#/properties/spec"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}
