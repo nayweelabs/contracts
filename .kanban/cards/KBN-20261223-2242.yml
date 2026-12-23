@@ -22,6 +22,7 @@ spec:
     - designer v6: each written entry in apply's answer may carry `warnings`, a list of strings in the `warning: file:line: message` shape. Optional, left out when empty.
     - Additions only; v2–v5 are untouched.
     - One good sample and bad samples (not a string, not a list).
+    - Review fix (#296): each warning must match `^warning: .+: .+$` (the line is optional); apply's description keeps v4's meaning.
 
     ## Done when
 
