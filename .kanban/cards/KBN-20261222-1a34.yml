@@ -8,7 +8,7 @@ metadata:
 spec:
   column: done
   order: 0.5
-  tags: [feat, 'product:contracts', 'feature:air-properties', 'epic:margin-padding', 'mvp:margin-padding']
+  tags: [feat, 'product:contracts', 'feature:air-properties', 'epic:margin-padding']
   work:
     agent: claude-opus-5-5
     branch: feat/margin-padding/v6-skeleton

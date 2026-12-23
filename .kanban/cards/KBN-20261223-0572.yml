@@ -26,10 +26,10 @@ spec:
 
     ## Done when
 
-    - [ ] Main is merged into the branch with no conflict left; forms.yaml lists Markers under design/v5 and BoardMarkers and Related under app/v6.
-    - [ ] Every kind of app/v6 and design/v5 has its schema and sample, and the contract's own tests pass.
-    - [ ] An UpgradeDesignerV6 test covers a board-markers and a related answer.
-    - [ ] 1a34 and c708 carry no mvp: tag.
+    - [x] Main is merged into the branch with no conflict left; forms.yaml lists Markers under design/v5 and BoardMarkers and Related under app/v6.
+    - [x] Every kind of app/v6 and design/v5 has its schema and sample, and the contract's own tests pass.
+    - [x] An UpgradeDesignerV6 test covers a board-markers and a related answer.
+    - [x] 1a34 and c708 carry no mvp: tag.
     - [ ] CI is green.
 
     ## Open
