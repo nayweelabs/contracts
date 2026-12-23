@@ -169,6 +169,10 @@
       "roomy": {
         "margin": "wide",
         "padding": "tight"
+      },
+      "held-up": {
+        "edge-color": "bad",
+        "pulse": true
       }
     },
     "colors": {
@@ -221,7 +225,9 @@
             "settled": false
           }
         },
-        "then": {}
+        "then": {
+          "styles": "held-up"
+        }
       }
     ]
   }

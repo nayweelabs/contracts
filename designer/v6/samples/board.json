@@ -1470,6 +1470,12 @@
               "styles": [
                 "plain"
               ]
+            },
+            {
+              "rule": "held-books",
+              "styles": [
+                "held-up"
+              ]
             }
           ],
           "rules": [
@@ -1500,7 +1506,9 @@
             "fill": "panel",
             "text-color": "ink",
             "margin": "normal",
-            "padding": "none"
+            "padding": "none",
+            "edge-color": "bad",
+            "pulse": true
           },
           "marginPx": 21,
           "paddingPx": 0

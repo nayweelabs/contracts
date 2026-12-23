@@ -659,7 +659,9 @@
         },
         "id": "held-books",
         "source": "design",
-        "then": {},
+        "then": {
+          "styles": "held-up"
+        },
         "when": {
           "linkedFrom": {
             "kind": [
@@ -746,6 +748,13 @@
           "text-color": "good"
         },
         "source": "built-in"
+      },
+      "held-up": {
+        "properties": {
+          "edge-color": "bad",
+          "pulse": true
+        },
+        "source": "design"
       }
     },
     "unavailable": {
