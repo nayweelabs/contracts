@@ -806,12 +806,12 @@
           "$ref": "../v4/defs.schema.json#/$defs/written/properties/component"
         },
         "warnings": {
-          "description": "Each warning the write raised for this file, in the one shape design check prints too, warning: file:line: message, so a script reading the JSON sees what the text form prints on stderr; a warning stops nothing, so it sits here and not with the errors. Left out when there is none.",
+          "description": "Each warning the write raised for this file, in the one shape design check prints too, so a script reading the JSON sees what the text form prints on stderr: warning: , the file, then :line when the line is known, then : and the message (warning: file:line: message, or warning: file: message when no line maps). A warning stops nothing, so it sits here and not with the errors. Left out when there is none.",
           "type": "array",
           "items": {
-            "description": "One warning, as warning: file:line: message.",
+            "description": "One warning, as warning: file:line: message, or warning: file: message when no line is known.",
             "type": "string",
-            "minLength": 1
+            "pattern": "^warning: .+: .+$"
           }
         }
       },

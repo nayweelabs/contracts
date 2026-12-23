@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v5's apply data, the same as designer/v4's (designer/v4/apply.schema.json), but each entry is designer/v6 defs' written, which may carry warnings.",
+          "description": "designer/v5's apply data, the same as designer/v4's (designer/v4/apply.schema.json): one entry per file apply wrote, in the order the files were first touched; empty when nothing was written. A refusal that changed nothing has an empty list, and a write that failed halfway still lists what it changed. Each entry is designer/v6 defs' written, which may also carry the warnings the write raised for its file.",
           "type": "array",
           "items": {
             "$ref": "defs.schema.json#/$defs/written"
