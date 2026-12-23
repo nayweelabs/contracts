@@ -625,6 +625,21 @@
         "when": {
           "action": "selected"
         }
+      },
+      {
+        "description": "A thing an unsettled Blocker is linked to is drawn blocked.",
+        "given": "*",
+        "id": "blocked-card",
+        "source": "design",
+        "then": {
+          "styles": "blocked"
+        },
+        "when": {
+          "linkedFrom": {
+            "kind": "Blocker",
+            "settled": false
+          }
+        }
       }
     ],
     "sections": [
@@ -658,6 +673,13 @@
       }
     },
     "styles": {
+      "blocked": {
+        "properties": {
+          "edge-color": "bad",
+          "pulse": true
+        },
+        "source": "built-in"
+      },
       "lagoon": {
         "properties": {
           "border-color": "lagoon",
