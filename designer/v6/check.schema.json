@@ -54,7 +54,7 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "description": "The fix's id, a stable lowercase word such as rename-field, never reused for another fix, so a reader or a script can ask for this fix by it.",
+                      "description": "The fix's id, a stable lowercase word such as rename-field, never reused for another fix and unique among one check's fixes, so the check's name and this id name exactly one fix, by which a reader or a script asks for it.",
                       "type": "string",
                       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
                     },
@@ -74,10 +74,10 @@
                       "minimum": 0
                     },
                     "keys": {
-                      "description": "The items the fix touches, by their keys, so a reader can show which ones before it runs. Left out when the fix does not name them.",
+                      "description": "The resources the fix changes, each by its id (32 lowercase hex, ADR-ID-1), so a reader can show which ones before it runs. It may list only some of them: count says how many the fix would change, and may be more than keys lists. Left out when the fix does not name them.",
                       "type": "array",
                       "items": {
-                        "description": "One item's key.",
+                        "description": "One resource's id.",
                         "type": "string",
                         "minLength": 1
                       }
