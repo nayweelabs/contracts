@@ -2,13 +2,13 @@ apiVersion: app/kanban/v1
 kind: Card
 metadata:
   id: KBN-20261223-91fb
-  title: Rule links, Blocker and pulse in designer/v5
+  title: Rule links, Blocker and pulse in designer/v4
   created_at: 2026-12-23T12:47:31.217Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
   column: review
   order: 0.5
-  summary: linkedFrom rule condition, pulse style and Blocker migrate codes in designer/v5
+  summary: linkedFrom, pulse and Blocker in designer/v4 defs; Blocker migrate codes in designer/v5
   tags: [feature, 'epic:blocked-cards', 'feature:rule-links', 'product:contracts']
   work:
     agent: claude-opus-5-5
@@ -16,20 +16,19 @@ spec:
   description: |
     ## Why
 
-    A Blocker finding linked to a card must mark that card red and pulsing, by a rule, with no code naming Blocker in the matching. Designer answers designer/v5, so the v5 contracts must say the rule condition, the style property and what migrate adds first; v4 stays as released.
+    A Blocker finding linked to a card must mark that card red and pulsing, by a rule, with no code naming Blocker in the matching. Designer reads definitions.yml and the style model with designer/v4 defs, and answers project migrate in designer/v5, so those contracts must say the rule condition, the style property and what migrate adds first.
 
     ## What
 
-    - designer/v5 defs: ruleWhen with `linkedFrom` (kind, status, settled of the from-resource of a Link reaching the thing); styleProperties and boxStyle with `pulse`, a boolean; and the shapes that carry them (styleWritten, elementStyles, ruleThen, styleOverlay, elementStyle), each field referred to v4's.
-    - designer/v5 config's styles, kindStyles and rules, and board's styles, take those shapes.
+    - designer/v4 defs: ruleWhen gains `linkedFrom` (kind, status, settled of the from-resource of a Link reaching the thing); styleProperties and boxStyle gain `pulse`, a boolean; Blocker named among the built-in finding kinds. One home: v5 config and board refer to these.
     - designer/v5 project migrate's styles said codes add blocked_card_rule, kind_blocker_rule and blocker_status_rules.
-    - Samples use linkedFrom, pulse and the three codes.
+    - Samples: v4 definitions-file uses linkedFrom and pulse; v5 project-migrate uses the three codes.
 
     ## Done when
 
-    - [x] v5 schemas have linkedFrom, pulse and the codes, every field described (CT-RULE-5); v4 untouched.
-    - [x] The v5 config and project-migrate samples use them and pass the tests.
-    - [x] go vet, build and test pass.
+    - [x] v4 defs has linkedFrom, pulse and Blocker, every field described (CT-RULE-5).
+    - [x] v5 project-migrate has the three codes.
+    - [x] The samples use them and pass the tests; go vet, build and test pass.
 
     ## Open
 
