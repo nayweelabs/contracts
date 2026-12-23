@@ -1,0 +1,24 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261208-4095
+  title: Forms schema fixes and a second sample row
+  created_at: 2026-12-08T02:06:47.470Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999850988388
+  tags: [chore, 'epic:designer/after-v11', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## What
+
+    Forms schema lows (still open on ai/epic/v11): apiversion/v2/forms.schema.json top description misses the third reason (no such command); the `upgrade` pattern does not tie the command to the row's app (say the test holds it); testdata/upgrade/apiversion/v1-v2/a-table.v1.json needs a second row (no `upgrade`, and a designer row); a test that every `$id` equals base plus path.
+
+    ## Done when
+
+    - [ ] The top description names all three reasons.
+    - [ ] The test that holds command-to-app is named in the description.
+    - [ ] a-table.v1.json has the second row.
+    - [ ] A test holds every `$id` as base plus path.
