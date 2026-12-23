@@ -1,0 +1,24 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v1",
+  "kind": "Rule",
+  "metadata": {
+    "id": "tell-on-any-gap"
+  },
+  "spec": {
+    "description": "Tell the owner whenever any product's stream missed events.",
+    "given": {
+      "source": "/*/*"
+    },
+    "when": {
+      "event": "designer.stream.gapped"
+    },
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "text": "{source} missed events"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "apiVersion": "naywee/rule-kit/log/v1",
+  "kind": "RuleRun",
+  "metadata": {
+    "rule": "tell-on-drop",
+    "event": "0001"
+  },
+  "spec": {
+    "type": "control-room.pull.merged",
+    "source": "/designer/shop",
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+    "startedAt": "2026-11-11T12:00:00Z",
+    "endedAt": "2026-11-11T12:00:01Z",
+    "actions": [
+      {
+        "notify": {
+          "to": "owner",
+          "text": "-3 items left in shop"
+        },
+        "result": "ok"
+      },
+      {
+        "event": {
+          "type": "designer.card.closed",
+          "data": {
+            "delta": "-3"
+          }
+        },
+        "result": "failed",
+        "error": {
+          "code": "action_failed"
+        }
+      },
+      {
+        "run": {
+          "program": "nw-kanban",
+          "args": [
+            "card",
+            "show",
+            "card-17"
+          ]
+        },
+        "result": "skipped"
+      }
+    ]
+  }
+}
