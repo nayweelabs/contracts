@@ -770,6 +770,71 @@
           "maxLength": 2
         }
       ]
+    },
+    "written": {
+      "description": "designer/v4 defs' written, each field and rule as it says, with warnings: one file a write touched, and the warnings the write raised for it.",
+      "type": "object",
+      "required": [
+        "event",
+        "file",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "event": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/event"
+        },
+        "file": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/file"
+        },
+        "kind": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/kind"
+        },
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/id"
+        },
+        "name": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/name"
+        },
+        "before": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/before"
+        },
+        "after": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/after"
+        },
+        "component": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/component"
+        },
+        "warnings": {
+          "description": "Each warning the write raised for this file, in the one shape design check prints too, so a script reading the JSON sees what the text form prints on stderr: warning: , the file, then :line when the line is known, then : and the message (warning: file:line: message, or warning: file: message when no line maps). A warning stops nothing, so it sits here and not with the errors. Left out when there is none.",
+          "type": "array",
+          "items": {
+            "description": "One warning, as warning: file:line: message, or warning: file: message when no line is known.",
+            "type": "string",
+            "pattern": "^warning: .+: .+$"
+          }
+        }
+      },
+      "dependentRequired": {
+        "id": [
+          "kind"
+        ],
+        "kind": [
+          "id"
+        ]
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/written/allOf/0"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/written/allOf/1"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/written/allOf/2"
+        }
+      ]
     }
   }
 }
