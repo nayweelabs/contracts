@@ -24,6 +24,7 @@ spec:
     - Additions only: nothing required added, nothing renamed or removed, no version bump.
     - A sample with fixes in testdata/good, broken samples (a fix without an id, a negative count) in testdata/bad.
     - The v6 notes in README and the forms app/v6 row name the new field.
+    - From review: a fix's id is unique among one check's fixes, so the check and the id name one fix; keys are resource ids (ADR-ID-1), and count may be more than keys lists.
 
     ## Done when
 
