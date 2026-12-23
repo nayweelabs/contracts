@@ -16,7 +16,30 @@
       "$ref": "../v4/markers-file.schema.json#/properties/metadata"
     },
     "spec": {
-      "$ref": "../v4/markers-file.schema.json#/properties/spec"
+      "description": "designer/v4 markers-file's spec.",
+      "allOf": [
+        {
+          "$ref": "../v4/markers-file.schema.json#/properties/spec"
+        },
+        {
+          "properties": {
+            "markers": {
+              "items": {
+                "properties": {
+                  "marker": {
+                    "properties": {
+                      "icon": {
+                        "$ref": "defs.schema.json#/$defs/iconName"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": "A marker's icon is a designer/v6 iconName."
+        }
+      ]
     }
   },
   "required": [
