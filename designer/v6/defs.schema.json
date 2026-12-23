@@ -29,7 +29,26 @@
           "$ref": "../v4/defs.schema.json#/$defs/document/properties/kind"
         },
         "metadata": {
-          "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata"
+          "description": "What names the file: for a resource its id, name and title (ADR-ID-1); design.yml and definitions.yml keep the id they have always had and take no name, as neither is a resource in the design. Its tags have their one meaning in metadata/v1.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata/properties/id"
+            },
+            "name": {
+              "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata/properties/name"
+            },
+            "title": {
+              "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata/properties/title"
+            },
+            "tags": {
+              "$ref": "../../metadata/v1/tags.schema.json"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
         },
         "spec": {
           "$ref": "../v4/defs.schema.json#/$defs/document/properties/spec"
