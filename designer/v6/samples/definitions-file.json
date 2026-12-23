@@ -172,7 +172,7 @@
       },
       {
         "id": "shelves-roomy",
-        "description": "A shelf group keeps wide air inside its wall.",
+        "description": "A shelf group draws as a risk with the calm card on top.",
         "given": {
           "kind": "Group"
         },
