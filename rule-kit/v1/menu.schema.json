@@ -79,7 +79,7 @@
           }
         },
         "notifyTo": {
-          "description": "Where a notify action can tell, so Tell is picked from a list; today only the terminal serve runs in.",
+          "description": "Where a notify action can tell, so Tell is picked from a list.",
           "type": "array",
           "items": {
             "$ref": "#/$defs/notifyTo"
@@ -97,7 +97,7 @@
       ],
       "properties": {
         "name": {
-          "description": "The thing's name as a source's thing part writes it, so the form writes /<product>/<name>.",
+          "description": "The thing's name as rule-kit/v1 rule's given.source writes its thing part, so the form writes /<product>/<name>.",
           "type": "string",
           "pattern": "^[A-Za-z0-9._-]+$"
         },
@@ -149,7 +149,11 @@
         "name": {
           "description": "The field, or its path with dots, as rule-kit/v1 rule's when.data names it, such as pull.base.",
           "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*)*$"
+          "allOf": [
+            {
+              "$ref": "rule.schema.json#/properties/spec/properties/when/properties/data/propertyNames"
+            }
+          ]
         },
         "type": {
           "description": "The JSON type of its value, so the form offers a fitting input: string, number, integer, boolean, object, array or null.",

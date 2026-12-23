@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/rule-kit/v1/error.schema.json",
   "title": "error",
-  "description": "What any rule or menu route, and its command, answers when it failed: no data, and why in errors, such as a rule that is not there (not_found) or one that fails rule check (refused), so a reader tells a failed call from a good one by kind alone.",
+  "description": "What any rule or menu route, and its command, answers when it failed: no data, and why in errors, such as a rule that is not there (not_found) or one that fails rule check (refused); rule check that refuses rule files answers this, one Problem per refused file naming it, so a reader tells a failed call from a good one by kind alone.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"

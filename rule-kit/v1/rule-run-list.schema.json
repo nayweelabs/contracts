@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.naywee.com/rule-kit/v1/rule-log.schema.json",
-  "title": "rule log",
-  "description": "What rule log answers: the run log's records, so a person sees what each rule did and where it stopped.",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/rule-run-list.schema.json",
+  "title": "rule runs",
+  "description": "What rule test and rule log answer, over the rule route and as the commands: runs of rules, each a rule-kit/v1 rule-run. rule test answers, for the event it is given, each rule that event would fire in the order rule-kit would run them, with nothing run, nothing sent and nothing written to the run log: each action dry when it would run, failed when it cannot even be filled in (its error says why, such as no_value), and skipped after one that failed. rule log answers the run log's records, oldest first, only the rule asked for when one is named. A run on a practice copy or a real run, such as Try it out starts, answers this kind like any other.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -14,8 +14,8 @@
           "const": "naywee/rule-kit/app/v1"
         },
         "kind": {
-          "description": "Always RuleLog, the kind of this answer, so a reader knows which schema its data meets.",
-          "const": "RuleLog"
+          "description": "Always RuleRunList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RuleRunList"
         },
         "source": {
           "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it; this contract fixes only the contract version.",
@@ -27,7 +27,7 @@
           }
         },
         "data": {
-          "description": "The runs, newest first, each rule-kit/v1 rule-run as the log holds it; only the rule asked for when one is named, and empty when there are none.",
+          "description": "The runs, each rule-kit/v1 rule-run, in the order the description gives for each command; empty when there are none.",
           "type": "array",
           "items": {
             "$ref": "rule-run.schema.json"

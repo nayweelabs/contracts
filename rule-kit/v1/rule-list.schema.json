@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/rule-kit/v1/rule-list.schema.json",
   "title": "rule list",
-  "description": "What rule list answers, over the rule route and as the command: every rule the product reads from its config folder's rules/, one row each, so a page lists, finds and filters them without reading each rule file. A rule file that cannot be read has no row here; rule check names it.",
+  "description": "What rule list answers, over the rule route and as the command, and what rule check answers when it refuses no rule file: every rule the engine holds from the product's config folder's rules/, each whole with its file and how often it ran, so a page lists, finds and opens them without reading each rule file. A rule file that cannot be read has no row here; rule check answers Error, one Problem (problem/v2) per refused file.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -38,35 +38,25 @@
   ],
   "$defs": {
     "row": {
-      "description": "One rule as the list shows it: each field the rule's own, so a page finds a rule by any of them without opening it.",
+      "description": "One rule as the list shows it: the rule whole, so a page finds it by any word of its id, event, source, description or actions, the file it is read from and its runs.",
       "type": "object",
       "required": [
-        "id",
-        "description",
-        "event",
-        "source",
+        "rule",
+        "file",
         "runs"
       ],
       "properties": {
-        "id": {
-          "description": "The rule's id, rule-kit/v1 rule's metadata.id, by which rule show, edit, delete and log name it.",
-          "$ref": "rule.schema.json#/properties/metadata/properties/id"
+        "rule": {
+          "description": "The rule as its file holds it, rule-kit/v1 rule.",
+          "$ref": "rule.schema.json"
         },
-        "description": {
-          "description": "What the rule is for, rule-kit/v1 rule's spec.description.",
-          "$ref": "rule.schema.json#/properties/spec/properties/description"
-        },
-        "event": {
-          "description": "The event type that fires it, rule-kit/v1 rule's spec.when.event.",
-          "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
-        },
-        "source": {
-          "description": "The sources it takes, rule-kit/v1 rule's spec.given.source.",
-          "$ref": "rule.schema.json#/properties/spec/properties/given/properties/source"
-        },
-        "tags": {
-          "description": "The rule's tags from its metadata.tags, metadata/v1's tags, so a page filters rules by them; left out when the rule has none, as every rule has until the Rule kind takes tags.",
-          "$ref": "../../metadata/v1/tags.schema.json"
+        "file": {
+          "description": "The rule's file, as a path inside the product's config folder, such as rules/card-done-on-merge.yaml, so a page opens that file in its text editor.",
+          "allOf": [
+            {
+              "$ref": "../../problem/v2/problem.schema.json#/$defs/place/properties/file"
+            }
+          ]
         },
         "runs": {
           "description": "How many runs of this rule the run log holds, so a page shows which rules ever fired without reading the log.",

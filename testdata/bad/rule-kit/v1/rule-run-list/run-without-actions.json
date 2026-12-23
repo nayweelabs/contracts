@@ -1,6 +1,6 @@
 {
   "apiVersion": "naywee/rule-kit/app/v1",
-  "kind": "RuleLog",
+  "kind": "RuleRunList",
   "source": {
     "name": "shop",
     "app": "designer",
