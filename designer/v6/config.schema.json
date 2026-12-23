@@ -83,11 +83,11 @@
                 "$ref": "defs.schema.json#/$defs/lookId"
               },
               "additionalProperties": {
-                "description": "One style in use.",
+                "description": "One look in use.",
                 "type": "object",
                 "properties": {
                   "properties": {
-                    "description": "What the style comes to.",
+                    "description": "What the look comes to.",
                     "$ref": "defs.schema.json#/$defs/styleProperties"
                   },
                   "source": {
