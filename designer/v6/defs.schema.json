@@ -311,7 +311,7 @@
           ]
         },
         "labels": {
-          "description": "The style labels it lays on a box while it holds, worked out by e-designer as a box's own are (drawnLabel), so the page binds nothing; a word the box already draws is left out, and a line's overlay gives none. Absent gives none. An overlay's labels always repeat its own rule, so each holding overlay carries its own words. Each is designer/v6 defs' drawnLabel; at most one marks the label that shows the box's state, and only when the box's own labels mark none, so a box has one state label in all.",
+          "description": "The style labels it lays on a box while it holds, worked out by e-designer as a box's own are (drawnLabel), so the page binds nothing; a word the box already draws is left out, and a line's overlay gives none. Absent gives none. An overlay's labels always repeat its own rule, so each holding overlay carries its own words. Each is designer/v6 defs' drawnLabel; at most one marks the label that shows the box's state. That a box has one state label in all, across its own labels and every holding overlay's, is e-designer's promise, kept when it works out the labels; this schema checks only one per array.",
           "type": "array",
           "minItems": 1,
           "contains": {
@@ -382,7 +382,7 @@
           "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/badge"
         },
         "labels": {
-          "description": "The style labels drawn beside the box's title, in the order they are drawn; given only when something gives one: absent draws none. Each is designer/v6 defs' drawnLabel; at most one of them marks the label that shows the box's state.",
+          "description": "The style labels drawn beside the box's title, in the order they are drawn; given only when something gives one: absent draws none. Each is designer/v6 defs' drawnLabel; at most one of them marks the label that shows the box's state, and e-designer keeps it to one per box in all, overlays included.",
           "type": "array",
           "minItems": 1,
           "contains": {
