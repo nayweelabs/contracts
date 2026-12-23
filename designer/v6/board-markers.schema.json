@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/board-markers.schema.json",
   "title": "board-markers",
-  "description": "The markers each block of a design draws, from GET …/designs/{design}/board/markers, worked out by Go from the design's markers.yml (designer/v6 markers-file.schema.json). In contract v6 (designer/app/v6), its data as designer/v5's.",
+  "description": "The markers each box of a design draws, from GET …/designs/{design}/board/markers, worked out by Go from the design's markers.yml (designer/v6 markers-file.schema.json). In contract v6 (designer/app/v6), its data as designer/v5's, but a box of any kind the design draws may wear markers, not a block alone, and a rule with via counts the items its links of those labels tie to the box, either way, each once, a link between two boxes counting on both its ends.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v5's board markers answer (designer/v5/board-markers.schema.json).",
+          "description": "The same data as designer/v5's board markers answer (designer/v5/board-markers.schema.json), keyed by the id of any box that draws a marker, not only a block's.",
           "allOf": [
             {
               "$ref": "../v5/board-markers.schema.json#/allOf/1/properties/data"
