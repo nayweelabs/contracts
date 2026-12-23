@@ -87,7 +87,7 @@
         }
       },
       "not": {
-        "description": "A custom look lives in look/<id>.yml alone, so definitions.yml holds neither looks nor styles (ADR-LOOK-5): looks is refused, and so is styles, as design/v4 and earlier design/v5 files wrote it, which nw-designer project migrate --styles-to-looks writes to look/<id>.yml, rewriting the rules to name those ids.",
+        "description": "A custom look lives in look/<id>.yml alone, so definitions.yml holds neither looks nor styles (ADR-LOOK-5): looks is refused, and so is styles, as design/v4 and earlier design/v5 files wrote it; the design/v5 note of apiversion/v2/forms.yaml says the step that moves it.",
         "anyOf": [
           {
             "required": [
