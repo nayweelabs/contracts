@@ -61,6 +61,7 @@
       }
     },
     "file": "rules/card-done-on-merge.yaml",
+    "text": "# Close the card once its change is merged.\napiVersion: naywee/rule-kit/rule/v1\nkind: Rule\nmetadata:\n  id: card-done-on-merge\nspec:\n  description: When a change to the shop design is merged into main, move its card to Done and tell the owner.\n  given:\n    source: /designer/*\n  when:\n    event: control-room.pull.merged\n    data:\n      base: main\n      repo.private: false\n  then:\n    - run:\n        program: nw-kanban\n        args: [card, move, \"{data.card}\", done, --yes]\n        env:\n          SHOP_EVENT_ID: \"{id}\"\n    - event:\n        type: designer.card.closed\n        data:\n          card: \"{data.card}\"\n          from: \"{source}\"\n    - notify:\n        to: owner\n        text: Change {data.number} to {subject} merged, card {data.card} is done\n",
     "problems": []
   },
   "errors": []

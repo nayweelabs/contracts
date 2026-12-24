@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/rule-kit/v1/rule-show.schema.json",
   "title": "rule show",
-  "description": "What rule show answers: one rule whole, the file it is read from and what rule check says of it, so a page shows the rule in a form or as text with its problems beside it. A rule whose file is not there, or does not meet rule-kit/v1 rule, answers Error instead.",
+  "description": "What rule show answers: one rule whole, the file it is read from, the file's text as written and what rule check says of it, so a page shows the rule in a form or as text with its problems beside it. A rule whose file is not there, or does not meet rule-kit/v1 rule, answers Error instead.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -27,11 +27,12 @@
           }
         },
         "data": {
-          "description": "The rule, its file and its check.",
+          "description": "The rule, its file, the file's text and its check.",
           "type": "object",
           "required": [
             "rule",
             "file",
+            "text",
             "problems"
           ],
           "properties": {
@@ -46,6 +47,11 @@
                   "$ref": "../../problem/v2/problem.schema.json#/$defs/place/properties/file"
                 }
               ]
+            },
+            "text": {
+              "description": "The rule file's text as it is written, YAML or JSON, comments and order kept, so a page's text editor shows the file a person wrote and saves it back whole (rule-save.schema.json), never a rule encoded again; rule says what the text holds.",
+              "type": "string",
+              "minLength": 1
             },
             "problems": {
               "description": "What rule check finds wrong with the rule beyond its schema, such as a placeholder an event's data cannot fill, one Problem each (problem/v2); empty when the check passes.",
