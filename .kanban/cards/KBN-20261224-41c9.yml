@@ -1,0 +1,36 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261224-41c9
+  title: v6 look takes a description
+  created_at: 2026-12-24T00:10:21.077Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999925494194
+  summary: 'designer/v6 lookParts: optional markdown description, the look''s meaning'
+  tags: [feature, 'epic:margin-padding', 'product:contracts', 'feature:look']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/margin-padding/look-description
+  description: |
+    ## Why
+
+    A look says how a thing is drawn but not what that appearance means. The Designer Legend shows each look and needs the look's meaning in words (owner D207, agreed with the contracts owner). In designer v6 a custom look lives in look/<id>.yml alone (ADR-LOOK-5), so the meaning belongs in the look's spec, not in metadata, which is v4's and closed.
+
+    ## What
+
+    - designer/v6 defs lookParts: an optional `description`, a markdown string, with a field description (CT-RULE-5).
+    - A good and a bad look-file sample (CT-RULE-2).
+    - The design/v5 forms note and the README's v6 list name it.
+
+    ## Done when
+
+    - [ ] lookParts takes `description`, typed string, described
+    - [ ] a good sample with a description passes and a bad one with a non-string description fails
+    - [ ] the forms note and README name the field
+    - [ ] go vet and go build pass; CI runs the tests
+
+    ## Open
+
+    - None.
