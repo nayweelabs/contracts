@@ -23,7 +23,7 @@
       "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata"
     },
     "spec": {
-      "description": "What the look says (defs lookParts): the style parts and an optional base; the spec stays open (CT-RULE-4), a key not known is allowed. A look with none wears its base unchanged.",
+      "description": "What the look says (defs lookParts): the style parts, an optional base and an optional description, what the look means; the spec stays open (CT-RULE-4), a key not known is allowed. A look with none wears its base unchanged.",
       "$ref": "defs.schema.json#/$defs/lookParts"
     }
   },
