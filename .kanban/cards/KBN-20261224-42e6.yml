@@ -9,7 +9,7 @@ spec:
   column: refined
   order: 0.75
   summary: rule-kit/v1 adds rule text, a save request, list summary and last fired
-  tags: [feature, 'epic:rule-ui', 'feature:rule-text-summary']
+  tags: [feature, 'feature:rule-text-summary', 'epic:contracts-rule-ui', 'product:contracts']
   work:
     agent: claude-opus-5-5
     branch: feat/rule-text-summary/rule-schema
