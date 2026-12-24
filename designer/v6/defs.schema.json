@@ -729,7 +729,7 @@
           "$ref": "#/$defs/lookId"
         },
         "description": {
-          "description": "What the look means, in markdown, written by the design's user: the sense a reader takes from a thing that wears it, such as \"waiting on another team\". The Legend shows it as the look's meaning, so the board explains itself without a note beside it; left out, the look says only how it draws. It sits in the spec, not in metadata, which is designer/v4's and closed.",
+          "description": "What the look means, in markdown, written by the design's user: the sense a reader takes from a thing that wears it, such as \"waiting on another team\". Like the other parts it is left to the base when left out, and a look that sets its own replaces the base's. The Legend shows it as the look's meaning, so the board explains itself without a note beside it; left out here and by every base, the look says only how it draws. It sits in the spec, not in metadata, which is designer/v4's and closed.",
           "type": "string"
         }
       }
