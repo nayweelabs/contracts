@@ -13,7 +13,7 @@ spec:
   work:
     agent: claude-opus-5-5
     branch: feat/rule-text-summary/rule-schema
-  description: |
+  description: |+
     # Rule answers: file text, summary and last fired
 
     ## Why
@@ -33,7 +33,8 @@ spec:
     ## Done when
 
     - [x] The schemas and samples above are in rule-kit/v1: rule-kit/v1's schema, sample and testdata tests pass locally; RuleList data as an array, a row without lastFired and RuleShow without text are bad samples.
-    - [ ] CI is green.
+    - [x] CI is green.
+
   links:
     parent: KBN-20261223-1dc9
   lifecycle:
