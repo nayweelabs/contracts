@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/config.schema.json",
   "title": "config",
-  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v6 (designer/app/v6), its data as designer/v5's, but its settings give the spacing unit, and its styles, kind styles and rules are on designer/v6 defs, with margin and padding.",
+  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v6 (designer/app/v6), its data as designer/v5's, but its settings give the spacing unit, and its styles, kind styles and rules are on designer/v6 defs, with margin and padding. Each problem it carries may name the undeclared key it is about (designer/v6 defs problem and boardProblem, field).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v5's config data (designer/v5/config.schema.json), each field referred to there, but its settings give the spacing unit, and its styles, kind styles and rules are on designer/v6 defs, with margin and padding.",
+          "description": "designer/v5's config data (designer/v5/config.schema.json), each field referred to there, but its settings give the spacing unit, and its styles, kind styles and rules are on designer/v6 defs, with margin and padding, and its problems are designer/v6 defs'.",
           "type": "object",
           "properties": {
             "sections": {
@@ -160,7 +160,11 @@
               }
             },
             "problems": {
-              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/problems"
+              "description": "designer/v5 config's problems, as their description says, each a designer/v6 problem, with the undeclared key it is about.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/problem"
+              }
             },
             "moved": {
               "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/moved"

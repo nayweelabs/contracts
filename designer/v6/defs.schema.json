@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v6 on, written once and referenced with $ref; a shape not here is designer/v5 defs', or designer/v4 defs' where v5 has none (CT-RULE-1). v6 adds the air around and inside a box: the style properties margin and padding in the steps of spaceStep, and each box's air in the board answer. The document itself takes one of each, so its sample shows them. v6 also adds filterQuery, the one written form of a filter, which views take; their samples show it.",
+  "description": "The shapes designer's answers share from designer/app/v6 on, written once and referenced with $ref; a shape not here is designer/v5 defs', or designer/v4 defs' where v5 has none (CT-RULE-1). v6 adds the air around and inside a box: the style properties margin and padding in the steps of spaceStep, and each box's air in the board answer. The document itself takes one of each, so its sample shows them. v6 also adds filterQuery, the one written form of a filter, which views take; their samples show it. v6 also gives problem and boardProblem an optional field, the path of the undeclared key a problem is about; every answer that carries problems takes these.",
   "type": "object",
   "properties": {
     "document": {
@@ -853,6 +853,97 @@
       "type": "string",
       "minLength": 1,
       "pattern": "\\S"
+    },
+    "problem": {
+      "description": "designer/v5 defs' problem, each field as it says, with the undeclared key it is about.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/code"
+        },
+        "at": {
+          "$ref": "../v4/defs.schema.json#/$defs/problem/properties/at"
+        },
+        "says": {
+          "$ref": "../v4/defs.schema.json#/$defs/problem/properties/says"
+        },
+        "level": {
+          "$ref": "../v5/defs.schema.json#/$defs/problem/properties/level"
+        },
+        "target": {
+          "$ref": "../v5/defs.schema.json#/$defs/problem/properties/target"
+        },
+        "field": {
+          "description": "The path of the undeclared key the problem is about, its parts from the document's top joined by dots, such as spec.x, so a reader shows the key, and can point at it, instead of parsing at. Absent when the problem is not about one undeclared key.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "at",
+        "says",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "boardProblem": {
+      "description": "designer/v5 defs' boardProblem, each field as it says, with the undeclared key it is about.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/code"
+        },
+        "at": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/at"
+        },
+        "says": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/says"
+        },
+        "level": {
+          "$ref": "../v5/defs.schema.json#/$defs/boardProblem/properties/level"
+        },
+        "target": {
+          "$ref": "../v5/defs.schema.json#/$defs/boardProblem/properties/target"
+        },
+        "field": {
+          "$ref": "#/$defs/problem/properties/field"
+        }
+      },
+      "required": [
+        "code",
+        "at",
+        "says",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "focus": {
+      "description": "designer/v5 defs' focus, each field as it says, but each problem is designer/v6's, with the undeclared key it is about.",
+      "type": "object",
+      "properties": {
+        "items": {
+          "$ref": "../v5/defs.schema.json#/$defs/focus/properties/items"
+        },
+        "note": {
+          "$ref": "../v5/defs.schema.json#/$defs/focus/properties/note"
+        },
+        "since": {
+          "$ref": "../v5/defs.schema.json#/$defs/focus/properties/since"
+        },
+        "problems": {
+          "description": "designer/v5 defs' focus problems, as their description says, each a designer/v6 problem.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/problem"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "problems"
+      ],
+      "additionalProperties": false
     }
   }
 }
