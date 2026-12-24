@@ -17,3 +17,5 @@ spec:
   features:
     - id: rule-answers
       what: the answers of rule-kit's rule routes and the product menu
+    - id: rule-try-answer
+      what: 'the answer of a Designer rule try: runs and files before and after'
