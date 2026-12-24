@@ -69,7 +69,7 @@
     "files": [
       {
         "path": ".designer/shop/block/aa6bcec7911c5e60a1c1fc87312eb5d0.yml",
-        "before": "",
+        "before": null,
         "after": "kind: Block\nname: CMP-NEW\n"
       },
       {

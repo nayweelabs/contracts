@@ -74,17 +74,23 @@
                 ],
                 "properties": {
                   "path": {
-                    "description": "The file's path under the project's .designer/ folder, so a person finds it and a reader tells files apart.",
+                    "description": "The file's path relative to the project's folder; it begins with .designer/, so a person finds the file and a reader tells files apart.",
                     "type": "string",
                     "minLength": 1
                   },
                   "before": {
-                    "description": "The file's text before the try; empty when the file was absent, so a reader shows what the try created.",
-                    "type": "string"
+                    "description": "The file's text before the try; null when the file did not exist then, so the try made it, and an empty string only for a file that was empty.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "after": {
-                    "description": "The file's text after the try; empty when the try removed the file, so a reader shows what it deleted.",
-                    "type": "string"
+                    "description": "The file's text after the try; null when the file did not exist then, so the try deleted it, and an empty string only for a file that is empty.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "additionalProperties": false
