@@ -9,7 +9,7 @@ spec:
   column: done
   order: 0.5
   summary: 'designer/v6: defs filterQuery; a view''s default filter and named saved filters in views'
-  tags: ['product:contracts', 'mvp:filters', 'feature:filters']
+  tags: ['product:contracts', 'mvp:filters', 'feature:filters', 'epic:margin-padding']
   work:
     agent: claude-opus-5-5
     branch: feat/filters/view-filter
@@ -26,9 +26,9 @@ spec:
 
     ## Done when
 
-    - [ ] defs filterQuery, a view's filter and saved filters are in designer/v6, each with a description.
-    - [ ] Good and bad samples prove each, and CI is green.
-    - [ ] Reviewed by scotty and merged into epic/margin-padding.
+    - [x] defs filterQuery, a view's filter and saved filters are in designer/v6, each with a description.
+    - [x] Good and bad samples prove each, and CI is green.
+    - [x] Reviewed by scotty and merged into epic/margin-padding.
 
     ## Open
 
