@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/rule-kit/v1/rule-saved.schema.json",
   "title": "rule saved",
-  "description": "What rule create and rule edit answer once the rule is written: the rule as saved and its file. Each takes a whole rule-kit/v1 rule and refuses one that fails rule check, writing nothing, with an Error.",
+  "description": "What rule create and rule edit answer once the rule is written: the rule as saved and its file. Each takes a whole rule-kit/v1 rule, over the route as the rule file's text (rule-save.schema.json), and refuses one that fails rule check, writing nothing, with an Error.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
