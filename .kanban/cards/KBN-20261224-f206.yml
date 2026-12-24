@@ -9,7 +9,7 @@ spec:
   column: done
   order: 0.5
   summary: say a built-in field wins over a declared property of the same key
-  tags: ['product:contracts', 'mvp:filters', 'feature:filters']
+  tags: ['product:contracts', 'mvp:filters', 'feature:filters', 'epic:margin-padding']
   work:
     agent: claude-opus-5-5
     branch: fix/filters/builtin-wins
@@ -24,8 +24,8 @@ spec:
 
     ## Done when
 
-    - [ ] The sentence is in designer/v6 defs filterQuery, and CI is green.
-    - [ ] scotty has reviewed it and merged it into epic/margin-padding.
+    - [x] The sentence is in designer/v6 defs filterQuery, and CI is green.
+    - [x] scotty has reviewed it and merged it into epic/margin-padding.
 
     ## Open
 
