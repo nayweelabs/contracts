@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v6/design-contents.schema.json",
   "title": "design contents",
-  "description": "The whole design as read, from describe design: every document grouped by kind, the files that could not be read, the board section as taken, the focus, the purpose and how the design is kept, so a reader can draw the design from one answer. In contract v6 (designer/app/v6), its data as designer/v5's, but each document it carries is in the design form naywee/designer/design/v5 (designer/v6 defs.schema.json document).",
+  "description": "The whole design as read, from describe design: every document grouped by kind, the files that could not be read, the board section as taken, the focus, the purpose and how the design is kept, so a reader can draw the design from one answer. In contract v6 (designer/app/v6), its data as designer/v5's, but each document it carries is in the design form naywee/designer/design/v5 (designer/v6 defs.schema.json document). Each problem it carries may name the undeclared key it is about (designer/v6 defs problem and boardProblem, field).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v5's design contents data (designer/v5/design-contents.schema.json), each field referred to there, but each document a kind holds is a design/v5 document.",
+          "description": "designer/v5's design contents data (designer/v5/design-contents.schema.json), each field referred to there, but each document a kind holds is a design/v5 document, and its board's and focus's problems are designer/v6 defs'.",
           "type": "object",
           "properties": {
             "kinds": {
@@ -89,10 +89,29 @@
               "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/broken"
             },
             "board": {
-              "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/board"
+              "description": "designer/v5 design contents' board, each field referred to there, but its problems are designer/v6's.",
+              "type": "object",
+              "properties": {
+                "section": {
+                  "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/board/properties/section"
+                },
+                "problems": {
+                  "description": "designer/v5 design contents' board problems, as their description says, each a designer/v6 problem.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "defs.schema.json#/$defs/problem"
+                  }
+                }
+              },
+              "required": [
+                "section",
+                "problems"
+              ],
+              "additionalProperties": false
             },
             "focus": {
-              "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/focus"
+              "description": "What the design is focused on now, as designer/v6 defs' focus, whose problems may name their undeclared key.",
+              "$ref": "defs.schema.json#/$defs/focus"
             },
             "purpose": {
               "$ref": "../v5/design-contents.schema.json#/allOf/1/properties/data/properties/purpose"
