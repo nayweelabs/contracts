@@ -8,7 +8,7 @@ metadata:
 spec:
   column: done
   order: 0.5
-  summary: 'rule-kit/v1: RuleShow text, rule-save {text} body, RuleList rows with lastFired and a summary (rows-alone form kept); rule log''s limit adds no answer field'
+  summary: 'rule-kit/v1: RuleShow text, rule-save {text} body, RuleList data {rows, summary} with lastFired on every row; rule log''s limit adds no answer field'
   tags: [feature, 'feature:rule-text-summary', 'epic:contracts-rule-ui', 'product:contracts']
   work:
     agent: claude-opus-5-5
@@ -22,17 +22,17 @@ spec:
     - rule-kit 20261224-3c67: rules keep their YAML over the routes. The page reads and saves the rule file's text as written.
     - rule-kit 20261224-eb7f: the rule list shows a summary and when each rule last fired.
 
-    ## What (rule-kit/v1, additive only)
+    ## What (rule-kit/v1)
 
-    - rule-show: the answer also carries `text`, the rule file as written.
+    - rule-show: the answer carries `text`, the rule file as written, always.
     - A request schema for POST /api/rules and PUT /api/rules/{id}: `{ "text": string }`, in the form the config door already uses (one home: reuse it if it is shared).
-    - rule-list: each rule has `lastFired`, an RFC 3339 time or null; the answer has `summary` with `rules`, `runsToday`, `needFix` and `matched` (how many match the search).
+    - rule-list: data is `{ rows, summary }`. Every row has `lastFired`, an RFC 3339 time or null; `summary` has `rules`, `runsToday`, `needFix` and `matched` (how many match the search, always the number of rows). rule check answers the same, with needFix 0.
     - rule-run-list: the `limit` is reflected if the answer already reflects its filters.
     - Samples and the contracttest pass for every changed schema.
 
     ## Done when
 
-    - [x] The schemas and samples above are in rule-kit/v1, and nothing existing breaks: rule-kit/v1's schema, sample and testdata tests pass locally; RuleList's rows-alone form and RuleShow without text stay good samples.
+    - [x] The schemas and samples above are in rule-kit/v1: rule-kit/v1's schema, sample and testdata tests pass locally; RuleList data as an array, a row without lastFired and RuleShow without text are bad samples.
     - [ ] CI is green.
   links:
     parent: KBN-20261223-1dc9
