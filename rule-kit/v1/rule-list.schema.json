@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/rule-kit/v1/rule-list.schema.json",
   "title": "rule list",
-  "description": "What rule list answers, over the rule route and as the command, and what rule check answers when it refuses no rule file: every rule the engine holds from the product's config folder's rules/, each whole with its file, how often it ran and when it last fired, and a summary of them, so a page lists, finds and opens them without reading each rule file or the run log. A rule file that cannot be read has no row here; rule check answers Error, one Problem (problem/v2) per refused file.",
+  "description": "What rule list answers, over the rule route and as the command, and what rule check answers when it refuses no rule file: every rule the engine holds from the product's config folder's rules/, each whole with its file, how often it ran and when it last fired, and a summary of them, so a page lists, finds and opens them without reading each rule file or the run log. rule check answers the same rows and summary, of every rule, with needFix 0, as it answers RuleList only when it refuses no file. A rule file that cannot be read has no row here; rule check answers Error, one Problem (problem/v2) per refused file.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -27,46 +27,25 @@
           }
         },
         "data": {
-          "description": "The rules with their summary, an object of rows and summary; or, from a rule-kit from before the summary, the rows alone, so its answers still meet this schema. A reader takes both forms.",
-          "oneOf": [
-            {
-              "description": "The rules with their summary, as rule-kit answers from the summary on.",
-              "type": "object",
-              "required": [
-                "rows",
-                "summary"
-              ],
-              "properties": {
-                "rows": {
-                  "description": "The rules, in the order of their ids, each with when it last fired; empty when there are none.",
-                  "type": "array",
-                  "items": {
-                    "allOf": [
-                      {
-                        "$ref": "#/$defs/row"
-                      },
-                      {
-                        "required": [
-                          "lastFired"
-                        ]
-                      }
-                    ]
-                  }
-                },
-                "summary": {
-                  "$ref": "#/$defs/summary"
-                }
-              },
-              "additionalProperties": false
-            },
-            {
-              "description": "The rows alone, in the order of their ids, as rule-kit answered before the summary; empty when there are none.",
+          "description": "The rules with their summary.",
+          "type": "object",
+          "required": [
+            "rows",
+            "summary"
+          ],
+          "properties": {
+            "rows": {
+              "description": "The rules, in the order of their ids; empty when there are none.",
               "type": "array",
               "items": {
                 "$ref": "#/$defs/row"
               }
+            },
+            "summary": {
+              "$ref": "#/$defs/summary"
             }
-          ]
+          },
+          "additionalProperties": false
         }
       }
     }
@@ -78,7 +57,8 @@
       "required": [
         "rule",
         "file",
-        "runs"
+        "runs",
+        "lastFired"
       ],
       "properties": {
         "rule": {
@@ -99,7 +79,7 @@
           "minimum": 0
         },
         "lastFired": {
-          "description": "When the rule last fired, as the startedAt of its newest run in the run log (rule-run.schema.json), an RFC 3339 time; null when the log holds no run of it. A page shows it on the rule without reading the log. Every row of the object form has it; a row of the rows-alone form has none.",
+          "description": "When the rule last fired, as the startedAt of its newest run in the run log (rule-run.schema.json), an RFC 3339 time; null when the log holds no run of it. A page shows it on the rule without reading the log.",
           "type": [
             "string",
             "null"
@@ -120,7 +100,7 @@
       ],
       "properties": {
         "rules": {
-          "description": "How many rules the engine holds, every rule file it reads, whatever the search.",
+          "description": "How many rules the engine holds, the rule files rule check passes, whatever the search; refused files are in needFix, not here.",
           "type": "integer",
           "minimum": 0
         },
@@ -135,7 +115,7 @@
           "minimum": 0
         },
         "matched": {
-          "description": "How many rules match the search the list was asked for, the rows answered; the same as rules when there is no search.",
+          "description": "How many rules match the search the list was asked for, always the number of rows, so a page shows it without counting; the same as rules when there is no search.",
           "type": "integer",
           "minimum": 0
         }

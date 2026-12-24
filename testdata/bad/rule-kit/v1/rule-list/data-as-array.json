@@ -62,7 +62,8 @@
         }
       },
       "file": "rules/card-done-on-merge.yaml",
-      "runs": 3
+      "runs": 3,
+      "lastFired": null
     },
     {
       "rule": {
@@ -90,7 +91,8 @@
         }
       },
       "file": "rules/tell-owner.yaml",
-      "runs": 0
+      "runs": 0,
+      "lastFired": null
     }
   ],
   "errors": []
