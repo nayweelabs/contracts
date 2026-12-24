@@ -727,6 +727,10 @@
         "base": {
           "description": "The look this one starts from: a built-in look's kebab word or a custom look's id of the same project (ADR-LOOK-2); left out, it starts from nothing, as a style does.",
           "$ref": "#/$defs/lookId"
+        },
+        "description": {
+          "description": "What the look means, in markdown, written by the design's user: the sense a reader takes from a thing that wears it, such as \"waiting on another team\". The Legend shows it as the look's meaning, so the board explains itself without a note beside it; left out, the look says only how it draws. It sits in the spec, not in metadata, which is designer/v4's and closed.",
+          "type": "string"
         }
       }
     },
