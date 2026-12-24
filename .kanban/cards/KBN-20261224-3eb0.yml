@@ -13,7 +13,7 @@ spec:
   work:
     agent: claude-opus-5-5
     branch: feat/rule-try-answer/rule-try-answer
-  description: |
+  description: |+
     # Rule try answer: runs and files before and after
 
     ## Why
@@ -31,7 +31,8 @@ spec:
     ## Done when
 
     - [x] The schema and samples above are in designer/v5: its schema, sample and testdata tests pass locally.
-    - [ ] CI is green.
+    - [x] CI is green.
+
   links:
     parent: KBN-20261223-1dc9
   lifecycle:
