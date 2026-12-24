@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.naywee.com/designer/v4/rule-try.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v5/rule-try.schema.json",
   "title": "RuleTry",
   "description": "What Try it out answers: one rule run for real, on a throwaway practice copy of a project or on the real project, so a person sees before and after, and what each action of the rule did. runs holds rule-kit's own run records (rule-kit/v1 rule-run), never a copy of them; files holds the files the try changed. It is a kind of its own because rule-kit/v1's rule-run allows no extra fields and Changes has no before and after.",
   "allOf": [
@@ -10,8 +10,8 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v4: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml).",
-          "const": "naywee/designer/app/v4"
+          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v5"
         },
         "kind": {
           "description": "Always RuleTry, the kind of this answer, so a reader knows which schema its data meets.",
@@ -25,8 +25,8 @@
               "const": "designer"
             },
             "contract": {
-              "description": "Always v4, the contract version this schema belongs to.",
-              "const": "v4"
+              "description": "Always v5, the contract version this schema belongs to.",
+              "const": "v5"
             }
           }
         },

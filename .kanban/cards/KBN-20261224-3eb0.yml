@@ -8,7 +8,7 @@ metadata:
 spec:
   column: done
   order: 0.5
-  summary: 'designer/v4: RuleTry answer {rule, project, practice, runs (rule-kit/v1 rule-run), files [{path, before, after}]}'
+  summary: 'designer/v5: RuleTry answer {rule, project, practice, runs (rule-kit/v1 rule-run), files [{path, before, after}]}'
   tags: [feature, 'feature:rule-try-answer', 'epic:contracts-rule-ui', 'product:contracts']
   work:
     agent: claude-opus-5-5
@@ -20,9 +20,9 @@ spec:
 
     Designer card 20261224-2685 (MVP Rule Engine UI, 571c): Try it out runs one rule for real, on a throwaway practice copy of a project or on the real project, and the page shows before and after and what each action did. Every Designer answer kind has its schema here (CT-RULE-5), and no existing kind fits: rule-kit/v1's rule-run allows no extra fields, and Changes has no before and after.
 
-    ## What (designer/v4)
+    ## What (designer/v5)
 
-    - designer/v4/rule-try.schema.json, kind RuleTry; data `{ rule, project, practice, runs, files }`:
+    - designer/v5/rule-try.schema.json, kind RuleTry; data `{ rule, project, practice, runs, files }`:
       - `rule`: the rule's id as tried; `project`: the project it ran on; `practice`: true on a practice copy, false on the real project;
       - `runs`: rule-kit/v1 rule-run items, by reference, never copied;
       - `files`: `[{ path, before, after }]`, the files the try changed, path under the project's .designer/, before and after the file text, empty when the file was absent.
@@ -30,7 +30,7 @@ spec:
 
     ## Done when
 
-    - [x] The schema and samples above are in designer/v4: its schema, sample and testdata tests pass locally.
+    - [x] The schema and samples above are in designer/v5: its schema, sample and testdata tests pass locally.
     - [ ] CI is green.
   links:
     parent: KBN-20261223-1dc9

@@ -1,11 +1,11 @@
 {
-  "apiVersion": "naywee/designer/app/v4",
+  "apiVersion": "naywee/designer/app/v5",
   "kind": "RuleTry",
   "source": {
     "name": "shop",
     "app": "designer",
-    "version": "11.16.0",
-    "contract": "v4"
+    "version": "12.1.0",
+    "contract": "v5"
   },
   "data": {
     "rule": "card-done-on-merge",
@@ -73,6 +73,7 @@
         "after": "kind: Block\nname: CMP-NEW\n"
       },
       {
+        "path": ".designer/shop/design.yml",
         "before": "title: Shop\n",
         "after": "title: Shop v2\n"
       }
