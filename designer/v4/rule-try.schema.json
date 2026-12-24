@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v4/rule-try.schema.json",
+  "title": "RuleTry",
+  "description": "What Try it out answers: one rule run for real, on a throwaway practice copy of a project or on the real project, so a person sees before and after, and what each action of the rule did. runs holds rule-kit's own run records (rule-kit/v1 rule-run), never a copy of them; files holds the files the try changed. It is a kind of its own because rule-kit/v1's rule-run allows no extra fields and Changes has no before and after.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v4: the form of e-designer's answers. An app's answers keep the family app (apiversion/v2/forms.yaml).",
+          "const": "naywee/designer/app/v4"
+        },
+        "kind": {
+          "description": "Always RuleTry, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RuleTry"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v4, the contract version this schema belongs to.",
+              "const": "v4"
+            }
+          }
+        },
+        "data": {
+          "description": "The try: which rule ran on which project, whether on a practice copy, what each run did and which files changed.",
+          "type": "object",
+          "required": [
+            "rule",
+            "project",
+            "practice",
+            "runs",
+            "files"
+          ],
+          "properties": {
+            "rule": {
+              "description": "The id of the rule that was tried, rule-kit/v1 rule's metadata.id, so a reader names the rule without opening a run.",
+              "$ref": "../../rule-kit/v1/rule.schema.json#/properties/metadata/properties/id"
+            },
+            "project": {
+              "description": "The name of the project the rule ran on, as project list gives it, so a person knows whose files before and after are.",
+              "type": "string",
+              "minLength": 1
+            },
+            "practice": {
+              "description": "True when the rule ran on a throwaway practice copy of the project, false when it ran on the real project, so a person knows whether the files changed for real.",
+              "type": "boolean"
+            },
+            "runs": {
+              "description": "The runs the try made, each a rule-kit/v1 rule-run, in the order they ended; empty when the rule fired for no event.",
+              "type": "array",
+              "items": {
+                "$ref": "../../rule-kit/v1/rule-run.schema.json"
+              }
+            },
+            "files": {
+              "description": "The files the try changed, in the order they were first touched; empty when it changed none.",
+              "type": "array",
+              "items": {
+                "description": "One file the try changed, with its text before and after.",
+                "type": "object",
+                "required": [
+                  "path",
+                  "before",
+                  "after"
+                ],
+                "properties": {
+                  "path": {
+                    "description": "The file's path under the project's .designer/ folder, so a person finds it and a reader tells files apart.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "before": {
+                    "description": "The file's text before the try; empty when the file was absent, so a reader shows what the try created.",
+                    "type": "string"
+                  },
+                  "after": {
+                    "description": "The file's text after the try; empty when the try removed the file, so a reader shows what it deleted.",
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
