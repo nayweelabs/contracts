@@ -23,10 +23,11 @@ apiversion/v1/      every apiVersion form, the old forms it replaces and its kin
 - **CT-RULE-4** 2026-11-11 · An app's own shapes allow no fields beyond those listed. Two shapes stay open: a design's `spec`, written by its user, and the `spec` of a record that two app versions share at once (ADR-S15), so an older reader accepts fields a newer app adds.
 - **CT-RULE-5** 2026-11-12 · Every field in a schema has a description that says what it is and why it exists. The schema is where a field's meaning is written down; code, READMEs and designs point to it instead of repeating it.
 - **CT-RULE-6** 2026-12-23 · A field that names the things acting on this one is `<verb>edBy`, such as `visitedBy`, `touchedBy` and `linkedBy`. A field that names a place something comes from or goes to is `<verb>From` or `<verb>To`, such as `capturedFrom`, `suggestFrom` and `exportTo`. It holds for new fields; a released field keeps its name (CT-RULE-1).
-- **CT-RULE-7** 2026-12-25 · A schema says what a reader uses when an optional field is missing (G-CODE-9), with one of three markers on that field:
+- **CT-RULE-7** 2026-12-26 · A schema version first written after this rule says, with one of three markers on each optional field, what a reader uses when that field is missing (G-CODE-9):
   - `default`, JSON Schema's own keyword: a fixed value, which a reader uses when the field is missing.
-  - `x-missing: none`: a missing field means none: no value, an empty list or an empty map, by the field's type.
-  - `x-default: <rule-name>`: the value is worked out by a rule. The name is a rule written once in contracts, and a name that is not one is wrong.
-  - In a new schema version, every optional field has exactly one of the three, and a required field has none.
-  - Markers are used only in new versions. A released version never changes (CT-RULE-1), so it gets no markers: an older version's defaults are written in its upgrade step to the next version (CT-RULE-3).
-  - Changing a marker, or its value, is a new version.
+  - `x-missing: none`: a missing field means none, which by the field's type is no value, an empty list or an empty map.
+  - `x-default: <rule-name>`: the value is worked out by a rule written once in contracts' shared reader; the name must name a rule that exists there.
+  - In such a version, every optional field written in the version's own files has exactly one of the three, and a required field has none. A shape it points to in another folder's released version gets its markers in that folder's own new version.
+  - An empty value (no value, an empty list, an empty map) is written as `x-missing: none`, never as a `default`.
+  - A product's versions written before this rule get no markers, as a released version never changes (CT-RULE-1). Their defaults are written once, in the upgrade step to the product's first version with markers (CT-RULE-3).
+  - Once a version is released, changing a marker or its value is a new version (CT-RULE-1, G-CODE-9).
