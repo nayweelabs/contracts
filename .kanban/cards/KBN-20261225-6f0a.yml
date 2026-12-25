@@ -1,0 +1,30 @@
+apiVersion: app/kanban/v1
+kind: Task
+metadata:
+  id: KBN-20261225-6f0a
+  title: designer/v7 release (v2.26.0)
+  created_at: 2026-12-25T13:55:06.096Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: 'contracts epic/animations into main as v2.26.0: designer/v7, mankit/v5 notices, rule-kit/v2'
+  tags: [feature, 'product:contracts', 'epic:animations', 'feature:animate-field']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+
+    contracts epic/animations is the home of designer/v7 (jarvis D384, D402). Every step on it has merged after a fresh review and green checks. This card is the release of that epic into main, as v2.26.0 (feat), on the owner's approval (D402).
+
+    ## What
+
+    - One PR epic/animations → main; the squash commit cuts v2.26.0.
+    - The PR body holds the release notes: every contract the release brings, with its PR.
+    - A fresh full review before it goes to the owner. It checks that v7 is complete for every path the designer builds, that no released byte changes beyond CT-RULE-1's two allowed additions, and that every new version has its upgrade step (CT-RULE-3).
+
+    ## Done when
+
+    - [x] The release PR is open, with the release notes in its body
+    - [x] The fresh full review approves it, and CI is green
+    - [x] It goes to jarvis for the owner's approval
