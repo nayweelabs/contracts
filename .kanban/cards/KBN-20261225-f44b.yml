@@ -6,11 +6,14 @@ metadata:
   created_at: 2026-12-25T22:49:42.304Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: backlog
-  order: 0.9999999962747097
+  column: done
+  order: 0.5
   tags: [feature, 'product:contracts', 'epic:default-values']
-  description: "## Why\n\nThe Default values plan (https://claude.ai/artifact/Cp3ZU1jrUuu7AXHk9haDMb), Q4 A, owner-approved 26 Dec (D526): kanban cards are written by hand and by other tools, so kanban keeps every field it does not know and writes it back unchanged. CT-RULE-4 names the shapes that stay open, so a third open shape, a kanban card, goes into the rule.\n\n## Old text\n\n- **CT-RULE-4** 2026-11-11 · An app's own shapes allow no fields beyond those listed. Two shapes stay open: a design's `spec`, written by its user, and the `spec` of a record that two app versions share at once (ADR-S15), so an older reader accepts fields a newer app adds.\n\n## New text\n\n- **CT-RULE-4** 2026-11-11 · changed 2026-12-26 · An app's own shapes allow no fields beyond those listed. Three shapes stay open: a design's `spec`, written by its user; the `spec` of a record that two app versions share at once (ADR-S15), so an older reader accepts fields a newer app adds; and a kanban card, which people write by hand and other tools write too, so kanban keeps every field it does not know and writes it back unchanged.\n\n## Done when\n\n- [ ] The text is word for word as approved.\n- [ ] Nothing else that repeats it is now wrong.\n- [ ] CI is green.\n"
+  description: "## Why\n\nThe Default values plan (https://claude.ai/artifact/Cp3ZU1jrUuu7AXHk9haDMb), Q4 A, owner-approved 26 Dec (D526): kanban cards are written by hand and by other tools, so kanban keeps every field it does not know and writes it back unchanged. CT-RULE-4 names the shapes that stay open, so a third open shape, a kanban card, goes into the rule.\n\n## Old text\n\n- **CT-RULE-4** 2026-11-11 · An app's own shapes allow no fields beyond those listed. Two shapes stay open: a design's `spec`, written by its user, and the `spec` of a record that two app versions share at once (ADR-S15), so an older reader accepts fields a newer app adds.\n\n## New text\n\n- **CT-RULE-4** 2026-11-11 · changed 2026-12-26 · An app's own shapes allow no fields beyond those listed. Three shapes stay open: a design's `spec`, written by its user; the `spec` of a record that two app versions share at once (ADR-S15), so an older reader accepts fields a newer app adds; and a kanban card, which people write by hand and other tools write too, so kanban keeps every field it does not know and writes it back unchanged.\n\n## Done when\n\n- [x] The text is word for word as approved.\n- [x] Nothing else that repeats it is now wrong.\n- [x] CI is green.\n\n"
   work:
     agent: claude-opus-5
     branch: feat/default-values/ct-rule-4
   summary: CT-RULE-4 names kanban cards as a third open shape
+  lifecycle:
+    done_at: 2026-12-25T22:52:08.129Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
