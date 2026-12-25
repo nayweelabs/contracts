@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v6's config data (designer/v6/config.schema.json), each field referred to there, but its styles and kind styles are on designer/v7 defs, with animate; its readings' traverses and annotates say a Link's type takes over from them.",
+          "description": "designer/v6's config data (designer/v6/config.schema.json), each field referred to there, but its styles and kind styles are on designer/v7 defs, with animate; its readings' traverses and annotates decide only for the Links that say no type.",
           "type": "object",
           "properties": {
             "sections": {
@@ -54,11 +54,11 @@
                   "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/writesInto"
                 },
                 "traverses": {
-                  "description": "The link labels whose lines are hops a request takes, the call graph (features.edges selectors traverses), in lower case, each once; the built-in definitions name calls and, since designer/app/v7, led to. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list types only the Links that say none, each Link whose label it names read as flow.",
+                  "description": "The link labels whose lines are hops a request takes, the call graph (features.edges selectors traverses), in lower case, each once. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list decides only for the Links that say no type, each Link whose label it names read as flow.",
                   "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/traverses"
                 },
                 "annotates": {
-                  "description": "The link labels whose lines attach a note to a component (features.edges selectors annotates), in lower case, each once; the first is the one a new note is linked by when none is named. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list types only the Links that say none, each Link whose label it names read as about.",
+                  "description": "The link labels whose lines attach a note to a component (features.edges selectors annotates), in lower case, each once; the first is the one a new note is linked by when none is named. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list decides only for the Links that say no type, each Link whose label it names read as about.",
                   "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/annotates"
                 },
                 "linkLabels": {

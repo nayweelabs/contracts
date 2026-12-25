@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/board-markers.schema.json",
   "title": "board-markers",
-  "description": "The markers each box of a design draws, from GET …/designs/{design}/board/markers, worked out by Go from the design's markers.yml (designer/v6 markers-file.schema.json). In contract v7 (designer/app/v7), its data as designer/v6's.",
+  "description": "The markers each box of a design draws, from GET …/designs/{design}/board/markers, worked out by Go from the design's markers.yml (designer/v6 markers-file.schema.json). In contract v7 (designer/app/v7), its data as designer/v6's, but a rule without via counts the items a Link whose type is about ties to the box, or a Link with no type whose label annotates, as before (designer/v7 defs link).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"

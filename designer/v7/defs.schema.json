@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow), and what a look comes to in look show (lookResolved). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list, designer.project.upgraded and designer.notice.shown, since the list is a fixed enum and a released list gains no name (CT-RULE-1). v7 also lets a Link say what it is, its type, about or flow (link), which a component's and a group's Links carry (component and group, designer/v4 and designer/v6 defs' with their links on link), the board's components and groups, and the component apply gives on a dry run (written, designer/v6 defs' with its component on component); the board's legs ride flow Links (leg) and a block's findings are the about Links' (blockFindings), each designer/v4 defs' read by type; the sample shows a typed link.",
+  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow), and what a look comes to in look show (lookResolved). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list, designer.project.upgraded and designer.notice.shown, since the list is a fixed enum and a released list gains no name (CT-RULE-1). v7 also lets a Link say what it is, its type, about or flow (link), which a component's and a group's Links carry (component and group, designer/v4 and designer/v6 defs' with their links on link), the board's components and groups, and the component apply gives on a dry run (written, designer/v6 defs' with its component on component); the board's legs (leg) and a block's findings (blockFindings), designer/v4 defs' with a Link that says a type read by it; the sample shows a typed link.",
   "type": "object",
   "properties": {
     "lookParts": {
@@ -444,7 +444,7 @@
           "type": "string"
         },
         "type": {
-          "description": "What the Link is, as its file says it, so the board reads it the same however it is labelled. about: this is about that, such as a finding on a card or a note on a block; it has no direction, so its from and to stay as written but mean nothing, and the board draws no arrow; an about Link reaches both its ends, each from the other, so for either end the other end is its from-resource, and a rule's linkedBy (designer/v6 defs ruleWhen) counts it at either end. flow: a hop in a flow, such as calls, led to or sends to, from its from to its to, drawn with an arrow; a flow Link reaches only its to, whose from-resource is its from. Optional: left out, Designer reads the Link from its label, in this order: a label the definitions name in features.edges annotates is about; a label in traverses (the built-in list names calls and led to) is flow; a Link with a finding kind at either end is about; any other Link is flow. Once a Link says a type, features.edges annotates and traverses no longer decide what it is. A Link file whose spec.type is neither about nor flow gets a problem notice naming the Link, and the Link is read from its label. The board's legs and a block's findings follow the type (designer/v7 defs leg and blockFindings); a marker rule's linked items (markers.yml, designer/v6 markers-file) still follow the label until design/v6.",
+          "description": "What the Link is, as its file says it, so the board reads it the same however it is labelled. about: this is about that, such as a finding on a card or a note on a block; it has no direction, so its from and to stay as written but mean nothing, and the board draws no arrow; a Link whose type is about reaches both its ends, each from the other, so for either end the other end is its from-resource, and a rule's linkedBy (designer/v6 defs ruleWhen) counts it at either end. flow: a hop in a flow, such as calls or sends to, from its from to its to, drawn with an arrow; a flow Link reaches only its to, whose from-resource is its from. Once a Link says a type, its type decides what it is, and features.edges annotates and traverses no longer do: a block's calls (component calls) and the Link a leg rides (designer/v7 defs leg) are flow Links, and a block's findings (designer/v7 defs blockFindings) and the items a marker rule without via counts (markers.yml, designer/v6 markers-file) are tied by about Links. Optional: a Link that says no type is read as before designer/app/v7, by its label, as designer/v4 and designer/v6 defs say: features.edges traverses and annotates decide what it is, and it reaches only its to, so a rule's linkedBy counts it at its to end only, even when its label is in annotates. A Link file whose spec.type is neither about nor flow gets a problem notice naming the Link, and the Link is read from its label.",
           "enum": [
             "about",
             "flow"
@@ -546,7 +546,7 @@
           "$ref": "../v4/defs.schema.json#/$defs/component/properties/writable"
         },
         "calls": {
-          "description": "A block's calls, the flow Links between blocks, each way, so the hexagon check, the edges check and the page read one call graph; absent for a component that is not a block. Since designer/app/v7 a Link is a call when its type is flow (designer/v7 defs link); a Link that says no type is typed from its label first, as that field says, so a label in features.edges traverses still makes a call.",
+          "description": "A block's calls, each way, so the hexagon check, the edges check and the page read one call graph; absent for a component that is not a block. Since designer/app/v7 a Link that says a type is a call when its type is flow (designer/v7 defs link); a Link that says no type is a call as before, when its label is in features.edges traverses.",
           "$ref": "../v4/defs.schema.json#/$defs/component/properties/calls"
         },
         "notes": {
@@ -662,7 +662,7 @@
       ]
     },
     "leg": {
-      "description": "designer/v4 defs' leg, each field as it says, but the Link it rides is a flow Link (designer/v7 defs link), not one picked by its label: one leg of a flow.",
+      "description": "designer/v4 defs' leg, each field as it says, but a Link that says a type (designer/v7 defs link) is ridden by its type, not its label: one leg of a flow.",
       "type": "object",
       "properties": {
         "step": {
@@ -675,7 +675,7 @@
           "$ref": "../v4/defs.schema.json#/$defs/leg/properties/to"
         },
         "link": {
-          "description": "The id of the Link the leg rides: a flow Link (designer/v7 defs link type) whose own from and to are this leg's from and to, either way; a Link with no type is typed from its label first, as that field says, so a label in features.edges traverses still makes one. Only a Link drawn directly between the two ids counts; one ending on a group or frame that holds either of them does not. When several count, one drawn from from to to wins over one drawn the other way, then the id first in byte order. Null when none counts, and the board draws the leg without a link.",
+          "description": "The id of the Link the leg rides: a Link whose type is flow (designer/v7 defs link), or one that says no type and whose label the definitions name in features.edges.traverses, as before, and whose own from and to are this leg's from and to, either way. Only a Link drawn directly between the two ids counts; one ending on a group or frame that holds either of them does not. When several count, one drawn from from to to wins over one drawn the other way, then the id first in byte order. Null when none counts, and the board draws the leg without a link.",
           "oneOf": [
             {
               "$ref": "../v4/defs.schema.json#/$defs/leg/properties/link/oneOf/0"
@@ -695,7 +695,7 @@
       "additionalProperties": false
     },
     "blockFindings": {
-      "description": "designer/v4 defs' blockFindings, each field as it says, but what is attached is every component an about Link (designer/v7 defs link) ties to the block, in either direction, not a Link picked by its label; a Link with no type is typed from its label first, as that field says, so a label in features.edges annotates still attaches. As in designer/v4, a Link between two blocks attaches the `to` block to the `from` block only, and the rules' onBlock still hides what it hides: what one block has attached.",
+      "description": "designer/v4 defs' blockFindings, each field as it says, but a Link that says a type (designer/v7 defs link) attaches by its type, not its label: what is attached is every component tied to the block, in either direction, by a Link whose type is about, or by a Link that says no type and whose label annotates, as before. As in designer/v4, a Link between two blocks attaches the `to` block to the `from` block only, and the rules' onBlock still hides what it hides: what one block has attached.",
       "type": "object",
       "properties": {
         "attached": {
