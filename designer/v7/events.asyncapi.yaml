@@ -1,0 +1,37 @@
+asyncapi: 3.0.0
+info:
+  title: designer events
+  version: v7
+  description: Designer contract v7's events on event/v2, sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v5 (board, layout, features, meta, runs changed and stream gapped), referred to in designer/v5's catalog and the same as there, and designer.project.upgraded, one upgrade of one project, whether by project migrate, the board's upgrade or one the app made itself. designer/v5's catalog stays as released (CT-RULE-1), so the new event is listed here; its name is in designer/v7 defs eventType.
+channels:
+  events:
+    address: /api/events
+    messages:
+      boardChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/boardChanged'
+      layoutChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/layoutChanged'
+      featuresChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/featuresChanged'
+      metaChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/metaChanged'
+      runsChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/runsChanged'
+      streamGapped:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/streamGapped'
+      projectUpgraded:
+        $ref: '#/components/messages/projectUpgraded'
+operations:
+  sendEvents:
+    action: send
+    channel:
+      $ref: '#/channels/events'
+components:
+  messages:
+    projectUpgraded:
+      name: designer.project.upgraded
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.project.upgraded.schema.json
