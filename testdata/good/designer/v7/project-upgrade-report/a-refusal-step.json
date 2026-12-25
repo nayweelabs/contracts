@@ -1,0 +1,13 @@
+{
+  "kind": "step",
+  "step": {
+    "event": "refused",
+    "text": "nothing was changed; next: update nw-designer, then run `nw-designer project migrate shop` again",
+    "design": "shop",
+    "step": "design files",
+    "code": "unsupported_form",
+    "file": "design.yml",
+    "why": "design.yml is in naywee/designer/design/v6, newer than this nw-designer reads",
+    "next": "update"
+  }
+}
