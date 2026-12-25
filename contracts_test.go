@@ -375,8 +375,8 @@ func formsListEveryFormOnce(t *testing.T, v string) {
 		}
 		current[row.New] = true
 		// The frozen v1 table keeps the design form it was released with.
-		if v == "v2" && slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v4" {
-			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to naywee/designer/design/v4", row.New)
+		if v == "v2" && slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v5" {
+			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to naywee/designer/design/v5", row.New)
 		}
 		if len(row.Old) == 0 {
 			continue

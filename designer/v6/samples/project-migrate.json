@@ -1,0 +1,189 @@
+{
+  "apiVersion": "naywee/designer/app/v6",
+  "kind": "ProjectMigrate",
+  "source": {
+    "name": "lending",
+    "app": "designer",
+    "version": "9.6.0",
+    "contract": "v6"
+  },
+  "data": [
+    {
+      "design": "lending",
+      "designFiles": {
+        "moves": [
+          {
+            "from": "definitions.yml",
+            "to": "definitions.yml"
+          },
+          {
+            "from": "block/CMP-DESK.yml",
+            "to": "block/0e26162d7dca515e3238f80e7eea946f.yml",
+            "id": "0e26162d7dca515e3238f80e7eea946f",
+            "name": "CMP-DESK"
+          }
+        ],
+        "said": [
+          {
+            "code": "colour_named",
+            "text": "colour #e11d48 → crimson (3 uses)"
+          },
+          {
+            "code": "layout_entry_dropped",
+            "text": "layout.yml: views.runtime.boxes.CMP-GONE names nothing the design holds, so it is left out"
+          }
+        ],
+        "steps": [
+          {
+            "command": "apply",
+            "kind": "Apply",
+            "data": [
+              {
+                "event": "updated",
+                "file": ".designer/lending/definitions.yml",
+                "kind": "Definitions",
+                "id": "lending",
+                "before": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "after": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ],
+            "errors": []
+          }
+        ]
+      },
+      "links": {
+        "moves": [
+          {
+            "from": "connection/CMP-DESK--calls--CMP-SHELF.yml",
+            "to": "link/55f4bb0accb0a1dff6431cd9a48a9e6d.yml"
+          },
+          {
+            "from": "definitions.yml",
+            "to": "definitions.yml"
+          }
+        ],
+        "steps": [
+          {
+            "command": "apply",
+            "kind": "Apply",
+            "data": [
+              {
+                "event": "updated",
+                "file": ".designer/lending/layout.yml",
+                "kind": "Layout",
+                "id": "lending",
+                "before": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "after": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+              }
+            ],
+            "errors": []
+          }
+        ]
+      },
+      "layout": {
+        "groups": 1,
+        "placed": [
+          {
+            "view": "runtime",
+            "boxes": [
+              "0e26162d7dca515e3238f80e7eea946f",
+              "9bcccaab5ee86bc6d675cf9ca5e710a4",
+              "b77b22b5cf22ce27dbe31a36b30f4577"
+            ],
+            "hexagon": []
+          }
+        ],
+        "steps": [
+          {
+            "command": "apply",
+            "kind": "Apply",
+            "data": [
+              {
+                "event": "updated",
+                "file": ".designer/lending/layout.yml",
+                "kind": "Layout",
+                "id": "lending",
+                "before": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "after": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+              }
+            ],
+            "errors": []
+          }
+        ]
+      },
+      "styles": {
+        "moves": [
+          "definitions.yml",
+          "design.yml",
+          "block/44c9b2e1a64cccba976ea3dbdcece900.yml"
+        ],
+        "said": [
+          {
+            "code": "badge_to_label",
+            "text": "definitions.yml: style ticked's badge D → label \"D\""
+          },
+          {
+            "code": "status_badge_rule",
+            "text": "definitions.yml: status parked's badge P → style status-parked's label \"P\", drawn by the new rule status-parked"
+          },
+          {
+            "code": "tags_labels_rule",
+            "text": "definitions.yml: rule tags-labels written"
+          },
+          {
+            "code": "role_icon_rules",
+            "text": "definitions.yml: rules role-interface, role-handler, role-adapter written"
+          },
+          {
+            "code": "block_icon_rule",
+            "text": "definitions.yml: rule kind-block-icon written"
+          },
+          {
+            "code": "inspector_tabs",
+            "text": "design.yml: spec.board.ui.inspector.block written in tabs"
+          },
+          {
+            "code": "finding_rail_dropped",
+            "text": "design.yml: spec.board.display.findingRail taken out; the board has no finding rail"
+          },
+          {
+            "code": "tags_part_to_labels",
+            "text": "design.yml: spec.board.ui.node.block.parts tags → labels"
+          },
+          {
+            "code": "fill_renamed",
+            "text": "block/44c9b2e1a64cccba976ea3dbdcece900.yml: spec.ui-design.styles[0].fill: sec → good"
+          },
+          {
+            "code": "blocker_linked_rule",
+            "text": "definitions.yml: rule blocker-linked written"
+          },
+          {
+            "code": "kind_blocker_rule",
+            "text": "definitions.yml: rule kind-blocker written"
+          },
+          {
+            "code": "blocker_status_rules",
+            "text": "definitions.yml: Blocker added to the status rules' kinds"
+          }
+        ]
+      }
+    },
+    {
+      "design": "returns",
+      "designFiles": {
+        "nothing": "every file of returns is design/v5",
+        "moves": []
+      },
+      "links": {
+        "nothing": "returns has no Connection and no old line word",
+        "moves": []
+      },
+      "layout": {
+        "nothing": "layout.yml of returns is layout/v2 and no Group file carries a size",
+        "groups": 0
+      }
+    }
+  ],
+  "errors": []
+}

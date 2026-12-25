@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/project-migrate.schema.json",
+  "title": "project migrate",
+  "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written. In contract v6 (designer/app/v6), its data as designer/v5's, but its design files step brings a design to the form design/v5 and says how it moved the spacing dials that went into margin and padding.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always ProjectMigrate, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProjectMigrate"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, the product ID of the app that gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v5's project migrate data, which is designer/v4's (designer/v4/project-migrate.schema.json), each field referred to there, but its design files step is designer/v6's.",
+          "type": "array",
+          "items": {
+            "description": "One design: its id, and what each step of the migration (links, layout, design files, then styles, in that order, since the design files step reads what the links and layout steps leave and the styles step reads design/v5) found or did in it.",
+            "type": "object",
+            "required": [
+              "design",
+              "designFiles",
+              "links",
+              "layout"
+            ],
+            "properties": {
+              "design": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/design"
+              },
+              "designFiles": {
+                "description": "The design files step: each resource file, design.yml and definitions.yml brought to the current form, design/v5, from the form before it (apiversion/v2/forms.yaml), each file rewritten whole where it stands; from design/v4, design.yml's spacing dials members, groups and components move to rules in definitions.yml that give margin and padding (designer/v6 defs spaceStep); or why there was nothing to do.",
+                "type": "object",
+                "required": [
+                  "moves"
+                ],
+                "properties": {
+                  "nothing": {
+                    "description": "Why this step had nothing to do, in words for people: every file of the design is already design/v5; present only then, and then moves is empty and steps absent.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "moves": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/moves"
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): each word designer/v4's design files step says, meaning what its code says there, and from design/v4: spacing_to_margin, a design.yml spacing dial, groups or components, moved to the margin of a rule in definitions.yml (a rule given \"*\" for components, given kind Group for groups), since the gap the dial gave is now the margins of the two boxes added; spacing_to_padding, the dial members moved to the padding of a rule given kind Group, the air between a group's wall and its members; spacing_rounded, a dial whose gap no step gives exactly, written as the nearest step (spaceStep) and said with the dial's value and the step, so a person can check the look; each dial leaves design.yml once moved.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/said/items/properties/text"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "steps": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/steps"
+                  }
+                },
+                "if": {
+                  "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/if"
+                },
+                "then": {
+                  "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/then"
+                },
+                "additionalProperties": false
+              },
+              "links": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/links"
+              },
+              "layout": {
+                "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/layout"
+              },
+              "styles": {
+                "description": "designer/v4's styles step, each field as it says there, but its said codes are designer/v6's, so migrate can say what it wrote for Blocker.",
+                "type": "object",
+                "required": [
+                  "moves",
+                  "said"
+                ],
+                "properties": {
+                  "nothing": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/nothing"
+                  },
+                  "moves": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/moves"
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): each word designer/v4's styles step says, meaning what its code says there, and since designer/v6 also: blocker_linked_rule, the app rule blocker-linked written into definitions.yml where the design has no rule of that id, so a thing an unsettled Blocker links to draws with the blocker-linked style, its edge red and pulsing; kind_blocker_rule, the app rule kind-blocker written into definitions.yml where the design has no rule of that id, so a Blocker shows its kind's icon, lock, before its title; blocker_status_rules, Blocker added to the kinds of the app's status rules in definitions.yml where a rule of the same id lists the finding kinds without it, so a Blocker's status draws as every other finding's does; each said once per place, naming the file and where in it.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/said/items/properties/text"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "steps": {
+                    "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/steps"
+                  }
+                },
+                "if": {
+                  "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/if"
+                },
+                "then": {
+                  "$ref": "../v4/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/then"
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

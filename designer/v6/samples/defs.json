@@ -1,0 +1,216 @@
+{
+  "document": {
+    "apiVersion": "naywee/designer/design/v5",
+    "kind": "Flow",
+    "metadata": {
+      "id": "32556cd899089c4ccaa04e5833ec3b4d",
+      "name": "drop-a-parcel",
+      "title": "Drop a parcel"
+    },
+    "spec": {
+      "entry": {
+        "method": "POST",
+        "path": "/v1/parcels"
+      },
+      "before": {
+        "44c9b2e1a64cccba976ea3dbdcece900": {
+          "doors.open": 0
+        },
+        "43da773104009297164d6c799af8c731": {
+          "rows": 0
+        }
+      },
+      "steps": [
+        {
+          "id": "person",
+          "at": "f66a32b5234c46eb408ce45e62ab6d43",
+          "phase": "caller",
+          "label": "Somebody scans a barcode",
+          "note": "The only actor. Everything after this is the locker answering one question — which door."
+        },
+        {
+          "id": "pick",
+          "at": "44c9b2e1a64cccba976ea3dbdcece900",
+          "phase": "execute",
+          "label": "Choose a free door",
+          "budgetMs": 50,
+          "components": {
+            "44c9b2e1a64cccba976ea3dbdcece900": {
+              "doors.open": 1
+            }
+          },
+          "findings": {
+            "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
+          }
+        },
+        {
+          "id": "write",
+          "at": "43da773104009297164d6c799af8c731",
+          "phase": "execute",
+          "label": "Append the row",
+          "budgetMs": 10,
+          "components": {
+            "43da773104009297164d6c799af8c731": {
+              "rows": 1
+            }
+          },
+          "note": "Written before the door opens: a row with no parcel behind it is recoverable, a parcel with no row is not."
+        },
+        {
+          "id": "open",
+          "at": "44c9b2e1a64cccba976ea3dbdcece900",
+          "phase": "return",
+          "label": "The door opens"
+        }
+      ]
+    }
+  },
+  "boardResolved": {
+    "canvas": {
+      "boxes": "diagram",
+      "releaseLanes": "rows",
+      "routing": "square"
+    },
+    "display": {
+      "allFindings": false,
+      "focus": false,
+      "follow": true,
+      "groupsOpen": true,
+      "hexagon": [
+        {
+          "arc": "full",
+          "label": "Core",
+          "roles": [
+            "handler"
+          ]
+        },
+        {
+          "arc": "full",
+          "label": "Ports",
+          "roles": [
+            "interface"
+          ]
+        },
+        {
+          "arc": "full",
+          "label": "Adapters",
+          "roles": [
+            "adapter"
+          ]
+        }
+      ],
+      "layout": "rows",
+      "spacing": {
+        "rings": 1,
+        "tidy": 1
+      }
+    },
+    "ui": {
+      "inspector": {
+        "block": {
+          "drawn": [
+            "labels",
+            "focus",
+            "source"
+          ],
+          "fields": [
+            "values",
+            "contract",
+            "tags"
+          ],
+          "flows": [
+            "flows",
+            "code"
+          ],
+          "links": [
+            "links"
+          ]
+        },
+        "default": [
+          "values",
+          "tags",
+          "links",
+          "source"
+        ]
+      },
+      "node": {
+        "block": {
+          "parts": [
+            "kindBadge",
+            "start",
+            "trace",
+            "severity",
+            "status",
+            "title",
+            "labels",
+            "caption",
+            "group",
+            "code",
+            "findings"
+          ]
+        },
+        "default": {
+          "parts": [
+            "severity",
+            "status",
+            "icon",
+            "title",
+            "tags"
+          ]
+        }
+      }
+    }
+  },
+  "elementStyle": {
+    "applied": [
+      {
+        "rule": "blocks-plain",
+        "styles": [
+          "plain"
+        ]
+      },
+      {
+        "own": true,
+        "styles": [
+          {
+            "border-style": "dashed",
+            "fade": "aside",
+            "margin": "wide"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "action": "selected",
+        "rule": "selected-stands-out",
+        "style": {
+          "border-color": "warn",
+          "border-width": "thick"
+        }
+      },
+      {
+        "event": "designer.board.changed",
+        "for": "3s",
+        "rule": "just-changed",
+        "style": {
+          "border-color": "warn",
+          "border-width": "thick"
+        },
+        "waits": false
+      }
+    ],
+    "style": {
+      "border-color": "ink",
+      "border-style": "dashed",
+      "border-width": "normal",
+      "fade": "aside",
+      "fill": "panel",
+      "text-color": "ink",
+      "margin": "wide",
+      "padding": "none"
+    },
+    "marginPx": 31.5,
+    "paddingPx": 0
+  }
+}

@@ -402,6 +402,7 @@ const (
 	designFormV2 = "elderlygate/designer/design/v2"
 	designFormV3 = "naywee/designer/design/v3"
 	designFormV4 = "naywee/designer/design/v4"
+	designFormV5 = "naywee/designer/design/v5"
 )
 
 // UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, kind and label styles, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
@@ -778,8 +779,8 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
-// and designer/app/v5 with mankit/v5's, or mankit/v4's where v5 has none.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}}
+// and designer/app/v5 and v6 with mankit/v5's, or mankit/v4's where v5 has none.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}}
 
 const designerV5 = "naywee/designer/app/v5"
 
@@ -825,6 +826,139 @@ func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
 		}
 	}
 	return encodeChecked(doc, DesignerSchema("v5", kind))
+}
+
+const designerV6 = "naywee/designer/app/v6"
+
+// builtInUnit is the spacing unit a design that sets none is laid out in, in pixels, and builtInAir the step base-box gives every box's margin and the built-in group rule a group's padding (designer/v6 defs spacingUnit and spaceStep, where both are written; normal is half a unit).
+const (
+	builtInUnit = 42
+	builtInAir  = "normal"
+	noAir       = "none"
+)
+
+// oldDials is the spacing dials designer/app/v5 has that v6 does not, as margin and padding took them (designer/v6 defs boardResolved).
+var oldDials = []string{"members", "groups", "components"}
+
+// UpgradeDesignerV6 is the step from designer/app/v5 to v6: both are on envelope/v3 with mankit/v5's answers, so each answer keeps its data and takes v6's form and contract.
+// The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v4 to design/v5; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it.
+// v6 names looks, not styles: a Config's rules give then.looks where v5 gave then.styles, each item kept as written.
+// v6 adds the air around and inside a box: a Board's resolved spacing drops the dials members, groups and components, the Board and a Config's settings give the built-in spacing unit, and every box style, a Board's and a Config's kind styles, takes the built-in air: margin normal, and padding normal for a group and none for any other box, with a Board box's air in pixels.
+// The limit: the step cannot see a design's own rules, nor how its old dials would round to steps, so it gives every answer the built-in air and unit; nw-designer project migrate, which reads each design whole and moves its dials to rules, is the authority for a design's own air.
+func UpgradeDesignerV6(v5 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(v5, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV5 {
+		return nil, fmt.Errorf("not a designer/app/v5 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v5", kind), v5); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v5 %s: %w", kind, err)
+	}
+	doc["data"] = swapForm(doc["data"], designFormV4, designFormV5)
+	doc["apiVersion"] = designerV6
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v5 %s has no source", kind)
+	}
+	source["contract"] = "v6"
+	if data, ok := doc["data"].(map[string]any); ok {
+		switch kind {
+		case "Board":
+			upBoardAir(data)
+		case "Config":
+			upConfigAir(data)
+			upConfigLooks(data)
+		}
+	}
+	return encodeChecked(doc, DesignerSchema("v6", kind))
+}
+
+// upBoardAir drops a v5 Board's old dials, gives it the built-in unit, and gives each box in every view its built-in air, a group (by data.groups) its padding.
+func upBoardAir(data map[string]any) {
+	if resolved, ok := data["resolved"].(map[string]any); ok {
+		if display, ok := resolved["display"].(map[string]any); ok {
+			if spacing, ok := display["spacing"].(map[string]any); ok {
+				for _, dial := range oldDials {
+					delete(spacing, dial)
+				}
+			}
+		}
+	}
+	data["spacingUnit"] = builtInUnit
+	groups, _ := data["groups"].(map[string]any)
+	views, _ := data["styles"].(map[string]any)
+	for _, v := range views {
+		things, _ := v.(map[string]any)
+		for id, t := range things {
+			element, ok := t.(map[string]any)
+			if !ok {
+				continue
+			}
+			style, ok := element["style"].(map[string]any)
+			if !ok || !isBox(style) {
+				continue
+			}
+			_, group := groups[id]
+			giveAir(style, group)
+			element["marginPx"] = airPx(style["margin"])
+			element["paddingPx"] = airPx(style["padding"])
+		}
+	}
+}
+
+// upConfigAir gives a v5 Config's settings the built-in unit, said as built in, and each kind style its built-in air, kind Group its padding.
+func upConfigAir(data map[string]any) {
+	if settings, ok := data["settings"].(map[string]any); ok {
+		settings["spacingUnit"] = builtInUnit
+		if entries, ok := settings["entries"].(map[string]any); ok {
+			entries["spacing-unit"] = "built-in"
+		}
+	}
+	kinds, _ := data["kindStyles"].(map[string]any)
+	for kind, s := range kinds {
+		if style, ok := s.(map[string]any); ok {
+			giveAir(style, kind == "Group")
+		}
+	}
+}
+
+// upConfigLooks moves each v5 Config rule's then.styles to then.looks (designer/v6 defs ruleThenWritten): each v5 style name is kept as written, a kebab word lookId takes; a design's own name is a custom look, which the step cannot give an id (nw-designer project migrate does), and a rule's own properties stay its own.
+func upConfigLooks(data map[string]any) {
+	rules, _ := data["rules"].([]any)
+	for _, r := range rules {
+		rule, _ := r.(map[string]any)
+		then, _ := rule["then"].(map[string]any)
+		if styles, ok := then["styles"]; ok {
+			then["looks"] = styles
+			delete(then, "styles")
+		}
+	}
+}
+
+// isBox reports whether a final style is a box's (designer/v4 defs boxStyle, which always has a fill) rather than a line's.
+func isBox(style map[string]any) bool {
+	_, ok := style["fill"]
+	return ok
+}
+
+// giveAir writes the built-in margin and padding into a box style.
+func giveAir(style map[string]any, group bool) {
+	style["margin"] = builtInAir
+	style["padding"] = noAir
+	if group {
+		style["padding"] = builtInAir
+	}
+}
+
+// airPx is a built-in step in pixels at the built-in unit: normal is half a unit, none nothing (designer/v6 defs spaceStep).
+func airPx(step any) float64 {
+	if step == builtInAir {
+		return builtInUnit / 2
+	}
+	return 0
 }
 
 // problemListsIn is where in its data a designer/app/v5 answer of kind keeps lists of problems that carry a level (designer/v5 defs' problem and boardProblem), found by reading the kind's schema, so the schemas are the one place that says it. Each path names the keys from the answer's data to a list.

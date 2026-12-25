@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/check.schema.json",
+  "title": "check",
+  "description": "Which checks ran, from check -o json with no check named: each one's exit and whether that is ok. Each named check answers its own report instead, with its findings. In contract v6 (designer/app/v6), its data as designer/v5's, but each check may say the fixes it offers.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always Check, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Check"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v5's check data, the same as designer/v4's (designer/v4/check.schema.json), each field referred to there, but each check may also list the fixes it offers.",
+          "type": "array",
+          "items": {
+            "description": "One check.",
+            "type": "object",
+            "properties": {
+              "check": {
+                "$ref": "../v4/check.schema.json#/allOf/1/properties/data/items/properties/check"
+              },
+              "exit": {
+                "$ref": "../v4/check.schema.json#/allOf/1/properties/data/items/properties/exit"
+              },
+              "ok": {
+                "$ref": "../v4/check.schema.json#/allOf/1/properties/data/items/properties/ok"
+              },
+              "fixes": {
+                "description": "The fixes this check offers for what it found, each one a change nw-designer can make, so a reader can offer it (a button) and decides nothing about it. Left out or empty when the check offers none.",
+                "type": "array",
+                "items": {
+                  "description": "One fix.",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "description": "The fix's id, a stable lowercase word such as rename-field, never reused for another fix and unique among one check's fixes, so the check's name and this id name exactly one fix, by which a reader or a script asks for it.",
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                    },
+                    "name": {
+                      "description": "Short words for the fix, to show on its button.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "says": {
+                      "description": "One line on what the fix changes, so a person knows before choosing it.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "count": {
+                      "description": "How many items the fix would change; 0 when it would change none.",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "keys": {
+                      "description": "The resources the fix changes, each by its id (32 lowercase hex, ADR-ID-1), so a reader can show which ones before it runs. It may list only some of them: count says how many the fix would change, and may be more than keys lists. Left out when the fix does not name them.",
+                      "type": "array",
+                      "items": {
+                        "description": "One resource's id.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "says",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "check",
+              "exit",
+              "ok"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

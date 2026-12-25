@@ -1,0 +1,51 @@
+{
+  "apiVersion": "naywee/designer/design/v5",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "settings": {
+      "spacing-unit": 40
+    },
+    "rules": [
+      {
+        "id": "groups-breathe",
+        "description": "Every group keeps wide air inside its wall.",
+        "given": {
+          "kind": "Group"
+        },
+        "then": {
+          "looks": {
+            "padding": "wide"
+          }
+        }
+      },
+      {
+        "id": "all-apart",
+        "given": "*",
+        "then": {
+          "looks": [
+            {
+              "margin": "wider"
+            }
+          ]
+        }
+      },
+      {
+        "id": "groups-calm-and-snug",
+        "given": {
+          "kind": "Group"
+        },
+        "then": {
+          "looks": [
+            "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+            {
+              "margin": "tighter"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
