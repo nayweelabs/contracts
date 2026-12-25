@@ -1,0 +1,36 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261225-d97a
+  title: Animate look field in designer v7
+  created_at: 2026-12-25T07:00:54.755Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999925494194
+  summary: designer/v7 opens with animate on a look
+  tags: [feature, 'product:contracts', 'epic:animations']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/animations/animate-v7
+  description: |
+    ## Why
+
+    MVP Animations (constitution KBN-20261224-9383), feature animate-field, step S1. One look property, `animate`, for boxes and links alike, beside v6 `pulse`, in contracts v7 (v6 is closed, D222). A rule gives it the way it gives every appearance, through `then.looks`.
+
+    ## What
+
+    - Open designer/v7: every answer of v6, on the design form design/v5 looks use.
+    - `animate` on a look: a built-in kind (idle the default; pulse, glow and blink for boxes and links; flow and dot for links only) or a custom animation's id, as `then.looks` holds a look's id. No colour field (D282).
+    - A kind a box cannot wear is refused by check, and an animation nobody defines is a notice naming it, so the schema refuses only the wrong shape.
+    - The field is in `nw-designer config`.
+    - Out: the `Animation` file kind (S5), pulse to animate (S3), Designer Go code.
+
+    ## Done when
+
+    - [ ] The field is in the contracts schema (v7), with a sample and the bad testdata set of a look file, and in config.
+    - [ ] The upgrade step from v6 is tested with samples of both versions.
+
+    ## Open
+
+    - none
