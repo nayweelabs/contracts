@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v6's apply data (designer/v6/apply.schema.json), as it says, but each entry is designer/v7 defs' written, so the component a dry run gives carries its Links' types.",
+          "description": "designer/v6's apply data, the same as designer/v4's (designer/v4/apply.schema.json): one entry per file apply wrote, in the order the files were first touched; empty when nothing was written. A refusal that changed nothing has an empty list, and a write that failed halfway still lists what it changed. Each entry is designer/v7 defs' written, which may carry the warnings the write raised for its file, as designer/v6's does, and whose component, given on a dry run, is designer/v7 defs component, its Links with their types.",
           "type": "array",
           "items": {
             "$ref": "defs.schema.json#/$defs/written"
