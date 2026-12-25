@@ -1,0 +1,42 @@
+asyncapi: 3.0.0
+info:
+  title: designer events with upgrade steps
+  version: v7
+  description: >-
+    Designer contract v7's events on event/v2, sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v7's events.asyncapi.yaml, the same as there: designer/v5's, referred to in v5's catalog as events.asyncapi.yaml does, and designer.project.upgraded and designer.notice.shown, referred to in events.asyncapi.yaml, and designer.project-upgrade.stepped, one step of an upgrade of one project, as project migrate handed it to the board. events.asyncapi.yaml stays as released (CT-RULE-1), so the new event is listed here, and this file is designer/v7's whole catalog.
+channels:
+  events:
+    address: /api/events
+    messages:
+      boardChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/boardChanged'
+      layoutChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/layoutChanged'
+      featuresChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/featuresChanged'
+      metaChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/metaChanged'
+      runsChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/runsChanged'
+      streamGapped:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/streamGapped'
+      projectUpgraded:
+        $ref: 'events.asyncapi.yaml#/components/messages/projectUpgraded'
+      noticeShown:
+        $ref: 'events.asyncapi.yaml#/components/messages/noticeShown'
+      projectUpgradeStepped:
+        $ref: '#/components/messages/projectUpgradeStepped'
+operations:
+  sendEvents:
+    action: send
+    channel:
+      $ref: '#/channels/events'
+components:
+  messages:
+    projectUpgradeStepped:
+      name: designer.project-upgrade.stepped
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.project-upgrade.stepped.schema.json

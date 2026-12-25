@@ -1,0 +1,23 @@
+{
+  "specversion": "1.0",
+  "id": "7d2e4b1a9c3f5e80-2",
+  "source": "/designer/shop",
+  "type": "designer.project-upgrade.stepped",
+  "subject": "shop",
+  "time": "2026-12-25T12:00:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "project": "shop",
+    "step": {
+      "event": "refused",
+      "text": "nothing was changed; next: update nw-designer, then run `nw-designer project migrate shop` again",
+      "design": "shop",
+      "step": "design files",
+      "code": "unsupported_form",
+      "file": "design.yml",
+      "why": "design.yml is in naywee/designer/design/v6, newer than this nw-designer reads",
+      "next": "update"
+    }
+  },
+  "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b9c7c989f97918e1-01"
+}

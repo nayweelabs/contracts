@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/designer.project-upgrade.stepped.schema.json",
+  "title": "project upgrade stepped",
+  "description": "One step of an upgrade of one project, as nw-designer project migrate handed it to the board (POST /api/projects/{project}/upgrade, project-upgrade-report): sent as each step happens, so the Console shows the run live, under the command's own trace id, before designer.project.upgraded ends it. On event/v2, it names who ran the upgrade (actor) when that is known. A reader that knows only designer/v7's events.asyncapi.yaml does not know this type; a reader ignores any event type it does not know.",
+  "allOf": [
+    {
+      "$ref": "../../event/v2/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the project e-designer serves, /designer/<project>.",
+          "$ref": "../v4/defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always designer.project-upgrade.stepped (ADR-E2).",
+          "const": "designer.project-upgrade.stepped"
+        },
+        "subject": {
+          "description": "The name of the project being upgraded, the same as data's project, since the upgrade is about the project as a whole and not one design in it.",
+          "$ref": "../v4/defs.schema.json#/$defs/projectName"
+        },
+        "data": {
+          "description": "The step: which project, and the step as project migrate told it.",
+          "type": "object",
+          "required": [
+            "project",
+            "step"
+          ],
+          "properties": {
+            "project": {
+              "description": "The name of the project being upgraded, so a reader names it without reading the source.",
+              "$ref": "../v4/defs.schema.json#/$defs/projectName"
+            },
+            "step": {
+              "description": "The step, as the migrate stream sends it (designer/v7 project-migrate-step).",
+              "$ref": "project-migrate-step.schema.json"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
