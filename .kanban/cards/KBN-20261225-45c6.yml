@@ -1,0 +1,44 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261225-45c6
+  title: Project upgraded event in designer/v7
+  created_at: 2026-12-25T11:24:20.061Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999925494194
+  summary: designer.project.upgraded on event/v2 in designer/v7, and the migrate code aliases_written_out
+  tags: [feature, 'epic:animations', 'feature:project-upgraded', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/animations/project-upgraded
+  description: |
+    #feature
+
+    # Project upgraded event in designer/v7
+
+    ## Why
+
+    An upgrade of a project should show in the Console in plain words (designer D357/D358). designer#722 needs an event to send it on, and jarvis D392 asked for this contract. Designer v6 builds also write YAML aliases out in full at read time (designer#716), so project migrate needs a code for that.
+
+    ## What
+
+    - `designer.project.upgraded`, a CloudEvent on event/v2, in a new designer/v7 events catalog that refers to designer/v5's six messages and adds this one.
+    - v7's own `eventType` in defs: designer/v4's enum plus the new name (CT-RULE-1).
+    - The word `aliases_written_out` in designer/v6 project-migrate's two open `code` descriptions, and nothing else.
+    - The catalog test follows refs into other files.
+    - A sample, good and bad testdata, and the README line.
+
+    ## Done when
+
+    - [x] The event schema, its sample and its testdata are in designer/v7, and the v7 catalog lists the event.
+    - [x] v7 defs `eventType` takes v4's names and designer.project.upgraded.
+    - [x] v6 project-migrate's `code` descriptions name aliases_written_out, with nothing else in v6 changed.
+    - [x] A broken `../v5` ref in a catalog fails `go test`.
+    - [x] gofmt, go vet ./... and go test -count=1 ./... pass.
+
+    ## Open
+
+    - designer#722 points designer's catalog test at v7's catalog, which follows the ../v5 refs.
+    - designer's Events PR on designer epic/animations (the catalog and v7 rule shapes that name live events) will use v7 eventType.
