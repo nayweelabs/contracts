@@ -1,0 +1,23 @@
+{
+  "apiVersion": "elderlygate/example/app/v2",
+  "kind": "Greeting",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "2.0.0",
+    "contract": "v2"
+  },
+  "data": {
+    "size": 7.0,
+    "order": 9007199254740993
+  },
+  "errors": [
+    {
+      "apiVersion": "elderlygate/contracts/problem/v1",
+      "kind": "Problem",
+      "type": "refused",
+      "reason": "token",
+      "detail": "The request came without the app's token."
+    }
+  ]
+}
