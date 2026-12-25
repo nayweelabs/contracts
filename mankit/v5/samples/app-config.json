@@ -1,0 +1,25 @@
+{
+  "apiVersion": "naywee/garden/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "garden"
+  },
+  "spec": {
+    "theme": "nord",
+    "queue.wait": "45s",
+    "notify.as.question.show": "question",
+    "notify.as.success.show": "toast",
+    "notify.as.info.show": "standard",
+    "notify.as.warning.show": "standard",
+    "notify.as.error.show": "standard",
+    "notify.as.harvest.show": "toast",
+    "notify.as.fallback": "warning",
+    "notify.question.place": "center",
+    "notify.toast.place": "top-right",
+    "notify.toast.time": "10s",
+    "notify.standard.place": "bottom-right",
+    "notify.arrange.undo.kind": "toast",
+    "notify.arrange.undo.place": "top-center",
+    "notify.arrange.undo.time": "15s"
+  }
+}
