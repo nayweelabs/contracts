@@ -1,0 +1,28 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261225-13a9
+  title: notify.* keys in mankit/v5 app-config
+  created_at: 2026-12-25T10:48:57.394Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999925494194
+  tags: [feature, 'feature:notice-config', 'product:contracts', 'epic:notifications']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+
+    MVP Notifications, card 2a. The notification module's settings (meaning to display kind, place, time, the Undo after Arrange) are mankit's shared keys, so every app reads them the same way. mankit/v5 has no app-config yet.
+
+    ## What
+
+    - A new file mankit/v5/app-config.schema.json, on mankit/v4 app-config: the notify.* keys of plan.md's settings, notify.as.<word>.show by patternProperties, and an unknown notify. key refused.
+    - Its sample, more good samples and bad samples.
+
+    ## Done when
+
+    - [ ] mankit/v5 app-config takes every `notify.*` key and `notify.as.<word>.show` by pattern, and refuses an unknown `notify.` key.
+
+    ## Open
