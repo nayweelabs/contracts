@@ -20,7 +20,7 @@ spec:
 
     ## What
 
-    - New files in mankit/v5 only (CT-RULE-1: notice, notice.shown and notice-list are released and do not change): notice-send.schema.json, the body of POST /api/notices, a notice or a page question with `choices`; notice.asked.schema.json, the `<product>.notice.asked` event the module tells for a page's choices question.
+    - New files in mankit/v5 only (CT-RULE-1: notice, notice.shown and notice-list are released and do not change): notice-send.schema.json, the body of POST /api/notices, a notice of any meaning but question (a question/v2 is a server change waiting for a yes, which the page does not own; a notice with its question is a bad sample) or a page question with `choices`; notice.asked.schema.json, the `<product>.notice.asked` event the module tells for a page's choices question.
     - Samples, good and bad samples in testdata, and the README listing.
 
     ## Done when

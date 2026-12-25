@@ -2,10 +2,24 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/mankit/v5/notice-send.schema.json",
   "title": "notice send",
-  "description": "The body of POST /api/notices, what a page sends mankit's notice module to tell a person something itself, so its message is mapped, logged and shown as every other sender's (D458, D460): either a notice (mankit/v5 notice) or a page question, a question the page asks with its own choices. The module answers with what it shows, as mankit/v5 notice.shown for a notice and mankit/v5 notice.asked for a page question. Its trace id comes with the request's traceparent header, never in here. No apiVersion: it is a request body, and the path names its form.",
+  "description": "The body of POST /api/notices, what a page sends mankit's notice module to tell a person something itself, so its message is mapped, logged and shown as every other sender's (D458, D460): either a notice (mankit/v5 notice) of any meaning but question, or a page question, a question the page asks with its own choices. The module answers with what it shows, as mankit/v5 notice.shown for a notice and mankit/v5 notice.asked for a page question. Its trace id comes with the request's traceparent header, never in here. No apiVersion: it is a request body, and the path names its form.",
   "oneOf": [
     {
-      "$ref": "notice.schema.json"
+      "description": "A notice the page tells, any meaning but question: a notice's question is question/v2, a change on the server waiting for a yes, which a page does not own, so a page asks only with its own choices.",
+      "allOf": [
+        {
+          "$ref": "notice.schema.json"
+        },
+        {
+          "not": {
+            "properties": {
+              "meaning": {
+                "const": "question"
+              }
+            }
+          }
+        }
+      ]
     },
     {
       "$ref": "#/$defs/question"
@@ -33,7 +47,7 @@
           "$ref": "notice.schema.json#/properties/details"
         },
         "choices": {
-          "description": "The answers the person picks from, in the order the page shows them; at least one, as a question with nothing to pick is no question. Each value is given once.",
+          "description": "The answers the person picks from, in the order the page shows them; at least one, as a question with nothing to pick is no question. A value given twice is the sender's error; the module refuses it.",
           "type": "array",
           "minItems": 1,
           "items": {
