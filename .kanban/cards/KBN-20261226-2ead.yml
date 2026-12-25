@@ -1,0 +1,34 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261226-2ead
+  title: Config list rows name their group
+  created_at: 2026-12-25T23:41:55.668Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999962747097
+  summary: 'mankit/v6 config-list: each row''s group'
+  tags: [feature, 'feature:stream-retention', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/config-groups/stream-retention
+  description: |
+    ## Why
+
+    Stream retention MVP. Designer's Settings "Values in use" shows config keys grouped (General, Queue, Retention › Events, Retention › Logs, ...). The grouping rule lives in mankit (settings.Group / settings.Grouped, mankit v5.17.0), and the page must not copy it (G-STACK-7, one home per fact), so mankit's config-list answer carries each row's group. mankit/v5 config-list is released (CT-RULE-1), so the field comes in a new version.
+
+    ## What
+
+    - mankit/v6 config-list: mankit/v5's ConfigList with an optional row field group, the heading the row sits under as config list and --help Environment print it, rows in the order to show them; one CT-RULE-7 marker on each optional field.
+    - Sample, good and bad cases, and UpgradeMankitV6 moving a v5 ConfigList with no group; every other kind refused, as UpgradeMankitV5 does.
+
+    ## Done when
+
+    - [ ] mankit/v6 config-list takes a row with and without group.
+    - [ ] It refuses a group that is not a string or is empty.
+    - [ ] UpgradeMankitV6 moves a mankit/v5 ConfigList.
+
+    ## Open
+
+    none
