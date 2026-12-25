@@ -28,5 +28,6 @@ apiversion/v1/      every apiVersion form, the old forms it replaces and its kin
   - `x-missing: none`: a missing field means none, which by the field's type is no value, an empty list or an empty map.
   - `x-default: <rule-name>`: the value is worked out by a rule written once in contracts' shared reader; the name must name a rule that exists there.
   - In such a version, every optional field written in the version's own files has exactly one of the three, and a required field has none. A shape it points to in another folder's released version gets its markers in that folder's own new version.
+  - An empty value (no value, an empty list, an empty map) is written as `x-missing: none`, never as a `default`.
   - A product's versions written before this rule get no markers, as a released version never changes (CT-RULE-1). Their defaults are written once, in the upgrade step to the product's first version with markers (CT-RULE-3).
   - Once a version is released, changing a marker or its value is a new version (CT-RULE-1, G-CODE-9).

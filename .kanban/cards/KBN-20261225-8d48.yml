@@ -20,7 +20,7 @@ spec:
     ## What
 
     - A rule in contracts' constitution/tech-stack.md that says what three schema markers mean: `default`, `x-missing: none` and `x-default: <rule-name>`.
-    - It also says: it covers schema versions first written after it; exactly one marker per optional field in the version's own files, none on a required field; older versions get no markers, their defaults are written once, in the upgrade step to the product's first version with markers; once a version is released, changing a marker or its value is a new version.
+    - It also says: it covers schema versions first written after it; exactly one marker per optional field in the version's own files, none on a required field; an empty value is written as `x-missing: none`, never as a `default`; older versions get no markers, their defaults are written once, in the upgrade step to the product's first version with markers; once a version is released, changing a marker or its value is a new version.
     - Markers only in new versions; no schema file changes here (CT-RULE-1).
     - Check whether the draft 2020-12 checks in the Go tests (CT-STACK-2) accept unknown `x-` keywords.
 
