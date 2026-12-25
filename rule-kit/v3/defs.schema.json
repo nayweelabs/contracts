@@ -528,7 +528,24 @@
             "not": {
               "const": "always"
             }
-          }
+          },
+          "contains": {
+            "description": "An event line: a bare event, or a map whose key is an on… word.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/bareEvent"
+              },
+              {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "$ref": "#/$defs/eventName"
+                }
+              }
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
         },
         {
           "description": "The when map (2c): keys and values as in when items, every key AND. A path written twice is a YAML duplicate key, so the whole file is refused.",
@@ -584,6 +601,101 @@
                     }
                   ]
                 }
+              }
+            ]
+          },
+          "not": {
+            "description": "At most one on… event: no two event keys together.",
+            "anyOf": [
+              {
+                "required": [
+                  "onCreate",
+                  "onDelete"
+                ]
+              },
+              {
+                "required": [
+                  "onCreate",
+                  "onChange"
+                ]
+              },
+              {
+                "required": [
+                  "onCreate",
+                  "onIdleFor"
+                ]
+              },
+              {
+                "required": [
+                  "onCreate",
+                  "onLoad"
+                ]
+              },
+              {
+                "required": [
+                  "onCreate",
+                  "onEvent"
+                ]
+              },
+              {
+                "required": [
+                  "onDelete",
+                  "onChange"
+                ]
+              },
+              {
+                "required": [
+                  "onDelete",
+                  "onIdleFor"
+                ]
+              },
+              {
+                "required": [
+                  "onDelete",
+                  "onLoad"
+                ]
+              },
+              {
+                "required": [
+                  "onDelete",
+                  "onEvent"
+                ]
+              },
+              {
+                "required": [
+                  "onChange",
+                  "onIdleFor"
+                ]
+              },
+              {
+                "required": [
+                  "onChange",
+                  "onLoad"
+                ]
+              },
+              {
+                "required": [
+                  "onChange",
+                  "onEvent"
+                ]
+              },
+              {
+                "required": [
+                  "onIdleFor",
+                  "onLoad"
+                ]
+              },
+              {
+                "required": [
+                  "onIdleFor",
+                  "onEvent"
+                ]
+              },
+              {
+                "required": [
+                  "onLoad",
+                  "onEvent"
+                ]
               }
             ]
           },
