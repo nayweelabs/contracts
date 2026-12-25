@@ -3,7 +3,9 @@ package contracts
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"net/url"
 	"sort"
@@ -1141,10 +1143,20 @@ func inFS(path string) bool {
 }
 
 // decodeAsWritten reads b into v with each number a json.Number, so a step writes 7.0 and a whole number past 2^53 back as written, and the file says the same after its upgrade.
+// Like json.Unmarshal it refuses data after the value, and an empty or cut input gets json.Unmarshal's text.
 func decodeAsWritten(b []byte, v any) error {
 	dec := json.NewDecoder(bytes.NewReader(b))
 	dec.UseNumber()
-	return dec.Decode(v)
+	if err := dec.Decode(v); err != nil {
+		if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
+			return errors.New("unexpected end of JSON input")
+		}
+		return err
+	}
+	if _, err := dec.Token(); err != io.EOF {
+		return errors.New("invalid character after top-level value")
+	}
+	return nil
 }
 
 // encodeChecked writes doc as the steps write every answer, and checks it meets schema, so a step never hands on an answer its version refuses.
