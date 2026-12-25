@@ -1,0 +1,44 @@
+apiVersion: app/kanban/v1
+kind: Epic
+metadata:
+  id: KBN-20261226-dfdf
+  title: 'Rules: given / when / then (contracts)'
+  created_at: 2026-12-25T23:34:36.901Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: refined
+  order: 0.96875
+  summary: 'MVP Rules: given / when / then, the contracts steps'
+  tags: [epic, 'mvp:rules-gwt', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  key: rules-gwt
+  description: |
+    ## Why
+
+    MVP Rules: given / when / then (owner D534, MVP card KBN-20261226-16ca on the constitution board): one rule format written as given, when and then, for every rule in the org. This repo's part is below. Plan: https://claude.ai/artifact/9Ebs84XSk2yHajaW6YfG2z. Design page (the grammar; it wins where the plan differs): https://claude.ai/artifact/9dnBAjFnYxc6rtyhRvvnf6.
+
+    ## What
+
+    Epic id: rules-gwt
+
+    Steps in this repo, one card each:
+    - 1.1 rule-kit/v3 schema and grammar (KBN-20261226-2973)
+    - 1.2 Upgrade step v2 to v3 (KBN-20261226-8763)
+    - 1.3 Designer v9: rules point to rule-kit/v3, metadata and change event (KBN-20261226-a774)
+    - 1.4 Release contracts with 1.1 to 1.3 (KBN-20261226-52cd)
+
+    The epic branch is `epic/rules-gwt`. A step PR merges into it after an independent review and green CI. The epic goes to main with the owner.
+
+    ## Done when
+
+    - [ ] Every card of the steps above is Done and the epic merges to main with the owner. No new major.
+  features:
+    - id: rule-v3-schema
+      what: 'Step 1.1: rule-kit/v3 schema and grammar'
+    - id: rule-v3-upgrade
+      what: 'Step 1.2: Upgrade step v2 to v3'
+    - id: designer-v9
+      what: 'Step 1.3: Designer v9: rules point to rule-kit/v3, metadata and change event'
+    - id: contracts-release
+      what: 'Step 1.4: Release contracts with 1.1 to 1.3'

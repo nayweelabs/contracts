@@ -1,0 +1,31 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261226-2973
+  title: 1.1 rule-kit/v3 schema and grammar
+  created_at: 2026-12-25T23:34:35.971Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: refined
+  order: 0.5
+  summary: 'Step 1.1: rule-kit/v3 schema and grammar'
+  tags: [feature, 'epic:rules-gwt', 'feature:rule-v3-schema', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/rule-v3-schema/grammar
+  description: |
+    ## Why
+
+    Step 1.1 of the MVP Rules: given / when / then (owner D534, MVP card KBN-20261226-16ca on the constitution board). Plan: https://claude.ai/artifact/9Ebs84XSk2yHajaW6YfG2z. Design page (the grammar; it wins where the plan differs): https://claude.ai/artifact/9dnBAjFnYxc6rtyhRvvnf6.
+
+    ## What
+
+    New folder rule-kit/v3 with `rule.schema.json` and `defs.schema.json`. Given, when (the six on... events, or `always`), then (looks, animate, badge, notify, run, event, each with an optional `for`). The Event kind. The reserved words. The write setting's shape with the explainer's value names. Good and bad sample files, including every YAML parse failure the design page lists. CT-RULE-1 holds: only a new folder; every optional field has one CT-RULE-7 marker, every field a description (CT-RULE-5), shapes are closed (CT-RULE-4).
+
+    ## Done when
+
+    - [ ] Every sample passes or fails as it should.
+    - [ ] The Default values 1.2 test passes for rule-kit/v3.
+    - [ ] Every optional field has the marker in the plan's table (plan, Defaults table): description, given, when, an event's conditions, onChange from and to, Event source, subject and data.* and a then item's `for` are `x-missing: none`; `notify.as` is `default: info`; `notify.to` is `x-missing: none`; `badge.text` is `x-missing: none`; `features.rules.write` is `x-missing: none`; write.change `default: field`, write.kind `default: word`, write.every `default: thing`, write.conditions `default: short`, write.always `default: always`, write.look `default: looks`, write.for `default: under`, write.notify `default: lines`; `metadata.created` and `metadata.changed` (at, by) are `x-missing: none`.
+    - [ ] Each value is checked against the design page; where one differs, the design page wins and the PR says so.
+    - [ ] CI is green.
