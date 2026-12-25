@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: time-twice-in-map-form
+spec:
+  given: Card
+  when: onCreate
+  then:
+    - animate: { name: glow, for: 3s }
+      for: 5s

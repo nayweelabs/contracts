@@ -914,12 +914,35 @@
               "$ref": "#/$defs/lookValue"
             },
             "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
               "$ref": "#/$defs/duration",
               "x-missing": "none"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "not": {
+            "required": [
+              "for",
+              "looks"
+            ],
+            "properties": {
+              "looks": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": " for "
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "for"
+                    ]
+                  }
+                ]
+              }
+            },
+            "description": "A time given twice: in the value (10b, 10c) and beside it."
+          }
         },
         {
           "description": "A then item that wear a look, the same as looks (9b).",
@@ -933,12 +956,35 @@
               "$ref": "#/$defs/lookValue"
             },
             "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
               "$ref": "#/$defs/duration",
               "x-missing": "none"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "not": {
+            "required": [
+              "for",
+              "look"
+            ],
+            "properties": {
+              "look": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": " for "
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "for"
+                    ]
+                  }
+                ]
+              }
+            },
+            "description": "A time given twice: in the value (10b, 10c) and beside it."
+          }
         },
         {
           "description": "A then item that play an animation.",
@@ -952,12 +998,35 @@
               "$ref": "#/$defs/animateValue"
             },
             "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
               "$ref": "#/$defs/duration",
               "x-missing": "none"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "not": {
+            "required": [
+              "for",
+              "animate"
+            ],
+            "properties": {
+              "animate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": " for "
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "for"
+                    ]
+                  }
+                ]
+              }
+            },
+            "description": "A time given twice: in the value (10b, 10c) and beside it."
+          }
         },
         {
           "description": "A then item that show a badge.",
@@ -971,12 +1040,31 @@
               "$ref": "#/$defs/badgeValue"
             },
             "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
               "$ref": "#/$defs/duration",
               "x-missing": "none"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "not": {
+            "required": [
+              "for",
+              "badge"
+            ],
+            "properties": {
+              "badge": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "for"
+                    ]
+                  }
+                ]
+              }
+            },
+            "description": "A time given twice: in the value (10b, 10c) and beside it."
+          }
         },
         {
           "description": "A then item that tell a person something.",
@@ -1149,23 +1237,111 @@
               "x-missing": "none"
             },
             "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
               "$ref": "#/$defs/duration",
               "x-missing": "none"
             }
           },
           "additionalProperties": false,
           "not": {
-            "description": "A for with no looks, look, animate or badge key.",
-            "required": [
-              "for"
-            ],
-            "properties": {
-              "looks": false,
-              "look": false,
-              "animate": false,
-              "badge": false
-            }
+            "description": "A for with no looks, look, animate or badge key, or a time given twice: in a value (10b, 10c) and as the map's for.",
+            "anyOf": [
+              {
+                "required": [
+                  "for"
+                ],
+                "properties": {
+                  "looks": false,
+                  "look": false,
+                  "animate": false,
+                  "badge": false
+                }
+              },
+              {
+                "required": [
+                  "for",
+                  "looks"
+                ],
+                "properties": {
+                  "looks": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": " for "
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "for"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "for",
+                  "look"
+                ],
+                "properties": {
+                  "look": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": " for "
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "for"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "for",
+                  "animate"
+                ],
+                "properties": {
+                  "animate": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": " for "
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "for"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "for",
+                  "badge"
+                ],
+                "properties": {
+                  "badge": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "for"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
           }
         }
       ]
