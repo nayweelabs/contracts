@@ -1,0 +1,15 @@
+{
+  "text": "The box Login page could not be saved. Try again.",
+  "meaning": "error",
+  "details": {
+    "type": "refused",
+    "reason": "changed",
+    "detail": "layout.yml changed since it was read",
+    "at": [
+      {
+        "file": "layout.yml",
+        "path": "boxes.3f9a"
+      }
+    ]
+  }
+}

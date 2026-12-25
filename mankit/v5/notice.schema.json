@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/notice.schema.json",
+  "title": "notice",
+  "description": "What a sender (a rule, the board, the server) hands mankit's notice module to tell a person something: plain text, a meaning and, when it has any, technical details. The sender says what happened; the module decides how it shows (mankit/v5 notice.shown), so a notice names no display kind, place or time. Its trace id comes with the sender's context, never in here. No apiVersion: it is a part, carried in notice.shown.",
+  "type": "object",
+  "required": [
+    "text",
+    "meaning"
+  ],
+  "properties": {
+    "text": {
+      "description": "What happened, in plain words for a person, naming a thing by its title, never its id. A code, id, path or raw error text goes in details instead, so the person reads only words.",
+      "type": "string",
+      "minLength": 1
+    },
+    "meaning": {
+      "description": "What the message means to the person, an open word the settings map to a display kind (notify.as.<word>.show), so a sender never names a display. Known words: question: it waits for the person's answer; success: something the person did worked; info: just so the person knows, not a result of their action; warning: something may need the person's care; error: something failed, critical included. A word the settings do not map is still shown, as the fallback meaning (notify.as.fallback), so a new word needs only a settings line (CT-RULE-1).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "details": {
+      "description": "The technical details, shown only in a closed Technical details part with Copy: the codes, ids, paths and raw error text a person does not need to read. Its fields are problem/v2's, each meaning what it says there, so a message about a problem carries the problem's own words; left out when there are none.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "type": {
+          "$ref": "../../problem/v2/problem.schema.json#/properties/type"
+        },
+        "reason": {
+          "$ref": "../../problem/v2/problem.schema.json#/properties/reason"
+        },
+        "detail": {
+          "$ref": "../../problem/v2/problem.schema.json#/properties/detail"
+        },
+        "at": {
+          "$ref": "../../problem/v2/problem.schema.json#/properties/at"
+        }
+      },
+      "additionalProperties": false
+    },
+    "question": {
+      "description": "The change waiting for the person's yes, as question/v2's data, so the answer goes back as question/v2 says. Given exactly when the meaning is question.",
+      "$ref": "../../question/v2/question.schema.json#/allOf/1/properties/data"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "meaning": {
+            "const": "question"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "question"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "question"
+          ]
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
