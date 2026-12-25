@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/reader/thing/v2/defs.schema.json",
+  "description": "The shapes thing.schema.json refers to, in another file.",
+  "$defs": {
+    "part": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "count": { "type": "integer", "default": 1 }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "type": { "enum": ["about", "flow"], "x-default": "link-type-by-ends" }
+      }
+    }
+  }
+}
