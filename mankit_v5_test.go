@@ -126,30 +126,46 @@ func TestAnAppClosesMankitV5Spec(t *testing.T) {
 	if err := schema.Validate(config(`{"beds": 3, "queue.wait": "10s", "notify.toast.time": "10s", "notify.as.ping.show": "toast", "retention.logs.days": 7}`)); err != nil {
 		t.Errorf("a good config is refused: %v", err)
 	}
-	for name, spec := range map[string]string{
-		"a typo of the app's key":    `{"bedz": 3}`,
-		"a typo of a mankit key":     `{"queue.wat": "10s"}`,
-		"a typo of a notify key":     `{"notify.toast.tiem": "10s"}`,
-		"fallback as a meaning word": `{"notify.as.fallback.show": "toast"}`,
-		// refused by the app's closure; mankit/v5's own retention rule is proved by testdata/bad/mankit/v5/app-config/a-typo-in-a-retention-key.json
-		"a typo of a retention key": `{"retention.logs.dayz": 7}`,
+	const mankitSpec = "https://schemas.naywee.com/mankit/v5/app-config.schema.json#/$defs/spec"
+	mankitOnly, err := c.Compile(mankitSpec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	closure := appID + "#/properties/spec/unevaluatedProperties"
+	// Each bad case names the keyword location that must refuse it. A key mankit refuses is also unevaluated, so the app's closure refuses it too; a closure case is therefore one mankit/v5 $defs.spec alone takes.
+	for name, bad := range map[string]struct{ spec, at string }{
+		"a typo of the app's key":    {`{"bedz": 3}`, closure},
+		"a typo of a mankit key":     {`{"queue.wat": "10s"}`, closure},
+		"a typo of a notify key":     {`{"notify.toast.tiem": "10s"}`, mankitSpec + "/propertyNames"},
+		"fallback as a meaning word": {`{"notify.as.fallback.show": "toast"}`, mankitSpec + "/propertyNames"},
+		// mankit/v5's own retention rule alone is also proved by testdata/bad/mankit/v5/app-config/a-typo-in-a-retention-key.json
+		"a typo of a retention key": {`{"retention.logs.dayz": 7}`, mankitSpec + "/allOf/1/propertyNames"},
 	} {
 		var refused *jsonschema.ValidationError
-		if err := schema.Validate(config(spec)); !errors.As(err, &refused) {
-			t.Errorf("%s is taken: %s", name, spec)
-		} else if !refusedBy(refused, "unevaluatedProperties", "propertyNames") {
-			t.Errorf("%s is refused, but not by unevaluatedProperties or propertyNames: %v", name, err)
+		if err := schema.Validate(config(bad.spec)); !errors.As(err, &refused) {
+			t.Errorf("%s is taken: %s", name, bad.spec)
+		} else if !refusedAt(refused, bad.at) {
+			t.Errorf("%s is refused, but not at %s: %v", name, bad.at, err)
+		}
+		if bad.at == closure {
+			doc, err := jsonschema.UnmarshalJSON(strings.NewReader(bad.spec))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := mankitOnly.Validate(doc); err != nil {
+				t.Errorf("%s is meant for the app's closure, but mankit/v5 $defs.spec refuses it: %v", name, err)
+			}
 		}
 	}
 }
 
-// refusedBy reports whether e or one of its causes is a refusal at one of the keywords, its schema location ending in /<keyword>.
-func refusedBy(e *jsonschema.ValidationError, keywords ...string) bool {
-	if i := strings.LastIndex(e.SchemaURL, "/"); i >= 0 && slices.Contains(keywords, e.SchemaURL[i+1:]) {
+// refusedAt reports whether e or one of its causes is a refusal at the keyword location at.
+func refusedAt(e *jsonschema.ValidationError, at string) bool {
+	if e.SchemaURL == at {
 		return true
 	}
 	for _, c := range e.Causes {
-		if refusedBy(c, keywords...) {
+		if refusedAt(c, at) {
 			return true
 		}
 	}
