@@ -54,7 +54,7 @@
                   "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/writesInto"
                 },
                 "traverses": {
-                  "description": "The link labels whose lines are hops a request takes, the call graph (features.edges selectors traverses), in lower case, each once. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list types only the Links that say none, each Link whose label it names read as flow.",
+                  "description": "The link labels whose lines are hops a request takes, the call graph (features.edges selectors traverses), in lower case, each once; the built-in definitions name calls and, since designer/app/v7, led to. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list types only the Links that say none, each Link whose label it names read as flow.",
                   "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/traverses"
                 },
                 "annotates": {

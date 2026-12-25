@@ -530,7 +530,8 @@
         }
       ],
       "traverses": [
-        "calls"
+        "calls",
+        "led to"
       ],
       "writesInto": [
         "store"
