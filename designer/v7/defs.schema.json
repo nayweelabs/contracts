@@ -90,7 +90,7 @@
           ]
         },
         "base": {
-          "description": "The look this one starts from, its spec.base (designer/v6 defs lookId); absent when it starts from nothing.",
+          "description": "The look this one starts from (designer/v6 defs lookId), a copy for the list of what the look says itself: its spec.base, which look show gives as own.base and which is the truth where the two differ; absent when it starts from nothing.",
           "$ref": "../v6/defs.schema.json#/$defs/lookId"
         },
         "file": {
