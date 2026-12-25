@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/config.schema.json",
   "title": "config",
-  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v7 (designer/app/v7), its data as designer/v6's, but each look in use may say how it moves (designer/v7 defs styleProperties, animate).",
+  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v7 (designer/app/v7), its data as designer/v6's, but each look in use may say how it moves (designer/v7 defs styleProperties, animate), and each kind style its animation resolved (designer/v7 defs boxStyle).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v6's config data (designer/v6/config.schema.json), each field referred to there, but its styles are on designer/v7 defs, with animate.",
+          "description": "designer/v6's config data (designer/v6/config.schema.json), each field referred to there, but its styles and kind styles are on designer/v7 defs, with animate.",
           "type": "object",
           "properties": {
             "sections": {
@@ -75,7 +75,14 @@
               "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/colors"
             },
             "kindStyles": {
-              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/kindStyles"
+              "description": "designer/v6 config's kindStyles, as their description says, each on designer/v7 defs boxStyle, so a kind's swatch moves as its boxes do.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/kindStyles/propertyNames"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/boxStyle"
+              }
             },
             "labelStyles": {
               "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/labelStyles"

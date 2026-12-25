@@ -1517,7 +1517,14 @@
             "margin": "normal",
             "padding": "none",
             "edge-color": "bad",
-            "pulse": true
+            "pulse": true,
+            "animate": {
+              "kind": "glow",
+              "speed": "normal",
+              "strength": "medium",
+              "repeat": "forever",
+              "rest": "none"
+            }
           },
           "marginPx": 21,
           "paddingPx": 0

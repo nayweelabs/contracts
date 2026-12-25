@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks.",
+  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks.",
   "type": "object",
   "properties": {
     "lookParts": {
@@ -10,6 +10,9 @@
     },
     "styleProperties": {
       "$ref": "#/$defs/styleProperties"
+    },
+    "elementStyle": {
+      "$ref": "#/$defs/elementStyle"
     }
   },
   "additionalProperties": false,
@@ -55,6 +58,238 @@
           "$ref": "#/$defs/animate"
         }
       }
+    },
+    "animationResolved": {
+      "description": "How a box or a line moves on the board, worked out by e-designer from the animate of the look it wears: a built-in kind, or a custom animation followed through its bases to the built-in they end in, every step filled from its bases and the built-in defaults. It exists so the page draws every animation in one place, custom steps included, and never reads an animation file or decides a default. Every field is given; no colour is (D282), as an animation moves in the thing's own colours. Absent on a style, the thing is idle.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "The built-in kind the animation ends in: idle (still), pulse (the edge pulses), glow (a soft light in the thing's own border colour grows and fades), blink (the whole thing fades to about a quarter strength and back), flow (dashes run along the line) or dot (a dot travels from one end to the other); flow and dot are a line's alone.",
+          "enum": [
+            "idle",
+            "pulse",
+            "glow",
+            "blink",
+            "flow",
+            "dot"
+          ]
+        },
+        "speed": {
+          "description": "How fast it moves, the resolved speed step: slow, normal or fast, a step and never a time, so the page keeps one timing for each.",
+          "enum": [
+            "slow",
+            "normal",
+            "fast"
+          ]
+        },
+        "strength": {
+          "description": "How far it moves, the resolved strength step: soft, medium or strong.",
+          "enum": [
+            "soft",
+            "medium",
+            "strong"
+          ]
+        },
+        "repeat": {
+          "description": "How often it runs: forever, 3-times, or once.",
+          "enum": [
+            "forever",
+            "3-times",
+            "once"
+          ]
+        },
+        "rest": {
+          "description": "What the thing keeps when the reader asks for reduced motion and nothing moves: none adds nothing, thicker-border a thicker border (a box's), thicker-line a thicker line (a line's); the look's own colour and border stay either way.",
+          "enum": [
+            "none",
+            "thicker-border",
+            "thicker-line"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "speed",
+        "strength",
+        "repeat",
+        "rest"
+      ],
+      "additionalProperties": false
+    },
+    "boxStyle": {
+      "description": "designer/v6 defs' boxStyle, each property as it says, with animate, the box's animation resolved: how a box is drawn and how it moves once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing.",
+      "type": "object",
+      "properties": {
+        "fill": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/fill"
+        },
+        "border-color": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/border-color"
+        },
+        "border-style": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/border-style"
+        },
+        "border-width": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/border-width"
+        },
+        "text-color": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/text-color"
+        },
+        "edge-color": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/edge-color"
+        },
+        "icon": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/icon"
+        },
+        "icon-color": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/icon-color"
+        },
+        "mark": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/mark"
+        },
+        "badge": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/badge"
+        },
+        "labels": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/labels"
+        },
+        "fade": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/fade"
+        },
+        "margin": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/margin"
+        },
+        "padding": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/padding"
+        },
+        "pulse": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/pulse"
+        },
+        "animate": {
+          "description": "How the box moves, resolved (animationResolved): never flow or dot, a line's alone, and never the rest thicker-line, as nw-designer check refuses a look with either on a box. Given only when the box's look animates: absent, the box stands still.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/animationResolved"
+            },
+            {
+              "properties": {
+                "kind": {
+                  "not": {
+                    "enum": [
+                      "flow",
+                      "dot"
+                    ]
+                  }
+                },
+                "rest": {
+                  "not": {
+                    "const": "thicker-line"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "fill",
+        "border-color",
+        "border-style",
+        "border-width",
+        "text-color",
+        "fade",
+        "margin",
+        "padding"
+      ],
+      "additionalProperties": false
+    },
+    "lineStyle": {
+      "description": "designer/v4 defs' lineStyle, each property as it says, with animate, the line's animation resolved: how a line is drawn and how it moves, worked out by e-designer.",
+      "type": "object",
+      "properties": {
+        "line-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/line-color"
+        },
+        "line-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/line-style"
+        },
+        "line-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/line-width"
+        },
+        "text": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/text"
+        },
+        "fade": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/fade"
+        },
+        "animate": {
+          "description": "How the line moves, resolved (animationResolved): never the rest thicker-border, a box's alone, as nw-designer check refuses a look with it on a link. Given only when the line's look animates: absent, the line stands still.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/animationResolved"
+            },
+            {
+              "properties": {
+                "rest": {
+                  "not": {
+                    "const": "thicker-border"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "line-color",
+        "line-style",
+        "line-width",
+        "fade"
+      ],
+      "additionalProperties": false
+    },
+    "elementStyle": {
+      "description": "designer/v6 defs' elementStyle, each field as it says, its style on the v7 boxStyle and lineStyle, which say how the thing moves: how one block, group or line is drawn in one view.",
+      "type": "object",
+      "properties": {
+        "style": {
+          "description": "The final style: a box style for a block, a finding or a group, a line style for a line, each with its animation resolved (designer/v7 boxStyle and lineStyle).",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/boxStyle"
+            },
+            {
+              "$ref": "#/$defs/lineStyle"
+            }
+          ]
+        },
+        "applied": {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/properties/applied"
+        },
+        "rules": {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/properties/rules"
+        },
+        "marginPx": {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/properties/marginPx"
+        },
+        "paddingPx": {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/properties/paddingPx"
+        }
+      },
+      "required": [
+        "style",
+        "applied",
+        "rules"
+      ],
+      "oneOf": [
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/oneOf/0"
+        },
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/oneOf/1"
+        }
+      ],
+      "additionalProperties": false
     }
   }
 }
