@@ -1,6 +1,7 @@
 package contracts_test
 
 import (
+	"errors"
 	"regexp"
 	"slices"
 	"strings"
@@ -29,12 +30,22 @@ func TestMankitV5SpecKeyListsMatchItsProperties(t *testing.T) {
 			properties = append(properties, name)
 		}
 	}
+	// Each of these key groups is closed by its own propertyNames enum; one dropped whole must fail here too.
+	closed := map[string]bool{"notify.": false, "retention.": false}
 	found := 0
+	// JSON Schema cannot $ref a patternProperties key, so each pattern a propertyNames branch takes must be a patternProperties key too.
+	var patterns, taken []string
 	for _, part := range parts {
+		for p := range asMap(part["patternProperties"]) {
+			patterns = append(patterns, p)
+		}
 		var prefix string
 		var enum []string
 		for _, branch := range asList(asMap(part["propertyNames"])["anyOf"]) {
 			b := asMap(branch)
+			if p, ok := b["pattern"].(string); ok {
+				taken = append(taken, p)
+			}
 			if p, ok := asMap(b["not"])["pattern"].(string); ok {
 				if m := prefixPattern.FindStringSubmatch(p); m != nil {
 					prefix = m[1] + "."
@@ -51,6 +62,7 @@ func TestMankitV5SpecKeyListsMatchItsProperties(t *testing.T) {
 			t.Fatalf("a propertyNames enum %v has no not-pattern ^<word>(\\.|$) beside it", enum)
 		}
 		found++
+		closed[prefix] = true
 		var want []string
 		for _, name := range properties {
 			if strings.HasPrefix(name, prefix) {
@@ -65,6 +77,16 @@ func TestMankitV5SpecKeyListsMatchItsProperties(t *testing.T) {
 	}
 	if found == 0 {
 		t.Fatal("no propertyNames enum in $defs.spec")
+	}
+	slices.Sort(patterns)
+	slices.Sort(taken)
+	if !slices.Equal(patterns, taken) {
+		t.Errorf("propertyNames takes the patterns %v, but patternProperties names %v", taken, patterns)
+	}
+	for prefix, ok := range closed {
+		if !ok {
+			t.Errorf("the %s* keys have no propertyNames enum in $defs.spec", prefix)
+		}
 	}
 }
 
@@ -104,17 +126,50 @@ func TestAnAppClosesMankitV5Spec(t *testing.T) {
 	if err := schema.Validate(config(`{"beds": 3, "queue.wait": "10s", "notify.toast.time": "10s", "notify.as.ping.show": "toast", "retention.logs.days": 7}`)); err != nil {
 		t.Errorf("a good config is refused: %v", err)
 	}
-	for name, spec := range map[string]string{
-		"a typo of the app's key":    `{"bedz": 3}`,
-		"a typo of a mankit key":     `{"queue.wat": "10s"}`,
-		"a typo of a notify key":     `{"notify.toast.tiem": "10s"}`,
-		"fallback as a meaning word": `{"notify.as.fallback.show": "toast"}`,
-		"a typo of a retention key":  `{"retention.logs.dayz": 7}`,
+	const mankitSpec = "https://schemas.naywee.com/mankit/v5/app-config.schema.json#/$defs/spec"
+	mankitOnly, err := c.Compile(mankitSpec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	closure := appID + "#/properties/spec/unevaluatedProperties"
+	// Each bad case names the keyword location that must refuse it. A key mankit refuses is also unevaluated, so the app's closure refuses it too; a closure case is therefore one mankit/v5 $defs.spec alone takes.
+	for name, bad := range map[string]struct{ spec, at string }{
+		"a typo of the app's key":    {`{"bedz": 3}`, closure},
+		"a typo of a mankit key":     {`{"queue.wat": "10s"}`, closure},
+		"a typo of a notify key":     {`{"notify.toast.tiem": "10s"}`, mankitSpec + "/propertyNames"},
+		"fallback as a meaning word": {`{"notify.as.fallback.show": "toast"}`, mankitSpec + "/propertyNames"},
+		// mankit/v5's own retention rule alone is also proved by testdata/bad/mankit/v5/app-config/a-typo-in-a-retention-key.json
+		"a typo of a retention key": {`{"retention.logs.dayz": 7}`, mankitSpec + "/allOf/1/propertyNames"},
 	} {
-		if schema.Validate(config(spec)) == nil {
-			t.Errorf("%s is taken: %s", name, spec)
+		var refused *jsonschema.ValidationError
+		if err := schema.Validate(config(bad.spec)); !errors.As(err, &refused) {
+			t.Errorf("%s is taken: %s", name, bad.spec)
+		} else if !refusedAt(refused, bad.at) {
+			t.Errorf("%s is refused, but not at %s: %v", name, bad.at, err)
+		}
+		if bad.at == closure {
+			doc, err := jsonschema.UnmarshalJSON(strings.NewReader(bad.spec))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := mankitOnly.Validate(doc); err != nil {
+				t.Errorf("%s is meant for the app's closure, but mankit/v5 $defs.spec refuses it: %v", name, err)
+			}
 		}
 	}
+}
+
+// refusedAt reports whether e or one of its causes is a refusal at the keyword location at.
+func refusedAt(e *jsonschema.ValidationError, at string) bool {
+	if e.SchemaURL == at {
+		return true
+	}
+	for _, c := range e.Causes {
+		if refusedAt(c, at) {
+			return true
+		}
+	}
+	return false
 }
 
 func asMap(v any) map[string]any {
