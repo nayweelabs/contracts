@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/apply.schema.json",
   "title": "apply",
-  "description": "What apply answers: every file the documents it took were written to, so a reader knows each resource's file and sha256 after the write. In contract v7 (designer/app/v7), its data as designer/v6's.",
+  "description": "What apply answers: every file the documents it took were written to, so a reader knows each resource's file and sha256 after the write. In contract v7 (designer/app/v7), its data as designer/v6's; but the component a dry run gives is designer/v7 defs component, its Links with their types.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,8 +31,11 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v6's apply answer (designer/v6/apply.schema.json).",
-          "$ref": "../v6/apply.schema.json#/allOf/1/properties/data"
+          "description": "designer/v6's apply data (designer/v6/apply.schema.json), as it says, but each entry is designer/v7 defs' written, so the component a dry run gives carries its Links' types.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/written"
+          }
         }
       }
     }

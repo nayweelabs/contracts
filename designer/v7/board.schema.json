@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/board.schema.json",
   "title": "board",
-  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v7 (designer/app/v7), its data as designer/v6's, but each box and line it draws says how it moves, its animation resolved (designer/v7 defs animationResolved).",
+  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v7 (designer/app/v7), its data as designer/v6's, but each box and line it draws says how it moves, its animation resolved (designer/v7 defs animationResolved); and each Link that leaves a component or a group may say its type, about or flow (designer/v7 defs link).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v6's board data (designer/v6/board.schema.json), each field referred to there, but its styles are on designer/v7 defs elementStyle, with each thing's animation resolved.",
+          "description": "designer/v6's board data (designer/v6/board.schema.json), each field referred to there, but its styles are on designer/v7 defs elementStyle, with each thing's animation resolved, and its components and groups are on designer/v7 defs component and group, so each Link that leaves one may say its type.",
           "type": "object",
           "properties": {
             "contents": {
@@ -41,10 +41,24 @@
               "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/resolved"
             },
             "components": {
-              "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/components"
+              "description": "designer/v6 board's components, as their description says, each on designer/v7 defs component, so each Link that leaves a component may say its type, about or flow.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/components/propertyNames"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/component"
+              }
             },
             "groups": {
-              "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/groups"
+              "description": "designer/v6 board's groups, as their description says, each on designer/v7 defs group, so each Link that leaves a group may say its type, about or flow.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/groups/propertyNames"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/group"
+              }
             },
             "layoutSha256": {
               "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/layoutSha256"
