@@ -1,0 +1,18 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261225-fbfa
+  title: 'Designer v7: link type about/flow'
+  created_at: 2026-12-25T13:20:39.263Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: in-progress
+  order: 0.5
+  tags: [feat, 'epic:animations', 'product:designer']
+  work:
+    agent: claude-opus-5-5
+  description: "Link types, step 1 (owner D419, jarvis D420). Plan: https://claude.ai/artifact/9dnBAjFnYxc6rtyhRvvnf6 sections 4.x. It joins designer/v7 on epic/animations under the freeze exception: new files and fields only, and no released byte changes.\n\nA Link gets `type`: `about` (no direction, no arrow; a finding on a thing) or `flow` (from → to, with an arrow). v7 takes a new design form, design/v6.\n\nDone when:\n- [ ] Link `type` (about|flow) is described in the design/v6 form (designer/v7 defs), and annotates/traverses are gone from the config there\n- [ ] the forms row naywee/designer/design/v6 and the v7 README/forms notes say what changed\n- [ ] the link upgrade step types every link of today's samples: annotates → about; traverses and \"led to\" → flow; a finding at either end → about; otherwise flow, noted \"type guessed\"\n- [ ] the project-migrate answer lists the type step\n- [ ] samples plus good/bad cases (an about link, a flow link, a bad type); `go test ./...` passes\n"
+  summary: Link type about/flow in designer/v7, design form design/v6
+  lifecycle:
+    active_at: 2026-12-25T13:20:49.266Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
