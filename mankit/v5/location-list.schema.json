@@ -48,7 +48,7 @@
                 "x-missing": "none"
               },
               "capBytes": {
-                "description": "The most bytes the place may use before the app removes its oldest records, its retention size-mb (mankit/v5 app-config) in bytes, so a page shows usedBytes next to it; absent when the place has no cap, as for the app's data folder.",
+                "description": "The most bytes the place may use before the app removes its oldest records, its retention size-mb (mankit/v5 app-config) times 1048576 (a megabyte is 2^20 bytes), so a page shows usedBytes next to it; absent when the place has no cap, as for the app's data folder.",
                 "type": "integer",
                 "minimum": 0,
                 "x-missing": "none"
