@@ -19,6 +19,26 @@
       "allOf": [
         {
           "$ref": "../v4/app-config.schema.json#/$defs/spec"
+        },
+        {
+          "propertyNames": {
+            "description": "A retention key is one this schema names; any other key that starts with retention, such as a typo, a nested retention map or the reserved retention.notifications.days and retention.notifications.size-mb (kept for a notifications stream that does not exist yet), is refused. Keys that do not start with retention are the app's to close. propertyNames marks no key as evaluated, so an app that closes spec with unevaluatedProperties still refuses a typo. The enum lists exactly the retention keys of properties; a test keeps the two lists the same.",
+            "anyOf": [
+              {
+                "not": {
+                  "pattern": "^retention(\\.|$)"
+                }
+              },
+              {
+                "enum": [
+                  "retention.events.days",
+                  "retention.events.size-mb",
+                  "retention.logs.days",
+                  "retention.logs.size-mb"
+                ]
+              }
+            ]
+          }
         }
       ],
       "type": [
