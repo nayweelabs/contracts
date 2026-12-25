@@ -26,5 +26,5 @@ spec:
     ## Done when
 
     - [x] The release PR is open, with the release notes in its body
-    - [ ] The fresh full review approves it, and CI is green
-    - [ ] It goes to jarvis for the owner's approval
+    - [x] The fresh full review approves it, and CI is green
+    - [x] It goes to jarvis for the owner's approval
