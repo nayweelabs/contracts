@@ -900,7 +900,7 @@
       "additionalProperties": false
     },
     "thenItem": {
-      "description": "One action of then: exactly one action key, plus an optional for (N3), run in order.",
+      "description": "One action of then: exactly one action key (N3), run in order. Only looks, look, animate and badge may have a for beside them (the design's then table); notify, the four meaning keys, run and event never do.",
       "oneOf": [
         {
           "description": "A then item that wear a look (9a, the written default).",
@@ -988,11 +988,6 @@
             "notify": {
               "description": "Tell a person something.",
               "$ref": "#/$defs/notify"
-            },
-            "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
-              "$ref": "#/$defs/duration",
-              "x-missing": "none"
             }
           },
           "additionalProperties": false
@@ -1007,11 +1002,6 @@
             "info": {
               "description": "Tell the owner something that means info (11c): the same as notify with to: owner and as: info.",
               "$ref": "#/$defs/template"
-            },
-            "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
-              "$ref": "#/$defs/duration",
-              "x-missing": "none"
             }
           },
           "additionalProperties": false
@@ -1026,11 +1016,6 @@
             "warning": {
               "description": "Tell the owner something that means warning (11c): the same as notify with to: owner and as: warning.",
               "$ref": "#/$defs/template"
-            },
-            "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
-              "$ref": "#/$defs/duration",
-              "x-missing": "none"
             }
           },
           "additionalProperties": false
@@ -1045,11 +1030,6 @@
             "error": {
               "description": "Tell the owner something that means error (11c): the same as notify with to: owner and as: error.",
               "$ref": "#/$defs/template"
-            },
-            "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
-              "$ref": "#/$defs/duration",
-              "x-missing": "none"
             }
           },
           "additionalProperties": false
@@ -1064,11 +1044,6 @@
             "success": {
               "description": "Tell the owner something that means success (11c): the same as notify with to: owner and as: success.",
               "$ref": "#/$defs/template"
-            },
-            "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
-              "$ref": "#/$defs/duration",
-              "x-missing": "none"
             }
           },
           "additionalProperties": false
@@ -1083,11 +1058,6 @@
             "run": {
               "description": "Run a program.",
               "$ref": "#/$defs/run"
-            },
-            "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
-              "$ref": "#/$defs/duration",
-              "x-missing": "none"
             }
           },
           "additionalProperties": false
@@ -1102,11 +1072,6 @@
             "event": {
               "description": "Send a CloudEvent.",
               "$ref": "#/$defs/event"
-            },
-            "for": {
-              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning.",
-              "$ref": "#/$defs/duration",
-              "x-missing": "none"
             }
           },
           "additionalProperties": false
@@ -1114,7 +1079,7 @@
       ]
     },
     "then": {
-      "description": "What the rule does, in order. A list holds one action per item (looks, look, animate, badge, notify, the four meaning keys, run, event), each with an optional for. A map with no list (11d) is one item, its for its helper, and several action keys in it all happen, like a list (decided 25 Dec); then: {} is switched off. A state rule gives looks, animate and badge with no for; a moment rule may notify, run, send an event, and give looks that say for.",
+      "description": "What the rule does, in order. A list holds one action per item (looks, look, animate, badge, notify, the four meaning keys, run, event); looks, look, animate and badge may have an optional for. A map with no list (11d) is one item, its for its helper, and several action keys in it all happen, like a list (decided 25 Dec); then: {} is switched off. A state rule gives looks, animate and badge with no for; a moment rule may notify, run, send an event, and give looks that say for.",
       "anyOf": [
         {
           "description": "The actions, in order.",
@@ -1125,7 +1090,7 @@
           }
         },
         {
-          "description": "The then map (11d): its action keys all happen; empty is switched off.",
+          "description": "The then map (11d): its action keys all happen; empty is switched off. A for in it needs a looks, look, animate or badge key beside it.",
           "type": "object",
           "properties": {
             "looks": {
@@ -1189,7 +1154,19 @@
               "x-missing": "none"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "not": {
+            "description": "A for with no looks, look, animate or badge key.",
+            "required": [
+              "for"
+            ],
+            "properties": {
+              "looks": false,
+              "look": false,
+              "animate": false,
+              "badge": false
+            }
+          }
         }
       ]
     },
