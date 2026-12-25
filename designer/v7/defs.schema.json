@@ -546,6 +546,7 @@
           "$ref": "../v4/defs.schema.json#/$defs/component/properties/writable"
         },
         "calls": {
+          "description": "A block's calls, the flow Links between blocks, each way, so the hexagon check, the edges check and the page read one call graph; absent for a component that is not a block. Since designer/app/v7 a Link is a call when its type is flow (designer/v7 defs link); a Link that says no type is typed from its label first, as that field says, so a label in features.edges traverses still makes a call.",
           "$ref": "../v4/defs.schema.json#/$defs/component/properties/calls"
         },
         "notes": {
