@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/revision.schema.json",
+  "title": "revision",
+  "description": "Where each part of a design the board shows stands now, from describe revision: one cheap fingerprint per part, so a reader asks often and fetches only the parts whose fingerprint moved. In contract v7 (designer/app/v7), its data as designer/v6's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v7: the form of nw-designer's answers in contract v7, designer/v6's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v7"
+        },
+        "kind": {
+          "description": "Always Revision, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Revision"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v7, the contract version this schema belongs to.",
+              "const": "v7"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's revision answer (designer/v6/revision.schema.json).",
+          "$ref": "../v6/revision.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}

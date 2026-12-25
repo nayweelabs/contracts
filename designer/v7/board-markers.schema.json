@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/board-markers.schema.json",
+  "title": "board-markers",
+  "description": "The markers each box of a design draws, from GET …/designs/{design}/board/markers, worked out by Go from the design's markers.yml (designer/v6 markers-file.schema.json). In contract v7 (designer/app/v7), its data as designer/v6's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v7: the form of nw-designer's answers in contract v7, designer/v6's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v7"
+        },
+        "kind": {
+          "description": "Always BoardMarkers, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "BoardMarkers"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v7, the contract version this schema belongs to.",
+              "const": "v7"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's board-markers answer (designer/v6/board-markers.schema.json).",
+          "$ref": "../v6/board-markers.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}

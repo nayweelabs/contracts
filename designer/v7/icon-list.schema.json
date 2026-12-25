@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/icon-list.schema.json",
+  "title": "icon-list",
+  "description": "Every icon a design may name in a style (defs iconName), from GET …/designs/{design}/icons: the built-in line icons and the files of the design's icons folder, so a person picks one and the board fetches each picture by its name. In contract v7 (designer/app/v7), its data as designer/v6's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v7: the form of nw-designer's answers in contract v7, designer/v6's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v7"
+        },
+        "kind": {
+          "description": "Always IconList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "IconList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v7, the contract version this schema belongs to.",
+              "const": "v7"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's icon-list answer (designer/v6/icon-list.schema.json).",
+          "$ref": "../v6/icon-list.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}

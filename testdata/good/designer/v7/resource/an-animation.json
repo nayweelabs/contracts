@@ -1,0 +1,33 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "Resource",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.3.0",
+    "contract": "v7"
+  },
+  "data": {
+    "kind": "Animation",
+    "id": "0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c",
+    "name": "ANI-1",
+    "path": "animation/0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c.yml",
+    "text": "apiVersion: naywee/designer/design/v5\nkind: Animation\nmetadata:\n  id: 0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c\n  name: ANI-1\n  title: Slow glow\nspec:\n  base: glow\n  speed: slow\n  strength: soft\n  description: Waiting on someone outside the team.\n",
+    "document": {
+      "apiVersion": "naywee/designer/design/v5",
+      "kind": "Animation",
+      "metadata": {
+        "id": "0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c",
+        "name": "ANI-1",
+        "title": "Slow glow"
+      },
+      "spec": {
+        "base": "glow",
+        "speed": "slow",
+        "strength": "soft",
+        "description": "Waiting on someone outside the team."
+      }
+    }
+  },
+  "errors": []
+}

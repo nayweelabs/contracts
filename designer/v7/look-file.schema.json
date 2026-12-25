@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/look-file.schema.json",
+  "title": "LookFile",
+  "description": "A look of a design, filed as look/<id>.yml in the form naywee/designer/design/v5: the appearance of one thing, its fill, border, text and icon colours, icon, border style and width, a link's line parts and, since designer/app/v7, how it moves (animate). It is the one home of a custom look: definitions.yml holds no looks map (definitions-file). A box picks a look, built-in or custom, in a rule's then.looks or its own ui-design.styles; a look never says which thing wears it, as rules alone do that (ADR-STYLE-1). It names no other resource of the design but its base, so it can be shared as one file. The form is design/v5's, as designer/v6 look-file says it; v7 types animate, which design/v5's open spec already allowed, so a v6 reader keeps the file and leaves animate as written.",
+  "allOf": [
+    {
+      "description": "A Look is a resource of the design: checked as defs document, so its id is a resource id and it has a name (ADR-ID-1).",
+      "$ref": "../v6/defs.schema.json#/$defs/document"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/designer/design/v5, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+      "const": "naywee/designer/design/v5"
+    },
+    "kind": {
+      "description": "Always Look.",
+      "const": "Look"
+    },
+    "metadata": {
+      "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata"
+    },
+    "spec": {
+      "description": "What the look says (designer/v7 defs lookParts): the style parts, animate, an optional base and an optional description, what the look means; the spec stays open (CT-RULE-4), a key not known is allowed. A look with none wears its base unchanged.",
+      "$ref": "defs.schema.json#/$defs/lookParts"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata"
+  ],
+  "additionalProperties": false
+}
