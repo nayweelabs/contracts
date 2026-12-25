@@ -219,7 +219,26 @@
           "$ref": "#/$defs/every"
         },
         {
-          "$ref": "#/$defs/path"
+          "description": "A bare kind or path, never a bare from, to or always and never an on… word (no event in given), as in a given key.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/path"
+            }
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "enum": [
+                  "from",
+                  "to",
+                  "always"
+                ]
+              },
+              {
+                "pattern": "^on[A-Z]"
+              }
+            ]
+          }
         },
         {
           "description": "One path and what it is tested against.",
