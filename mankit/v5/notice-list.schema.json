@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/notice-list.schema.json",
+  "title": "notice list",
+  "description": "The NoticeList answer on envelope/v3, GET /api/notices: the bell's history, the messages the server showed, read from its log file so they outlast a restart, as many as the log still keeps. A page with live events off reads it when the bell opens (ADR-E9).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always NoticeList, so a reader knows the answer is the bell's history.",
+          "const": "NoticeList"
+        },
+        "data": {
+          "description": "Each message the server showed, newest first, as the notice.shown event it sent, so the bell draws history and live messages alike, each with its trace id.",
+          "type": "array",
+          "items": {
+            "$ref": "notice.shown.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}
