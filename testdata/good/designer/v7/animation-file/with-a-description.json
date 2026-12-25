@@ -1,0 +1,13 @@
+{
+  "apiVersion": "naywee/designer/design/v5",
+  "kind": "Animation",
+  "metadata": {
+    "id": "3e5a7c9b1d2f4e6a8c0b2d4f6a8e1c3b",
+    "name": "ANI-3",
+    "title": "Arriving"
+  },
+  "spec": {
+    "base": "flow",
+    "description": "**New** work arriving from the queue."
+  }
+}
