@@ -13,7 +13,7 @@
     "mark": "custom",
     "for": "box",
     "base": "kind-risk",
-    "file": "look/5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c.yml",
+    "path": "look/5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c.yml",
     "own": {
       "base": "kind-risk",
       "fill": "warn-soft",

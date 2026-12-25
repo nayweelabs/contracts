@@ -27,14 +27,14 @@
         "mark": "custom",
         "for": "box",
         "base": "kind-risk",
-        "file": "look/5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c.yml"
+        "path": "look/5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c.yml"
       },
       {
         "key": "8b41f07c2d9e4a3b6c5d1e0f9a8b7c6d",
         "name": "Kind Blocker",
         "mark": "custom, replaces built-in",
         "for": "box",
-        "file": "look/8b41f07c2d9e4a3b6c5d1e0f9a8b7c6d.yml"
+        "path": "look/8b41f07c2d9e4a3b6c5d1e0f9a8b7c6d.yml"
       }
     ]
   },

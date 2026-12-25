@@ -63,7 +63,7 @@
       }
     },
     "lookRow": {
-      "description": "One look as look list gives it and look show starts with: which look it is, built-in or custom, and what it is for. Its fields are written here once; each answer closes the row itself (look-list, look). A built-in look has no file and is keyed by its word; a custom look is keyed by its id and lives in its file.",
+      "description": "One look as look list gives it and look show starts with: which look it is, built-in or custom, and what it is for. Its fields are written here once; each answer closes the row itself (look-list, look). A built-in look has no path and is keyed by its word; a custom look is keyed by its id and lives in its file.",
       "type": "object",
       "properties": {
         "key": {
@@ -93,8 +93,8 @@
           "description": "The look this one starts from (designer/v6 defs lookId), a copy for the list of what the look says itself: its spec.base, which look show gives as own.base and which is the truth where the two differ; absent when it starts from nothing.",
           "$ref": "../v6/defs.schema.json#/$defs/lookId"
         },
-        "file": {
-          "description": "The custom look's file, relative to the design, look/<id>.yml, its one home; absent for a built-in look.",
+        "path": {
+          "description": "The custom look's file, relative to the design, look/<id>.yml, its one home: the same path a Resource answer gives as path; absent for a built-in look.",
           "type": "string",
           "pattern": "^look/[0-9a-f]{32}\\.yml$"
         }
@@ -115,7 +115,7 @@
             }
           },
           "then": {
-            "description": "A built-in look is keyed by its word and has no file.",
+            "description": "A built-in look is keyed by its word and has no path.",
             "properties": {
               "key": {
                 "not": {
@@ -125,19 +125,19 @@
             },
             "not": {
               "required": [
-                "file"
+                "path"
               ]
             }
           },
           "else": {
-            "description": "A custom look is keyed by its id and names its file.",
+            "description": "A custom look is keyed by its id and names its path.",
             "properties": {
               "key": {
                 "$ref": "../v4/defs.schema.json#/$defs/resourceId"
               }
             },
             "required": [
-              "file"
+              "path"
             ]
           }
         },
