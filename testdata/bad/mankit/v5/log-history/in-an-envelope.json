@@ -1,6 +1,6 @@
 {
   "apiVersion": "naywee/garden/app/v1",
-  "kind": "EventHistory",
+  "kind": "LogHistory",
   "data": {
     "items": [
       {
