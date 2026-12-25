@@ -39,7 +39,7 @@
               "$ref": "look.schema.json#/allOf/1/properties/data"
             },
             "wears": {
-              "description": "Every block, group and line that would wear the look once written, drawn as the Board would draw it then (designer/v7 board's styles: per view, then by the thing's id); a view no wearer is drawn in is left out, and with no wearer the map is empty. A page swaps these things' drawn style for the draft's and resolves nothing.",
+              "description": "Every block, group and line that would wear the look once written, drawn as the Board would draw it then (designer/v7 board's styles: per view, then by the thing's id). A thing wears the look when the look is in any step of its drawn style: directly, by a rule or its own pick, or as the base of a look it wears, since both change how it draws. The draft changes no one's choice of look, so this lists every thing wearing the look as it draws with the draft and none drop out. A view no wearer is drawn in is left out, and with no wearer the map is empty. A page swaps these things' drawn style for the draft's and resolves nothing.",
               "$ref": "board.schema.json#/allOf/1/properties/data/properties/styles"
             },
             "writes": {
@@ -58,7 +58,7 @@
                   "description": "Each line the text dry run says before its files, without its dry-run mark, such as a raw colour it would name in definitions.yml colors or the built-in look the draft would replace; empty when it says none.",
                   "type": "array",
                   "items": {
-                    "description": "One line, as the text dry run prints it.",
+                    "description": "One line, as the text dry run prints it without its dry-run mark.",
                     "type": "string",
                     "minLength": 1
                   }
