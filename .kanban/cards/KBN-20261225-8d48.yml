@@ -8,9 +8,10 @@ metadata:
 spec:
   column: done
   order: 0.5
-  tags: ['product:contracts', 'feature:default-values', 'epic:default-values']
+  tags: ['product:contracts', 'epic:default-values', feature]
   work:
     agent: claude-opus-5
+    branch: feat/default-values/markers
   description: |
     ## Why
 
@@ -19,7 +20,7 @@ spec:
     ## What
 
     - A rule in contracts' constitution/tech-stack.md that says what three schema markers mean: `default`, `x-missing: none` and `x-default: <rule-name>`.
-    - It also says: exactly one marker per optional field in a new version; a required field has none; an older version's defaults live in its upgrade step, not in markers; changing a marker's value is a new version.
+    - It also says: it covers schema versions first written after it; exactly one marker per optional field in the version's own files, none on a required field; older versions get no markers, their defaults are written once, in the upgrade step to the product's first version with markers; once a version is released, changing a marker or its value is a new version.
     - Markers only in new versions; no schema file changes here (CT-RULE-1).
     - Check whether the draft 2020-12 checks in the Go tests (CT-STACK-2) accept unknown `x-` keywords.
 
@@ -36,3 +37,4 @@ spec:
   lifecycle:
     done_at: 2026-12-25T22:53:02.323Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+  summary: CT-RULE-7 says what the three default markers mean
