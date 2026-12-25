@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/empty-default/v1/thing.schema.json",
+  "type": "object",
+  "properties": {
+    "labels": { "type": "array", "default": [] },
+    "spec": { "type": "object", "default": {} },
+    "note": { "type": ["string", "null"], "default": null }
+  }
+}
