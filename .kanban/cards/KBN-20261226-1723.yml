@@ -28,7 +28,7 @@ spec:
     - [x] The checker and its unit tests.
     - [x] The turn-on list is there and empty.
     - [x] The rule-name list holds link-type-by-ends.
-    - [ ] CI is green on the ready PR.
+    - [x] CI is green on the ready PR.
 
     ## Open
 
