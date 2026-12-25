@@ -25,7 +25,7 @@
           "$ref": "../v4/defs.schema.json#/$defs/resourceId"
         },
         {
-          "description": "A built-in animation's kind, in kebab case, an open word, so a new built-in kind needs no new contract; never 8 or more lowercase hex characters, an id's prefix, as a name never is, so a cut-off id is refused rather than read as a word.",
+          "description": "A built-in animation's kind, in kebab case, an open word here, though a Board draws only the six kinds its animationResolved lists, so a new built-in kind is a new contract; never 8 or more lowercase hex characters, an id's prefix, as a name never is, so a cut-off id is refused rather than read as a word.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
           "not": {
