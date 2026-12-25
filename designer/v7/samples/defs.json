@@ -26,5 +26,12 @@
     "applied": [],
     "rules": []
   },
-  "eventType": "designer.project.upgraded"
+  "eventType": "designer.project.upgraded",
+  "link": {
+    "id": "24fc44e82d05d355b46959ce56da8ead",
+    "name": "RSK-3--about--CMP-LEDGER",
+    "to": "43da773104009297164d6c799af8c731",
+    "label": "affects",
+    "type": "about"
+  }
 }

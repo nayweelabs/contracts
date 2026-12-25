@@ -80,7 +80,8 @@
             "id": "821bec057626f8e306a4bcbd7a4e277d",
             "label": "calls",
             "name": "CMP-LOCKS--calls--CMP-LEDGER",
-            "to": "43da773104009297164d6c799af8c731"
+            "to": "43da773104009297164d6c799af8c731",
+            "type": "flow"
           }
         ],
         "name": "CMP-LOCKS",
@@ -229,7 +230,8 @@
             "id": "24fc44e82d05d355b46959ce56da8ead",
             "label": "related",
             "name": "CMP-KIOSK--related--CMP-LEDGER",
-            "to": "43da773104009297164d6c799af8c731"
+            "to": "43da773104009297164d6c799af8c731",
+            "type": "about"
           }
         ],
         "name": "CMP-KIOSK",
@@ -1109,7 +1111,8 @@
             "name": "LNK-12",
             "to": "92935535ab65450eca537189d86e8979",
             "label": "calls",
-            "sides": "r-l"
+            "sides": "r-l",
+            "type": "flow"
           }
         ]
       }

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/apply.schema.json",
   "title": "apply",
-  "description": "What apply answers: every file the documents it took were written to, so a reader knows each resource's file and sha256 after the write. In contract v7 (designer/app/v7), its data as designer/v6's.",
+  "description": "What apply answers: every file the documents it took were written to, so a reader knows each resource's file and sha256 after the write. In contract v7 (designer/app/v7), its data as designer/v6's; but the component a dry run gives is designer/v7 defs component, its Links with their types.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,8 +31,11 @@
           }
         },
         "data": {
-          "description": "The same data as designer/v6's apply answer (designer/v6/apply.schema.json).",
-          "$ref": "../v6/apply.schema.json#/allOf/1/properties/data"
+          "description": "designer/v6's apply data, the same as designer/v4's (designer/v4/apply.schema.json): one entry per file apply wrote, in the order the files were first touched; empty when nothing was written. A refusal that changed nothing has an empty list, and a write that failed halfway still lists what it changed. Each entry is designer/v7 defs' written, which may carry the warnings the write raised for its file, as designer/v6's does, and whose component, given on a dry run, is designer/v7 defs component, its Links with their types.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/written"
+          }
         }
       }
     }

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow), and what a look comes to in look show (lookResolved). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list, designer.project.upgraded and designer.notice.shown, since the list is a fixed enum and a released list gains no name (CT-RULE-1).",
+  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow), and what a look comes to in look show (lookResolved). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list, designer.project.upgraded and designer.notice.shown, since the list is a fixed enum and a released list gains no name (CT-RULE-1). v7 also lets a Link say what it is, its type, about or flow (link), which a component's and a group's Links carry (component and group, designer/v4 and designer/v6 defs' with their links on link), the board's components and groups, and the component apply gives on a dry run (written, designer/v6 defs' with its component on component); the board's legs (leg) and a block's findings (blockFindings), designer/v4 defs' with a Link that says a type read by it; the sample shows a typed link.",
   "type": "object",
   "properties": {
     "lookParts": {
@@ -16,6 +16,9 @@
     },
     "eventType": {
       "$ref": "#/$defs/eventType"
+    },
+    "link": {
+      "$ref": "#/$defs/link"
     }
   },
   "additionalProperties": false,
@@ -422,6 +425,287 @@
           "const": "designer.notice.shown"
         }
       ]
+    },
+    "link": {
+      "description": "One Link that leaves a component or a group, each field as designer/v4 defs' component links say it, with type: what the Link is, so the board knows whether to draw an arrow.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/id"
+        },
+        "name": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/name"
+        },
+        "to": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/to"
+        },
+        "label": {
+          "description": "Its label, as written. It says what the Link is only when the Link has no type, as type says; a Link with a type is read by its type, whatever its label.",
+          "type": "string"
+        },
+        "type": {
+          "description": "What the Link is, as its file says it, so the board reads it the same however it is labelled. about: this is about that, such as a finding on a card or a note on a block; it has no direction, so its from and to stay as written but mean nothing, and the board draws no arrow; a Link whose type is about reaches both its ends, each from the other, so for either end the other end is its from-resource, and a rule's linkedBy (designer/v6 defs ruleWhen) counts it at either end. flow: a hop in a flow, such as calls or sends to, from its from to its to, drawn with an arrow; a flow Link reaches only its to, whose from-resource is its from. Once a Link says a type, its type decides what it is, and features.edges annotates and traverses no longer do: a block's calls (component calls) and the Link a leg rides (designer/v7 defs leg) are flow Links, and a block's findings (designer/v7 defs blockFindings) and the items a marker rule without via counts (markers.yml, designer/v6 markers-file) are tied by about Links. Optional: a Link that says no type is read as before designer/app/v7, by its label, as designer/v4 and designer/v6 defs say: features.edges traverses and annotates decide what it is, and it reaches only its to, so a rule's linkedBy counts it at its to end only, even when its label is in annotates. A Link file whose spec.type is neither about nor flow is read from its label, and the Link in the answer says no type; the Board's problems and check's answer say it as a notice, code link_type_unread, its target the Link and its field spec.type.",
+          "enum": [
+            "about",
+            "flow"
+          ]
+        },
+        "sides": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/sides"
+        },
+        "badge": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/badge"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "to",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "description": "designer/v4 defs' component, each field as it says, but each Link that leaves it on designer/v7 defs link, so a Link may say its type: one component as the board reads it.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/id"
+        },
+        "name": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/name"
+        },
+        "kind": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/kind"
+        },
+        "title": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/title"
+        },
+        "role": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/role"
+        },
+        "severity": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/severity"
+        },
+        "status": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/status"
+        },
+        "tags": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/tags"
+        },
+        "caption": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/caption"
+        },
+        "views": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/views"
+        },
+        "where": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/where"
+        },
+        "group": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/group"
+        },
+        "release": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/release"
+        },
+        "start": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/start"
+        },
+        "implements": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/implements"
+        },
+        "operations": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/operations"
+        },
+        "reads": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/reads"
+        },
+        "writes": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/writes"
+        },
+        "probe": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/probe"
+        },
+        "service": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/service"
+        },
+        "body": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/body"
+        },
+        "links": {
+          "description": "The Links that leave it, each with where it goes and, when its file says one, its type (designer/v7 defs link).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        },
+        "outside": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/outside"
+        },
+        "writable": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/writable"
+        },
+        "calls": {
+          "description": "A block's calls, each way, so the hexagon check, the edges check and the page read one call graph; absent for a component that is not a block. Since designer/app/v7 a Link that says a type is a call when its type is flow (designer/v7 defs link); a Link that says no type is a call as before, when its label is in features.edges traverses.",
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/calls"
+        },
+        "notes": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/notes"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "title",
+        "tags",
+        "where",
+        "body",
+        "links",
+        "outside",
+        "writable"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "description": "designer/v6 defs' group, each field as it says, but each Link that leaves it on designer/v7 defs link, so a Link may say its type: one Group as e-designer reads it from its file.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/id"
+        },
+        "name": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/name"
+        },
+        "label": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/label"
+        },
+        "order": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/order"
+        },
+        "parent": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/parent"
+        },
+        "links": {
+          "description": "The Links that leave the group, each with where it goes and, when its file says one, its type (designer/v7 defs link), so a line can be drawn from a container.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "written": {
+      "description": "designer/v6 defs' written, each field and rule as it says, but its component on designer/v7 defs component, so a dry run's component carries its Links' types: one file a write touched.",
+      "type": "object",
+      "required": [
+        "event",
+        "file",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "event": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/event"
+        },
+        "file": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/file"
+        },
+        "kind": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/kind"
+        },
+        "id": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/id"
+        },
+        "name": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/name"
+        },
+        "before": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/before"
+        },
+        "after": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/after"
+        },
+        "component": {
+          "description": "The component the file would hold, read as the board reads it (designer/v7 defs component), its Links with their types; given only by apply on a dry run, as designer/v4 defs' written says.",
+          "$ref": "#/$defs/component"
+        },
+        "warnings": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/warnings"
+        }
+      },
+      "dependentRequired": {
+        "id": [
+          "kind"
+        ],
+        "kind": [
+          "id"
+        ]
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/written/allOf/0"
+        },
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/written/allOf/1"
+        },
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/written/allOf/2"
+        }
+      ]
+    },
+    "leg": {
+      "description": "designer/v4 defs' leg, each field as it says, but a Link that says a type (designer/v7 defs link) is ridden by its type, not its label: one leg of a flow.",
+      "type": "object",
+      "properties": {
+        "step": {
+          "$ref": "../v4/defs.schema.json#/$defs/leg/properties/step"
+        },
+        "from": {
+          "$ref": "../v4/defs.schema.json#/$defs/leg/properties/from"
+        },
+        "to": {
+          "$ref": "../v4/defs.schema.json#/$defs/leg/properties/to"
+        },
+        "link": {
+          "description": "The id of the Link the leg rides: a Link whose type is flow (designer/v7 defs link), or one that says no type and whose label the definitions name in features.edges.traverses, as before, and whose own from and to are this leg's from and to, either way. Only a Link drawn directly between the two ids counts; one ending on a group or frame that holds either of them does not. When several count, one drawn from from to to wins over one drawn the other way, then the id first in byte order. Null when none counts, and the board draws the leg without a link.",
+          "oneOf": [
+            {
+              "$ref": "../v4/defs.schema.json#/$defs/leg/properties/link/oneOf/0"
+            },
+            {
+              "$ref": "../v4/defs.schema.json#/$defs/leg/properties/link/oneOf/1"
+            }
+          ]
+        }
+      },
+      "required": [
+        "step",
+        "from",
+        "to",
+        "link"
+      ],
+      "additionalProperties": false
+    },
+    "blockFindings": {
+      "description": "designer/v4 defs' blockFindings, each field as it says, but a Link that says a type (designer/v7 defs link) attaches by its type, not its label: what is attached is every component tied to the block, in either direction, by a Link whose type is about, or by a Link that says no type and whose label annotates, as before. As in designer/v4, a Link between two blocks attaches the `to` block to the `from` block only, and the rules' onBlock still hides what it hides: what one block has attached.",
+      "type": "object",
+      "properties": {
+        "attached": {
+          "$ref": "../v4/defs.schema.json#/$defs/blockFindings/properties/attached"
+        }
+      },
+      "required": [
+        "attached"
+      ],
+      "additionalProperties": false
     }
   }
 }
