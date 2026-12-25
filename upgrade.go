@@ -801,7 +801,7 @@ const designerV5 = "naywee/designer/app/v5"
 
 // UpgradeDesignerV5 is the step from designer/app/v4 to v5: both are on envelope/v3, so each answer keeps its data and takes v5's form and contract;
 // every problem a v5 answer carries says its level, which a v4 problem never did: the step gives each one warning, as v4 never weighed a problem and none stopped its answer (v5 defs' level); a target it cannot know, so it adds none.
-// mankit's own answers move to mankit/v5, a FeatureList, LicenseShow, LicenseList, License or ConfigList by UpgradeMankitV5's step, the rest as mankit/v4 gives them (v5 has none of its own).
+// mankit's own answers move to mankit/v5, a FeatureList, LicenseShow, LicenseList, License, ConfigList or LocationList by UpgradeMankitV5's step, the rest as mankit/v4 gives them (v5 has none of its own).
 // v5 came so Designer could list a pro feature, such as the page's console (owner, 18 Dec 2026): a pro tier is mankit/v5's alone.
 func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
 	var doc map[string]any
@@ -1426,7 +1426,7 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, "mankit/v4/license-file.schema.json")
 }
 
-// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License, ConfigList): v5 only adds the tier pro, a license row's products and a config row's source, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, a LicenseShow's counts take pro, 0 as v4 has no pro feature, and a ConfigList row's source is file when the file sets it, else default, as v4 read no flag or variable, and a secret v4 showed as <hidden> is redacted, its value left out. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License, ConfigList, LocationList): v5 only adds the tier pro, a license row's products, a config row's source and a place's used and cap sizes, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, a LicenseShow's counts take pro, 0 as v4 has no pro feature, and a ConfigList row's source is file when the file sets it, else default, as v4 read no flag or variable, and a secret v4 showed as <hidden> is redacted, its value left out. A LocationList keeps its rows as they are, with no sizes, as v4 measured none. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
 func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	var head struct {
 		Kind string `json:"kind"`
