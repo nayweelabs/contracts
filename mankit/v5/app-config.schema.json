@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/app-config.schema.json",
+  "title": "app config",
+  "description": "An app's config.yaml in its form <org>/<app>/config/v1, as mankit/v4 app-config gives it, with mankit's notification keys added to spec: notify.*, which say how the messages a page shows to a person look, where they show and how long they stay; and its retention keys, retention.*, which say how many days and megabytes of the app's events and log it keeps on disk. Every notify and retention key is optional and may be empty (null), so every file an app's mankit/v4-based schema accepts meets this one and needs no step; a notify or retention key this schema does not name is refused, so a typo is caught. This schema is the part every app shares; each app's own schema (such as designer/v7 app-config) refs $defs.spec and closes spec with its keys.",
+  "allOf": [
+    {
+      "$ref": "../v4/app-config.schema.json"
+    }
+  ],
+  "properties": {
+    "spec": {
+      "$ref": "#/$defs/spec"
+    }
+  },
+  "$defs": {
+    "spec": {
+      "description": "mankit's own keys, which every app has (mankit/v4 app-config $defs.spec), its notify keys and its retention keys, each written flat, dot and all, as config set takes it, like queue.wait. A meaning is the word a sender gives a message (question, success, info, warning, error, or a new word); a display kind is how the notification module shows it. The order is G-STACK-19's: the environment (NW_<PRODUCT>_NOTIFY_..., G-STACK-20), then this file, then the default. Every key may be left out or left empty (null): such a key takes its default. An empty spec holds no key. For each kept stream (events, logs) the limit reached first wins: the oldest records go once they are older than its days or once its files pass its size. There is no 0 for off: a stream is turned off by its feature (streaming-events, streaming-logs).",
+      "allOf": [
+        {
+          "$ref": "../v4/app-config.schema.json#/$defs/spec"
+        },
+        {
+          "propertyNames": {
+            "description": "A retention key is one this schema names; any other key that starts with retention, such as a typo, a nested retention map or the reserved retention.notifications.days and retention.notifications.size-mb (kept for a notifications stream that does not exist yet), is refused. Keys that do not start with retention are the app's to close. propertyNames marks no key as evaluated, so an app that closes spec with unevaluatedProperties still refuses a typo. The enum lists exactly the retention keys of properties; a test keeps the two lists the same.",
+            "anyOf": [
+              {
+                "not": {
+                  "pattern": "^retention(\\.|$)"
+                }
+              },
+              {
+                "enum": [
+                  "retention.events.days",
+                  "retention.events.size-mb",
+                  "retention.logs.days",
+                  "retention.logs.size-mb"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "notify.as.question.show": {
+          "description": "How a message a sender means as question is shown, a display kind; empty is the default, question.",
+          "$ref": "#/$defs/displayKind"
+        },
+        "notify.as.success.show": {
+          "description": "How a message a sender means as success is shown, a display kind; empty is the default, toast.",
+          "$ref": "#/$defs/displayKind"
+        },
+        "notify.as.info.show": {
+          "description": "How a message a sender means as info is shown, a display kind; empty is the default, toast.",
+          "$ref": "#/$defs/displayKind"
+        },
+        "notify.as.warning.show": {
+          "description": "How a message a sender means as warning is shown, a display kind; empty is the default, standard.",
+          "$ref": "#/$defs/displayKind"
+        },
+        "notify.as.error.show": {
+          "description": "How a message a sender means as error is shown, a display kind; empty is the default, standard.",
+          "$ref": "#/$defs/displayKind"
+        },
+        "notify.as.fallback": {
+          "description": "The meaning a message takes when its sender gives none, or one no notify.as.<word>.show maps, so it is still shown; its log line says it was shown so. An open word, the meaning words' form; the app refuses a meaning it cannot show, by its code, when it reads the settings, and keeps the last good value. Known words: question, success, info, warning, error. Empty is the default, warning.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "notify.question.place": {
+          "description": "Where a question is shown on the page; the default is center. A place word ($defs.placeWord).",
+          "$ref": "#/$defs/placeWord"
+        },
+        "notify.toast.place": {
+          "description": "Where a toast is shown on the page; the default is bottom-right. A place word ($defs.placeWord).",
+          "$ref": "#/$defs/placeWord"
+        },
+        "notify.toast.time": {
+          "description": "How long a toast stays before it leaves, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, such as 10s or 1m0s, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, 10s.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/queue-settings.schema.json#/$defs/data/properties/wait/properties/value"
+            }
+          ]
+        },
+        "notify.standard.place": {
+          "description": "Where a standard message, which stays until it is closed, is shown on the page; the default is bottom-right. A place word ($defs.placeWord).",
+          "$ref": "#/$defs/placeWord"
+        },
+        "notify.arrange.undo.kind": {
+          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast.",
+          "$ref": "#/$defs/displayKind"
+        },
+        "notify.arrange.undo.place": {
+          "description": "Where the Undo after Arrange is shown; the default is the place of its kind (notify.<kind>.place). A place word ($defs.placeWord).",
+          "$ref": "#/$defs/placeWord"
+        },
+        "notify.arrange.undo.time": {
+          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/queue-settings.schema.json#/$defs/data/properties/wait/properties/value"
+            }
+          ]
+        },
+        "retention.events.days": {
+          "description": "How many days of the app's events are kept on disk, for a page that resumes after a restart and for GET /api/events/history (mankit/v5 event-history), written flat like queue.wait: a whole number of days from 1 to 3650. Empty is the default, 30.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3650,
+          "default": 30
+        },
+        "retention.events.size-mb": {
+          "description": "How many megabytes the app's kept events may take on disk, all its servers' files together as the folder is per app, so a busy app never fills the disk before its days run out: a whole number from 10 to 100000. Empty is the default, 200.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 10,
+          "maximum": 100000,
+          "default": 200
+        },
+        "retention.logs.days": {
+          "description": "How many days of the app's log are kept on disk, the rotated files GET /api/logs replays from and GET /api/logs/history reads (mankit/v5 log-history): a whole number of days from 1 to 3650. Empty is the default, 90.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3650,
+          "default": 90
+        },
+        "retention.logs.size-mb": {
+          "description": "How many megabytes the app's kept log files may take on disk, all its servers' files together, so a noisy server never fills the disk before its days run out: a whole number from 10 to 100000. Empty is the default, 500.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 10,
+          "maximum": 100000,
+          "default": 500
+        }
+      },
+      "patternProperties": {
+        "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
+          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning; a meaning no key maps takes notify.as.fallback.",
+          "$ref": "#/$defs/displayKind"
+        }
+      },
+      "propertyNames": {
+        "description": "A notify key is one this schema names or notify.as.<word>.show; any other key that starts with notify, such as a typo, is refused, and so is notify.as.fallback.show, as fallback is not a meaning word. Keys that do not start with notify are the app's to close. propertyNames marks no key as evaluated, so an app that closes spec with unevaluatedProperties still refuses a typo in its own keys or in mankit's. The enum lists exactly the notify keys of properties, and the pattern is the patternProperties key, which JSON Schema cannot $ref; a test keeps each pair the same.",
+        "not": {
+          "const": "notify.as.fallback.show"
+        },
+        "anyOf": [
+          {
+            "not": {
+              "pattern": "^notify(\\.|$)"
+            }
+          },
+          {
+            "enum": [
+              "notify.arrange.undo.kind",
+              "notify.arrange.undo.place",
+              "notify.arrange.undo.time",
+              "notify.as.error.show",
+              "notify.as.fallback",
+              "notify.as.info.show",
+              "notify.as.question.show",
+              "notify.as.success.show",
+              "notify.as.warning.show",
+              "notify.question.place",
+              "notify.standard.place",
+              "notify.toast.place",
+              "notify.toast.time"
+            ]
+          },
+          {
+            "pattern": "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$"
+          }
+        ]
+      }
+    },
+    "placeWord": {
+      "description": "A place on the page, an open word, as places may be added; the app refuses a word it does not know, by its code, when it reads the settings, and keeps the last good value. Known words: center, top-center, top-right, bottom-right, bottom-left. Empty is the key's default.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "displayKind": {
+      "description": "A display kind, the notification module's own word for how a message is shown; no sender names one. question waits in a dialog for an answer, toast leaves after its time, standard stays until it is closed. Empty is the key's default.",
+      "enum": [
+        "question",
+        "toast",
+        "standard",
+        null
+      ]
+    }
+  }
+}

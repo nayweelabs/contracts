@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/log-history.schema.json",
+  "title": "log history",
+  "description": "One page of an app's kept log, the answer of GET /api/logs/history (before, limit, level, text, since, until), a JSON page and not Server-Sent Events, so the page's console reads further back than the live stream's replay, from the log files the app keeps on disk. The filters run on the server, over the whole kept log. It is gated by the same free feature as GET /api/logs (streaming-logs) and the same token guard. Its page limit, cursor and oldest kept time are mankit/v5 history-page's. No envelope and no apiVersion: like the live stream's frames, each item is a log record as it is.",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "$ref": "history-page.schema.json#/$defs/items",
+      "description": "The log records of this page, as history-page's items says, each a mankit/v5 log-record with every secret taken out as GET /api/logs sends it.",
+      "items": {
+        "$ref": "log-record.schema.json"
+      }
+    },
+    "next": {
+      "$ref": "history-page.schema.json#/$defs/next",
+      "description": "The cursor for the next older page, as history-page's next says; here the place in the log of the oldest record of the page."
+    },
+    "oldestKeptAt": {
+      "$ref": "history-page.schema.json#/$defs/oldestKeptAt",
+      "description": "The time of the oldest record kept, as history-page's oldestKeptAt says."
+    }
+  },
+  "additionalProperties": false
+}
