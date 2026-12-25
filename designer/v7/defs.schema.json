@@ -105,39 +105,63 @@
         "mark",
         "for"
       ],
-      "if": {
-        "properties": {
-          "mark": {
-            "const": "built-in"
-          }
-        }
-      },
-      "then": {
-        "description": "A built-in look is keyed by its word and has no file.",
-        "properties": {
-          "key": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mark": {
+                "const": "built-in"
+              }
+            }
+          },
+          "then": {
+            "description": "A built-in look is keyed by its word and has no file.",
+            "properties": {
+              "key": {
+                "not": {
+                  "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+                }
+              }
+            },
             "not": {
-              "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+              "required": [
+                "file"
+              ]
+            }
+          },
+          "else": {
+            "description": "A custom look is keyed by its id and names its file.",
+            "properties": {
+              "key": {
+                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+              }
+            },
+            "required": [
+              "file"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mark": {
+                "const": "custom, replaces built-in"
+              }
+            },
+            "required": [
+              "mark"
+            ]
+          },
+          "then": {
+            "description": "A custom look replaces a built-in only by taking its name (ADR-LOOK-6), so its name is a built-in look's word (designer/v6 defs lookId, a built-in look).",
+            "properties": {
+              "name": {
+                "$ref": "../v6/defs.schema.json#/$defs/lookId/anyOf/1"
+              }
             }
           }
-        },
-        "not": {
-          "required": [
-            "file"
-          ]
         }
-      },
-      "else": {
-        "description": "A custom look is keyed by its id and names its file.",
-        "properties": {
-          "key": {
-            "$ref": "../v4/defs.schema.json#/$defs/resourceId"
-          }
-        },
-        "required": [
-          "file"
-        ]
-      }
+      ]
     },
     "lookResolved": {
       "description": "What one look comes to, its bases followed and each part a later look sets taking the place of its base's: the parts of a style (v7 styleParts) and the look's meaning (description), which a look takes from its base when it sets none. Closed: no part beyond these (CT-RULE-4), and never base, as the bases are already followed.",
