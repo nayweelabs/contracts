@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/look-draft.schema.json",
+  "title": "look draft",
+  "description": "One look not yet written, from look create --dry-run and look edit --dry-run with -o json (POST …/designs/{design}/looks and PATCH …/designs/{design}/looks/{key} with dry-run): the look as look show would answer it once written, how every thing that would wear it would be drawn, and what Save would write, so a page shows a draft live and resolves nothing itself. Nothing is written. New in contract v7 (designer/app/v7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v7: the form of nw-designer's answers in contract v7, designer/v6's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v7"
+        },
+        "kind": {
+          "description": "Always LookDraft, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "LookDraft"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v7, the contract version this schema belongs to.",
+              "const": "v7"
+            }
+          }
+        },
+        "data": {
+          "description": "The draft: the look, the things that would wear it and what Save would write.",
+          "type": "object",
+          "properties": {
+            "look": {
+              "description": "The look as look show would answer it once written (designer/v7 look's data): its row, its own parts and its resolved parts; a create's key is the id the dry run drew for it.",
+              "$ref": "look.schema.json#/allOf/1/properties/data"
+            },
+            "wears": {
+              "description": "Every block, group and line that would wear the look once written, drawn as the Board would draw it then (designer/v7 board's styles: per view, then by the thing's id); a view no wearer is drawn in is left out, and with no wearer the map is empty. A page swaps these things' drawn style for the draft's and resolves nothing.",
+              "$ref": "board.schema.json#/allOf/1/properties/data/properties/styles"
+            },
+            "writes": {
+              "description": "What Save would write, so the text dry run and this answer say the same.",
+              "type": "object",
+              "properties": {
+                "files": {
+                  "description": "Each file Save would write, in the order it would write them (designer/v7 defs written): the look's file look/<id>.yml, and definitions.yml when the draft names a raw colour there; after is the sha256 the file would have.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "defs.schema.json#/$defs/written"
+                  },
+                  "minItems": 1
+                },
+                "said": {
+                  "description": "Each line the text dry run says before its files, without its dry-run mark, such as a raw colour it would name in definitions.yml colors or the built-in look the draft would replace; empty when it says none.",
+                  "type": "array",
+                  "items": {
+                    "description": "One line, as the text dry run prints it.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "files",
+                "said"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "look",
+            "wears",
+            "writes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
