@@ -20,7 +20,7 @@ spec:
 
     ## What
 
-    - New designer/v7 files only (CT-RULE-1): project-migrate-step (the step the migrate stream sends, which had no contract home), project-upgrade-report (the body of POST /api/projects/{project}/upgrade: a step or the report), designer.project-upgrade.stepped (one step as a CloudEvent on event/v2, whose type takes three dotted parts, so project-upgrade is the thing) and a new catalog file, events-with-steps.asyncapi.yaml, that refers to events.asyncapi.yaml and adds the stepped event.
+    - New designer/v7 files only (CT-RULE-1): project-migrate-step (the step the migrate stream sends, which had no contract home), project-upgrade-report (the body of POST /api/projects/{project}/upgrade: a step or the report), designer.upgrade.stepped (one step as a CloudEvent on event/v2, of the upgrade designer.project.upgraded reports at its end), project-migrate-step's done carrying said (designer#722) and a new catalog file, events-with-steps.asyncapi.yaml, that refers to events.asyncapi.yaml and adds the stepped event.
     - Samples, good and bad testdata; the catalog test reads every catalog of a folder.
     - forms.yaml app/v7 note, README and UpgradeDesignerV7's comment name the route and the event.
     - Out: designer's code; no released byte changes.
