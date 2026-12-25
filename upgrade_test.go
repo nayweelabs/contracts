@@ -1,6 +1,7 @@
 package contracts_test
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -91,8 +92,11 @@ func readFile(t *testing.T, path string) []byte {
 
 func decode(t *testing.T, b []byte) any {
 	t.Helper()
+	// Numbers are compared as written, so a step that turns 7.0 into 7 fails.
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.UseNumber()
 	var v any
-	if err := json.Unmarshal(b, &v); err != nil {
+	if err := dec.Decode(&v); err != nil {
 		t.Fatalf("not JSON: %v\n%s", err, b)
 	}
 	return v
@@ -305,5 +309,31 @@ func TestEveryV5KindWithProblemsIsFound(t *testing.T) {
 		if !refers && len(got) > 0 {
 			t.Errorf("%s has problem lists %v but does not refer to a problem", kind, got)
 		}
+	}
+}
+
+// A step reads its file as json.Unmarshal would, numbers aside: data after the value is refused, and an empty or cut file says what json.Unmarshal says.
+func TestUpgradeDecodeRefusesWhatUnmarshalRefuses(t *testing.T) {
+	for name, in := range map[string]string{
+		"empty":           "",
+		"cut":             `{"kind": "Board", "data": {`,
+		"cut in a string": `{"kind": "Bo`,
+		"a word after":    `{"kind": "Board"} x`,
+		"a value after":   `{"kind": "Board"} {}`,
+		"a bracket after": `{"kind": "Board"}]`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			var got, want any
+			gotErr := contracts.DecodeAsWritten([]byte(in), &got)
+			wantErr := json.Unmarshal([]byte(in), &want)
+			if gotErr == nil || wantErr == nil {
+				t.Fatalf("both must refuse %q: decodeAsWritten gave %v, json.Unmarshal %v", in, gotErr, wantErr)
+			}
+			if name == "empty" || strings.HasPrefix(name, "cut") {
+				if gotErr.Error() != wantErr.Error() {
+					t.Fatalf("decodeAsWritten said %q, json.Unmarshal %q", gotErr, wantErr)
+				}
+			}
+		})
 	}
 }

@@ -1,0 +1,24 @@
+{
+  "id": "lic-20261215-acme",
+  "kind": "license",
+  "for": "Example Ltd",
+  "products": {
+    "acme-app": {
+      "features": [
+        "export",
+        "sync"
+      ]
+    },
+    "acme-board": {
+      "features": [
+        "events"
+      ]
+    }
+  },
+  "issued": "2026-12-15",
+  "until": "2027-12-15",
+  "keyId": "test-2026",
+  "seats": "a field a newer nw-licenser adds",
+  "size": 7.0,
+  "order": 9007199254740993
+}
