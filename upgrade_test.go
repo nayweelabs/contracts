@@ -1,6 +1,7 @@
 package contracts_test
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -26,6 +27,7 @@ var steps = map[string]struct {
 	"designer/v6-v7":       {contracts.UpgradeDesignerV7, designerSchema("v6"), designerSchema("v7")},
 	"mankit/v1-v2":         {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
+	"rule-kit/v1-v2":       {contracts.UpgradeRuleKitRule, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v2/rule.schema.json")},
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
 	"licenser/v2-v3":       {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
 	"licenser/v3-v4":       {contracts.UpgradeLicenserV4, licenserSchema("v3"), licenserSchema("v4")},
@@ -92,8 +94,11 @@ func readFile(t *testing.T, path string) []byte {
 
 func decode(t *testing.T, b []byte) any {
 	t.Helper()
+	// Numbers are compared as written, so a step that turns 7.0 into 7 fails.
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.UseNumber()
 	var v any
-	if err := json.Unmarshal(b, &v); err != nil {
+	if err := dec.Decode(&v); err != nil {
 		t.Fatalf("not JSON: %v\n%s", err, b)
 	}
 	return v

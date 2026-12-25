@@ -116,10 +116,11 @@ forms:
     app: kanban
     kinds: [Help]
     note: "Answers of nw-kanban, contract v1, on envelope/v3 with problem/v2, from mankit v5 on. Its version answer is contracts version/v2 and its help answer mankit/v4's Help; its other answers have no schema of their own yet"
-  - new: naywee/rule-kit/rule/v1
+  - new: naywee/rule-kit/rule/v2
+    old: [naywee/rule-kit/rule/v1]
     app: rule-kit
     kinds: [Rule]
-    note: "A rule file a person writes for rule-kit, the Rule engine a product carries (rule-kit/v1 rule): given, when and then, its actions run, event and notify. Read only from the product's config folder on this machine, never from a repository"
+    note: "A rule file a person writes for rule-kit, the Rule engine a product carries (rule-kit/v2 rule): given, when and then, its actions run, event and notify, a notify with an optional as, the meaning the product's settings map to how the note shows. Read only from the product's config folder on this machine, never from a repository. rule/v1 (rule-kit/v1 rule) is the same without as; the step from it is contracts UpgradeRuleKitRule"
   - new: naywee/rule-kit/log/v1
     app: rule-kit
     kinds: [RuleRun]

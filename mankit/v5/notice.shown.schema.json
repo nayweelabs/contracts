@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/notice.shown.schema.json",
+  "title": "notice shown",
+  "description": "The event mankit's notice module sends, on the event/v2 envelope, when the server shows a person a message: the sender's notice (mankit/v5 notice) with the display the settings gave it, its kind, place and time, so the page draws it as it is and holds no map (G-STACK-7). Its traceparent is the trace the sender's context carried, the same id the message's log line and Technical details show, so the Console leads from the message to its whole chain. Each app lists it in its own events.asyncapi.yaml.",
+  "allOf": [
+    {
+      "$ref": "../../event/v2/event.schema.json"
+    },
+    {
+      "properties": {
+        "type": {
+          "description": "<product>.notice.shown: one name for every app, only the product differs, so a page handles a message the same way for every app and a rule can skip the module's own events (ADR-E2).",
+          "pattern": "^[a-z][a-z0-9-]*\\.notice\\.shown$"
+        },
+        "subject": {
+          "description": "Always notice: a message is about no one thing of the source; the thing it names is in its text and details.",
+          "const": "notice"
+        },
+        "data": {
+          "description": "The message as the page shows it: the sender's notice and its display.",
+          "type": "object",
+          "required": [
+            "text",
+            "meaning",
+            "kind",
+            "place"
+          ],
+          "properties": {
+            "text": {
+              "$ref": "notice.schema.json#/properties/text"
+            },
+            "meaning": {
+              "description": "The sender's meaning as it sent it, even a word the settings do not map, which the Technical details then show beside the fallback's display (mankit/v5 notice meaning).",
+              "$ref": "notice.schema.json#/properties/meaning"
+            },
+            "details": {
+              "$ref": "notice.schema.json#/properties/details"
+            },
+            "question": {
+              "$ref": "notice.schema.json#/properties/question"
+            },
+            "kind": {
+              "description": "The display the settings map the meaning to (notify.as.<meaning>.show, or the fallback's), the module's own word that no sender names: question: waits in a dialog for the answer; toast: leaves by itself after its time; standard: stays until the person closes it. A closed list, unlike place: a new display kind is a new version (CT-RULE-1).",
+              "enum": [
+                "question",
+                "toast",
+                "standard"
+              ]
+            },
+            "place": {
+              "description": "Where the page shows it, the kind's place setting (notify.<kind>.place). An open word, so a new place is a new word (CT-RULE-1). Known words: center, top-center, top-right, bottom-right, bottom-left.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "time": {
+              "description": "How long a toast shows before it leaves (notify.toast.time), as a Go duration of hours, minutes and seconds such as 10s, never zero or in units below a second (a fraction such as 0.5s is taken), in the one form of mankit/v1 queue-settings (wait.value). Given exactly when the kind is toast, as the other kinds stay until answered or closed.",
+              "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/queue-settings.schema.json#/$defs/data/properties/wait/properties/value"
+            }
+          },
+          "allOf": [
+            {
+              "$ref": "notice.schema.json#/allOf/0"
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "toast"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "time"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "time"
+                  ]
+                }
+              }
+            }
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
