@@ -716,6 +716,14 @@
         },
         "source": "design"
       },
+      "5c1e9a7b3d0f4a2e8b6c1d9f0e3a7b5c": {
+        "name": "changing",
+        "properties": {
+          "border-color": "warn",
+          "border-style": "dashed"
+        },
+        "source": "design"
+      },
       "planned": {
         "properties": {
           "border-color": "muted",
