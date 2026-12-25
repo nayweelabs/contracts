@@ -1,0 +1,13 @@
+{
+  "kind": "step",
+  "step": {
+    "event": "step",
+    "text": "shop: links: 3 file(s): done (600ms)",
+    "design": "shop",
+    "step": "links",
+    "files": 3,
+    "state": "done",
+    "tookMs": 640
+  },
+  "trace": "0af7651916cd43dd8448eb211c80319c"
+}

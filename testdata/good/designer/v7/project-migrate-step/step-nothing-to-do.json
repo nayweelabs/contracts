@@ -1,0 +1,7 @@
+{
+  "event": "step",
+  "text": "shop: layout: nothing to do",
+  "design": "shop",
+  "step": "layout",
+  "state": "nothing"
+}

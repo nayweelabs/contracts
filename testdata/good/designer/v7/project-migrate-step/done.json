@@ -1,0 +1,12 @@
+{
+  "event": "done",
+  "text": "migrated 5 file(s) in 1 design(s)",
+  "files": 5,
+  "said": [
+    {
+      "code": "aliases_written_out",
+      "count": 2,
+      "sentence": "2 YAML aliases in definitions.yml are written out in full, so every copy holds its value."
+    }
+  ]
+}
