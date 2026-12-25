@@ -83,7 +83,7 @@
           "$ref": "#/$defs/placeWord"
         },
         "notify.toast.time": {
-          "description": "How long a toast stays before it leaves, a Go duration written flat, dot and all, in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, such as 10s or 1m0s, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, 10s.",
+          "description": "How long a toast stays before it leaves, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, such as 10s or 1m0s, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, 10s.",
           "anyOf": [
             {
               "type": "null"
@@ -106,7 +106,7 @@
           "$ref": "#/$defs/placeWord"
         },
         "notify.arrange.undo.time": {
-          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration written flat, dot and all, in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time.",
+          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time.",
           "anyOf": [
             {
               "type": "null"
@@ -164,7 +164,7 @@
         }
       },
       "propertyNames": {
-        "description": "A notify key is one this schema names or notify.as.<word>.show; any other key that starts with notify, such as a typo, is refused, and so is notify.as.fallback.show, as fallback is not a meaning word. Keys that do not start with notify are the app's to close. propertyNames marks no key as evaluated, so an app that closes spec with unevaluatedProperties still refuses a typo in its own keys or in mankit's. The enum lists exactly the notify keys of properties; a test keeps the two lists the same.",
+        "description": "A notify key is one this schema names or notify.as.<word>.show; any other key that starts with notify, such as a typo, is refused, and so is notify.as.fallback.show, as fallback is not a meaning word. Keys that do not start with notify are the app's to close. propertyNames marks no key as evaluated, so an app that closes spec with unevaluatedProperties still refuses a typo in its own keys or in mankit's. The enum lists exactly the notify keys of properties, and the pattern is the patternProperties key, which JSON Schema cannot $ref; a test keeps each pair the same.",
         "not": {
           "const": "notify.as.fallback.show"
         },
