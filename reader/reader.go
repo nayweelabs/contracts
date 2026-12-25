@@ -97,7 +97,7 @@ func (s *Schema) Fill(thing []byte, up Step, around Around) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if v, err = s.fill(v, []place{s.root}, "", nil, around); err != nil {
+	if v, err = s.fill(v, []place{s.root}, "", nil, false, around); err != nil {
 		return nil, err
 	}
 	return json.Marshal(v)
@@ -114,7 +114,7 @@ func (s *Schema) Full(thing []byte, around Around) ([]Field, error) {
 		if how != byNone {
 			add = append(add, f)
 		}
-	}, around)
+	}, false, around)
 	return add, err
 }
 
@@ -143,21 +143,14 @@ func (s *Schema) MoveUp(old []byte, up Step, around Around) (moved []byte, add [
 	return moved, add, nil
 }
 
-// Changes is whether setting the field at pointer to value changes what thing reads as, as Fill reads it with up. A set to the value the field already reads as, written or by its default, writes nothing, so the file stays still; numbers are compared by value, so 3.0 is 3. A missing field x-missing: none marks already reads as none, so setting it to none (nil, which also stands for taking it out, an empty list or an empty map) changes nothing. A malformed pointer is an error.
+// Changes is whether setting the field at pointer to value changes what thing reads as, as Fill reads it with up: the thing as Fill reads it before the set against the thing as Fill reads it after, as Same compares them. A set to the value the field already reads as, written or by its default, writes nothing, so the file stays still. A nil value stands for taking the field out, so taking out a missing field, or one written with its default's value, changes nothing; setting a field x-missing: none marks to none (an empty list or map) changes nothing where it reads as none already. A set inside a missing object or list makes it. A malformed pointer is an error.
 func (s *Schema) Changes(thing []byte, up Step, pointer string, value any, around Around) (bool, error) {
-	if _, err := jsonptr.Tokens(pointer); err != nil {
-		return false, err
-	}
-	doc, err := s.read(thing, up)
+	tokens, err := jsonptr.Tokens(pointer)
 	if err != nil {
 		return false, err
 	}
-	none := map[string]bool{}
-	if doc, err = s.fill(doc, []place{s.root}, "", func(how string, f Field) {
-		if how == byNone {
-			none[f.Pointer] = true
-		}
-	}, around); err != nil {
+	before, err := s.read(thing, up)
+	if err != nil {
 		return false, err
 	}
 	text, err := json.Marshal(value)
@@ -168,11 +161,97 @@ func (s *Schema) Changes(thing []byte, up Step, pointer string, value any, aroun
 	if err != nil {
 		return false, fmt.Errorf("the value: %w", err)
 	}
-	now, found, _ := jsonptr.At(doc, pointer)
-	if !found {
-		return !none[pointer] || !isNone(want), nil
+	after, err := put(clone(before), tokens, want, value == nil)
+	if err != nil {
+		return false, fmt.Errorf("%s: %w", pointer, err)
 	}
-	return !same(now, want), nil
+	a, err := s.reading(before, around)
+	if err != nil {
+		return false, err
+	}
+	b, err := s.reading(after, around)
+	if err != nil {
+		return false, err
+	}
+	return !same(a, b), nil
+}
+
+// Same is whether two things of the newest version read the same: each as Fill reads it, numbers by value, and a field x-missing: none marks read as none, whether missing or written as none (no value, an empty list or an empty map, CT-RULE-7).
+func (s *Schema) Same(a, b []byte, around Around) (bool, error) {
+	x, err := decode(a)
+	if err != nil {
+		return false, fmt.Errorf("read thing: %w", err)
+	}
+	y, err := decode(b)
+	if err != nil {
+		return false, fmt.Errorf("read thing: %w", err)
+	}
+	if x, err = s.reading(x, around); err != nil {
+		return false, err
+	}
+	if y, err = s.reading(y, around); err != nil {
+		return false, err
+	}
+	return same(x, y), nil
+}
+
+// reading is v as Fill reads it, with each field x-missing: none marks taken out where it is none, so missing and none read as one.
+func (s *Schema) reading(v any, around Around) (any, error) {
+	return s.fill(clone(v), []place{s.root}, "", nil, true, around)
+}
+
+// put is doc with value set at the pointer's tokens, or the field taken out when remove; a missing object on the way is made, and "-" or the length adds to a list.
+func put(doc any, tokens []string, value any, remove bool) (any, error) {
+	if len(tokens) == 0 {
+		if remove {
+			return nil, nil
+		}
+		return value, nil
+	}
+	t, rest := tokens[0], tokens[1:]
+	switch n := doc.(type) {
+	case nil:
+		if remove {
+			return nil, nil
+		}
+		return put(map[string]any{}, tokens, value, remove)
+	case map[string]any:
+		child, ok := n[t]
+		if remove && (!ok || len(rest) == 0) {
+			delete(n, t)
+			return n, nil
+		}
+		c, err := put(child, rest, value, remove)
+		if err != nil {
+			return nil, err
+		}
+		n[t] = c
+		return n, nil
+	case []any:
+		i, err := strconv.Atoi(t)
+		if t == "-" {
+			i, err = len(n), nil
+		}
+		if err != nil || i < 0 || i > len(n) || (i == len(n) && remove) {
+			if remove {
+				return n, nil
+			}
+			return nil, fmt.Errorf("no list entry %s", t)
+		}
+		if remove && len(rest) == 0 {
+			return append(n[:i], n[i+1:]...), nil
+		}
+		if i == len(n) {
+			n = append(n, nil)
+		}
+		c, err := put(n[i], rest, value, remove)
+		if err != nil {
+			return nil, err
+		}
+		n[i] = c
+		return n, nil
+	}
+	return nil, fmt.Errorf("%s is inside a value that is no object or list", t)
 }
 
 // isNone is whether v is none by its type: no value, an empty list or an empty map (CT-RULE-7).
@@ -249,7 +328,9 @@ const (
 )
 
 // fill gives v, read at the schemas ps, each missing field its default, inside every value it holds; ptr is v's pointer, and record, when not nil, is told each missing field and by which marker it reads, with the value it is given after the defaults inside it are filled, but no field inside a value given.
-func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f Field), around Around) (any, error) {
+//
+// With bare, a present field x-missing: none marks is taken out where it is none, as Same reads it.
+func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f Field), bare bool, around Around) (any, error) {
 	set, err := s.together(ps, v, true)
 	if err != nil {
 		return nil, err
@@ -267,8 +348,17 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 			if err != nil {
 				return nil, err
 			}
-			if t[name], err = s.fill(t[name], below, ptr+"/"+jsonptr.Escape(name), record, around); err != nil {
+			if t[name], err = s.fill(t[name], below, ptr+"/"+jsonptr.Escape(name), record, bare, around); err != nil {
 				return nil, err
+			}
+			if bare && isNone(t[name]) {
+				marked, err := s.together(below, nil, false)
+				if err != nil {
+					return nil, err
+				}
+				if slices.ContainsFunc(marked, func(sc schema) bool { return sc.node[byNone] == "none" }) {
+					delete(t, name)
+				}
 			}
 		}
 		// fixed values first, so a rule reads the thing with them
@@ -292,7 +382,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				if !ok {
 					continue
 				}
-				if t[name], err = s.fill(clone(value), fields[name], at, nil, around); err != nil {
+				if t[name], err = s.fill(clone(value), fields[name], at, nil, bare, around); err != nil {
 					return nil, err
 				}
 				if record != nil {
@@ -310,7 +400,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 					below = append(below, sc.at("items"))
 				}
 			}
-			if t[i], err = s.fill(t[i], below, ptr+"/"+strconv.Itoa(i), record, around); err != nil {
+			if t[i], err = s.fill(t[i], below, ptr+"/"+strconv.Itoa(i), record, bare, around); err != nil {
 				return nil, err
 			}
 		}

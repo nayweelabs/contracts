@@ -466,24 +466,23 @@ func stepKeepsDefaults(schema *reader.Schema, step func([]byte) ([]byte, error),
 	if !within(short, full) {
 		return fmt.Errorf("the read file does not hold all of the shortest file, each value as it is there")
 	}
-	var held [2]any
+	var moved, held [2][]byte
 	for i, old := range [][]byte{shortest, read} {
-		moved, _, err := schema.MoveUp(old, step, reader.Around{})
-		if err != nil {
+		var err error
+		if moved[i], _, err = schema.MoveUp(old, step, reader.Around{}); err != nil {
 			return err
 		}
-		filled, err := schema.Fill(moved, nil, reader.Around{})
-		if err != nil {
-			return err
-		}
-		if held[i], err = decodeNumbers(filled); err != nil {
+		if held[i], err = schema.Fill(moved[i], nil, reader.Around{}); err != nil {
 			return err
 		}
 	}
-	if !reflect.DeepEqual(held[0], held[1]) {
-		got, _ := json.Marshal(held[0])
-		want, _ := json.Marshal(held[1])
-		return fmt.Errorf("after the step the shortest file holds\n%s\nbut the old version read it as\n%s", got, want)
+	// a field x-missing: none marks reads as none whether missing or written as none, so the two are compared as the reader reads them
+	same, err := schema.Same(moved[0], moved[1], reader.Around{})
+	if err != nil {
+		return err
+	}
+	if !same {
+		return fmt.Errorf("after the step the shortest file holds\n%s\nbut the old version read it as\n%s", held[0], held[1])
 	}
 	return nil
 }
@@ -649,6 +648,10 @@ func TestStepCheckHoldsAStepToWhatTheOldVersionRead(t *testing.T) {
 	}
 	if err := stepKeepsDefaults(schema, moveTo(true, true), shortest, read); err != nil {
 		t.Errorf("a step that writes the old default out was refused: %v", err)
+	}
+	readNone := []byte(`{"apiVersion": "example/thing/v1", "kind": "Thing", "size": "small", "labels": []}`)
+	if err := stepKeepsDefaults(schema, moveTo(true, true), shortest, readNone); err != nil {
+		t.Errorf("a read file that writes out a none field as empty was refused: %v", err)
 	}
 	for _, c := range []struct {
 		why            string

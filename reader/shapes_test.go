@@ -108,6 +108,10 @@ func TestChangesNoneNumbersAndPointers(t *testing.T) {
 		{"3.0 set to the default 3", "/count", 3.0, false},
 		{"3 written as 3.0, set to 3", "/count", json.Number("3.0"), false},
 		{"a default set to another number", "/count", 4, true},
+		{"a missing field with a default taken out", "/count", nil, false},
+		{"a none field inside a default object set to empty", "/nested/list", []string{}, false},
+		{"a none field inside a default object set to a value", "/nested/list", []string{"x"}, true},
+		{"a field inside a missing object taken out", "/pick/x", nil, false},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			got, err := s.Changes([]byte(`{}`), nil, c.pointer, c.value, reader.Around{})
@@ -123,8 +127,41 @@ func TestChangesNoneNumbersAndPointers(t *testing.T) {
 	if err != nil || written {
 		t.Errorf("a written 3.0 set to 3 got %v, %v; want no change", written, err)
 	}
+	for _, c := range []struct {
+		name, thing, pointer string
+		want                 bool
+	}{
+		{"a written field equal to its default taken out", `{"count":3}`, "/count", false},
+		{"a written field other than its default taken out", `{"count":4}`, "/count", true},
+		{"a written none list that is empty taken out", `{"tags":[]}`, "/tags", false},
+		{"a written none list with a value taken out", `{"tags":["x"]}`, "/tags", true},
+	} {
+		got, err := s.Changes([]byte(c.thing), nil, c.pointer, nil, reader.Around{})
+		if err != nil || got != c.want {
+			t.Errorf("%s: got %v, %v; want %v", c.name, got, err, c.want)
+		}
+	}
 	if _, err := s.Changes([]byte(`{}`), nil, "count", 3, reader.Around{}); err == nil {
 		t.Error("a pointer with no leading / was taken")
+	}
+}
+
+// Same reads a none field written as none and a missing one as one, and any other difference as a difference.
+func TestSame(t *testing.T) {
+	s := testSchema(t, "shapes", shapesSchema)
+	for _, c := range []struct {
+		a, b string
+		want bool
+	}{
+		{`{}`, `{"tags":[],"meta":{},"count":3.0}`, true},
+		{`{}`, `{"nested":{"list":[]}}`, true},
+		{`{}`, `{"tags":["x"]}`, false},
+		{`{}`, `{"count":4}`, false},
+	} {
+		got, err := s.Same([]byte(c.a), []byte(c.b), reader.Around{})
+		if err != nil || got != c.want {
+			t.Errorf("Same(%s, %s) got %v, %v; want %v", c.a, c.b, got, err, c.want)
+		}
 	}
 }
 

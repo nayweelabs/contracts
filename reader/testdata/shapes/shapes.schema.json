@@ -41,6 +41,7 @@
       "default": {},
       "properties": {
         "n": { "default": 5 },
+        "list": { "type": "array", "x-missing": "none" },
         "deep": { "type": "object", "default": { "m": 1 }, "properties": { "k": { "default": "K" } } }
       }
     },
