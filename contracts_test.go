@@ -229,7 +229,7 @@ func fileRefs(node any, refs *[]string) {
 	}
 }
 
-// catalogRefProblems says what is wrong with the catalog doc in dir, inside the repo at root: a reference into another file must stay in the repo and open that file, and a pointer, if it has one, must start with "#/" and name a node in it (no pointer names the whole file); each channel message, local or in another file, must land on a message with a name and a payload.
+// catalogRefProblems says what is wrong with the catalog doc in dir, inside the repo at root: a reference into another file must stay in the repo, links followed, and open that file, and a pointer, if it has one, must start with "#/" and name a node in it (no pointer names the whole file); each channel message, local or in another file, must land on a message with a name and a payload.
 func catalogRefProblems(root, dir string, doc any) []string {
 	seen := map[string]bool{}
 	say := func(problem string) { seen[problem] = true }
@@ -251,13 +251,25 @@ func catalogRefProblems(root, dir string, doc any) []string {
 		if strings.Contains(file, ":") || filepath.IsAbs(file) {
 			return nil, ref + " is not a path in the repo"
 		}
+		inside := func(root, file string) bool {
+			rel, err := filepath.Rel(root, file)
+			return err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator))
+		}
 		absRoot, err1 := filepath.Abs(root)
 		absFile, err2 := filepath.Abs(filepath.Join(dir, file))
-		rel, err3 := filepath.Rel(absRoot, absFile)
-		if err1 != nil || err2 != nil || err3 != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+		if err1 != nil || err2 != nil || !inside(absRoot, absFile) {
 			return nil, ref + " leaves the repo"
 		}
-		raw, err := os.ReadFile(absFile)
+		// A link in the repo may lead out of it, so the check is made again on the real paths.
+		realFile, err := filepath.EvalSymlinks(absFile)
+		if err != nil {
+			return nil, ref + " does not resolve"
+		}
+		realRoot, err := filepath.EvalSymlinks(absRoot)
+		if err != nil || !inside(realRoot, realFile) {
+			return nil, ref + " leaves the repo"
+		}
+		raw, err := os.ReadFile(realFile)
 		if err != nil {
 			return nil, ref + " does not resolve"
 		}
@@ -439,6 +451,10 @@ func TestACatalogRefIntoAnotherFileIsFollowed(t *testing.T) {
       name: app.thing.seen
       payload: {}
 `)
+	// A link inside the repo to the catalog outside it.
+	if err := os.Symlink(filepath.Join(base, "outside"), filepath.Join(root, "link")); err != nil {
+		t.Fatal(err)
+	}
 	one := func(ref string) string {
 		return "channels:\n  events:\n    messages:\n      m:\n        $ref: '" + ref + "'\n"
 	}
@@ -458,6 +474,7 @@ func TestACatalogRefIntoAnotherFileIsFollowed(t *testing.T) {
 		{"a local pointer with no slash", one("#components/messages/seen"), []string{"#components/messages/seen has no #/ pointer"}},
 		{"a URL", one("https://example.com/events.asyncapi.yaml#/components/messages/seen"), []string{"https://example.com/events.asyncapi.yaml#/components/messages/seen is not a path in the repo"}},
 		{"a path that leaves the repo", one("../../../outside/events.asyncapi.yaml#/components/messages/seen"), []string{"../../../outside/events.asyncapi.yaml#/components/messages/seen leaves the repo"}},
+		{"a link in the repo to a file outside it", one("../../link/events.asyncapi.yaml#/components/messages/seen"), []string{"../../link/events.asyncapi.yaml#/components/messages/seen leaves the repo"}},
 		{"a catalog that is a list", "- 1\n", []string{"the catalog is not a map"}},
 		{"channels that are a list", "channels: [1]\n", []string{"channels is not a map"}},
 		{"a channel that is a number", "channels:\n  events: 3\n", []string{"channel events is not a map"}},
