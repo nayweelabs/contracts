@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/defs.schema.json",
+  "title": "shared shapes",
+  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks.",
+  "type": "object",
+  "properties": {
+    "lookParts": {
+      "$ref": "#/$defs/lookParts"
+    },
+    "styleProperties": {
+      "$ref": "#/$defs/styleProperties"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "animate": {
+      "description": "How a box or a link wearing the look moves, so a thing shows what flows, what waits or what is new; it never changes what the thing means. It holds a built-in animation's kind or a custom animation's id. The built-in kinds are idle (still, the default), pulse, glow (a soft light in the thing's own border colour, growing and fading) and blink (the whole thing fades to about a quarter strength and back) for boxes and links alike, and flow (dashes run along the line) and dot (a dot travels from one end to the other) for links only; the built-in ones cannot be changed. A custom animation is a resource of the same project, kind Animation, filed as animation/<id>.yml, and is named here by its metadata.id (32 lowercase hex, ADR-ID-2), as a rule's then.looks names a custom look, so this field joins the fields that hold an id; a custom animation may take a built-in's name and then replaces it. The value is an open word: a kind a box cannot wear (flow or dot on a look a box wears) is refused by nw-designer check, and a word or an id that nobody defines is a problem of level notice naming it, never a schema error, as an unknown look is (ADR-LOOK-1); the schema refuses only a value of the wrong shape. It names no colour (D282): an animation moves in the thing's own colours. Left out, the look takes its base's, and with none the thing stands still. When the reader asks for reduced motion nothing moves. designer/v6 defs' pulse stays beside it until nw-designer project migrate rewrites pulse to animate.",
+      "anyOf": [
+        {
+          "description": "A custom animation, by its id (designer/v4 defs resourceId).",
+          "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+        },
+        {
+          "description": "A built-in animation's kind, in kebab case, an open word, so a new built-in kind needs no new contract; never 8 or more lowercase hex characters, an id's prefix, as a name never is, so a cut-off id is refused rather than read as a word.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "not": {
+            "$ref": "../v4/defs.schema.json#/$defs/resourceName/not"
+          }
+        }
+      ]
+    },
+    "styleParts": {
+      "description": "designer/v6 defs' styleParts, each part as it says, with animate: what a look says about how a thing is drawn and how it moves. The parts are open so a look can add its base beside them (lookParts); styleProperties closes them.",
+      "type": "object",
+      "$ref": "../v6/defs.schema.json#/$defs/styleParts",
+      "properties": {
+        "animate": {
+          "$ref": "#/$defs/animate"
+        }
+      }
+    },
+    "styleProperties": {
+      "description": "The parts of a style as v7 styleParts says, closed: a style allows no part beyond them (CT-RULE-4). An answer gives what a look comes to in it (config's styles).",
+      "$ref": "#/$defs/styleParts",
+      "unevaluatedProperties": false
+    },
+    "lookParts": {
+      "description": "designer/v6 defs' lookParts, each part as it says, with animate: what one look says, the spec of a Look. The spec stays open (CT-RULE-4): the parts known here are typed, a key not known is allowed and left as written.",
+      "type": "object",
+      "$ref": "../v6/defs.schema.json#/$defs/lookParts",
+      "properties": {
+        "animate": {
+          "$ref": "#/$defs/animate"
+        }
+      }
+    }
+  }
+}

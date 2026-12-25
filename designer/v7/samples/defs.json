@@ -1,0 +1,12 @@
+{
+  "lookParts": {
+    "base": "kind-block",
+    "edge-color": "good",
+    "animate": "flow",
+    "description": "Work moving along this line."
+  },
+  "styleProperties": {
+    "border-color": "caution",
+    "animate": "0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c"
+  }
+}

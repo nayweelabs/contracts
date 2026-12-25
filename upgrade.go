@@ -779,8 +779,8 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
-// and designer/app/v5 and v6 with mankit/v5's, or mankit/v4's where v5 has none.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}}
+// and designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}}
 
 const designerV5 = "naywee/designer/app/v5"
 
@@ -874,6 +874,31 @@ func UpgradeDesignerV6(v5 []byte) ([]byte, error) {
 		}
 	}
 	return encodeChecked(doc, DesignerSchema("v6", kind))
+}
+
+const designerV7 = "naywee/designer/app/v7"
+
+// UpgradeDesignerV7 is the step from designer/app/v6 to v7: both are on envelope/v3 with mankit/v5's answers and on the design form design/v5, so each answer keeps its data and takes v7's form and contract.
+// v7 adds only animate, how a look moves (designer/v7 defs animate), which a v6 answer never says, so the step adds nothing for it; v6's pulse stays as written, as nw-designer project migrate rewrites it.
+func UpgradeDesignerV7(v6 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(v6, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV6 {
+		return nil, fmt.Errorf("not a designer/app/v6 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v6", kind), v6); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v6 %s: %w", kind, err)
+	}
+	doc["apiVersion"] = designerV7
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v6 %s has no source", kind)
+	}
+	source["contract"] = "v7"
+	return encodeChecked(doc, DesignerSchema("v7", kind))
 }
 
 // upBoardAir drops a v5 Board's old dials, gives it the built-in unit, and gives each box in every view its built-in air, a group (by data.groups) its padding.

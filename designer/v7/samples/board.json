@@ -1,0 +1,1762 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "data": {
+    "bindings": {
+      "768d174570030be2adb7abdf482706ed": {
+        "flow": "32556cd899089c4ccaa04e5833ec3b4d",
+        "kind": "bound"
+      }
+    },
+    "blockRoles": {
+      "1684a71719b86a3f63ec6a9006ac0f27": {
+        "touchedBy": [],
+        "visitedBy": [
+          "32556cd899089c4ccaa04e5833ec3b4d"
+        ]
+      },
+      "a555d67d6bd04d4cfbfd068444908856": {
+        "touchedBy": [
+          "32556cd899089c4ccaa04e5833ec3b4d"
+        ],
+        "visitedBy": []
+      }
+    },
+    "colors": {
+      "ink": {
+        "dark": "#e8ecf2",
+        "light": "#1b2430"
+      },
+      "lagoon": {
+        "dark": "#5fd3c8",
+        "light": "#11756f"
+      },
+      "lagoon-soft": {
+        "dark": "#123533",
+        "light": "#dff4f2"
+      }
+    },
+    "components": {
+      "43da773104009297164d6c799af8c731": {
+        "body": "Append-only. A parcel that went in and never came out is a row that has no\npartner, and finding those is the whole reason the ledger exists rather\nthan a `parcels` table with a `collected` column.\n",
+        "calls": {
+          "in": [
+            "44c9b2e1a64cccba976ea3dbdcece900"
+          ],
+          "out": []
+        },
+        "group": "92935535ab65450eca537189d86e8979",
+        "id": "43da773104009297164d6c799af8c731",
+        "implements": "internal/ledger/log.go#Log",
+        "kind": "Block",
+        "links": [],
+        "name": "CMP-LEDGER",
+        "outside": false,
+        "role": "handler",
+        "service": "locker.ledger",
+        "status": "decided",
+        "tags": [
+          "append-only"
+        ],
+        "title": "The ledger",
+        "where": [],
+        "writable": true
+      },
+      "44c9b2e1a64cccba976ea3dbdcece900": {
+        "body": "Opens one door at a time and refuses to open a second while the first is\nstill ajar.\n\nThe refusal is the interesting half. A door that will not open is a\ncomplaint somebody makes; a bank of doors all open at once is a story in\nthe local paper.\n",
+        "calls": {
+          "in": [
+            "f66a32b5234c46eb408ce45e62ab6d43"
+          ],
+          "out": [
+            "43da773104009297164d6c799af8c731"
+          ]
+        },
+        "group": "92935535ab65450eca537189d86e8979",
+        "id": "44c9b2e1a64cccba976ea3dbdcece900",
+        "implements": "internal/locks/controller.go#Controller",
+        "kind": "Block",
+        "links": [
+          {
+            "id": "821bec057626f8e306a4bcbd7a4e277d",
+            "label": "calls",
+            "name": "CMP-LOCKS--calls--CMP-LEDGER",
+            "to": "43da773104009297164d6c799af8c731"
+          }
+        ],
+        "name": "CMP-LOCKS",
+        "outside": false,
+        "role": "handler",
+        "service": "locker.locks",
+        "status": "open",
+        "tags": [],
+        "title": "The lock controller",
+        "where": [],
+        "writable": true
+      },
+      "81f66f907c1842e2885e39818b2c91f8": {
+        "body": "",
+        "calls": {
+          "in": [],
+          "out": []
+        },
+        "group": "92935535ab65450eca537189d86e8979",
+        "id": "81f66f907c1842e2885e39818b2c91f8",
+        "kind": "Block",
+        "links": [],
+        "name": "CMP-INTERIOR-COMMENT",
+        "outside": false,
+        "role": "handler",
+        "status": "open",
+        "tags": [],
+        "title": "A comment in the middle of the document",
+        "where": [],
+        "writable": true
+      },
+      "829463fce962c748facdaf5bd699881b": {
+        "body": "**Recommendation:** seven days, then the parcel moves to the depot and the\ndoor frees. Not a technical number — a contractual one — so it belongs in\n`design.yml`, not in `internal/locks`.\n",
+        "id": "829463fce962c748facdaf5bd699881b",
+        "kind": "Question",
+        "links": [],
+        "name": "QST-001",
+        "outside": false,
+        "status": "open",
+        "tags": [
+          "custody",
+          "policy"
+        ],
+        "title": "How long is a door held before the parcel is called abandoned?",
+        "where": [],
+        "writable": false
+      },
+      "a5cb2ee88ef577404d8d66e8ebb4f3c4": {
+        "body": "Two designs for the same hardware. Which one is true decides whether\n`CMP-LOCKS` is a service or a router.\n",
+        "id": "a5cb2ee88ef577404d8d66e8ebb4f3c4",
+        "kind": "Contradiction",
+        "links": [],
+        "name": "CTR-001",
+        "outside": false,
+        "severity": "blocker",
+        "status": "open",
+        "tags": [],
+        "title": "*Doors are dumb* (the controller decides) vs *doors are smart* (each door holds its own timer)",
+        "where": [],
+        "writable": false
+      },
+      "c3487aed56b667157239816f21379180": {
+        "body": "Fail-open is right for the display and wrong for the doors, and the two\nlive in one binary today.\n",
+        "id": "c3487aed56b667157239816f21379180",
+        "kind": "Risk",
+        "links": [],
+        "name": "RSK-001",
+        "outside": false,
+        "severity": "critical",
+        "status": "open",
+        "tags": [
+          "safety"
+        ],
+        "title": "**Open-on-failure** applied to the lock bank = \"every door open at 3am\"",
+        "where": [],
+        "writable": false
+      },
+      "ccd0c1a9a1fd118b6b43a1359a5a9f20": {
+        "body": "One locker bank writes a few hundred rows a day. A file that can be read\nwith `less` beats a database nobody has credentials for at 3am, and the\nappend-only rule is enforced by the filesystem rather than by a trigger\nsomebody can drop.\n",
+        "id": "ccd0c1a9a1fd118b6b43a1359a5a9f20",
+        "kind": "Adr",
+        "links": [],
+        "name": "ADR-001",
+        "outside": false,
+        "status": "decided",
+        "tags": [],
+        "title": "The ledger is a file, not a database",
+        "where": [
+          "test/fixtures/design/README.md#the-ledger"
+        ],
+        "writable": false
+      },
+      "dab3c0f564a50388819b241f19fd52de": {
+        "body": "Everything else can be re-run from an append-only log. Nothing can be\nre-run from a kiosk.\n",
+        "id": "dab3c0f564a50388819b241f19fd52de",
+        "kind": "Suggestion",
+        "links": [],
+        "name": "SUG-001",
+        "outside": false,
+        "severity": "major",
+        "status": "open",
+        "tags": [
+          "sequencing"
+        ],
+        "title": "Write the ledger before the kiosk, not after",
+        "where": [],
+        "writable": false
+      },
+      "e695cc7ff8075666b54cce5ef96214ba": {
+        "body": "Blocks 🔵 `QST-001`, because the answer decides who the ledger is written\nfor.\n",
+        "id": "e695cc7ff8075666b54cce5ef96214ba",
+        "kind": "Open",
+        "links": [],
+        "name": "OPN-001",
+        "outside": false,
+        "status": "open",
+        "tags": [
+          "custody"
+        ],
+        "title": "Who owns a parcel nobody collects: the sender or the locker?",
+        "where": [
+          "test/fixtures/design/README.md#custody"
+        ],
+        "writable": false
+      },
+      "f66a32b5234c46eb408ce45e62ab6d43": {
+        "body": "The only block a person touches. It knows a door number and a parcel\nbarcode, and nothing else — no addresses, no names, no ledger.\n\n🟢 That narrowness is the point: the kiosk is the block most likely to\nbe replaced, and the one with least to carry over when it is.\n",
+        "calls": {
+          "in": [],
+          "out": [
+            "44c9b2e1a64cccba976ea3dbdcece900"
+          ]
+        },
+        "group": "fb69409b91401fe946337d62e762ce91",
+        "id": "f66a32b5234c46eb408ce45e62ab6d43",
+        "implements": "kiosk/main.go",
+        "kind": "Block",
+        "links": [
+          {
+            "id": "918878621d86ffa139d743ee248c5cb0",
+            "label": "calls",
+            "name": "CMP-KIOSK--calls--CMP-LOCKS",
+            "to": "44c9b2e1a64cccba976ea3dbdcece900"
+          },
+          {
+            "id": "24fc44e82d05d355b46959ce56da8ead",
+            "label": "related",
+            "name": "CMP-KIOSK--related--CMP-LEDGER",
+            "to": "43da773104009297164d6c799af8c731"
+          }
+        ],
+        "name": "CMP-KIOSK",
+        "outside": false,
+        "role": "adapter",
+        "service": "locker.kiosk",
+        "status": "decided",
+        "tags": [
+          "edge",
+          "touched-by-a-person"
+        ],
+        "title": "The kiosk",
+        "where": [
+          "test/fixtures/design/README.md#the-edge"
+        ],
+        "writable": false
+      }
+    },
+    "contents": {
+      "board": {
+        "problems": [],
+        "section": {}
+      },
+      "broken": [],
+      "focus": {
+        "items": [],
+        "problems": []
+      },
+      "kinds": {
+        "Adr": [
+          {
+            "changedAt": 1794566861440,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Adr",
+              "metadata": {
+                "id": "ccd0c1a9a1fd118b6b43a1359a5a9f20",
+                "name": "ADR-001",
+                "title": "The ledger is a file, not a database"
+              },
+              "spec": {
+                "decided": "2026-03-02",
+                "description": "One locker bank writes a few hundred rows a day. A file that can be read\nwith `less` beats a database nobody has credentials for at 3am, and the\nappend-only rule is enforced by the filesystem rather than by a trigger\nsomebody can drop.\n",
+                "source": {
+                  "where": [
+                    "test/fixtures/design/README.md#the-ledger"
+                  ]
+                },
+                "state": {
+                  "status": "decided"
+                }
+              }
+            },
+            "id": "ccd0c1a9a1fd118b6b43a1359a5a9f20",
+            "kind": "Adr",
+            "path": "adr/ccd0c1a9a1fd118b6b43a1359a5a9f20.yml"
+          }
+        ],
+        "Block": [
+          {
+            "changedAt": 1794566861446,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Block",
+              "metadata": {
+                "id": "81f66f907c1842e2885e39818b2c91f8",
+                "name": "CMP-INTERIOR-COMMENT",
+                "title": "A comment in the middle of the document"
+              },
+              "spec": {
+                "place": {
+                  "group": "92935535ab65450eca537189d86e8979",
+                  "role": "handler"
+                },
+                "state": {
+                  "status": "open"
+                }
+              }
+            },
+            "id": "81f66f907c1842e2885e39818b2c91f8",
+            "kind": "Block",
+            "path": "block/81f66f907c1842e2885e39818b2c91f8.yml"
+          },
+          {
+            "changedAt": 1794566861446,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Block",
+              "metadata": {
+                "id": "f66a32b5234c46eb408ce45e62ab6d43",
+                "name": "CMP-KIOSK",
+                "tags": [
+                  "edge",
+                  "touched-by-a-person"
+                ],
+                "title": "The kiosk"
+              },
+              "spec": {
+                "code": {
+                  "implements": "kiosk/main.go",
+                  "service": "locker.kiosk"
+                },
+                "description": "The only block a person touches. It knows a door number and a parcel\nbarcode, and nothing else — no addresses, no names, no ledger.\n\n🟢 That narrowness is the point: the kiosk is the block most likely to\nbe replaced, and the one with least to carry over when it is.\n",
+                "place": {
+                  "group": "fb69409b91401fe946337d62e762ce91",
+                  "role": "adapter"
+                },
+                "source": {
+                  "where": [
+                    "test/fixtures/design/README.md#the-edge"
+                  ]
+                },
+                "state": {
+                  "status": "decided"
+                }
+              }
+            },
+            "id": "f66a32b5234c46eb408ce45e62ab6d43",
+            "kind": "Block",
+            "path": "block/f66a32b5234c46eb408ce45e62ab6d43.yml"
+          },
+          {
+            "changedAt": 1794566861445,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Block",
+              "metadata": {
+                "id": "43da773104009297164d6c799af8c731",
+                "name": "CMP-LEDGER",
+                "tags": [
+                  "append-only"
+                ],
+                "title": "The ledger"
+              },
+              "spec": {
+                "code": {
+                  "implements": "internal/ledger/log.go#Log",
+                  "service": "locker.ledger"
+                },
+                "description": "Append-only. A parcel that went in and never came out is a row that has no\npartner, and finding those is the whole reason the ledger exists rather\nthan a `parcels` table with a `collected` column.\n",
+                "place": {
+                  "group": "92935535ab65450eca537189d86e8979",
+                  "role": "handler"
+                },
+                "state": {
+                  "status": "decided"
+                }
+              }
+            },
+            "id": "43da773104009297164d6c799af8c731",
+            "kind": "Block",
+            "path": "block/43da773104009297164d6c799af8c731.yml"
+          },
+          {
+            "changedAt": 1794566861445,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Block",
+              "metadata": {
+                "id": "44c9b2e1a64cccba976ea3dbdcece900",
+                "name": "CMP-LOCKS",
+                "title": "The lock controller"
+              },
+              "spec": {
+                "code": {
+                  "implements": "internal/locks/controller.go#Controller",
+                  "service": "locker.locks"
+                },
+                "description": "Opens one door at a time and refuses to open a second while the first is\nstill ajar.\n\nThe refusal is the interesting half. A door that will not open is a\ncomplaint somebody makes; a bank of doors all open at once is a story in\nthe local paper.\n",
+                "place": {
+                  "group": "92935535ab65450eca537189d86e8979",
+                  "role": "handler"
+                },
+                "state": {
+                  "status": "open"
+                }
+              }
+            },
+            "id": "44c9b2e1a64cccba976ea3dbdcece900",
+            "kind": "Block",
+            "path": "block/44c9b2e1a64cccba976ea3dbdcece900.yml"
+          }
+        ],
+        "Contradiction": [
+          {
+            "changedAt": 1794566861443,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Contradiction",
+              "metadata": {
+                "id": "a5cb2ee88ef577404d8d66e8ebb4f3c4",
+                "name": "CTR-001",
+                "title": "*Doors are dumb* (the controller decides) vs *doors are smart* (each door holds its own timer)"
+              },
+              "spec": {
+                "description": "Two designs for the same hardware. Which one is true decides whether\n`CMP-LOCKS` is a service or a router.\n",
+                "state": {
+                  "severity": "blocker",
+                  "status": "open"
+                }
+              }
+            },
+            "id": "a5cb2ee88ef577404d8d66e8ebb4f3c4",
+            "kind": "Contradiction",
+            "path": "contradiction/a5cb2ee88ef577404d8d66e8ebb4f3c4.yml"
+          }
+        ],
+        "Definitions": [
+          {
+            "changedAt": 1794566861440,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Definitions",
+              "metadata": {
+                "id": "definitions"
+              },
+              "spec": {
+                "properties": {
+                  "answered": {
+                    "label": "Answered",
+                    "type": "date"
+                  },
+                  "decided": {
+                    "label": "Decided",
+                    "type": "date"
+                  },
+                  "holdDays": {
+                    "hint": "days a door is held before the parcel moves to the depot",
+                    "label": "Hold",
+                    "type": "number"
+                  },
+                  "reviewed": {
+                    "label": "Reviewed",
+                    "type": "flag"
+                  },
+                  "slaLabel": {
+                    "hint": "hours, as the contract writes it",
+                    "label": "SLA",
+                    "type": "text"
+                  }
+                },
+                "vocabulary": {
+                  "door-state": [
+                    "free",
+                    "held",
+                    "ajar",
+                    "faulty"
+                  ]
+                }
+              }
+            },
+            "id": "definitions",
+            "kind": "Definitions",
+            "path": "definitions.yml"
+          }
+        ],
+        "Design": [
+          {
+            "changedAt": 1794566861444,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Design",
+              "metadata": {
+                "id": "default",
+                "title": "A parcel locker"
+              },
+              "spec": {
+                "description": "**A worked example, small enough to read in one sitting.**\n\nThree blocks, one flow, one saved request and one suite — a person\ndrops a parcel into a locker and the ledger learns about it.\n\nNothing here is a real system. What is real is the *shape*: every file in\nthis design is byte-for-byte what the emitter renders, which is what makes\nthe directory usable as a fixture as well as an example.\n",
+                "implementation": {
+                  "root": "."
+                }
+              }
+            },
+            "id": "default",
+            "kind": "Design",
+            "path": "design.yml"
+          }
+        ],
+        "Flow": [
+          {
+            "changedAt": 1794566861446,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Flow",
+              "metadata": {
+                "id": "32556cd899089c4ccaa04e5833ec3b4d",
+                "name": "drop-a-parcel",
+                "title": "Drop a parcel"
+              },
+              "spec": {
+                "before": {
+                  "43da773104009297164d6c799af8c731": {
+                    "rows": 0
+                  },
+                  "44c9b2e1a64cccba976ea3dbdcece900": {
+                    "doors.open": 0
+                  }
+                },
+                "entry": {
+                  "method": "POST",
+                  "path": "/v1/parcels"
+                },
+                "steps": [
+                  {
+                    "at": "f66a32b5234c46eb408ce45e62ab6d43",
+                    "id": "person",
+                    "label": "Somebody scans a barcode",
+                    "note": "The only actor. Everything after this is the locker answering one question — which door.",
+                    "phase": "caller"
+                  },
+                  {
+                    "at": "44c9b2e1a64cccba976ea3dbdcece900",
+                    "budgetMs": 50,
+                    "components": {
+                      "44c9b2e1a64cccba976ea3dbdcece900": {
+                        "doors.open": 1
+                      }
+                    },
+                    "findings": {
+                      "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
+                    },
+                    "id": "pick",
+                    "label": "Choose a free door",
+                    "phase": "execute"
+                  },
+                  {
+                    "at": "43da773104009297164d6c799af8c731",
+                    "budgetMs": 10,
+                    "components": {
+                      "43da773104009297164d6c799af8c731": {
+                        "rows": 1
+                      }
+                    },
+                    "id": "write",
+                    "label": "Append the row",
+                    "note": "Written before the door opens: a row with no parcel behind it is recoverable, a parcel with no row is not.",
+                    "phase": "execute"
+                  },
+                  {
+                    "at": "44c9b2e1a64cccba976ea3dbdcece900",
+                    "id": "open",
+                    "label": "The door opens",
+                    "phase": "return"
+                  }
+                ]
+              }
+            },
+            "id": "32556cd899089c4ccaa04e5833ec3b4d",
+            "kind": "Flow",
+            "path": "flow/32556cd899089c4ccaa04e5833ec3b4d.yml"
+          }
+        ],
+        "Group": [
+          {
+            "changedAt": 1794566861442,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Group",
+              "metadata": {
+                "id": "92935535ab65450eca537189d86e8979",
+                "name": "GRP-CORE",
+                "title": "The core"
+              },
+              "spec": {
+                "order": 2
+              }
+            },
+            "id": "92935535ab65450eca537189d86e8979",
+            "kind": "Group",
+            "path": "group/92935535ab65450eca537189d86e8979.yml"
+          },
+          {
+            "changedAt": 1794566861441,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Group",
+              "metadata": {
+                "id": "fb69409b91401fe946337d62e762ce91",
+                "name": "GRP-EDGE",
+                "title": "The edge"
+              },
+              "spec": {
+                "order": 1
+              }
+            },
+            "id": "fb69409b91401fe946337d62e762ce91",
+            "kind": "Group",
+            "path": "group/fb69409b91401fe946337d62e762ce91.yml"
+          }
+        ],
+        "Layout": [
+          {
+            "changedAt": 1794566861442,
+            "document": {
+              "version": 3,
+              "views": {
+                "structure": {
+                  "boxes": {
+                    "43da773104009297164d6c799af8c731": {
+                      "x": 1260,
+                      "y": -120
+                    },
+                    "44c9b2e1a64cccba976ea3dbdcece900": {
+                      "x": 840,
+                      "y": -120
+                    },
+                    "81f66f907c1842e2885e39818b2c91f8": {
+                      "x": 840,
+                      "y": -33
+                    },
+                    "829463fce962c748facdaf5bd699881b": {
+                      "x": 935,
+                      "y": 408
+                    },
+                    "92935535ab65450eca537189d86e8979": {
+                      "x": 420,
+                      "y": -238
+                    },
+                    "a5cb2ee88ef577404d8d66e8ebb4f3c4": {
+                      "x": 291,
+                      "y": 408
+                    },
+                    "c3487aed56b667157239816f21379180": {
+                      "x": 1257,
+                      "y": 408
+                    },
+                    "ccd0c1a9a1fd118b6b43a1359a5a9f20": {
+                      "x": -31,
+                      "y": 408
+                    },
+                    "dab3c0f564a50388819b241f19fd52de": {
+                      "x": 1579,
+                      "y": 408
+                    },
+                    "e695cc7ff8075666b54cce5ef96214ba": {
+                      "x": 613,
+                      "y": 408
+                    },
+                    "f66a32b5234c46eb408ce45e62ab6d43": {
+                      "x": 0,
+                      "y": -120
+                    },
+                    "fb69409b91401fe946337d62e762ce91": {
+                      "x": -31,
+                      "y": -238
+                    }
+                  }
+                }
+              }
+            },
+            "id": "",
+            "kind": "Layout",
+            "path": "layout.yml"
+          }
+        ],
+        "Link": [
+          {
+            "changedAt": 1794566861443,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Link",
+              "metadata": {
+                "id": "918878621d86ffa139d743ee248c5cb0",
+                "name": "CMP-KIOSK--calls--CMP-LOCKS"
+              },
+              "spec": {
+                "from": "f66a32b5234c46eb408ce45e62ab6d43",
+                "label": "calls",
+                "to": "44c9b2e1a64cccba976ea3dbdcece900"
+              }
+            },
+            "id": "918878621d86ffa139d743ee248c5cb0",
+            "kind": "Link",
+            "path": "link/918878621d86ffa139d743ee248c5cb0.yml"
+          },
+          {
+            "changedAt": 1794566861442,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Link",
+              "metadata": {
+                "id": "24fc44e82d05d355b46959ce56da8ead",
+                "name": "CMP-KIOSK--related--CMP-LEDGER"
+              },
+              "spec": {
+                "from": "f66a32b5234c46eb408ce45e62ab6d43",
+                "label": "related",
+                "to": "43da773104009297164d6c799af8c731"
+              }
+            },
+            "id": "24fc44e82d05d355b46959ce56da8ead",
+            "kind": "Link",
+            "path": "link/24fc44e82d05d355b46959ce56da8ead.yml"
+          },
+          {
+            "changedAt": 1794566861443,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Link",
+              "metadata": {
+                "id": "821bec057626f8e306a4bcbd7a4e277d",
+                "name": "CMP-LOCKS--calls--CMP-LEDGER"
+              },
+              "spec": {
+                "from": "44c9b2e1a64cccba976ea3dbdcece900",
+                "label": "calls",
+                "to": "43da773104009297164d6c799af8c731"
+              }
+            },
+            "id": "821bec057626f8e306a4bcbd7a4e277d",
+            "kind": "Link",
+            "path": "link/821bec057626f8e306a4bcbd7a4e277d.yml"
+          }
+        ],
+        "Open": [
+          {
+            "changedAt": 1794566861445,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Open",
+              "metadata": {
+                "id": "e695cc7ff8075666b54cce5ef96214ba",
+                "name": "OPN-001",
+                "tags": [
+                  "custody"
+                ],
+                "title": "Who owns a parcel nobody collects: the sender or the locker?"
+              },
+              "spec": {
+                "description": "Blocks 🔵 `QST-001`, because the answer decides who the ledger is written\nfor.\n",
+                "source": {
+                  "where": [
+                    "test/fixtures/design/README.md#custody"
+                  ]
+                },
+                "state": {
+                  "status": "open"
+                }
+              }
+            },
+            "id": "e695cc7ff8075666b54cce5ef96214ba",
+            "kind": "Open",
+            "path": "open/e695cc7ff8075666b54cce5ef96214ba.yml"
+          }
+        ],
+        "Question": [
+          {
+            "changedAt": 1794566861442,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Question",
+              "metadata": {
+                "id": "829463fce962c748facdaf5bd699881b",
+                "name": "QST-001",
+                "tags": [
+                  "custody",
+                  "policy"
+                ],
+                "title": "How long is a door held before the parcel is called abandoned?"
+              },
+              "spec": {
+                "answered": "2026-04-12",
+                "description": "**Recommendation:** seven days, then the parcel moves to the depot and the\ndoor frees. Not a technical number — a contractual one — so it belongs in\n`design.yml`, not in `internal/locks`.\n",
+                "holdDays": 7,
+                "slaLabel": "72",
+                "state": {
+                  "status": "open"
+                }
+              }
+            },
+            "id": "829463fce962c748facdaf5bd699881b",
+            "kind": "Question",
+            "path": "question/829463fce962c748facdaf5bd699881b.yml"
+          }
+        ],
+        "Request": [
+          {
+            "changedAt": 1794566861444,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Request",
+              "metadata": {
+                "id": "768d174570030be2adb7abdf482706ed",
+                "name": "drop",
+                "title": "Drop a parcel"
+              },
+              "spec": {
+                "group": "parcels",
+                "initial": {
+                  "header.authorization": "Bearer lk_kiosk_…",
+                  "method": "POST",
+                  "path": "/v1/parcels",
+                  "state": "received"
+                },
+                "send": {
+                  "body": {
+                    "bank": "north-street",
+                    "barcode": "0007734",
+                    "note": "left of the bike rack "
+                  },
+                  "method": "POST",
+                  "path": "/v1/parcels"
+                },
+                "type": {
+                  "capability": "parcels",
+                  "delivery": "unary",
+                  "version": "v1"
+                }
+              }
+            },
+            "id": "768d174570030be2adb7abdf482706ed",
+            "kind": "Request",
+            "path": "request/768d174570030be2adb7abdf482706ed.yml"
+          }
+        ],
+        "Risk": [
+          {
+            "changedAt": 1794566861445,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Risk",
+              "metadata": {
+                "id": "c3487aed56b667157239816f21379180",
+                "name": "RSK-001",
+                "tags": [
+                  "safety"
+                ],
+                "title": "**Open-on-failure** applied to the lock bank = \"every door open at 3am\""
+              },
+              "spec": {
+                "description": "Fail-open is right for the display and wrong for the doors, and the two\nlive in one binary today.\n",
+                "reviewed": false,
+                "state": {
+                  "severity": "critical",
+                  "status": "open"
+                }
+              }
+            },
+            "id": "c3487aed56b667157239816f21379180",
+            "kind": "Risk",
+            "path": "risk/c3487aed56b667157239816f21379180.yml"
+          }
+        ],
+        "Suggestion": [
+          {
+            "changedAt": 1794566861441,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Suggestion",
+              "metadata": {
+                "id": "dab3c0f564a50388819b241f19fd52de",
+                "name": "SUG-001",
+                "tags": [
+                  "sequencing"
+                ],
+                "title": "Write the ledger before the kiosk, not after"
+              },
+              "spec": {
+                "description": "Everything else can be re-run from an append-only log. Nothing can be\nre-run from a kiosk.\n",
+                "state": {
+                  "severity": "major",
+                  "status": "open"
+                }
+              }
+            },
+            "id": "dab3c0f564a50388819b241f19fd52de",
+            "kind": "Suggestion",
+            "path": "suggestion/dab3c0f564a50388819b241f19fd52de.yml"
+          }
+        ],
+        "Suite": [
+          {
+            "changedAt": 1794566861444,
+            "document": {
+              "apiVersion": "naywee/designer/design/v5",
+              "kind": "Suite",
+              "metadata": {
+                "id": "0c0385e2a609aae71ec988484f491708",
+                "name": "a-full-bank-refuses",
+                "title": "A full bank refuses rather than picking a door twice"
+              },
+              "spec": {
+                "note": "Three drops against a bank of two. The third is the test; the first two only get it there.",
+                "steps": [
+                  {
+                    "expect": [
+                      {
+                        "status": 201
+                      }
+                    ],
+                    "request": "768d174570030be2adb7abdf482706ed"
+                  },
+                  {
+                    "expect": [
+                      {
+                        "status": 201
+                      }
+                    ],
+                    "request": "768d174570030be2adb7abdf482706ed"
+                  },
+                  {
+                    "expect": [
+                      {
+                        "status": 409
+                      },
+                      {
+                        "spans.absent": "locker.ledger"
+                      }
+                    ],
+                    "request": "768d174570030be2adb7abdf482706ed"
+                  }
+                ]
+              }
+            },
+            "id": "0c0385e2a609aae71ec988484f491708",
+            "kind": "Suite",
+            "path": "suite/0c0385e2a609aae71ec988484f491708.yml"
+          }
+        ]
+      },
+      "purpose": {
+        "label": "reference (not set)",
+        "purpose": "reference",
+        "set": false
+      },
+      "storage": "distributed"
+    },
+    "defaultViews": [
+      {
+        "name": "structure",
+        "question": "What are the parts, and what calls what?",
+        "title": "Building Blocks View"
+      },
+      {
+        "draws": [],
+        "name": "context",
+        "question": "What is the system, who uses it, and what does it talk to?",
+        "title": "Context View"
+      },
+      {
+        "draws": [
+          "Flow"
+        ],
+        "name": "runtime",
+        "question": "What happens, in order, when the system does its job?",
+        "title": "Runtime View"
+      },
+      {
+        "draws": [],
+        "name": "deployment",
+        "question": "What is installed where?",
+        "title": "Deployment View"
+      }
+    ],
+    "findings": {
+      "f66a32b5234c46eb408ce45e62ab6d43": {
+        "attached": [
+          "43da773104009297164d6c799af8c731"
+        ]
+      }
+    },
+    "flows": [
+      {
+        "before": {
+          "43da773104009297164d6c799af8c731": {
+            "rows": 0
+          },
+          "44c9b2e1a64cccba976ea3dbdcece900": {
+            "doors.open": 0
+          }
+        },
+        "entry": {
+          "method": "POST",
+          "path": "/v1/parcels"
+        },
+        "id": "32556cd899089c4ccaa04e5833ec3b4d",
+        "name": "drop-a-parcel",
+        "request": {},
+        "source": "",
+        "steps": [
+          {
+            "at": "f66a32b5234c46eb408ce45e62ab6d43",
+            "id": "person",
+            "label": "Somebody scans a barcode",
+            "note": "The only actor. Everything after this is the locker answering one question — which door.",
+            "phase": "caller",
+            "source": ""
+          },
+          {
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
+            "budgetMs": 50,
+            "components": {
+              "44c9b2e1a64cccba976ea3dbdcece900": {
+                "doors.open": 1
+              }
+            },
+            "findings": {
+              "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
+            },
+            "id": "pick",
+            "label": "Choose a free door",
+            "phase": "execute",
+            "source": ""
+          },
+          {
+            "at": "43da773104009297164d6c799af8c731",
+            "budgetMs": 10,
+            "components": {
+              "43da773104009297164d6c799af8c731": {
+                "rows": 1
+              }
+            },
+            "id": "write",
+            "label": "Append the row",
+            "note": "Written before the door opens: a row with no parcel behind it is recoverable, a parcel with no row is not.",
+            "phase": "execute",
+            "source": ""
+          },
+          {
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
+            "id": "open",
+            "label": "The door opens",
+            "phase": "return",
+            "source": ""
+          }
+        ],
+        "title": "Drop a parcel"
+      }
+    ],
+    "groupMembers": {
+      "context": {
+        "": {}
+      },
+      "deployment": {
+        "": {}
+      },
+      "runtime": {
+        "": {}
+      },
+      "structure": {
+        "": {
+          "92935535ab65450eca537189d86e8979": [
+            "44c9b2e1a64cccba976ea3dbdcece900",
+            "43da773104009297164d6c799af8c731",
+            "81f66f907c1842e2885e39818b2c91f8"
+          ],
+          "fb69409b91401fe946337d62e762ce91": [
+            "f66a32b5234c46eb408ce45e62ab6d43"
+          ]
+        },
+        "32556cd899089c4ccaa04e5833ec3b4d": {
+          "92935535ab65450eca537189d86e8979": [
+            "44c9b2e1a64cccba976ea3dbdcece900",
+            "43da773104009297164d6c799af8c731"
+          ],
+          "fb69409b91401fe946337d62e762ce91": [
+            "f66a32b5234c46eb408ce45e62ab6d43"
+          ]
+        }
+      }
+    },
+    "groups": {
+      "92935535ab65450eca537189d86e8979": {
+        "id": "92935535ab65450eca537189d86e8979",
+        "label": "The core",
+        "name": "GRP-CORE",
+        "order": 2
+      },
+      "fb69409b91401fe946337d62e762ce91": {
+        "id": "fb69409b91401fe946337d62e762ce91",
+        "label": "The edge",
+        "name": "GRP-EDGE",
+        "order": 1,
+        "links": [
+          {
+            "id": "5d7f9b1c3e5a7c9e1b3d5f7a9c1e3b5d",
+            "name": "LNK-12",
+            "to": "92935535ab65450eca537189d86e8979",
+            "label": "calls",
+            "sides": "r-l"
+          }
+        ]
+      }
+    },
+    "icons": {
+      "queue": {
+        "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "source": "design"
+      }
+    },
+    "journeys": {
+      "32556cd899089c4ccaa04e5833ec3b4d": {
+        "1684a71719b86a3f63ec6a9006ac0f27": 0,
+        "a555d67d6bd04d4cfbfd068444908856": 0.5
+      }
+    },
+    "layoutPages": {
+      "context": "context",
+      "deployment": "deployment",
+      "runtime": "runtime",
+      "structure": "structure"
+    },
+    "layoutSha256": "63b06e46a6ff444ea921888236ab2026f6fb880f8610bf55ae0855bf26f0bb25",
+    "legs": {
+      "32556cd899089c4ccaa04e5833ec3b4d": [
+        {
+          "from": "f66a32b5234c46eb408ce45e62ab6d43",
+          "link": "918878621d86ffa139d743ee248c5cb0",
+          "step": 2,
+          "to": "44c9b2e1a64cccba976ea3dbdcece900"
+        },
+        {
+          "from": "44c9b2e1a64cccba976ea3dbdcece900",
+          "link": "821bec057626f8e306a4bcbd7a4e277d",
+          "step": 3,
+          "to": "43da773104009297164d6c799af8c731"
+        },
+        {
+          "from": "43da773104009297164d6c799af8c731",
+          "link": "821bec057626f8e306a4bcbd7a4e277d",
+          "step": 4,
+          "to": "44c9b2e1a64cccba976ea3dbdcece900"
+        }
+      ]
+    },
+    "openView": "structure",
+    "problems": [
+      {
+        "at": "definitions.yml: spec.rules.later-is-planned",
+        "code": "matches_nothing",
+        "says": "later-is-planned is about blocks of release beta, and no block of this design is in it",
+        "level": "warning"
+      },
+      {
+        "code": "undeclared_style",
+        "at": "block/f66a32b5234c46eb408ce45e62ab6d43.yml: spec.ui-design.styles",
+        "says": "ui-design.styles: glass is not a style this design declares",
+        "level": "warning",
+        "target": "f66a32b5234c46eb408ce45e62ab6d43"
+      }
+    ],
+    "refused": [],
+    "requests": [
+      {
+        "group": "parcels",
+        "id": "768d174570030be2adb7abdf482706ed",
+        "initial": {
+          "header.authorization": "Bearer lk_kiosk_…",
+          "method": "POST",
+          "path": "/v1/parcels",
+          "state": "received"
+        },
+        "name": "drop",
+        "send": {
+          "body": {
+            "bank": "north-street",
+            "barcode": "0007734",
+            "note": "left of the bike rack "
+          },
+          "method": "POST",
+          "path": "/v1/parcels"
+        },
+        "title": "Drop a parcel",
+        "type": {
+          "capability": "parcels",
+          "delivery": "unary",
+          "version": "v1"
+        }
+      }
+    ],
+    "resolved": {
+      "canvas": {
+        "boxes": "diagram",
+        "releaseLanes": "rows",
+        "routing": "square"
+      },
+      "display": {
+        "allFindings": false,
+        "focus": false,
+        "follow": true,
+        "groupsOpen": true,
+        "hexagon": [
+          {
+            "arc": "full",
+            "label": "Core",
+            "roles": [
+              "handler"
+            ]
+          },
+          {
+            "arc": "full",
+            "label": "Ports",
+            "roles": [
+              "interface"
+            ]
+          },
+          {
+            "arc": "full",
+            "label": "Adapters",
+            "roles": [
+              "adapter"
+            ]
+          }
+        ],
+        "layout": "rows",
+        "spacing": {
+          "rings": 1,
+          "tidy": 1
+        }
+      },
+      "ui": {
+        "inspector": {
+          "block": {
+            "drawn": [
+              "labels",
+              "focus",
+              "source"
+            ],
+            "fields": [
+              "values",
+              "contract",
+              "tags"
+            ],
+            "flows": [
+              "flows",
+              "code"
+            ],
+            "links": [
+              "links"
+            ]
+          },
+          "default": [
+            "values",
+            "tags",
+            "links",
+            "source"
+          ]
+        },
+        "node": {
+          "block": {
+            "parts": [
+              "kindBadge",
+              "start",
+              "trace",
+              "severity",
+              "status",
+              "title",
+              "labels",
+              "caption",
+              "group",
+              "code",
+              "findings"
+            ]
+          },
+          "default": {
+            "parts": [
+              "severity",
+              "status",
+              "icon",
+              "title",
+              "tags"
+            ]
+          }
+        }
+      }
+    },
+    "styles": {
+      "context": {},
+      "deployment": {},
+      "runtime": {
+        "44c9b2e1a64cccba976ea3dbdcece900": {
+          "applied": [
+            {
+              "rule": "blocks-plain",
+              "styles": [
+                "plain"
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "action": "selected",
+              "rule": "selected-stands-out",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              }
+            },
+            {
+              "event": "designer.board.changed",
+              "for": "3s",
+              "rule": "just-changed",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              },
+              "waits": false
+            }
+          ],
+          "style": {
+            "border-color": "ink",
+            "border-style": "solid",
+            "border-width": "normal",
+            "fade": "none",
+            "fill": "panel",
+            "text-color": "ink",
+            "margin": "normal",
+            "padding": "none"
+          },
+          "marginPx": 21,
+          "paddingPx": 0
+        },
+        "f66a32b5234c46eb408ce45e62ab6d43": {
+          "applied": [
+            {
+              "rule": "blocks-plain",
+              "styles": [
+                "plain"
+              ]
+            },
+            {
+              "rule": "decided-is-ticked",
+              "styles": [
+                "ticked"
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "action": "selected",
+              "rule": "selected-stands-out",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              }
+            },
+            {
+              "event": "designer.board.changed",
+              "for": "3s",
+              "rule": "just-changed",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              },
+              "waits": false
+            }
+          ],
+          "style": {
+            "badge": "D",
+            "border-color": "ink",
+            "border-style": "solid",
+            "border-width": "normal",
+            "fade": "none",
+            "fill": "panel",
+            "mark": "✓",
+            "text-color": "good",
+            "margin": "normal",
+            "padding": "none"
+          },
+          "marginPx": 21,
+          "paddingPx": 0
+        }
+      },
+      "structure": {
+        "24fc44e82d05d355b46959ce56da8ead": {
+          "applied": [
+            {
+              "rule": "lines-plain",
+              "styles": [
+                "plain-line"
+              ]
+            },
+            {
+              "rule": "related-is-dashed",
+              "styles": [
+                {
+                  "line-color": "muted",
+                  "line-style": "dashed"
+                }
+              ]
+            }
+          ],
+          "rules": [],
+          "style": {
+            "fade": "none",
+            "line-color": "muted",
+            "line-style": "dashed",
+            "line-width": "normal"
+          }
+        },
+        "43da773104009297164d6c799af8c731": {
+          "applied": [
+            {
+              "rule": "blocks-plain",
+              "styles": [
+                "plain"
+              ]
+            },
+            {
+              "own": true,
+              "styles": [
+                {
+                  "border-style": "dashed",
+                  "fade": "aside",
+                  "margin": "wide"
+                }
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "action": "selected",
+              "rule": "selected-stands-out",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              }
+            },
+            {
+              "event": "designer.board.changed",
+              "for": "3s",
+              "rule": "just-changed",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              },
+              "waits": false
+            }
+          ],
+          "style": {
+            "border-color": "ink",
+            "border-style": "dashed",
+            "border-width": "normal",
+            "fade": "aside",
+            "fill": "panel",
+            "text-color": "ink",
+            "margin": "wide",
+            "padding": "none"
+          },
+          "marginPx": 31.5,
+          "paddingPx": 0
+        },
+        "44c9b2e1a64cccba976ea3dbdcece900": {
+          "applied": [
+            {
+              "rule": "blocks-plain",
+              "styles": [
+                "plain"
+              ]
+            },
+            {
+              "rule": "held-books",
+              "styles": [
+                "held-up"
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "action": "selected",
+              "rule": "selected-stands-out",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              }
+            },
+            {
+              "event": "designer.board.changed",
+              "for": "3s",
+              "rule": "just-changed",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              },
+              "waits": false
+            }
+          ],
+          "style": {
+            "border-color": "ink",
+            "border-style": "solid",
+            "border-width": "normal",
+            "fade": "none",
+            "fill": "panel",
+            "text-color": "ink",
+            "margin": "normal",
+            "padding": "none",
+            "edge-color": "bad",
+            "pulse": true
+          },
+          "marginPx": 21,
+          "paddingPx": 0
+        },
+        "821bec057626f8e306a4bcbd7a4e277d": {
+          "applied": [
+            {
+              "rule": "lines-plain",
+              "styles": [
+                "plain-line"
+              ]
+            },
+            {
+              "own": true,
+              "styles": [
+                {
+                  "text": "writes"
+                }
+              ]
+            }
+          ],
+          "rules": [],
+          "style": {
+            "fade": "none",
+            "line-color": "ink",
+            "line-style": "solid",
+            "line-width": "normal",
+            "text": "writes"
+          }
+        },
+        "918878621d86ffa139d743ee248c5cb0": {
+          "applied": [
+            {
+              "rule": "lines-plain",
+              "styles": [
+                "plain-line"
+              ]
+            }
+          ],
+          "rules": [],
+          "style": {
+            "fade": "none",
+            "line-color": "ink",
+            "line-style": "solid",
+            "line-width": "normal"
+          }
+        },
+        "92935535ab65450eca537189d86e8979": {
+          "applied": [
+            {
+              "rule": "groups-quiet",
+              "styles": [
+                "quiet"
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "action": "selected",
+              "rule": "selected-stands-out",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              }
+            }
+          ],
+          "style": {
+            "border-color": "line",
+            "border-style": "solid",
+            "border-width": "normal",
+            "fade": "none",
+            "fill": "bg",
+            "text-color": "ink",
+            "margin": "normal",
+            "padding": "normal"
+          },
+          "marginPx": 21,
+          "paddingPx": 21
+        },
+        "f66a32b5234c46eb408ce45e62ab6d43": {
+          "applied": [
+            {
+              "rule": "blocks-plain",
+              "styles": [
+                "plain"
+              ]
+            },
+            {
+              "rule": "decided-is-ticked",
+              "styles": [
+                "ticked"
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "action": "selected",
+              "rule": "selected-stands-out",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              }
+            },
+            {
+              "event": "designer.board.changed",
+              "for": "3s",
+              "rule": "just-changed",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              },
+              "waits": false
+            }
+          ],
+          "style": {
+            "badge": "D",
+            "border-color": "ink",
+            "border-style": "solid",
+            "border-width": "normal",
+            "fade": "none",
+            "fill": "panel",
+            "mark": "✓",
+            "text-color": "good",
+            "margin": "normal",
+            "padding": "none"
+          },
+          "marginPx": 21,
+          "paddingPx": 0
+        },
+        "fb69409b91401fe946337d62e762ce91": {
+          "applied": [
+            {
+              "rule": "groups-quiet",
+              "styles": [
+                "quiet"
+              ]
+            },
+            {
+              "rule": "edge-in-lagoon",
+              "styles": [
+                "quiet",
+                "lagoon"
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "action": "selected",
+              "labels": [
+                {
+                  "color": "warn",
+                  "rule": "selected-stands-out",
+                  "text": "picked"
+                }
+              ],
+              "rule": "selected-stands-out",
+              "style": {
+                "border-color": "warn",
+                "border-width": "thick"
+              }
+            }
+          ],
+          "style": {
+            "border-color": "lagoon",
+            "border-style": "solid",
+            "border-width": "thick",
+            "fade": "none",
+            "fill": "lagoon-soft",
+            "icon": "queue",
+            "labels": [
+              {
+                "color": "good",
+                "rule": "status-decided",
+                "text": "decided"
+              },
+              {
+                "color": "ink",
+                "text": "payments"
+              }
+            ],
+            "text-color": "ink",
+            "icon-color": "teal",
+            "margin": "normal",
+            "padding": "normal"
+          },
+          "marginPx": 21,
+          "paddingPx": 21
+        }
+      }
+    },
+    "suites": [
+      {
+        "id": "0c0385e2a609aae71ec988484f491708",
+        "name": "a-full-bank-refuses",
+        "note": "Three drops against a bank of two. The third is the test; the first two only get it there.",
+        "steps": [
+          {
+            "expect": [
+              {
+                "kind": "status",
+                "status": 201
+              }
+            ],
+            "request": "768d174570030be2adb7abdf482706ed"
+          },
+          {
+            "expect": [
+              {
+                "kind": "status",
+                "status": 201
+              }
+            ],
+            "request": "768d174570030be2adb7abdf482706ed"
+          },
+          {
+            "expect": [
+              {
+                "kind": "status",
+                "status": 409
+              },
+              {
+                "component": "locker.ledger",
+                "kind": "spanAbsent"
+              }
+            ],
+            "request": "768d174570030be2adb7abdf482706ed"
+          }
+        ],
+        "title": "A full bank refuses rather than picking a door twice"
+      }
+    ],
+    "spacingUnit": 42
+  },
+  "errors": [],
+  "kind": "Board",
+  "source": {
+    "app": "designer",
+    "contract": "v7",
+    "name": "default",
+    "version": "6.5.0"
+  }
+}

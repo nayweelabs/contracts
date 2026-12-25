@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/config.schema.json",
+  "title": "config",
+  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v7 (designer/app/v7), its data as designer/v6's, but each look in use may say how it moves (designer/v7 defs styleProperties, animate).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v7: the form of nw-designer's answers in contract v7, designer/v6's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v7"
+        },
+        "kind": {
+          "description": "Always Config, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Config"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v7, the contract version this schema belongs to.",
+              "const": "v7"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v6's config data (designer/v6/config.schema.json), each field referred to there, but its styles are on designer/v7 defs, with animate.",
+          "type": "object",
+          "properties": {
+            "sections": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/sections"
+            },
+            "settings": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/settings"
+            },
+            "definitions": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/definitions"
+            },
+            "readings": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/readings"
+            },
+            "styles": {
+              "description": "designer/v6 config's styles, as their description says, each look's properties on designer/v7 defs styleProperties, so a look's animate is shown.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../v6/defs.schema.json#/$defs/lookId"
+              },
+              "additionalProperties": {
+                "description": "One look in use.",
+                "type": "object",
+                "properties": {
+                  "properties": {
+                    "description": "What the look comes to, how it moves included (designer/v7 defs styleProperties).",
+                    "$ref": "defs.schema.json#/$defs/styleProperties"
+                  },
+                  "source": {
+                    "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/styles/additionalProperties/properties/source"
+                  }
+                },
+                "required": [
+                  "properties",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "colors": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/colors"
+            },
+            "kindStyles": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/kindStyles"
+            },
+            "labelStyles": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/labelStyles"
+            },
+            "rules": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/rules"
+            },
+            "problems": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/problems"
+            },
+            "moved": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/moved"
+            },
+            "releaseLanes": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/releaseLanes"
+            },
+            "purposes": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/purposes"
+            },
+            "apiVersion": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/apiVersion"
+            },
+            "origins": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/origins"
+            },
+            "kinds": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/kinds"
+            },
+            "unavailable": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/unavailable"
+            }
+          },
+          "required": [
+            "sections",
+            "definitions",
+            "styles",
+            "colors",
+            "kindStyles",
+            "labelStyles",
+            "rules",
+            "problems",
+            "moved",
+            "releaseLanes",
+            "purposes",
+            "apiVersion",
+            "origins",
+            "unavailable",
+            "kinds"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
