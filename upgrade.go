@@ -164,6 +164,19 @@ func UpgradeMankit(v1 []byte) ([]byte, error) {
 	return encodeChecked(doc, MankitSchema("v2", head.Kind))
 }
 
+// UpgradeRuleKitRule is the step from a rule file of naywee/rule-kit/rule/v1 to v2: v2 only adds notify's optional as, so every v1 file is v2 content and only its apiVersion changes.
+func UpgradeRuleKitRule(v1 []byte) ([]byte, error) {
+	if err := Validate("rule-kit/v1/rule.schema.json", v1); err != nil {
+		return nil, fmt.Errorf("not a naywee/rule-kit/rule/v1 file: %w", err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(v1, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = "naywee/rule-kit/rule/v2"
+	return encodeChecked(doc, "rule-kit/v2/rule.schema.json")
+}
+
 // The words mankit/v3's LicenseShow gives for v2's, by field: a state and where a feature is unlocked from. Only the words of an answer that lists no license are here, as the step refuses the others.
 var (
 	licenseStateV3 = map[string]string{"none": "free", "trial": "trial", "trial-ended": "free"}
