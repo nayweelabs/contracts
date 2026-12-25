@@ -900,7 +900,7 @@ const designerV7 = "naywee/designer/app/v7"
 // v7 adds only animate, how a look moves (designer/v7 defs animate), and a Config look's optional name, which a v6 answer never says, so the step adds nothing for them; v6's pulse stays as written, as nw-designer project migrate rewrites it.
 func UpgradeDesignerV7(v6 []byte) ([]byte, error) {
 	var doc map[string]any
-	if err := json.Unmarshal(v6, &doc); err != nil {
+	if err := decodeAsWritten(v6, &doc); err != nil {
 		return nil, err
 	}
 	kind, _ := doc["kind"].(string)
