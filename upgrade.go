@@ -1464,6 +1464,27 @@ func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	return encodeChecked(doc, MankitSchema("v5", head.Kind))
 }
 
+// UpgradeMankitV6 is the step from mankit/v5 to mankit/v6 for an answer mankit/v6 holds (ConfigList): v6 only adds a config row's group, which v5 never named and only mankit works out from the key, so a v5 ConfigList keeps its data and rows, each with no group. Every other kind stays mankit/v5's, or mankit/v4's where v5 has none, and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+func UpgradeMankitV6(v5 []byte) ([]byte, error) {
+	var head struct {
+		Kind string `json:"kind"`
+	}
+	if err := json.Unmarshal(v5, &head); err != nil {
+		return nil, err
+	}
+	if !mankitAnswerIn("v6", head.Kind) || !mankitAnswerIn("v5", head.Kind) {
+		return nil, fmt.Errorf("no mankit/v6 answer: kind %q is not an answer mankit/v6 changes", head.Kind)
+	}
+	if err := Validate(MankitSchema("v5", head.Kind), v5); err != nil {
+		return nil, fmt.Errorf("not a mankit/v5 %s: %w", head.Kind, err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v5, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, MankitSchema("v6", head.Kind))
+}
+
 // licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
 const licenseFileV3 = "naywee/mankit/license/v3"
 
