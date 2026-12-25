@@ -903,7 +903,7 @@
       "description": "One action of then: exactly one action key (N3), run in order. Only looks, look, animate and badge may have a for beside them (the design's then table); notify, the four meaning keys, run and event never do.",
       "oneOf": [
         {
-          "description": "A then item that wear a look (9a, the written default).",
+          "description": "A then item that wears a look (9a, the written default).",
           "type": "object",
           "required": [
             "looks"
@@ -945,7 +945,7 @@
           }
         },
         {
-          "description": "A then item that wear a look, the same as looks (9b).",
+          "description": "A then item that wears a look, the same as looks (9b).",
           "type": "object",
           "required": [
             "look"
@@ -987,7 +987,7 @@
           }
         },
         {
-          "description": "A then item that play an animation.",
+          "description": "A then item that plays an animation.",
           "type": "object",
           "required": [
             "animate"
@@ -1029,7 +1029,7 @@
           }
         },
         {
-          "description": "A then item that show a badge.",
+          "description": "A then item that shows a badge.",
           "type": "object",
           "required": [
             "badge"
@@ -1067,7 +1067,7 @@
           }
         },
         {
-          "description": "A then item that tell a person something.",
+          "description": "A then item that tells a person something.",
           "type": "object",
           "required": [
             "notify"
@@ -1081,7 +1081,7 @@
           "additionalProperties": false
         },
         {
-          "description": "A then item that tell the owner something that means info (11c): the same as notify with to: owner and as: info.",
+          "description": "A then item that tells the owner something that means info (11c): the same as notify with to: owner and as: info.",
           "type": "object",
           "required": [
             "info"
@@ -1095,7 +1095,7 @@
           "additionalProperties": false
         },
         {
-          "description": "A then item that tell the owner something that means warning (11c): the same as notify with to: owner and as: warning.",
+          "description": "A then item that tells the owner something that means warning (11c): the same as notify with to: owner and as: warning.",
           "type": "object",
           "required": [
             "warning"
@@ -1109,7 +1109,7 @@
           "additionalProperties": false
         },
         {
-          "description": "A then item that tell the owner something that means error (11c): the same as notify with to: owner and as: error.",
+          "description": "A then item that tells the owner something that means error (11c): the same as notify with to: owner and as: error.",
           "type": "object",
           "required": [
             "error"
@@ -1123,7 +1123,7 @@
           "additionalProperties": false
         },
         {
-          "description": "A then item that tell the owner something that means success (11c): the same as notify with to: owner and as: success.",
+          "description": "A then item that tells the owner something that means success (11c): the same as notify with to: owner and as: success.",
           "type": "object",
           "required": [
             "success"
@@ -1137,7 +1137,7 @@
           "additionalProperties": false
         },
         {
-          "description": "A then item that run a program.",
+          "description": "A then item that runs a program.",
           "type": "object",
           "required": [
             "run"
@@ -1151,7 +1151,7 @@
           "additionalProperties": false
         },
         {
-          "description": "A then item that send a CloudEvent.",
+          "description": "A then item that sends a CloudEvent.",
           "type": "object",
           "required": [
             "event"
