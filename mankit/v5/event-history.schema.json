@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/event-history.schema.json",
+  "title": "event history",
+  "description": "One page of an app's kept events, the answer of GET /api/events/history (before, limit, type, subject, actor, source, text, since, until), a JSON page and not Server-Sent Events, so the page's console reads further back than the live stream's ring, from what the app keeps on disk. The filters run on the server, over the whole kept history. It is gated by the same free feature as GET /api/events (streaming-events) and the same token guard. Its page limit, cursor and oldest kept time are mankit/v5 history-page's. No envelope and no apiVersion: like the live stream's frames, each item is an event as it is.",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "$ref": "history-page.schema.json#/$defs/items",
+      "description": "The events of this page, as history-page's items says, each an event/v2 CloudEvent as the live stream sent it, same id and all.",
+      "items": {
+        "$ref": "../../event/v2/event.schema.json"
+      }
+    },
+    "next": {
+      "$ref": "history-page.schema.json#/$defs/next",
+      "description": "The cursor for the next older page, as history-page's next says."
+    },
+    "oldestKeptAt": {
+      "$ref": "history-page.schema.json#/$defs/oldestKeptAt",
+      "description": "The time of the oldest record kept, as history-page's oldestKeptAt says."
+    }
+  },
+  "additionalProperties": false
+}
