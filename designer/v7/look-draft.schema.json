@@ -35,7 +35,7 @@
           "type": "object",
           "properties": {
             "look": {
-              "description": "The look as look show would answer it once written (designer/v7 look's data): its row, its own parts and its resolved parts; a create's key is the id the dry run drew for it.",
+              "description": "The look as look show would answer it once written (designer/v7 look's data): its row, its own parts and its resolved parts. An edit names the look's own id, so look.path and writes.files are what Save writes. A create's dry run draws an id that only names the draft; Save draws its own, so for a create look.path, writes.files and the wearers' applied name the draft's id and not the saved file.",
               "$ref": "look.schema.json#/allOf/1/properties/data"
             },
             "wears": {
