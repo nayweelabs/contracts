@@ -879,7 +879,7 @@ func UpgradeDesignerV6(v5 []byte) ([]byte, error) {
 const designerV7 = "naywee/designer/app/v7"
 
 // UpgradeDesignerV7 is the step from designer/app/v6 to v7: both are on envelope/v3 with mankit/v5's answers and on the design form design/v5, so each answer keeps its data and takes v7's form and contract.
-// v7 adds only animate, how a look moves (designer/v7 defs animate), which a v6 answer never says, so the step adds nothing for it; v6's pulse stays as written, as nw-designer project migrate rewrites it.
+// v7 adds only animate, how a look moves (designer/v7 defs animate), and a Config look's optional name, which a v6 answer never says, so the step adds nothing for them; v6's pulse stays as written, as nw-designer project migrate rewrites it.
 func UpgradeDesignerV7(v6 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := json.Unmarshal(v6, &doc); err != nil {
