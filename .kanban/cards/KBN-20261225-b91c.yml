@@ -30,6 +30,12 @@ spec:
     - [x] The schema, its sample and testdata are in, and the schema, sample, testdata and forms tests pass.
     - [x] forms.yaml, the README and UpgradeDesignerV7's comment name LookDraft.
 
+    ## Review fixes
+
+    - The look's description says which id Save writes: an edit its own, a create its own and not the draft's.
+    - wears says who wears the look: directly or through a look based on it; none drop out.
+    - said's item has no dry-run mark; a plain-create good case and bad no-files and wears-not-by-view cases.
+
     ## Open
 
     none
