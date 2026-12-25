@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/notice-send.schema.json",
+  "title": "notice send",
+  "description": "The body of POST /api/notices, what a page sends mankit's notice module to tell a person something itself, so its message is mapped, logged and shown as every other sender's (D458, D460): either a notice (mankit/v5 notice) of any meaning but question, or a page question, a question the page asks with its own choices. The module answers with what it shows, as mankit/v5 notice.shown for a notice and mankit/v5 notice.asked for a page question. Its trace id comes with the request's traceparent header, never in here. No apiVersion: it is a request body, and the path names its form.",
+  "oneOf": [
+    {
+      "description": "A notice the page tells, any meaning but question: a notice's question is question/v2, a change on the server waiting for a yes, which a page does not own, so a page asks only with its own choices.",
+      "allOf": [
+        {
+          "$ref": "notice.schema.json"
+        },
+        {
+          "not": {
+            "properties": {
+              "meaning": {
+                "const": "question"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$ref": "#/$defs/question"
+    }
+  ],
+  "$defs": {
+    "question": {
+      "description": "A question the page asks with its own choices, such as save, discard or stay when a person leaves unsaved changes. Unlike a notice's question (question/v2), it holds no change waiting for a yes on the server: the page acts on the choice itself.",
+      "type": "object",
+      "required": [
+        "text",
+        "meaning",
+        "choices"
+      ],
+      "properties": {
+        "text": {
+          "description": "What the page asks, in plain words for a person (mankit/v5 notice text).",
+          "$ref": "notice.schema.json#/properties/text"
+        },
+        "meaning": {
+          "description": "Always question: a page question waits for the person's choice, so the settings show it as notify.as.question.show says.",
+          "const": "question"
+        },
+        "details": {
+          "$ref": "notice.schema.json#/properties/details"
+        },
+        "choices": {
+          "description": "The answers the person picks from, in the order the page shows them; at least one, as a question with nothing to pick is no question. A value given twice is the sender's error; the module refuses it.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "One answer the person can pick.",
+            "type": "object",
+            "required": [
+              "value",
+              "label"
+            ],
+            "properties": {
+              "value": {
+                "description": "The word the page gets back when this answer is picked, a lowercase word such as save, discard or stay, so a page tells the answers apart by word and never by label.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "label": {
+                "description": "What the person reads on the button, in plain words.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

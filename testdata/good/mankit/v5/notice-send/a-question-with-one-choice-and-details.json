@@ -1,0 +1,13 @@
+{
+  "text": "The server stopped answering",
+  "meaning": "question",
+  "details": {
+    "detail": "GET /api/events closed after 3 tries"
+  },
+  "choices": [
+    {
+      "value": "retry",
+      "label": "Try again"
+    }
+  ]
+}

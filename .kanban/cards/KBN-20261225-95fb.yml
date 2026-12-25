@@ -1,0 +1,37 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261225-95fb
+  title: notice-send schemas
+  created_at: 2026-12-25T16:57:14.236Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: notice-send and notice.asked schemas in mankit/v5
+  tags: [feature, 'epic:notifications', 'feature:notice-send', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/notifications/notice-send
+  description: |
+    ## Why
+
+    Card 6c of the epic card [notifications](https://github.com/nayweelabs/designer/blob/main/.kanban/cards/KBN-20261225-90ce.yml), feature notice-send (owner D458, D460): the page sends its own messages to the server's notice module, POST /api/notices; the module maps, logs and sends them back. mankit (6d) and ui-kit (6e) build on these contracts.
+
+    ## What
+
+    - New files in mankit/v5 only (CT-RULE-1: notice, notice.shown and notice-list are released and do not change): notice-send.schema.json, the body of POST /api/notices, a notice of any meaning but question (a question/v2 is a server change waiting for a yes, which the page does not own; a notice with its question is a bad sample) or a page question with `choices`; notice.asked.schema.json, the `<product>.notice.asked` event the module tells for a page's choices question.
+    - Samples, good and bad samples in testdata, and the README listing.
+
+    ## Done when
+
+    - [x] notice-send takes a notice and a page question with choices and refuses a question with no choices; notice.asked passes its sample; no released file changes.
+
+    ## Open
+
+    none
+  lifecycle:
+    active_at: 2026-12-25T16:57:20.995Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-25T16:58:47.945Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
