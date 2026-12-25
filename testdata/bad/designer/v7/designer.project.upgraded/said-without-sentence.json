@@ -8,12 +8,11 @@
   "datacontenttype": "application/json",
   "data": {
     "project": "shop",
-    "from": "v6",
-    "to": "7",
-    "sentences": [
-      "2 YAML aliases in definitions.yml are written out in full, so every copy holds its value."
+    "from": [
+      "naywee/designer/design/v4"
     ],
-    "codes": [
+    "to": "naywee/designer/design/v5",
+    "said": [
       {
         "code": "aliases_written_out",
         "count": 2

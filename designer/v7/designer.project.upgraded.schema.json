@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/designer.project.upgraded.schema.json",
   "title": "project upgraded",
-  "description": "One project was brought up one contract version: by nw-designer project migrate, by the board's upgrade, or by an upgrade the app made itself. Sent once per upgrade, so the Console and any reader listening to the project see that it happened and what changed, in a person's words and in codes. On event/v2, it names who ran the upgrade (actor) when that is known. A reader that knows only designer/v5's catalog does not know this type; a reader ignores any event type it does not know.",
+  "description": "One project's designs were brought up to the design form this build writes: by nw-designer project migrate, by the board's upgrade, or by an upgrade the app made itself. Sent once per upgrade, so the Console and any reader listening to the project see that it happened and what changed, each thing said with its code, how many times and its plain sentence. On event/v2, it names who ran the upgrade (actor) when that is known. A reader that knows only designer/v5's catalog does not know this type; a reader ignores any event type it does not know.",
   "allOf": [
     {
       "$ref": "../../event/v2/event.schema.json"
@@ -22,14 +22,13 @@
           "$ref": "../v4/defs.schema.json#/$defs/projectName"
         },
         "data": {
-          "description": "The upgrade: which project, from which contract version to which, and what changed, said for a person and as codes for a program.",
+          "description": "The upgrade: which project, from which design forms to which, and each thing said (ADR-S16).",
           "type": "object",
           "required": [
             "project",
             "from",
             "to",
-            "sentences",
-            "codes"
+            "said"
           ],
           "properties": {
             "project": {
@@ -37,48 +36,51 @@
               "$ref": "../v4/defs.schema.json#/$defs/projectName"
             },
             "from": {
-              "description": "The designer contract version the project was on before the upgrade, such as v6 (designer/<version>, not the design form such as design/v5), so a reader says what it came from.",
-              "type": "string",
-              "pattern": "^v[1-9][0-9]*$"
-            },
-            "to": {
-              "description": "The designer contract version the project is on now, such as v7 (designer/<version>, not the design form), so a reader says what it became.",
-              "type": "string",
-              "pattern": "^v[1-9][0-9]*$"
-            },
-            "sentences": {
-              "description": "What changed, each a plain sentence in the words a person reads, in the order the upgrade did it, so the Console shows it without knowing any code; empty when the upgrade changed nothing a person needs to know.",
+              "description": "Each older design form the project's designs held before the upgrade, such as elderlygate/designer/design/v2 (apiversion/v2/forms.yaml), once each: a design form, not a designer contract version, since a project's designs may be on different forms and the upgrade brings them all to one.",
               "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
               "items": {
-                "description": "One plain sentence.",
+                "description": "One design form, as a design file's apiVersion names it.",
                 "type": "string",
-                "minLength": 1
+                "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)*/v[1-9][0-9]*$"
               }
             },
-            "codes": {
-              "description": "The codes behind the sentences, each once, so a program learns what changed without reading words; empty when there is none.",
+            "to": {
+              "description": "The design form the project's designs are in now, such as naywee/designer/design/v5: a design form, not a designer contract version.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)*/v[1-9][0-9]*$"
+            },
+            "said": {
+              "description": "Each thing the upgrade said, one entry per code, in the order first said, so the Console builds its line from it and a program learns it too; empty when there was nothing to say.",
               "type": "array",
               "items": {
-                "description": "One code and how many times the upgrade said it.",
+                "description": "One code, how many times it was said, and its plain sentence.",
                 "type": "object",
                 "required": [
-                  "code"
+                  "code",
+                  "count",
+                  "sentence"
                 ],
                 "properties": {
                   "code": {
-                    "description": "What kind of thing changed, an open word (G-STACK-15): each word the project migrate answer's design files and styles steps say (designer/v6/project-migrate.schema.json, which designer/v7's refers to), meaning what it says there.",
+                    "description": "What kind of thing changed, an open word (G-STACK-15): each word the project migrate answer's design files and styles steps say under said code (designer/v6/project-migrate.schema.json, which designer/v7's refers to), meaning what it means there.",
                     "type": "string",
                     "pattern": "^[a-z][a-z_]*$"
                   },
                   "count": {
-                    "description": "How many times the upgrade said this code, across every design and file; left out when it is once.",
+                    "description": "How many times the upgrade said this code, across every design and file.",
                     "type": "integer",
                     "minimum": 1
+                  },
+                  "sentence": {
+                    "description": "What changed, as one plain sentence in the words a person reads, so the Console shows it without knowing any code.",
+                    "type": "string",
+                    "minLength": 1
                   }
                 },
                 "additionalProperties": false
-              },
-              "uniqueItems": true
+              }
             }
           },
           "additionalProperties": false
