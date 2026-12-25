@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: selected-look
+spec:
+  given:
+    - "*"
+    - selected: true
+  when: always
+  then:
+    - looks: raised

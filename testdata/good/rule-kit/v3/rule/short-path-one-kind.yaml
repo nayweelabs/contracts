@@ -1,0 +1,12 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: blocked-release
+spec:
+  given:
+    - Card
+    - tags: release
+    - links.about.Blocker.settled: false
+  when: always
+  then:
+    - looks: blocker-linked

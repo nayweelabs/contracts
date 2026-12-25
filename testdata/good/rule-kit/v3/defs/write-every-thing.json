@@ -1,0 +1,1 @@
+{ "rulesFeature": { "write": { "every": "thing", "change": "onChange-arrow", "for": "text", "notify": "single" } } }

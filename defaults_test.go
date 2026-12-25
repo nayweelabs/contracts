@@ -18,7 +18,9 @@ import (
 )
 
 // defaultsOn is each new version the default marker checks hold for (CT-RULE-7, G-CODE-9), the one place they are turned on: its folder, such as designer/v8, and the key in steps of its upgrade step from the version before, "" for a product's first version. A version is listed once it is in, so contracts' CI stays green until then.
-var defaultsOn = []struct{ version, step string }{}
+var defaultsOn = []struct{ version, step string }{
+	{"rule-kit/v3", ""},
+}
 
 // Each listed version's own schema files keep CT-RULE-7, and its upgrade step keeps what the old version read (CT-RULE-3): each testdata/defaults/steps/<step>/<case>.shortest.json, an old file with only what it needs, beside <case>.read.json, that file with every old default written out.
 func TestDefaultMarkersInNewVersions(t *testing.T) {

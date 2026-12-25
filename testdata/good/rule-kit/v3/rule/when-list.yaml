@@ -1,0 +1,12 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: done-while-blocked
+spec:
+  given: Card
+  when:
+    - status: { to: done }
+    - links.about.Blocker.settled: false
+  then:
+    - animate: blink
+      for: 5s

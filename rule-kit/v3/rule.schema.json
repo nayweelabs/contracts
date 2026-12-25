@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v3/rule.schema.json",
+  "title": "rule",
+  "description": "One rule a person writes for rule-kit, the Rule engine every product carries, in the grammar of rule-kit/v3's defs: given which things, when the moment, then these actions in order. Rules that run anything are this machine's own, read from the product's config folder, never from a repository, as a rule in a repository would run its author's commands on anyone who clones it. A value is always data inside one argument, an environment value or a text, never shell text. rule/v2 (rule-kit/v2 rule) is read through the upgrade steps.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form of this file, so a reader knows which schema it meets.",
+      "const": "naywee/rule-kit/rule/v3"
+    },
+    "kind": {
+      "description": "What this file is: a rule.",
+      "const": "Rule"
+    },
+    "metadata": {
+      "description": "Who the rule is.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "The rule's id, unique among the rules a product reads. The run log and every event the rule sends name it, and a rule fires at most once per trace by it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "created": {
+          "description": "When and by whom the rule was made, a generated value written by the command that creates it, never by hand (D544). Left out: not known.",
+          "$ref": "#/$defs/stamp",
+          "x-missing": "none"
+        },
+        "changed": {
+          "description": "When and by whom the rule was last changed, a generated value written by every command that changes it (D542, D544); the idle fact and onIdleFor read a thing's changed.at. Left out: not known, so the rule is never idle.",
+          "$ref": "#/$defs/stamp",
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "What the rule says: given, when and then.",
+      "type": "object",
+      "required": [
+        "then"
+      ],
+      "properties": {
+        "description": {
+          "description": "The owner's own words for the rule, one plain sentence. Left out: no description. rule-kit makes its own plain sentence from the rule and never writes it here (D543).",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "given": {
+          "description": "Which things the rule is about. Left out: no default root, so every path starts at a kind or Thing.",
+          "$ref": "defs.schema.json#/$defs/given",
+          "x-missing": "none"
+        },
+        "when": {
+          "description": "The moment the rule acts. Left out: no conditions, the same as always.",
+          "$ref": "defs.schema.json#/$defs/when",
+          "x-missing": "none"
+        },
+        "then": {
+          "description": "What the rule does.",
+          "$ref": "defs.schema.json#/$defs/then"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "stamp": {
+      "description": "A generated time and the one who made the change, kept in metadata, never in spec (D544).",
+      "type": "object",
+      "properties": {
+        "at": {
+          "description": "When, as an RFC 3339 time. Left out: not known.",
+          "type": "string",
+          "format": "date-time",
+          "x-missing": "none"
+        },
+        "by": {
+          "description": "Who, as the product names them; later the signed-in user. Left out: no one is named.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

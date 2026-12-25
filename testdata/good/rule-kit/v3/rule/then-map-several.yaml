@@ -1,0 +1,8 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: new-blocker
+spec:
+  given: Blocker
+  when: onDelete
+  then: { looks: warning, animate: blink, for: 3s }

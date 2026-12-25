@@ -1,0 +1,12 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: open-word
+spec:
+  given:
+    - Card
+    - Question
+    - Thing.status: open
+  when: always
+  then:
+    - looks: status-open

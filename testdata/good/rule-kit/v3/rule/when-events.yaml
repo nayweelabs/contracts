@@ -1,0 +1,15 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: question-waits
+spec:
+  given:
+    - Question
+    - status: open
+  when:
+    onIdleFor: 2d
+  then:
+    - notify:
+        to: owner
+        as: info
+        text: "{Question.title} still open"
