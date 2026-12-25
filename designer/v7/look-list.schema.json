@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/look-list.schema.json",
+  "title": "look list",
+  "description": "The looks a design may wear, from look list (GET …/designs/{design}/looks): every built-in look and every custom look of the design, each marked built-in or custom, so a person picks one for a box or a line. --custom or --builtin keeps one of them, --for box or line keeps what may wear it. New in contract v7 (designer/app/v7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v7: the form of nw-designer's answers in contract v7, designer/v6's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v7"
+        },
+        "kind": {
+          "description": "Always LookList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "LookList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v7, the contract version this schema belongs to.",
+              "const": "v7"
+            }
+          }
+        },
+        "data": {
+          "description": "The looks, each one row.",
+          "type": "object",
+          "properties": {
+            "looks": {
+              "description": "Every look the question keeps, each once; where a custom look replaces a built-in (ADR-LOOK-6), only the custom one, marked custom, replaces built-in.",
+              "type": "array",
+              "items": {
+                "description": "One look (designer/v7 defs lookRow).",
+                "$ref": "defs.schema.json#/$defs/lookRow",
+                "unevaluatedProperties": false
+              }
+            }
+          },
+          "required": [
+            "looks"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

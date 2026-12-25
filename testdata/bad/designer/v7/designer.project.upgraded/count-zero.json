@@ -1,0 +1,26 @@
+{
+  "specversion": "1.0",
+  "id": "7d2e4b1a9c3f5e80-3",
+  "source": "/designer/shop",
+  "type": "designer.project.upgraded",
+  "subject": "shop",
+  "time": "2026-12-25T12:00:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "project": "shop",
+    "from": [
+      "naywee/designer/design/v4"
+    ],
+    "to": "naywee/designer/design/v5",
+    "said": [
+      {
+        "code": "aliases_written_out",
+        "count": 0,
+        "sentence": "2 YAML aliases in definitions.yml are written out in full, so every copy holds its value."
+      }
+    ]
+  },
+  "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b9c7c989f97918e1-01",
+  "actor": "ada",
+  "actorsource": "env"
+}

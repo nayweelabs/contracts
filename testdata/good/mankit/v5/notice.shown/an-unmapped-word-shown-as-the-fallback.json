@@ -1,0 +1,18 @@
+{
+  "specversion": "1.0",
+  "id": "7c1e9a40b2d35f68-17",
+  "source": "/shop/default",
+  "type": "shop.notice.shown",
+  "subject": "notice",
+  "time": "2026-12-18T09:14:05Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "text": "Card Login page is blocked",
+    "meaning": "blabla",
+    "kind": "standard",
+    "place": "bottom-right"
+  },
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "actor": "builder-ada",
+  "actorsource": "env"
+}

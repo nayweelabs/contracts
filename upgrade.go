@@ -166,6 +166,19 @@ func UpgradeMankit(v1 []byte) ([]byte, error) {
 	return encodeChecked(doc, MankitSchema("v2", head.Kind))
 }
 
+// UpgradeRuleKitRule is the step from a rule file of naywee/rule-kit/rule/v1 to v2: v2 only adds notify's optional as, so every v1 file is v2 content and only its apiVersion changes.
+func UpgradeRuleKitRule(v1 []byte) ([]byte, error) {
+	if err := Validate("rule-kit/v1/rule.schema.json", v1); err != nil {
+		return nil, fmt.Errorf("not a naywee/rule-kit/rule/v1 file: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v1, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = "naywee/rule-kit/rule/v2"
+	return encodeChecked(doc, "rule-kit/v2/rule.schema.json")
+}
+
 // The words mankit/v3's LicenseShow gives for v2's, by field: a state and where a feature is unlocked from. Only the words of an answer that lists no license are here, as the step refuses the others.
 var (
 	licenseStateV3 = map[string]string{"none": "free", "trial": "trial", "trial-ended": "free"}
@@ -781,8 +794,8 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
-// and designer/app/v5 and v6 with mankit/v5's, or mankit/v4's where v5 has none.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}}
+// and designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}}
 
 const designerV5 = "naywee/designer/app/v5"
 
@@ -876,6 +889,31 @@ func UpgradeDesignerV6(v5 []byte) ([]byte, error) {
 		}
 	}
 	return encodeChecked(doc, DesignerSchema("v6", kind))
+}
+
+const designerV7 = "naywee/designer/app/v7"
+
+// UpgradeDesignerV7 is the step from designer/app/v6 to v7: both are on envelope/v3 with mankit/v5's answers and on the design form design/v5, so each answer keeps its data and takes v7's form and contract.
+// v7 adds only optional fields (animate, the resolved animation, a Config look's name, a Link's type) and new kinds (LookList, Look, the Animation file) and events, none of which a v6 answer says, so the step adds nothing; v6's pulse stays as written, as nw-designer project migrate rewrites it.
+func UpgradeDesignerV7(v6 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := decodeAsWritten(v6, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV6 {
+		return nil, fmt.Errorf("not a designer/app/v6 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v6", kind), v6); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v6 %s: %w", kind, err)
+	}
+	doc["apiVersion"] = designerV7
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v6 %s has no source", kind)
+	}
+	source["contract"] = "v7"
+	return encodeChecked(doc, DesignerSchema("v7", kind))
 }
 
 // upBoardAir drops a v5 Board's old dials, gives it the built-in unit, and gives each box in every view its built-in air, a group (by data.groups) its padding.

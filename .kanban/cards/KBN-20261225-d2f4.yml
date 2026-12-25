@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261225-d2f4
+  title: retention keys in mankit v5 app-config
+  created_at: 2026-12-25T11:18:37.862Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [feature, 'feature:stream-retention', 'product:contracts', 'epic:animations']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/retention-keys/stream-retention
+  description: |
+    ## Why
+
+    Step 1 of the stream retention plan ([plan card 218e](https://github.com/nayweelabs/mankit/pull/235), D380 freeze exception). How long an app keeps its events and log on disk is a shared mankit setting, so every app reads it the same way. Designer's own config needs a v7 schema on mankit/v5 (D389: this PR owns designer/v7/app-config).
+
+    ## What
+
+    - mankit/v5 app-config: retention.events.days (30), retention.events.size-mb (200), retention.logs.days (90), retention.logs.size-mb (500); any other retention key refused.
+    - designer/v7/app-config on mankit/v5, with sample and good/bad cases (notify cases partly from scotty's dropped 2b).
+
+    ## Done when
+
+    - [x] mankit/v5 app-config takes the four retention keys within their limits and refuses any other retention key.
+    - [x] designer/v7 app-config closes spec and refuses an unknown key.
+
+    ## Open
+
+    none
+  lifecycle:
+    done_at: 2026-12-25T11:18:38.162Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

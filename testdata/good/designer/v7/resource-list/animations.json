@@ -1,0 +1,28 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "ResourceList",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v7"
+  },
+  "data": [
+    {
+      "apiVersion": "naywee/designer/design/v5",
+      "kind": "Animation",
+      "metadata": {
+        "id": "0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c",
+        "name": "ANI-1",
+        "title": "Slow glow"
+      },
+      "spec": {
+        "base": "glow",
+        "speed": "slow",
+        "strength": "soft",
+        "description": "Waiting on someone outside the team."
+      }
+    }
+  ],
+  "errors": []
+}

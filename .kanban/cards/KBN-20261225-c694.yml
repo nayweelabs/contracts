@@ -1,0 +1,41 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261225-c694
+  title: mankit v5 spec review lows
+  created_at: 2026-12-25T11:28:09.408Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [bug, 'feature:notice-config', 'product:contracts', 'epic:notifications']
+  work:
+    agent: claude-opus-5-5
+    branch: fix/notifications/v5-spec-lows
+  description: |
+    ## Why
+
+    The reviews of mankit/v5 app-config (contracts#313 and contracts#318), for the epic card [notifications](https://github.com/nayweelabs/designer/blob/main/.kanban/cards/KBN-20261225-90ce.yml), feature notice-config, left low findings: a pattern written twice, two value descriptions that speak of the key, a bad case that passes on any refusal, and three follow-ups on the drift test and the README.
+
+    ## What
+
+    - The notify.as.<word>.show pattern stays in patternProperties and in propertyNames, as JSON Schema cannot $ref a patternProperties key; the drift test compares the two.
+    - notify.toast.time and notify.arrange.undo.time no longer say their value is "written flat, dot and all".
+    - TestAnAppClosesMankitV5Spec checks that each bad case is refused by unevaluatedProperties or propertyNames.
+    - The drift test needs a propertyNames enum for both notify. and retention.; the retention typo case says where mankit/v5's own rule is proved; the README designer/v7 line names app-config.schema.json.
+
+    ## Done when
+
+    - [x] The notify.as.<word>.show pattern has one home, or the drift test fails when its two copies differ.
+    - [x] No value description says "written flat, dot and all"; only the key text does.
+    - [x] Each bad case of TestAnAppClosesMankitV5Spec fails unless the refusal comes from unevaluatedProperties or propertyNames.
+    - [x] The drift test fails when the notify. or the retention. propertyNames enum is dropped whole.
+    - [x] The retention typo case points to testdata/bad/mankit/v5/app-config/a-typo-in-a-retention-key.json.
+    - [x] The README designer/v7 line names app-config.schema.json.
+
+    ## Open
+
+    none
+  lifecycle:
+    done_at: 2026-12-25T11:28:55.312Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
