@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/mankit/v5/app-config.schema.json",
   "title": "app config",
-  "description": "An app's config.yaml in its form <org>/<app>/config/v1, as mankit/v4 app-config gives it, with mankit's notification keys added to spec: notify.*, which say how the messages a page shows to a person look, where they show and how long they stay. Every notify key is optional and may be empty (null), so a file of mankit/v4 app-config meets this one and needs no step; a notify key this schema does not name is refused, so a typo is caught. This schema is the part every app shares; each app's own schema (such as designer/v7 app-config) refs $defs.spec and closes spec with its keys.",
+  "description": "An app's config.yaml in its form <org>/<app>/config/v1, as mankit/v4 app-config gives it, with mankit's notification keys added to spec: notify.*, which say how the messages a page shows to a person look, where they show and how long they stay. Every notify key is optional and may be empty (null), so every file an app's mankit/v4-based schema accepts meets this one and needs no step; a notify key this schema does not name is refused, so a typo is caught. This schema is the part every app shares; each app's own schema (such as designer/v7 app-config) refs $defs.spec and closes spec with its keys.",
   "allOf": [
     {
       "$ref": "../v4/app-config.schema.json"
@@ -124,7 +124,10 @@
         }
       },
       "propertyNames": {
-        "description": "A notify key is one this schema names or notify.as.<word>.show; any other key that starts with notify, such as a typo, is refused. Keys that do not start with notify are the app's to close.",
+        "description": "A notify key is one this schema names or notify.as.<word>.show; any other key that starts with notify, such as a typo, is refused, and so is notify.as.fallback.show, as fallback is not a meaning word. Keys that do not start with notify are the app's to close.",
+        "not": {
+          "const": "notify.as.fallback.show"
+        },
         "anyOf": [
           {
             "not": {
