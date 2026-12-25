@@ -10,6 +10,9 @@ import (
 // Loader lets the tests compile and look up schemas the way Validate does.
 var Loader = loader
 
+// DecodeAsWritten is how every upgrade step reads its file, so the tests can hold it to json.Unmarshal.
+var DecodeAsWritten = decodeAsWritten
+
 // ValidateInline checks doc against an inline schema the way Validate does, for shapes no released schema has, such as unevaluatedItems or two unevaluated levels.
 func ValidateInline(schema string, doc []byte) error {
 	value, err := jsonschema.UnmarshalJSON(strings.NewReader(schema))
