@@ -137,7 +137,7 @@
           "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
         },
         "retention.events.days": {
-          "description": "How many days of the app's events are kept on disk, for a page that resumes after a restart and for GET /api/events/history (mankit/v5 event-history), written flat like queue.wait: a whole number of days from 1 to 3650. Empty is the default, 30.",
+          "description": "How many days of the app's events are kept on disk, for a page that resumes after a restart and for GET /api/events/history, written flat like queue.wait: a whole number of days from 1 to 3650. Empty is the default, 30.",
           "type": [
             "integer",
             "null"
@@ -157,7 +157,7 @@
           "default": 200
         },
         "retention.logs.days": {
-          "description": "How many days of the app's log are kept on disk, the rotated files GET /api/logs replays from and GET /api/logs/history reads (mankit/v5 log-history): a whole number of days from 1 to 3650. Empty is the default, 90.",
+          "description": "How many days of the app's log are kept on disk, the rotated files GET /api/logs replays from and GET /api/logs/history reads: a whole number of days from 1 to 3650. Empty is the default, 90.",
           "type": [
             "integer",
             "null"
