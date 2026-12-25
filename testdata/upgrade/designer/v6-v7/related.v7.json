@@ -1,0 +1,20 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "Related",
+  "source": {
+    "name": "library",
+    "app": "designer",
+    "version": "12.1.0",
+    "contract": "v7"
+  },
+  "data": {
+    "id": "3f1c0a9e2b7d4c6a8e5f1b2d3c4a5e6f",
+    "depth": "2",
+    "ids": [
+      "0b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e",
+      "3f1c0a9e2b7d4c6a8e5f1b2d3c4a5e6f",
+      "7a2e9c1b4d6f8a0c2e4b6d8f0a1c3e5b"
+    ]
+  },
+  "errors": []
+}

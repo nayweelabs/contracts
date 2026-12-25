@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/resource.schema.json",
+  "title": "resource",
+  "description": "One resource in full, from describe, for any kind but Block, which has its own schema: where it is, the file as written and the resource as read, so a reader can show the resource or the file it comes from. The answer's kind is always Resource and data.kind says which kind the resource is, so a design kind named like an answer never points a reader to the wrong schema. In contract v6 (designer/app/v6), its data as designer/v5's, but each document it carries is in the design form naywee/designer/design/v5 (designer/v6 defs.schema.json document).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always Resource, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Resource"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v4's resource data (designer/v4/resource.schema.json), each field referred to there, but the resource as read is a design/v5 document.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "$ref": "../v4/resource.schema.json#/allOf/1/properties/data/properties/kind"
+            },
+            "id": {
+              "$ref": "../v4/resource.schema.json#/allOf/1/properties/data/properties/id"
+            },
+            "name": {
+              "$ref": "../v4/resource.schema.json#/allOf/1/properties/data/properties/name"
+            },
+            "path": {
+              "$ref": "../v4/resource.schema.json#/allOf/1/properties/data/properties/path"
+            },
+            "text": {
+              "$ref": "../v4/resource.schema.json#/allOf/1/properties/data/properties/text"
+            },
+            "document": {
+              "description": "The resource as read from its file, the same shape describe design gives for each document, so a reader draws it without parsing text.",
+              "$ref": "defs.schema.json#/$defs/document"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "name",
+            "path",
+            "text",
+            "document"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

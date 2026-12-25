@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/config.schema.json",
+  "title": "config",
+  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v6 (designer/app/v6), its data as designer/v5's, but its settings give the spacing unit, and its styles, kind styles and rules are on designer/v6 defs, with margin and padding. Each problem it carries may name the undeclared key it is about (designer/v6 defs problem and boardProblem, field).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always Config, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Config"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v5's config data (designer/v5/config.schema.json), each field referred to there, but its settings give the spacing unit, and its styles, kind styles and rules are on designer/v6 defs, with margin and padding, and its problems are designer/v6 defs'.",
+          "type": "object",
+          "properties": {
+            "sections": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/sections"
+            },
+            "settings": {
+              "description": "The design's settings in use and where each came from; absent when one section was asked for.",
+              "type": "object",
+              "properties": {
+                "design": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/settings/properties/design"
+                },
+                "entries": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/settings/properties/entries"
+                },
+                "exportTo": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/settings/properties/exportTo"
+                },
+                "register": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/settings/properties/register"
+                },
+                "whereDocument": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/settings/properties/whereDocument"
+                },
+                "diagrams": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/settings/properties/diagrams"
+                },
+                "spacingUnit": {
+                  "description": "The spacing unit in use, in pixels (designer/v6 defs spacingUnit); entries says whether it is built in or the design's.",
+                  "$ref": "defs.schema.json#/$defs/spacingUnit"
+                }
+              },
+              "required": [
+                "entries",
+                "spacingUnit"
+              ],
+              "additionalProperties": false
+            },
+            "definitions": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/definitions"
+            },
+            "readings": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/readings"
+            },
+            "styles": {
+              "description": "Every look in use after both layers, by its built-in kebab word or its custom look's id (designer/v6 defs lookId), with its properties taken in order (a look written as a list is given as what it comes to) and where it came from, so a reader shows a look without reading the layers.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "defs.schema.json#/$defs/lookId"
+              },
+              "additionalProperties": {
+                "description": "One look in use.",
+                "type": "object",
+                "properties": {
+                  "properties": {
+                    "description": "What the look comes to.",
+                    "$ref": "defs.schema.json#/$defs/styleProperties"
+                  },
+                  "source": {
+                    "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/styles/additionalProperties/properties/source"
+                  }
+                },
+                "required": [
+                  "properties",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "colors": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/colors"
+            },
+            "kindStyles": {
+              "description": "How a box of each kind readings.components names draws when nothing else is said of it: the style model resolved onto a box with only its kind, in no view, with no role, status or own styles (defs boxStyle), so a swatch for a kind with no box behind it, such as a legend's or a finding count's, draws as e-designer draws and the page decides no colour.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/kindStyles/propertyNames"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/boxStyle"
+              }
+            },
+            "labelStyles": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/labelStyles"
+            },
+            "rules": {
+              "description": "Every rule in use, in the order they are read, each whole after any later rule with its id replaced parts of it, and where its last part came from. A rule switched off (then: {}) is listed, so a reader can show why it draws nothing.",
+              "type": "array",
+              "items": {
+                "description": "One rule in use.",
+                "type": "object",
+                "allOf": [
+                  {
+                    "$ref": "../v4/defs.schema.json#/$defs/ruleForEvent"
+                  }
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/rules/items/properties/id"
+                  },
+                  "description": {
+                    "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/rules/items/properties/description"
+                  },
+                  "given": {
+                    "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/rules/items/properties/given"
+                  },
+                  "when": {
+                    "$ref": "defs.schema.json#/$defs/ruleWhen"
+                  },
+                  "then": {
+                    "$ref": "defs.schema.json#/$defs/ruleThenWritten"
+                  },
+                  "source": {
+                    "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/rules/items/properties/source"
+                  }
+                },
+                "required": [
+                  "id",
+                  "description",
+                  "given",
+                  "when",
+                  "then",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "problems": {
+              "description": "designer/v5 config's problems, as their description says, each a designer/v6 problem, with the undeclared key it is about.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/problem"
+              }
+            },
+            "moved": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/moved"
+            },
+            "releaseLanes": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/releaseLanes"
+            },
+            "purposes": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/purposes"
+            },
+            "apiVersion": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/apiVersion"
+            },
+            "origins": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/origins"
+            },
+            "kinds": {
+              "description": "designer/v5's kinds, each kind resolved.",
+              "allOf": [
+                {
+                  "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/kinds"
+                },
+                {
+                  "additionalProperties": {
+                    "properties": {
+                      "properties": {
+                        "items": {
+                          "properties": {
+                            "sectionIcon": {
+                              "$ref": "defs.schema.json#/$defs/styleIcon"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "description": "A section's icon is a designer/v6 styleIcon."
+                }
+              ]
+            },
+            "unavailable": {
+              "$ref": "../v5/config.schema.json#/allOf/1/properties/data/properties/unavailable"
+            }
+          },
+          "required": [
+            "sections",
+            "definitions",
+            "styles",
+            "colors",
+            "kindStyles",
+            "labelStyles",
+            "rules",
+            "problems",
+            "moved",
+            "releaseLanes",
+            "purposes",
+            "apiVersion",
+            "origins",
+            "unavailable",
+            "kinds"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

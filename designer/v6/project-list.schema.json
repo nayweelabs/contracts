@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/project-list.schema.json",
+  "title": "project list",
+  "description": "The projects added on this machine, from project list; project add, create, rename, repath and remove answer it too, as it stands after the change. One server serves every project in it (ED-MISSION-2), so a reader such as the board's picker gets every project, and why one is unavailable, in one answer. In contract v6 (designer/app/v6), its data as designer/v5's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always ProjectList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProjectList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v5's project list answer (designer/v5/project-list.schema.json).",
+          "$ref": "../v5/project-list.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ]
+}

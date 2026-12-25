@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/designer.notice.shown.schema.json",
+  "title": "notice shown",
+  "description": "Designer showed a person a message, such as how a project upgrade ended or a box that moved since the board read it; the shared shape of mankit/v5, on event/v2, sent by designer, so a page draws Designer's messages the same way as every other app's.",
+  "allOf": [
+    {
+      "$ref": "../../mankit/v5/notice.shown.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the project e-designer serves, /designer/<project>.",
+          "$ref": "../v4/defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always designer.notice.shown, mankit/v5's <product>.notice.shown for designer (ADR-E2).",
+          "const": "designer.notice.shown"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/app-config.schema.json",
+  "title": "app config",
+  "description": "Designer's config.yaml in the form naywee/designer/config/v1, as designer/v4 app-config gives it, with mankit's keys now mankit/v5 app-config's, so it also takes mankit's notify keys and its four retention keys, how long and how much of Designer's events and log it keeps on disk (retention.*). Everything else is designer/v4's: an empty (null) spec, key, projects or sample is read as left out, theme, background and commands are refused, and projects_home is optional. The form is the same and the new keys are optional, so it needs no step: every file designer/v4 app-config takes meets it. A typo in a key is still refused.",
+  "allOf": [
+    {
+      "$ref": "https://schemas.naywee.com/mankit/v5/app-config.schema.json"
+    }
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/designer/config/v1, the form of Designer's config file (apiversion/v2/forms.yaml).",
+      "const": "naywee/designer/config/v1"
+    },
+    "metadata": {
+      "description": "What names the file, as mankit/v3 app-config's metadata, its id narrowed to Designer's.",
+      "properties": {
+        "id": {
+          "description": "Always designer, Designer's product ID, so the file is never taken for another app's config.",
+          "const": "designer"
+        }
+      }
+    },
+    "spec": {
+      "description": "mankit's keys (mankit/v5 app-config $defs.spec, its notify and retention keys among them) and Designer's own: the projects added on this machine and the folder new projects go in. Empty holds no key.",
+      "allOf": [
+        {
+          "$ref": "https://schemas.naywee.com/mankit/v5/app-config.schema.json#/$defs/spec"
+        }
+      ],
+      "properties": {
+        "theme": {
+          "description": "Not a Designer key: Designer has no terminal theme, so apply refuses it, empty or not.",
+          "not": {}
+        },
+        "background": {
+          "description": "Not a Designer key: it goes with theme, which Designer does not read, so apply refuses it, empty or not.",
+          "not": {}
+        },
+        "commands": {
+          "description": "Not a Designer key: Designer has no palette commands of the person's own, so apply refuses it, empty or not.",
+          "not": {}
+        },
+        "projects": {
+          "description": "The projects added on this machine, as designer/v4 app-config's projects.",
+          "$ref": "https://schemas.naywee.com/designer/v4/app-config.schema.json#/$defs/projects"
+        },
+        "projects_home": {
+          "description": "The folder new projects go in, as designer/v4 app-config's projects_home.",
+          "$ref": "https://schemas.naywee.com/designer/v4/app-config.schema.json#/properties/spec/properties/projects_home"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

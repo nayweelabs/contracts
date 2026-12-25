@@ -1,0 +1,36 @@
+apiVersion: app/kanban/v1
+kind: Task
+metadata:
+  id: KBN-20261223-dc87
+  title: v6 config takes look ids and then.looks
+  created_at: 2026-12-23T22:29:51.868Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [fix, 'epic:margin-padding', 'feature:look', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+
+    A step of fix(designer): v6 answers take looks (e1f6).
+
+    ## What
+
+    - config.schema.json styles keys and rules then, defs, upgrade step, samples
+
+    ## Done when
+
+    - [x] good and bad config samples pass
+
+    ## Open
+
+    - none
+  links:
+    parent: KBN-20261223-e1f6
+  lifecycle:
+    active_at: 2026-12-23T22:30:04.886Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-23T22:33:32.393Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

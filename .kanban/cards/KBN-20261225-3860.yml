@@ -1,0 +1,38 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261225-3860
+  title: Animation file kind in designer v7
+  created_at: 2026-12-25T10:03:01.925Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: designer/v7 gets the Animation file, animation/<id>.yml
+  tags: [feature, 'product:contracts', 'epic:animations']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/animations/animation-file
+  description: |
+    ## Why
+
+    MVP Animations (constitution KBN-20261224-9383), feature animation-designer, step S5 (designer card b9cd). Owner, D292: besides the built-in kinds, an owner makes custom animations, like looks; D303: made like the look design. The look's `animate` already names a custom animation by id; this gives that animation its file.
+
+    ## What
+
+    - A new schema `designer/v7/animation-file.schema.json`: kind `Animation`, filed as `animation/<id>.yml` in the form design/v5, shaped as a look file: metadata id, name and title; a spec with `base` (a built-in kind or a custom animation's id, the form of defs animate), the steps `speed`, `strength`, `repeat`, `rest` (the enums of defs animationResolved) and an optional markdown `description`. The spec stays open, holds no rules and names no colour (D282).
+    - Its sample and testdata, good and bad.
+    - No existing v7 schema changes (D346): only the README and forms.yaml listing lines name it.
+    - Out: the v6 reader skipping the file and the check rules (designer's work).
+
+    ## Done when
+
+    - [x] The schema, its sample and testdata are in, and `go test ./...` passes.
+    - [x] No existing schema file is touched.
+
+    ## Open
+
+    - The brief asked for a bad case "name without the ANI prefix"; it is left out, as a name is free and renamable (ADR-ID-1), a look's LOK prefix is not checked either, and D304 lets a custom animation take a built-in's name. ANI is the generated prefix.
+  lifecycle:
+    done_at: 2026-12-25T10:03:06.501Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

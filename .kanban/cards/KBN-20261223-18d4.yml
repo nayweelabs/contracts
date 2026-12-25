@@ -1,0 +1,39 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261223-18d4
+  title: 'designer/v6: four built-in work icons (18d4)'
+  created_at: 2026-12-23T15:00:07.429Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: v6 iconName names flag, layers, card and merge as built-in icons (designer#591)
+  tags: [feature, 'epic:margin-padding', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/margin-padding/work-icons
+  description: |
+    ## Why
+
+    designer#591 (card 949e) adds four built-in icons, flag, layers, card and merge, so current-work can draw an Mvp, an Epic, a Card and a PR each with its own icon. The contract lists the built-in icon names, so v6 must name them too. jarvis asked for it on 23 Dec, and santa confirmed the names.
+
+    ## What
+
+    - designer/v6 defs gets its own iconName: the same pattern as v4, with flag, layers, card and merge added to the built-in list.
+    - It also gets its own styleIcon, which uses that iconName. The style and box icon fields of v6 use that styleIcon.
+    - v4 and v5 do not change (CT-RULE-1).
+    - The v6 icon-list sample lists flag as a built-in icon.
+
+    ## Done when
+
+    - v6 names the four icons and nothing else in v6 changes.
+    - go test ./... passes.
+    - scotty has reviewed it before the auditor's run 2.
+
+    ## Open
+
+    None.
+  lifecycle:
+    done_at: 2026-12-23T15:00:16.702Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

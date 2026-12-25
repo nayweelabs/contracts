@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/icon-list.schema.json",
+  "title": "icon-list",
+  "description": "Every icon a design may name in a style (defs iconName), from GET …/designs/{design}/icons: the built-in line icons and the files of the design's icons folder, so a person picks one and the board fetches each picture by its name. In contract v6 (designer/app/v6), its data as designer/v5's. Each problem it carries may name the undeclared key it is about (designer/v6 defs problem and boardProblem, field).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always IconList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "IconList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v5's icon list data (designer/v5/icon-list.schema.json), each field referred to there, but its refused are designer/v6 boardProblems.",
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "icons": {
+                  "$ref": "../v5/icon-list.schema.json#/allOf/1/properties/data/properties/icons"
+                },
+                "refused": {
+                  "description": "designer/v5 icon list's refused, as its description says, each a designer/v6 boardProblem.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "defs.schema.json#/$defs/boardProblem"
+                  }
+                }
+              },
+              "required": [
+                "icons",
+                "refused"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "properties": {
+                "icons": {
+                  "items": {
+                    "properties": {
+                      "name": {
+                        "$ref": "defs.schema.json#/$defs/iconName"
+                      }
+                    }
+                  }
+                }
+              },
+              "description": "Each icon's name is a designer/v6 iconName."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

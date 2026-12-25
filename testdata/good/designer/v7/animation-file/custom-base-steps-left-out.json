@@ -1,0 +1,13 @@
+{
+  "apiVersion": "naywee/designer/design/v5",
+  "kind": "Animation",
+  "metadata": {
+    "id": "7c1d9e3a5b2f4c6e8a0d1b3f5e7a9c2d",
+    "name": "ANI-2",
+    "title": "Faster slow glow"
+  },
+  "spec": {
+    "base": "0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c",
+    "speed": "fast"
+  }
+}

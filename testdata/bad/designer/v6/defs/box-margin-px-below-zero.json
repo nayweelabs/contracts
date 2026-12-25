@@ -1,0 +1,54 @@
+{
+  "elementStyle": {
+    "applied": [
+      {
+        "rule": "blocks-plain",
+        "styles": [
+          "plain"
+        ]
+      },
+      {
+        "own": true,
+        "styles": [
+          {
+            "border-style": "dashed",
+            "fade": "aside",
+            "margin": "wide"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "action": "selected",
+        "rule": "selected-stands-out",
+        "style": {
+          "border-color": "warn",
+          "border-width": "thick"
+        }
+      },
+      {
+        "event": "designer.board.changed",
+        "for": "3s",
+        "rule": "just-changed",
+        "style": {
+          "border-color": "warn",
+          "border-width": "thick"
+        },
+        "waits": false
+      }
+    ],
+    "style": {
+      "border-color": "ink",
+      "border-style": "dashed",
+      "border-width": "normal",
+      "fade": "aside",
+      "fill": "panel",
+      "text-color": "ink",
+      "margin": "wide",
+      "padding": "none"
+    },
+    "marginPx": -1,
+    "paddingPx": 0
+  }
+}

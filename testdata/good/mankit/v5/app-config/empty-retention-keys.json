@@ -1,0 +1,1 @@
+{"apiVersion": "naywee/garden/config/v1", "kind": "Config", "metadata": {"id": "garden"}, "spec": {"retention.events.days": null, "retention.events.size-mb": null, "retention.logs.days": null, "retention.logs.size-mb": null}}

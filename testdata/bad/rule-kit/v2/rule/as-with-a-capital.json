@@ -1,0 +1,28 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v2",
+  "kind": "Rule",
+  "metadata": {
+    "id": "tell-on-a-blocked-card"
+  },
+  "spec": {
+    "description": "Tell the owner when a card on the shop board is blocked, as a word the settings map.",
+    "given": {
+      "source": "/designer/shop-*"
+    },
+    "when": {
+      "event": "designer.card.moved",
+      "data": {
+        "to": "blocked"
+      }
+    },
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "text": "Card {subject} is blocked",
+          "as": "Warning"
+        }
+      }
+    ]
+  }
+}
