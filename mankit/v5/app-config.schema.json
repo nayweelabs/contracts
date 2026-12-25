@@ -63,7 +63,7 @@
           "$ref": "#/$defs/placeWord"
         },
         "notify.toast.time": {
-          "description": "How long a toast stays before it leaves, a Go duration of hours, minutes and seconds such as 10s or 1m0s, never zero or in units below a second, in the one form of mankit/v1 queue-settings (wait.value), written flat like queue.wait; empty is the default, 10s.",
+          "description": "How long a toast stays before it leaves, a Go duration written flat, dot and all, in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, such as 10s or 1m0s, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, 10s.",
           "anyOf": [
             {
               "type": "null"
@@ -86,7 +86,7 @@
           "$ref": "#/$defs/placeWord"
         },
         "notify.arrange.undo.time": {
-          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of notify.toast.time, never zero or in units below a second; empty is the default, notify.toast.time.",
+          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration written flat, dot and all, in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time.",
           "anyOf": [
             {
               "type": "null"
@@ -141,18 +141,41 @@
         "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
           "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning; a meaning no key maps takes notify.as.fallback.",
           "$ref": "#/$defs/displayKind"
-        },
-        "^(?:$|[^nr]|n(?:$|[^o])|no(?:$|[^t])|not(?:$|[^i])|noti(?:$|[^f])|notif(?:$|[^y])|notify[^.]|r(?:$|[^e])|re(?:$|[^t])|ret(?:$|[^e])|rete(?:$|[^n])|reten(?:$|[^t])|retent(?:$|[^i])|retenti(?:$|[^o])|retentio(?:$|[^n])|retention[^.])": {
-          "description": "A key that starts neither with notify nor with retention (each word alone, or with a dot and more), which is the app's to close. A notify key is one of properties above or notify.as.<word>.show, and a retention key is one of properties above, so the one list of notify and retention keys is properties, and any other such key, such as a typo, a nested retention map or the reserved retention.notifications.days and retention.notifications.size-mb (kept for a notifications stream that does not exist yet), is refused by additionalProperties."
         }
       },
       "propertyNames": {
-        "description": "notify.as.fallback.show is refused, as fallback is not a meaning word.",
+        "description": "A notify key is one this schema names or notify.as.<word>.show; any other key that starts with notify, such as a typo, is refused, and so is notify.as.fallback.show, as fallback is not a meaning word. Keys that do not start with notify are the app's to close. propertyNames marks no key as evaluated, so an app that closes spec with unevaluatedProperties still refuses a typo in its own keys or in mankit's. The enum lists exactly the notify keys of properties; a test keeps the two lists the same.",
         "not": {
           "const": "notify.as.fallback.show"
-        }
-      },
-      "additionalProperties": false
+        },
+        "anyOf": [
+          {
+            "not": {
+              "pattern": "^notify(\\.|$)"
+            }
+          },
+          {
+            "enum": [
+              "notify.arrange.undo.kind",
+              "notify.arrange.undo.place",
+              "notify.arrange.undo.time",
+              "notify.as.error.show",
+              "notify.as.fallback",
+              "notify.as.info.show",
+              "notify.as.question.show",
+              "notify.as.success.show",
+              "notify.as.warning.show",
+              "notify.question.place",
+              "notify.standard.place",
+              "notify.toast.place",
+              "notify.toast.time"
+            ]
+          },
+          {
+            "pattern": "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$"
+          }
+        ]
+      }
     },
     "placeWord": {
       "description": "A place on the page, an open word, as places may be added; the app refuses a word it does not know, by its code, when it reads the settings, and keeps the last good value. Known words: center, top-center, top-right, bottom-right, bottom-left. Empty is the key's default.",
