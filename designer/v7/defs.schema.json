@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks.",
+  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list and designer.project.upgraded, since the list is a fixed enum and a released list gains no name (CT-RULE-1).",
   "type": "object",
   "properties": {
     "lookParts": {
@@ -13,6 +13,9 @@
     },
     "elementStyle": {
       "$ref": "#/$defs/elementStyle"
+    },
+    "eventType": {
+      "$ref": "#/$defs/eventType"
     }
   },
   "additionalProperties": false,
@@ -367,6 +370,18 @@
         }
       ],
       "additionalProperties": false
+    },
+    "eventType": {
+      "description": "An event by its CloudEvents type name, as designer/v7's events.asyncapi.yaml lists it: designer/v4 defs' eventType, every designer.<part>.changed, and designer.project.upgraded, one upgrade of one project. designer/v4's list is an enum, so the new name is added here and not there.",
+      "anyOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/eventType"
+        },
+        {
+          "description": "One upgrade of one project (designer.project.upgraded.schema.json).",
+          "const": "designer.project.upgraded"
+        }
+      ]
     }
   }
 }
