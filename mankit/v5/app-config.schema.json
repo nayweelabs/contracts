@@ -86,7 +86,7 @@
           "$ref": "#/$defs/placeWord"
         },
         "notify.arrange.undo.time": {
-          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of notify.toast.time, never zero or below a second; empty is the default, notify.toast.time.",
+          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of notify.toast.time, never zero or in units below a second; empty is the default, notify.toast.time.",
           "anyOf": [
             {
               "type": "null"
