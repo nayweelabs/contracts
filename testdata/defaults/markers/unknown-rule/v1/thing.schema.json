@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/unknown-rule/v1/thing.schema.json",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string" },
+    "type": { "enum": ["about", "flow"], "x-default": "link-type-by-label" }
+  }
+}

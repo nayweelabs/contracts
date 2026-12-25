@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/step-check/v2/thing.schema.json",
+  "type": "object",
+  "required": ["apiVersion", "kind"],
+  "properties": {
+    "apiVersion": { "const": "example/thing/v2" },
+    "kind": { "const": "Thing" },
+    "size": { "enum": ["small", "medium"], "default": "medium" },
+    "labels": { "type": "array", "items": { "type": "string" }, "x-missing": "none" }
+  }
+}

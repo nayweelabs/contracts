@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/no-marker/v1/defs.schema.json",
+  "$defs": {
+    "box": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "colour": { "type": "string" }
+      }
+    }
+  }
+}
