@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/config.schema.json",
+  "title": "config",
+  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v7 (designer/app/v7), its data as designer/v6's, but each look in use may say how it moves (designer/v7 defs styleProperties, animate), and each kind style its animation resolved (designer/v7 defs boxStyle).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v7: the form of nw-designer's answers in contract v7, designer/v6's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v7"
+        },
+        "kind": {
+          "description": "Always Config, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Config"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v7, the contract version this schema belongs to.",
+              "const": "v7"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v6's config data (designer/v6/config.schema.json), each field referred to there, but its styles and kind styles are on designer/v7 defs, with animate; its readings' traverses and annotates decide only for the Links that say no type.",
+          "type": "object",
+          "properties": {
+            "sections": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/sections"
+            },
+            "settings": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/settings"
+            },
+            "definitions": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/definitions"
+            },
+            "readings": {
+              "description": "What the merged definitions say the board and the checks turn on, worked out once by e-designer from the features' selectors and the vocabulary, so no reader works them out again. A list a design leaves empty is empty, never filled in. Always given. In contract v7 each field is designer/v4 config's (designer/v6 config's readings are designer/v4's), but traverses and annotates say that a Link's type takes over from them (designer/v7 defs link).",
+              "type": "object",
+              "properties": {
+                "components": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/components"
+                },
+                "writesInto": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/writesInto"
+                },
+                "traverses": {
+                  "description": "The link labels whose lines are hops a request takes, the call graph (features.edges selectors traverses), in lower case, each once. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list decides only for the Links that say no type, each Link whose label it names is a hop, as designer/v4 says.",
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/traverses"
+                },
+                "annotates": {
+                  "description": "The link labels whose lines attach a note to a component (features.edges selectors annotates), in lower case, each once; the first is the one a new note is linked by when none is named. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list decides only for the Links that say no type, each Link whose label it names attaches a note, as designer/v4 says (it is not an about Link: it still reaches only its to).",
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/annotates"
+                },
+                "linkLabels": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/linkLabels"
+                },
+                "statuses": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/statuses"
+                },
+                "hexagon": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/hexagon"
+                },
+                "notACall": {
+                  "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/notACall"
+                }
+              },
+              "required": [
+                "components",
+                "writesInto",
+                "traverses",
+                "annotates",
+                "linkLabels",
+                "statuses",
+                "hexagon",
+                "notACall"
+              ],
+              "additionalProperties": false
+            },
+            "styles": {
+              "description": "designer/v6 config's styles, as their description says, each look's properties on designer/v7 defs styleProperties, so a look's animate is shown, and a look with a name says it (name), so a page shows a person the name and not a custom look's id.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../v6/defs.schema.json#/$defs/lookId"
+              },
+              "additionalProperties": {
+                "description": "One look in use.",
+                "type": "object",
+                "properties": {
+                  "properties": {
+                    "description": "What the look comes to, how it moves included (designer/v7 defs styleProperties).",
+                    "$ref": "defs.schema.json#/$defs/styleProperties"
+                  },
+                  "source": {
+                    "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/styles/additionalProperties/properties/source"
+                  },
+                  "name": {
+                    "description": "The look's own name, the metadata.name of its Look, for a person to read: a page shows it, in a board's legend for one, where the look's key alone would be a custom look's 32-hex id. Leave it out when the look has no name of its own, as a built-in look usually has not; a page then shows the key.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "properties",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "colors": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/colors"
+            },
+            "kindStyles": {
+              "description": "designer/v6 config's kindStyles, as their description says, each on designer/v7 defs boxStyle, so a kind's swatch moves as its boxes do.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/kindStyles/propertyNames"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/boxStyle"
+              }
+            },
+            "labelStyles": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/labelStyles"
+            },
+            "rules": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/rules"
+            },
+            "problems": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/problems"
+            },
+            "moved": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/moved"
+            },
+            "releaseLanes": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/releaseLanes"
+            },
+            "purposes": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/purposes"
+            },
+            "apiVersion": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/apiVersion"
+            },
+            "origins": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/origins"
+            },
+            "kinds": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/kinds"
+            },
+            "unavailable": {
+              "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/unavailable"
+            }
+          },
+          "required": [
+            "sections",
+            "definitions",
+            "styles",
+            "colors",
+            "kindStyles",
+            "labelStyles",
+            "rules",
+            "problems",
+            "moved",
+            "releaseLanes",
+            "purposes",
+            "apiVersion",
+            "origins",
+            "unavailable",
+            "kinds"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

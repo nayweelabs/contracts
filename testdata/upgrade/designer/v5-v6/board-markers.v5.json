@@ -1,0 +1,39 @@
+{
+  "apiVersion": "naywee/designer/app/v5",
+  "kind": "BoardMarkers",
+  "source": {
+    "name": "library",
+    "app": "designer",
+    "version": "12.1.0",
+    "contract": "v5"
+  },
+  "data": {
+    "markers": {
+      "3f1c0a9e2b7d4c6a8e5f1b2d3c4a5e6f": [
+        {
+          "rule": "open-questions",
+          "count": 2,
+          "icon": "question",
+          "color": "warn",
+          "place": "border",
+          "title": "2 linked Question, from the rule open-questions"
+        },
+        {
+          "rule": "loans",
+          "count": 1,
+          "place": "inside",
+          "title": "1 linked loan, from the rule loans"
+        }
+      ],
+      "7a2e9c1b4d6f8a0c2e4b6d8f0a1c3e5b": [
+        {
+          "rule": "loans",
+          "count": 3,
+          "place": "inside",
+          "title": "3 linked loan, from the rule loans"
+        }
+      ]
+    }
+  },
+  "errors": []
+}

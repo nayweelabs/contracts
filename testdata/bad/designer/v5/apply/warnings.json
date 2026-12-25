@@ -1,0 +1,25 @@
+{
+  "apiVersion": "naywee/designer/app/v5",
+  "kind": "Apply",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "5.0.0",
+    "contract": "v5"
+  },
+  "data": [
+    {
+      "event": "updated",
+      "file": ".designer/shop/block/5a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d.yml",
+      "kind": "Block",
+      "id": "5a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d",
+      "name": "CART",
+      "before": "1111111111111111111111111111111111111111111111111111111111111111",
+      "after": "2222222222222222222222222222222222222222222222222222222222222222",
+      "warnings": [
+        "warning: .designer/shop/block/5a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d.yml:4: view kept is not declared"
+      ]
+    }
+  ],
+  "errors": []
+}

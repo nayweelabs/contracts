@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/board.schema.json",
+  "title": "board",
+  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v6 (designer/app/v6), its data as designer/v5's, but each document it carries is in the design form naywee/designer/design/v5 (designer/v6 defs.schema.json document), each box carries its margin and padding, as a step and in pixels, the spacing dials are only rings and tidy, and the answer gives the spacing unit. Each problem it carries may name the undeclared key it is about (designer/v6 defs problem and boardProblem, field).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always Board, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Board"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v5's board data (designer/v5/board.schema.json), each field referred to there, but its contents are designer/v6's, each document a design/v5 one, its resolved board and styles designer/v6 defs', it gives the spacing unit, and its problems are designer/v6 defs'.",
+          "type": "object",
+          "properties": {
+            "contents": {
+              "description": "designer/v6's design contents data, the design as read, so the board answer holds the documents once and each is a design/v5 document.",
+              "$ref": "design-contents.schema.json#/allOf/1/properties/data"
+            },
+            "resolved": {
+              "description": "design.yml's spec.board resolved, every default filled (designer/v6 defs boardResolved).",
+              "$ref": "defs.schema.json#/$defs/boardResolved"
+            },
+            "components": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/components"
+            },
+            "groups": {
+              "description": "Every Group of the design as read, by id (designer/v6 defs group, with the Links that leave it), so the page and the layout engine read no Group document.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/group"
+              },
+              "propertyNames": {
+                "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/groups/propertyNames"
+              }
+            },
+            "layoutSha256": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/layoutSha256"
+            },
+            "defaultViews": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/defaultViews"
+            },
+            "openView": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/openView"
+            },
+            "layoutPages": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/layoutPages"
+            },
+            "styles": {
+              "description": "How every block, group and line is drawn, per view the board draws, by the view's name and then the thing's id, worked out by e-designer from the styles, colours and rules of every layer and each thing's own ui-design.styles, so the page draws it and decides nothing.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "One view's things, by id.",
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "defs.schema.json#/$defs/elementStyle"
+                },
+                "propertyNames": {
+                  "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/styles/additionalProperties/propertyNames"
+                }
+              }
+            },
+            "colors": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/colors"
+            },
+            "icons": {
+              "description": "designer/v5's board icons.",
+              "allOf": [
+                {
+                  "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/icons"
+                },
+                {
+                  "propertyNames": {
+                    "$ref": "defs.schema.json#/$defs/iconName"
+                  },
+                  "description": "Each icon's name is a designer/v6 iconName."
+                }
+              ]
+            },
+            "groupMembers": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/groupMembers"
+            },
+            "flows": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/flows"
+            },
+            "blockRoles": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/blockRoles"
+            },
+            "journeys": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/journeys"
+            },
+            "legs": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/legs"
+            },
+            "requests": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/requests"
+            },
+            "suites": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/suites"
+            },
+            "bindings": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/bindings"
+            },
+            "findings": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/findings"
+            },
+            "refused": {
+              "$ref": "../v5/board.schema.json#/allOf/1/properties/data/properties/refused"
+            },
+            "problems": {
+              "description": "designer/v5 board's problems, as their description says, each a designer/v6 boardProblem, with the undeclared key it is about.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/boardProblem"
+              }
+            },
+            "spacingUnit": {
+              "description": "The spacing unit the board is laid out in, in pixels (designer/v6 defs spacingUnit), so the page multiplies the rings and tidy dials by it and keeps no unit of its own.",
+              "$ref": "defs.schema.json#/$defs/spacingUnit"
+            }
+          },
+          "required": [
+            "contents",
+            "resolved",
+            "components",
+            "groups",
+            "openView",
+            "layoutPages",
+            "styles",
+            "colors",
+            "groupMembers",
+            "flows",
+            "requests",
+            "suites",
+            "bindings",
+            "findings",
+            "refused",
+            "problems",
+            "spacingUnit"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

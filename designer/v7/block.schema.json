@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/block.schema.json",
+  "title": "block",
+  "description": "One block in full, from describe: where it is, the file as written and the block as read, so a reader can show the block or the file it comes from. In contract v7 (designer/app/v7), its data as designer/v6's.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v7: the form of nw-designer's answers in contract v7, designer/v6's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v7"
+        },
+        "kind": {
+          "description": "Always Block, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Block"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v7, the contract version this schema belongs to.",
+              "const": "v7"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's block answer (designer/v6/block.schema.json).",
+          "$ref": "../v6/block.schema.json#/allOf/1/properties/data"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "document": {
+      "description": "designer/v6 block's document, as it says there.",
+      "$ref": "../v6/block.schema.json#/$defs/document"
+    }
+  }
+}

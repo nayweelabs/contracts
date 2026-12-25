@@ -1,0 +1,19 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "Changed",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.17.0",
+    "contract": "v7"
+  },
+  "data": {
+    "known": true,
+    "ref": "main",
+    "ids": [
+      "1684a71719b86a3f63ec6a9006ac0f27",
+      "d966d50c62d6317ea0ce713dc412f709"
+    ]
+  },
+  "errors": []
+}

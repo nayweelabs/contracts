@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/template.schema.json",
+  "title": "template",
+  "description": "A kind's whole shape as a document to fill in, from template -o json and the board's GET …/designs/{design}/template, so a reader can start a new resource of that kind from it. A kind the design does not declare is refused with not_found, naming the kinds it does. In contract v6 (designer/app/v6), its data as designer/v5's, but its text is in the design form naywee/designer/design/v5.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always Template, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Template"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v5's template data, which is designer/v4's (designer/v4/template.schema.json), but its text is in the design form design/v5.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "One YAML document in the design form (naywee/designer/design/v5): a resource of that kind to fill in, under the name asked for and with no id, as create gives a resource its id (ADR-ID-1), each key with a comment hinting what it takes.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

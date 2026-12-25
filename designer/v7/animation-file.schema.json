@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/animation-file.schema.json",
+  "title": "AnimationFile",
+  "description": "A custom animation of a design, filed as animation/<id>.yml in the form naywee/designer/design/v5, shaped as a look file (look-file): how a box or a link moves, told as a base and the steps it changes, so an owner makes animations of their own as they make looks. A look names it by its id in animate (designer/v7 defs animate); it never says which thing moves, as a look and the rules that pick it do that. It names no other resource of the design but its base, so it can be shared as one file. Its generated names are prefixed ANI. A custom animation may take a built-in kind's name and then replaces it; the built-in itself never changes. It names no colour (D282): an animation moves in the thing's own colours. The form is design/v5's, whose open spec allows any kind, so the form stays; a v6 reader does not know the kind Animation.",
+  "allOf": [
+    {
+      "description": "An Animation is a resource of the design: checked as defs document, so its id is a resource id and it has a name (ADR-ID-1).",
+      "$ref": "../v6/defs.schema.json#/$defs/document"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/designer/design/v5, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+      "const": "naywee/designer/design/v5"
+    },
+    "kind": {
+      "description": "Always Animation.",
+      "const": "Animation"
+    },
+    "metadata": {
+      "description": "What names the animation: its id (32 lowercase hex, which a look's animate holds), its name (generated as ANI-<n>, free and renamable) and its title for people (ADR-ID-1), as designer/v4 defs document metadata says.",
+      "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata"
+    },
+    "spec": {
+      "description": "What the animation says: its base, the steps it sets and an optional description, what it means. Each step left out comes from the base. The spec stays open (CT-RULE-4): the parts known here are typed, a key not known is allowed and left as written, but for a colour and rules.",
+      "type": "object",
+      "properties": {
+        "base": {
+          "description": "The animation this one starts from: a built-in kind's word (idle, pulse, glow, blink, flow or dot) or a custom animation's id of the same project, in the same open form as a look's animate (designer/v7 defs animate), so a cut-off id is refused and a word or id nobody defines is a notice of nw-designer check, never a schema error. The animation's kind is the built-in its bases end in. Left out, it starts from idle, as a look with no animate stands still.",
+          "$ref": "defs.schema.json#/$defs/animate"
+        },
+        "speed": {
+          "description": "How fast it moves: slow, normal or fast (designer/v7 defs animationResolved speed), a step and never a time, so the page keeps one timing for each. Left out, the base's.",
+          "$ref": "defs.schema.json#/$defs/animationResolved/properties/speed"
+        },
+        "strength": {
+          "description": "How far it moves: soft, medium or strong (designer/v7 defs animationResolved strength). Left out, the base's.",
+          "$ref": "defs.schema.json#/$defs/animationResolved/properties/strength"
+        },
+        "repeat": {
+          "description": "How often it runs: forever, 3-times or once (designer/v7 defs animationResolved repeat). Left out, the base's.",
+          "$ref": "defs.schema.json#/$defs/animationResolved/properties/repeat"
+        },
+        "rest": {
+          "description": "What the thing keeps when the reader asks for reduced motion and nothing moves: none, thicker-border (a box's) or thicker-line (a line's) (designer/v7 defs animationResolved rest), so a still mark keeps what the animation showed. A rest the thing cannot show is refused by nw-designer check, not here. Left out, the base's.",
+          "$ref": "defs.schema.json#/$defs/animationResolved/properties/rest"
+        },
+        "description": {
+          "description": "What the animation means, in markdown, written by the design's user, such as \"waiting on another team\", so a reader knows why a thing moves. Left to the base when left out; one set here replaces the base's. It sits in the spec, not in metadata, which is designer/v4's and closed, as a look's does.",
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "description": "A key of the spec is a kebab-case word, as every look part is, so a camelCase key such as borderColor never slips past the colour rule; and an animation names no colour (D282): it moves in the thing's own colours, so no key says colour, color or fill.",
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "not": {
+          "pattern": "(^|-)(colou?r|fill)(-|$)"
+        }
+      },
+      "not": {
+        "description": "An animation holds no rules: a rule lives in definitions.yml and gives an animation by naming a look in then.looks (ADR-STYLE-1).",
+        "required": [
+          "rules"
+        ]
+      }
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata"
+  ],
+  "additionalProperties": false
+}

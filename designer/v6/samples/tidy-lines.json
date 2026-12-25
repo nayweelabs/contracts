@@ -1,0 +1,51 @@
+{
+  "apiVersion": "naywee/designer/app/v6",
+  "kind": "TidyLines",
+  "source": {
+    "name": "releases",
+    "app": "designer",
+    "version": "6.10.0",
+    "contract": "v6"
+  },
+  "data": {
+    "view": "structure",
+    "lines": 3,
+    "sides": [
+      {
+        "id": "d95b85c68bbca1999bb26c11e0c97a54",
+        "name": "CMP-API--calls--CMP-DB",
+        "from": "r",
+        "to": "l"
+      }
+    ],
+    "moves": [
+      {
+        "id": "d95b85c68bbca1999bb26c11e0c97a54",
+        "name": "CMP-API--calls--CMP-DB",
+        "what": "badge",
+        "from": {
+          "x": 410,
+          "y": 160
+        },
+        "to": {
+          "x": 430,
+          "y": 160
+        }
+      },
+      {
+        "id": "d95b85c68bbca1999bb26c11e0c97a54",
+        "name": "CMP-API--calls--CMP-DB",
+        "what": "label",
+        "from": {
+          "x": 470,
+          "y": 160
+        },
+        "to": {
+          "x": 350,
+          "y": 160
+        }
+      }
+    ]
+  },
+  "errors": []
+}

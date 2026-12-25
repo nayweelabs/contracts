@@ -1,0 +1,12 @@
+{
+  "apiVersion": "naywee/shop/app/v4",
+  "kind": "NoticeList",
+  "source": {
+    "name": "shop",
+    "app": "shop",
+    "version": "1.4.2",
+    "contract": "v4"
+  },
+  "data": [],
+  "errors": []
+}

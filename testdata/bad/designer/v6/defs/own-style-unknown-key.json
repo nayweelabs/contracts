@@ -1,0 +1,23 @@
+{
+  "elementStyle": {
+    "applied": [
+      {
+        "own": true,
+        "styles": [
+          "kind-risk",
+          {
+            "fill": "warn-soft",
+            "x-note": "invented"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "style": {
+      "fade": "none",
+      "line-color": "muted",
+      "line-style": "dashed",
+      "line-width": "normal"
+    }
+  }
+}

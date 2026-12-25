@@ -1,6 +1,7 @@
 package contracts_test
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -22,8 +23,11 @@ var steps = map[string]struct {
 	"designer/v2-v3":       {contracts.UpgradeDesignerV3, designerSchema("v2"), designerSchema("v3")},
 	"designer/v3-v4":       {contracts.UpgradeDesignerV4, designerSchema("v3"), designerSchema("v4")},
 	"designer/v4-v5":       {contracts.UpgradeDesignerV5, designerSchema("v4"), designerSchema("v5")},
+	"designer/v5-v6":       {contracts.UpgradeDesignerV6, designerSchema("v5"), designerSchema("v6")},
+	"designer/v6-v7":       {contracts.UpgradeDesignerV7, designerSchema("v6"), designerSchema("v7")},
 	"mankit/v1-v2":         {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
+	"rule-kit/v1-v2":       {contracts.UpgradeRuleKitRule, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v2/rule.schema.json")},
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
 	"licenser/v2-v3":       {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
 	"licenser/v3-v4":       {contracts.UpgradeLicenserV4, licenserSchema("v3"), licenserSchema("v4")},
@@ -90,8 +94,11 @@ func readFile(t *testing.T, path string) []byte {
 
 func decode(t *testing.T, b []byte) any {
 	t.Helper()
+	// Numbers are compared as written, so a step that turns 7.0 into 7 fails.
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.UseNumber()
 	var v any
-	if err := json.Unmarshal(b, &v); err != nil {
+	if err := dec.Decode(&v); err != nil {
 		t.Fatalf("not JSON: %v\n%s", err, b)
 	}
 	return v
@@ -304,5 +311,31 @@ func TestEveryV5KindWithProblemsIsFound(t *testing.T) {
 		if !refers && len(got) > 0 {
 			t.Errorf("%s has problem lists %v but does not refer to a problem", kind, got)
 		}
+	}
+}
+
+// A step reads its file as json.Unmarshal would, numbers aside: data after the value is refused, and an empty or cut file says what json.Unmarshal says.
+func TestUpgradeDecodeRefusesWhatUnmarshalRefuses(t *testing.T) {
+	for name, in := range map[string]string{
+		"empty":           "",
+		"cut":             `{"kind": "Board", "data": {`,
+		"cut in a string": `{"kind": "Bo`,
+		"a word after":    `{"kind": "Board"} x`,
+		"a value after":   `{"kind": "Board"} {}`,
+		"a bracket after": `{"kind": "Board"}]`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			var got, want any
+			gotErr := contracts.DecodeAsWritten([]byte(in), &got)
+			wantErr := json.Unmarshal([]byte(in), &want)
+			if gotErr == nil || wantErr == nil {
+				t.Fatalf("both must refuse %q: decodeAsWritten gave %v, json.Unmarshal %v", in, gotErr, wantErr)
+			}
+			if name == "empty" || strings.HasPrefix(name, "cut") {
+				if gotErr.Error() != wantErr.Error() {
+					t.Fatalf("decodeAsWritten said %q, json.Unmarshal %q", gotErr, wantErr)
+				}
+			}
+		})
 	}
 }

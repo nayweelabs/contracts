@@ -1,0 +1,127 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "ResourceList",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v7"
+  },
+  "data": [
+    {
+      "apiVersion": "naywee/designer/design/v5",
+      "kind": "Flow",
+      "metadata": {
+        "id": "32556cd899089c4ccaa04e5833ec3b4d",
+        "name": "drop-a-parcel",
+        "title": "Drop a parcel"
+      },
+      "spec": {
+        "entry": {
+          "method": "POST",
+          "path": "/v1/parcels"
+        },
+        "before": {
+          "44c9b2e1a64cccba976ea3dbdcece900": {
+            "doors.open": 0
+          },
+          "43da773104009297164d6c799af8c731": {
+            "rows": 0
+          }
+        },
+        "steps": [
+          {
+            "id": "person",
+            "at": "f66a32b5234c46eb408ce45e62ab6d43",
+            "phase": "caller",
+            "label": "Somebody scans a barcode",
+            "note": "The only actor. Everything after this is the locker answering one question — which door."
+          },
+          {
+            "id": "pick",
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
+            "phase": "execute",
+            "label": "Choose a free door",
+            "budgetMs": 50,
+            "components": {
+              "44c9b2e1a64cccba976ea3dbdcece900": {
+                "doors.open": 1
+              }
+            },
+            "findings": {
+              "c3487aed56b667157239816f21379180": "The step that picks one door is the step a fail-open would turn into all of them."
+            }
+          },
+          {
+            "id": "write",
+            "at": "43da773104009297164d6c799af8c731",
+            "phase": "execute",
+            "label": "Append the row",
+            "budgetMs": 10,
+            "components": {
+              "43da773104009297164d6c799af8c731": {
+                "rows": 1
+              }
+            },
+            "note": "Written before the door opens: a row with no parcel behind it is recoverable, a parcel with no row is not."
+          },
+          {
+            "id": "open",
+            "at": "44c9b2e1a64cccba976ea3dbdcece900",
+            "phase": "return",
+            "label": "The door opens"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "naywee/designer/design/v5",
+      "kind": "Blocker",
+      "metadata": {
+        "id": "7b1e0c4a9d2f4e6b8a3c5d7e9f1a2b3c",
+        "name": "BKR-1",
+        "title": "The door motor is not delivered"
+      },
+      "spec": {
+        "state": {
+          "status": "open"
+        },
+        "body": "The locker cannot open a door until the motor arrives."
+      }
+    },
+    {
+      "apiVersion": "naywee/designer/design/v5",
+      "kind": "Link",
+      "metadata": {
+        "id": "2c4e6a8b0d1f3a5c7e9b1d3f5a7c9e0b",
+        "name": "LNK-9",
+        "title": "BKR-1 holds up the doors"
+      },
+      "spec": {
+        "from": "7b1e0c4a9d2f4e6b8a3c5d7e9f1a2b3c",
+        "to": "44c9b2e1a64cccba976ea3dbdcece900"
+      }
+    },
+    {
+      "apiVersion": "naywee/designer/design/v5",
+      "kind": "Look",
+      "metadata": {
+        "id": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+        "name": "LOK-1",
+        "title": "Calm card"
+      },
+      "spec": {
+        "base": "kind-risk",
+        "fill": "warn-soft",
+        "border-color": "caution",
+        "border-style": "dashed",
+        "border-width": "thin",
+        "text-color": "ink",
+        "icon": "flag",
+        "icon-color": "violet",
+        "line-color": "muted"
+      }
+    }
+  ],
+  "errors": []
+}

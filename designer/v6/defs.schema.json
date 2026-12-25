@@ -1,0 +1,949 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/defs.schema.json",
+  "title": "shared shapes",
+  "description": "The shapes designer's answers share from designer/app/v6 on, written once and referenced with $ref; a shape not here is designer/v5 defs', or designer/v4 defs' where v5 has none (CT-RULE-1). v6 adds the air around and inside a box: the style properties margin and padding in the steps of spaceStep, and each box's air in the board answer. The document itself takes one of each, so its sample shows them. v6 also adds filterQuery, the one written form of a filter, which views take; their samples show it. v6 also gives problem and boardProblem an optional field, the path of the undeclared key a problem is about; every answer that carries problems takes these.",
+  "type": "object",
+  "properties": {
+    "document": {
+      "$ref": "#/$defs/document"
+    },
+    "boardResolved": {
+      "$ref": "#/$defs/boardResolved"
+    },
+    "elementStyle": {
+      "$ref": "#/$defs/elementStyle"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "document": {
+      "description": "designer/v4 defs' document, each field and rule as it says, in the form naywee/designer/design/v5: one file of a design as it holds it, design.yml (kind Design), definitions.yml (kind Definitions), or a resource of any other kind, filed as <kind>/<id>.yml (ADR-ID-2).",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/design/v5, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+          "const": "naywee/designer/design/v5"
+        },
+        "kind": {
+          "$ref": "../v4/defs.schema.json#/$defs/document/properties/kind"
+        },
+        "metadata": {
+          "description": "What names the file: for a resource its id, name and title (ADR-ID-1); design.yml and definitions.yml keep the id they have always had and take no name, as neither is a resource in the design. Its tags have their one meaning in metadata/v1.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata/properties/id"
+            },
+            "name": {
+              "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata/properties/name"
+            },
+            "title": {
+              "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata/properties/title"
+            },
+            "tags": {
+              "$ref": "../../metadata/v1/tags.schema.json"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "spec": {
+          "$ref": "../v4/defs.schema.json#/$defs/document/properties/spec"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "metadata"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/0"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/1"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/2"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/3"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/4"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/5"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/document/allOf/6"
+        },
+        {
+          "description": "Since design/v5 the built-in finding kinds of the document class are Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker: a Blocker is a finding that holds up the thing a Link from it reaches, its generated names prefixed BKR (BLK is Block's), drawn with the built-in icon lock; its status and note are those of every finding (designer/v4 defs document, spec.state.note), so a Blocker moved to a settled status needs a note and stops holding the thing up."
+        },
+        {
+          "description": "Since design/v5 a design may hold looks of its own: kind Look, filed as look/<id>.yml and described whole by designer/v6 look-file.schema.json, its generated names prefixed LOK, with no built-in icon. A look is the appearance of one thing, the parts a style gives (lookParts); a box wears it as a rule's then.looks names it or as its own ui-design.styles names it, both by lookId. A Look spec.base holds a look id (lookId), a resource id when the look is the project's, so it joins the fields that hold an id (ADR-ID-2)."
+        }
+      ]
+    },
+    "spaceStep": {
+      "description": "How much air a margin or a padding gives, on each side of a box, as a step of the design's spacing unit (definitions.yml settings.spacing-unit, its value in spacingUnit): none 0, tighter 1/8, tight 1/4, normal 1/2, wide 3/4 and wider 1 unit. A margin is the air outside a box's border: two boxes side by side stand apart by both their margins added. A padding is the air inside a box's border, between the wall and what the box holds, so a member stands from its group's wall by the group's padding and its own margin. This is the one place the steps and their fractions are written.",
+      "enum": [
+        "none",
+        "tighter",
+        "tight",
+        "normal",
+        "wide",
+        "wider"
+      ]
+    },
+    "styleParts": {
+      "description": "designer/v4 defs' styleProperties, each property as it says, with margin and padding: what a style says about how a thing is drawn, each property one the board knows how to draw; a property a style leaves out is left to the layer before it. The values are fixed here and nowhere else. The parts are open so a look can add its base beside them (lookParts); styleProperties closes them.",
+      "type": "object",
+      "properties": {
+        "fill": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/fill"
+        },
+        "border-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-color"
+        },
+        "text-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/text-color"
+        },
+        "edge-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/edge-color"
+        },
+        "icon": {
+          "description": "The mark drawn before a box's name, such as a finding kind's mark; the status mark beside the box is separate, so the two never replace each other.",
+          "$ref": "#/$defs/styleIcon"
+        },
+        "icon-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/icon-color"
+        },
+        "line-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-color"
+        },
+        "border-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-style"
+        },
+        "border-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/border-width"
+        },
+        "line-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-width"
+        },
+        "line-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/line-style"
+        },
+        "mark": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/mark"
+        },
+        "badge": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/badge"
+        },
+        "label": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/label"
+        },
+        "fade": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/fade"
+        },
+        "text": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleProperties/properties/text"
+        },
+        "margin": {
+          "description": "The air outside a box's border, on each side, as a step of the spacing unit (spaceStep).",
+          "$ref": "#/$defs/spaceStep"
+        },
+        "padding": {
+          "description": "The air inside a box's border, on each side, between its wall and what it holds, as a step of the spacing unit (spaceStep).",
+          "$ref": "#/$defs/spaceStep"
+        },
+        "pulse": {
+          "description": "Whether a box pulses: while true its edge pulses slowly, about once in two seconds, and without end, such as a card a Blocker holds up; a page draws no pulse when the reader asks for reduced motion.",
+          "type": "boolean"
+        }
+      }
+    },
+    "styleProperties": {
+      "description": "The parts of a style as styleParts says, closed: a style allows no part beyond them (CT-RULE-4).",
+      "$ref": "#/$defs/styleParts",
+      "unevaluatedProperties": false
+    },
+    "ruleThenWritten": {
+      "description": "What a rule draws, as definitions.yml writes it since design/v5 and as an answer gives it since designer/app/v6 (config's rules). Its looks name a look by built-in word or by id (lookId), as a custom look lives in look/<id>.yml alone (ADR-LOOK-5, ADR-ID-2), or give properties of the rule's own, such as its margin and padding; an empty then switches the rule off.",
+      "type": "object",
+      "properties": {
+        "looks": {
+          "description": "What the rule gives what it matches: one item, or a list of items taken in order, the last to say a part winning; each item as one item of elementStyles says, a look (a built-in look's kebab word or a custom look's id, lookId) or properties of the rule's own (styleProperties), so a rule gives a Group its padding or every box its margin.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/elementStyles/items"
+            },
+            {
+              "$ref": "#/$defs/elementStyles"
+            }
+          ]
+        },
+        "for": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/for"
+        },
+        "onBlock": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleThen/properties/onBlock"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rule": {
+      "description": "designer/v4 defs' rule, each field as it says, its then the v6 ruleThenWritten: one rule as definitions.yml writes it, the only link between what a thing is and how it looks.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/rule/properties/id"
+        },
+        "description": {
+          "$ref": "../v4/defs.schema.json#/$defs/rule/properties/description"
+        },
+        "given": {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleGiven"
+        },
+        "when": {
+          "$ref": "#/$defs/ruleWhen"
+        },
+        "then": {
+          "$ref": "#/$defs/ruleThenWritten"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "elementStyles": {
+      "description": "designer/v4 defs' elementStyles on the v6 styleProperties and lookId: how one block, group or line asks for its own look, in its spec.ui-design.styles (the field keeps its name): looks and properties in order, each look a built-in look's word or a custom look's id (lookId), the last to say a property wins, taken after every rule.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "description": "A look by built-in word or custom id (lookId), or properties of its own.",
+        "oneOf": [
+          {
+            "$ref": "#/$defs/lookId"
+          },
+          {
+            "$ref": "#/$defs/styleProperties"
+          }
+        ]
+      }
+    },
+    "styleOverlay": {
+      "description": "designer/v4 defs' styleOverlay, each field as it says, its style on the v6 styleProperties: a rule whose when holds only while something happens on the board (an action) or after an event, given as what it adds over the final style.",
+      "type": "object",
+      "properties": {
+        "rule": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/rule"
+        },
+        "action": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/action"
+        },
+        "event": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/event"
+        },
+        "style": {
+          "description": "What it adds over the final style; the style labels it lays on are given bound, in labels, never as a label here.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/styleProperties"
+            },
+            {
+              "not": {
+                "required": [
+                  "label"
+                ]
+              }
+            }
+          ]
+        },
+        "labels": {
+          "description": "The style labels it lays on a box while it holds, worked out by e-designer as a box's own are (drawnLabel), so the page binds nothing; a word the box already draws is left out, and a line's overlay gives none. Absent gives none. An overlay's labels always repeat its own rule, so each holding overlay carries its own words. Each is designer/v6 defs' drawnLabel; at most one marks the label that shows the box's state. That a box has one state label in all, across its own labels and every holding overlay's, is e-designer's promise, kept when it works out the labels; this schema checks only one per array.",
+          "type": "array",
+          "minItems": 1,
+          "contains": {
+            "required": [
+              "state"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1,
+          "items": {
+            "$ref": "#/$defs/drawnLabel"
+          }
+        },
+        "for": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/for"
+        },
+        "waits": {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/properties/waits"
+        }
+      },
+      "required": [
+        "rule",
+        "style"
+      ],
+      "oneOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/oneOf/0"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/styleOverlay/oneOf/1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "boxStyle": {
+      "description": "designer/v4 defs' boxStyle, each property as it says, with margin and padding, which base-box and the built-in group rule always give: how a box (a block, a finding or a group) is drawn once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing.",
+      "type": "object",
+      "properties": {
+        "fill": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/fill"
+        },
+        "border-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/border-color"
+        },
+        "border-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/border-style"
+        },
+        "border-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/border-width"
+        },
+        "text-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/text-color"
+        },
+        "edge-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/edge-color"
+        },
+        "icon": {
+          "description": "The mark drawn before the box's name (styleIcon); given only when something says one: absent draws none.",
+          "$ref": "#/$defs/styleIcon"
+        },
+        "icon-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/icon-color"
+        },
+        "mark": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/mark"
+        },
+        "badge": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/badge"
+        },
+        "labels": {
+          "description": "The style labels drawn beside the box's title, in the order they are drawn; given only when something gives one: absent draws none. Each is designer/v6 defs' drawnLabel; at most one of them marks the label that shows the box's state, and e-designer keeps it to one per box in all, overlays included.",
+          "type": "array",
+          "minItems": 1,
+          "contains": {
+            "required": [
+              "state"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1,
+          "items": {
+            "$ref": "#/$defs/drawnLabel"
+          }
+        },
+        "fade": {
+          "$ref": "../v4/defs.schema.json#/$defs/boxStyle/properties/fade"
+        },
+        "margin": {
+          "description": "The air outside the box's border, on each side (spaceStep); base-box gives normal.",
+          "$ref": "#/$defs/spaceStep"
+        },
+        "padding": {
+          "description": "The air inside the box's border, on each side, between its wall and what it holds (spaceStep); a group's built-in rule gives normal, every other box none.",
+          "$ref": "#/$defs/spaceStep"
+        },
+        "pulse": {
+          "description": "Whether the box pulses: while true its edge pulses slowly, about once in two seconds, and without end; given only when something says it: absent draws no pulse. A page draws no pulse when the reader asks for reduced motion.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fill",
+        "border-color",
+        "border-style",
+        "border-width",
+        "text-color",
+        "fade",
+        "margin",
+        "padding"
+      ],
+      "additionalProperties": false
+    },
+    "elementStyle": {
+      "description": "designer/v4 defs' elementStyle, each field as it says, on the v6 boxStyle, elementStyles and styleOverlay, and with a box's air in pixels: how one block, group or line is drawn in one view.",
+      "type": "object",
+      "properties": {
+        "style": {
+          "description": "The final style: a box style for a block, a finding or a group, a line style for a line.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/boxStyle"
+            },
+            {
+              "$ref": "../v4/defs.schema.json#/$defs/lineStyle"
+            }
+          ]
+        },
+        "applied": {
+          "description": "Each step that made the final style, in the order it was taken, with the styles it brought, so an inspector shows why the thing looks so: a rule by its id, or the thing's own ui-design.styles.",
+          "type": "array",
+          "items": {
+            "description": "One step.",
+            "oneOf": [
+              {
+                "description": "A rule.",
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "$ref": "../v4/defs.schema.json#/$defs/elementStyle/properties/applied/items/oneOf/0/properties/rule"
+                  },
+                  "styles": {
+                    "description": "The styles the rule brought, as a list: a lone name or map in its then is one item.",
+                    "$ref": "#/$defs/elementStyles"
+                  }
+                },
+                "required": [
+                  "rule",
+                  "styles"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "description": "The thing's own styles.",
+                "type": "object",
+                "properties": {
+                  "own": {
+                    "$ref": "../v4/defs.schema.json#/$defs/elementStyle/properties/applied/items/oneOf/1/properties/own"
+                  },
+                  "styles": {
+                    "description": "The styles the thing names itself.",
+                    "$ref": "#/$defs/elementStyles"
+                  }
+                },
+                "required": [
+                  "own",
+                  "styles"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "rules": {
+          "description": "The overlays for actions and events, in rule order; empty when none. Each thing carries its own, the same overlay repeated on every thing it reaches, so the page decides nothing.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/styleOverlay"
+          }
+        },
+        "marginPx": {
+          "description": "The box's margin in pixels, on each side: its style's margin step times the spacing unit (spaceStep), worked out by e-designer so the page lays the board out and decides nothing. Given for a box, never for a line.",
+          "type": "number",
+          "minimum": 0
+        },
+        "paddingPx": {
+          "description": "The box's padding in pixels, on each side: its style's padding step times the spacing unit (spaceStep), worked out by e-designer so the page lays the board out and decides nothing. Given for a box, never for a line.",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "style",
+        "applied",
+        "rules"
+      ],
+      "oneOf": [
+        {
+          "description": "A box: its air in pixels.",
+          "properties": {
+            "style": {
+              "description": "A box style, which always gives margin and padding.",
+              "required": [
+                "margin",
+                "padding"
+              ]
+            }
+          },
+          "required": [
+            "marginPx",
+            "paddingPx"
+          ]
+        },
+        {
+          "description": "A line: no air.",
+          "properties": {
+            "style": {
+              "description": "A line style, which has no margin.",
+              "not": {
+                "required": [
+                  "margin"
+                ]
+              }
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "marginPx"
+                ]
+              },
+              {
+                "required": [
+                  "paddingPx"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "boardResolved": {
+      "description": "designer/v4 defs' boardResolved, each field as it says, but its display's spacing holds only rings and tidy: design.yml's spec.board with every default filled in by e-designer, so the page holds no default of its own.",
+      "type": "object",
+      "properties": {
+        "display": {
+          "description": "How the board opens: opinions that travel with the design, each still a toggle afterwards.",
+          "type": "object",
+          "properties": {
+            "groupsOpen": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/groupsOpen"
+            },
+            "allFindings": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/allFindings"
+            },
+            "focus": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/focus"
+            },
+            "follow": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/follow"
+            },
+            "layout": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/layout"
+            },
+            "hexagon": {
+              "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/hexagon"
+            },
+            "spacing": {
+              "description": "How far apart the board puts what margin and padding do not: each dial multiplies one gap of the spacing unit and is never a pixel count. The air around and inside each box is its style's margin and padding (spaceStep); the dials members, groups and components of designer/v5 went into them.",
+              "type": "object",
+              "properties": {
+                "rings": {
+                  "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/rings"
+                },
+                "tidy": {
+                  "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/display/properties/spacing/properties/tidy"
+                }
+              },
+              "required": [
+                "rings",
+                "tidy"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "groupsOpen",
+            "allFindings",
+            "focus",
+            "follow",
+            "layout",
+            "hexagon",
+            "spacing"
+          ],
+          "additionalProperties": false
+        },
+        "canvas": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/canvas"
+        },
+        "ui": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardResolved/properties/ui"
+        }
+      },
+      "required": [
+        "display",
+        "canvas",
+        "ui"
+      ],
+      "additionalProperties": false
+    },
+    "spacingUnit": {
+      "description": "The design's spacing unit in pixels, the one length every step of spaceStep and every spacing dial is a share of: definitions.yml settings.spacing-unit, built in as 42.",
+      "type": "number",
+      "default": 42,
+      "exclusiveMinimum": 0
+    },
+    "ruleWhen": {
+      "description": "designer/v4 defs' ruleWhen, each condition as it says, with linkedBy: when a rule holds, \"*\" always; otherwise every condition written must hold, and an empty map never holds.",
+      "oneOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/0"
+        },
+        {
+          "type": "object",
+          "description": "The conditions on the state of the thing, and on what links to it.",
+          "properties": {
+            "status": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/status"
+            },
+            "label": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/label"
+            },
+            "severity": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/severity"
+            },
+            "release": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/release"
+            },
+            "settled": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/settled"
+            },
+            "action": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/action"
+            },
+            "event": {
+              "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/event"
+            },
+            "linkedBy": {
+              "description": "Holds for a thing some Link reaches whose from-resource meets every condition written, so a rule can draw a thing by what points at it, such as a card an unsettled Blocker is linked to; every condition must hold of one and the same linking thing, and an empty map never holds.",
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "description": "The kind of the linking thing, such as Blocker.",
+                  "oneOf": [
+                    {
+                      "description": "Every value.",
+                      "const": "*"
+                    },
+                    {
+                      "description": "One value, as the design writes it; \"*\" is every value, the branch before.",
+                      "type": "string",
+                      "minLength": 1,
+                      "not": {
+                        "const": "*"
+                      }
+                    },
+                    {
+                      "description": "Any of these values.",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "description": "One value, as the design writes it.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "status": {
+                  "description": "The linking thing's status, as the vocabulary lists it, in the value forms of designer/v4 ruleWhen's status.",
+                  "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/properties/status"
+                },
+                "settled": {
+                  "description": "Whether the linking thing's status is one the vocabulary marks settled, as settled says of the thing itself, so a settled Blocker stops the rule; a linking thing with no status is not settled.",
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "not": {
+            "$ref": "../v4/defs.schema.json#/$defs/ruleWhen/oneOf/1/not"
+          }
+        }
+      ]
+    },
+    "group": {
+      "description": "designer/v4 defs' group, each field as it says, with links: one Group as e-designer reads it from its file, the one reader of a group, so the page reads no Group document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/id"
+        },
+        "name": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/name"
+        },
+        "label": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/label"
+        },
+        "order": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/order"
+        },
+        "parent": {
+          "$ref": "../v4/defs.schema.json#/$defs/group/properties/parent"
+        },
+        "links": {
+          "description": "The Links that leave the group, each with where it goes, so a line can be drawn from a container.",
+          "type": "array",
+          "items": {
+            "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "lookId": {
+      "description": "A look, by one definition for every field that names one (a rule's then.looks and a Look's base): a built-in look by its kebab word, an open word, so a new built-in look needs no new contract; or a custom look by its id, the metadata.id of a Look in the same project (a resource id, ADR-ID-2). A word or an id that nobody defines is not a schema error: Designer reports it as a problem of level notice naming it, never an error (ADR-LOOK-1).",
+      "anyOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+        },
+        {
+          "description": "A built-in look, in kebab case.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        }
+      ]
+    },
+    "lookParts": {
+      "description": "What one look says, the spec of a Look: the parts of a style (styleParts), each left to the look before it when left out, and the look it starts from. The spec stays open (CT-RULE-4): the parts known here are typed, a key not known is allowed and left as written.",
+      "type": "object",
+      "$ref": "#/$defs/styleParts",
+      "not": {
+        "description": "A look holds no rules: a rule is the only link between a thing and its look and lives in definitions.yml (ADR-STYLE-1).",
+        "required": [
+          "rules"
+        ]
+      },
+      "properties": {
+        "base": {
+          "description": "The look this one starts from: a built-in look's kebab word or a custom look's id of the same project (ADR-LOOK-2); left out, it starts from nothing, as a style does.",
+          "$ref": "#/$defs/lookId"
+        },
+        "description": {
+          "description": "What the look means, in markdown, written by the design's user: the sense a reader takes from a thing that wears it, such as \"waiting on another team\". Like the other parts it is left to the base when left out, and a look that sets its own replaces the base's. The Legend shows it as the look's meaning, so the board explains itself without a note beside it; left out here and by every base, the look says only how it draws. It sits in the spec, not in metadata, which is designer/v4's and closed.",
+          "type": "string"
+        }
+      }
+    },
+    "iconName": {
+      "description": "designer/v4 defs' iconName, the same pattern, with four more built-in icons. An icon by name, drawn as a picture in the style's colours, never in a colour of its own: a built-in line icon (person, screen, service, plug, database, server, globe, queue, function, job, cloud, code, lock, document, question, risk, open, contradiction, suggestion, decision, and since contract v6 flag, layers, card and merge) or the name of a file in the design's own icons folder, .designer/<design>/icons/<name>.svg or .png, without its extension. A name is three characters or more, so a glyph of one or two characters (styleIcon) is never read as a name. The design's file wins over a built-in icon of the same name. A file e-designer cannot draw (too large, not a picture, or an SVG holding script, foreignObject, an on* attribute or an outside reference) is the board problem icon_unread, naming the file and why, and the box draws no icon. The board answer's icons says where each name the board draws comes from.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "minLength": 3,
+      "maxLength": 64
+    },
+    "styleIcon": {
+      "description": "designer/v4 defs' styleIcon, but an icon name is designer/v6 iconName. The mark drawn before a box's name: an icon by name (iconName), or a glyph of one character, or two where a glyph takes a variation selector, such as an emoji. An icon name is three characters or more and a glyph one or two, so no value is both.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/iconName"
+        },
+        {
+          "description": "A glyph, drawn as the character itself.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2
+        }
+      ]
+    },
+    "written": {
+      "description": "designer/v4 defs' written, each field and rule as it says, with warnings: one file a write touched, and the warnings the write raised for it.",
+      "type": "object",
+      "required": [
+        "event",
+        "file",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "event": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/event"
+        },
+        "file": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/file"
+        },
+        "kind": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/kind"
+        },
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/id"
+        },
+        "name": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/name"
+        },
+        "before": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/before"
+        },
+        "after": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/after"
+        },
+        "component": {
+          "$ref": "../v4/defs.schema.json#/$defs/written/properties/component"
+        },
+        "warnings": {
+          "description": "Each warning the write raised for this file, in the one shape design check prints too, so a script reading the JSON sees what the text form prints on stderr: warning: , the file, then :line when the line is known, then : and the message (warning: file:line: message, or warning: file: message when no line maps). A warning stops nothing, so it sits here and not with the errors. Left out when there is none.",
+          "type": "array",
+          "items": {
+            "description": "One warning, as warning: file:line: message, or warning: file: message when no line is known.",
+            "type": "string",
+            "pattern": "^warning: .+: .+$"
+          }
+        }
+      },
+      "dependentRequired": {
+        "id": [
+          "kind"
+        ],
+        "kind": [
+          "id"
+        ]
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/written/allOf/0"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/written/allOf/1"
+        },
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/written/allOf/2"
+        }
+      ]
+    },
+    "drawnLabel": {
+      "description": "designer/v4 defs' drawnLabel, each field as it says, with state: one style label as a box draws it, and whether it is the label that shows the box's state.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "../v4/defs.schema.json#/$defs/drawnLabel/properties/text"
+        },
+        "color": {
+          "$ref": "../v4/defs.schema.json#/$defs/drawnLabel/properties/color"
+        },
+        "rule": {
+          "$ref": "../v4/defs.schema.json#/$defs/drawnLabel/properties/rule"
+        },
+        "state": {
+          "description": "True on the one label of a box that shows the box's state, worked out by e-designer, so the reader draws it in the box's fixed state spot and never has to name the field it came from. Left out on every other label; it is never false.",
+          "const": true
+        }
+      },
+      "required": [
+        "text",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "filterDim": {
+      "description": "Whether a filter dims or hides what does not match: true dims it, still drawn but faded, so it is seen in its place; left out or false, it is hidden. One definition for a view's default filter and a saved filter alike.",
+      "type": "boolean"
+    },
+    "filterQuery": {
+      "description": "A filter, written once as a GitHub-style query, so the board, the CLI (resource list --query) and the API (?q=) read it alike and a filter saved on the board means the same on the command line. A query is terms field:value, separated by spaces; every term must hold (AND), and the same field twice is AND too (tag:a tag:b means both). A comma inside one value means any of them for that field (OR: status:todo,doing). A leading - negates the whole term: -status:todo,doing means neither. A value with a space or a comma is written in double quotes, where both are part of the value; inside quotes \\\" writes a quote and \\\\ a backslash, and an OR of quoted values is title:\"a b\",\"c d\". A term matches when the whole value is equal, never a part of it: words ignore case, and numbers and flags compare as the board reads them; tag:x matches when any of the resource's tags is x. A field is kind, name, title, tag or status, or a property the resource's kind declares in the design's definitions, dotted for a nested one (state.status). When a kind declares a property whose key is one of those five, the built-in field wins in a query. A bare word with no colon is refused for now, free text being search's; so is an empty field or value; extra spaces are fine. The schema checks only that the query is not empty or blank; the rest is the reader's to parse, and it reports what it refuses.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "problem": {
+      "description": "designer/v5 defs' problem, each field as it says, with the undeclared key it is about.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/code"
+        },
+        "at": {
+          "$ref": "../v4/defs.schema.json#/$defs/problem/properties/at"
+        },
+        "says": {
+          "$ref": "../v4/defs.schema.json#/$defs/problem/properties/says"
+        },
+        "level": {
+          "$ref": "../v5/defs.schema.json#/$defs/problem/properties/level"
+        },
+        "target": {
+          "$ref": "../v5/defs.schema.json#/$defs/problem/properties/target"
+        },
+        "field": {
+          "description": "The path of the undeclared key the problem is about, its parts from the document's top joined by dots, such as spec.x, so a reader shows the key, and can point at it, instead of parsing at. Absent when the problem is not about one undeclared key.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "at",
+        "says",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "boardProblem": {
+      "description": "designer/v5 defs' boardProblem, each field as it says, with the undeclared key it is about.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/code"
+        },
+        "at": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/at"
+        },
+        "says": {
+          "$ref": "../v4/defs.schema.json#/$defs/boardProblem/properties/says"
+        },
+        "level": {
+          "$ref": "../v5/defs.schema.json#/$defs/boardProblem/properties/level"
+        },
+        "target": {
+          "$ref": "../v5/defs.schema.json#/$defs/boardProblem/properties/target"
+        },
+        "field": {
+          "$ref": "#/$defs/problem/properties/field"
+        }
+      },
+      "required": [
+        "code",
+        "at",
+        "says",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "focus": {
+      "description": "designer/v5 defs' focus, each field as it says, but each problem is designer/v6's, with the undeclared key it is about.",
+      "type": "object",
+      "properties": {
+        "items": {
+          "$ref": "../v5/defs.schema.json#/$defs/focus/properties/items"
+        },
+        "note": {
+          "$ref": "../v5/defs.schema.json#/$defs/focus/properties/note"
+        },
+        "since": {
+          "$ref": "../v5/defs.schema.json#/$defs/focus/properties/since"
+        },
+        "problems": {
+          "description": "designer/v5 defs' focus problems, as their description says, each a designer/v6 problem.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/problem"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "problems"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

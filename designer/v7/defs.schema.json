@@ -1,0 +1,711 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/defs.schema.json",
+  "title": "shared shapes",
+  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow), and what a look comes to in look show (lookResolved). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list, designer.project.upgraded and designer.notice.shown, since the list is a fixed enum and a released list gains no name (CT-RULE-1). v7 also lets a Link say what it is, its type, about or flow (link), which a component's and a group's Links carry (component and group, designer/v4 and designer/v6 defs' with their links on link), the board's components and groups, and the component apply gives on a dry run (written, designer/v6 defs' with its component on component); the board's legs (leg) and a block's findings (blockFindings), designer/v4 defs' with a Link that says a type read by it; the sample shows a typed link.",
+  "type": "object",
+  "properties": {
+    "lookParts": {
+      "$ref": "#/$defs/lookParts"
+    },
+    "styleProperties": {
+      "$ref": "#/$defs/styleProperties"
+    },
+    "elementStyle": {
+      "$ref": "#/$defs/elementStyle"
+    },
+    "eventType": {
+      "$ref": "#/$defs/eventType"
+    },
+    "link": {
+      "$ref": "#/$defs/link"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "animate": {
+      "description": "How a box or a link wearing the look moves, so a thing shows what flows, what waits or what is new; it never changes what the thing means. It holds a built-in animation's kind or a custom animation's id. The built-in kinds are idle (still, the default), pulse, glow (a soft light in the thing's own border colour, growing and fading) and blink (the whole thing fades to about a quarter strength and back) for boxes and links alike, and flow (dashes run along the line) and dot (a dot travels from one end to the other) for links only; the built-in ones cannot be changed. A custom animation is a resource of the same project, kind Animation, filed as animation/<id>.yml, and is named here by its metadata.id (32 lowercase hex, ADR-ID-2), as a rule's then.looks names a custom look, so this field joins the fields that hold an id; a custom animation may take a built-in's name and then replaces it. The value is an open word: a kind a box cannot wear (flow or dot on a look a box wears) is refused by nw-designer check, and a word or an id that nobody defines is a problem of level notice naming it, never a schema error, as an unknown look is (ADR-LOOK-1); the schema refuses only a value of the wrong shape. It names no colour (D282): an animation moves in the thing's own colours. Left out, the look takes its base's, and with none the thing stands still. When the reader asks for reduced motion nothing moves. designer/v6 defs' pulse stays beside it until nw-designer project migrate rewrites pulse to animate.",
+      "anyOf": [
+        {
+          "description": "A custom animation, by its id (designer/v4 defs resourceId).",
+          "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+        },
+        {
+          "description": "A built-in animation's kind, in kebab case, an open word here, though a Board draws only the six kinds its animationResolved lists, so a new built-in kind is a new contract; never 8 or more lowercase hex characters, an id's prefix, as a name never is, so a cut-off id is refused rather than read as a word.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "not": {
+            "$ref": "../v4/defs.schema.json#/$defs/resourceName/not"
+          }
+        }
+      ]
+    },
+    "styleParts": {
+      "description": "designer/v6 defs' styleParts, each part as it says, with animate: what a look says about how a thing is drawn and how it moves. The parts are open so a look can add its base beside them (lookParts); styleProperties closes them.",
+      "type": "object",
+      "$ref": "../v6/defs.schema.json#/$defs/styleParts",
+      "properties": {
+        "animate": {
+          "$ref": "#/$defs/animate"
+        }
+      }
+    },
+    "styleProperties": {
+      "description": "The parts of a style as v7 styleParts says, closed: a style allows no part beyond them (CT-RULE-4). An answer gives what a look comes to in it (config's styles).",
+      "$ref": "#/$defs/styleParts",
+      "unevaluatedProperties": false
+    },
+    "lookParts": {
+      "description": "designer/v6 defs' lookParts, each part as it says, with animate: what one look says, the spec of a Look. The spec stays open (CT-RULE-4): the parts known here are typed, a key not known is allowed and left as written.",
+      "type": "object",
+      "$ref": "../v6/defs.schema.json#/$defs/lookParts",
+      "properties": {
+        "animate": {
+          "$ref": "#/$defs/animate"
+        }
+      }
+    },
+    "lookRow": {
+      "description": "One look as look list gives it and look show starts with: which look it is, built-in or custom, and what it is for. Its fields are written here once; each answer closes the row itself (look-list, look). A built-in look has no path and is keyed by its word; a custom look is keyed by its id and lives in its file.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "description": "What names the look in a rule's then.looks or a look's base (designer/v6 defs lookId): a custom look's id, or a built-in look's kebab word.",
+          "$ref": "../v6/defs.schema.json#/$defs/lookId"
+        },
+        "name": {
+          "description": "What a person reads and types: a custom look's metadata.name, or a built-in look's word (designer/v4 defs resourceName).",
+          "$ref": "../v4/defs.schema.json#/$defs/resourceName"
+        },
+        "mark": {
+          "description": "Where the look comes from, so a list marks each one: built-in (made by e-designer and never changed), custom (a look/<id>.yml of the design), or custom, replaces built-in (a custom look whose name is a built-in's word, which it replaces wherever a rule names that word, ADR-LOOK-6).",
+          "enum": [
+            "built-in",
+            "custom",
+            "custom, replaces built-in"
+          ]
+        },
+        "for": {
+          "description": "What may wear the look: line when what it comes to holds only a line's parts (line-color, line-style, line-width and the like), else box, so a picker offers a box only box looks and a link only line looks.",
+          "enum": [
+            "box",
+            "line"
+          ]
+        },
+        "base": {
+          "description": "The look this one starts from (designer/v6 defs lookId), a copy for the list of what the look says itself: its spec.base, which look show gives as own.base and which is the truth where the two differ; absent when it starts from nothing.",
+          "$ref": "../v6/defs.schema.json#/$defs/lookId"
+        },
+        "path": {
+          "description": "The custom look's file, relative to the design, look/<id>.yml, its one home: the same path a Resource answer gives as path; absent for a built-in look.",
+          "type": "string",
+          "pattern": "^look/[0-9a-f]{32}\\.yml$"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "mark",
+        "for"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mark": {
+                "const": "built-in"
+              }
+            }
+          },
+          "then": {
+            "description": "A built-in look is keyed by its word and has no path.",
+            "properties": {
+              "key": {
+                "not": {
+                  "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+                }
+              }
+            },
+            "not": {
+              "required": [
+                "path"
+              ]
+            }
+          },
+          "else": {
+            "description": "A custom look is keyed by its id and names its path.",
+            "properties": {
+              "key": {
+                "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mark": {
+                "const": "custom, replaces built-in"
+              }
+            },
+            "required": [
+              "mark"
+            ]
+          },
+          "then": {
+            "description": "A custom look replaces a built-in only by taking its name (ADR-LOOK-6), so its name is a built-in look's word (designer/v6 defs lookId, a built-in look).",
+            "properties": {
+              "name": {
+                "$ref": "../v6/defs.schema.json#/$defs/lookId/anyOf/1"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "lookResolved": {
+      "description": "What one look comes to, its bases followed and each part a later look sets taking the place of its base's: the parts of a style (v7 styleParts) and the look's meaning (description), which a look takes from its base when it sets none. Closed: no part beyond these (CT-RULE-4), and never base, as the bases are already followed.",
+      "type": "object",
+      "$ref": "#/$defs/styleParts",
+      "properties": {
+        "description": {
+          "description": "What the look means, its own or the nearest base's (designer/v6 defs lookParts description).",
+          "$ref": "../v6/defs.schema.json#/$defs/lookParts/properties/description"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "animationResolved": {
+      "description": "How a box or a line moves on the board, worked out by e-designer from the animate of the look it wears: a built-in kind, or a custom animation followed through its bases to the built-in they end in, every step filled from its bases and the built-in defaults. It exists so the page draws every animation in one place, custom steps included, and never reads an animation file or decides a default. Every field is given; no colour is (D282), as an animation moves in the thing's own colours. Absent on a style, the thing is idle.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "The built-in kind the animation ends in: idle (still), pulse (the edge pulses), glow (a soft light in the thing's own border colour grows and fades), blink (the whole thing fades to about a quarter strength and back), flow (dashes run along the line) or dot (a dot travels from one end to the other); flow and dot are a line's alone.",
+          "enum": [
+            "idle",
+            "pulse",
+            "glow",
+            "blink",
+            "flow",
+            "dot"
+          ]
+        },
+        "speed": {
+          "description": "How fast it moves, the resolved speed step: slow, normal or fast, a step and never a time, so the page keeps one timing for each.",
+          "enum": [
+            "slow",
+            "normal",
+            "fast"
+          ]
+        },
+        "strength": {
+          "description": "How far it moves, the resolved strength step: soft, medium or strong.",
+          "enum": [
+            "soft",
+            "medium",
+            "strong"
+          ]
+        },
+        "repeat": {
+          "description": "How often it runs: forever, 3-times, or once.",
+          "enum": [
+            "forever",
+            "3-times",
+            "once"
+          ]
+        },
+        "rest": {
+          "description": "What the thing keeps when the reader asks for reduced motion and nothing moves: none adds nothing, thicker-border a thicker border (a box's), thicker-line a thicker line (a line's); the look's own colour and border stay either way.",
+          "enum": [
+            "none",
+            "thicker-border",
+            "thicker-line"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "speed",
+        "strength",
+        "repeat",
+        "rest"
+      ],
+      "additionalProperties": false
+    },
+    "boxStyle": {
+      "description": "designer/v6 defs' boxStyle, each property as it says, with animate, the box's animation resolved: how a box is drawn and how it moves once every rule and its own styles are taken, worked out by e-designer, so the page draws it and decides nothing.",
+      "type": "object",
+      "properties": {
+        "fill": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/fill"
+        },
+        "border-color": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/border-color"
+        },
+        "border-style": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/border-style"
+        },
+        "border-width": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/border-width"
+        },
+        "text-color": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/text-color"
+        },
+        "edge-color": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/edge-color"
+        },
+        "icon": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/icon"
+        },
+        "icon-color": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/icon-color"
+        },
+        "mark": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/mark"
+        },
+        "badge": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/badge"
+        },
+        "labels": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/labels"
+        },
+        "fade": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/fade"
+        },
+        "margin": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/margin"
+        },
+        "padding": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/padding"
+        },
+        "pulse": {
+          "$ref": "../v6/defs.schema.json#/$defs/boxStyle/properties/pulse"
+        },
+        "animate": {
+          "description": "How the box moves, resolved (animationResolved): never flow or dot, a line's alone, and never the rest thicker-line, as nw-designer check refuses a look with either on a box. Given only when the box's look animates: absent, the box stands still.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/animationResolved"
+            },
+            {
+              "properties": {
+                "kind": {
+                  "not": {
+                    "enum": [
+                      "flow",
+                      "dot"
+                    ]
+                  }
+                },
+                "rest": {
+                  "not": {
+                    "const": "thicker-line"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "fill",
+        "border-color",
+        "border-style",
+        "border-width",
+        "text-color",
+        "fade",
+        "margin",
+        "padding"
+      ],
+      "additionalProperties": false
+    },
+    "lineStyle": {
+      "description": "designer/v4 defs' lineStyle, each property as it says, with animate, the line's animation resolved: how a line is drawn and how it moves, worked out by e-designer.",
+      "type": "object",
+      "properties": {
+        "line-color": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/line-color"
+        },
+        "line-style": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/line-style"
+        },
+        "line-width": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/line-width"
+        },
+        "text": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/text"
+        },
+        "fade": {
+          "$ref": "../v4/defs.schema.json#/$defs/lineStyle/properties/fade"
+        },
+        "animate": {
+          "description": "How the line moves, resolved (animationResolved): never the rest thicker-border, a box's alone, as nw-designer check refuses a look with it on a link. Given only when the line's look animates: absent, the line stands still.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/animationResolved"
+            },
+            {
+              "properties": {
+                "rest": {
+                  "not": {
+                    "const": "thicker-border"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "line-color",
+        "line-style",
+        "line-width",
+        "fade"
+      ],
+      "additionalProperties": false
+    },
+    "elementStyle": {
+      "description": "designer/v6 defs' elementStyle, each field as it says, its style on the v7 boxStyle and lineStyle, which say how the thing moves: how one block, group or line is drawn in one view.",
+      "type": "object",
+      "properties": {
+        "style": {
+          "description": "The final style: a box style for a block, a finding or a group, a line style for a line, each with its animation resolved (designer/v7 boxStyle and lineStyle).",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/boxStyle"
+            },
+            {
+              "$ref": "#/$defs/lineStyle"
+            }
+          ]
+        },
+        "applied": {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/properties/applied"
+        },
+        "rules": {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/properties/rules"
+        },
+        "marginPx": {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/properties/marginPx"
+        },
+        "paddingPx": {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/properties/paddingPx"
+        }
+      },
+      "required": [
+        "style",
+        "applied",
+        "rules"
+      ],
+      "oneOf": [
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/oneOf/0"
+        },
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/elementStyle/oneOf/1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "eventType": {
+      "description": "An event by its CloudEvents type name, as designer/v7's events.asyncapi.yaml lists it: designer/v4 defs' eventType, every designer.<part>.changed, designer.project.upgraded, one upgrade of one project, and designer.notice.shown, a message Designer showed. designer/v4's list is an enum, so the new names are added here and not there.",
+      "anyOf": [
+        {
+          "$ref": "../v4/defs.schema.json#/$defs/eventType"
+        },
+        {
+          "description": "One upgrade of one project (designer.project.upgraded.schema.json).",
+          "const": "designer.project.upgraded"
+        },
+        {
+          "description": "A message Designer showed a person (designer.notice.shown.schema.json).",
+          "const": "designer.notice.shown"
+        }
+      ]
+    },
+    "link": {
+      "description": "One Link that leaves a component or a group, each field as designer/v4 defs' component links say it, with type: what the Link is, so the board knows whether to draw an arrow.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/id"
+        },
+        "name": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/name"
+        },
+        "to": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/to"
+        },
+        "label": {
+          "description": "Its label, as written. It says what the Link is only when the Link has no type, as type says; a Link with a type is read by its type, whatever its label.",
+          "type": "string"
+        },
+        "type": {
+          "description": "What the Link is, as its file says it, so the board reads it the same however it is labelled. about: this is about that, such as a finding on a card or a note on a block; it has no direction, so its from and to stay as written but mean nothing, and the board draws no arrow; a Link whose type is about reaches both its ends, each from the other, so for either end the other end is its from-resource, and a rule's linkedBy (designer/v6 defs ruleWhen) counts it at either end. flow: a hop in a flow, such as calls or sends to, from its from to its to, drawn with an arrow; a flow Link reaches only its to, whose from-resource is its from. Once a Link says a type, its type decides what it is, and features.edges annotates and traverses no longer do: a block's calls (component calls) and the Link a leg rides (designer/v7 defs leg) are flow Links, and a block's findings (designer/v7 defs blockFindings) and the items a marker rule without via counts (markers.yml, designer/v6 markers-file) are tied by about Links. Optional: a Link that says no type is read as before designer/app/v7, by its label, as designer/v4 and designer/v6 defs say: features.edges traverses and annotates decide what it is, and it reaches only its to, so a rule's linkedBy counts it at its to end only, even when its label is in annotates. A Link file whose spec.type is neither about nor flow is read from its label, and the Link in the answer says no type; the Board's problems and check's answer say it as a notice, code link_type_unread, its target the Link and its field spec.type.",
+          "enum": [
+            "about",
+            "flow"
+          ]
+        },
+        "sides": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/sides"
+        },
+        "badge": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/links/items/properties/badge"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "to",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "description": "designer/v4 defs' component, each field as it says, but each Link that leaves it on designer/v7 defs link, so a Link may say its type: one component as the board reads it.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/id"
+        },
+        "name": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/name"
+        },
+        "kind": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/kind"
+        },
+        "title": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/title"
+        },
+        "role": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/role"
+        },
+        "severity": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/severity"
+        },
+        "status": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/status"
+        },
+        "tags": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/tags"
+        },
+        "caption": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/caption"
+        },
+        "views": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/views"
+        },
+        "where": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/where"
+        },
+        "group": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/group"
+        },
+        "release": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/release"
+        },
+        "start": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/start"
+        },
+        "implements": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/implements"
+        },
+        "operations": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/operations"
+        },
+        "reads": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/reads"
+        },
+        "writes": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/writes"
+        },
+        "probe": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/probe"
+        },
+        "service": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/service"
+        },
+        "body": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/body"
+        },
+        "links": {
+          "description": "The Links that leave it, each with where it goes and, when its file says one, its type (designer/v7 defs link).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        },
+        "outside": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/outside"
+        },
+        "writable": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/writable"
+        },
+        "calls": {
+          "description": "A block's calls, each way, so the hexagon check, the edges check and the page read one call graph; absent for a component that is not a block. Since designer/app/v7 a Link that says a type is a call when its type is flow (designer/v7 defs link); a Link that says no type is a call as before, when its label is in features.edges traverses.",
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/calls"
+        },
+        "notes": {
+          "$ref": "../v4/defs.schema.json#/$defs/component/properties/notes"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "title",
+        "tags",
+        "where",
+        "body",
+        "links",
+        "outside",
+        "writable"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "description": "designer/v6 defs' group, each field as it says, but each Link that leaves it on designer/v7 defs link, so a Link may say its type: one Group as e-designer reads it from its file.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/id"
+        },
+        "name": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/name"
+        },
+        "label": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/label"
+        },
+        "order": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/order"
+        },
+        "parent": {
+          "$ref": "../v6/defs.schema.json#/$defs/group/properties/parent"
+        },
+        "links": {
+          "description": "The Links that leave the group, each with where it goes and, when its file says one, its type (designer/v7 defs link), so a line can be drawn from a container.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "written": {
+      "description": "designer/v6 defs' written, each field and rule as it says, but its component on designer/v7 defs component, so a dry run's component carries its Links' types: one file a write touched.",
+      "type": "object",
+      "required": [
+        "event",
+        "file",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "event": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/event"
+        },
+        "file": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/file"
+        },
+        "kind": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/kind"
+        },
+        "id": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/id"
+        },
+        "name": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/name"
+        },
+        "before": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/before"
+        },
+        "after": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/after"
+        },
+        "component": {
+          "description": "The component the file would hold, read as the board reads it (designer/v7 defs component), its Links with their types; given only by apply on a dry run, as designer/v4 defs' written says.",
+          "$ref": "#/$defs/component"
+        },
+        "warnings": {
+          "$ref": "../v6/defs.schema.json#/$defs/written/properties/warnings"
+        }
+      },
+      "dependentRequired": {
+        "id": [
+          "kind"
+        ],
+        "kind": [
+          "id"
+        ]
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/written/allOf/0"
+        },
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/written/allOf/1"
+        },
+        {
+          "$ref": "../v6/defs.schema.json#/$defs/written/allOf/2"
+        }
+      ]
+    },
+    "leg": {
+      "description": "designer/v4 defs' leg, each field as it says, but a Link that says a type (designer/v7 defs link) is ridden by its type, not its label: one leg of a flow.",
+      "type": "object",
+      "properties": {
+        "step": {
+          "$ref": "../v4/defs.schema.json#/$defs/leg/properties/step"
+        },
+        "from": {
+          "$ref": "../v4/defs.schema.json#/$defs/leg/properties/from"
+        },
+        "to": {
+          "$ref": "../v4/defs.schema.json#/$defs/leg/properties/to"
+        },
+        "link": {
+          "description": "The id of the Link the leg rides: a Link whose type is flow (designer/v7 defs link), or one that says no type and whose label the definitions name in features.edges.traverses, as before, and whose own from and to are this leg's from and to, either way. Only a Link drawn directly between the two ids counts; one ending on a group or frame that holds either of them does not. When several count, one drawn from from to to wins over one drawn the other way, then the id first in byte order. Null when none counts, and the board draws the leg without a link.",
+          "oneOf": [
+            {
+              "$ref": "../v4/defs.schema.json#/$defs/leg/properties/link/oneOf/0"
+            },
+            {
+              "$ref": "../v4/defs.schema.json#/$defs/leg/properties/link/oneOf/1"
+            }
+          ]
+        }
+      },
+      "required": [
+        "step",
+        "from",
+        "to",
+        "link"
+      ],
+      "additionalProperties": false
+    },
+    "blockFindings": {
+      "description": "designer/v4 defs' blockFindings, each field as it says, but a Link that says a type (designer/v7 defs link) attaches by its type, not its label: what is attached is every component tied to the block, in either direction, by a Link whose type is about, or by a Link that says no type and whose label annotates, as before. As in designer/v4, a Link between two blocks attaches the `to` block to the `from` block only, and the rules' onBlock still hides what it hides: what one block has attached.",
+      "type": "object",
+      "properties": {
+        "attached": {
+          "$ref": "../v4/defs.schema.json#/$defs/blockFindings/properties/attached"
+        }
+      },
+      "required": [
+        "attached"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v6/design-list.schema.json",
+  "title": "design list",
+  "description": "The designs in the root, from get design. A reader lists every design with what it is for, how big it is and how it is kept. In contract v6 (designer/app/v6), its data as designer/v5's, but each document it carries is in the design form naywee/designer/design/v5 (designer/v6 defs.schema.json document).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v6: the form of nw-designer's answers in contract v6, designer/v5's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v6"
+        },
+        "kind": {
+          "description": "Always DesignList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "DesignList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v6, the contract version this schema belongs to.",
+              "const": "v6"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v4's design list data (designer/v4/design-list.schema.json), each field referred to there, but each design.yml is a design/v5 document.",
+          "type": "array",
+          "items": {
+            "description": "One design: its design.yml, and what e-designer counts and reads about it; a design that cannot be read is still a row, saying why, so a reader lists every design.",
+            "type": "object",
+            "required": [
+              "design",
+              "components",
+              "resources"
+            ],
+            "properties": {
+              "design": {
+                "description": "The design's design.yml as written. The counts sit beside it, never in it, so they are never written into design.yml.",
+                "$ref": "#/$defs/design"
+              },
+              "purpose": {
+                "$ref": "../v4/design-list.schema.json#/allOf/1/properties/data/items/properties/purpose"
+              },
+              "purpose_set": {
+                "$ref": "../v4/design-list.schema.json#/allOf/1/properties/data/items/properties/purpose_set"
+              },
+              "components": {
+                "$ref": "../v4/design-list.schema.json#/allOf/1/properties/data/items/properties/components"
+              },
+              "resources": {
+                "$ref": "../v4/design-list.schema.json#/allOf/1/properties/data/items/properties/resources"
+              },
+              "storage": {
+                "$ref": "../v4/design-list.schema.json#/allOf/1/properties/data/items/properties/storage"
+              },
+              "unreadable": {
+                "$ref": "../v4/design-list.schema.json#/allOf/1/properties/data/items/properties/unreadable"
+              }
+            },
+            "additionalProperties": false,
+            "if": {
+              "$ref": "../v4/design-list.schema.json#/allOf/1/properties/data/items/if"
+            },
+            "then": {
+              "$ref": "../v4/design-list.schema.json#/allOf/1/properties/data/items/then"
+            },
+            "else": {
+              "$ref": "../v4/design-list.schema.json#/allOf/1/properties/data/items/else"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "design": {
+      "description": "A design's design.yml: the design itself, not a resource in it, as written, in the one shape of a design's file (designer/v6 defs.schema.json document).",
+      "allOf": [
+        {
+          "$ref": "defs.schema.json#/$defs/document"
+        }
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "../v4/design-list.schema.json#/$defs/design/properties/kind"
+        }
+      },
+      "required": [
+        "spec"
+      ]
+    }
+  }
+}

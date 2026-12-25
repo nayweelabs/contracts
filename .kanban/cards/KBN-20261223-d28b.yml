@@ -1,0 +1,37 @@
+apiVersion: app/kanban/v1
+kind: Task
+metadata:
+  id: KBN-20261223-d28b
+  title: forms note says plain project migrate
+  created_at: 2026-12-23T22:29:52.149Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [fix, 'epic:margin-padding', 'feature:look', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+
+    A step of fix(designer): v6 answers take looks (e1f6).
+
+    ## What
+
+    - apiversion/v2/forms.yaml and README text; card ce24 text
+
+    ## Done when
+
+    - [x] no --styles-to-looks left
+
+    ## Open
+
+    - none
+  links:
+    parent: KBN-20261223-e1f6
+    depends_on: [KBN-20261223-dc87]
+  lifecycle:
+    active_at: 2026-12-23T22:33:33.561Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-23T22:34:12.054Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

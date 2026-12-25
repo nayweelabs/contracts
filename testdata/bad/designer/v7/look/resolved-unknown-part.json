@@ -1,0 +1,36 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "Look",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v7"
+  },
+  "data": {
+    "key": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+    "name": "calm-card",
+    "mark": "custom",
+    "for": "box",
+    "base": "kind-risk",
+    "path": "look/5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c.yml",
+    "own": {
+      "base": "kind-risk",
+      "fill": "warn-soft",
+      "border-style": "dashed",
+      "description": "Waiting on another team."
+    },
+    "resolved": {
+      "fill": "warn-soft",
+      "border-color": "caution",
+      "border-style": "dashed",
+      "border-width": "thin",
+      "text-color": "ink",
+      "icon": "flag",
+      "icon-color": "violet",
+      "animate": "glow",
+      "shadow": "soft"
+    }
+  },
+  "errors": []
+}

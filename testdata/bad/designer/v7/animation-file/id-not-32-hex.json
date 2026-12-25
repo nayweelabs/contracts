@@ -1,0 +1,12 @@
+{
+  "apiVersion": "naywee/designer/design/v5",
+  "kind": "Animation",
+  "metadata": {
+    "id": "0b7e4c2a",
+    "name": "ANI-1",
+    "title": "Slow glow"
+  },
+  "spec": {
+    "base": "glow"
+  }
+}
