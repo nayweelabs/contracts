@@ -11,5 +11,5 @@ spec:
   tags: [feat, 'product:designer']
   work:
     agent: claude-opus-5-5
-  description: "After the Blocked cards MVP, its own release (jarvis D421): the design form design/v6 makes Link `type` part of the files. annotates and traverses leave the config, and `nw-designer project migrate` writes each link's type (plan N5).\n\nDone when:\n- [ ] design/v6 form with Link type, without annotates/traverses\n- [ ] the upgrade step types every link of the samples\n- [ ] the project-migrate answer lists the type step\n"
+  description: "After the Blocked cards MVP, its own release (jarvis D421): the design form design/v6 makes Link `type` part of the files. annotates and traverses leave the config, and `nw-designer project migrate` writes each link's type (plan N5).\n\nThe built-in traverse \"led to\" moves here (jarvis D430): in designer/v7 a \"led to\" Link is a flow only when it says `type: flow`.\n\nDone when:\n- [ ] design/v6 form with Link type, without annotates/traverses\n- [ ] \"led to\" is a built-in flow label in design/v6\n- [ ] the upgrade step types every link of the samples\n- [ ] the project-migrate answer lists the type step\n"
   summary: 'design/v6: Link type in files, label lists leave, migrate writes type'
