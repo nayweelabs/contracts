@@ -24,7 +24,7 @@ spec:
 
     ## Done when
 
-    - [ ] mankit/v5 app-config takes every `notify.*` key and `notify.as.<word>.show` by pattern, and refuses an unknown `notify.` key.
+    - [x] mankit/v5 app-config takes every `notify.*` key and `notify.as.<word>.show` by pattern, and refuses an unknown `notify.` key.
 
     ## Open
 

@@ -55,20 +55,12 @@
           "pattern": "^[a-z][a-z0-9-]*$"
         },
         "notify.question.place": {
-          "description": "Where a question is shown on the page; the default is center. An open word, as places may be added; the app refuses a word it does not know, by its code, when it reads the settings, and keeps the last good value. Known words: center, top-center, top-right, bottom-right, bottom-left. Empty is the default.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "description": "Where a question is shown on the page; the default is center. A place word ($defs.placeWord).",
+          "$ref": "#/$defs/placeWord"
         },
         "notify.toast.place": {
-          "description": "Where a toast is shown on the page; the default is bottom-right. An open word, as places may be added; the app refuses a word it does not know, by its code, when it reads the settings, and keeps the last good value. Known words: center, top-center, top-right, bottom-right, bottom-left. Empty is the default.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "description": "Where a toast is shown on the page; the default is bottom-right. A place word ($defs.placeWord).",
+          "$ref": "#/$defs/placeWord"
         },
         "notify.toast.time": {
           "description": "How long a toast stays before it leaves, a Go duration of hours, minutes and seconds such as 10s or 1m0s, never zero or in units below a second, in the one form of mankit/v1 queue-settings (wait.value), written flat like queue.wait; empty is the default, 10s.",
@@ -82,24 +74,16 @@
           ]
         },
         "notify.standard.place": {
-          "description": "Where a standard message, which stays until it is closed, is shown on the page; the default is bottom-right. An open word, as places may be added; the app refuses a word it does not know, by its code, when it reads the settings, and keeps the last good value. Known words: center, top-center, top-right, bottom-right, bottom-left. Empty is the default.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "description": "Where a standard message, which stays until it is closed, is shown on the page; the default is bottom-right. A place word ($defs.placeWord).",
+          "$ref": "#/$defs/placeWord"
         },
         "notify.arrange.undo.kind": {
           "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast.",
           "$ref": "#/$defs/displayKind"
         },
         "notify.arrange.undo.place": {
-          "description": "Where the Undo after Arrange is shown; the default is the place of its kind (notify.<kind>.place). An open word, as places may be added; the app refuses a word it does not know, by its code, when it reads the settings, and keeps the last good value. Known words: center, top-center, top-right, bottom-right, bottom-left. Empty is the default.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "description": "Where the Undo after Arrange is shown; the default is the place of its kind (notify.<kind>.place). A place word ($defs.placeWord).",
+          "$ref": "#/$defs/placeWord"
         },
         "notify.arrange.undo.time": {
           "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of notify.toast.time, never zero or below a second; empty is the default, notify.toast.time.",
@@ -117,41 +101,26 @@
         "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
           "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning; a meaning no key maps takes notify.as.fallback.",
           "$ref": "#/$defs/displayKind"
+        },
+        "^(?:$|[^n]|n(?:$|[^o])|no(?:$|[^t])|not(?:$|[^i])|noti(?:$|[^f])|notif(?:$|[^y])|notify[^.])": {
+          "description": "A key that does not start with notify (notify, or notify. and more), which is the app's to close. A notify key is one of properties above or notify.as.<word>.show, so the one list of notify keys is properties, and any other notify key, such as a typo, is refused by additionalProperties."
         }
       },
       "propertyNames": {
-        "description": "A notify key is one this schema names or notify.as.<word>.show; any other key that starts with notify, such as a typo, is refused, and so is notify.as.fallback.show, as fallback is not a meaning word. Keys that do not start with notify are the app's to close.",
+        "description": "notify.as.fallback.show is refused, as fallback is not a meaning word.",
         "not": {
           "const": "notify.as.fallback.show"
-        },
-        "anyOf": [
-          {
-            "not": {
-              "pattern": "^notify(\\.|$)"
-            }
-          },
-          {
-            "enum": [
-              "notify.arrange.undo.kind",
-              "notify.arrange.undo.place",
-              "notify.arrange.undo.time",
-              "notify.as.error.show",
-              "notify.as.fallback",
-              "notify.as.info.show",
-              "notify.as.question.show",
-              "notify.as.success.show",
-              "notify.as.warning.show",
-              "notify.question.place",
-              "notify.standard.place",
-              "notify.toast.place",
-              "notify.toast.time"
-            ]
-          },
-          {
-            "pattern": "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$"
-          }
-        ]
-      }
+        }
+      },
+      "additionalProperties": false
+    },
+    "placeWord": {
+      "description": "A place on the page, an open word, as places may be added; the app refuses a word it does not know, by its code, when it reads the settings, and keeps the last good value. Known words: center, top-center, top-right, bottom-right, bottom-left. Empty is the key's default.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9-]*$"
     },
     "displayKind": {
       "description": "A display kind, the notification module's own word for how a message is shown; no sender names one. question waits in a dialog for an answer, toast leaves after its time, standard stays until it is closed. Empty is the key's default.",
