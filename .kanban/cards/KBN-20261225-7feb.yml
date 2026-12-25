@@ -1,0 +1,28 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261225-7feb
+  title: Config answer names each look
+  created_at: 2026-12-25T10:52:14.023Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999925494194
+  summary: Optional name on each look in the designer/v7 config answer
+  tags: [feature]
+  work:
+    agent: claude-opus-5-5
+  description: |
+    #feature
+
+    # Config answer names each look
+
+    ## Why
+
+    Designer's board legend lists box looks by raw id, because the page never receives a look's name. Go reads each look's `metadata.name` (such as "changing"), but the designer/v7 config answer has no place for it (owner-approved, D379; no stopgap).
+
+    ## What
+
+    - An optional `name` string on each look in the designer/v7 config answer's `data.styles`, with its description (CT-RULE-5).
+    - A sample, good and bad testdata, and a line in the README.
+    - v6 and older stay as released (CT-RULE-1).
