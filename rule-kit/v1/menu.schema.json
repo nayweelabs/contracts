@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/menu.schema.json",
+  "title": "menu",
+  "description": "What the menu route answers: each product's words and lists for writing a rule, under its product ID, so a rule form shows the product its GIVEN source names in plain words and writes the real names for the person. The product that carries rule-kit fills it in through rule-kit's menu port, so one form works in every product.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/rule-kit/app/v1: the form of the answers of rule-kit's rule and menu routes (apiversion/v2/forms.yaml). It is rule-kit's own form, not the carrying product's, so one reader, such as ui-kit's RulesPanel, reads the same answer from every product that carries rule-kit, whatever that product's own contract version is.",
+          "const": "naywee/rule-kit/app/v1"
+        },
+        "kind": {
+          "description": "Always Menu, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Menu"
+        },
+        "source": {
+          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it. contract is rule-kit's contract version, never the product's own, read together with apiVersion: designer with contract v1 under naywee/rule-kit/app/v1 is rule-kit's contract v1, not designer's; this contract fixes only the contract version.",
+          "properties": {
+            "contract": {
+              "description": "Always v1, the version of rule-kit's contract this schema belongs to (rule-kit/v1), not the carrying product's contract version.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "Each product's menu under its product ID, the product part of a GIVEN source (rule-kit/v1 rule's spec.given.source), so the form picks the menu of the product a source names; a product with no entry has no lists to offer.",
+          "type": "object",
+          "propertyNames": {
+            "description": "A product ID, as a source's product part names it.",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/menu"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "menu": {
+      "description": "One product's menu.",
+      "type": "object",
+      "required": [
+        "noun",
+        "things",
+        "events",
+        "commands",
+        "notifyTo"
+      ],
+      "properties": {
+        "noun": {
+          "description": "The product's word for its thing, the thing part of its sources, such as project, so the form says This project and Every project.",
+          "type": "string",
+          "minLength": 1
+        },
+        "things": {
+          "description": "The things that exist now, so This <noun> is picked from a list; empty when the product has no list, and the form offers only Every <noun>.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/thing"
+          }
+        },
+        "events": {
+          "description": "The events the product sends, so WHEN is picked from a list.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "commands": {
+          "description": "The product's own commands a run action may start, so Run is picked from a list; any other program is still written by hand.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/command"
+          }
+        },
+        "notifyTo": {
+          "description": "Where a notify action can tell, so Tell is picked from a list.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/notifyTo"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "thing": {
+      "description": "One thing of the product.",
+      "type": "object",
+      "required": [
+        "name",
+        "title"
+      ],
+      "properties": {
+        "name": {
+          "description": "The thing's name as rule-kit/v1 rule's given.source writes its thing part, so the form writes /<product>/<name>.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "title": {
+          "description": "What a person calls it, in plain words, shown in the list.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "description": "One event type the product sends.",
+      "type": "object",
+      "required": [
+        "type",
+        "name",
+        "data"
+      ],
+      "properties": {
+        "type": {
+          "description": "The event's type, event/v1's type, written as the rule's spec.when.event.",
+          "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
+        },
+        "name": {
+          "description": "What it means in plain words, such as a design changed, shown in the list.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "The fields of its data a rule can match in when.data or fill in with {data.<path>}; empty when it has none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataField"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataField": {
+      "description": "One field of an event's data.",
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "description": "The field, or its path with dots, as rule-kit/v1 rule's when.data names it, such as pull.base.",
+          "type": "string",
+          "allOf": [
+            {
+              "$ref": "rule.schema.json#/properties/spec/properties/when/properties/data/propertyNames"
+            }
+          ]
+        },
+        "type": {
+          "description": "The JSON type of its value, so the form offers a fitting input: string, number, integer, boolean, object, array or null.",
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "What the field holds, in plain words, shown beside it.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "command": {
+      "description": "One of the product's own commands.",
+      "type": "object",
+      "required": [
+        "program",
+        "name",
+        "args"
+      ],
+      "properties": {
+        "program": {
+          "description": "The program a run action starts, written as the rule's run.program, such as nw-designer.",
+          "$ref": "rule.schema.json#/$defs/action/properties/run/properties/program"
+        },
+        "name": {
+          "description": "What it does in plain words, such as check a design, shown in the list.",
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "description": "A hint of the arguments it takes, as its help writes them, such as check <project> --yes, shown as the args field's placeholder; never written into the rule for the person.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "notifyTo": {
+      "description": "One place a note can go.",
+      "type": "object",
+      "required": [
+        "to",
+        "name"
+      ],
+      "properties": {
+        "to": {
+          "description": "The place as the notify port names it, written as the rule's notify.to, such as terminal.",
+          "$ref": "rule.schema.json#/$defs/action/properties/notify/properties/to"
+        },
+        "name": {
+          "description": "What a person calls it, in plain words, such as the terminal serve runs in.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

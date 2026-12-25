@@ -1,0 +1,96 @@
+{
+  "apiVersion": "naywee/rule-kit/app/v1",
+  "kind": "RuleList",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.15.0",
+    "contract": "v1"
+  },
+  "data": [
+    {
+      "rule": {
+        "apiVersion": "naywee/rule-kit/rule/v1",
+        "kind": "Rule",
+        "metadata": {
+          "id": "card-done-on-merge"
+        },
+        "spec": {
+          "description": "When a change to the shop design is merged into main, move its card to Done and tell the owner.",
+          "given": {
+            "source": "/designer/*"
+          },
+          "when": {
+            "event": "control-room.pull.merged",
+            "data": {
+              "base": "main",
+              "repo.private": false
+            }
+          },
+          "then": [
+            {
+              "run": {
+                "program": "nw-kanban",
+                "args": [
+                  "card",
+                  "move",
+                  "{data.card}",
+                  "done",
+                  "--yes"
+                ],
+                "env": {
+                  "SHOP_EVENT_ID": "{id}"
+                }
+              }
+            },
+            {
+              "event": {
+                "type": "designer.card.closed",
+                "data": {
+                  "card": "{data.card}",
+                  "from": "{source}"
+                }
+              }
+            },
+            {
+              "notify": {
+                "to": "owner",
+                "text": "Change {data.number} to {subject} merged, card {data.card} is done"
+              }
+            }
+          ]
+        }
+      },
+      "runs": 3
+    },
+    {
+      "rule": {
+        "apiVersion": "naywee/rule-kit/rule/v1",
+        "kind": "Rule",
+        "metadata": {
+          "id": "tell-owner"
+        },
+        "spec": {
+          "description": "Tell the owner when a design changes.",
+          "given": {
+            "source": "/designer/shop"
+          },
+          "when": {
+            "event": "designer.design.changed"
+          },
+          "then": [
+            {
+              "notify": {
+                "to": "owner",
+                "text": "{subject} changed"
+              }
+            }
+          ]
+        }
+      },
+      "file": "rules/tell-owner.yaml",
+      "runs": 0
+    }
+  ],
+  "errors": []
+}
