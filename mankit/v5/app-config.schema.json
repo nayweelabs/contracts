@@ -71,17 +71,15 @@
           "pattern": "^[a-z][a-z0-9-]*$"
         },
         "notify.toast.time": {
-          "description": "How long a toast stays before it leaves, a Go duration such as 10s or 1m0s, never zero, written flat like queue.wait; empty is the default, 10s.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "minLength": 1,
-          "not": {
-            "type": "string",
-            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
-          },
-          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+          "description": "How long a toast stays before it leaves, a Go duration of hours, minutes and seconds such as 10s or 1m0s, never zero or in units below a second, in the one form of mankit/v1 queue-settings (wait.value), written flat like queue.wait; empty is the default, 10s.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/queue-settings.schema.json#/$defs/data/properties/wait/properties/value"
+            }
+          ]
         },
         "notify.standard.place": {
           "description": "Where a standard message, which stays until it is closed, is shown on the page; the default is bottom-right. An open word, as places may be added; the app refuses a word it does not know, by its code, when it reads the settings, and keeps the last good value. Known words: center, top-center, top-right, bottom-right, bottom-left. Empty is the default.",
@@ -104,17 +102,15 @@
           "pattern": "^[a-z][a-z0-9-]*$"
         },
         "notify.arrange.undo.time": {
-          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of notify.toast.time, never zero; empty is the default, notify.toast.time.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "minLength": 1,
-          "not": {
-            "type": "string",
-            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
-          },
-          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of notify.toast.time, never zero or below a second; empty is the default, notify.toast.time.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/queue-settings.schema.json#/$defs/data/properties/wait/properties/value"
+            }
+          ]
         }
       },
       "patternProperties": {
