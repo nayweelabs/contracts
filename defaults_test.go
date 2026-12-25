@@ -357,6 +357,10 @@ func (c *markerCheck) field(name string, declared []schema, required bool) error
 				c.problem("%s: x-default of %q names %v, which is no rule in contracts (%s)", m.at, name, m.value, strings.Join(contracts.DefaultRules, ", "))
 			}
 		case "default":
+			if empty(m.value) {
+				c.problem("%s: the default of %q is empty; an empty value is x-missing: none", m.at, name)
+				continue
+			}
 			s, err := c.compiler.Compile(m.decl.file + "#" + (&url.URL{Fragment: m.decl.pointer}).EscapedFragment())
 			if err != nil {
 				return err
@@ -368,6 +372,19 @@ func (c *markerCheck) field(name string, declared []schema, required bool) error
 		}
 	}
 	return nil
+}
+
+// empty is whether v is no value, an empty list or an empty map, which CT-RULE-7 writes as x-missing: none.
+func empty(v any) bool {
+	switch v := v.(type) {
+	case nil:
+		return true
+	case []any:
+		return len(v) == 0
+	case map[string]any:
+		return len(v) == 0
+	}
+	return false
 }
 
 // requiredIn is every field the schemas of set require.
@@ -614,6 +631,13 @@ func TestMarkerCheckRefusesADefaultThatDoesNotFit(t *testing.T) {
 	wantProblems(t, markerCase(t, "bad-default"),
 		[]string{`the default "big" of "size" does not fit its field`, "want integer"},
 		[]string{`the default "closed" of "status" does not fit its field`, "one of"})
+}
+
+func TestMarkerCheckRefusesAnEmptyDefault(t *testing.T) {
+	wantProblems(t, markerCase(t, "empty-default"),
+		[]string{`the default of "labels" is empty`},
+		[]string{`the default of "spec" is empty`},
+		[]string{`the default of "note" is empty`})
 }
 
 // The tiny step reads a missing v1 size as small, and v2's default is medium, so a step that keeps what v1 read writes small out.
