@@ -1,15 +1,17 @@
 {
-  "apiVersion": "naywee/designer/app/v5",
+  "apiVersion": "naywee/designer/app/v7",
   "kind": "RuleTry",
   "source": {
     "name": "shop",
     "app": "designer",
     "version": "12.1.0",
-    "contract": "v5"
+    "contract": "v7"
   },
   "data": {
     "rule": "card-done-on-merge",
     "project": "shop",
+    "practice": true,
+    "board": "nw-designer-practice-1a2b3c4d",
     "runs": [
       {
         "apiVersion": "naywee/rule-kit/log/v1",
@@ -68,7 +70,7 @@
     "files": [
       {
         "path": ".designer/shop/block/aa6bcec7911c5e60a1c1fc87312eb5d0.yml",
-        "before": "",
+        "before": null,
         "after": "kind: Block\nname: CMP-NEW\n"
       },
       {

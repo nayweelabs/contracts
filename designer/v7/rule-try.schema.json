@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.naywee.com/designer/v5/rule-try.schema.json",
+  "$id": "https://schemas.naywee.com/designer/v7/rule-try.schema.json",
   "title": "RuleTry",
-  "description": "What Try it out answers: one rule run for real, on a throwaway practice copy of a project or on the real project, so a person sees before and after, and what each action of the rule did. runs holds rule-kit's own run records (rule-kit/v1 rule-run), never a copy of them; files holds the files the try changed. It is a kind of its own because rule-kit/v1's rule-run allows no extra fields and Changes has no before and after.",
+  "description": "What Try it out answers: one rule run for real, on a throwaway practice copy of a project or on the real project, so a person sees before and after, and what each action of the rule did. runs holds rule-kit's own run records (rule-kit/v1 rule-run), never a copy of them; files holds the files the try changed. It is a kind of its own because rule-kit/v1's rule-run allows no extra fields and Changes has no before and after. New in contract v7 (designer/app/v7).",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -10,8 +10,8 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v5: the form of nw-designer's answers in contract v5, designer/v4's answers, each problem with its level, and mankit's own answers on mankit/v5.",
-          "const": "naywee/designer/app/v5"
+          "description": "Always naywee/designer/app/v7: the form of nw-designer's answers in contract v7, designer/v6's answers on the design form naywee/designer/design/v5, and mankit's own answers on mankit/v5.",
+          "const": "naywee/designer/app/v7"
         },
         "kind": {
           "description": "Always RuleTry, the kind of this answer, so a reader knows which schema its data meets.",
@@ -25,8 +25,8 @@
               "const": "designer"
             },
             "contract": {
-              "description": "Always v5, the contract version this schema belongs to.",
-              "const": "v5"
+              "description": "Always v7, the contract version this schema belongs to.",
+              "const": "v7"
             }
           }
         },
@@ -53,6 +53,10 @@
             "practice": {
               "description": "True when the rule ran on a throwaway practice copy of the project, false when it ran on the real project, so a person knows whether the files changed for real.",
               "type": "boolean"
+            },
+            "board": {
+              "description": "The project name the practice copy is served under while it lives, so a page opens the practice board by it; only on a practice try that serve holds, never on a try on the real project.",
+              "$ref": "../v4/defs.schema.json#/$defs/projectName"
             },
             "runs": {
               "description": "The runs the try made, each a rule-kit/v1 rule-run, in the order they ended; empty when the rule fired for no event.",

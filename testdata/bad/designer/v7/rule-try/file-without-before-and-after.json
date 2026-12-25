@@ -1,11 +1,11 @@
 {
-  "apiVersion": "naywee/designer/app/v5",
+  "apiVersion": "naywee/designer/app/v7",
   "kind": "RuleTry",
   "source": {
     "name": "shop",
     "app": "designer",
     "version": "12.1.0",
-    "contract": "v5"
+    "contract": "v7"
   },
   "data": {
     "rule": "card-done-on-merge",
