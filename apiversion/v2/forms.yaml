@@ -116,11 +116,11 @@ forms:
     app: kanban
     kinds: [Help]
     note: "Answers of nw-kanban, contract v1, on envelope/v3 with problem/v2, from mankit v5 on. Its version answer is contracts version/v2 and its help answer mankit/v4's Help; its other answers have no schema of their own yet"
-  - new: naywee/rule-kit/rule/v2
-    old: [naywee/rule-kit/rule/v1]
+  - new: naywee/rule-kit/rule/v3
+    old: [naywee/rule-kit/rule/v2, naywee/rule-kit/rule/v1]
     app: rule-kit
     kinds: [Rule]
-    note: "A rule file a person writes for rule-kit, the Rule engine a product carries (rule-kit/v2 rule): given, when and then, its actions run, event and notify, a notify with an optional as, the meaning the product's settings map to how the note shows. Read only from the product's config folder on this machine, never from a repository. rule/v1 (rule-kit/v1 rule) is the same without as; the step from it is contracts UpgradeRuleKitRule"
+    note: "A rule file a person writes for rule-kit, the Rule engine a product carries (rule-kit/v3 rule): given, when and then in the grammar of kind paths, whose one home is rule-kit/v3 defs.schema.json; the thing of an onEvent rule is the event itself, read as Event.type, Event.source, Event.subject and Event.data.<path>. Read only from the product's config folder on this machine, never from a repository. rule/v2 (rule-kit/v2 rule) gives given a source glob and when an event type and data values; the step from it is contracts UpgradeRuleKitRuleV3, which moves them to Event paths and refuses a rule v3 cannot say with a reason code of its own list. rule/v1 (rule-kit/v1 rule) is rule/v2 without notify's as; the step from it is contracts UpgradeRuleKitRule, and UpgradeRuleKitRuleV3 takes a v1 file through it. A file is upgraded on read and never rewritten on disk until a command changes that rule (RK-STACK-2)"
   - new: naywee/rule-kit/log/v1
     app: rule-kit
     kinds: [RuleRun]

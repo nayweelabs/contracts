@@ -1,0 +1,27 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v3",
+  "kind": "Rule",
+  "metadata": {
+    "id": "a-v3-rule"
+  },
+  "spec": {
+    "description": "Already v3.",
+    "given": [
+      {
+        "Event.source": "/shop/*"
+      }
+    ],
+    "when": [
+      {
+        "onEvent": "shop.order.shipped"
+      }
+    ],
+    "then": [
+      {
+        "notify": {
+          "text": "Order {Event.subject} shipped"
+        }
+      }
+    ]
+  }
+}

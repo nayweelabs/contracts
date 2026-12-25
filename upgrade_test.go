@@ -3,6 +3,7 @@ package contracts_test
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -28,6 +29,8 @@ var steps = map[string]struct {
 	"mankit/v1-v2":         {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"rule-kit/v1-v2":       {contracts.UpgradeRuleKitRule, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v2/rule.schema.json")},
+	"rule-kit/v2-v3":       {contracts.UpgradeRuleKitRuleV3, fixed("rule-kit/v2/rule.schema.json"), fixed("rule-kit/v3/rule.schema.json")},
+	"rule-kit/v1-v3":       {contracts.UpgradeRuleKitRuleV3, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v3/rule.schema.json")}, // a v1 rule goes v1 to v2 to v3 in the same step
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
 	"licenser/v2-v3":       {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
 	"licenser/v3-v4":       {contracts.UpgradeLicenserV4, licenserSchema("v3"), licenserSchema("v4")},
@@ -204,6 +207,29 @@ func TestUpgradeStepsRefuseWhatIsNotTheirs(t *testing.T) {
 				t.Fatalf("refused for another reason: %v\nwant it to say %q", err, want)
 			}
 		})
+	}
+}
+
+// Every code of UpgradeRuleKitRuleV3's list has a refused sample, refused with a RuleRefused that carries that code, so a reader can log it.
+func TestEveryRuleV3CodeHasARefusedSample(t *testing.T) {
+	seen := map[string]bool{}
+	refused, _ := filepath.Glob("testdata/upgrade/rule-kit/v2-v3/*.refused.json")
+	for _, path := range refused {
+		code := strings.TrimSpace(string(readFile(t, strings.TrimSuffix(path, ".json")+".txt")))
+		if _, ok := contracts.RuleV3Codes[code]; !ok {
+			continue
+		}
+		_, err := contracts.UpgradeRuleKitRuleV3(readFile(t, path))
+		var refusal *contracts.RuleRefused
+		if !errors.As(err, &refusal) || refusal.Code != code {
+			t.Errorf("%s: refused with %v, want a RuleRefused with code %s", path, err, code)
+		}
+		seen[code] = true
+	}
+	for code := range contracts.RuleV3Codes {
+		if !seen[code] {
+			t.Errorf("code %s has no refused sample in testdata/upgrade/rule-kit/v2-v3", code)
+		}
 	}
 }
 
