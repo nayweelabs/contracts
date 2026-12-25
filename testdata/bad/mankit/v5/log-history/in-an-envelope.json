@@ -1,0 +1,29 @@
+{
+  "apiVersion": "naywee/garden/app/v1",
+  "kind": "LogHistory",
+  "data": {
+    "items": [
+      {
+        "timestamp": "2026-12-18T09:14:05.123456789Z",
+        "severityText": "WARN",
+        "severityNumber": 13,
+        "body": "a feature is on but cannot run; the rest serves",
+        "attributes": {
+          "actor": "builder-ada",
+          "actorsource": "env",
+          "problem": {
+            "apiVersion": "naywee/contracts/problem/v2",
+            "kind": "Problem",
+            "type": "failed",
+            "reason": "feature_needs_values",
+            "detail": "the feature sync needs values that are not set: SHOP_SYNC_URL (where orders are copied)"
+          }
+        },
+        "resource": {
+          "service.name": "shop",
+          "service.version": "1.4.2"
+        }
+      }
+    ]
+  }
+}
