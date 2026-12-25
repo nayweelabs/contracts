@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list and designer.project.upgraded, since the list is a fixed enum and a released list gains no name (CT-RULE-1).",
+  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow), and what a look comes to in look show (lookResolved). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list and designer.project.upgraded, since the list is a fixed enum and a released list gains no name (CT-RULE-1).",
   "type": "object",
   "properties": {
     "lookParts": {
@@ -138,6 +138,18 @@
           "file"
         ]
       }
+    },
+    "lookResolved": {
+      "description": "What one look comes to, its bases followed and each part a later look sets taking the place of its base's: the parts of a style (v7 styleParts) and the look's meaning (description), which a look takes from its base when it sets none. Closed: no part beyond these (CT-RULE-4), and never base, as the bases are already followed.",
+      "type": "object",
+      "$ref": "#/$defs/styleParts",
+      "properties": {
+        "description": {
+          "description": "What the look means, its own or the nearest base's (designer/v6 defs lookParts description).",
+          "$ref": "../v6/defs.schema.json#/$defs/lookParts/properties/description"
+        }
+      },
+      "unevaluatedProperties": false
     },
     "animationResolved": {
       "description": "How a box or a line moves on the board, worked out by e-designer from the animate of the look it wears: a built-in kind, or a custom animation followed through its bases to the built-in they end in, every step filled from its bases and the built-in defaults. It exists so the page draws every animation in one place, custom steps included, and never reads an animation file or decides a default. Every field is given; no colour is (D282), as an animation moves in the thing's own colours. Absent on a style, the thing is idle.",

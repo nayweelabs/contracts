@@ -40,8 +40,8 @@
               "$ref": "defs.schema.json#/$defs/lookParts"
             },
             "resolved": {
-              "description": "What the look comes to, its bases followed and each part a later look sets taking the place of the base's (designer/v7 defs styleProperties): what a thing wearing it alone is drawn with.",
-              "$ref": "defs.schema.json#/$defs/styleProperties"
+              "description": "What the look comes to, its bases followed (designer/v7 defs lookResolved): what a thing wearing it alone is drawn with, and what it means.",
+              "$ref": "defs.schema.json#/$defs/lookResolved"
             }
           },
           "required": [
