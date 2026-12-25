@@ -54,11 +54,11 @@
                   "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/writesInto"
                 },
                 "traverses": {
-                  "description": "The link labels whose lines are hops a request takes, the call graph (features.edges selectors traverses), in lower case, each once. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list decides only for the Links that say no type, each Link whose label it names read as flow.",
+                  "description": "The link labels whose lines are hops a request takes, the call graph (features.edges selectors traverses), in lower case, each once. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list decides only for the Links that say no type, each Link whose label it names is a hop, as designer/v4 says.",
                   "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/traverses"
                 },
                 "annotates": {
-                  "description": "The link labels whose lines attach a note to a component (features.edges selectors annotates), in lower case, each once; the first is the one a new note is linked by when none is named. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list decides only for the Links that say no type, each Link whose label it names read as about.",
+                  "description": "The link labels whose lines attach a note to a component (features.edges selectors annotates), in lower case, each once; the first is the one a new note is linked by when none is named. Since designer/app/v7 a Link may say its type (designer/v7 defs link), which takes over: this list decides only for the Links that say no type, each Link whose label it names attaches a note, as designer/v4 says (it is not an about Link: it still reaches only its to).",
                   "$ref": "../v4/config.schema.json#/allOf/1/properties/data/properties/readings/properties/annotates"
                 },
                 "linkLabels": {
