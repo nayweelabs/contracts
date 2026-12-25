@@ -8,15 +8,12 @@
   "datacontenttype": "application/json",
   "data": {
     "project": "shop",
-    "from": "v5",
-    "to": "v6",
+    "from": "v6",
+    "to": "v7",
     "codes": [
       {
-        "code": "colour_named",
-        "count": 3
-      },
-      {
-        "code": "aliases_written_out"
+        "code": "aliases_written_out",
+        "count": 2
       }
     ]
   },

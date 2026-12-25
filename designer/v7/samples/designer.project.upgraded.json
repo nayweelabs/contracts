@@ -8,19 +8,15 @@
   "datacontenttype": "application/json",
   "data": {
     "project": "shop",
-    "from": "v5",
-    "to": "v6",
+    "from": "v6",
+    "to": "v7",
     "sentences": [
-      "3 colours are now named, such as crimson for #e11d48.",
       "2 YAML aliases in definitions.yml are written out in full, so every copy holds its value."
     ],
     "codes": [
       {
-        "code": "colour_named",
-        "count": 3
-      },
-      {
-        "code": "aliases_written_out"
+        "code": "aliases_written_out",
+        "count": 2
       }
     ]
   },

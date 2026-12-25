@@ -182,17 +182,86 @@ func localRefs(node any, refs *[]string) {
 }
 
 func resolves(doc any, ref string) bool {
+	_, ok := lookup(doc, ref)
+	return ok
+}
+
+// lookup gives the node a "#/..." reference names in doc.
+func lookup(doc any, ref string) (any, bool) {
 	node := doc
 	for _, part := range strings.Split(strings.TrimPrefix(ref, "#/"), "/") {
 		m, ok := node.(map[string]any)
 		if !ok {
-			return false
+			return nil, false
 		}
 		if node, ok = m[part]; !ok {
-			return false
+			return nil, false
 		}
 	}
-	return true
+	return node, true
+}
+
+// fileRefs collects every "<file>#/..." reference in a decoded YAML document: a reference into another catalog.
+func fileRefs(node any, refs *[]string) {
+	switch v := node.(type) {
+	case map[string]any:
+		for key, child := range v {
+			if ref, ok := child.(string); ok && key == "$ref" && !strings.HasPrefix(ref, "#") && strings.Contains(ref, "#/") {
+				*refs = append(*refs, ref)
+			}
+			fileRefs(child, refs)
+		}
+	case []any:
+		for _, child := range v {
+			fileRefs(child, refs)
+		}
+	}
+}
+
+// catalogRefProblems says what is wrong with the catalog doc in dir: each reference into another file must open that file and name a node in it, and each channel message, local or in another file, must land on a message with a name and a payload.
+func catalogRefProblems(dir string, doc any) []string {
+	var problems []string
+	follow := func(ref string) (any, bool) {
+		if strings.HasPrefix(ref, "#/") {
+			return lookup(doc, ref)
+		}
+		file, ptr, _ := strings.Cut(ref, "#")
+		raw, err := os.ReadFile(filepath.Join(dir, file))
+		if err != nil {
+			return nil, false
+		}
+		var other any
+		if err := yaml.Unmarshal(raw, &other); err != nil {
+			return nil, false
+		}
+		return lookup(other, "#"+ptr)
+	}
+	var refs []string
+	fileRefs(doc, &refs)
+	for _, ref := range refs {
+		if _, ok := follow(ref); !ok {
+			problems = append(problems, ref+" does not resolve")
+		}
+	}
+	channels, _ := doc.(map[string]any)["channels"].(map[string]any)
+	for name, channel := range channels {
+		messages, _ := channel.(map[string]any)["messages"].(map[string]any)
+		for key, entry := range messages {
+			msg, _ := entry.(map[string]any)
+			if ref, ok := msg["$ref"].(string); ok {
+				target, ok := follow(ref)
+				if !ok {
+					continue // said above, or by the local check
+				}
+				msg, _ = target.(map[string]any)
+			}
+			if msg["name"] == nil || msg["payload"] == nil {
+				problems = append(problems, "channel "+name+" message "+key+" is not a message with a name and a payload")
+			}
+		}
+	}
+	slices.Sort(problems)
+	return problems
 }
 
 func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
@@ -230,6 +299,9 @@ func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 			}
 		}
 		dir := filepath.Dir(catalog)
+		for _, problem := range catalogRefProblems(dir, doc) {
+			t.Errorf("%s: %s", catalog, problem)
+		}
 		listed := map[string]bool{}
 		for _, msg := range api.Components.Messages {
 			listed[msg.Payload.Schema.Ref] = true
@@ -265,6 +337,52 @@ func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 				t.Errorf("%s is an event schema that %s does not list", path, catalog)
 			}
 		}
+	}
+}
+
+func TestACatalogRefIntoAnotherFileIsFollowed(t *testing.T) {
+	root := t.TempDir()
+	write := func(path, text string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(root, path)), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(root, path), []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("app/v1/events.asyncapi.yaml", `components:
+  messages:
+    seen:
+      name: app.thing.seen
+      payload: {}
+    bare:
+      contentType: application/json
+`)
+	catalog := `channels:
+  events:
+    messages:
+      seen:
+        $ref: '../v1/events.asyncapi.yaml#/components/messages/seen'
+      typo:
+        $ref: '../v1/events.asyncapi.yaml#/components/messages/sen'
+      gone:
+        $ref: '../v0/events.asyncapi.yaml#/components/messages/seen'
+      bare:
+        $ref: '../v1/events.asyncapi.yaml#/components/messages/bare'
+`
+	var doc any
+	if err := yaml.Unmarshal([]byte(catalog), &doc); err != nil {
+		t.Fatal(err)
+	}
+	got := catalogRefProblems(filepath.Join(root, "app/v2"), doc)
+	want := []string{
+		"../v0/events.asyncapi.yaml#/components/messages/seen does not resolve",
+		"../v1/events.asyncapi.yaml#/components/messages/sen does not resolve",
+		"channel events message bare is not a message with a name and a payload",
+	}
+	if !slices.Equal(got, want) {
+		t.Fatalf("got %q, want %q", got, want)
 	}
 }
 

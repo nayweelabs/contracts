@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/designer.project.upgraded.schema.json",
   "title": "project upgraded",
-  "description": "One project was brought up one contract version: by nw-designer project migrate, by the board's upgrade, or by an upgrade the app made itself. Sent once per upgrade, so the Console and any reader listening to the project see that it happened and what changed, in a person's words and in codes. On event/v2, it names who ran the upgrade (actor) when that is known.",
+  "description": "One project was brought up one contract version: by nw-designer project migrate, by the board's upgrade, or by an upgrade the app made itself. Sent once per upgrade, so the Console and any reader listening to the project see that it happened and what changed, in a person's words and in codes. On event/v2, it names who ran the upgrade (actor) when that is known. A reader that knows only designer/v5's catalog does not know this type; a reader ignores any event type it does not know.",
   "allOf": [
     {
       "$ref": "../../event/v2/event.schema.json"
@@ -37,12 +37,12 @@
               "$ref": "../v4/defs.schema.json#/$defs/projectName"
             },
             "from": {
-              "description": "The contract version the project was on before the upgrade, such as v5, so a reader says what it came from.",
+              "description": "The designer contract version the project was on before the upgrade, such as v6 (designer/<version>, not the design form such as design/v5), so a reader says what it came from.",
               "type": "string",
               "pattern": "^v[1-9][0-9]*$"
             },
             "to": {
-              "description": "The contract version the project is on now, such as v6, so a reader says what it became.",
+              "description": "The designer contract version the project is on now, such as v7 (designer/<version>, not the design form), so a reader says what it became.",
               "type": "string",
               "pattern": "^v[1-9][0-9]*$"
             },
