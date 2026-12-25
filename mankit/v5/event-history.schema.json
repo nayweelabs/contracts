@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/event-history.schema.json",
+  "title": "event history",
+  "description": "One page of an app's kept events, the answer of GET /api/events/history (before, limit, type, subject, actor, source, text, since, until), a JSON page and not Server-Sent Events, so the page's console reads further back than the live stream's ring, from what the app keeps on disk. The filters run on the server, over the whole kept history. It is gated by the same free feature as GET /api/events (streaming-events) and the same token guard. No envelope and no apiVersion: like the live stream's frames, each item is an event as it is.",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "description": "The events of this page that match the filters, newest first, each an event/v2 CloudEvent as the live stream sent it, same id and all; at most the limit asked, which is at most 1000. Empty when none older matches.",
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "$ref": "https://schemas.naywee.com/event/v2/event.schema.json"
+      }
+    },
+    "next": {
+      "description": "The cursor for the next older page, to pass as before: opaque to the page, which only hands it back. Absent at the end of the kept history.",
+      "type": "string",
+      "minLength": 1
+    },
+    "oldestKept": {
+      "description": "The time of the oldest record the app still keeps on disk, after its retention keys (retention.*, in mankit's app-config) let older ones go, so the page can say how far back it can read, such as kept since 30 Nov; absent while nothing is kept.",
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
