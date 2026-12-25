@@ -40,7 +40,7 @@ type Around struct {
 	Finding func(id string) bool
 }
 
-// Field is one field to write into a thing: where, as a JSON pointer (RFC 6901) from the thing's root, and its value, decoded from JSON with numbers as json.Number, which a product's writer writes as a number.
+// Field is one field to write into a thing: where, as a JSON pointer (RFC 6901) from the thing's root, and its value, decoded from JSON with numbers as json.Number; json.Number is a string type, so a product's writer must write it as a number, not as a quoted string.
 type Field struct {
 	Pointer string
 	Value   any
