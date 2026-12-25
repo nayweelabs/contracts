@@ -344,10 +344,13 @@ func sortedKeys(set map[string]bool) []string {
 
 func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 	c := compiler(t)
-	catalogs, _ := filepath.Glob("*/*/events.asyncapi.yaml")
+	// A released catalog takes no new message (CT-RULE-1), so a folder may add a catalog file that refers to it.
+	catalogs, _ := filepath.Glob("*/*/*.asyncapi.yaml")
 	if len(catalogs) == 0 {
 		t.Fatal("no events catalog found")
 	}
+	listed := map[string]bool{}
+	channelsOf := map[string]map[string]bool{}
 	// event/v2 only adds who caused an event, so every event/v1 event meets it too, and one check takes both envelopes.
 	eventSchema, err := c.Compile(schemaID(t, "event/v2/event.schema.json"))
 	if err != nil {
@@ -380,9 +383,9 @@ func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 		for _, problem := range catalogRefProblems(".", dir, doc) {
 			t.Errorf("%s: %s", catalog, problem)
 		}
-		listed := map[string]bool{}
+		channelsOf[catalog] = channelMessages(doc)
 		for _, msg := range api.Components.Messages {
-			listed[msg.Payload.Schema.Ref] = true
+			listed[filepath.Join(dir, msg.Payload.Schema.Ref)] = true
 			t.Run(msg.Name, func(t *testing.T) {
 				if msg.Payload.SchemaFormat != draft2020Format {
 					t.Fatalf("schemaFormat is %q, want %q", msg.Payload.SchemaFormat, draft2020Format)
@@ -404,6 +407,9 @@ func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 				}
 			})
 		}
+	}
+	for _, catalog := range catalogs {
+		dir := filepath.Dir(catalog)
 		schemas, _ := filepath.Glob(filepath.Join(dir, "*"+schemaSuffix))
 		for _, path := range schemas {
 			raw, err := os.ReadFile(path)
@@ -411,11 +417,57 @@ func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 				t.Fatal(err)
 			}
 			isEvent := strings.Contains(string(raw), "event/v1/event.schema.json") || strings.Contains(string(raw), "event/v2/event.schema.json")
-			if isEvent && !listed[filepath.Base(path)] {
-				t.Errorf("%s is an event schema that %s does not list", path, catalog)
+			if isEvent && !listed[path] {
+				t.Errorf("%s is an event schema that no catalog in %s lists", path, dir)
+			}
+		}
+		// A catalog built on another catalog of its folder sends every message that one does, so a reader needs only the newest.
+		for _, other := range catalogs {
+			if other == catalog || filepath.Dir(other) != dir || !refersTo(catalog, filepath.Base(other)) {
+				continue
+			}
+			for _, key := range sortedKeys(channelsOf[other]) {
+				if !channelsOf[catalog][key] {
+					t.Errorf("%s is built on %s but its channels leave out %s", catalog, other, key)
+				}
 			}
 		}
 	}
+}
+
+// channelMessages is every message key on every channel of a decoded catalog.
+func channelMessages(doc any) map[string]bool {
+	keys := map[string]bool{}
+	top, _ := doc.(map[string]any)
+	channels, _ := top["channels"].(map[string]any)
+	for _, channel := range channels {
+		ch, _ := channel.(map[string]any)
+		messages, _ := ch["messages"].(map[string]any)
+		for key := range messages {
+			keys[key] = true
+		}
+	}
+	return keys
+}
+
+// refersTo says the catalog file has a $ref into the file named other, beside it.
+func refersTo(catalog, other string) bool {
+	raw, err := os.ReadFile(catalog)
+	if err != nil {
+		return false
+	}
+	var doc any
+	if yaml.Unmarshal(raw, &doc) != nil {
+		return false
+	}
+	var refs []string
+	fileRefs(doc, &refs)
+	for _, ref := range refs {
+		if file, _, _ := strings.Cut(ref, "#"); file == other || file == "./"+other {
+			return true
+		}
+	}
+	return false
 }
 
 func TestACatalogRefIntoAnotherFileIsFollowed(t *testing.T) {
