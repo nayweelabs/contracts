@@ -30,7 +30,7 @@
       "minLength": 1
     },
     "step": {
-      "description": "The step's name inside its design, an open word a page draws by: check, each design's check and plan; links, layout, design files and styles, the steps each planned design runs, in this order; writing, the one write of the whole run. On a refusal, the step that was being worked when the run stopped.",
+      "description": "Always on a step: the step's name inside its design, an open word a page draws by: check, each design's check and plan; links, layout, design files and styles, the steps each planned design runs, in this order; writing, the one write of the whole run. On a refusal, the step that was being worked when the run stopped.",
       "type": "string",
       "minLength": 1
     },
@@ -40,7 +40,7 @@
       "minimum": 0
     },
     "state": {
-      "description": "Where a step is: running, said once the step starts when it has files to write; done, it wrote them; refused, it stopped the run; nothing, it had no file to write; waits, only the real run lists it, as it waits for the steps before; checked, the design was checked and planned.",
+      "description": "Always on a step: where it is: running, said once the step starts when it has files to write; done, it wrote them; refused, it stopped the run; nothing, it had no file to write; waits, only the real run lists it, as it waits for the steps before; checked, the design was checked and planned.",
       "type": "string",
       "enum": [
         "running",
@@ -57,12 +57,12 @@
       "minimum": 0
     },
     "total": {
-      "description": "On total, how many steps the whole run has: the check of each design found, the four steps of each planned design, and the one write of a real run with work, so a page shows how far the run is. Left out when there are none.",
+      "description": "Only on total: how many steps the whole run has: the check of each design found, the four steps of each planned design, and the one write of a real run with work, so a page shows how far the run is. Left out when there are none.",
       "type": "integer",
       "minimum": 0
     },
     "code": {
-      "description": "On refused, the code a program decides by (G-STACK-15): the refusal's Problem reason, else its type, as problem/v2 answers them, such as unsupported_form, a file in a form newer than this nw-designer reads, or invalid. An open word, never the text.",
+      "description": "Always on refused, and only there: the code a program decides by (G-STACK-15), designer's own outcome code the refusal carries (codes.json), the word contracts ReasonOf maps to its problem/v2 type and reason, such as unsupported_form, a file in a form newer than this nw-designer reads, or invalid. An open word, never the text.",
       "$ref": "../../problem/v2/problem.schema.json#/properties/reason"
     },
     "file": {
@@ -76,7 +76,7 @@
       "minLength": 1
     },
     "next": {
-      "description": "On refused, what the refusal asks of the person: update, a newer nw-designer reads the design (the code is unsupported_form); fix, the file the refusal names.",
+      "description": "Always on refused: what the refusal asks of the person: update, a newer nw-designer reads the design (the code is unsupported_form); fix, the file the refusal names.",
       "type": "string",
       "enum": [
         "update",
@@ -84,26 +84,85 @@
       ]
     },
     "said": {
-      "description": "On done, every code the run said, in every design, one entry per code with how many times it was said and its plain sentence, as the page shows them; the same entries as the upgrade's report says (designer/v7 designer.project.upgraded). Left out when nothing was said.",
+      "description": "Only on done: every code the run said, in every design, one entry per code with how many times it was said and its plain sentence, as the page shows them; the same entries as the upgrade's report says (designer/v7 designer.project.upgraded). Left out when nothing was said.",
       "type": "array",
       "items": {
         "$ref": "designer.project.upgraded.schema.json#/allOf/1/properties/data/properties/said/items"
       }
     }
   },
-  "if": {
-    "properties": {
-      "event": {
-        "const": "total"
+  "allOf": [
+    {
+      "description": "Only total says no line and says how many steps there are.",
+      "if": {
+        "properties": {
+          "event": {
+            "const": "total"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "text": {
+            "minLength": 1
+          }
+        },
+        "not": {
+          "required": [
+            "total"
+          ]
+        }
+      }
+    },
+    {
+      "description": "A step always names its step and where it is.",
+      "if": {
+        "properties": {
+          "event": {
+            "const": "step"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "step",
+          "state"
+        ]
+      }
+    },
+    {
+      "description": "A refusal always gives its code and what it asks of the person.",
+      "if": {
+        "properties": {
+          "event": {
+            "const": "refused"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "code",
+          "next"
+        ]
+      }
+    },
+    {
+      "description": "Only done says what the run said.",
+      "if": {
+        "properties": {
+          "event": {
+            "const": "done"
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "said"
+          ]
+        }
       }
     }
-  },
-  "else": {
-    "properties": {
-      "text": {
-        "minLength": 1
-      }
-    }
-  },
+  ],
   "additionalProperties": false
 }
