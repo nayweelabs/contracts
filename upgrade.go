@@ -169,8 +169,11 @@ func UpgradeRuleKitRule(v1 []byte) ([]byte, error) {
 	if err := Validate("rule-kit/v1/rule.schema.json", v1); err != nil {
 		return nil, fmt.Errorf("not a naywee/rule-kit/rule/v1 file: %w", err)
 	}
+	// Numbers stay as written (7.0, a whole number past 2^53), so the file runs the same after its upgrade.
+	dec := json.NewDecoder(bytes.NewReader(v1))
+	dec.UseNumber()
 	var doc map[string]any
-	if err := json.Unmarshal(v1, &doc); err != nil {
+	if err := dec.Decode(&doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = "naywee/rule-kit/rule/v2"

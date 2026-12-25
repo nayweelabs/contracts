@@ -1,0 +1,28 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v2",
+  "kind": "Rule",
+  "metadata": {
+    "id": "tell-on-a-big-order"
+  },
+  "spec": {
+    "description": "Tell the owner when an order of size 7.0 comes in, its numbers kept as written.",
+    "given": {
+      "source": "/designer/shop-*"
+    },
+    "when": {
+      "event": "designer.card.moved",
+      "data": {
+        "size": 7.0,
+        "order": 9007199254740993
+      }
+    },
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "text": "Order {subject} came in"
+        }
+      }
+    ]
+  }
+}
