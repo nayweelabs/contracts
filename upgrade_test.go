@@ -1,6 +1,7 @@
 package contracts_test
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -91,8 +92,11 @@ func readFile(t *testing.T, path string) []byte {
 
 func decode(t *testing.T, b []byte) any {
 	t.Helper()
+	// Numbers are compared as written, so a step that turns 7.0 into 7 fails.
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.UseNumber()
 	var v any
-	if err := json.Unmarshal(b, &v); err != nil {
+	if err := dec.Decode(&v); err != nil {
 		t.Fatalf("not JSON: %v\n%s", err, b)
 	}
 	return v

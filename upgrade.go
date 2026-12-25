@@ -158,7 +158,7 @@ func UpgradeMankit(v1 []byte) ([]byte, error) {
 		return nil, err
 	}
 	var doc any
-	if err := json.Unmarshal(enveloped, &doc); err != nil {
+	if err := decodeAsWritten(enveloped, &doc); err != nil {
 		return nil, err
 	}
 	return encodeChecked(doc, MankitSchema("v2", head.Kind))
@@ -179,7 +179,7 @@ func UpgradeLicenseShow(v2 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not a mankit/v2 LicenseShow: %w", err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v2, &doc); err != nil {
+	if err := decodeAsWritten(v2, &doc); err != nil {
 		return nil, err
 	}
 	data := doc["data"].(map[string]any)
@@ -260,7 +260,7 @@ func UpgradeLicenser(v1 []byte) ([]byte, error) {
 		return nil, err
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(enveloped, &doc); err != nil {
+	if err := decodeAsWritten(enveloped, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = licenserV2
@@ -296,7 +296,7 @@ func UpgradeLicenserV3(v2 []byte) ([]byte, error) {
 		return nil, err
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(up, &doc); err != nil {
+	if err := decodeAsWritten(up, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = licenserV3
@@ -324,7 +324,7 @@ func UpgradeLicenserV4(v3 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("a licenser/app/v3 LicenseCreate names a license/v3 file it signed; licenser/app/v4 answers only for a license/v4 file")
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v3, &doc); err != nil {
+	if err := decodeAsWritten(v3, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = licenserV4
@@ -369,7 +369,7 @@ func UpgradeHubman(v1 []byte) ([]byte, error) {
 		return nil, err
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(enveloped, &doc); err != nil {
+	if err := decodeAsWritten(enveloped, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = hubmanV2
@@ -389,7 +389,7 @@ func UpgradeHubmanCatalog(v1 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not a naywee/hubman/catalog/v1 file: %w", err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v1, &doc); err != nil {
+	if err := decodeAsWritten(v1, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = "naywee/hubman/catalog/v2"
@@ -454,7 +454,7 @@ func UpgradeDesigner(v1 []byte) ([]byte, error) {
 		return nil, err
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(enveloped, &doc); err != nil {
+	if err := decodeAsWritten(enveloped, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = designerV2
@@ -614,7 +614,7 @@ const designerV3 = "naywee/designer/app/v3"
 // The one field v3 drops is a Board's display.findingRail, as the board has no finding rail any more; nothing else depends on it.
 func UpgradeDesignerV3(v2 []byte) ([]byte, error) {
 	var doc map[string]any
-	if err := json.Unmarshal(v2, &doc); err != nil {
+	if err := decodeAsWritten(v2, &doc); err != nil {
 		return nil, err
 	}
 	kind, _ := doc["kind"].(string)
@@ -666,7 +666,7 @@ var colourKeys = map[string]bool{"fill": true, "border-color": true, "text-color
 // The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v3 to design/v4, and the data changes where it names a colour or a look v4 dropped or reuses: a colour under a colour key, a colour of the colors map and a look in a style list or in a Config's styles take the name oldColour and oldLook give, so a v4 answer says only Set B.
 func UpgradeDesignerV4(v3 []byte) ([]byte, error) {
 	var doc map[string]any
-	if err := json.Unmarshal(v3, &doc); err != nil {
+	if err := decodeAsWritten(v3, &doc); err != nil {
 		return nil, err
 	}
 	kind, _ := doc["kind"].(string)
@@ -790,7 +790,7 @@ const designerV5 = "naywee/designer/app/v5"
 // v5 came so Designer could list a pro feature, such as the page's console (owner, 18 Dec 2026): a pro tier is mankit/v5's alone.
 func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
 	var doc map[string]any
-	if err := json.Unmarshal(v4, &doc); err != nil {
+	if err := decodeAsWritten(v4, &doc); err != nil {
 		return nil, err
 	}
 	kind, _ := doc["kind"].(string)
@@ -806,7 +806,7 @@ func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
 			return nil, err
 		}
 		doc = nil
-		if err := json.Unmarshal(moved, &doc); err != nil {
+		if err := decodeAsWritten(moved, &doc); err != nil {
 			return nil, err
 		}
 	}
@@ -847,7 +847,7 @@ var oldDials = []string{"members", "groups", "components"}
 // The limit: the step cannot see a design's own rules, nor how its old dials would round to steps, so it gives every answer the built-in air and unit; nw-designer project migrate, which reads each design whole and moves its dials to rules, is the authority for a design's own air.
 func UpgradeDesignerV6(v5 []byte) ([]byte, error) {
 	var doc map[string]any
-	if err := json.Unmarshal(v5, &doc); err != nil {
+	if err := decodeAsWritten(v5, &doc); err != nil {
 		return nil, err
 	}
 	kind, _ := doc["kind"].(string)
@@ -1140,6 +1140,13 @@ func inFS(path string) bool {
 	return err == nil
 }
 
+// decodeAsWritten reads b into v with each number a json.Number, so a step writes 7.0 and a whole number past 2^53 back as written, and the file says the same after its upgrade.
+func decodeAsWritten(b []byte, v any) error {
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.UseNumber()
+	return dec.Decode(v)
+}
+
 // encodeChecked writes doc as the steps write every answer, and checks it meets schema, so a step never hands on an answer its version refuses.
 func encodeChecked(doc any, schema string) ([]byte, error) {
 	var buf bytes.Buffer
@@ -1182,7 +1189,7 @@ func UpgradeEnvelopeV3(v2 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not an envelope/v2 answer: %w", err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v2, &doc); err != nil {
+	if err := decodeAsWritten(v2, &doc); err != nil {
 		return nil, err
 	}
 	for _, p := range doc["errors"].([]any) {
@@ -1197,7 +1204,7 @@ func UpgradeProblem(v1 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not a problem/v1 Problem: %w", err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v1, &doc); err != nil {
+	if err := decodeAsWritten(v1, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = problemV2
@@ -1210,7 +1217,7 @@ func UpgradeEvent(v1 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not an event/v1 event: %w", err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v1, &doc); err != nil {
+	if err := decodeAsWritten(v1, &doc); err != nil {
 		return nil, err
 	}
 	return encodeChecked(doc, "event/v2/event.schema.json")
@@ -1248,7 +1255,7 @@ func upContractsAnswer(v1 []byte, fromSchema, fromForm, toForm, toSchema string)
 		return nil, err
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(up, &doc); err != nil {
+	if err := decodeAsWritten(up, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = toForm
@@ -1284,7 +1291,7 @@ func UpgradeMankitV4(older []byte) ([]byte, error) {
 		return nil, err
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(up, &doc); err != nil {
+	if err := decodeAsWritten(up, &doc); err != nil {
 		return nil, err
 	}
 	doc["data"] = swapForms(doc["data"], mankitFileV2)
@@ -1341,7 +1348,7 @@ func UpgradeMankitFile(v1 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not a %s %s: %w", head.APIVersion, head.Kind, err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v1, &doc); err != nil {
+	if err := decodeAsWritten(v1, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = next
@@ -1362,7 +1369,7 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not an elderlygate/mankit/license/v2 file: %w", err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v2, &doc); err != nil {
+	if err := decodeAsWritten(v2, &doc); err != nil {
 		return nil, err
 	}
 	doc["apiVersion"] = licenseFileV3
@@ -1384,7 +1391,7 @@ func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not a mankit/v4 %s: %w", head.Kind, err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v4, &doc); err != nil {
+	if err := decodeAsWritten(v4, &doc); err != nil {
 		return nil, err
 	}
 	if data, ok := doc["data"].(map[string]any); ok && head.Kind == "LicenseShow" {
@@ -1416,7 +1423,7 @@ func UpgradeLicensePayload(v3 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not a license/v3 payload: %w", err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v3, &doc); err != nil {
+	if err := decodeAsWritten(v3, &doc); err != nil {
 		return nil, err
 	}
 	products := doc["products"].(map[string]any)
@@ -1432,7 +1439,7 @@ func UpgradeForms(v1 []byte) ([]byte, error) {
 		return nil, fmt.Errorf("not an apiversion/v1 table: %w", err)
 	}
 	var doc map[string]any
-	if err := json.Unmarshal(v1, &doc); err != nil {
+	if err := decodeAsWritten(v1, &doc); err != nil {
 		return nil, err
 	}
 	if doc["apiVersion"] != formsV1 {
