@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261225-8b65
+  title: Rule notify meaning as
+  created_at: 2026-12-25T10:50:29.169Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999925494194
+  summary: 'rule-kit/v2: optional as on notify, and UpgradeRuleKitRule from v1'
+  tags: [feature, 'epic:notifications', 'feature:rule-as', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/notifications/rule-as
+  description: |
+    ## Why
+
+    A rule's note must say what it means, so the notification module shows it by the person's settings and the rule never draws (owner D373, D374). rule-kit/v1's notify takes only `to` and `text`, so the meaning needs a new rule contract version.
+
+    ## What
+
+    - rule-kit/v2/rule.schema.json: rule-kit/v1's rule plus an optional `as` on notify, an open lowercase word (question, success, info, warning, error, or a word a product maps).
+    - Its sample, more good samples and bad samples (`as: 7`, a capital, an empty word).
+    - The form naywee/rule-kit/rule/v2 in apiversion/v2/forms.yaml, with rule/v1 as its old form, and the README listing.
+    - CT-RULE-3: `UpgradeRuleKitRule` in upgrade.go, tested by testdata/upgrade/rule-kit/v1-v2/. Every v1 file is valid v2, so the step changes only the apiVersion line.
+    - CT-RULE-1: rule-kit/v1 is not changed.
+
+    ## Done when
+
+    - [x] rule-kit/rule/v2 takes an optional `as` and refuses `as: 7`; `UpgradeRuleKitRule` turns the v1 file in `testdata/upgrade/rule-kit/v1-v2/` into its v2 file.
+
+    ## Open
+
+    none
