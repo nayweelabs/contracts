@@ -2,6 +2,8 @@
 //
 // A thing is what one command changes and writes back whole (D490): one resource of a design file, one card of a card file, one entry of a list file. It is given as JSON; a product that keeps YAML hands over its thing as JSON and places the fields Full gives with its own writer, so key order and comments are kept.
 //
+// Branches: Fill follows the oneOf and anyOf branches a present value meets, and the then or else its if picks, each judged on the value as it was before any field was filled; a missing field's own branches are not followed, as it has no value to judge.
+//
 // Three calls: Fill reads a thing as its newest version means it, Full gives the fields a command writes into a thing it changed, and MoveUp moves an old thing a command changes to the newest version. Changes says whether setting a field changes what the thing reads as, as a set to the value it already reads as writes nothing.
 package reader
 
@@ -80,7 +82,7 @@ func New(root string, schemas map[string]json.RawMessage) (*Schema, error) {
 }
 
 // Fill is thing as the newest version reads it: each missing field given its default, by its schema's marker. A thing of an older version names its step up, and goes through it first, so it reads with its own version's defaults; up is nil for a thing of the newest version. Nothing is written: the file stays as it is.
-// A default value is given as written; x-missing: none gives an empty list or map by the field's type, and leaves any other field missing, as it has no value; an x-default gives what its rule works out, or leaves the field missing when the rule gives nothing.
+// A default value is given as written; a field x-missing: none marks stays missing, as missing and none mean the same, so no object is built from its children's defaults; an x-default gives what its rule works out, or leaves the field missing when the rule gives nothing. Defaults inside a value apply only where that object or list entry is present, or was given as a default.
 func (s *Schema) Fill(thing []byte, up Step, around Around) ([]byte, error) {
 	v, err := s.read(thing, up)
 	if err != nil {
@@ -257,36 +259,11 @@ func missing(set []schema, holder map[string]any, around Around, rules bool) (ho
 		case hasKey(sc.node, byDefault):
 			return byDefault, sc.node[byDefault], true, nil
 		case sc.node[byNone] == "none":
-			for _, t := range set {
-				for _, typ := range typesOf(t.node["type"]) {
-					switch typ {
-					case "array":
-						return byNone, []any{}, true, nil
-					case "object":
-						return byNone, map[string]any{}, true, nil
-					}
-				}
-			}
+			// missing means none: the field stays missing, and no value is built from its children's defaults
 			return byNone, nil, false, nil
 		}
 	}
 	return "", nil, false, nil
-}
-
-func typesOf(v any) []string {
-	switch t := v.(type) {
-	case string:
-		return []string{t}
-	case []any:
-		var out []string
-		for _, x := range t {
-			if s, ok := x.(string); ok {
-				out = append(out, s)
-			}
-		}
-		return out
-	}
-	return nil
 }
 
 // place is one schema: the address of its file and the JSON pointer to it there.

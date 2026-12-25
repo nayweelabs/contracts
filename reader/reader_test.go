@@ -79,30 +79,48 @@ func TestFillNewestVersion(t *testing.T) {
 		{
 			"every marker, a finding at the link's from",
 			`{"apiVersion":"example/thing/v2","kind":"Box","parts":[{"name":"a"}],"link":{"from":"r1","to":"b1"}}`,
-			`{"apiVersion":"example/thing/v2","kind":"Box","size":"medium","labels":[],"style":{"border":"thin"},"parts":[{"name":"a","count":1}],"link":{"from":"r1","to":"b1","type":"about"},"width":10}`,
+			`{"apiVersion":"example/thing/v2","kind":"Box","size":"medium","parts":[{"name":"a","count":1}],"link":{"from":"r1","to":"b1","type":"about"},"width":10}`,
 			findingR1,
 		},
 		{
 			"no finding at the link's ends gives it no type",
 			`{"apiVersion":"example/thing/v2","kind":"Box","link":{"from":"a1","to":"b1"}}`,
-			`{"apiVersion":"example/thing/v2","kind":"Box","size":"medium","labels":[],"style":{"border":"thin"},"parts":[],"link":{"from":"a1","to":"b1"},"width":10}`,
+			`{"apiVersion":"example/thing/v2","kind":"Box","size":"medium","link":{"from":"a1","to":"b1"},"width":10}`,
 			findingR1,
 		},
 		{
 			"a then holds only when its if does",
 			`{"apiVersion":"example/thing/v2","kind":"Note"}`,
-			`{"apiVersion":"example/thing/v2","kind":"Note","size":"medium","labels":[],"style":{"border":"thin"},"parts":[]}`,
+			`{"apiVersion":"example/thing/v2","kind":"Note","size":"medium"}`,
 			reader.Around{},
 		},
 		{
 			"written fields are kept as written",
 			`{"apiVersion":"example/thing/v2","kind":"Box","size":"large","labels":["x"],"note":"n","style":{"border":"thick"},"width":3,"link":{"from":"r1","to":"b1","type":"flow"}}`,
-			`{"apiVersion":"example/thing/v2","kind":"Box","size":"large","labels":["x"],"note":"n","style":{"border":"thick"},"parts":[],"width":3,"link":{"from":"r1","to":"b1","type":"flow"}}`,
+			`{"apiVersion":"example/thing/v2","kind":"Box","size":"large","labels":["x"],"note":"n","style":{"border":"thick"},"width":3,"link":{"from":"r1","to":"b1","type":"flow"}}`,
 			findingR1,
 		},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			got, err := s.Fill([]byte(c.thing), nil, c.around)
+			if err != nil {
+				t.Fatal(err)
+			}
+			sameJSON(t, got, c.want)
+		})
+	}
+}
+
+// A field x-missing: none marks stays missing, as missing and none mean the same, so no object is built from its children's defaults; inside a present object or list entry the defaults apply.
+func TestFillLeavesNoneMissing(t *testing.T) {
+	s := testSchema(t, "thing", thingSchema)
+	for _, c := range []struct{ name, thing, want string }{
+		{"a missing style stays missing", `{"apiVersion":"example/thing/v2","kind":"Note","size":"large"}`, `{"apiVersion":"example/thing/v2","kind":"Note","size":"large"}`},
+		{"a present style takes its border", `{"apiVersion":"example/thing/v2","kind":"Note","size":"large","style":{}}`, `{"apiVersion":"example/thing/v2","kind":"Note","size":"large","style":{"border":"thin"}}`},
+		{"a present list entry takes its count", `{"apiVersion":"example/thing/v2","kind":"Note","size":"large","labels":[],"parts":[{"name":"a"}]}`, `{"apiVersion":"example/thing/v2","kind":"Note","size":"large","labels":[],"parts":[{"name":"a","count":1}]}`},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, err := s.Fill([]byte(c.thing), nil, reader.Around{})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -120,7 +138,7 @@ func TestFillOlderVersionThroughItsStep(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	sameJSON(t, got, `{"apiVersion":"example/thing/v2","kind":"Note","size":"small","labels":[],"style":{"border":"thin"},"parts":[]}`)
+	sameJSON(t, got, `{"apiVersion":"example/thing/v2","kind":"Note","size":"small"}`)
 	if !bytes.Equal(old, kept) {
 		t.Errorf("the old thing changed: %s", old)
 	}
