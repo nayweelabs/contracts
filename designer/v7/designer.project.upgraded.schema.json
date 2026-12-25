@@ -66,7 +66,7 @@
                 ],
                 "properties": {
                   "code": {
-                    "description": "What kind of thing changed, an open word (G-STACK-15): each word the project migrate answer's design files and styles steps say (designer/v7/project-migrate.schema.json), meaning what it says there.",
+                    "description": "What kind of thing changed, an open word (G-STACK-15): each word the project migrate answer's design files and styles steps say (designer/v6/project-migrate.schema.json, which designer/v7's refers to), meaning what it says there.",
                     "type": "string",
                     "pattern": "^[a-z][a-z_]*$"
                   },

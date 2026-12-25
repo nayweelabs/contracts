@@ -25,5 +25,6 @@
     },
     "applied": [],
     "rules": []
-  }
+  },
+  "eventType": "designer.project.upgraded"
 }

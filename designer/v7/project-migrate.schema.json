@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/project-migrate.schema.json",
   "title": "project migrate",
-  "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written. In contract v7 (designer/app/v7), its data as designer/v6's, with the said code aliases_written_out.",
+  "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written. In contract v7 (designer/app/v7), its data as designer/v6's.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -31,127 +31,8 @@
           }
         },
         "data": {
-          "description": "designer/v6's project migrate data (designer/v6/project-migrate.schema.json), each field referred to there, but the said codes of its design files and styles steps are designer/v7's, so migrate can say it wrote a YAML alias out.",
-          "type": "array",
-          "items": {
-            "description": "One design: its id, and what each step of the migration (links, layout, design files, then styles, in that order, since the design files step reads what the links and layout steps leave and the styles step reads design/v5) found or did in it.",
-            "type": "object",
-            "required": [
-              "design",
-              "designFiles",
-              "links",
-              "layout"
-            ],
-            "properties": {
-              "design": {
-                "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/design"
-              },
-              "designFiles": {
-                "description": "The design files step: each resource file, design.yml and definitions.yml brought to the current form, design/v5, from the form before it (apiversion/v2/forms.yaml), each file rewritten whole where it stands; from design/v4, design.yml's spacing dials members, groups and components move to rules in definitions.yml that give margin and padding (designer/v6 defs spaceStep); or why there was nothing to do.",
-                "type": "object",
-                "required": [
-                  "moves"
-                ],
-                "properties": {
-                  "nothing": {
-                    "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/nothing"
-                  },
-                  "moves": {
-                    "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/moves"
-                  },
-                  "said": {
-                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
-                    "type": "array",
-                    "items": {
-                      "description": "One thing said.",
-                      "type": "object",
-                      "required": [
-                        "code",
-                        "text"
-                      ],
-                      "properties": {
-                        "code": {
-                          "description": "What kind of thing it is, an open word (G-STACK-15): each word designer/v6's design files step says, meaning what its code says there, and since designer/v7 also: aliases_written_out, a YAML alias or merge key written out in full at read time, so every copy holds its value; said once per file, naming it and how many.",
-                          "type": "string",
-                          "pattern": "^[a-z][a-z_]*$"
-                        },
-                        "text": {
-                          "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/said/items/properties/text"
-                        }
-                      },
-                      "additionalProperties": false
-                    }
-                  },
-                  "steps": {
-                    "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/steps"
-                  }
-                },
-                "if": {
-                  "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/if"
-                },
-                "then": {
-                  "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/then"
-                },
-                "additionalProperties": false
-              },
-              "links": {
-                "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/links"
-              },
-              "layout": {
-                "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/layout"
-              },
-              "styles": {
-                "description": "designer/v4's styles step, each field as it says there, but its said codes are designer/v6's, so migrate can say what it wrote for Blocker.",
-                "type": "object",
-                "required": [
-                  "moves",
-                  "said"
-                ],
-                "properties": {
-                  "nothing": {
-                    "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/nothing"
-                  },
-                  "moves": {
-                    "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/moves"
-                  },
-                  "said": {
-                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
-                    "type": "array",
-                    "items": {
-                      "description": "One thing said.",
-                      "type": "object",
-                      "required": [
-                        "code",
-                        "text"
-                      ],
-                      "properties": {
-                        "code": {
-                          "description": "What kind of thing it is, an open word (G-STACK-15): each word designer/v6's styles step says, meaning what its code says there, and since designer/v7 also: aliases_written_out, a YAML alias or merge key written out in full at read time, so every copy holds its value; said once per file, naming it and how many.",
-                          "type": "string",
-                          "pattern": "^[a-z][a-z_]*$"
-                        },
-                        "text": {
-                          "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/said/items/properties/text"
-                        }
-                      },
-                      "additionalProperties": false
-                    }
-                  },
-                  "steps": {
-                    "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/properties/steps"
-                  }
-                },
-                "if": {
-                  "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/if"
-                },
-                "then": {
-                  "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/styles/then"
-                },
-                "additionalProperties": false
-              }
-            },
-            "additionalProperties": false
-          }
+          "description": "The same data as designer/v6's project migrate answer (designer/v6/project-migrate.schema.json).",
+          "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data"
         }
       }
     }
