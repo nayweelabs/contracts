@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/shared/v1/envelope.schema.json",
+  "description": "Another folder's shape, released, so it has no markers: the walk reads what it requires and declares and checks none of it.",
+  "type": "object",
+  "required": ["kind", "data"],
+  "properties": {
+    "kind": { "type": "string" },
+    "data": {},
+    "note": { "type": "string" }
+  }
+}
