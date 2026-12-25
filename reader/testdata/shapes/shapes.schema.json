@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/reader/shapes/v1/shapes.schema.json",
+  "description": "One field for each way a schema reads a value: branches, keys, list entries, nested defaults, a rule after a fixed default, none and numbers.",
+  "type": "object",
+  "properties": {
+    "pick": {
+      "type": "object",
+      "oneOf": [
+        { "properties": { "kind": { "const": "a" }, "x": { "default": "A" } }, "required": ["kind"] },
+        { "properties": { "kind": { "const": "b" }, "x": { "default": "B" } }, "required": ["kind"] },
+        { "properties": { "kind": { "enum": ["b", "c"] }, "y": { "default": "C" } }, "required": ["kind"] }
+      ]
+    },
+    "any": {
+      "type": "object",
+      "anyOf": [
+        { "required": ["a"], "properties": { "p": { "default": 1 } } },
+        { "required": ["b"], "properties": { "q": { "default": 2 } } }
+      ]
+    },
+    "cond": {
+      "type": "object",
+      "if": { "properties": { "on": { "const": true } }, "required": ["on"] },
+      "then": { "properties": { "t": { "default": "then" } } },
+      "else": { "properties": { "e": { "default": "else" } } }
+    },
+    "keys": {
+      "type": "object",
+      "properties": { "fixed": { "type": "object", "properties": { "f": { "default": "F" } } } },
+      "patternProperties": { "^p-": { "type": "object", "properties": { "a": { "default": "P" } } } },
+      "additionalProperties": { "type": "object", "properties": { "b": { "default": "ADD" } } }
+    },
+    "pair": {
+      "type": "array",
+      "prefixItems": [{ "type": "object", "properties": { "first": { "default": true } } }],
+      "items": { "type": "object", "properties": { "rest": { "default": true } } }
+    },
+    "nested": {
+      "type": "object",
+      "default": {},
+      "properties": {
+        "n": { "default": 5 },
+        "deep": { "type": "object", "default": { "m": 1 }, "properties": { "k": { "default": "K" } } }
+      }
+    },
+    "early": {
+      "type": "object",
+      "properties": {
+        "kind": { "x-default": "link-type-by-ends" },
+        "to": { "type": "string", "default": "r1" }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" }, "x-missing": "none" },
+    "meta": { "type": "object", "x-missing": "none" },
+    "count": { "type": "number", "default": 3 }
+  }
+}
