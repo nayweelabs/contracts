@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -186,27 +187,37 @@ func resolves(doc any, ref string) bool {
 	return ok
 }
 
-// lookup gives the node a "#/..." reference names in doc.
+// lookup gives the node a "#/..." reference names in doc, as JSON Pointer reads it (RFC 6901): ~1 is a slash and ~0 a tilde in a part, and a number is an index into a list.
 func lookup(doc any, ref string) (any, bool) {
 	node := doc
 	for _, part := range strings.Split(strings.TrimPrefix(ref, "#/"), "/") {
-		m, ok := node.(map[string]any)
-		if !ok {
-			return nil, false
-		}
-		if node, ok = m[part]; !ok {
+		part = strings.ReplaceAll(strings.ReplaceAll(part, "~1", "/"), "~0", "~")
+		switch v := node.(type) {
+		case map[string]any:
+			child, ok := v[part]
+			if !ok {
+				return nil, false
+			}
+			node = child
+		case []any:
+			i, err := strconv.Atoi(part)
+			if err != nil || i < 0 || i >= len(v) || strconv.Itoa(i) != part {
+				return nil, false
+			}
+			node = v[i]
+		default:
 			return nil, false
 		}
 	}
 	return node, true
 }
 
-// fileRefs collects every "<file>#/..." reference in a decoded YAML document: a reference into another catalog.
+// fileRefs collects every $ref in a decoded YAML document that is not a plain "#/..." one: a reference into another file, or one that is malformed.
 func fileRefs(node any, refs *[]string) {
 	switch v := node.(type) {
 	case map[string]any:
 		for key, child := range v {
-			if ref, ok := child.(string); ok && key == "$ref" && !strings.HasPrefix(ref, "#") && strings.Contains(ref, "#/") {
+			if ref, ok := child.(string); ok && key == "$ref" && !strings.HasPrefix(ref, "#/") {
 				*refs = append(*refs, ref)
 			}
 			fileRefs(child, refs)
@@ -218,50 +229,105 @@ func fileRefs(node any, refs *[]string) {
 	}
 }
 
-// catalogRefProblems says what is wrong with the catalog doc in dir: each reference into another file must open that file and name a node in it, and each channel message, local or in another file, must land on a message with a name and a payload.
-func catalogRefProblems(dir string, doc any) []string {
-	var problems []string
-	follow := func(ref string) (any, bool) {
-		if strings.HasPrefix(ref, "#/") {
-			return lookup(doc, ref)
-		}
+// catalogRefProblems says what is wrong with the catalog doc in dir, inside the repo at root: a reference into another file must stay in the repo and open that file, and a pointer, if it has one, must start with "#/" and name a node in it (no pointer names the whole file); each channel message, local or in another file, must land on a message with a name and a payload.
+func catalogRefProblems(root, dir string, doc any) []string {
+	seen := map[string]bool{}
+	say := func(problem string) { seen[problem] = true }
+	// follow gives the node ref names, or why it names none.
+	follow := func(ref string) (any, string) {
 		file, ptr, _ := strings.Cut(ref, "#")
-		raw, err := os.ReadFile(filepath.Join(dir, file))
+		if ptr != "" && !strings.HasPrefix(ptr, "/") {
+			return nil, ref + " has no #/ pointer"
+		}
+		if file == "" && ptr == "" {
+			return nil, "an empty $ref does not resolve"
+		}
+		if file == "" {
+			if node, ok := lookup(doc, "#"+ptr); ok {
+				return node, ""
+			}
+			return nil, ref + " does not resolve"
+		}
+		if strings.Contains(file, ":") || filepath.IsAbs(file) {
+			return nil, ref + " is not a path in the repo"
+		}
+		absRoot, err1 := filepath.Abs(root)
+		absFile, err2 := filepath.Abs(filepath.Join(dir, file))
+		rel, err3 := filepath.Rel(absRoot, absFile)
+		if err1 != nil || err2 != nil || err3 != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+			return nil, ref + " leaves the repo"
+		}
+		raw, err := os.ReadFile(absFile)
 		if err != nil {
-			return nil, false
+			return nil, ref + " does not resolve"
 		}
 		var other any
 		if err := yaml.Unmarshal(raw, &other); err != nil {
-			return nil, false
+			return nil, ref + " does not resolve"
 		}
-		return lookup(other, "#"+ptr)
+		if ptr == "" {
+			return other, ""
+		}
+		if node, ok := lookup(other, "#"+ptr); ok {
+			return node, ""
+		}
+		return nil, ref + " does not resolve"
 	}
 	var refs []string
 	fileRefs(doc, &refs)
 	for _, ref := range refs {
-		if _, ok := follow(ref); !ok {
-			problems = append(problems, ref+" does not resolve")
+		if _, problem := follow(ref); problem != "" {
+			say(problem)
 		}
 	}
-	channels, _ := doc.(map[string]any)["channels"].(map[string]any)
+	top, ok := doc.(map[string]any)
+	if !ok {
+		say("the catalog is not a map")
+		return sortedKeys(seen)
+	}
+	channels, ok := top["channels"].(map[string]any)
+	if !ok && top["channels"] != nil {
+		say("channels is not a map")
+	}
 	for name, channel := range channels {
-		messages, _ := channel.(map[string]any)["messages"].(map[string]any)
+		ch, ok := channel.(map[string]any)
+		if !ok {
+			say("channel " + name + " is not a map")
+			continue
+		}
+		messages, ok := ch["messages"].(map[string]any)
+		if !ok && ch["messages"] != nil {
+			say("channel " + name + " messages is not a map")
+		}
 		for key, entry := range messages {
-			msg, _ := entry.(map[string]any)
+			msg, ok := entry.(map[string]any)
+			if !ok {
+				say("channel " + name + " message " + key + " is not a map")
+				continue
+			}
 			if ref, ok := msg["$ref"].(string); ok {
-				target, ok := follow(ref)
-				if !ok {
-					continue // said above, or by the local check
+				target, problem := follow(ref)
+				if problem != "" {
+					say(problem)
+					continue
 				}
 				msg, _ = target.(map[string]any)
 			}
 			if msg["name"] == nil || msg["payload"] == nil {
-				problems = append(problems, "channel "+name+" message "+key+" is not a message with a name and a payload")
+				say("channel " + name + " message " + key + " is not a message with a name and a payload")
 			}
 		}
 	}
-	slices.Sort(problems)
-	return problems
+	return sortedKeys(seen)
+}
+
+func sortedKeys(set map[string]bool) []string {
+	var keys []string
+	for key := range set {
+		keys = append(keys, key)
+	}
+	slices.Sort(keys)
+	return keys
 }
 
 func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
@@ -299,7 +365,7 @@ func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 			}
 		}
 		dir := filepath.Dir(catalog)
-		for _, problem := range catalogRefProblems(dir, doc) {
+		for _, problem := range catalogRefProblems(".", dir, doc) {
 			t.Errorf("%s: %s", catalog, problem)
 		}
 		listed := map[string]bool{}
@@ -341,48 +407,74 @@ func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 }
 
 func TestACatalogRefIntoAnotherFileIsFollowed(t *testing.T) {
-	root := t.TempDir()
+	base := t.TempDir()
+	root := filepath.Join(base, "repo")
 	write := func(path, text string) {
 		t.Helper()
-		if err := os.MkdirAll(filepath.Dir(filepath.Join(root, path)), 0o755); err != nil {
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(filepath.Join(root, path), []byte(text), 0o644); err != nil {
+		if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
-	write("app/v1/events.asyncapi.yaml", `components:
+	write(filepath.Join(root, "app/v1/events.asyncapi.yaml"), `components:
   messages:
     seen:
       name: app.thing.seen
       payload: {}
     bare:
       contentType: application/json
+    a/b~c:
+      name: app.odd.seen
+      payload: {}
+  list:
+    - name: app.listed.seen
+      payload: {}
 `)
-	catalog := `channels:
-  events:
-    messages:
-      seen:
-        $ref: '../v1/events.asyncapi.yaml#/components/messages/seen'
-      typo:
-        $ref: '../v1/events.asyncapi.yaml#/components/messages/sen'
-      gone:
-        $ref: '../v0/events.asyncapi.yaml#/components/messages/seen'
-      bare:
-        $ref: '../v1/events.asyncapi.yaml#/components/messages/bare'
-`
-	var doc any
-	if err := yaml.Unmarshal([]byte(catalog), &doc); err != nil {
-		t.Fatal(err)
+	// A catalog outside the repo that would pass if it were followed.
+	write(filepath.Join(base, "outside/events.asyncapi.yaml"), `components:
+  messages:
+    seen:
+      name: app.thing.seen
+      payload: {}
+`)
+	one := func(ref string) string {
+		return "channels:\n  events:\n    messages:\n      m:\n        $ref: '" + ref + "'\n"
 	}
-	got := catalogRefProblems(filepath.Join(root, "app/v2"), doc)
-	want := []string{
-		"../v0/events.asyncapi.yaml#/components/messages/seen does not resolve",
-		"../v1/events.asyncapi.yaml#/components/messages/sen does not resolve",
-		"channel events message bare is not a message with a name and a payload",
+	cases := []struct {
+		name, catalog string
+		want          []string
+	}{
+		{"a message in another file", one("../v1/events.asyncapi.yaml#/components/messages/seen"), nil},
+		{"a pointer with ~1 and ~0", one("../v1/events.asyncapi.yaml#/components/messages/a~1b~0c"), nil},
+		{"a pointer with an array index", one("../v1/events.asyncapi.yaml#/components/list/0"), nil},
+		{"a typo", one("../v1/events.asyncapi.yaml#/components/messages/sen"), []string{"../v1/events.asyncapi.yaml#/components/messages/sen does not resolve"}},
+		{"a file that is not there", one("../v0/events.asyncapi.yaml#/components/messages/seen"), []string{"../v0/events.asyncapi.yaml#/components/messages/seen does not resolve"}},
+		{"a target with no name", one("../v1/events.asyncapi.yaml#/components/messages/bare"), []string{"channel events message m is not a message with a name and a payload"}},
+		{"no pointer, so the whole catalog", one("../v1/events.asyncapi.yaml"), []string{"channel events message m is not a message with a name and a payload"}},
+		{"no pointer into a file that is not there", one("../v0/events.asyncapi.yaml"), []string{"../v0/events.asyncapi.yaml does not resolve"}},
+		{"a pointer with no slash", one("../v1/events.asyncapi.yaml#components/messages/seen"), []string{"../v1/events.asyncapi.yaml#components/messages/seen has no #/ pointer"}},
+		{"a local pointer with no slash", one("#components/messages/seen"), []string{"#components/messages/seen has no #/ pointer"}},
+		{"a URL", one("https://example.com/events.asyncapi.yaml#/components/messages/seen"), []string{"https://example.com/events.asyncapi.yaml#/components/messages/seen is not a path in the repo"}},
+		{"a path that leaves the repo", one("../../../outside/events.asyncapi.yaml#/components/messages/seen"), []string{"../../../outside/events.asyncapi.yaml#/components/messages/seen leaves the repo"}},
+		{"a catalog that is a list", "- 1\n", []string{"the catalog is not a map"}},
+		{"channels that are a list", "channels: [1]\n", []string{"channels is not a map"}},
+		{"a channel that is a number", "channels:\n  events: 3\n", []string{"channel events is not a map"}},
+		{"messages that are a list", "channels:\n  events:\n    messages: [1]\n", []string{"channel events messages is not a map"}},
+		{"a message that is a number", "channels:\n  events:\n    messages:\n      m: 3\n", []string{"channel events message m is not a map"}},
 	}
-	if !slices.Equal(got, want) {
-		t.Fatalf("got %q, want %q", got, want)
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			var doc any
+			if err := yaml.Unmarshal([]byte(c.catalog), &doc); err != nil {
+				t.Fatal(err)
+			}
+			got := catalogRefProblems(root, filepath.Join(root, "app/v2"), doc)
+			if !slices.Equal(got, c.want) {
+				t.Fatalf("got %q, want %q", got, c.want)
+			}
+		})
 	}
 }
 
