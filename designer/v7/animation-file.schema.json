@@ -20,6 +20,7 @@
       "const": "Animation"
     },
     "metadata": {
+      "description": "What names the animation: its id (32 lowercase hex, which a look's animate holds), its name (generated as ANI-<n>, free and renamable) and its title for people (ADR-ID-1), as designer/v4 defs document metadata says.",
       "$ref": "../v4/defs.schema.json#/$defs/document/properties/metadata"
     },
     "spec": {
@@ -52,7 +53,8 @@
         }
       },
       "propertyNames": {
-        "description": "An animation names no colour (D282): it moves in the thing's own colours, so no key says colour, color or fill.",
+        "description": "A key of the spec is a kebab-case word, as every look part is, so a camelCase key such as borderColor never slips past the colour rule; and an animation names no colour (D282): it moves in the thing's own colours, so no key says colour, color or fill.",
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
         "not": {
           "pattern": "(^|-)(colou?r|fill)(-|$)"
         }
