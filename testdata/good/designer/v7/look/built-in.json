@@ -1,0 +1,25 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "Look",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v7"
+  },
+  "data": {
+    "key": "kind-risk",
+    "name": "kind-risk",
+    "mark": "built-in",
+    "for": "box",
+    "own": {
+      "fill": "warn-soft",
+      "border-color": "caution"
+    },
+    "resolved": {
+      "fill": "warn-soft",
+      "border-color": "caution"
+    }
+  },
+  "errors": []
+}

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v7/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks.",
+  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks.",
   "type": "object",
   "properties": {
     "lookParts": {
@@ -57,6 +57,83 @@
         "animate": {
           "$ref": "#/$defs/animate"
         }
+      }
+    },
+    "lookRow": {
+      "description": "One look as look list gives it and look show starts with: which look it is, built-in or custom, and what it is for. Its fields are written here once; each answer closes the row itself (look-list, look). A built-in look has no file and is keyed by its word; a custom look is keyed by its id and lives in its file.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "description": "What names the look in a rule's then.looks or a look's base (designer/v6 defs lookId): a custom look's id, or a built-in look's kebab word.",
+          "$ref": "../v6/defs.schema.json#/$defs/lookId"
+        },
+        "name": {
+          "description": "What a person reads and types: a custom look's metadata.name, or a built-in look's word (designer/v4 defs resourceName).",
+          "$ref": "../v4/defs.schema.json#/$defs/resourceName"
+        },
+        "mark": {
+          "description": "Where the look comes from, so a list marks each one: built-in (made by e-designer and never changed), custom (a look/<id>.yml of the design), or custom, replaces built-in (a custom look whose name is a built-in's word, which it replaces wherever a rule names that word, ADR-LOOK-6).",
+          "enum": [
+            "built-in",
+            "custom",
+            "custom, replaces built-in"
+          ]
+        },
+        "for": {
+          "description": "What may wear the look: line when what it comes to holds only a line's parts (line-color, line-style, line-width and the like), else box, so a picker offers a box only box looks and a link only line looks.",
+          "enum": [
+            "box",
+            "line"
+          ]
+        },
+        "base": {
+          "description": "The look this one starts from, its spec.base (designer/v6 defs lookId); absent when it starts from nothing.",
+          "$ref": "../v6/defs.schema.json#/$defs/lookId"
+        },
+        "file": {
+          "description": "The custom look's file, relative to the design, look/<id>.yml, its one home; absent for a built-in look.",
+          "type": "string",
+          "pattern": "^look/[0-9a-f]{32}\\.yml$"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "mark",
+        "for"
+      ],
+      "if": {
+        "properties": {
+          "mark": {
+            "const": "built-in"
+          }
+        }
+      },
+      "then": {
+        "description": "A built-in look is keyed by its word and has no file.",
+        "properties": {
+          "key": {
+            "not": {
+              "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "file"
+          ]
+        }
+      },
+      "else": {
+        "description": "A custom look is keyed by its id and names its file.",
+        "properties": {
+          "key": {
+            "$ref": "../v4/defs.schema.json#/$defs/resourceId"
+          }
+        },
+        "required": [
+          "file"
+        ]
       }
     },
     "animationResolved": {
