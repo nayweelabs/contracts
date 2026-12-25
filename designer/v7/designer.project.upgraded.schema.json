@@ -36,20 +36,17 @@
               "$ref": "../v4/defs.schema.json#/$defs/projectName"
             },
             "from": {
-              "description": "Each older design form the project's designs held before the upgrade, such as elderlygate/designer/design/v2 (apiversion/v2/forms.yaml), once each: a design form, not a designer contract version, since a project's designs may be on different forms and the upgrade brings them all to one.",
+              "description": "Each older design form the project's designs held before the upgrade, such as elderlygate/designer/design/v2, once each, as the forms table names an old form (apiversion/v2/forms.yaml): a design form, not a designer contract version, since a project's designs may be on different forms and the upgrade brings them all to one. Empty when the old files named no form (no apiVersion), or only the styles step wrote files already on the current form.",
               "type": "array",
-              "minItems": 1,
               "uniqueItems": true,
               "items": {
-                "description": "One design form, as a design file's apiVersion names it.",
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)*/v[1-9][0-9]*$"
+                "description": "One older design form, as a design file's apiVersion named it.",
+                "$ref": "../../apiversion/v2/forms.schema.json#/properties/forms/items/properties/old/items"
               }
             },
             "to": {
-              "description": "The design form the project's designs are in now, such as naywee/designer/design/v5: a design form, not a designer contract version.",
-              "type": "string",
-              "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)*/v[1-9][0-9]*$"
+              "description": "The design form the project's designs are in now, the one this contract writes (naywee/designer/design/v5): a design form, not a designer contract version.",
+              "$ref": "../v6/defs.schema.json#/$defs/document/properties/apiVersion"
             },
             "said": {
               "description": "Each thing the upgrade said, one entry per code, in the order first said, so the Console builds its line from it and a program learns it too; empty when there was nothing to say.",
@@ -65,8 +62,7 @@
                 "properties": {
                   "code": {
                     "description": "What kind of thing changed, an open word (G-STACK-15): each word the project migrate answer's design files and styles steps say under said code (designer/v6/project-migrate.schema.json, which designer/v7's refers to), meaning what it means there.",
-                    "type": "string",
-                    "pattern": "^[a-z][a-z_]*$"
+                    "$ref": "../v6/project-migrate.schema.json#/allOf/1/properties/data/items/properties/designFiles/properties/said/items/properties/code"
                   },
                   "count": {
                     "description": "How many times the upgrade said this code, across every design and file.",
