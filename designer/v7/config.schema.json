@@ -64,7 +64,7 @@
                     "$ref": "../v6/config.schema.json#/allOf/1/properties/data/properties/styles/additionalProperties/properties/source"
                   },
                   "name": {
-                    "description": "The look's own name, the metadata.name of its Look, for a person to read: a page shows it, in a board's legend for one, where the look's key alone would be a custom look's 32-hex id. A built-in look, or a look with no name, has none, and a page then shows the key.",
+                    "description": "The look's own name, the metadata.name of its Look, for a person to read: a page shows it, in a board's legend for one, where the look's key alone would be a custom look's 32-hex id. Leave it out when the look has no name of its own, as a built-in look usually has not; a page then shows the key.",
                     "type": "string",
                     "minLength": 1
                   }

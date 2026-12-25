@@ -9,7 +9,7 @@ spec:
   column: done
   order: 0.5
   summary: Optional name on each look in the designer/v7 config answer
-  tags: [feature]
+  tags: [feature, 'epic:animations', 'feature:look-name', 'product:contracts']
   work:
     agent: claude-opus-5-5
   description: |
