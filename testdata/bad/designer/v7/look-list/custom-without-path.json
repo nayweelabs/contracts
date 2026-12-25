@@ -1,0 +1,41 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "LookList",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v7"
+  },
+  "data": {
+    "looks": [
+      {
+        "key": "kind-risk",
+        "name": "kind-risk",
+        "mark": "built-in",
+        "for": "box"
+      },
+      {
+        "key": "link-calls",
+        "name": "link-calls",
+        "mark": "built-in",
+        "for": "line"
+      },
+      {
+        "key": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+        "name": "calm-card",
+        "mark": "custom",
+        "for": "box",
+        "base": "kind-risk"
+      },
+      {
+        "key": "8b41f07c2d9e4a3b6c5d1e0f9a8b7c6d",
+        "name": "kind-blocker",
+        "mark": "custom, replaces built-in",
+        "for": "box",
+        "path": "look/8b41f07c2d9e4a3b6c5d1e0f9a8b7c6d.yml"
+      }
+    ]
+  },
+  "errors": []
+}
