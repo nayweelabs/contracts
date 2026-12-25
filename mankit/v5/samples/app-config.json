@@ -20,6 +20,10 @@
     "notify.standard.place": "bottom-right",
     "notify.arrange.undo.kind": "toast",
     "notify.arrange.undo.place": "top-center",
-    "notify.arrange.undo.time": "15s"
+    "notify.arrange.undo.time": "15s",
+    "retention.events.days": 14,
+    "retention.events.size-mb": 200,
+    "retention.logs.days": null,
+    "retention.logs.size-mb": 1000
   }
 }

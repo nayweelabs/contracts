@@ -101,7 +101,7 @@ func TestAnAppClosesMankitV5Spec(t *testing.T) {
 		}
 		return doc
 	}
-	if err := schema.Validate(config(`{"beds": 3, "queue.wait": "10s", "notify.toast.time": "10s", "notify.as.ping.show": "toast"}`)); err != nil {
+	if err := schema.Validate(config(`{"beds": 3, "queue.wait": "10s", "notify.toast.time": "10s", "notify.as.ping.show": "toast", "retention.logs.days": 7}`)); err != nil {
 		t.Errorf("a good config is refused: %v", err)
 	}
 	for name, spec := range map[string]string{
@@ -109,6 +109,7 @@ func TestAnAppClosesMankitV5Spec(t *testing.T) {
 		"a typo of a mankit key":     `{"queue.wat": "10s"}`,
 		"a typo of a notify key":     `{"notify.toast.tiem": "10s"}`,
 		"fallback as a meaning word": `{"notify.as.fallback.show": "toast"}`,
+		"a typo of a retention key":  `{"retention.logs.dayz": 7}`,
 	} {
 		if schema.Validate(config(spec)) == nil {
 			t.Errorf("%s is taken: %s", name, spec)
