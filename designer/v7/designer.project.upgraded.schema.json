@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/designer.project.upgraded.schema.json",
+  "title": "project upgraded",
+  "description": "One project was brought up one contract version: by nw-designer project migrate, by the board's upgrade, or by an upgrade the app made itself. Sent once per upgrade, so the Console and any reader listening to the project see that it happened and what changed, in a person's words and in codes. On event/v2, it names who ran the upgrade (actor) when that is known.",
+  "allOf": [
+    {
+      "$ref": "../../event/v2/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the project e-designer serves, /designer/<project>.",
+          "$ref": "../v4/defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always designer.project.upgraded (ADR-E2).",
+          "const": "designer.project.upgraded"
+        },
+        "subject": {
+          "description": "The name of the project that was upgraded, the same as data's project, since the event is about the project as a whole and not one design in it.",
+          "$ref": "../v4/defs.schema.json#/$defs/projectName"
+        },
+        "data": {
+          "description": "The upgrade: which project, from which contract version to which, and what changed, said for a person and as codes for a program.",
+          "type": "object",
+          "required": [
+            "project",
+            "from",
+            "to",
+            "sentences",
+            "codes"
+          ],
+          "properties": {
+            "project": {
+              "description": "The name of the project that was upgraded, so a reader names it without reading the source.",
+              "$ref": "../v4/defs.schema.json#/$defs/projectName"
+            },
+            "from": {
+              "description": "The contract version the project was on before the upgrade, such as v5, so a reader says what it came from.",
+              "type": "string",
+              "pattern": "^v[1-9][0-9]*$"
+            },
+            "to": {
+              "description": "The contract version the project is on now, such as v6, so a reader says what it became.",
+              "type": "string",
+              "pattern": "^v[1-9][0-9]*$"
+            },
+            "sentences": {
+              "description": "What changed, each a plain sentence in the words a person reads, in the order the upgrade did it, so the Console shows it without knowing any code; empty when the upgrade changed nothing a person needs to know.",
+              "type": "array",
+              "items": {
+                "description": "One plain sentence.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "codes": {
+              "description": "The codes behind the sentences, each once, so a program learns what changed without reading words; empty when there is none.",
+              "type": "array",
+              "items": {
+                "description": "One code and how many times the upgrade said it.",
+                "type": "object",
+                "required": [
+                  "code"
+                ],
+                "properties": {
+                  "code": {
+                    "description": "What kind of thing changed, an open word (G-STACK-15): each word the project migrate answer's design files and styles steps say (designer/v7/project-migrate.schema.json), meaning what it says there.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z_]*$"
+                  },
+                  "count": {
+                    "description": "How many times the upgrade said this code, across every design and file; left out when it is once.",
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/designer.meta.changed.schema.json",
+  "title": "meta changed",
+  "description": "designer/v5's designer.meta.changed event, the same in contract v7 (designer/v5/designer.meta.changed.schema.json), so v7's events catalog lists it beside designer.project.upgraded.",
+  "allOf": [
+    {
+      "$ref": "../v5/designer.meta.changed.schema.json"
+    }
+  ]
+}

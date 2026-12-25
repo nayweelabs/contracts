@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/designer.layout.changed.schema.json",
+  "title": "layout changed",
+  "description": "designer/v5's designer.layout.changed event, the same in contract v7 (designer/v5/designer.layout.changed.schema.json), so v7's events catalog lists it beside designer.project.upgraded.",
+  "allOf": [
+    {
+      "$ref": "../v5/designer.layout.changed.schema.json"
+    }
+  ]
+}
