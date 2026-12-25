@@ -41,7 +41,7 @@
               "$ref": "notice.schema.json#/properties/question"
             },
             "kind": {
-              "description": "The display the settings map the meaning to (notify.as.<meaning>.show, or the fallback's), the module's own word that no sender names: question: waits in a dialog for the answer; toast: leaves by itself after its time; standard: stays until the person closes it.",
+              "description": "The display the settings map the meaning to (notify.as.<meaning>.show, or the fallback's), the module's own word that no sender names: question: waits in a dialog for the answer; toast: leaves by itself after its time; standard: stays until the person closes it. A closed list, unlike place: a new display kind is a new version (CT-RULE-1).",
               "enum": [
                 "question",
                 "toast",
@@ -54,12 +54,8 @@
               "pattern": "^[a-z][a-z0-9-]*$"
             },
             "time": {
-              "description": "How long a toast shows before it leaves (notify.toast.time), as a Go duration of hours, minutes and seconds such as 10s, never zero. Given exactly when the kind is toast, as the other kinds stay until answered or closed.",
-              "type": "string",
-              "pattern": "^([0-9]+(\\.[0-9]+)?(h|m|s))+$",
-              "not": {
-                "pattern": "^(0+(\\.0+)?(h|m|s))+$"
-              }
+              "description": "How long a toast shows before it leaves (notify.toast.time), as a Go duration of hours, minutes and seconds such as 10s, never zero or in units below a second (a fraction such as 0.5s is taken), in the one form of mankit/v1 queue-settings (wait.value). Given exactly when the kind is toast, as the other kinds stay until answered or closed.",
+              "$ref": "https://github.com/ElderlyGate/contracts/mankit/v1/queue-settings.schema.json#/$defs/data/properties/wait/properties/value"
             }
           },
           "allOf": [
