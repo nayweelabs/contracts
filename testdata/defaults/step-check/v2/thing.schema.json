@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.test/step/v2/thing.schema.json",
+  "$id": "https://example.test/step-check/v2/thing.schema.json",
   "type": "object",
   "required": ["apiVersion", "kind"],
   "properties": {

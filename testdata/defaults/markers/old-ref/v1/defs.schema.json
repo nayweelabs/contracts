@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/old-ref/v1/defs.schema.json",
+  "description": "The product's older version, which its new version must copy shapes from, never point into.",
+  "$defs": {
+    "size": { "enum": ["small", "medium"] }
+  }
+}
