@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v6's board data (designer/v6/board.schema.json), each field referred to there, but its styles are on designer/v7 defs elementStyle, with each thing's animation resolved, and its components and groups are on designer/v7 defs component and group, so each Link that leaves one may say its type.",
+          "description": "designer/v6's board data (designer/v6/board.schema.json), each field referred to there, but its styles are on designer/v7 defs elementStyle, with each thing's animation resolved, and its components and groups are on designer/v7 defs component and group, so each Link that leaves one may say its type; its legs and findings are on designer/v7 defs leg and blockFindings, so a leg rides a flow Link and a block's findings are its about Links', by type.",
           "type": "object",
           "properties": {
             "contents": {
@@ -105,7 +105,18 @@
               "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/journeys"
             },
             "legs": {
-              "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/legs"
+              "description": "designer/v6 board's legs, as their description says, each on designer/v7 defs leg, so a leg rides a flow Link, whatever its label.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/legs/propertyNames"
+              },
+              "additionalProperties": {
+                "description": "One flow's legs, in step order, as designer/v4 board's legs say.",
+                "type": "array",
+                "items": {
+                  "$ref": "defs.schema.json#/$defs/leg"
+                }
+              }
             },
             "requests": {
               "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/requests"
@@ -117,7 +128,14 @@
               "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/bindings"
             },
             "findings": {
-              "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/findings"
+              "description": "designer/v6 board's findings, as their description says, each on designer/v7 defs blockFindings, so what a block has attached is what its about Links tie to it, whatever their labels.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/blockFindings"
+              },
+              "propertyNames": {
+                "$ref": "../v4/board.schema.json#/allOf/1/properties/data/properties/findings/propertyNames"
+              }
             },
             "refused": {
               "$ref": "../v6/board.schema.json#/allOf/1/properties/data/properties/refused"
