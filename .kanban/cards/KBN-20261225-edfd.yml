@@ -21,7 +21,7 @@ spec:
     ## What
 
     - designer/v7 `look-list.schema.json` (kind LookList, data looks: rows) and `look.schema.json` (kind Look, the row with own and resolved), each with its sample and testdata, good and bad.
-    - One row shape, `lookRow` in designer/v7 defs: key, name, mark (built-in, custom, custom replaces built-in), for (box, line), base, file. own is v7 defs lookParts, resolved is v7 defs styleProperties, never copied.
+    - One row shape, `lookRow` in designer/v7 defs: key, name, mark (built-in, custom, custom replaces built-in), for (box, line), base, path. own is v7 defs lookParts, resolved is v7 defs lookResolved, never copied.
     - designer/v7 changes.schema.json names look create, edit and delete among its writes; forms.yaml app/v7 row and README list the new kinds.
     - Out: AnimationList and Animation (Animations MVP); designer's code.
 
