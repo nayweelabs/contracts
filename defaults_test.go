@@ -102,7 +102,7 @@ type schema struct {
 	own  bool
 }
 
-// markerCheck holds one version's own schema files to CT-RULE-7; a $ref into another folder is read for what it requires and declares, never checked, as those shapes are checked once their own new version is listed.
+// markerCheck holds one version's own schema files to CT-RULE-7; a $ref into another folder is read for what it requires and declares, never checked, as those shapes are checked once their own new version is listed. So mankit's shapes a designer version refers to, such as mankit/v5's in designer/v8, are left out: mankit/v5 is released and takes no markers.
 type markerCheck struct {
 	loader   jsonschema.URLLoader
 	folder   string
