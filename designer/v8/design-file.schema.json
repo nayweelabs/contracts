@@ -34,9 +34,9 @@
           "type": "object",
           "properties": {
             "root": {
-              "description": "The folder the code sits in, relative to the design's project, which code fields such as code.implements are read against. Left out, the design's project folder; NW_IMPL_ROOT goes over both (src/cli/internal/checks/conformance.go:53-63).",
+              "description": "The folder the code sits in, relative to the design's project, which code fields such as code.implements are read against. Left out, what NW_IMPL_ROOT says, else the design's project folder, which the reader is given; NW_IMPL_ROOT goes over a written root too (src/cli/internal/checks/conformance.go:53-66).",
               "type": "string",
-              "x-default": "product-derived"
+              "x-default": "implementation-root"
             }
           },
           "x-missing": "none"
@@ -152,7 +152,7 @@
                   "default": "rows"
                 },
                 "hexagon": {
-                  "description": "The hexagon's bands, innermost first; left out, the built-in bands Core, Ports and Adapters. Designer gives its built-in bands, each with the roles its definitions cast in that part (src/cli/internal/design/resolved.go:286-295, bandsOf).",
+                  "description": "The hexagon's bands, innermost first. Left out, the built-in bands Core, Ports and Adapters (designer/v8 builtins.json hexagon), each standing the roles the design's readings cast in its part, arc full (src/cli/internal/design/resolved.go:285-296, bandsOf).",
                   "type": "array",
                   "items": {
                     "description": "One band, whose place in the list is its identity.",
@@ -195,7 +195,7 @@
                       "label"
                     ]
                   },
-                  "x-default": "product-derived"
+                  "x-default": "bands-from-readings"
                 },
                 "spacing": {
                   "description": "How far apart the board puts what margin and padding do not: each dial multiplies one gap of the spacing unit and is never a pixel count; a dial left out is the built-in one. The air around and inside each box is its style's margin and padding (designer/v6 defs spaceStep); the dials members, groups and components of design/v4 went into them, and nw-designer project migrate moves them.",
@@ -351,7 +351,7 @@
                     "type": "object",
                     "properties": {
                       "parts": {
-                        "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one. labels draws the box's style labels (boxStyle labels) beside its title. tags drew the row of the labels a user wrote at the box's foot in designer/v2; since designer/v3 those show as style labels through the rule tags-labels, so the board resolves a listed tags as labels (dropped where labels is listed too) and nw-designer project migrate writes labels in its place; tags stays listed only so a design's written parts and a v2 reader keep their word. Left out, Designer's built-in parts for the kind (src/cli/internal/design/resolved.go:96-97 and 235, builtInParts).",
+                        "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one. labels draws the box's style labels (boxStyle labels) beside its title. tags drew the row of the labels a user wrote at the box's foot in designer/v2; since designer/v3 those show as style labels through the rule tags-labels, so the board resolves a listed tags as labels (dropped where labels is listed too) and nw-designer project migrate writes labels in its place; tags stays listed only so a design's written parts and a v2 reader keep their word. Left out, the built-in parts for the kind; a kind with none takes the design's own default node's parts, else the built-in default's (designer/v8 builtins.json parts; src/cli/internal/design/resolved.go:96-100 and 272-283, builtInParts and kindValue).",
                         "type": "array",
                         "items": {
                           "description": "One part.",
@@ -371,7 +371,7 @@
                             "labels"
                           ]
                         },
-                        "x-default": "product-derived"
+                        "x-default": "builtin-of-kind"
                       }
                     }
                   },

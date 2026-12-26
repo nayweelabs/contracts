@@ -23,9 +23,9 @@ import (
 	"golang.org/x/text/message"
 )
 
-// FS is every schema (<dir>/<version>/<name>.schema.json), sample (<dir>/<version>/samples/<name>.json) and table (<dir>/<version>/<name>.yaml).
+// FS is every schema (<dir>/<version>/<name>.schema.json), sample (<dir>/<version>/samples/<name>.json), table (<dir>/<version>/<name>.yaml) and built-in table (<dir>/<version>/builtins.json, what a product gives that the reader's rules fill from).
 //
-//go:embed */v*/*.schema.json */v*/samples/*.json */v*/*.yaml
+//go:embed */v*/*.schema.json */v*/samples/*.json */v*/*.yaml */v*/builtins.json
 var FS embed.FS
 
 const schemaSuffix = ".schema.json"

@@ -1,16 +1,19 @@
 package reader_test
 
 import (
+	"encoding/json"
+	"reflect"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
 	"go.naywee.com/contracts/v2/reader"
 )
 
-// The rules an x-default may name; contracts#334's rule-name list (defaultRules) must say the same.
+// The rules an x-default may name, the one list the marker check reads too (defaults_test.go).
 func TestRules(t *testing.T) {
-	want := []string{reader.AllWhenAbsent, reader.EarlierRuleValue, reader.LinkTypeByEnds, reader.NameFromID, reader.NameOfEntry, reader.ProductDerived, reader.SendMethodFromInitial}
+	want := []string{reader.AllWhenAbsent, reader.AnnotatingLabels, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LinkTypeByEnds, reader.NameFromID, reader.NameOfEntry, reader.OrderOfKind, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
 	if got := reader.Rules(); !slices.Equal(got, want) {
 		t.Errorf("rules %v", got)
 	}
@@ -55,18 +58,13 @@ func TestFindingsTouch(t *testing.T) {
 	}
 }
 
-// Each of Designer's rules fills its field from what its code reads (rules.go names the lines): a name from the id, a label from the key its thing is filed under, a rule's field from the rule it overrides, send's method from the request's initial one, and a value the product works out; all-when-absent and a rule with nothing to read from leave the field missing.
+// Each of Designer's rules fills its field from what its code reads (rules.go names the lines): a name from the id, a label from the key its thing is filed under, a rule's field from the rule it overrides, send's method from the request's initial one, and the code's root from the project folder; all-when-absent and a rule with nothing to read from leave the field missing.
 func TestFillByDesignersRules(t *testing.T) {
 	s := testSchema(t, "rules", "https://example.test/reader/rules/rules.schema.json")
 	earlier := map[string]map[string]any{"r1": {"description": "Risks are red."}}
 	around := reader.Around{
-		EarlierRule: func(id string) (map[string]any, bool) { r, ok := earlier[id]; return r, ok },
-		Derived: func(pointer string) (any, bool) {
-			if pointer == "/icon" {
-				return "box", true
-			}
-			return nil, false
-		},
+		EarlierRule:   func(id string) (map[string]any, bool) { r, ok := earlier[id]; return r, ok },
+		ProjectFolder: "/work/app",
 	}
 	for _, c := range []struct {
 		name, thing, want string
@@ -75,7 +73,7 @@ func TestFillByDesignersRules(t *testing.T) {
 		{
 			"every rule with something to read from",
 			`{"metadata":{"id":"a1"},"features":{"edges":{}},"views":[{}],"rules":[{"id":"r1"}],"request":{"initial":{"method":"POST"},"send":{}}}`,
-			`{"metadata":{"id":"a1","name":"a1"},"features":{"edges":{"label":"edges"}},"views":[{}],"rules":[{"id":"r1","description":"Risks are red."}],"request":{"initial":{"method":"POST"},"send":{"method":"POST"}},"icon":"box"}`,
+			`{"metadata":{"id":"a1","name":"a1"},"features":{"edges":{"label":"edges"}},"views":[{}],"rules":[{"id":"r1","description":"Risks are red."}],"request":{"initial":{"method":"POST"},"send":{"method":"POST"}},"root":"/work/app"}`,
 			around,
 		},
 		{
@@ -87,13 +85,13 @@ func TestFillByDesignersRules(t *testing.T) {
 		{
 			"a new rule, which overrides none, takes no earlier value",
 			`{"rules":[{"id":"r2"}],"request":{"send":{}}}`,
-			`{"rules":[{"id":"r2"}],"request":{"send":{}},"icon":"box"}`,
+			`{"rules":[{"id":"r2"}],"request":{"send":{}},"root":"/work/app"}`,
 			around,
 		},
 		{
 			"written fields are kept as written",
-			`{"metadata":{"id":"a1","name":"one"},"features":{"edges":{"label":"Edges"}},"views":[{"label":"v","draws":["Block"]}],"rules":[{"id":"r1","description":"Mine."}],"request":{"initial":{"method":"POST"},"send":{"method":"PUT"}},"icon":"circle"}`,
-			`{"metadata":{"id":"a1","name":"one"},"features":{"edges":{"label":"Edges"}},"views":[{"label":"v","draws":["Block"]}],"rules":[{"id":"r1","description":"Mine."}],"request":{"initial":{"method":"POST"},"send":{"method":"PUT"}},"icon":"circle"}`,
+			`{"metadata":{"id":"a1","name":"one"},"features":{"edges":{"label":"Edges"}},"views":[{"label":"v","draws":["Block"]}],"rules":[{"id":"r1","description":"Mine."}],"request":{"initial":{"method":"POST"},"send":{"method":"PUT"}},"root":"../app"}`,
+			`{"metadata":{"id":"a1","name":"one"},"features":{"edges":{"label":"Edges"}},"views":[{"label":"v","draws":["Block"]}],"rules":[{"id":"r1","description":"Mine."}],"request":{"initial":{"method":"POST"},"send":{"method":"PUT"}},"root":"../app"}`,
 			around,
 		},
 	} {
@@ -103,6 +101,135 @@ func TestFillByDesignersRules(t *testing.T) {
 				t.Fatal(err)
 			}
 			sameJSON(t, got, c.want)
+		})
+	}
+}
+
+// designer/v8's rules that fill from the built-in tables beside its schemas (builtins.json), the file itself, the readings and the machine give what Designer gives; a field nothing gives a value for stays missing.
+func TestFillByDesignerV8Builtins(t *testing.T) {
+	readings := map[string]any{
+		"hexagon":   map[string]any{"inside": []any{"domain"}, "boundary": []any{"port"}, "adapter": []any{}, "outside": []any{}},
+		"annotates": []any{"related"},
+	}
+	for _, c := range []struct {
+		name, schema, thing string
+		around              reader.Around
+		want                map[string]string
+	}{
+		{
+			"a definitions file",
+			"designer/v8/definitions-file.schema.json",
+			`{"spec":{"schemas":{"Block":{"label":"Part"},"Risk":{"class":"document","label":"R"},"Loan":{"class":"document","label":"Loan"},"Shelf":{"class":"action","label":"Shelf"}},
+			"sections":{"look":{"label":"Look"},"loan":{"label":"Loan"}},
+			"features":{"loans":{"requires":["Loan","Book","Block","Cover"]},"books":{"requires":["Book"],"whenUndefined":"invisible"},"blocks":{"requires":["Block"]}}}}`,
+			reader.Around{},
+			map[string]string{
+				"/spec/schemas/Block/order":    `6`,
+				"/spec/schemas/Block/output":   `{"columns":["id","title","place.group","place.role","status"],"wide":["code.service","code.implements"]}`,
+				"/spec/schemas/Risk/order":     `2`,
+				"/spec/schemas/Risk/output":    `{"columns":["id","title","status","severity"]}`,
+				"/spec/schemas/Loan/order":     ``,
+				"/spec/schemas/Loan/output":    `{"columns":["id","title","status","severity"]}`,
+				"/spec/schemas/Shelf/output":   `{"columns":["id","title"]}`,
+				"/spec/sections/look/icon":     `"screen"`,
+				"/spec/sections/loan/icon":     ``,
+				"/spec/features/loans/reason":  `"needs Book, Cover, which this design does not declare"`,
+				"/spec/features/books/reason":  ``,
+				"/spec/features/blocks/reason": ``,
+			},
+		},
+		{
+			"a design file",
+			"designer/v8/design-file.schema.json",
+			`{"kind":"Design","spec":{"implementation":{},"board":{"display":{},"ui":{"node":{"block":{},"risk":{},"default":{"parts":["title"]}}}}}}`,
+			reader.Around{Readings: readings, ProjectFolder: "/work/app"},
+			map[string]string{
+				"/spec/implementation/root":         `"/work/app"`,
+				"/spec/board/display/hexagon":       `[{"label":"Core","roles":["domain"],"arc":"full"},{"label":"Ports","roles":["port"],"arc":"full"},{"label":"Adapters","roles":[],"arc":"full"}]`,
+				"/spec/board/ui/node/block/parts":   `["start","trace","severity","status","icon","title","labels","caption","code","findings"]`,
+				"/spec/board/ui/node/risk/parts":    `["title"]`,
+				"/spec/board/ui/node/default/parts": `["title"]`,
+			},
+		},
+		{
+			"a design file with NW_IMPL_ROOT and no readings",
+			"designer/v8/design-file.schema.json",
+			`{"kind":"Design","spec":{"implementation":{},"board":{"display":{},"ui":{"node":{"risk":{}}}}}}`,
+			reader.Around{ProjectFolder: "/work/app", ImplRoot: " /impl "},
+			map[string]string{
+				"/spec/implementation/root":      `"/impl"`,
+				"/spec/board/display/hexagon":    ``,
+				"/spec/board/ui/node/risk/parts": `["severity","status","icon","title","labels"]`,
+			},
+		},
+		{
+			"a markers file",
+			"designer/v8/markers-file.schema.json",
+			`{"spec":{"markers":[{}]}}`,
+			reader.Around{Readings: readings},
+			map[string]string{"/spec/markers/0/via": `["related"]`},
+		},
+		{
+			"an app config",
+			"designer/v8/app-config.schema.json",
+			`{"spec":{}}`,
+			reader.Around{DataFolder: "/data/designer"},
+			map[string]string{"/spec/projects_home": `"/data/designer/projects"`},
+		},
+		{
+			"an app config with no data folder",
+			"designer/v8/app-config.schema.json",
+			`{"spec":{}}`,
+			reader.Around{},
+			map[string]string{"/spec/projects_home": ``},
+		},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			s, err := reader.Load(c.schema)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := s.Fill([]byte(c.thing), nil, c.around)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var doc any
+			if err := json.Unmarshal(got, &doc); err != nil {
+				t.Fatal(err)
+			}
+			for pointer, want := range c.want {
+				v, ok := doc, true
+				for _, token := range strings.Split(pointer, "/")[1:] {
+					switch at := v.(type) {
+					case map[string]any:
+						v, ok = at[token]
+					case []any:
+						i, err := strconv.Atoi(token)
+						ok = err == nil && i < len(at)
+						if ok {
+							v = at[i]
+						}
+					default:
+						ok = false
+					}
+					if !ok {
+						break
+					}
+				}
+				if want == "" {
+					if ok {
+						t.Errorf("%s: got %v, want it missing", pointer, v)
+					}
+					continue
+				}
+				var w any
+				if err := json.Unmarshal([]byte(want), &w); err != nil {
+					t.Fatal(err)
+				}
+				if !ok || !reflect.DeepEqual(v, w) {
+					t.Errorf("%s: got %v (there %v), want %s", pointer, v, ok, want)
+				}
+			}
 		})
 	}
 }

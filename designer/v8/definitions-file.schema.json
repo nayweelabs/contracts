@@ -119,9 +119,9 @@
                     "x-missing": "none"
                   },
                   "icon": {
-                    "description": "The section icon, drawn on its card in Properties; left out, the built-in one for the section, if there is one. Left out, the built-in section's icon of the same id (src/cli/internal/definitions/kindresolved.go:133-137, sectionLook).",
+                    "description": "The section icon, drawn on its card in Properties. Left out, the built-in section's icon of the same id, if it has one (designer/v8 builtins.json icon; src/cli/internal/definitions/kindresolved.go:133-137, sectionLook).",
                     "$ref": "defs.schema.json#/$defs/styleIconV4",
-                    "x-default": "product-derived"
+                    "x-default": "builtin-of-kind"
                   },
                   "color": {
                     "description": "The colour of the tile the section icon is drawn on; left out, none.",
@@ -258,12 +258,12 @@
                 "x-missing": "none"
               },
               "order": {
-                "description": "Where the kind sorts among the kinds; left out, its place in the declarations. Designer gives the kind's place in its built-in order of kinds (src/cli/internal/definitions/kindresolved.go:58-61).",
+                "description": "Where the kind sorts among the kinds. Left out, a built-in kind's own order when the schema has no class, else its place among the built-in kinds (designer/v8 builtins.json order and kinds); a design's own kind follows them in its file's order (src/cli/internal/definitions/kindresolved.go:58-61, raw.go:230-266).",
                 "type": "integer",
-                "x-default": "product-derived"
+                "x-default": "order-of-kind"
               },
               "output": {
-                "description": "The columns a list of the kind shows, in the terminal and on the board. Left out, the columns id and title, and for a finding kind id, title, status and severity (src/cli/internal/definitions/raw.go:194-204, Columns).",
+                "description": "The columns a list of the kind shows, in the terminal and on the board. Left out, a built-in kind's own when the schema has no class (designer/v8 builtins.json output), else the columns id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:194-215, Columns).",
                 "type": "object",
                 "properties": {
                   "columns": {
@@ -289,7 +289,7 @@
                 "required": [
                   "columns"
                 ],
-                "x-default": "product-derived"
+                "x-default": "output-from-class"
               }
             },
             "required": [
@@ -338,9 +338,9 @@
                 "x-default": "name-of-entry"
               },
               "reason": {
-                "description": "Why the feature is off when it is, in words for people. Left out, Designer writes \"needs <the missing kinds>, which this design does not declare\" (src/cli/internal/definitions/unavailable.go:36-39).",
+                "description": "Why the feature is off when it is, in words for people. Left out, Designer writes \"needs <the kinds it requires that the design does not declare>, which this design does not declare\", the built-in kinds declared too; none when it lacks nothing or is invisible (src/cli/internal/definitions/unavailable.go:15-41).",
                 "type": "string",
-                "x-default": "product-derived"
+                "x-default": "reason-from-requires"
               },
               "panel": {
                 "description": "Where the feature's own panel is offered.",
@@ -469,12 +469,12 @@
               "x-missing": "none"
             },
             "whereDocument": {
-              "description": "Which document a component's where points into; left out, the export target's own file name. Left out, the export target's own file name (src/cli/internal/definitions/builtin.go:529-530).",
+              "description": "Which document a component's where points into. Left out, none: e-designer d306d061b reads it only to show it (src/cli/internal/definitions/settings.go:43-47, cli/config.go:482), and no Go or board code works out a value for it.",
               "type": "string",
-              "x-default": "product-derived"
+              "x-missing": "none"
             },
             "register": {
-              "description": "The tables of the exported register, one per kind; left out, the built-in ones. Left out, the built-in headings, markers and columns (src/cli/internal/definitions/builtin.go:527-528).",
+              "description": "The tables of the exported register, one per kind. Left out, none: e-designer d306d061b reads it only to show it (src/cli/internal/definitions/settings.go:48-51, cli/config.go:476-481), and no Go or board code holds built-in tables for it.",
               "type": "array",
               "items": {
                 "description": "One kind's table.",
@@ -538,17 +538,17 @@
                   "columns"
                 ]
               },
-              "x-default": "product-derived"
+              "x-missing": "none"
             },
             "diagrams": {
-              "description": "The headings board:seed reads component diagrams under; left out, the two board:reverse writes. Left out, the two headings board:reverse writes (src/cli/internal/definitions/builtin.go:531-532).",
+              "description": "The headings board:seed reads component diagrams under. Left out, none: e-designer d306d061b reads it only to show it (src/cli/internal/definitions/settings.go:53-56, cli/config.go:484), and no Go or board code holds the headings.",
               "type": "array",
               "items": {
                 "description": "One heading.",
                 "type": "string",
                 "minLength": 1
               },
-              "x-default": "product-derived"
+              "x-missing": "none"
             },
             "spacing-unit": {
               "description": "The design's spacing unit in pixels, the one length margin, padding and the spacing dials are shares of (designer/v6 defs spaceStep); left out, the built-in one (designer/v6 defs spacingUnit).",

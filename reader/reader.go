@@ -40,12 +40,16 @@ type Around struct {
 	Finding func(id string) bool
 	// EarlierRule is the rule with this id that a rule of the same id overrides, as the product read it before (earlier-rule-value); nil, or false, when none is.
 	EarlierRule func(id string) (map[string]any, bool)
-	// Derived is the value the product works out for the missing field at pointer, from its built-in tables, the design or the machine (product-derived); nil, or false, when it gives none.
-	Derived func(pointer string) (any, bool)
+	// Readings is the readings the product's merged definitions give (designer config readings: hexagon, the roles cast in each part, and annotates, the link labels that attach a note), as decoded JSON (bands-from-readings, annotating-labels); nil when the product reads none.
+	Readings map[string]any
+	// DataFolder is the product's data folder on this machine (projects-in-data-folder); "" when not known.
+	DataFolder string
+	// ProjectFolder is the folder of the project the design is in, and ImplRoot what NW_IMPL_ROOT says where the product runs (implementation-root); "" when not known or not set.
+	ProjectFolder, ImplRoot string
 
-	// set by fill for the rule it asks: the holder's key in the object holding it ("" in a list or at the root), the objects holding it, nearest first, and the missing field's name and pointer
-	key, field, pointer string
-	up                  []map[string]any
+	// set by fill for the rule it asks: the holder's key in the object holding it ("" in a list or at the root), the objects holding it, nearest first, the missing field's name, and the address of the schema that names the rule
+	key, field, schema string
+	up                 []map[string]any
 }
 
 // inside is around for the value at key name of holder: name, and holder nearest of the objects holding it.
@@ -387,7 +391,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 					return nil, err
 				}
 				asked := around
-				asked.field, asked.pointer = name, at
+				asked.field = name
 				how, value, ok, err := missing(fset, t, asked, rules)
 				if err != nil {
 					return nil, fmt.Errorf("%s: %w", at, err)
@@ -480,6 +484,7 @@ func missing(set []schema, holder map[string]any, around Around, rules bool) (ho
 			if !known {
 				return "", nil, false, fmt.Errorf("x-default names %v, which is no rule in contracts (%s)", name, strings.Join(Rules(), ", "))
 			}
+			around.schema = sc.file
 			value, ok := rule(holder, around)
 			return byRule, value, ok, nil
 		case hasKey(sc.node, byDefault):

@@ -48,6 +48,6 @@
         }
       }
     },
-    "icon": { "type": "string", "x-default": "product-derived" }
+    "root": { "type": "string", "x-default": "implementation-root" }
   }
 }

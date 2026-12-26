@@ -1,6 +1,18 @@
 package reader
 
-import "slices"
+import (
+	"bytes"
+	"encoding/json"
+	"net/url"
+	"path"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+	"sync"
+
+	"go.naywee.com/contracts/v2"
+)
 
 // Rule works out a missing field's value from the rest of its thing (CT-RULE-7 x-default): holder is the object the field is missing from, as read so far, and around what the product knows of the things around it. ok is false when the rule gives no value, so the field stays missing.
 type Rule func(holder map[string]any, around Around) (value any, ok bool)
@@ -20,8 +32,24 @@ const (
 	EarlierRuleValue = "earlier-rule-value"
 	// SendMethodFromInitial: a Request's send with no method sends the request's initial method; with none, no value, and Designer reads the request as unsendable (src/cli/internal/taken/taken.go:288-305, bindingOf).
 	SendMethodFromInitial = "send-method-from-initial"
-	// ProductDerived: the value is what the product works out from its built-in tables, the design or the machine, which a reader asks it for (Around.Derived); the field's description says how.
-	ProductDerived = "product-derived"
+	// ReasonFromRequires: a feature's missing reason is "needs <the kinds it requires that the design does not declare>, which this design does not declare", the built-in kinds declared too; none when it lacks nothing or shows invisible (src/cli/internal/definitions/unavailable.go:15-41).
+	ReasonFromRequires = "reason-from-requires"
+	// OutputFromClass: a kind's missing output is its built-in kind's when the schema is written without a class, so it amends it; else id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:194-215 and 230-247).
+	OutputFromClass = "output-from-class"
+	// OrderOfKind: a kind's missing order is its built-in kind's own order when the schema is written without a class, else its place among the built-in kinds; a design's own kind follows them in its file's order, which a decoded object does not keep, so it gets none (src/cli/internal/definitions/kindresolved.go:58-61, raw.go:230-266).
+	OrderOfKind = "order-of-kind"
+	// BuiltinOfKind: a missing field is the built-in table's value for the key its thing is filed under, a section's icon or a kind's box parts; a key the table lacks takes the design's own default entry's, else the table's default, else none (src/cli/internal/definitions/kindresolved.go:133-137, src/cli/internal/design/resolved.go:272-283).
+	BuiltinOfKind = "builtin-of-kind"
+	// BandsFromReadings: missing hexagon bands are the built-in bands, each standing the roles the design's readings cast in its part, arc full (src/cli/internal/design/resolved.go:285-296, bandsOf).
+	BandsFromReadings = "bands-from-readings"
+	// AnnotatingLabels: a marker rule's missing via is the link labels the design's readings say annotate (designer/v4 markers-file: the items tied by a link whose label annotates).
+	AnnotatingLabels = "annotating-labels"
+	// ProjectsInDataFolder: a missing projects_home is projects/ in the product's data folder on this machine (src/cli/internal/appconfig/appconfig.go:62-70, ProjectsHomeKey).
+	ProjectsInDataFolder = "projects-in-data-folder"
+	// ImplementationRoot: a missing implementation.root is what NW_IMPL_ROOT says, else the design's project folder (src/cli/internal/checks/conformance.go:53-66, ImplementationRoot).
+	ImplementationRoot = "implementation-root"
+	// BoxTextColor: a style label's missing colour is the text colour of whichever box wears it, which no colour written out says, so the field stays missing (src/cli/internal/definitions/resolve.go:230-236, drawnLabels).
+	BoxTextColor = "box-text-color"
 )
 
 // ruleOf is every rule an x-default may name, by its name, the one home of each.
@@ -32,7 +60,15 @@ var ruleOf = map[string]Rule{
 	AllWhenAbsent:         allWhenAbsent,
 	EarlierRuleValue:      earlierRuleValue,
 	SendMethodFromInitial: sendMethodFromInitial,
-	ProductDerived:        productDerived,
+	ReasonFromRequires:    reasonFromRequires,
+	OutputFromClass:       outputFromClass,
+	OrderOfKind:           orderOfKind,
+	BuiltinOfKind:         builtinOfKind,
+	BandsFromReadings:     bandsFromReadings,
+	AnnotatingLabels:      annotatingLabels,
+	ProjectsInDataFolder:  projectsInDataFolder,
+	ImplementationRoot:    implementationRoot,
+	BoxTextColor:          allWhenAbsent,
 }
 
 // Rules is the name of every rule an x-default may name, sorted.
@@ -96,12 +132,165 @@ func sendMethodFromInitial(_ map[string]any, around Around) (any, bool) {
 	return method, ok && method != ""
 }
 
-// productDerived is what the product gives for the field's pointer.
-func productDerived(_ map[string]any, around Around) (any, bool) {
-	if around.Derived == nil {
+// builtinsBeside is the built-in tables (builtins.json) in the folder of the schema at address, read once a folder; nil when there are none.
+func builtinsBeside(address string) map[string]any {
+	u, err := url.Parse(address)
+	if err != nil {
+		return nil
+	}
+	dir := path.Dir(strings.TrimPrefix(u.Path, "/"))
+	if v, ok := builtinTables.Load(dir); ok {
+		return v.(map[string]any)
+	}
+	var tables map[string]any
+	if text, err := contracts.FS.ReadFile(dir + "/builtins.json"); err == nil {
+		d := json.NewDecoder(bytes.NewReader(text))
+		d.UseNumber()
+		if d.Decode(&tables) != nil {
+			tables = nil
+		}
+	}
+	builtinTables.Store(dir, tables)
+	return tables
+}
+
+var builtinTables sync.Map
+
+// builtin is the entry key of the built-in table name beside the rule's schema.
+func builtin(around Around, name, key string) (any, bool) {
+	table, _ := builtinsBeside(around.schema)[name].(map[string]any)
+	byKind, _ := table["byKind"].(map[string]any)
+	v, ok := byKind[key]
+	return clone(v), ok
+}
+
+// builtinValue is the value of the built-in table name beside the rule's schema.
+func builtinValue(around Around, name string) any {
+	table, _ := builtinsBeside(around.schema)[name].(map[string]any)
+	return table["value"]
+}
+
+// root is the object at the root of the thing the holder is in.
+func (a Around) root(holder map[string]any) map[string]any {
+	if len(a.up) == 0 {
+		return holder
+	}
+	return a.up[len(a.up)-1]
+}
+
+// reasonFromRequires is the reason Designer gives a feature that lacks a kind it requires: a kind is declared when it is built in or the file's spec.schemas names it.
+func reasonFromRequires(holder map[string]any, around Around) (any, bool) {
+	if holder["whenUndefined"] == "invisible" {
 		return nil, false
 	}
-	return around.Derived(around.pointer)
+	spec, _ := around.root(holder)["spec"].(map[string]any)
+	declared, _ := spec["schemas"].(map[string]any)
+	kinds, _ := builtinValue(around, "kinds").([]any)
+	requires, _ := holder["requires"].([]any)
+	var lacks []string
+	for _, r := range requires {
+		kind, _ := r.(string)
+		if _, ok := declared[kind]; ok || kind == "" || slices.Contains(kinds, any(kind)) {
+			continue
+		}
+		lacks = append(lacks, kind)
+	}
+	if len(lacks) == 0 {
+		return nil, false
+	}
+	return "needs " + strings.Join(lacks, ", ") + ", which this design does not declare", true
+}
+
+// outputFromClass is the built-in kind's output for a schema written without a class, else the columns its class gives.
+func outputFromClass(holder map[string]any, around Around) (any, bool) {
+	if _, whole := holder["class"]; !whole {
+		if v, ok := builtin(around, "output", around.key); ok {
+			return v, true
+		}
+	}
+	columns := []any{"id", "title"}
+	if holder["class"] == "document" {
+		columns = append(columns, "status", "severity")
+	}
+	return map[string]any{"columns": columns}, true
+}
+
+// orderOfKind is the built-in kind's own order for a schema written without a class, else its place among the built-in kinds; none for a design's own kind.
+func orderOfKind(holder map[string]any, around Around) (any, bool) {
+	if _, whole := holder["class"]; !whole {
+		if v, ok := builtin(around, "order", around.key); ok {
+			return v, true
+		}
+	}
+	kinds, _ := builtinValue(around, "kinds").([]any)
+	if i := slices.Index(kinds, any(around.key)); i >= 0 {
+		return json.Number(strconv.Itoa(i)), true
+	}
+	return nil, false
+}
+
+// builtinOfKind is the built-in table's value of the missing field for the holder's key; a key it lacks takes the design's own default entry's value, then the table's default.
+func builtinOfKind(_ map[string]any, around Around) (any, bool) {
+	if v, ok := builtin(around, around.field, around.key); ok {
+		return v, true
+	}
+	if around.key == "" {
+		return nil, false
+	}
+	if _, ok := builtin(around, around.field, "default"); !ok {
+		return nil, false
+	}
+	if len(around.up) > 0 {
+		own, _ := around.up[0]["default"].(map[string]any)
+		if v, ok := own[around.field]; ok {
+			return clone(v), true
+		}
+	}
+	return builtin(around, around.field, "default")
+}
+
+// bandsFromReadings is the built-in bands, each with the roles the readings cast in its part.
+func bandsFromReadings(_ map[string]any, around Around) (any, bool) {
+	cast, ok := around.Readings["hexagon"].(map[string]any)
+	if !ok {
+		return nil, false
+	}
+	bands, _ := builtinValue(around, "hexagon").([]any)
+	out := []any{}
+	for _, b := range bands {
+		band, _ := b.(map[string]any)
+		roles, _ := cast[partOf(band)].([]any)
+		out = append(out, map[string]any{"label": band["label"], "roles": append([]any{}, roles...), "arc": "full"})
+	}
+	return out, len(out) > 0
+}
+
+// partOf is a built-in band's hexagon part.
+func partOf(band map[string]any) string {
+	part, _ := band["part"].(string)
+	return part
+}
+
+// annotatingLabels is the link labels the readings say annotate; none when they name none, as via takes at least one.
+func annotatingLabels(_ map[string]any, around Around) (any, bool) {
+	labels, _ := around.Readings["annotates"].([]any)
+	return append([]any{}, labels...), len(labels) > 0
+}
+
+// projectsInDataFolder is projects/ in the data folder around gives.
+func projectsInDataFolder(_ map[string]any, around Around) (any, bool) {
+	if around.DataFolder == "" {
+		return nil, false
+	}
+	return filepath.Join(around.DataFolder, "projects"), true
+}
+
+// implementationRoot is NW_IMPL_ROOT, trimmed, else the design's project folder.
+func implementationRoot(_ map[string]any, around Around) (any, bool) {
+	if v := strings.TrimSpace(around.ImplRoot); v != "" {
+		return v, true
+	}
+	return around.ProjectFolder, around.ProjectFolder != ""
 }
 
 // The two link types (designer/v7 defs link.type): about says one thing is about another and has no direction; flow is a hop from one thing to the next.

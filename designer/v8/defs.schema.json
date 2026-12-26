@@ -4595,9 +4595,9 @@
           "pattern": "^(\"[^\"]+\"|[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*)*)$"
         },
         "color": {
-          "description": "The label's colour, drawn as its fill with the text in contrast; absent takes the colour of the box's text (text-color). Designer gives the box's own text colour as its style works it out (src/cli/internal/definitions/resolve.go:233-236, drawnLabels).",
+          "description": "The label's colour, drawn as its fill with the text in contrast. Left out, the colour of the text of whichever box wears it (text-color), which no colour written out says (src/cli/internal/definitions/resolve.go:230-236, drawnLabels).",
           "$ref": "#/$defs/colorName",
-          "x-default": "product-derived"
+          "x-default": "box-text-color"
         }
       },
       "required": [
