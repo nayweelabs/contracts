@@ -172,6 +172,20 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 			},
 		},
 		{
+			"a whole kind on a built-in key inherits nothing of the built-in kind (Fill does not validate, so its missing namePrefix is read too)",
+			"designer/v8/definitions-file.schema.json",
+			`{"spec":{"schemas":{"Adr":{"class":"document","properties":[]}}}}`,
+			reader.Around{},
+			map[string]string{
+				"/spec/schemas/Adr/class":      `"document"`,
+				"/spec/schemas/Adr/namePrefix": ``,
+				"/spec/schemas/Adr/meaning":    ``,
+				"/spec/schemas/Adr/sections":   ``,
+				"/spec/schemas/Adr/properties": `[]`,
+				"/spec/schemas/Adr/label":      `"Adr"`,
+			},
+		},
+		{
 			"a design file",
 			"designer/v8/design-file.schema.json",
 			`{"kind":"Design","spec":{"implementation":{},"board":{"display":{},"ui":{"node":{"block":{},"risk":{},"default":{"parts":["title"]}}}}}}`,
