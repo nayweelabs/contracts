@@ -1,0 +1,18 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261226-04e6
+  title: 'Default values 1.4b: designer v8'
+  created_at: 2026-12-26T07:54:38.103Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: in-progress
+  order: 0.5
+  tags: [feature]
+  description: "## What\n\nDefault values 1.4b: designer/v8 (from v7), a copy of v7 with every shape it reaches in designer/v4, v5 and v6 copied in, CT-RULE-7's markers on every own optional field of the design files and the answers, link.type's default named by the rule link-type-by-ends, the shared folders moved to envelope/v4, apiversion/v3, event/v3 and problem/v3, a ConfigList on mankit/v6, the upgrade step from v7 for stored design files and answers, and designer/v8 turned on in defaultsOn.\n\n## Why\n\nSo every field Designer writes or answers says what a reader uses when it is missing (CT-RULE-7, G-CODE-9). It is part of the Default values MVP, KBN-20261225-80f3 on the constitution board (a cross-board link is not possible).\n\n## Done when\n\n- [ ] designer/v8 is in, with a marker on every own optional field whose value Designer's code settles\n- [ ] link.type says x-default link-type-by-ends, its description and blockFindings saying so\n- [ ] the upgrade step from v7 writes out a v7 link's type from its label and every other changed default, tested on shortest old files\n- [ ] forms rows, README and defaultsOn list designer/v8; the marker, step, upgrade, sample, forms and closure tests pass\n- [ ] the PR body counts the optional fields and markers per kind and lists any findings for jarvis\n"
+  lifecycle:
+    active_at: 2026-12-26T07:54:42.469Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+  work:
+    agent: claude-opus-5
+    branch: feat/default-values/designer-v8
