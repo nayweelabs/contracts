@@ -1,0 +1,14 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261226-e96c
+  title: Reader fills no name the schema refuses
+  created_at: 2026-12-26T11:28:57.303Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999962747097
+  tags: [feature]
+  description: "## Why\n\nMVP Default values (D526, plan https://claude.ai/artifact/Cp3ZU1jrUuu7AXHk9haDMb). designer/v8 defs' document gives metadata.name `x-default: name-from-id`, while the same document's allOf if-then refuses a name on the Design and Definitions kinds. So the shared reader's Fill and Full gave design.yml and definitions.yml a name their own schema refuses.\n\n## What\n\n- The reader never fills a value its own schema refuses at that point: a filled field is left out where a `not` of the schemas holding for its object refuses it (the not's schema fails the object without the field and meets it with the field). General, so later rules are kept from it too; no released schema changes (CT-RULE-1).\n- Only `not` is judged: a whole-schema check would compile parts a fragment closure does not carry (app-config reaches mankit/v1 queue-settings by a fragment, and the compiler then loads its envelope).\n- Patch release: fix(reader).\n\n## Done when\n\n- [ ] Design and Definitions get no name from Fill or Full; a Block still reads its id as its name (tests)\n- [ ] CI green\n"
+  work:
+    agent: claude-opus-5-5
