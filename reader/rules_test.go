@@ -13,7 +13,7 @@ import (
 
 // The rules an x-default may name, the one list the marker check reads too (defaults_test.go).
 func TestRules(t *testing.T) {
-	want := []string{reader.AllWhenAbsent, reader.AnnotatingLabels, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LinkTypeByEnds, reader.NameFromID, reader.NameOfEntry, reader.OrderOfKind, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
+	want := []string{reader.AllWhenAbsent, reader.AnnotatingLabels, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LabelOfKind, reader.LinkTypeByEnds, reader.NameFromID, reader.NameOfEntry, reader.OrderOfKind, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
 	if got := reader.Rules(); !slices.Equal(got, want) {
 		t.Errorf("rules %v", got)
 	}
@@ -119,11 +119,15 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 		{
 			"a definitions file",
 			"designer/v8/definitions-file.schema.json",
-			`{"spec":{"schemas":{"Block":{"label":"Part"},"Risk":{"class":"document","label":"R"},"Loan":{"class":"document","label":"Loan"},"Shelf":{"class":"action","label":"Shelf"}},
+			`{"spec":{"schemas":{"Block":{},"Open":{"label":"Undecided"},"Adr":{"class":"document"},"Risk":{"class":"document","label":"R"},"Loan":{"class":"document","label":"Loan"},"Shelf":{"class":"action","label":"Shelf"}},
 			"sections":{"look":{"label":"Look"},"loan":{"label":"Loan"},"ends":{"label":"Ends"}},
 			"features":{"loans":{"requires":["Loan","Book","Block","Cover"]},"books":{"requires":["Book"],"whenUndefined":"invisible"},"blocks":{"requires":["Block"]}}}}`,
 			reader.Around{},
 			map[string]string{
+				"/spec/schemas/Block/label":    `"Building block"`,
+				"/spec/schemas/Open/label":     `"Undecided"`,
+				"/spec/schemas/Adr/label":      `"Adr"`,
+				"/spec/schemas/Shelf/label":    `"Shelf"`,
 				"/spec/schemas/Block/order":    `6`,
 				"/spec/schemas/Block/output":   `{"columns":["id","title","place.group","place.role","status"],"wide":["code.service","code.implements"]}`,
 				"/spec/schemas/Risk/order":     `2`,
@@ -162,6 +166,13 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 				"/spec/board/display/hexagon":    ``,
 				"/spec/board/ui/node/risk/parts": `["severity","status","icon","title","labels"]`,
 			},
+		},
+		{
+			"a look whose style label has no colour, which inherits the box's text colour, so nothing fills it on purpose",
+			"designer/v8/look-file.schema.json",
+			`{"spec":{"label":{"text":"\"decided\""}}}`,
+			reader.Around{},
+			map[string]string{"/spec/label/color": ``},
 		},
 		{
 			"a markers file",
@@ -232,5 +243,27 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// A style label's missing colour reads as inherit (box-text-color fills nothing): two missing colours are the same, taking out a missing one changes nothing, and a colour written out is never the same as inherit.
+func TestBoxTextColorReadsAsInherit(t *testing.T) {
+	s, err := reader.Load("designer/v8/look-file.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	missing := []byte(`{"spec":{"label":{"text":"\"decided\""}}}`)
+	written := []byte(`{"spec":{"label":{"text":"\"decided\"","color":"ink"}}}`)
+	if same, err := s.Same(missing, missing, reader.Around{}); err != nil || !same {
+		t.Errorf("two missing colours: same %v, %v; want the same", same, err)
+	}
+	if same, err := s.Same(missing, written, reader.Around{}); err != nil || same {
+		t.Errorf("missing against ink: same %v, %v; want different", same, err)
+	}
+	if changes, err := s.Changes(missing, nil, "/spec/label/color", nil, reader.Around{}); err != nil || changes {
+		t.Errorf("taking out a missing colour: changes %v, %v; want none", changes, err)
+	}
+	if changes, err := s.Changes(missing, nil, "/spec/label/color", "ink", reader.Around{}); err != nil || !changes {
+		t.Errorf("writing ink: changes %v, %v; want a change", changes, err)
 	}
 }

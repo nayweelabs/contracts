@@ -24,7 +24,7 @@ const LinkTypeByEnds = "link-type-by-ends"
 const (
 	// NameFromID: a resource's missing name is its id (src/cli/internal/design/resource.go:79-85, Name).
 	NameFromID = "name-from-id"
-	// NameOfEntry: a missing field is the key its thing is filed under in the object holding it, as a feature's label is its name (src/board/web/components/Inspector.tsx:271), a property's key its name (src/cli/internal/definitions/raw.go:217-227, KeyOf) and a kind's label its kind (src/cli/internal/definitions/kindresolved.go:54-57).
+	// NameOfEntry: a missing field is the key its thing is filed under in the object holding it, as a feature's label is its name (src/board/web/components/Inspector.tsx:271) and a property's key its name (src/cli/internal/definitions/raw.go:217-227, KeyOf).
 	NameOfEntry = "name-of-entry"
 	// AllWhenAbsent: a missing list means every one there is, now and later, which no list written out says, so the field stays missing (src/cli/internal/design/board.go:406-413, drawsOf: none written draws every kind).
 	AllWhenAbsent = "all-when-absent"
@@ -36,6 +36,8 @@ const (
 	ReasonFromRequires = "reason-from-requires"
 	// OutputFromClass: a kind's missing output is its built-in kind's when the schema is written without a class, so it amends it; else id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:194-215 and 230-247).
 	OutputFromClass = "output-from-class"
+	// LabelOfKind: a kind's missing label is the built-in kind's own label when its schema has no class, which keeps the built-in kind's fields, else the kind itself (src/cli/internal/definitions/raw.go:230-247, amendment; kindresolved.go:54-57).
+	LabelOfKind = "label-of-kind"
 	// OrderOfKind: a kind's missing order is its built-in kind's own order when the schema is written without a class, else its place among the built-in kinds; a design's own kind follows them in its file's order, which a decoded object does not keep, so it gets none (src/cli/internal/definitions/kindresolved.go:58-61, raw.go:230-266).
 	OrderOfKind = "order-of-kind"
 	// BuiltinOfKind: a missing field is the built-in table's value for the key its thing is filed under, a section's icon or a kind's box parts; a key the table lacks takes the design's own default entry's, else the table's default, else none (src/cli/internal/definitions/kindresolved.go:133-137, src/cli/internal/design/resolved.go:272-283).
@@ -48,7 +50,7 @@ const (
 	ProjectsInDataFolder = "projects-in-data-folder"
 	// ImplementationRoot: a missing implementation.root is what NW_IMPL_ROOT says, else the design's project folder (src/cli/internal/checks/conformance.go:53-66, ImplementationRoot).
 	ImplementationRoot = "implementation-root"
-	// BoxTextColor: a style label's missing colour is the text colour of whichever box wears it, which no colour written out says, so the field stays missing (src/cli/internal/definitions/resolve.go:230-236, drawnLabels).
+	// BoxTextColor: a style label's missing colour inherits the text colour of whichever box wears it, which no colour written out says, so the rule fills nothing on purpose and Same and Changes read missing as inherit, never as a colour (src/cli/internal/definitions/resolve.go:230-236, drawnLabels).
 	BoxTextColor = "box-text-color"
 )
 
@@ -62,6 +64,7 @@ var ruleOf = map[string]Rule{
 	SendMethodFromInitial: sendMethodFromInitial,
 	ReasonFromRequires:    reasonFromRequires,
 	OutputFromClass:       outputFromClass,
+	LabelOfKind:           labelOfKind,
 	OrderOfKind:           orderOfKind,
 	BuiltinOfKind:         builtinOfKind,
 	BandsFromReadings:     bandsFromReadings,
@@ -214,6 +217,16 @@ func outputFromClass(holder map[string]any, around Around) (any, bool) {
 		columns = append(columns, "status", "severity")
 	}
 	return map[string]any{"columns": columns}, true
+}
+
+// labelOfKind is the built-in kind's own label for a schema written without a class, else the kind.
+func labelOfKind(holder map[string]any, around Around) (any, bool) {
+	if _, whole := holder["class"]; !whole {
+		if v, ok := builtin(around, "label", around.key); ok {
+			return v, true
+		}
+	}
+	return nameOfEntry(holder, around)
 }
 
 // orderOfKind is the built-in kind's own order for a schema written without a class, else its place among the built-in kinds; none for a design's own kind.

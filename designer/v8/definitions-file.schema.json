@@ -232,9 +232,9 @@
                 }
               },
               "label": {
-                "description": "What the kind is called for people; left out, the kind itself. Left out, the kind, its key here (src/cli/internal/definitions/kindresolved.go:54-57).",
+                "description": "What the kind is called for people. Left out, a built-in kind's own label when the schema has no class, as Building block for Block (designer/v8 builtins.json label; src/cli/internal/definitions/raw.go:230-247, amendment), else the kind, its key here (src/cli/internal/definitions/kindresolved.go:54-57).",
                 "type": "string",
-                "x-default": "name-of-entry"
+                "x-default": "label-of-kind"
               },
               "namePrefix": {
                 "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1); every kind the design adds needs one, and check refuses a kind without it.",

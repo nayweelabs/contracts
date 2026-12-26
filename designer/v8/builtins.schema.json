@@ -4,7 +4,7 @@
   "title": "builtins",
   "description": "The form of designer/v8/builtins.json: Designer's built-in tables, each keyed and ordered as Designer's own Go table, so a reader's rules fill from it (CT-RULE-7 x-default) and a Designer test loads it and compares it to its tables one to one. Every field is required but an output's wide, which says what is missing.",
   "type": "object",
-  "required": ["$schema", "description", "kinds", "order", "output", "icon", "parts", "hexagon"],
+  "required": ["$schema", "description", "kinds", "label", "order", "output", "icon", "parts", "hexagon"],
   "additionalProperties": false,
   "properties": {
     "$schema": {
@@ -22,6 +22,11 @@
       "items": {"type": "string", "minLength": 1},
       "minItems": 1,
       "uniqueItems": true
+    },
+    "label": {
+      "description": "Each built-in kind's Label in BuiltInSchemas, by kind.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
     },
     "order": {
       "description": "Each built-in kind's Order in BuiltInSchemas, for the kinds that have one, by kind.",

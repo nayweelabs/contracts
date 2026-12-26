@@ -2,6 +2,7 @@
   "$schema": "https://schemas.naywee.com/designer/v8/builtins.schema.json",
   "description": "A short example of the built-in tables: two kinds, one section and one band.",
   "kinds": ["Block", "Group"],
+  "label": {"Block": "Building block", "Group": "Group"},
   "order": {"Block": 6},
   "output": {
     "Block": {"columns": ["id", "title", "status"], "wide": ["code.service"]},
