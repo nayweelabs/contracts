@@ -132,7 +132,7 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 		{
 			"a definitions file: a schema without a class amends its built-in kind, one with a class is the whole kind",
 			"designer/v8/definitions-file.schema.json",
-			`{"spec":{"schemas":{"Block":{},"Open":{"label":"Undecided"},"Group":{"output":{"columns":["id"]}},"Adr":{"class":"document","properties":[]},"Risk":{"class":"document","label":"R","properties":[]},"Loan":{"class":"document","label":"Loan","properties":[]},"Shelf":{"class":"action","label":"Shelf","properties":[]}},
+			`{"spec":{"schemas":{"Block":{},"Open":{"label":"Undecided"},"Group":{"output":{"columns":["id"]}},"Adr":{"class":"document","properties":[],"namePrefix":"ADX"},"Risk":{"class":"document","label":"R","properties":[],"namePrefix":"RSX"},"Loan":{"class":"document","label":"Loan","properties":[],"namePrefix":"LON"},"Shelf":{"class":"action","label":"Shelf","properties":[],"namePrefix":"SHF"}},
 			"sections":{"look":{"label":"Look"},"loan":{"label":"Loan"},"ends":{"label":"Ends"}},
 			"features":{"loans":{"requires":["Loan","Book","Block","Cover"],"type":"check"},"books":{"requires":["Book"],"type":"check","whenUndefined":"invisible"},"blocks":{"requires":["Block"],"type":"check"},"always":{"requires":[],"type":"check"}}}}`,
 			reader.Around{},
@@ -148,7 +148,6 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 				"/spec/schemas/Group/output":       `{"columns":["id"]}`,
 				"/spec/schemas/Group/properties":   `[{"presentation":"order-text","required":false},{"presentation":"group-group","required":false},{"presentation":"look-look","required":false}]`,
 				"/spec/schemas/Group/label":        `"Group"`,
-				"/spec/schemas/Adr/namePrefix":     ``,
 				"/spec/schemas/Adr/meaning":        ``,
 				"/spec/schemas/Adr/sections":       ``,
 				"/spec/schemas/Adr/order":          `6`,

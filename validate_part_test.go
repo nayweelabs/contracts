@@ -409,7 +409,9 @@ func TestADesignsOwnKindNeedsItsClass(t *testing.T) {
 		good bool
 	}{
 		{`{"schemas":{"Block":{}}}`, true},
-		{`{"schemas":{"Block":{"class":"action","properties":[]}}}`, true},
+		{`{"schemas":{"Block":{"class":"action","properties":[]}}}`, false},
+		{`{"schemas":{"Block":{"class":"action","properties":[],"namePrefix":"BLK"}}}`, true},
+		{`{"schemas":{"Design":{"class":"structure","properties":[]}}}`, true},
 		{`{"schemas":{"Block":{"class":"action"}}}`, false},
 		{`{"schemas":{"Cart":{"label":"Cart"}}}`, false},
 		{`{"schemas":{"Cart":{"label":"Cart","properties":[]}}}`, false},

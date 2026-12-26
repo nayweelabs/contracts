@@ -200,8 +200,22 @@
           "description": "What each kind declares, by the kind, so no second field can disagree with it. A built-in kind's key may leave its class out, to amend that kind; any other key is a kind the design adds, which needs a class, properties and a namePrefix, as Designer refuses a schema whose kind has no class or no properties list after the merge (src/cli/internal/definitions/check.go:202-208), and a kind of its own with no namePrefix (check.go:617-618, namePrefixProblems; such a kind is left out of the resolved kinds, kindresolved.go:46-52). idPrefix is design/v2's and refused (check.go:614-615). palette is design/v2's too: Designer's upgrade moves it into a style (up.go:181-186, upgrade.go:1200-1214); in a file already on this form Designer refuses none, only checks that it gives fill, border and text (check.go:262-274), and draws nothing from it.",
           "type": "object",
           "patternProperties": {
-            "^(Block|Contradiction|Risk|Open|Question|Suggestion|Adr|Group|Link|Flow|Suite|Request|Design)$": {
-              "description": "A built-in kind (designer/v8 builtins.json kinds): amended when its class is left out, replaced whole when it is written.",
+            "^(Block|Contradiction|Risk|Open|Question|Suggestion|Adr|Group|Link|Flow|Suite|Request)$": {
+              "description": "A built-in kind with a name prefix (designer/v8 builtins.json kinds and namePrefix): amended when its class is left out; replaced whole when it is written, and then it needs its own namePrefix, as the kind replacing it keeps none of the built-in kind's (src/cli/internal/definitions/raw.go:236-238, amendment) and Designer leaves a kind with no namePrefix out (kindresolved.go:46-52; check to refuse it: designer card KBN-20261226-55d3).",
+              "$ref": "#/$defs/kindSchema",
+              "if": {
+                "required": [
+                  "class"
+                ]
+              },
+              "then": {
+                "required": [
+                  "namePrefix"
+                ]
+              }
+            },
+            "^Design$": {
+              "description": "The built-in Design: amended when its class is left out, replaced whole when it is written; it takes no namePrefix, as design.yml, its one document, takes no name (src/cli/internal/definitions/kindresolved.go:47-51, builtin.go:384-390).",
               "$ref": "#/$defs/kindSchema"
             }
           },
@@ -558,7 +572,7 @@
           "x-default": "amends-builtin-kind"
         },
         "namePrefix": {
-          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1). Left out, a schema without a class keeps its built-in kind's, as BLK for Block (designer/v8 builtins.json namePrefix; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a whole kind of a built-in key has none, and a kind the design adds needs one, as check refuses it without (src/cli/internal/definitions/check.go:617-618; kindresolved.go:46-52 leaves it out).",
+          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1). Left out, a schema without a class keeps its built-in kind's, as BLK for Block (designer/v8 builtins.json namePrefix; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment). A schema with a class needs one, on a built-in key too, as it replaces the built-in kind whole (raw.go:236-238) and Designer leaves a kind with no namePrefix out of the resolved kinds (kindresolved.go:46-52); check refuses a kind the design adds without one (check.go:617-618), and refusing one on a built-in key is designer card KBN-20261226-55d3, still to come. The built-in Design, the one exception, takes none (kindresolved.go:47-51, builtin.go:384-390).",
           "type": "string",
           "pattern": "^[A-Z][A-Z0-9]*$",
           "x-default": "amends-builtin-kind"
