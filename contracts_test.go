@@ -417,7 +417,7 @@ func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			isEvent := strings.Contains(string(raw), "event/v1/event.schema.json") || strings.Contains(string(raw), "event/v2/event.schema.json")
+			isEvent := strings.Contains(string(raw), "event/v1/event.schema.json") || strings.Contains(string(raw), "event/v2/event.schema.json") || strings.Contains(string(raw), "event/v3/event.schema.json")
 			if isEvent && !listed[path] {
 				t.Errorf("%s is an event schema that no catalog in %s lists", path, dir)
 			}
