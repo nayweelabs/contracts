@@ -10,7 +10,8 @@ import (
 
 // The rules an x-default may name; contracts#334's rule-name list (defaultRules) must say the same.
 func TestRules(t *testing.T) {
-	if got := reader.Rules(); !slices.Equal(got, []string{reader.LinkTypeByEnds}) {
+	want := []string{reader.AllWhenAbsent, reader.EarlierRuleValue, reader.LinkTypeByEnds, reader.NameFromID, reader.NameOfEntry, reader.ProductDerived, reader.SendMethodFromInitial}
+	if got := reader.Rules(); !slices.Equal(got, want) {
 		t.Errorf("rules %v", got)
 	}
 }
@@ -51,5 +52,57 @@ func TestFindingsTouch(t *testing.T) {
 	f := reader.Findings{"Risk": true}
 	if !f.Touch("Risk", "Block") || !f.Touch("Block", "Risk") || f.Touch("Block", "Block") {
 		t.Error("Touch reads a finding at neither end or misses one")
+	}
+}
+
+// Each of Designer's rules fills its field from what its code reads (rules.go names the lines): a name from the id, a label from the key its thing is filed under, a rule's field from the rule it overrides, send's method from the request's initial one, and a value the product works out; all-when-absent and a rule with nothing to read from leave the field missing.
+func TestFillByDesignersRules(t *testing.T) {
+	s := testSchema(t, "rules", "https://example.test/reader/rules/rules.schema.json")
+	earlier := map[string]map[string]any{"r1": {"description": "Risks are red."}}
+	around := reader.Around{
+		EarlierRule: func(id string) (map[string]any, bool) { r, ok := earlier[id]; return r, ok },
+		Derived: func(pointer string) (any, bool) {
+			if pointer == "/icon" {
+				return "box", true
+			}
+			return nil, false
+		},
+	}
+	for _, c := range []struct {
+		name, thing, want string
+		around            reader.Around
+	}{
+		{
+			"every rule with something to read from",
+			`{"metadata":{"id":"a1"},"features":{"edges":{}},"views":[{}],"rules":[{"id":"r1"}],"request":{"initial":{"method":"POST"},"send":{}}}`,
+			`{"metadata":{"id":"a1","name":"a1"},"features":{"edges":{"label":"edges"}},"views":[{}],"rules":[{"id":"r1","description":"Risks are red."}],"request":{"initial":{"method":"POST"},"send":{"method":"POST"}},"icon":"box"}`,
+			around,
+		},
+		{
+			"nothing to read from leaves each field missing",
+			`{"metadata":{},"rules":[{"id":"r2"}],"request":{"initial":{},"send":{}}}`,
+			`{"metadata":{},"rules":[{"id":"r2"}],"request":{"initial":{},"send":{}}}`,
+			reader.Around{},
+		},
+		{
+			"a new rule, which overrides none, takes no earlier value",
+			`{"rules":[{"id":"r2"}],"request":{"send":{}}}`,
+			`{"rules":[{"id":"r2"}],"request":{"send":{}},"icon":"box"}`,
+			around,
+		},
+		{
+			"written fields are kept as written",
+			`{"metadata":{"id":"a1","name":"one"},"features":{"edges":{"label":"Edges"}},"views":[{"label":"v","draws":["Block"]}],"rules":[{"id":"r1","description":"Mine."}],"request":{"initial":{"method":"POST"},"send":{"method":"PUT"}},"icon":"circle"}`,
+			`{"metadata":{"id":"a1","name":"one"},"features":{"edges":{"label":"Edges"}},"views":[{"label":"v","draws":["Block"]}],"rules":[{"id":"r1","description":"Mine."}],"request":{"initial":{"method":"POST"},"send":{"method":"PUT"}},"icon":"circle"}`,
+			around,
+		},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, err := s.Fill([]byte(c.thing), nil, c.around)
+			if err != nil {
+				t.Fatal(err)
+			}
+			sameJSON(t, got, c.want)
+		})
 	}
 }

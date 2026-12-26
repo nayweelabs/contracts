@@ -38,6 +38,20 @@ type Step func(older []byte) ([]byte, error)
 type Around struct {
 	// Finding says whether the thing with this id is a finding (link-type-by-ends); nil when no thing is.
 	Finding func(id string) bool
+	// EarlierRule is the rule with this id that a rule of the same id overrides, as the product read it before (earlier-rule-value); nil, or false, when none is.
+	EarlierRule func(id string) (map[string]any, bool)
+	// Derived is the value the product works out for the missing field at pointer, from its built-in tables, the design or the machine (product-derived); nil, or false, when it gives none.
+	Derived func(pointer string) (any, bool)
+
+	// set by fill for the rule it asks: the holder's key in the object holding it ("" in a list or at the root), the objects holding it, nearest first, and the missing field's name and pointer
+	key, field, pointer string
+	up                  []map[string]any
+}
+
+// inside is around for the value at key name of holder: name, and holder nearest of the objects holding it.
+func (a Around) inside(holder map[string]any, name string) Around {
+	a.key, a.up = name, append([]map[string]any{holder}, a.up...)
+	return a
 }
 
 // Field is one field to write into a thing: where, as a JSON pointer (RFC 6901) from the thing's root, and its value, decoded from JSON with numbers as json.Number; json.Number is a string type, so a product's writer must write it as a number, not as a quoted string.
@@ -348,7 +362,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 			if err != nil {
 				return nil, err
 			}
-			if t[name], err = s.fill(t[name], below, ptr+"/"+jsonptr.Escape(name), record, bare, around); err != nil {
+			if t[name], err = s.fill(t[name], below, ptr+"/"+jsonptr.Escape(name), record, bare, around.inside(t, name)); err != nil {
 				return nil, err
 			}
 			if bare && isNone(t[name]) {
@@ -372,7 +386,9 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				if err != nil {
 					return nil, err
 				}
-				how, value, ok, err := missing(fset, t, around, rules)
+				asked := around
+				asked.field, asked.pointer = name, at
+				how, value, ok, err := missing(fset, t, asked, rules)
 				if err != nil {
 					return nil, fmt.Errorf("%s: %w", at, err)
 				}
@@ -382,7 +398,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				if !ok {
 					continue
 				}
-				if t[name], err = s.fill(clone(value), fields[name], at, nil, bare, around); err != nil {
+				if t[name], err = s.fill(clone(value), fields[name], at, nil, bare, around.inside(t, name)); err != nil {
 					return nil, err
 				}
 				if record != nil {
@@ -400,7 +416,9 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 					below = append(below, sc.at("items"))
 				}
 			}
-			if t[i], err = s.fill(t[i], below, ptr+"/"+strconv.Itoa(i), record, bare, around); err != nil {
+			item := around
+			item.key = ""
+			if t[i], err = s.fill(t[i], below, ptr+"/"+strconv.Itoa(i), record, bare, item); err != nil {
 				return nil, err
 			}
 		}

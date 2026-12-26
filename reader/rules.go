@@ -8,9 +8,31 @@ type Rule func(holder map[string]any, around Around) (value any, ok bool)
 // LinkTypeByEnds is the rule an untyped Link's type is read by in Designer's first version with markers: about when a finding is at either end, else no value.
 const LinkTypeByEnds = "link-type-by-ends"
 
+// The rules Designer's fields that its code works out are read by, each from Designer's code as e-designer d306d061b has it; the field's description names the line.
+const (
+	// NameFromID: a resource's missing name is its id (src/cli/internal/design/resource.go:79-85, Name).
+	NameFromID = "name-from-id"
+	// NameOfEntry: a missing field is the key its thing is filed under in the object holding it, as a feature's label is its name (src/board/web/components/Inspector.tsx:271), a property's key its name (src/cli/internal/definitions/raw.go:217-227, KeyOf) and a kind's label its kind (src/cli/internal/definitions/kindresolved.go:54-57).
+	NameOfEntry = "name-of-entry"
+	// AllWhenAbsent: a missing list means every one there is, now and later, which no list written out says, so the field stays missing (src/cli/internal/design/board.go:406-413, drawsOf: none written draws every kind).
+	AllWhenAbsent = "all-when-absent"
+	// EarlierRuleValue: a rule that overrides one of the same id keeps the earlier rule's value of a field it leaves out; a new rule gives none, and Designer says it is not used (src/cli/internal/definitions/styles.go:607-636).
+	EarlierRuleValue = "earlier-rule-value"
+	// SendMethodFromInitial: a Request's send with no method sends the request's initial method; with none, no value, and Designer reads the request as unsendable (src/cli/internal/taken/taken.go:288-305, bindingOf).
+	SendMethodFromInitial = "send-method-from-initial"
+	// ProductDerived: the value is what the product works out from its built-in tables, the design or the machine, which a reader asks it for (Around.Derived); the field's description says how.
+	ProductDerived = "product-derived"
+)
+
 // ruleOf is every rule an x-default may name, by its name, the one home of each.
 var ruleOf = map[string]Rule{
-	LinkTypeByEnds: linkTypeByEnds,
+	LinkTypeByEnds:        linkTypeByEnds,
+	NameFromID:            nameFromID,
+	NameOfEntry:           nameOfEntry,
+	AllWhenAbsent:         allWhenAbsent,
+	EarlierRuleValue:      earlierRuleValue,
+	SendMethodFromInitial: sendMethodFromInitial,
+	ProductDerived:        productDerived,
 }
 
 // Rules is the name of every rule an x-default may name, sorted.
@@ -32,6 +54,54 @@ func linkTypeByEnds(holder map[string]any, around Around) (any, bool) {
 		return t.Type, true
 	}
 	return nil, false
+}
+
+// nameFromID is the holder's id, as Designer's Name falls back to ID.
+func nameFromID(holder map[string]any, _ Around) (any, bool) {
+	id, _ := holder["id"].(string)
+	return id, id != ""
+}
+
+// nameOfEntry is the key the holder is filed under in the object holding it; none in a list or at the root.
+func nameOfEntry(_ map[string]any, around Around) (any, bool) {
+	return around.key, around.key != ""
+}
+
+// allWhenAbsent gives no value: a missing list is every one, which the field says by staying missing.
+func allWhenAbsent(map[string]any, Around) (any, bool) {
+	return nil, false
+}
+
+// earlierRuleValue is the missing field's value in the earlier rule of the holder's id, as around gives it.
+func earlierRuleValue(holder map[string]any, around Around) (any, bool) {
+	id, _ := holder["id"].(string)
+	if around.EarlierRule == nil || id == "" {
+		return nil, false
+	}
+	earlier, ok := around.EarlierRule(id)
+	if !ok {
+		return nil, false
+	}
+	value, ok := earlier[around.field]
+	return value, ok
+}
+
+// sendMethodFromInitial is the initial method of the Request holding send: Designer sends send.method when it is not empty, else initial.method.
+func sendMethodFromInitial(_ map[string]any, around Around) (any, bool) {
+	if len(around.up) == 0 {
+		return nil, false
+	}
+	initial, _ := around.up[0]["initial"].(map[string]any)
+	method, ok := initial["method"].(string)
+	return method, ok && method != ""
+}
+
+// productDerived is what the product gives for the field's pointer.
+func productDerived(_ map[string]any, around Around) (any, bool) {
+	if around.Derived == nil {
+		return nil, false
+	}
+	return around.Derived(around.pointer)
 }
 
 // The two link types (designer/v7 defs link.type): about says one thing is about another and has no direction; flow is a hop from one thing to the next.
