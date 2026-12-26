@@ -1,0 +1,33 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "data": {
+    "boardBranch": "main",
+    "branch": "main",
+    "commit": "3f9a0c1",
+    "dirty": false,
+    "offBoard": false,
+    "running": {
+      "branch": "main",
+      "commit": "0a61e56",
+      "dirty": false,
+      "released": true,
+      "source": "stamp",
+      "tag": "v6.17.0",
+      "version": "6.17.0"
+    },
+    "since": {
+      "ahead": 3,
+      "tag": "v6.16.0"
+    },
+    "updatedAt": 1763280000000,
+    "updatedWhat": "block/1684a71719b86a3f63ec6a9006ac0f27.yml"
+  },
+  "errors": [],
+  "kind": "Meta",
+  "source": {
+    "app": "designer",
+    "contract": "v8",
+    "name": "default",
+    "version": "6.17.0"
+  }
+}

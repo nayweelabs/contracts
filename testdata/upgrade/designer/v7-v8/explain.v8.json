@@ -1,0 +1,44 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "data": [
+    {
+      "as": "property",
+      "steps": [
+        {
+          "name": "severity",
+          "namespace": "vocabulary",
+          "section": "vocabulary",
+          "selected": false,
+          "source": "built-in",
+          "via": "values"
+        },
+        {
+          "name": "severity",
+          "namespace": "property",
+          "section": "properties",
+          "selected": true,
+          "source": "built-in"
+        }
+      ]
+    },
+    {
+      "as": "resource",
+      "steps": [
+        {
+          "file": "block/f66a32b5234c46eb408ce45e62ab6d43.yml",
+          "name": "f66a32b5234c46eb408ce45e62ab6d43",
+          "namespace": "resource",
+          "selected": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "kind": "Explain",
+  "source": {
+    "app": "designer",
+    "contract": "v8",
+    "name": "shop",
+    "version": "11.0.0"
+  }
+}

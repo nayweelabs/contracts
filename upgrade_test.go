@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"go.naywee.com/contracts/v2"
+	"go.naywee.com/contracts/v2/reader"
 )
 
 // steps is every upgrade step by its folder in testdata/upgrade, with the schema of the version it reads and the version it makes, each by the answer's kind.
@@ -18,13 +19,16 @@ var steps = map[string]struct {
 	step     func([]byte) ([]byte, error)
 	from, to func(kind string) string
 }{
-	"envelope/v1-v2":       {contracts.UpgradeEnvelope, fixed("envelope/v1/envelope.schema.json"), fixed("envelope/v2/envelope.schema.json")},
-	"designer/v1-v2":       {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
-	"designer/v2-v3":       {contracts.UpgradeDesignerV3, designerSchema("v2"), designerSchema("v3")},
-	"designer/v3-v4":       {contracts.UpgradeDesignerV4, designerSchema("v3"), designerSchema("v4")},
-	"designer/v4-v5":       {contracts.UpgradeDesignerV5, designerSchema("v4"), designerSchema("v5")},
-	"designer/v5-v6":       {contracts.UpgradeDesignerV6, designerSchema("v5"), designerSchema("v6")},
-	"designer/v6-v7":       {contracts.UpgradeDesignerV7, designerSchema("v6"), designerSchema("v7")},
+	"envelope/v1-v2": {contracts.UpgradeEnvelope, fixed("envelope/v1/envelope.schema.json"), fixed("envelope/v2/envelope.schema.json")},
+	"designer/v1-v2": {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
+	"designer/v2-v3": {contracts.UpgradeDesignerV3, designerSchema("v2"), designerSchema("v3")},
+	"designer/v3-v4": {contracts.UpgradeDesignerV4, designerSchema("v3"), designerSchema("v4")},
+	"designer/v4-v5": {contracts.UpgradeDesignerV5, designerSchema("v4"), designerSchema("v5")},
+	"designer/v5-v6": {contracts.UpgradeDesignerV6, designerSchema("v5"), designerSchema("v6")},
+	"designer/v6-v7": {contracts.UpgradeDesignerV7, designerSchema("v6"), designerSchema("v7")},
+	"designer/v7-v8": {contracts.UpgradeDesignerV8, designerSchema("v7"), designerSchema("v8")},
+	// One file of a design, read with Designer's built-in features.edges: calls traverses, related annotates.
+	"design-file/v5-v6":    {reader.UpgradeDesignFileV6(strings.ToLower, map[string]bool{"related": true}, map[string]bool{"calls": true}), designFile(0), designFile(1)},
 	"mankit/v1-v2":         {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"rule-kit/v1-v2":       {contracts.UpgradeRuleKitRule, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v2/rule.schema.json")},
@@ -51,6 +55,14 @@ var steps = map[string]struct {
 	"apiversion/v2-v3":  {contracts.UpgradeFormsV3, fixed("apiversion/v2/forms.schema.json"), fixed("apiversion/v3/forms.schema.json")},
 	// A license payload, moved for nw-licenser to sign again, as a signed file cannot be.
 	"license-payload/v3-v4": {contracts.UpgradeLicensePayload, fixed("mankit/v3/license-payload.schema.json"), fixed("mankit/v5/license-payload.schema.json")},
+}
+
+// designFile is the schema of a design file kind at design/v5 (0) or design/v6 (1).
+func designFile(form int) func(string) string {
+	return func(kind string) string {
+		from, to := reader.DesignFileSchemas(kind)
+		return []string{from, to}[form]
+	}
 }
 
 func fixed(schema string) func(string) string { return func(string) string { return schema } }
