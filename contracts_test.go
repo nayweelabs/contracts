@@ -622,7 +622,16 @@ func TestMoreSamplesAreTaken(t *testing.T) {
 	}
 }
 
-// Each file in testdata/bad/<dir>/<version>/<kind>/ must fail <dir>/<version>/<kind>.schema.json; one whose name starts with parse- is instead a .yaml file YAML cannot read, which a reader refuses as a whole before any schema.
+// parseErrors is, for each parse- sample, a part of the error YAML must give for it, so the case fails for the reason its name says and not for a typo elsewhere in the file.
+var parseErrors = map[string]string{
+	"parse-duplicate-key.yaml":                  "already defined",
+	"parse-two-keys-on-one-line.yaml":           "mapping values are not allowed",
+	"parse-unquoted-filter-path-in-braces.yaml": "did not find expected ',' or '}'",
+	"parse-unquoted-question-badge.yaml":        "mapping keys are not allowed in this context",
+	"parse-unquoted-star.yaml":                  "did not find expected alphabetic or numeric character",
+}
+
+// Each file in testdata/bad/<dir>/<version>/<kind>/ must fail <dir>/<version>/<kind>.schema.json; one whose name starts with parse- is instead a .yaml file YAML cannot read, which a reader refuses as a whole before any schema, with the error parseErrors names for it.
 func TestBrokenSamplesAreRefused(t *testing.T) {
 	c := compiler(t)
 	cases, _ := sampleCases("bad")
@@ -643,6 +652,13 @@ func TestBrokenSamplesAreRefused(t *testing.T) {
 			case unreadable && err == nil:
 				t.Fatal("a parse- sample is one YAML cannot read, and this one was read")
 			case unreadable:
+				want, ok := parseErrors[filepath.Base(path)]
+				if !ok {
+					t.Fatal("a parse- sample needs the error it expects in parseErrors")
+				}
+				if !strings.Contains(err.Error(), want) {
+					t.Fatalf("YAML refused it with %q, not with %q", err, want)
+				}
 				return
 			case err != nil:
 				t.Fatal(err)

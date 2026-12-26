@@ -1,0 +1,8 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: event-in-given
+spec:
+  given: [Card, onCreate]
+  then:
+    - looks: warning
