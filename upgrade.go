@@ -187,7 +187,7 @@ var ruleV3Codes = map[string]string{
 	"not_value":    "a when.data text that starts with !: v3 reads it as not this value",
 	"star_value":   `a when.data text "*": v3 reads it as every value`,
 	"event_id":     "a placeholder {id}: the Event kind has no id fact (rule-kit/v3 defs eventFacts)",
-	"notify_word":  "a notify.as word other than info, warning, error and success, the only meanings v3 has (rule-kit/v3 defs meaning)",
+	"notify_word":  "a notify.as word that is not one of the meanings in rule-kit/v3 defs meaning",
 	"bad_template": "a text in an event action's data that is not a v2 template, so its placeholders cannot be moved",
 	"number_form":  "a when.data number not in its plain form (7.0, 1e3, -0): v2 matches it by value, v3 compares it as text, as written (N2), so it would stop matching the plain number",
 }
