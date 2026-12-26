@@ -156,18 +156,19 @@ func builtinsBeside(address string) map[string]any {
 
 var builtinTables sync.Map
 
-// builtin is the entry key of the built-in table name beside the rule's schema.
+// builtin is the entry key of the built-in table name beside the rule's schema; an empty text is Designer's none (a built-in section without an icon).
 func builtin(around Around, name, key string) (any, bool) {
 	table, _ := builtinsBeside(around.schema)[name].(map[string]any)
-	byKind, _ := table["byKind"].(map[string]any)
-	v, ok := byKind[key]
+	v, ok := table[key]
+	if v == "" {
+		return nil, false
+	}
 	return clone(v), ok
 }
 
-// builtinValue is the value of the built-in table name beside the rule's schema.
+// builtinValue is the built-in table name beside the rule's schema.
 func builtinValue(around Around, name string) any {
-	table, _ := builtinsBeside(around.schema)[name].(map[string]any)
-	return table["value"]
+	return builtinsBeside(around.schema)[name]
 }
 
 // root is the object at the root of the thing the holder is in.

@@ -1,44 +1,27 @@
 {
-  "description": "Designer's built-in tables as e-designer d306d061b has them, copied once here so a reader fills designer/v8's fields from them without asking Designer (CT-RULE-7 x-default). Each table says the Go lines it is copied from, under src/cli/internal; the rules that read them are reader's rules.go.",
-  "kinds": {
-    "from": "definitions/builtin.go:286-290, builtInSchemaOrder: the built-in kinds in the order the board lists them, where a design's own kinds follow",
-    "value": ["Block", "Contradiction", "Risk", "Open", "Question", "Suggestion", "Adr", "Group", "Link", "Flow", "Suite", "Request", "Design"]
-  },
-  "order": {
-    "from": "definitions/builtin.go:264-275 and 283-284, the order a built-in kind's own schema gives (the five findings and the ADR 0 to 5, Block 6), which a schema written without a class keeps (definitions/raw.go:230-247, amendment); else its place in kinds (definitions/kindresolved.go:58-61)",
-    "byKind": {"Contradiction": 0, "Risk": 1, "Open": 2, "Question": 3, "Suggestion": 4, "Adr": 5, "Block": 6}
-  },
+  "$schema": "https://schemas.naywee.com/designer/v8/builtins.schema.json",
+  "description": "Designer's built-in tables as e-designer d306d061b has them, copied here so a reader fills designer/v8's fields from them without asking Designer (CT-RULE-7 x-default), each with Designer's keys in Designer's order so a Designer test compares them one to one. From src/cli/internal: kinds is builtInSchemaOrder (definitions/builtin.go:287-290); order is each kind's Order in BuiltInSchemas (definitions/builtin.go:293-392, Block's blockOrder at 284, a finding's at 265-279), for the kinds that have one; output is each kind's Output in BuiltInSchemas (definitions/builtin.go:293-392, a finding's at 277, titled at 281); icon is each section's Icon in BuiltInSections (definitions/builtin.go:26-41), empty where a section has none; parts is builtInParts (design/resolved.go:97-100); hexagon is hexagonBands (design/resolved.go:109). The rules that read them are reader's rules.go.",
+  "kinds": ["Block", "Contradiction", "Risk", "Open", "Question", "Suggestion", "Adr", "Group", "Link", "Flow", "Suite", "Request", "Design"],
+  "order": {"Block": 6, "Contradiction": 0, "Risk": 1, "Open": 2, "Question": 3, "Suggestion": 4, "Adr": 5},
   "output": {
-    "from": "definitions/builtin.go:264-281 and 296-392, each built-in kind's Output, which a schema written without a class keeps (definitions/raw.go:230-247, amendment); a kind with none here reads by its class (definitions/raw.go:194-215, Columns)",
-    "byKind": {
-      "Block": {"columns": ["id", "title", "place.group", "place.role", "status"], "wide": ["code.service", "code.implements"]},
-      "Contradiction": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
-      "Risk": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
-      "Open": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
-      "Question": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
-      "Suggestion": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
-      "Adr": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
-      "Group": {"columns": ["id", "title", "order"]},
-      "Link": {"columns": ["id", "from", "label", "to"]},
-      "Flow": {"columns": ["id", "title"]},
-      "Suite": {"columns": ["id", "title"]},
-      "Request": {"columns": ["id", "title"]},
-      "Design": {"columns": ["id", "title"]}
-    }
+    "Block": {"columns": ["id", "title", "place.group", "place.role", "status"], "wide": ["code.service", "code.implements"]},
+    "Contradiction": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
+    "Risk": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
+    "Open": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
+    "Question": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
+    "Suggestion": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
+    "Adr": {"columns": ["id", "title", "status", "severity"], "wide": ["labels", "source.where"]},
+    "Group": {"columns": ["id", "title", "order"]},
+    "Link": {"columns": ["id", "from", "label", "to"]},
+    "Flow": {"columns": ["id", "title"]},
+    "Suite": {"columns": ["id", "title"]},
+    "Request": {"columns": ["id", "title"]},
+    "Design": {"columns": ["id", "title"]}
   },
-  "icon": {
-    "from": "definitions/builtin.go:25-40, BuiltInSections: the icon of the built-in section of the same id (definitions/kindresolved.go:133-137, sectionLook); a section with none here has no icon",
-    "byKind": {"what-it-is": "question", "where-it-sits": "globe", "look": "screen", "state": "decision", "contract": "document", "code": "code", "source": "server"}
-  },
+  "icon": {"what-it-is": "question", "where-it-sits": "globe", "look": "screen", "state": "decision", "contract": "document", "code": "code", "source": "server", "ends": "", "type": "", "badge": "", "route": "", "override": ""},
   "parts": {
-    "from": "design/resolved.go:96-100, builtInParts: what a kind's box shows; a kind not here takes the design's own default node's parts, else the built-in default's (design/resolved.go:272-283, kindValue)",
-    "byKind": {
-      "default": ["severity", "status", "icon", "title", "labels"],
-      "block": ["start", "trace", "severity", "status", "icon", "title", "labels", "caption", "code", "findings"]
-    }
+    "default": ["severity", "status", "icon", "title", "labels"],
+    "block": ["start", "trace", "severity", "status", "icon", "title", "labels", "caption", "code", "findings"]
   },
-  "hexagon": {
-    "from": "design/resolved.go:108-109, hexagonBands, and 285-296, bandsOf: the built-in bands, innermost first, each standing the roles the design casts in its part, with the arc full (design/board.go:43, ringArcs)",
-    "value": [{"label": "Core", "part": "inside"}, {"label": "Ports", "part": "boundary"}, {"label": "Adapters", "part": "adapter"}]
-  }
+  "hexagon": [{"label": "Core", "part": "inside"}, {"label": "Ports", "part": "boundary"}, {"label": "Adapters", "part": "adapter"}]
 }

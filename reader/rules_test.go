@@ -120,7 +120,7 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 			"a definitions file",
 			"designer/v8/definitions-file.schema.json",
 			`{"spec":{"schemas":{"Block":{"label":"Part"},"Risk":{"class":"document","label":"R"},"Loan":{"class":"document","label":"Loan"},"Shelf":{"class":"action","label":"Shelf"}},
-			"sections":{"look":{"label":"Look"},"loan":{"label":"Loan"}},
+			"sections":{"look":{"label":"Look"},"loan":{"label":"Loan"},"ends":{"label":"Ends"}},
 			"features":{"loans":{"requires":["Loan","Book","Block","Cover"]},"books":{"requires":["Book"],"whenUndefined":"invisible"},"blocks":{"requires":["Block"]}}}}`,
 			reader.Around{},
 			map[string]string{
@@ -133,6 +133,7 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 				"/spec/schemas/Shelf/output":   `{"columns":["id","title"]}`,
 				"/spec/sections/look/icon":     `"screen"`,
 				"/spec/sections/loan/icon":     ``,
+				"/spec/sections/ends/icon":     ``,
 				"/spec/features/loans/reason":  `"needs Book, Cover, which this design does not declare"`,
 				"/spec/features/books/reason":  ``,
 				"/spec/features/blocks/reason": ``,
