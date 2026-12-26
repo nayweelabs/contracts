@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: decided-look
+spec:
+  given:
+    - Card
+    - status: decided
+  when:
+  then:
+    - looks: status-decided

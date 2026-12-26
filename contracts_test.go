@@ -596,10 +596,10 @@ func TestNoSamplesWithoutSchemas(t *testing.T) {
 	}
 }
 
-// Each file in testdata/good/<dir>/<version>/<kind>/ must meet <dir>/<version>/<kind>.schema.json: the shapes a schema takes beyond its one sample.
+// Each file in testdata/good/<dir>/<version>/<kind>/ must meet <dir>/<version>/<kind>.schema.json: the shapes a schema takes beyond its one sample. A .yaml file is a file a person writes, read as YAML first.
 func TestMoreSamplesAreTaken(t *testing.T) {
 	c := compiler(t)
-	cases, err := filepath.Glob("testdata/good/*/*/*/*.json")
+	cases, err := sampleCases("good")
 	if err != nil || len(cases) == 0 {
 		t.Fatalf("no more samples found: %v", err)
 	}
@@ -611,17 +611,30 @@ func TestMoreSamplesAreTaken(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err := schema.Validate(readJSON(t, path)); err != nil {
+			doc, err := readSample(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := schema.Validate(doc); err != nil {
 				t.Fatal(err)
 			}
 		})
 	}
 }
 
-// Each file in testdata/bad/<dir>/<version>/<kind>/ must fail <dir>/<version>/<kind>.schema.json.
+// parseErrors is, for each parse- sample, a part of the error YAML must give for it, so the case fails for the reason its name says and not for a typo elsewhere in the file.
+var parseErrors = map[string]string{
+	"parse-duplicate-key.yaml":                  "already defined",
+	"parse-two-keys-on-one-line.yaml":           "mapping values are not allowed",
+	"parse-unquoted-filter-path-in-braces.yaml": "did not find expected ',' or '}'",
+	"parse-unquoted-question-badge.yaml":        "mapping keys are not allowed in this context",
+	"parse-unquoted-star.yaml":                  "did not find expected alphabetic or numeric character",
+}
+
+// Each file in testdata/bad/<dir>/<version>/<kind>/ must fail <dir>/<version>/<kind>.schema.json; one whose name starts with parse- is instead a .yaml file YAML cannot read, which a reader refuses as a whole before any schema, with the error parseErrors names for it.
 func TestBrokenSamplesAreRefused(t *testing.T) {
 	c := compiler(t)
-	cases, _ := filepath.Glob("testdata/bad/*/*/*/*.json")
+	cases, _ := sampleCases("bad")
 	if len(cases) == 0 {
 		t.Fatal("no broken samples found")
 	}
@@ -633,11 +646,59 @@ func TestBrokenSamplesAreRefused(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if schema.Validate(readJSON(t, path)) == nil {
+			doc, err := readSample(path)
+			unreadable := strings.HasPrefix(filepath.Base(path), "parse-")
+			switch {
+			case unreadable && err == nil:
+				t.Fatal("a parse- sample is one YAML cannot read, and this one was read")
+			case unreadable:
+				want, ok := parseErrors[filepath.Base(path)]
+				if !ok {
+					t.Fatal("a parse- sample needs the error it expects in parseErrors")
+				}
+				if !strings.Contains(err.Error(), want) {
+					t.Fatalf("YAML refused it with %q, not with %q", err, want)
+				}
+				return
+			case err != nil:
+				t.Fatal(err)
+			}
+			if schema.Validate(doc) == nil {
 				t.Fatal("a broken sample was accepted")
 			}
 		})
 	}
+}
+
+// sampleCases is every .json and .yaml file in testdata/<class>/<dir>/<version>/<kind>/.
+func sampleCases(class string) ([]string, error) {
+	var cases []string
+	for _, ext := range []string{".json", ".yaml"} {
+		found, err := filepath.Glob(filepath.Join("testdata", class, "*", "*", "*", "*"+ext))
+		if err != nil {
+			return nil, err
+		}
+		cases = append(cases, found...)
+	}
+	return cases, nil
+}
+
+// readSample reads one sample file; a .yaml file is read as YAML, with every key in a map once, and handed on as the JSON it is.
+func readSample(path string) (any, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	if filepath.Ext(path) == ".yaml" {
+		var doc any
+		if err := yaml.Unmarshal(raw, &doc); err != nil {
+			return nil, err
+		}
+		if raw, err = json.Marshal(doc); err != nil {
+			return nil, err
+		}
+	}
+	return jsonschema.UnmarshalJSON(strings.NewReader(string(raw)))
 }
 
 // apiversion/v2/forms.yaml is the live table; apiversion/v1/forms.yaml is kept frozen as released, and both meet their own schema.

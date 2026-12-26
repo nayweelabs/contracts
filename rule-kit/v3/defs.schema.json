@@ -1,0 +1,1497 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v3/defs.schema.json",
+  "title": "rule grammar",
+  "description": "The one home of the rule grammar, given / when / then with kind paths (design: Rules: Given / When / Then with kind paths), written once and referenced with $ref by rule-kit/v3's rule and by Designer's rule defs, so the two never drift. Paths, items, the six events, the then actions, the Event kind's facts, the reserved words and the write setting's shape. What only a reader can see is the reader's, never the schema's: an unquoted ! (unquoted_not, walked over the YAML nodes), a path naming no real fact, a when root that differs from given's; a rule with such a problem is skipped with a log entry and a warning note (D417). Only a file YAML cannot read is refused as a whole. Its sample gives one value of each shape listed here.",
+  "type": "object",
+  "properties": {
+    "given": {
+      "description": "A rule's given, which things it is about.",
+      "$ref": "#/$defs/given",
+      "x-missing": "none"
+    },
+    "when": {
+      "description": "A rule's when, the moment it acts.",
+      "$ref": "#/$defs/when",
+      "x-missing": "none"
+    },
+    "then": {
+      "description": "A rule's then, what it does.",
+      "$ref": "#/$defs/then",
+      "x-missing": "none"
+    },
+    "path": {
+      "description": "One path in dot notation.",
+      "$ref": "#/$defs/path",
+      "x-missing": "none"
+    },
+    "arrow": {
+      "description": "One change written as an arrow.",
+      "$ref": "#/$defs/arrow",
+      "x-missing": "none"
+    },
+    "eventFacts": {
+      "description": "The facts of the Event kind, for one event.",
+      "$ref": "#/$defs/eventFacts",
+      "x-missing": "none"
+    },
+    "reservedWord": {
+      "description": "One word the grammar keeps for itself.",
+      "$ref": "#/$defs/reservedWord",
+      "x-missing": "none"
+    },
+    "eventName": {
+      "description": "One of the six events.",
+      "$ref": "#/$defs/eventName",
+      "x-missing": "none"
+    },
+    "rulesFeature": {
+      "description": "features.rules of a product's config, with its write setting.",
+      "$ref": "#/$defs/rulesFeature",
+      "x-missing": "none"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "kind": {
+      "description": "A kind, the word a rule names a thing's kind by: a word that starts with a capital letter, such as Card, Blocker, Link or Event, or Thing, which stands for every kind. A capital letter is what makes a word a kind, so status can only be a fact and Card only a kind (design 5.1).",
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "every": {
+      "description": "Every kind, written \"*\" (4b, the written default) or Thing (4a, accepted and meaning the same). A bare * is a YAML alias, so a file that writes it without quotes cannot be read and is refused as a whole (design 5.6).",
+      "enum": [
+        "*",
+        "Thing"
+      ]
+    },
+    "path": {
+      "description": "A path in dot notation, one step at a time (design 5.1): a full path starts at a kind (Card.status, Thing.links.about.Blocker.settled), a short one at a lower-case step and starts from the one kind given names (status is Card.status under given: Card). A step is a fact, spec or data and its keys, from or to on a Link, links, about or flow, in or out after flow, a kind at the other end of a link, or count; any step may keep only the items a filter fits, [label=\"led to\"] or [status!=open], several conditions split by commas. A leading ! means not: the path reaches nothing, or the fact is not true; it is quoted in YAML, as a bare ! starts a tag. A path holding a filter is quoted inside { }. Whether each step names a real fact is the reader's check against the product's kind list, never the schema's: a bad path skips only its rule, with a log entry and a warning note (D417).",
+      "type": "string",
+      "pattern": "^!?[A-Za-z_][A-Za-z0-9_-]*(\\[[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+)(,[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+)(,[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*$"
+    },
+    "duration": {
+      "description": "A time span: a whole number above 0 and its unit, ms, s, m, h or d, such as 300ms, 5s or 3d.",
+      "type": "string",
+      "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$"
+    },
+    "scalar": {
+      "description": "One value a condition compares against. Values are compared as text, as written (N2): release: 1.10 is the text 1.10, never the number 1.1, so a reader keeps the YAML text of a number. A text that starts with ! means not this value (\"!done\"), and is quoted in YAML.",
+      "type": [
+        "string",
+        "number",
+        "boolean"
+      ]
+    },
+    "values": {
+      "description": "One value, or a list of them meaning any of these values (status: [open, parked]).",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "description": "Any of these values.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/scalar"
+          }
+        }
+      ]
+    },
+    "compare": {
+      "description": "A number or a time compared as more or less: { over: 3 } holds for 4, { under: 2d } for anything newer than two days. Both keys at once hold for what lies between.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "over": {
+          "description": "The value must be more than this, a number or a time span such as 3d.",
+          "anyOf": [
+            {
+              "description": "A number.",
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/duration"
+            }
+          ],
+          "x-missing": "none"
+        },
+        "under": {
+          "description": "The value must be less than this, a number or a time span such as 3d.",
+          "anyOf": [
+            {
+              "description": "A number.",
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/duration"
+            }
+          ],
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "condition": {
+      "description": "What a path is tested against (design 5.3): no value (a key with nothing after it reads as null), which holds when the path reaches something or the fact is true, as the bare path does; a value or a list of values; or a number or time compared with over or under.",
+      "anyOf": [
+        {
+          "description": "No value: the path reaches something, or the fact is true.",
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/values"
+        },
+        {
+          "$ref": "#/$defs/compare"
+        }
+      ]
+    },
+    "change": {
+      "description": "A change of one path (onChange on the field, 1a and 1c): from held just before the change and to holds just after, each a condition as in a when item. One of them is what makes the item a change; status: done alone is only a condition checked at the moment.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "from": {
+          "description": "What held just before the change. Left out: any value before.",
+          "$ref": "#/$defs/condition",
+          "x-missing": "none"
+        },
+        "to": {
+          "description": "What holds just after the change. Left out: any value after.",
+          "$ref": "#/$defs/condition",
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "arrow": {
+      "description": "A change in one line, the shorthand of a change (1b): a path, the values before, ->, the values after, such as status ready -> done, status -> !done or status [ready, open] -> done. Either side may be left out, meaning any value; a value with a space is in quotes. It has no over or under (design 6.6).",
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_-]*(\\[[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+)(,[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+)(,[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*( ((\"[^\"]*\"|!?[^\\s\\[\\],\"]+)|\\[(\"[^\"]*\"|!?[^\\s\\[\\],\"]+)(, ?(\"[^\"]*\"|!?[^\\s\\[\\],\"]+))*\\]))? ->( ((\"[^\"]*\"|!?[^\\s\\[\\],\"]+)|\\[(\"[^\"]*\"|!?[^\\s\\[\\],\"]+)(, ?(\"[^\"]*\"|!?[^\\s\\[\\],\"]+))*\\]))?$"
+    },
+    "nested": {
+      "description": "A map under a kind or a step, the path going on (5c, 5d, 6c): each key is the next step or a path from there, and its value is a condition or a deeper map, so Card: { links: { about: { Blocker: { settled: false } } } } is Card.links.about.Blocker.settled: false. All its keys must hold.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/givenKey"
+      },
+      "additionalProperties": {
+        "description": "The condition for this step, or the map that goes on from it.",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/condition"
+          },
+          {
+            "$ref": "#/$defs/nested"
+          }
+        ]
+      }
+    },
+    "givenKey": {
+      "description": "A key in given: a path, never a bare from or to (a change is when only, and a Link's from and to are written dotted, from.Blocker) and never an on… word (no event in given).",
+      "allOf": [
+        {
+          "$ref": "#/$defs/path"
+        }
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "enum": [
+              "from",
+              "to",
+              "always"
+            ]
+          },
+          {
+            "pattern": "^on[A-Z]"
+          }
+        ]
+      }
+    },
+    "givenItem": {
+      "description": "One line of a given list (design 5.3): a bare kind (- Card), every kind (- \"*\" or - Thing), a bare path (- Card.links.about.Blocker or - \"!Card.links.about.Blocker\"), or a map with exactly one path and its condition (N3), so AND comes only from the list.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/every"
+        },
+        {
+          "description": "A bare kind or path, never a bare from, to or always and never an on… word (no event in given), as in a given key.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/path"
+            }
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "enum": [
+                  "from",
+                  "to",
+                  "always"
+                ]
+              },
+              {
+                "pattern": "^on[A-Z]"
+              }
+            ]
+          }
+        },
+        {
+          "description": "One path and what it is tested against.",
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/givenKey"
+          },
+          "additionalProperties": {
+            "description": "The condition the path is tested against, or the map that goes on from it.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/condition"
+              },
+              {
+                "$ref": "#/$defs/nested"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "given": {
+      "description": "Which things the rule is about: their kind, tags, group, status and links. One kind needs no list (given: Card, 3a), every kind is given: \"*\" (4b) or given: Thing (4a). A list means AND (3b, 5a, 5b), except that several bare kinds mean any of them (6a), the one place a list is not AND, as a thing has one kind. As a map (3c, 5c, 5d, 6c), a key with a capital is a kind with its conditions under it, several kind keys mean any of them each with its own AND, and a lower-case key is a condition on Thing (kind: Card is Thing.kind: Card). A short path starts from the one kind given names; with two or more bare kinds there is no default kind, so the list then holds only full paths (Thing.status), never a short one.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/every"
+        },
+        {
+          "$ref": "#/$defs/kind"
+        },
+        {
+          "description": "Every line must hold (AND), except that several bare kinds mean any of them.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/givenItem"
+          }
+        },
+        {
+          "description": "The given map: kind keys with their conditions under them, or lower-case keys, each a condition on Thing.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/givenKey"
+          },
+          "additionalProperties": {
+            "description": "Under a kind key: nothing (the bare kind) or its conditions. Under a lower-case key: its condition.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/condition"
+              },
+              {
+                "$ref": "#/$defs/nested"
+              }
+            ]
+          }
+        }
+      ],
+      "if": {
+        "type": "array",
+        "contains": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "minContains": 2
+      },
+      "then": {
+        "description": "With two or more bare kinds there is no default kind, so no line is a short path.",
+        "items": {
+          "not": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^!?[a-z]"
+              },
+              {
+                "type": "object",
+                "propertyNames": {
+                  "pattern": "^!?[a-z]"
+                },
+                "minProperties": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "eventName": {
+      "description": "The six events, exactly (design 5.5): onCreate, a thing in the given scope is made; onDelete, such a thing is removed; onChange, it changes so that from held just before and to holds just after; onIdleFor, it has had no change for a time, once, and again only after a new change; onLoad, the product first reads it; onEvent, a CloudEvents event comes from another product.",
+      "enum": [
+        "onCreate",
+        "onDelete",
+        "onChange",
+        "onIdleFor",
+        "onLoad",
+        "onEvent"
+      ]
+    },
+    "bareEvent": {
+      "description": "An event that takes no value, written alone (when: onCreate, 8a).",
+      "enum": [
+        "onCreate",
+        "onDelete",
+        "onLoad"
+      ]
+    },
+    "changeSide": {
+      "description": "One side of onChange's long form (1e): each key a path, each value its condition, all of them AND. A key with no value reads as null and means what the bare path means.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/path"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "onChange": {
+      "description": "The value of onChange (1e, 1f, 1g): from and to right under it is the long form, for several paths at once; any other key is a path with its change (the field first); a text is the arrow.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/arrow"
+        },
+        {
+          "description": "The long form, from and to first (1e).",
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "from": {
+              "description": "The paths and what held for each just before the change. Left out: anything before.",
+              "$ref": "#/$defs/changeSide",
+              "x-missing": "none"
+            },
+            "to": {
+              "description": "The paths and what holds for each just after the change. Left out: anything after.",
+              "$ref": "#/$defs/changeSide",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "The field first (1f): each key a path, each value its change.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              }
+            ],
+            "not": {
+              "enum": [
+                "from",
+                "to"
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/change"
+          }
+        }
+      ]
+    },
+    "whenItem": {
+      "description": "One line of a when list (design 5.3, 5.5): a bare event (onCreate), an arrow (status ready -> done), a bare path, or a map with exactly one key (N3): an event with its value, or a path with its condition or its change.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/bareEvent"
+        },
+        {
+          "$ref": "#/$defs/arrow"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/path"
+            }
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/reservedWord"
+              }
+            ]
+          },
+          "description": "A bare path: it reaches something, or the fact is true."
+        },
+        {
+          "description": "An event that takes a value, or a bare event written as a key with no value.",
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1,
+          "properties": {
+            "onCreate": {
+              "description": "onCreate written as a key (map form, 2c): it reads as null and means when: onCreate.",
+              "type": "null",
+              "x-missing": "none"
+            },
+            "onDelete": {
+              "description": "onDelete written as a key: it reads as null and means when: onDelete.",
+              "type": "null",
+              "x-missing": "none"
+            },
+            "onLoad": {
+              "description": "onLoad written as a key: it reads as null and means when: onLoad.",
+              "type": "null",
+              "x-missing": "none"
+            },
+            "onIdleFor": {
+              "description": "The thing has had no change for this long. It fires once, and again only after a new change. A thing with no last changed time is never idle.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            },
+            "onEvent": {
+              "description": "A CloudEvents event of this type comes from another product; its facts are the Event kind's (eventFacts).",
+              "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type",
+              "x-missing": "none"
+            },
+            "onChange": {
+              "description": "The thing changes as this says.",
+              "$ref": "#/$defs/onChange",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "One path and its condition, or its change.",
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1,
+          "propertyNames": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/path"
+              }
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/reservedWord"
+                }
+              ]
+            }
+          },
+          "additionalProperties": {
+            "description": "The condition checked at the moment, or the change that makes the moment.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/condition"
+              },
+              {
+                "$ref": "#/$defs/change"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "when": {
+      "description": "The moment the rule acts: at most one on… event, plus conditions checked at that moment, all AND. when: always (7a, the written default) is a state: the rule acts as long as given holds, and then gives looks, animate and badge only. An empty when (7b) or no when (7c) means the same. One item needs no list; a list holds items (2b); a map with no dashes (2c) is the same as the list, all its keys AND. always stands alone, never beside an event or in a list.",
+      "anyOf": [
+        {
+          "description": "An empty when (7b): the same as always.",
+          "type": "null"
+        },
+        {
+          "description": "always (7a): a state, on as long as given holds.",
+          "const": "always"
+        },
+        {
+          "$ref": "#/$defs/whenItem"
+        },
+        {
+          "description": "Every line must hold (AND); always is never one of them.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/whenItem"
+              }
+            ],
+            "not": {
+              "const": "always"
+            }
+          },
+          "contains": {
+            "description": "An event line: a bare event, or a map whose key is an on… word.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/bareEvent"
+              },
+              {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "$ref": "#/$defs/eventName"
+                }
+              }
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "description": "The when map (2c): keys and values as in when items, every key AND. A path written twice is a YAML duplicate key, so the whole file is refused.",
+          "type": "object",
+          "minProperties": 2,
+          "properties": {
+            "onCreate": {
+              "description": "onCreate as a key with no value: it reads as null and means the event.",
+              "type": "null",
+              "x-missing": "none"
+            },
+            "onDelete": {
+              "description": "onDelete as a key with no value: it reads as null and means the event.",
+              "type": "null",
+              "x-missing": "none"
+            },
+            "onLoad": {
+              "description": "onLoad as a key with no value: it reads as null and means the event.",
+              "type": "null",
+              "x-missing": "none"
+            },
+            "onIdleFor": {
+              "description": "The thing has had no change for this long.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            },
+            "onEvent": {
+              "description": "A CloudEvents event of this type comes from another product.",
+              "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type",
+              "x-missing": "none"
+            },
+            "onChange": {
+              "description": "The thing changes as this says.",
+              "$ref": "#/$defs/onChange",
+              "x-missing": "none"
+            }
+          },
+          "propertyNames": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/eventName"
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/path"
+                  }
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/reservedWord"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "not": {
+            "description": "At most one on… event: no two event keys together.",
+            "anyOf": [
+              {
+                "required": [
+                  "onCreate",
+                  "onDelete"
+                ]
+              },
+              {
+                "required": [
+                  "onCreate",
+                  "onChange"
+                ]
+              },
+              {
+                "required": [
+                  "onCreate",
+                  "onIdleFor"
+                ]
+              },
+              {
+                "required": [
+                  "onCreate",
+                  "onLoad"
+                ]
+              },
+              {
+                "required": [
+                  "onCreate",
+                  "onEvent"
+                ]
+              },
+              {
+                "required": [
+                  "onDelete",
+                  "onChange"
+                ]
+              },
+              {
+                "required": [
+                  "onDelete",
+                  "onIdleFor"
+                ]
+              },
+              {
+                "required": [
+                  "onDelete",
+                  "onLoad"
+                ]
+              },
+              {
+                "required": [
+                  "onDelete",
+                  "onEvent"
+                ]
+              },
+              {
+                "required": [
+                  "onChange",
+                  "onIdleFor"
+                ]
+              },
+              {
+                "required": [
+                  "onChange",
+                  "onLoad"
+                ]
+              },
+              {
+                "required": [
+                  "onChange",
+                  "onEvent"
+                ]
+              },
+              {
+                "required": [
+                  "onIdleFor",
+                  "onLoad"
+                ]
+              },
+              {
+                "required": [
+                  "onIdleFor",
+                  "onEvent"
+                ]
+              },
+              {
+                "required": [
+                  "onLoad",
+                  "onEvent"
+                ]
+              }
+            ]
+          },
+          "additionalProperties": {
+            "description": "A path's condition checked at the moment, or its change.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/condition"
+              },
+              {
+                "$ref": "#/$defs/change"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "template": {
+      "description": "A text that may hold placeholders, each a path in braces filled in with its value when the action runs, the same dot paths the rule's conditions read: {Card.title}, {Blocker.title}, {Event.subject}, or a short path from given's one kind, such as {title}. A value fills its place inside this one text, so it never becomes another argument or shell text; one that starts with '-' is refused in a run's args and env values (error code dash_value), and a missing, null, object or array value has nothing to write (error code no_value), as in rule-kit/v2. {{ writes one { and }} writes one }. Any other brace is refused, so a mistyped placeholder is caught when the rule is read.",
+      "type": "string",
+      "pattern": "^([^{}]|\\{\\{|\\}\\}|\\{[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*)*\\})*$"
+    },
+    "meaning": {
+      "description": "What a note means to the person, so the product's notification module decides how it shows by the person's settings; the rule never draws: exactly info, warning, error or success, as in Notifications (11c, decided 25 Dec). The key is warning, never warn.",
+      "enum": [
+        "info",
+        "warning",
+        "error",
+        "success"
+      ]
+    },
+    "lookValue": {
+      "description": "The look a thing wears: a look id or word, alone (looks: warning), with its time in the text (looks: warning for 3s, 10b; a look id never holds ' for '), or as a map with its name and its time inside (10c).",
+      "anyOf": [
+        {
+          "description": "A look id or word, maybe followed by for and a time span (10b).",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*( for [1-9][0-9]*(ms|s|m|h|d))?$"
+        },
+        {
+          "description": "The look with its time inside (10c).",
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "description": "The look id or word.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+            },
+            "for": {
+              "description": "How long the look is worn. Left out: no time, right for a state rule.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "animateValue": {
+      "description": "The animation a thing plays: the plain designer/v7 word or a custom Animation id, alone (animate: blink), with its time in the text (animate: glow for 3s, 10b), or as a map with its name and its time inside (10c).",
+      "anyOf": [
+        {
+          "description": "An animation word or id, maybe followed by for and a time span (10b).",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*( for [1-9][0-9]*(ms|s|m|h|d))?$"
+        },
+        {
+          "description": "The animation with its time inside (10c).",
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "description": "The animation word or id.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+            },
+            "for": {
+              "description": "How long it plays. Left out: no time, right for a state rule.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "badgeValue": {
+      "description": "A badge on the thing: its text alone (badge: \"!\"), or a map with its text and its time inside (10c). Its text is free, so its time is never in the text (10b is never for a badge); badge: \"? for 5s\" shows the text \"? for 5s\".",
+      "anyOf": [
+        {
+          "description": "The badge's text.",
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "description": "The badge with its text and its time inside (10c).",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "The badge's text. Left out: a badge with no text.",
+              "type": "string",
+              "minLength": 1,
+              "x-missing": "none"
+            },
+            "for": {
+              "description": "How long the badge shows. Left out: no time, right for a state rule.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "notify": {
+      "description": "Tell a person something, through the notify port the product gives (11a, 11b): rule-kit/v2's notify, its text reading the rule's dot paths. A state rule never notifies, as it would send a note on every redraw.",
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "to": {
+          "description": "Who else is told, as the notify port names them, such as owner. Left out: no one else is told, and the note shows only in the page's notice list.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "as": {
+          "description": "What the note means to the person (meaning). Left out: info.",
+          "$ref": "#/$defs/meaning",
+          "default": "info"
+        },
+        "text": {
+          "description": "What they are told. One that fills to an empty text has nothing to write, so the action fails with error code no_value.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/template"
+            }
+          ],
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "run": {
+      "description": "Run a program through mankit's one command runner, with no shell, as in rule-kit/v2. A write it makes still asks y/N as the program always does: a rule says yes only by writing --yes among args, and the run log shows it there.",
+      "type": "object",
+      "required": [
+        "program"
+      ],
+      "properties": {
+        "program": {
+          "description": "The program started, by name on PATH or by path. It holds no placeholder, so an event never chooses what runs.",
+          "type": "string",
+          "pattern": "^[^{}\\s]+$"
+        },
+        "args": {
+          "description": "Its arguments, in order, each passed as one argument whatever its value holds. Left out: none. The run log keeps every argument whole, so a secret goes in env, never here.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/template"
+          },
+          "x-missing": "none"
+        },
+        "env": {
+          "description": "Environment values added for the program, each under its name. Left out: none. A value the program needs as data, not as an argument, goes here.",
+          "type": "object",
+          "propertyNames": {
+            "description": "An environment variable's name.",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/template"
+          },
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "description": "Send a CloudEvent from the product that carries rule-kit, as in rule-kit/v2. It carries the traceparent of the event that fired the rule, and the rule's id as the entry rulekit=<rule id> of its tracestate, and a rule fires at most once per trace (metadata.id), so no rule fires again from its own chain.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "The type of the event sent, in event/v1's form.",
+          "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
+        },
+        "data": {
+          "description": "The data of the event sent. Left out: no data. Its shape is the event type's own schema, so it is open here; a text in it may hold placeholders, filled in as in a template. The schema cannot check those texts here, so rule-kit refuses one that breaks the template's form when it reads the rule.",
+          "type": "object",
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "thenItem": {
+      "description": "One action of then: exactly one action key (N3), run in order. Only looks, look, animate and badge may have a for beside them (the design's then table); notify, the four meaning keys, run and event never do.",
+      "oneOf": [
+        {
+          "description": "A then item that wears a look (9a, the written default).",
+          "type": "object",
+          "required": [
+            "looks"
+          ],
+          "properties": {
+            "looks": {
+              "description": "Wear a look (9a, the written default).",
+              "$ref": "#/$defs/lookValue"
+            },
+            "for": {
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false,
+          "not": {
+            "required": [
+              "for",
+              "looks"
+            ],
+            "properties": {
+              "looks": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": " for "
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "for"
+                    ]
+                  }
+                ]
+              }
+            },
+            "description": "A time given twice: in the value (10b, 10c) and beside it."
+          }
+        },
+        {
+          "description": "A then item that wears a look, the same as looks (9b).",
+          "type": "object",
+          "required": [
+            "look"
+          ],
+          "properties": {
+            "look": {
+              "description": "Wear a look, the same as looks (9b).",
+              "$ref": "#/$defs/lookValue"
+            },
+            "for": {
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false,
+          "not": {
+            "required": [
+              "for",
+              "look"
+            ],
+            "properties": {
+              "look": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": " for "
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "for"
+                    ]
+                  }
+                ]
+              }
+            },
+            "description": "A time given twice: in the value (10b, 10c) and beside it."
+          }
+        },
+        {
+          "description": "A then item that plays an animation.",
+          "type": "object",
+          "required": [
+            "animate"
+          ],
+          "properties": {
+            "animate": {
+              "description": "Play an animation.",
+              "$ref": "#/$defs/animateValue"
+            },
+            "for": {
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false,
+          "not": {
+            "required": [
+              "for",
+              "animate"
+            ],
+            "properties": {
+              "animate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": " for "
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "for"
+                    ]
+                  }
+                ]
+              }
+            },
+            "description": "A time given twice: in the value (10b, 10c) and beside it."
+          }
+        },
+        {
+          "description": "A then item that shows a badge.",
+          "type": "object",
+          "required": [
+            "badge"
+          ],
+          "properties": {
+            "badge": {
+              "description": "Show a badge.",
+              "$ref": "#/$defs/badgeValue"
+            },
+            "for": {
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false,
+          "not": {
+            "required": [
+              "for",
+              "badge"
+            ],
+            "properties": {
+              "badge": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "for"
+                    ]
+                  }
+                ]
+              }
+            },
+            "description": "A time given twice: in the value (10b, 10c) and beside it."
+          }
+        },
+        {
+          "description": "A then item that tells a person something.",
+          "type": "object",
+          "required": [
+            "notify"
+          ],
+          "properties": {
+            "notify": {
+              "description": "Tell a person something.",
+              "$ref": "#/$defs/notify"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "A then item that tells the owner something that means info (11c): the same as notify with to: owner and as: info.",
+          "type": "object",
+          "required": [
+            "info"
+          ],
+          "properties": {
+            "info": {
+              "description": "Tell the owner something that means info (11c): the same as notify with to: owner and as: info.",
+              "$ref": "#/$defs/template"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "A then item that tells the owner something that means warning (11c): the same as notify with to: owner and as: warning.",
+          "type": "object",
+          "required": [
+            "warning"
+          ],
+          "properties": {
+            "warning": {
+              "description": "Tell the owner something that means warning (11c): the same as notify with to: owner and as: warning.",
+              "$ref": "#/$defs/template"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "A then item that tells the owner something that means error (11c): the same as notify with to: owner and as: error.",
+          "type": "object",
+          "required": [
+            "error"
+          ],
+          "properties": {
+            "error": {
+              "description": "Tell the owner something that means error (11c): the same as notify with to: owner and as: error.",
+              "$ref": "#/$defs/template"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "A then item that tells the owner something that means success (11c): the same as notify with to: owner and as: success.",
+          "type": "object",
+          "required": [
+            "success"
+          ],
+          "properties": {
+            "success": {
+              "description": "Tell the owner something that means success (11c): the same as notify with to: owner and as: success.",
+              "$ref": "#/$defs/template"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "A then item that runs a program.",
+          "type": "object",
+          "required": [
+            "run"
+          ],
+          "properties": {
+            "run": {
+              "description": "Run a program.",
+              "$ref": "#/$defs/run"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "A then item that sends a CloudEvent.",
+          "type": "object",
+          "required": [
+            "event"
+          ],
+          "properties": {
+            "event": {
+              "description": "Send a CloudEvent.",
+              "$ref": "#/$defs/event"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "then": {
+      "description": "What the rule does, in order. A list holds one action per item (looks, look, animate, badge, notify, the four meaning keys, run, event); looks, look, animate and badge may have an optional for. A map with no list (11d) is one item, its for its helper, and several action keys in it all happen, like a list (decided 25 Dec); then: {} is switched off. A state rule gives looks, animate and badge with no for; a moment rule may notify, run, send an event, and give looks that say for.",
+      "anyOf": [
+        {
+          "description": "The actions, in order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/thenItem"
+          }
+        },
+        {
+          "description": "The then map (11d): its action keys all happen; empty is switched off. A for in it needs a looks, look, animate or badge key beside it.",
+          "type": "object",
+          "properties": {
+            "looks": {
+              "description": "Wear a look (9a, the written default). Left out: not done.",
+              "$ref": "#/$defs/lookValue",
+              "x-missing": "none"
+            },
+            "look": {
+              "description": "Wear a look, the same as looks (9b). Left out: not done.",
+              "$ref": "#/$defs/lookValue",
+              "x-missing": "none"
+            },
+            "animate": {
+              "description": "Play an animation. Left out: not done.",
+              "$ref": "#/$defs/animateValue",
+              "x-missing": "none"
+            },
+            "badge": {
+              "description": "Show a badge. Left out: not done.",
+              "$ref": "#/$defs/badgeValue",
+              "x-missing": "none"
+            },
+            "notify": {
+              "description": "Tell a person something. Left out: not done.",
+              "$ref": "#/$defs/notify",
+              "x-missing": "none"
+            },
+            "info": {
+              "description": "Tell the owner something that means info (11c): the same as notify with to: owner and as: info. Left out: not done.",
+              "$ref": "#/$defs/template",
+              "x-missing": "none"
+            },
+            "warning": {
+              "description": "Tell the owner something that means warning (11c): the same as notify with to: owner and as: warning. Left out: not done.",
+              "$ref": "#/$defs/template",
+              "x-missing": "none"
+            },
+            "error": {
+              "description": "Tell the owner something that means error (11c): the same as notify with to: owner and as: error. Left out: not done.",
+              "$ref": "#/$defs/template",
+              "x-missing": "none"
+            },
+            "success": {
+              "description": "Tell the owner something that means success (11c): the same as notify with to: owner and as: success. Left out: not done.",
+              "$ref": "#/$defs/template",
+              "x-missing": "none"
+            },
+            "run": {
+              "description": "Run a program. Left out: not done.",
+              "$ref": "#/$defs/run",
+              "x-missing": "none"
+            },
+            "event": {
+              "description": "Send a CloudEvent. Left out: not done.",
+              "$ref": "#/$defs/event",
+              "x-missing": "none"
+            },
+            "for": {
+              "description": "How long the action's look, animation or badge lasts (10a, the written default). Left out: no time, right for a state rule; a moment rule's look, animation or badge needs one, so without it the rule is skipped with a warning. Never beside a value that holds its own time (10b, 10c): a time is given once.",
+              "$ref": "#/$defs/duration",
+              "x-missing": "none"
+            }
+          },
+          "additionalProperties": false,
+          "not": {
+            "description": "A for with no looks, look, animate or badge key, or a time given twice: in a value (10b, 10c) and as the map's for.",
+            "anyOf": [
+              {
+                "required": [
+                  "for"
+                ],
+                "properties": {
+                  "looks": false,
+                  "look": false,
+                  "animate": false,
+                  "badge": false
+                }
+              },
+              {
+                "required": [
+                  "for",
+                  "looks"
+                ],
+                "properties": {
+                  "looks": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": " for "
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "for"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "for",
+                  "look"
+                ],
+                "properties": {
+                  "look": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": " for "
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "for"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "for",
+                  "animate"
+                ],
+                "properties": {
+                  "animate": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": " for "
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "for"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "for",
+                  "badge"
+                ],
+                "properties": {
+                  "badge": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "for"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "reservedWord": {
+      "description": "The words a rule's grammar keeps for itself (design 5.1), so no fact may use them: spec, data, from, to, always, Thing and view, and every word that starts with on and a capital, such as onChange. -> is the arrow sign, used only in when.",
+      "anyOf": [
+        {
+          "description": "A reserved word.",
+          "enum": [
+            "spec",
+            "data",
+            "from",
+            "to",
+            "always",
+            "Thing",
+            "view"
+          ]
+        },
+        {
+          "description": "An on… word.",
+          "type": "string",
+          "pattern": "^on[A-Z]"
+        }
+      ]
+    },
+    "eventFacts": {
+      "description": "The Event kind (F4): every product has it, and an onEvent rule reads its facts as Event.type, Event.source, Event.subject and Event.data.<path>. In Event.source a * is a glob, as rule-kit v1 matches it; anywhere else \"*\" is every value. This is the shape a product gives a rule for one event.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "What happened, in event/v1's form.",
+          "$ref": "https://github.com/ElderlyGate/contracts/event/v1/event.schema.json#/properties/type"
+        },
+        "source": {
+          "description": "Where the event comes from, as event/v1's source. Left out: not checked.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "subject": {
+          "description": "What the event is about, as event/v1's subject. Left out: not checked.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "data": {
+          "description": "The event's data, read by Event.data.<path>. Left out: not checked. Its shape is the event type's own schema, so it is open here.",
+          "type": "object",
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "write": {
+      "description": "features.rules.write: which accepted form each group of the rule grammar is written in, by the Rules UI, the rule commands and project migrate, whichever tool writes it (decided 25 Dec). One setting per group; a missing one is the built-in form. Reading never depends on it: every accepted form is read. Where a chosen form cannot say a rule, the built-in form is written for that rule. Groups 2, 6 and 8 have no setting.",
+      "type": "object",
+      "properties": {
+        "change": {
+          "description": "How a change is written (group 1): field, the field with from and to (1a); field-lines, the same with from and to on their own lines (1c); arrow (1b); onChange-sides, onChange with from and to first (1e); onChange-field, onChange with the field first (1f); onChange-arrow, onChange with an arrow (1g). Left out: field.",
+          "enum": [
+            "field",
+            "field-lines",
+            "arrow",
+            "onChange-sides",
+            "onChange-field",
+            "onChange-arrow"
+          ],
+          "default": "field"
+        },
+        "kind": {
+          "description": "How one kind is written in given (group 3): word, just the kind (3a); list, a list with one kind (3b); key, kind as a key (3c). Left out: word.",
+          "enum": [
+            "word",
+            "list",
+            "key"
+          ],
+          "default": "word"
+        },
+        "every": {
+          "description": "How every kind is written (group 4): star, \"*\" (4b); thing, Thing (4a). Left out: star.",
+          "enum": [
+            "star",
+            "thing"
+          ],
+          "default": "star"
+        },
+        "conditions": {
+          "description": "How a kind's conditions are written (group 5): short, the kind then short paths (5a); full, full paths (5b); under-kind, the conditions under the kind (5c); nested, links as nested keys (5d). Left out: short.",
+          "enum": [
+            "short",
+            "full",
+            "under-kind",
+            "nested"
+          ],
+          "default": "short"
+        },
+        "always": {
+          "description": "How a rule that is always on is written (group 7): always, when: always (7a); empty, when left empty (7b); none, no when (7c). Left out: always.",
+          "enum": [
+            "always",
+            "empty",
+            "none"
+          ],
+          "default": "always"
+        },
+        "look": {
+          "description": "The key for a look (group 9): looks (9a); look (9b). Left out: looks.",
+          "enum": [
+            "looks",
+            "look"
+          ],
+          "default": "looks"
+        },
+        "for": {
+          "description": "Where for goes (group 10): under, for under the action (10a); text, in the text, only for looks and animations (10b); inside, inside the action (10c). Left out: under.",
+          "enum": [
+            "under",
+            "text",
+            "inside"
+          ],
+          "default": "under"
+        },
+        "notify": {
+          "description": "How a note is written (group 11): lines, keys on their own lines (11a); one-line, on one line (11b); meaning, the meaning as the key, only for to: owner (11c); single, a single action with no list, only for one action (11d). Left out: lines.",
+          "enum": [
+            "lines",
+            "one-line",
+            "meaning",
+            "single"
+          ],
+          "default": "lines"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rulesFeature": {
+      "description": "features.rules, the rule settings a product's config holds and hands to rule-kit as an option; rule-kit reads no config itself.",
+      "type": "object",
+      "properties": {
+        "write": {
+          "description": "The forms rules are written in. Left out: every group uses its built-in form.",
+          "$ref": "#/$defs/write",
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
