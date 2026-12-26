@@ -190,24 +190,10 @@ var ruleV3Codes = map[string]string{
 	"notify_word":  "a notify.as word other than info, warning, error and success, the only meanings v3 has (rule-kit/v3 defs meaning)",
 	"bad_template": "a text in an event action's data that is not a v2 template, so its placeholders cannot be moved",
 	"number_form":  "a when.data number not in its plain form (7.0, 1e3, -0): v2 matches it by value, v3 compares it as text, as written (N2), so it would stop matching the plain number",
-	"data_word":    "a data path with a part that v3 reads as a step or a kind (count, links, about, flow, in, out, from, to, spec, data, or a word with a capital), and v3 has no quoted form for a key",
 }
-
-// ruleV3StepWords are the steps of the v3 path grammar (design 5.1) that a data key would be read as; the grammar has them only in the words of rule-kit/v3 defs path, so this is their one list in code.
-var ruleV3StepWords = map[string]bool{"count": true, "links": true, "about": true, "flow": true, "in": true, "out": true, "from": true, "to": true, "spec": true, "data": true}
 
 // ruleV3Plain is a JSON number in its plain form: no exponent, no fraction ending in 0, no leading zero and no -0, so its text is the one v3 compares an event's number by.
 var ruleV3Plain = regexp.MustCompile(`^-?(0|[1-9][0-9]*)(\.[0-9]*[1-9])?$`)
-
-// ruleV3DataPath refuses a data path v3 would read as other steps than keys.
-func ruleV3DataPath(path string) error {
-	for _, part := range strings.Split(path, ".") {
-		if ruleV3StepWords[part] || part != "" && part[0] >= 'A' && part[0] <= 'Z' {
-			return refuseRule("data_word", path)
-		}
-	}
-	return nil
-}
 
 // RuleRefused is a rule UpgradeRuleKitRuleV3 cannot say in rule-kit/v3, with its reason code from the step's code list, so a reader skips that rule alone and logs the code (D417).
 type RuleRefused struct {
@@ -267,9 +253,6 @@ func UpgradeRuleKitRuleV3(old []byte) ([]byte, error) {
 		}
 		if n, ok := value.(json.Number); ok && (!ruleV3Plain.MatchString(n.String()) || n.String() == "-0") {
 			return nil, refuseRule("number_form", "when.data."+field+" "+n.String())
-		}
-		if err := ruleV3DataPath(field); err != nil {
-			return nil, err
 		}
 		given = append(given, map[string]any{"Event.data." + field: value})
 	}
@@ -372,11 +355,6 @@ func ruleV3Template(text string) (string, error) {
 			name := rest[1:end]
 			if name == "id" {
 				return "", refuseRule("event_id", fmt.Sprintf("%q", text))
-			}
-			if data, ok := strings.CutPrefix(name, "data."); ok {
-				if err := ruleV3DataPath(data); err != nil {
-					return "", err
-				}
 			}
 			b.WriteString("{Event." + name + "}")
 			i += end + 1
