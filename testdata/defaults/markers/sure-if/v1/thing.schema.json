@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/sure-if/v1/thing.schema.json",
+  "type": "object",
+  "required": ["kind"],
+  "properties": {
+    "kind": { "const": "Box" },
+    "note": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "Box" } }, "required": ["kind"] },
+      "then": { "properties": { "note": { "minLength": 1, "x-missing": "none" } } },
+      "else": { "properties": { "label": { "type": "string" } } }
+    }
+  ]
+}

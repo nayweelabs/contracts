@@ -1,0 +1,431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/project-migrate.schema.json",
+  "title": "project migrate",
+  "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always ProjectMigrate, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProjectMigrate"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, the product ID of the app that gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's project migrate answer (designer/v6/project-migrate.schema.json).",
+          "type": "array",
+          "items": {
+            "description": "One design: its id, and what each step of the migration (links, layout, design files, then styles, in that order, since the design files step reads what the links and layout steps leave and the styles step reads design/v5) found or did in it.",
+            "type": "object",
+            "required": [
+              "design",
+              "designFiles",
+              "links",
+              "layout"
+            ],
+            "properties": {
+              "design": {
+                "description": "The design, by its id, so a project with several designs says whose files changed.",
+                "type": "string",
+                "minLength": 1
+              },
+              "designFiles": {
+                "description": "The design files step: each resource file, design.yml and definitions.yml brought to the current form, design/v5, from the form before it (apiversion/v2/forms.yaml), each file rewritten whole where it stands; from design/v4, design.yml's spacing dials members, groups and components move to rules in definitions.yml that give margin and padding (designer/v6 defs spaceStep); or why there was nothing to do.",
+                "type": "object",
+                "required": [
+                  "moves"
+                ],
+                "properties": {
+                  "nothing": {
+                    "description": "Why this step had nothing to do, in words for people: every file of the design is already design/v5; present only then, and then moves is empty and steps absent.",
+                    "type": "string",
+                    "minLength": 1,
+                    "x-missing": "none"
+                  },
+                  "moves": {
+                    "description": "Each file the step rewrites or drops, in the order it works through them.",
+                    "type": "array",
+                    "items": {
+                      "description": "One file the step rewrites, or drops when to is absent.",
+                      "type": "object",
+                      "required": [
+                        "from"
+                      ],
+                      "properties": {
+                        "from": {
+                          "description": "The file in its form before the step, by its path inside the design's folder: <kind>/<old id>.yml, or design.yml or definitions.yml.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "to": {
+                          "description": "The file after the step, by its path inside the design's folder: <kind>/<id>.yml for a resource, which takes its new id; design.yml and definitions.yml stay where they are. Absent when the step drops the file: a Link whose from or to names nothing the design holds, as a design/v3 Link needs both ends and an end holds an id; said holds what makes it again (reference_unresolved), and id and name are absent, as the file has none in design/v3.",
+                          "type": "string",
+                          "minLength": 1,
+                          "x-missing": "none"
+                        },
+                        "id": {
+                          "description": "The resource's new id (ADR-ID-3); absent for design.yml and definitions.yml, which keep theirs.",
+                          "$ref": "defs.schema.json#/$defs/resourceId",
+                          "x-missing": "none"
+                        },
+                        "name": {
+                          "description": "The resource's name in design/v3 (ADR-ID-3): its id in design/v2; a Link's next counter name, such as LNK-14; or, for a name two kinds shared, the name with the kind after it, such as checkout-request. Absent for design.yml and definitions.yml.",
+                          "$ref": "defs.schema.json#/$defs/resourceName",
+                          "x-missing": "none"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "dependentRequired": {
+                        "id": [
+                          "name",
+                          "to"
+                        ],
+                        "name": [
+                          "id",
+                          "to"
+                        ]
+                      }
+                    }
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): each word designer/v4's design files step says, meaning what its code says there, and from design/v4: spacing_to_margin, a design.yml spacing dial, groups or components, moved to the margin of a rule in definitions.yml (a rule given \"*\" for components, given kind Group for groups), since the gap the dial gave is now the margins of the two boxes added; spacing_to_padding, the dial members moved to the padding of a rule given kind Group, the air between a group's wall and its members; spacing_rounded, a dial whose gap no step gives exactly, written as the nearest step (spaceStep) and said with the dial's value and the step, so a person can check the look; each dial leaves design.yml once moved. Also aliases_written_out, a YAML alias or merge key written out in full at read time, so every copy holds its value; said once per file, naming it and how many.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "description": "The same in words for people, as the text answer prints it.",
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "x-missing": "none"
+                  },
+                  "steps": {
+                    "description": "Each command the step ran, in order; present only on a real run, never on --dry-run, so a reader sees where a run stopped.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "defs.schema.json#/$defs/step"
+                    },
+                    "x-missing": "none"
+                  }
+                },
+                "if": {
+                  "required": [
+                    "nothing"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "moves": {
+                      "maxItems": 0
+                    },
+                    "said": {
+                      "maxItems": 0
+                    }
+                  },
+                  "not": {
+                    "required": [
+                      "steps"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "links": {
+                "description": "The links step: each Connection file moved to link/ as a Link, and definitions.yml and design.yml rewritten where they say an old line word; or why there was nothing to do.",
+                "type": "object",
+                "required": [
+                  "moves"
+                ],
+                "properties": {
+                  "nothing": {
+                    "description": "Why this step had nothing to do, in words for people; present only then, and then moves is empty and steps absent.",
+                    "type": "string",
+                    "minLength": 1,
+                    "x-missing": "none"
+                  },
+                  "moves": {
+                    "description": "Each file the step moves, rewrites or drops, in the order it works through them.",
+                    "type": "array",
+                    "items": {
+                      "description": "One file and where it goes.",
+                      "type": "object",
+                      "required": [
+                        "from",
+                        "to"
+                      ],
+                      "properties": {
+                        "from": {
+                          "description": "The file before the step, by its path inside the design's folder.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "to": {
+                          "description": "The file after the step, by its path inside the design's folder: link/<id>.yml for a Connection that becomes a Link, under the Link's new id (ADR-ID-2); the same path when the file is rewritten where it stands, as definitions.yml and design.yml are.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "says": {
+                          "description": "Why the file is dropped rather than moved, in words for people; absent for a file that is moved or rewritten.",
+                          "type": "string",
+                          "minLength": 1,
+                          "x-missing": "none"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "steps": {
+                    "description": "Each command the step ran, in order; present only on a real run, never on --dry-run, so a reader sees where a run stopped.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "defs.schema.json#/$defs/step"
+                    },
+                    "x-missing": "none"
+                  }
+                },
+                "if": {
+                  "required": [
+                    "nothing"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "moves": {
+                      "maxItems": 0
+                    }
+                  },
+                  "not": {
+                    "required": [
+                      "steps"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "layout": {
+                "description": "The layout step: layout.yml brought from layout/v1 to layout/v2 (apiversion/v2/forms.yaml), every box each view draws given a place, and every Group file's size taken out; or why there was nothing to do.",
+                "type": "object",
+                "required": [
+                  "groups"
+                ],
+                "properties": {
+                  "nothing": {
+                    "description": "Why this step had nothing to do, in words for people: layout.yml is already layout/v2 and no Group file carries a size; present only then, and then groups is 0 and placed, steps and tidied are absent.",
+                    "type": "string",
+                    "minLength": 1,
+                    "x-missing": "none"
+                  },
+                  "groups": {
+                    "description": "How many Group files lose the size they carried, which only layout.yml keeps.",
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "placed": {
+                    "description": "What the step gave a place, one entry per view that had a box without one; absent when every box already had one, and on --dry-run, which runs before the design files step gives the ids it names boxes by.",
+                    "type": "array",
+                    "items": {
+                      "description": "The boxes of one view given a place, worked out once by the same rule a write uses.",
+                      "type": "object",
+                      "required": [
+                        "view",
+                        "boxes",
+                        "hexagon"
+                      ],
+                      "properties": {
+                        "view": {
+                          "description": "The view, by its name in design.yml, so a reader shows each view's new places apart.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "boxes": {
+                          "description": "The boxes and groups placed in the view's rows, by id, in id order, so a person sees which got a place.",
+                          "type": "array",
+                          "items": {
+                            "description": "A box's or group's id.",
+                            "$ref": "defs.schema.json#/$defs/resourceId"
+                          }
+                        },
+                        "hexagon": {
+                          "description": "The blocks placed on the view's hexagon, by id, in id order; always empty when the view draws no hexagon.",
+                          "type": "array",
+                          "items": {
+                            "description": "A block's id.",
+                            "$ref": "defs.schema.json#/$defs/resourceId"
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "x-missing": "none"
+                  },
+                  "steps": {
+                    "description": "Each command the step ran, in order; present only on a real run, never on --dry-run, so a reader sees where a run stopped.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "defs.schema.json#/$defs/step"
+                    },
+                    "x-missing": "none"
+                  },
+                  "tidied": {
+                    "description": "What tidying each view's lines did, one entry per view, when the person also asked for the lines to be tidied; absent otherwise.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "defs.schema.json#/$defs/tidiedView"
+                    },
+                    "x-missing": "none"
+                  }
+                },
+                "if": {
+                  "required": [
+                    "nothing"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "groups": {
+                      "const": 0
+                    }
+                  },
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "placed"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "steps"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "tidied"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "styles": {
+                "description": "designer/v4's styles step, each field as it says there, but its said codes are designer/v6's, so migrate can say what it wrote for Blocker.",
+                "type": "object",
+                "required": [
+                  "moves",
+                  "said"
+                ],
+                "properties": {
+                  "nothing": {
+                    "description": "Why this step had nothing to do, in words for people: the design already says its looks in the forms of designer/v4; present only then, and then moves and said are empty and steps absent.",
+                    "type": "string",
+                    "minLength": 1,
+                    "x-missing": "none"
+                  },
+                  "moves": {
+                    "description": "Each file the step rewrites where it stands, definitions.yml, design.yml or a resource file, in the order it works through them.",
+                    "type": "array",
+                    "items": {
+                      "description": "One file, by its path inside the design's folder: definitions.yml, design.yml or <kind>/<id>.yml, never a path outside the folder.",
+                      "type": "string",
+                      "pattern": "^(definitions\\.yml|design\\.yml|[a-z][a-z0-9]*(-[a-z0-9]+)*/[0-9a-f]{32}\\.yml)$"
+                    }
+                  },
+                  "said": {
+                    "description": "Each thing the step settled or left for a person to know, in the order found, the same as its text answer says, so a program learns it too; empty when there is nothing to say, and on nothing.",
+                    "type": "array",
+                    "items": {
+                      "description": "One thing said.",
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "properties": {
+                        "code": {
+                          "description": "What kind of thing it is, an open word (G-STACK-15): each word designer/v4's styles step says, meaning what its code says there, and since designer/v6 also: blocker_linked_rule, the app rule blocker-linked written into definitions.yml where the design has no rule of that id, so a thing an unsettled Blocker links to draws with the blocker-linked style, its edge red and pulsing; kind_blocker_rule, the app rule kind-blocker written into definitions.yml where the design has no rule of that id, so a Blocker shows its kind's icon, lock, before its title; blocker_status_rules, Blocker added to the kinds of the app's status rules in definitions.yml where a rule of the same id lists the finding kinds without it, so a Blocker's status draws as every other finding's does; each said once per place, naming the file and where in it. Also aliases_written_out, a YAML alias or merge key written out in full at read time, so every copy holds its value; said once per file, naming it and how many.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z_]*$"
+                        },
+                        "text": {
+                          "description": "The same in words for people, as the text answer prints it.",
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "steps": {
+                    "description": "Each command the step ran, in order; present only on a real run, never on --dry-run, so a reader sees where a run stopped.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "defs.schema.json#/$defs/step"
+                    },
+                    "x-missing": "none"
+                  }
+                },
+                "if": {
+                  "required": [
+                    "nothing"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "moves": {
+                      "maxItems": 0
+                    },
+                    "said": {
+                      "maxItems": 0
+                    }
+                  },
+                  "not": {
+                    "required": [
+                      "steps"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "x-missing": "none"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -3,9 +3,11 @@ package contracts_test
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/fs"
 	"net/url"
+	"os"
 	"path/filepath"
 	"reflect"
 	"slices"
@@ -15,14 +17,22 @@ import (
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"go.naywee.com/contracts/v2"
+	"go.naywee.com/contracts/v2/reader"
 )
 
-// defaultsOn is each new version the default marker checks hold for (CT-RULE-7, G-CODE-9), the one place they are turned on: its folder, such as designer/v8, and the key in steps of its upgrade step from the version before, "" for a product's first version. A version is listed once it is in, so contracts' CI stays green until then.
+// defaultsOn is each new version the default marker checks hold for (CT-RULE-7, G-CODE-9), the one place they are turned on: its folder, such as designer/v8, and the key in steps of its upgrade step from the version before, "" for a product's first version; a version with two steps, as designer/v8 has one for its answers and one for the design files it reads, is listed for each. A version is listed once it is in, so contracts' CI stays green until then.
 var defaultsOn = []struct{ version, step string }{
+	{"envelope/v4", "envelope/v3-v4"},
+	{"apiversion/v3", "apiversion/v2-v3"},
+	{"event/v3", "event/v2-v3"},
+	{"problem/v3", "problem/v2-v3"},
+	{"designer/v8", "designer/v7-v8"},
+	{"designer/v8", "design-file/v5-v6"},
 	{"rule-kit/v3", ""},
 }
 
 // Each listed version's own schema files keep CT-RULE-7, and its upgrade step keeps what the old version read (CT-RULE-3): each testdata/defaults/steps/<step>/<case>.shortest.json, an old file with only what it needs, beside <case>.read.json, that file with every old default written out.
+// A shortest file with an empty <case>.reads-none beside it instead is one the old version reads no value into: every field it leaves out reads as none there, so the step must let no default in either. A shortest file with neither fails, so the weaker check is always asked for by name.
 func TestDefaultMarkersInNewVersions(t *testing.T) {
 	for _, on := range defaultsOn {
 		t.Run(on.version, func(t *testing.T) {
@@ -53,9 +63,11 @@ func TestDefaultMarkersInNewVersions(t *testing.T) {
 				t.Fatalf("the step %s has no shortest old file in testdata/defaults/steps", on.step)
 			}
 			for _, p := range shortest {
-				old := readFile(t, p)
-				read := readFile(t, strings.TrimSuffix(p, ".shortest.json")+".read.json")
-				if err := stepKeepsDefaults(contracts.Loader, s.step, schemaID(t, s.to(kindOf(t, old))), old, read); err != nil {
+				schema, err := reader.Load(s.to(kindOf(t, readFile(t, p))))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err := stepCase(schema, s.step, p); err != nil {
 					t.Errorf("%s: %v", p, err)
 				}
 			}
@@ -93,7 +105,7 @@ type schema struct {
 	own  bool
 }
 
-// markerCheck holds one version's own schema files to CT-RULE-7; a $ref into another folder is read for what it requires and declares, never checked, as those shapes are checked once their own new version is listed.
+// markerCheck holds one version's own schema files to CT-RULE-7; a $ref into another folder is read for what it requires and declares, never checked, as those shapes are checked once their own new version is listed. So mankit's shapes a designer version refers to, such as mankit/v5's in designer/v8, are left out: mankit/v5 is released and takes no markers.
 type markerCheck struct {
 	loader   jsonschema.URLLoader
 	folder   string
@@ -124,7 +136,7 @@ func markerProblems(loader jsonschema.URLLoader, files []string) ([]string, erro
 			if err != nil {
 				return nil, err
 			}
-			if err := c.value(set, nil, set); err != nil {
+			if err := c.value(set, nil, set, nil); err != nil {
 				return nil, err
 			}
 		}
@@ -232,23 +244,99 @@ func resolve(from place, ref string) (place, error) {
 	return place{u.String(), pointer}, nil
 }
 
-// value checks the fields of one value: always holds for it, branch holds when one branch is taken, and fresh is what this call added, whose own branches are walked next.
-func (c *markerCheck) value(always, branch, fresh []schema) error {
-	key := keyOf(always) + "||" + keyOf(branch)
+// value checks the fields of one value: always holds for it, branch holds when one branch is taken, fresh is what this call added, whose own branches are walked next, and deferred is the fields an earlier path left to this one, judged here as fresh.
+//
+// A field is judged per walk path, once: on the path whose newest schemas (fresh) declare it, unless a branch walked next declares it too. Then it is judged in every branch, with every declaration on that branch's path, the branches that do not declare it too, so a field declared more than once on one path takes exactly one marker across them and no path leaves it unjudged. Where the branches do not cover every case (an anyOf, a then without its else or an else without its then, a dependentSchemas entry), the path that takes none of them judges it as well. A field required on a path needs no marker there; a marker is refused only where the schema declaring it requires it, so a shared shape may mark a field that one of its users requires through a branch, an allOf sibling or an if/then.
+func (c *markerCheck) value(always, branch, fresh []schema, deferred []string) error {
+	key := keyOf(always) + "||" + keyOf(branch) + "||" + strings.Join(deferred, ",")
 	if c.walked[key] || !slices.ContainsFunc(append(slices.Clip(always), branch...), func(s schema) bool { return s.own }) {
 		return nil
 	}
 	c.walked[key] = true
+	// a then whose if always holds on this path, as a kind's const meets the if's, is no branch: the path holds it
+	path := append(slices.Clip(always), branch...)
+	for _, s := range fresh {
+		if _, ok := s.node["then"]; !ok || !sureIf(asMap(s.node["if"]), path) || slices.ContainsFunc(path, func(p schema) bool { return p.place == s.at("then") }) {
+			continue
+		}
+		taken, err := c.together(s.at("then"))
+		if err != nil {
+			return err
+		}
+		return c.value(append(slices.Clip(always), taken...), branch, append(slices.Clip(fresh), taken...), deferred)
+	}
+	var branches [][]schema
+	covered := true
+	for _, s := range fresh {
+		var ps []place
+		for _, kw := range branchLists {
+			for i := range asList(s.node[kw]) {
+				ps = append(ps, s.at(kw, strconv.Itoa(i)))
+			}
+		}
+		sure := sureIf(asMap(s.node["if"]), path)
+		_, then := s.node["then"]
+		_, otherwise := s.node["else"]
+		if len(asList(s.node["anyOf"])) > 0 || (then != otherwise && !sure) || len(asMap(s.node["dependentSchemas"])) > 0 {
+			covered = false
+		}
+		for _, kw := range branchOnes {
+			if _, ok := s.node[kw]; ok && !sure {
+				ps = append(ps, s.at(kw))
+			}
+		}
+		for _, name := range sortedNames(asMap(s.node["dependentSchemas"])) {
+			ps = append(ps, s.at("dependentSchemas", name))
+		}
+		for _, b := range ps {
+			taken, err := c.together(b)
+			if err != nil {
+				return err
+			}
+			// where a then holds, its if does, so a field the if requires is there
+			if b == s.at("then") {
+				if req, ok := asMap(s.node["if"])["required"]; ok {
+					taken = append(taken, schema{s.at("if"), map[string]any{"required": req}, s.own})
+				}
+			}
+			branches = append(branches, taken)
+		}
+	}
+	declaredIn := func(set []schema) map[string]bool {
+		names := map[string]bool{}
+		for _, s := range set {
+			for name := range asMap(s.node["properties"]) {
+				names[name] = true
+			}
+		}
+		return names
+	}
+	isFresh, later := declaredIn(fresh), map[string]bool{}
+	for _, name := range deferred {
+		isFresh[name] = true
+	}
+	for _, taken := range branches {
+		for name := range declaredIn(taken) {
+			later[name] = true
+		}
+	}
 	required, branchRequired := requiredIn(always), requiredIn(branch)
 	fields := map[string][]schema{}
 	inAlways := map[string]bool{}
+	selfRequired := map[place]bool{}
 	for i, s := range append(slices.Clip(always), branch...) {
 		for _, name := range sortedNames(asMap(s.node["properties"])) {
-			fields[name] = append(fields[name], schema{place: s.at("properties", name), own: s.own})
+			at := s.at("properties", name)
+			fields[name] = append(fields[name], schema{place: at, own: s.own})
 			inAlways[name] = inAlways[name] || i < len(always)
+			selfRequired[at] = slices.Contains(asList(s.node["required"]), any(name))
 		}
 	}
 	for _, name := range sortedNames(fields) {
+		// judged on an earlier path, or in every branch next with every declaration there, and here too where the branches leave a case out
+		if !isFresh[name] || later[name] && covered {
+			continue
+		}
 		declared := fields[name]
 		// a field is checked where the version's own files declare it; whether it is required is read from every declaration, another folder's too
 		var mine []schema
@@ -258,7 +346,7 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 			}
 		}
 		if len(mine) > 0 {
-			if err := c.field(name, mine, required[name] || branchRequired[name] && !inAlways[name]); err != nil {
+			if err := c.field(name, mine, required[name] || branchRequired[name] && !inAlways[name], selfRequired); err != nil {
 				return err
 			}
 		}
@@ -290,28 +378,14 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 			}
 		}
 	}
-	var branches []place
-	for _, s := range fresh {
-		for _, kw := range branchLists {
-			for i := range asList(s.node[kw]) {
-				branches = append(branches, s.at(kw, strconv.Itoa(i)))
-			}
-		}
-		for _, kw := range branchOnes {
-			if _, ok := s.node[kw]; ok {
-				branches = append(branches, s.at(kw))
-			}
-		}
-		for _, name := range sortedNames(asMap(s.node["dependentSchemas"])) {
-			branches = append(branches, s.at("dependentSchemas", name))
+	var next []string
+	for _, name := range sortedNames(fields) {
+		if isFresh[name] && later[name] {
+			next = append(next, name)
 		}
 	}
-	for _, b := range branches {
-		taken, err := c.together(b)
-		if err != nil {
-			return err
-		}
-		if err := c.value(always, append(slices.Clip(branch), taken...), taken); err != nil {
+	for _, taken := range branches {
+		if err := c.value(always, append(slices.Clip(branch), taken...), taken, next); err != nil {
 			return err
 		}
 	}
@@ -327,11 +401,11 @@ func (c *markerCheck) below(ps []place) error {
 	if err != nil {
 		return err
 	}
-	return c.value(set, nil, set)
+	return c.value(set, nil, set, nil)
 }
 
-// field checks the markers of one field, declared at each of declared, all of the checked version's own.
-func (c *markerCheck) field(name string, declared []schema, required bool) error {
+// field checks the markers of one field, declared at each of declared, all of the checked version's own; selfRequired says which declarations sit in a schema that itself requires the field.
+func (c *markerCheck) field(name string, declared []schema, required bool, selfRequired map[place]bool) error {
 	type mark struct {
 		key      string
 		value    any
@@ -354,13 +428,17 @@ func (c *markerCheck) field(name string, declared []schema, required bool) error
 		}
 	}
 	at := declared[0].place
-	var keys, marked []string
+	var keys, marked, refused []string
 	for _, m := range marks {
 		keys = append(keys, m.key)
 		marked = append(marked, m.at.String())
+		if selfRequired[m.decl] {
+			refused = append(refused, m.key)
+		}
 	}
 	switch {
-	case required && len(marks) > 0:
+	case required && len(refused) > 0:
+		keys = refused
 		c.problem("%s: the required field %q has %s (at %s); a required field has no marker", at, name, strings.Join(keys, ", "), strings.Join(marked, ", "))
 	case !required && len(marks) == 0:
 		c.problem("%s: the optional field %q has no marker; give it one of default, x-missing: none or x-default", at, name)
@@ -374,8 +452,8 @@ func (c *markerCheck) field(name string, declared []schema, required bool) error
 				c.problem("%s: x-missing of %q is %v; it is only ever none", m.at, name, m.value)
 			}
 		case "x-default":
-			if rule, ok := m.value.(string); !ok || !slices.Contains(contracts.DefaultRules, rule) {
-				c.problem("%s: x-default of %q names %v, which is no rule in contracts (%s)", m.at, name, m.value, strings.Join(contracts.DefaultRules, ", "))
+			if rule, ok := m.value.(string); !ok || !slices.Contains(reader.Rules(), rule) {
+				c.problem("%s: x-default of %q names %v, which is no rule in contracts (%s)", m.at, name, m.value, strings.Join(reader.Rules(), ", "))
 			}
 		case "default":
 			if empty(m.value) {
@@ -406,6 +484,35 @@ func empty(v any) bool {
 		return len(v) == 0
 	}
 	return false
+}
+
+// sureIf says whether the if always holds for a value of set: it says only properties, each a const, and required, and set gives each of them the same const and requires each field the if requires.
+func sureIf(cond map[string]any, set []schema) bool {
+	props := asMap(cond["properties"])
+	if len(props) == 0 {
+		return false
+	}
+	for k := range cond {
+		if k != "properties" && k != "required" && k != "description" {
+			return false
+		}
+	}
+	required := requiredIn(set)
+	for name, p := range props {
+		want, ok := asMap(p)["const"]
+		if !ok || !slices.ContainsFunc(set, func(s schema) bool {
+			got, ok := asMap(asMap(s.node["properties"])[name])["const"]
+			return ok && reflect.DeepEqual(got, want)
+		}) {
+			return false
+		}
+	}
+	for _, r := range asList(cond["required"]) {
+		if name, ok := r.(string); !ok || !required[name] {
+			return false
+		}
+	}
+	return true
 }
 
 // requiredIn is every field the schemas of set require.
@@ -447,9 +554,8 @@ func sortedNames[V any](m map[string]V) []string {
 	return names
 }
 
-// stepKeepsDefaults is nil when step moves the shortest old file to what its old reading, read, moves to, both as the new version's schema at to reads them (CT-RULE-3, G-CODE-9 bullet 5); else what differs. read must hold all of shortest and write out at least one default more, and what the step gives must fit to.
-func stepKeepsDefaults(loader jsonschema.URLLoader, step func([]byte) ([]byte, error), to string, shortest, read []byte) error {
-	c := newMarkerCheck(loader, "")
+// stepKeepsDefaults is nil when step moves the shortest old file to what its old reading, read, moves to, both as the shared reader reads them at the new version's schema (CT-RULE-3, G-CODE-9 bullet 5); else what differs. read must hold all of shortest and write out at least one default more, and what the step gives must fit the new version, as MoveUp holds it to.
+func stepKeepsDefaults(schema *reader.Schema, step func([]byte) ([]byte, error), shortest, read []byte) error {
 	short, err := decodeNumbers(shortest)
 	if err != nil {
 		return fmt.Errorf("the shortest file: %w", err)
@@ -464,35 +570,74 @@ func stepKeepsDefaults(loader jsonschema.URLLoader, step func([]byte) ([]byte, e
 	if !within(short, full) {
 		return fmt.Errorf("the read file does not hold all of the shortest file, each value as it is there")
 	}
-	schema, err := c.compiler.Compile(to)
+	var moved, held [2][]byte
+	for i, old := range [][]byte{shortest, read} {
+		var err error
+		if moved[i], _, err = schema.MoveUp(old, step, reader.Around{}); err != nil {
+			return err
+		}
+		if held[i], err = schema.Fill(moved[i], nil, reader.Around{}); err != nil {
+			return err
+		}
+	}
+	// a field x-missing: none marks reads as none whether missing or written as none, so the two are compared as the reader reads them
+	same, err := schema.Same(moved[0], moved[1], reader.Around{})
 	if err != nil {
 		return err
 	}
-	var held [2]any
-	for i, old := range [][]byte{shortest, read} {
-		moved, err := step(old)
-		if err != nil {
-			return err
-		}
-		doc, err := decodeNumbers(moved)
-		if err != nil {
-			return fmt.Errorf("the step gave no JSON: %w", err)
-		}
-		if err := schema.Validate(doc); err != nil {
-			return fmt.Errorf("what the step gives does not fit %s: %v", to, err)
-		}
-		set, err := c.together(place{to, ""})
-		if err != nil {
-			return err
-		}
-		if held[i], err = c.holds(doc, set); err != nil {
-			return err
-		}
+	if !same {
+		return fmt.Errorf("after the step the shortest file holds\n%s\nbut the old version read it as\n%s", held[0], held[1])
 	}
-	if !reflect.DeepEqual(held[0], held[1]) {
-		got, _ := json.Marshal(held[0])
-		want, _ := json.Marshal(held[1])
-		return fmt.Errorf("after the step the shortest file holds\n%s\nbut the old version read it as\n%s", got, want)
+	return nil
+}
+
+// stepCase checks one shortest file of a step by what lies beside it: its <case>.read.json, by stepKeepsDefaults, or an empty <case>.reads-none, by stepAddsNoDefault; neither, or both, is an error, so leaving a file out never picks the weaker check.
+func stepCase(schema *reader.Schema, step func([]byte) ([]byte, error), shortestPath string) error {
+	base := strings.TrimSuffix(shortestPath, ".shortest.json")
+	old, err := os.ReadFile(shortestPath)
+	if err != nil {
+		return err
+	}
+	read, readErr := os.ReadFile(base + ".read.json")
+	if readErr != nil && !errors.Is(readErr, fs.ErrNotExist) {
+		return readErr
+	}
+	_, noneErr := os.Stat(base + ".reads-none")
+	if noneErr != nil && !errors.Is(noneErr, fs.ErrNotExist) {
+		return noneErr
+	}
+	hasRead, readsNone := readErr == nil, noneErr == nil
+	switch {
+	case hasRead && readsNone:
+		return fmt.Errorf("both %s.read.json and %s.reads-none: say one, what the old version reads in or that it reads nothing", base, base)
+	case hasRead:
+		return stepKeepsDefaults(schema, step, old, read)
+	case readsNone:
+		return stepAddsNoDefault(schema, step, old)
+	}
+	return fmt.Errorf("neither %s.read.json, the file with every old default written out, nor %s.reads-none, saying the old version reads nothing in", base, base)
+}
+
+// stepAddsNoDefault is nil when step moves shortest, an old file its old version reads no value into, to a file the new version reads no value into either: Fill of the moved file gives nothing it does not hold; else what came in.
+func stepAddsNoDefault(schema *reader.Schema, step func([]byte) ([]byte, error), shortest []byte) error {
+	moved, _, err := schema.MoveUp(shortest, step, reader.Around{})
+	if err != nil {
+		return err
+	}
+	held, err := schema.Fill(moved, nil, reader.Around{})
+	if err != nil {
+		return err
+	}
+	a, err := decodeNumbers(moved)
+	if err != nil {
+		return err
+	}
+	b, err := decodeNumbers(held)
+	if err != nil {
+		return err
+	}
+	if !reflect.DeepEqual(a, b) {
+		return fmt.Errorf("after the step the new version reads defaults into the shortest file, which the old version read as none:\n%s", held)
 	}
 	return nil
 }
@@ -521,94 +666,6 @@ func within(part, whole any) bool {
 		}
 	}
 	return true
-}
-
-// holds is v as the schemas of set read it: each missing field with a default given it, and each with x-missing: none given the empty list or map its type says. An x-default is left missing, as its rule comes with the shared reader (Default values 1.3), and so are a branch's fields, as which branch holds is not worked out here.
-func (c *markerCheck) holds(v any, set []schema) (any, error) {
-	switch v := v.(type) {
-	case map[string]any:
-		fields := map[string][]place{}
-		var rest []place
-		for _, s := range set {
-			for _, name := range sortedNames(asMap(s.node["properties"])) {
-				fields[name] = append(fields[name], s.at("properties", name))
-			}
-			if _, ok := s.node["additionalProperties"]; ok {
-				rest = append(rest, s.at("additionalProperties"))
-			}
-		}
-		for name, value := range v {
-			ps, ok := fields[name]
-			if !ok {
-				ps = rest
-			}
-			below, err := c.together(ps...)
-			if err != nil {
-				return nil, err
-			}
-			if v[name], err = c.holds(value, below); err != nil {
-				return nil, err
-			}
-		}
-		for name, ps := range fields {
-			if _, ok := v[name]; ok {
-				continue
-			}
-			below, err := c.together(ps...)
-			if err != nil {
-				return nil, err
-			}
-			if missing, ok := missingValue(below); ok {
-				v[name] = missing
-			}
-		}
-	case []any:
-		var ps []place
-		for _, s := range set {
-			if _, ok := s.node["items"]; ok {
-				ps = append(ps, s.at("items"))
-			}
-		}
-		below, err := c.together(ps...)
-		if err != nil {
-			return nil, err
-		}
-		for i, item := range v {
-			if v[i], err = c.holds(item, below); err != nil {
-				return nil, err
-			}
-		}
-	}
-	return v, nil
-}
-
-// missingValue is what a reader of set gives a missing field: its default, or for x-missing: none the empty list or map of its type.
-func missingValue(set []schema) (any, bool) {
-	for _, s := range set {
-		if d, ok := s.node["default"]; ok {
-			return d, true
-		}
-	}
-	for _, s := range set {
-		if s.node["x-missing"] != "none" {
-			continue
-		}
-		for _, t := range set {
-			types := asList(t.node["type"])
-			if name, ok := t.node["type"].(string); ok {
-				types = []any{name}
-			}
-			for _, kind := range types {
-				switch kind {
-				case "array":
-					return []any{}, true
-				case "object":
-					return map[string]any{}, true
-				}
-			}
-		}
-	}
-	return nil, false
 }
 
 // testdataSchemas reads each schema file under testdata/defaults by its $id.
@@ -691,6 +748,40 @@ func TestMarkerCheckRefusesAMarkerOnARequiredField(t *testing.T) {
 	wantProblems(t, markerCase(t, "required-marker/v1"), []string{`the required field "name" has default`})
 }
 
+// A shape's field marked for its optional uses passes where a user requires it, through an allOf sibling, an if/then or a oneOf branch: a field required on a path needs no marker there, and only a marker in a schema that itself requires the field is refused.
+func TestMarkerCheckLetsAUserRequireAMarkedField(t *testing.T) {
+	wantProblems(t, markerCase(t, "required-by-user/v1"))
+}
+
+// A field declared twice on one path, at the top and in an if/then, takes one marker across both, and so does each field inside it; the path where the if fails has only the top one, so that one carries it.
+func TestMarkerCheckTakesOneMarkerAcrossAFieldDeclaredTwice(t *testing.T) {
+	wantProblems(t, markerCase(t, "declared-twice/v1"))
+	wantProblems(t, markerCase(t, "declared-twice-marked/v1"),
+		[]string{`"note" has 2 markers (x-missing, x-missing)`},
+		[]string{`"text" has 2 markers (x-missing, x-missing)`})
+}
+
+// A field a branch declares again is judged in every branch, and where the branches leave a case out, on the path that takes none: an unmarked note that one oneOf branch marks is unmarked in the other, and one a then marks is unmarked where its if fails.
+func TestMarkerCheckJudgesADeferredFieldOnEveryPath(t *testing.T) {
+	wantProblems(t, markerCase(t, "hole-oneof/v1"), []string{`thing.schema.json#/properties/note`, `"note" has no marker`})
+	wantProblems(t, markerCase(t, "hole-then/v1"), []string{`thing.schema.json#/properties/note`, `"note" has no marker`})
+}
+
+// An entry of prefixItems is a value of its own, walked as items is.
+func TestMarkerCheckWalksPrefixItems(t *testing.T) {
+	wantProblems(t, markerCase(t, "prefix-items/v1"), []string{`thing.schema.json#/prefixItems/0/properties/note`, `"note" has no marker`})
+}
+
+// A then whose if always holds, as the thing's const kind meets it, is part of the path, not a branch: the field it declares again takes its one marker there, and its else is never walked.
+func TestMarkerCheckFoldsAThenWhoseIfAlwaysHolds(t *testing.T) {
+	wantProblems(t, markerCase(t, "sure-if/v1"))
+}
+
+// Where a then holds its if does, so a field the if requires needs no marker in the then.
+func TestMarkerCheckReadsAFieldTheIfRequiresAsRequired(t *testing.T) {
+	wantProblems(t, markerCase(t, "if-required/v1"))
+}
+
 func TestMarkerCheckRefusesAnUnknownRule(t *testing.T) {
 	wantProblems(t, markerCase(t, "unknown-rule/v1"), []string{`x-default of "type" names link-type-by-label, which is no rule`})
 }
@@ -722,8 +813,11 @@ func TestMarkerCheckRefusesARefIntoAnOlderVersion(t *testing.T) {
 
 // The tiny step reads a missing v1 size as small, and v2's default is medium, so a step that keeps what v1 read writes small out.
 func TestStepCheckHoldsAStepToWhatTheOldVersionRead(t *testing.T) {
-	schemas := defaultsTestdata(t)
 	to := "https://example.test/step-check/v2/thing.schema.json"
+	schema, err := reader.New(to, map[string]json.RawMessage{to: readFile(t, "testdata/defaults/step-check/v2/thing.schema.json")})
+	if err != nil {
+		t.Fatal(err)
+	}
 	shortest := readFile(t, "testdata/defaults/step-check/thing.shortest.json")
 	read := readFile(t, "testdata/defaults/step-check/thing.read.json")
 	moveTo := func(keepSmall, writeVersion bool) func([]byte) ([]byte, error) {
@@ -741,8 +835,12 @@ func TestStepCheckHoldsAStepToWhatTheOldVersionRead(t *testing.T) {
 			return json.Marshal(doc)
 		}
 	}
-	if err := stepKeepsDefaults(schemas, moveTo(true, true), to, shortest, read); err != nil {
+	if err := stepKeepsDefaults(schema, moveTo(true, true), shortest, read); err != nil {
 		t.Errorf("a step that writes the old default out was refused: %v", err)
+	}
+	readNone := []byte(`{"apiVersion": "example/thing/v1", "kind": "Thing", "size": "small", "labels": []}`)
+	if err := stepKeepsDefaults(schema, moveTo(true, true), shortest, readNone); err != nil {
+		t.Errorf("a read file that writes out a none field as empty was refused: %v", err)
 	}
 	for _, c := range []struct {
 		why            string
@@ -751,12 +849,87 @@ func TestStepCheckHoldsAStepToWhatTheOldVersionRead(t *testing.T) {
 		want           string
 	}{
 		{"a step that lets the new default in", moveTo(false, true), shortest, read, `"size":"medium"`},
-		{"a step whose output is not the new version", moveTo(true, false), shortest, read, "does not fit"},
+		{"a step whose output is not the new version", moveTo(true, false), shortest, read, "breaks the newest schema"},
 		{"a read file that copies the shortest file", moveTo(true, true), shortest, shortest, "the read file is the shortest file"},
 		{"a read file that changes a field of the shortest file", moveTo(true, true), shortest, []byte(`{"apiVersion": "example/thing/v1", "kind": "Other", "size": "small"}`), "does not hold all of the shortest file"},
 	} {
-		if err := stepKeepsDefaults(schemas, c.step, to, c.shortest, c.read); err == nil || !strings.Contains(err.Error(), c.want) {
+		if err := stepKeepsDefaults(schema, c.step, c.shortest, c.read); err == nil || !strings.Contains(err.Error(), c.want) {
 			t.Errorf("%s got %v, want an error saying %q", c.why, err, c.want)
 		}
+	}
+}
+
+// A shortest file with no read file is one the old version reads no value into: a step that keeps it so passes, and one that lets v2's medium in is refused.
+func TestStepCheckHoldsAStepThatAddsNoDefault(t *testing.T) {
+	to := "https://example.test/step-check/v2/thing.schema.json"
+	schema, err := reader.New(to, map[string]json.RawMessage{to: readFile(t, "testdata/defaults/step-check/v2/thing.schema.json")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	up := func(v1 []byte) ([]byte, error) {
+		var doc map[string]any
+		if err := json.Unmarshal(v1, &doc); err != nil {
+			return nil, err
+		}
+		doc["apiVersion"] = "example/thing/v2"
+		return json.Marshal(doc)
+	}
+	if err := stepAddsNoDefault(schema, up, readFile(t, "testdata/defaults/step-check/thing.read.json")); err != nil {
+		t.Errorf("a step whose file reads no default was refused: %v", err)
+	}
+	if err := stepAddsNoDefault(schema, up, readFile(t, "testdata/defaults/step-check/thing.shortest.json")); err == nil || !strings.Contains(err.Error(), `"size":"medium"`) {
+		t.Errorf("a step that lets the new default in got %v, want an error naming size medium", err)
+	}
+}
+
+// A shortest file is checked only by what is beside it: a read file or a reads-none mark picks the check, and neither or both fails rather than picking one.
+func TestStepCheckAsksForAReadFileOrReadsNone(t *testing.T) {
+	to := "https://example.test/step-check/v2/thing.schema.json"
+	schema, err := reader.New(to, map[string]json.RawMessage{to: readFile(t, "testdata/defaults/step-check/v2/thing.schema.json")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	up := func(v1 []byte) ([]byte, error) {
+		var doc map[string]any
+		if err := json.Unmarshal(v1, &doc); err != nil {
+			return nil, err
+		}
+		doc["apiVersion"] = "example/thing/v2"
+		if _, ok := doc["size"]; !ok {
+			doc["size"] = "small"
+		}
+		return json.Marshal(doc)
+	}
+	small := readFile(t, "testdata/defaults/step-check/thing.read.json")
+	bare := readFile(t, "testdata/defaults/step-check/thing.shortest.json")
+	for _, c := range []struct {
+		name     string
+		shortest []byte
+		files    map[string][]byte
+		wantWord string
+	}{
+		{"neither", small, map[string][]byte{}, "neither"},
+		{"both", bare, map[string][]byte{"a.read.json": small, "a.reads-none": nil}, "both"},
+		{"reads none", small, map[string][]byte{"a.reads-none": nil}, ""},
+		{"a read file", bare, map[string][]byte{"a.read.json": small}, ""},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			dir := t.TempDir()
+			if err := os.WriteFile(filepath.Join(dir, "a.shortest.json"), c.shortest, 0o600); err != nil {
+				t.Fatal(err)
+			}
+			for name, b := range c.files {
+				if err := os.WriteFile(filepath.Join(dir, name), b, 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			err := stepCase(schema, up, filepath.Join(dir, "a.shortest.json"))
+			if c.wantWord == "" && err != nil {
+				t.Errorf("refused: %v", err)
+			}
+			if c.wantWord != "" && (err == nil || !strings.Contains(err.Error(), c.wantWord)) {
+				t.Errorf("got %v, want an error saying %q", err, c.wantWord)
+			}
+		})
 	}
 }

@@ -605,6 +605,7 @@ const (
 	designFormV3 = "naywee/designer/design/v3"
 	designFormV4 = "naywee/designer/design/v4"
 	designFormV5 = "naywee/designer/design/v5"
+	designFormV6 = "naywee/designer/design/v6"
 )
 
 // UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, kind and label styles, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
@@ -981,8 +982,8 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
-// and designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}}
+// designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none, and designer/app/v8 with mankit/v6's ConfigList and the rest as v7 gives them.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}, "v8": {"v6", "v5", "v4"}}
 
 const designerV5 = "naywee/designer/app/v5"
 
@@ -1101,6 +1102,53 @@ func UpgradeDesignerV7(v6 []byte) ([]byte, error) {
 	}
 	source["contract"] = "v7"
 	return encodeChecked(doc, DesignerSchema("v7", kind))
+}
+
+const designerV8 = "naywee/designer/app/v8"
+
+// UpgradeDesignerV8 is the step from designer/app/v7 to v8: v8 is v7 written after CT-RULE-7, each optional field saying what a reader uses when it is missing, so each answer keeps its data and takes v8's form and contract.
+// Designer's own answers move from envelope/v3 to envelope/v4, so each Problem in errors becomes problem/v3; mankit's ConfigList moves to mankit/v6 by UpgradeMankitV6's step, and mankit's other answers stay as v7 gives them, on envelope/v3.
+// The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v5 to design/v6; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV6.
+// The one default v8 changes is an untyped Link's type, about at a finding (link-type-by-ends, defs link.type). The limit: an answer's Link holds no from, and the step cannot see a design's features.edges, so it cannot write out the type a v7 label gave; a Link the step moves keeps no type, as written. The file step, which reads the design whole, writes it out.
+func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := decodeAsWritten(v7, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV7 {
+		return nil, fmt.Errorf("not a designer/app/v7 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v7", kind), v7); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v7 %s: %w", kind, err)
+	}
+	switch {
+	case mankitAnswerIn("v6", kind):
+		moved, err := UpgradeMankitV6(v7)
+		if err != nil {
+			return nil, err
+		}
+		doc = nil
+		if err := decodeAsWritten(moved, &doc); err != nil {
+			return nil, err
+		}
+	case !mankitAnswerIn("v5", kind) && !mankitAnswerIn("v4", kind):
+		errs, _ := doc["errors"].([]any)
+		for _, p := range errs {
+			if problem, ok := p.(map[string]any); ok {
+				problem["apiVersion"] = problemV3
+			}
+		}
+		doc["data"] = swapForm(doc["data"], problemV2, problemV3)
+	}
+	doc["data"] = swapForm(doc["data"], designFormV5, designFormV6)
+	doc["apiVersion"] = designerV8
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v7 %s has no source", kind)
+	}
+	source["contract"] = "v8"
+	return encodeChecked(doc, DesignerSchema("v8", kind))
 }
 
 // upBoardAir drops a v5 Board's old dials, gives it the built-in unit, and gives each box in every view its built-in air, a group (by data.groups) its padding.
@@ -1402,12 +1450,14 @@ func encodeChecked(doc any, schema string) ([]byte, error) {
 // The B6 forms: each released elderlygate form and its naywee next version, the same shape under the org word naywee (CT-RULE-1).
 const (
 	problemV2  = "naywee/contracts/problem/v2"
+	problemV3  = "naywee/contracts/problem/v3"
 	questionV1 = "elderlygate/contracts/question/v1"
 	questionV2 = "naywee/contracts/question/v2"
 	versionV1  = "elderlygate/contracts/version/v1"
 	versionV2  = "naywee/contracts/version/v2"
 	formsV1    = "elderlygate/contracts/app/v1"
 	formsV2    = "naywee/contracts/forms/v2"
+	formsV3    = "naywee/contracts/forms/v3"
 )
 
 // mankitFileV2 is the naywee next version of each mankit file form private to one app, and mankitFileHome the schema set its released kinds are in. The queue's files and the store's unfinished mark are shared by app versions in a served folder, so they keep their released forms (ADR-S15) and have no step.
@@ -1435,6 +1485,21 @@ func UpgradeEnvelopeV3(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, "envelope/v3/envelope.schema.json")
 }
 
+// UpgradeEnvelopeV4 is the step from envelope/v3 to envelope/v4: v4 is v3 written after CT-RULE-7, every field of its own required, so no default changes; each Problem in errors becomes problem/v3, problem/v2 with its markers. The app's own apiVersion, kind, source and data are untouched: they name its contract, not the envelope.
+func UpgradeEnvelopeV4(v3 []byte) ([]byte, error) {
+	if err := Validate("envelope/v3/envelope.schema.json", v3); err != nil {
+		return nil, fmt.Errorf("not an envelope/v3 answer: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v3, &doc); err != nil {
+		return nil, err
+	}
+	for _, p := range doc["errors"].([]any) {
+		p.(map[string]any)["apiVersion"] = problemV3
+	}
+	return encodeChecked(doc, "envelope/v4/envelope.schema.json")
+}
+
 // UpgradeProblem is the step from problem/v1 to problem/v2 for a Problem on its own: only its apiVersion changes.
 func UpgradeProblem(v1 []byte) ([]byte, error) {
 	if err := Validate("problem/v1/problem.schema.json", v1); err != nil {
@@ -1458,6 +1523,31 @@ func UpgradeEvent(v1 []byte) ([]byte, error) {
 		return nil, err
 	}
 	return encodeChecked(doc, "event/v2/event.schema.json")
+}
+
+// UpgradeProblemV3 is the step from problem/v2 to problem/v3 for a Problem on its own: only its apiVersion changes, as v3's title, reason, at and a place's fields each read as none when missing, as v2's readers read them.
+func UpgradeProblemV3(v2 []byte) ([]byte, error) {
+	if err := Validate("problem/v2/problem.schema.json", v2); err != nil {
+		return nil, fmt.Errorf("not a problem/v2 Problem: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v2, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = problemV3
+	return encodeChecked(doc, "problem/v3/problem.schema.json")
+}
+
+// UpgradeEventV3 is the step from event/v2 to event/v3: v3 is v2 with CT-RULE-7's markers, and its optional tracestate, actor and actorsource each read as none when missing, as v2's readers read them, so the event stays as it is.
+func UpgradeEventV3(v2 []byte) ([]byte, error) {
+	if err := Validate("event/v2/event.schema.json", v2); err != nil {
+		return nil, fmt.Errorf("not an event/v2 event: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v2, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, "event/v3/event.schema.json")
 }
 
 // UpgradeQuestion is the step from question/v1, on envelope/v1 or v2, to question/v2 on envelope/v3: the envelope steps, then the question's own form. The data is the same in both.
@@ -1651,6 +1741,27 @@ func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	return encodeChecked(doc, MankitSchema("v5", head.Kind))
 }
 
+// UpgradeMankitV6 is the step from mankit/v5 to mankit/v6 for an answer mankit/v6 holds (ConfigList): v6 only adds a config row's group, which v5 never named and only mankit works out from the key, so a v5 ConfigList keeps its data and rows, each with no group. Every other kind stays mankit/v5's, or mankit/v4's where v5 has none, and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+func UpgradeMankitV6(v5 []byte) ([]byte, error) {
+	var head struct {
+		Kind string `json:"kind"`
+	}
+	if err := json.Unmarshal(v5, &head); err != nil {
+		return nil, err
+	}
+	if !mankitAnswerIn("v6", head.Kind) || !mankitAnswerIn("v5", head.Kind) {
+		return nil, fmt.Errorf("no mankit/v6 answer: kind %q is not an answer mankit/v6 changes", head.Kind)
+	}
+	if err := Validate(MankitSchema("v5", head.Kind), v5); err != nil {
+		return nil, fmt.Errorf("not a mankit/v5 %s: %w", head.Kind, err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v5, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, MankitSchema("v6", head.Kind))
+}
+
 // licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
 const licenseFileV3 = "naywee/mankit/license/v3"
 
@@ -1694,6 +1805,22 @@ func UpgradeForms(v1 []byte) ([]byte, error) {
 		}
 	}
 	return encodeChecked(doc, "apiversion/v2/forms.schema.json")
+}
+
+// UpgradeFormsV3 is the step from the apiVersion forms table apiversion/v2 to v3: its own apiVersion takes forms/v3; every row is the same, as v3 only marks a row's old and upgrade as none when missing (CT-RULE-7), which is how v2's readers read them.
+func UpgradeFormsV3(v2 []byte) ([]byte, error) {
+	if err := Validate("apiversion/v2/forms.schema.json", v2); err != nil {
+		return nil, fmt.Errorf("not an apiversion/v2 table: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v2, &doc); err != nil {
+		return nil, err
+	}
+	if doc["apiVersion"] != formsV2 {
+		return nil, fmt.Errorf("not an apiversion/v2 table: apiVersion is %q", doc["apiVersion"])
+	}
+	doc["apiVersion"] = formsV3
+	return encodeChecked(doc, "apiversion/v3/forms.schema.json")
 }
 
 // swapForms changes every apiVersion in v that names a form in next to its next version.

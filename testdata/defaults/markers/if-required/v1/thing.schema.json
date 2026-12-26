@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/if-required/v1/thing.schema.json",
+  "type": "object",
+  "properties": {
+    "size": { "type": "integer", "default": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "required": ["note"] },
+      "then": { "properties": { "note": { "type": "string", "minLength": 1 } } }
+    }
+  ]
+}

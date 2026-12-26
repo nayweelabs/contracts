@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/markers-file.schema.json",
+  "title": "MarkersFile",
+  "description": "A design's markers.yml in the form naywee/designer/design/v5: designer/v4's markers-file (designer/v4/markers-file.schema.json), its kind and metadata referred to there and each field of its spec as it says, but a marker rule names a look by designer/v6 defs lookId (a built-in word or a custom look's id), its icon is a designer/v6 iconName, its on may name any kind the design draws as a box, and its via may name the link labels it counts by. What the board draws from it is designer/v6 board-markers. In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/designer/design/v6, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+      "const": "naywee/designer/design/v6"
+    },
+    "kind": {
+      "description": "Always Markers: markers.yml is the design's one document of this kind.",
+      "const": "Markers"
+    },
+    "metadata": {
+      "description": "What names the file. Like definitions.yml it is no resource in the design, so it takes no name.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Always the word markers, as definitions.yml's is the word definitions.",
+          "const": "markers"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "designer/v4 markers-file's spec, each field as it says, but on and linked name a look by lookId, on may name any kind drawn as a box, a rule may count by via, and a marker's icon is a designer/v6 iconName.",
+      "type": "object",
+      "properties": {
+        "markers": {
+          "description": "designer/v4 markers-file's marker rules, in the order a box draws their markers.",
+          "type": "array",
+          "items": {
+            "description": "One marker rule: which boxes wear it, what it counts, by which links, and how its marker draws.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "The fixed name of the marker rule, in kebab case, unique in the file, so the board answer names the rule that gave each marker.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+              },
+              "description": {
+                "description": "What the marker rule is for, in words for people.",
+                "type": "string",
+                "minLength": 1,
+                "x-missing": "none"
+              },
+              "on": {
+                "description": "Which boxes wear the marker: those of one look or those of one kind, never both. Without it every box wears it, so a box linked to the counted items shows their count wherever it sits. designer/v4 markers-file's on, but a look is named by designer/v6 defs lookId and a kind may be any kind the design draws as a box, not Block alone.",
+                "oneOf": [
+                  {
+                    "description": "The boxes of one look.",
+                    "type": "object",
+                    "properties": {
+                      "look": {
+                        "description": "A look is the box's first look, the first one its own ui-design.styles names: a built-in look's kebab word or a custom look's id (designer/v6 defs lookId), matched exactly. A look nobody defines puts the marker on no box, and check says so.",
+                        "$ref": "defs.schema.json#/$defs/lookId"
+                      }
+                    },
+                    "required": [
+                      "look"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "description": "The boxes of one kind.",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "description": "The name of a kind the design draws as a box, built in or declared in the design's definitions, such as Block or a declared Mvp, matched without regard to upper and lower case. A name that is no kind of the design, or a kind it never draws as a box, puts the marker on no box, and check says so.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  }
+                ],
+                "x-missing": "none"
+              },
+              "linked": {
+                "description": "designer/v4 markers-file's linked, but a look is named by designer/v6 defs lookId, and the linked items are those tied by an annotating link, or, when the rule has via, by a link of one of those labels.",
+                "oneOf": [
+                  {
+                    "description": "The linked items of one look.",
+                    "type": "object",
+                    "properties": {
+                      "look": {
+                        "description": "A look is the item's first look, the first one its own ui-design.styles names: a built-in look's kebab word or a custom look's id (designer/v6 defs lookId), matched exactly. A look nobody defines counts nothing, and check says so.",
+                        "$ref": "defs.schema.json#/$defs/lookId"
+                      }
+                    },
+                    "required": [
+                      "look"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "description": "The linked items of one kind.",
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "description": "The name of a kind, built in or declared in the design's definitions, such as Question, matched without regard to upper and lower case. A name that is no kind of the design counts nothing, and check says so.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "via": {
+                "description": "The link labels whose links tie a box to the items this rule counts, each once, matched without regard to upper and lower case, such as [has]; a label written twice, in any case, is refused by check. It names what this rule counts only: which links annotate, and so a box's finding chips and attached items, stay as the design's definitions say. A link between two boxes counts on both its ends. A label no link of the design has counts nothing, and check says so. Left out, nothing is filled: the rule counts the items tied to the box by an about Link (designer/v8 defs link.type and blockFindings). A Link is about when its file says so, or, saying no type, when the rule link-type-by-ends gives it, at a finding at either end; at no finding it is read by its label as in designer/v7, features.edges annotates deciding whether it ties.",
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "description": "One link label, as a link's label writes it, never blank.",
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "x-missing": "none"
+              },
+              "marker": {
+                "description": "designer/v4 markers-file's marker, drawn on the box, of whatever kind, that wears it, but its icon is a designer/v6 iconName.",
+                "allOf": [
+                  {
+                    "description": "How the marker draws its count on the block.",
+                    "type": "object",
+                    "properties": {
+                      "icon": {
+                        "description": "The icon drawn beside the count, one the design may name; none draws the count alone.",
+                        "$ref": "defs.schema.json#/$defs/iconName",
+                        "x-missing": "none"
+                      },
+                      "color": {
+                        "description": "The colour the marker draws in, one the design has; left out, the marker takes no colour of its own.",
+                        "$ref": "defs.schema.json#/$defs/colorName",
+                        "x-missing": "none"
+                      },
+                      "place": {
+                        "description": "Where on the block the marker draws: inside the box, or on its border.",
+                        "enum": [
+                          "inside",
+                          "border"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "place"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "icon": {
+                        "$ref": "defs.schema.json#/$defs/iconNameV6"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "linked",
+              "marker"
+            ],
+            "additionalProperties": false
+          },
+          "x-missing": "none"
+        }
+      }
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

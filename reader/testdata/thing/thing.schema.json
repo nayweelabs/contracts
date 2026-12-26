@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/reader/thing/v2/thing.schema.json",
+  "description": "A thing of the newest version, example/thing/v2, with each marker.",
+  "type": "object",
+  "required": ["apiVersion", "kind"],
+  "properties": {
+    "apiVersion": { "const": "example/thing/v2" },
+    "kind": { "enum": ["Box", "Note"] },
+    "size": { "enum": ["small", "medium", "large"], "default": "medium" },
+    "labels": { "type": "array", "items": { "type": "string" }, "x-missing": "none" },
+    "note": { "type": "string", "x-missing": "none" },
+    "style": {
+      "type": "object",
+      "x-missing": "none",
+      "properties": { "border": { "enum": ["thin", "thick"], "default": "thin" } }
+    },
+    "parts": { "type": "array", "items": { "$ref": "defs.schema.json#/$defs/part" }, "x-missing": "none" },
+    "link": { "$ref": "defs.schema.json#/$defs/link" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "Box" } }, "required": ["kind"] },
+      "then": { "properties": { "width": { "type": "integer", "default": 10 } } }
+    }
+  ]
+}

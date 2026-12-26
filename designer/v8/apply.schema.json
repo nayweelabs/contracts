@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/apply.schema.json",
+  "title": "apply",
+  "description": "What apply answers: every file the documents it took were written to, so a reader knows each resource's file and sha256 after the write. In contract v7 (designer/app/v7), its data as designer/v6's; but the component a dry run gives is designer/v7 defs component, its Links with their types. In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Apply, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Apply"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v6's apply data, the same as designer/v4's (designer/v4/apply.schema.json): one entry per file apply wrote, in the order the files were first touched; empty when nothing was written. A refusal that changed nothing has an empty list, and a write that failed halfway still lists what it changed. Each entry is designer/v7 defs' written, which may carry the warnings the write raised for its file, as designer/v6's does, and whose component, given on a dry run, is designer/v7 defs component, its Links with their types.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/written"
+          }
+        }
+      }
+    }
+  ]
+}

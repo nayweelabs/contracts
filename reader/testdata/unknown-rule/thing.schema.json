@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/reader/unknown-rule/thing.schema.json",
+  "description": "An x-default naming a rule contracts does not have.",
+  "type": "object",
+  "properties": { "type": { "enum": ["about", "flow"], "x-default": "link-type-by-label" } }
+}

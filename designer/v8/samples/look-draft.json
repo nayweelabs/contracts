@@ -1,0 +1,85 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "kind": "LookDraft",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v8"
+  },
+  "data": {
+    "look": {
+      "key": "7c1e4a9b2d5f8e0a3c6b9d2e5f8a1b4c",
+      "name": "kind-risk",
+      "mark": "custom, replaces built-in",
+      "for": "box",
+      "base": "kind-risk",
+      "path": "look/7c1e4a9b2d5f8e0a3c6b9d2e5f8a1b4c.yml",
+      "own": {
+        "base": "kind-risk",
+        "fill": "warn-soft"
+      },
+      "resolved": {
+        "fill": "warn-soft",
+        "border-color": "caution",
+        "border-style": "solid",
+        "border-width": "thin",
+        "text-color": "ink",
+        "icon": "flag",
+        "icon-color": "violet"
+      }
+    },
+    "wears": {
+      "runtime": {
+        "44c9b2e1a64cccba976ea3dbdcece900": {
+          "style": {
+            "fill": "warn-soft",
+            "border-color": "caution",
+            "border-style": "solid",
+            "border-width": "thin",
+            "text-color": "ink",
+            "icon": "flag",
+            "icon-color": "violet",
+            "fade": "none",
+            "margin": "normal",
+            "padding": "none"
+          },
+          "applied": [
+            {
+              "rule": "blocks-plain",
+              "styles": [
+                "plain"
+              ]
+            },
+            {
+              "rule": "risky-is-marked",
+              "styles": [
+                "kind-risk"
+              ]
+            }
+          ],
+          "rules": [],
+          "marginPx": 21,
+          "paddingPx": 0
+        }
+      }
+    },
+    "writes": {
+      "files": [
+        {
+          "event": "created",
+          "file": ".designer/shop/look/7c1e4a9b2d5f8e0a3c6b9d2e5f8a1b4c.yml",
+          "kind": "Look",
+          "id": "7c1e4a9b2d5f8e0a3c6b9d2e5f8a1b4c",
+          "name": "kind-risk",
+          "before": null,
+          "after": "3b8f0c2d6a1e9f4b7c5d2e8a0f3b6c9d1e4a7b0c3d6e9f2a5b8c1d4e7f0a3b6c"
+        }
+      ],
+      "said": [
+        "look/7c1e4a9b2d5f8e0a3c6b9d2e5f8a1b4c.yml replaces the built-in look kind-risk where a rule names it"
+      ]
+    }
+  },
+  "errors": []
+}
