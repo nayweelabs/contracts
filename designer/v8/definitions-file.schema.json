@@ -188,7 +188,8 @@
               }
             },
             "required": [
-              "property"
+              "property",
+              "widget"
             ]
           },
           "x-missing": "none"
@@ -218,8 +219,9 @@
                       "minLength": 1
                     },
                     "required": {
-                      "description": "Whether a resource of the kind must hold the value; left out says nothing, which differs from false.",
-                      "type": "boolean"
+                      "description": "Whether a resource of the kind must hold the value. Left out, false: Designer keeps the field only when it is a boolean and an answer leaves it out when it is not set, and nothing reads a missing required otherwise than false (the board's inspector shows a field as required only when it is true).",
+                      "type": "boolean",
+                      "default": false
                     }
                   },
                   "required": [

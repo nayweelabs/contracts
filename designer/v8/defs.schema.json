@@ -102,12 +102,14 @@
         },
         "base": {
           "description": "The look this one starts from (designer/v6 defs lookId), a copy for the list of what the look says itself: its spec.base, which look show gives as own.base and which is the truth where the two differ; absent when it starts from nothing.",
-          "$ref": "#/$defs/lookId"
+          "$ref": "#/$defs/lookId",
+          "x-missing": "none"
         },
         "path": {
           "description": "The custom look's file, relative to the design, look/<id>.yml, its one home: the same path a Resource answer gives as path; absent for a built-in look.",
           "type": "string",
-          "pattern": "^look/[0-9a-f]{32}\\.yml$"
+          "pattern": "^look/[0-9a-f]{32}\\.yml$",
+          "x-missing": "none"
         }
       },
       "required": [
@@ -182,7 +184,8 @@
       "properties": {
         "description": {
           "description": "What the look means, its own or the nearest base's (designer/v6 defs lookParts description).",
-          "type": "string"
+          "type": "string",
+          "x-missing": "none"
         }
       },
       "unevaluatedProperties": false,
@@ -1381,17 +1384,29 @@
                                       "description": "The id of the block the emission arrives at on this leg.",
                                       "$ref": "#/$defs/resourceId"
                                     }
-                                  }
+                                  },
+                                  "required": [
+                                    "at"
+                                  ]
                                 }
                               }
-                            }
+                            },
+                            "required": [
+                              "to"
+                            ]
                           },
                           "x-missing": "none"
                         }
-                      }
+                      },
+                      "required": [
+                        "at"
+                      ]
                     }
                   }
-                }
+                },
+                "required": [
+                  "steps"
+                ]
               }
             }
           }
@@ -1423,10 +1438,16 @@
                           "description": "The id of the Request the step sends.",
                           "$ref": "#/$defs/resourceId"
                         }
-                      }
+                      },
+                      "required": [
+                        "request"
+                      ]
                     }
                   }
-                }
+                },
+                "required": [
+                  "steps"
+                ]
               }
             }
           }

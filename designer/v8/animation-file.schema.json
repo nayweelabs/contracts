@@ -55,28 +55,34 @@
       "type": "object",
       "properties": {
         "base": {
-          "description": "The animation this one starts from: a built-in kind's word (idle, pulse, glow, blink, flow or dot) or a custom animation's id of the same project, in the same open form as a look's animate (designer/v7 defs animate), so a cut-off id is refused and a word or id nobody defines is a notice of nw-designer check, never a schema error. The animation's kind is the built-in its bases end in. Left out, it starts from idle, as a look with no animate stands still.",
-          "$ref": "defs.schema.json#/$defs/animate"
+          "description": "The animation this one starts from: a built-in kind's word (idle, pulse, glow, blink, flow or dot) or a custom animation's id of the same project, in the same open form as a look's animate (designer/v7 defs animate), so a cut-off id is refused and a word or id nobody defines is a notice of nw-designer check, never a schema error. The animation's kind is the built-in its bases end in. Left out, it starts from idle, as a look with no animate stands still. Nothing reads animation files yet (no reader in Designer or here), so a missing base stays missing: no value is filled in.",
+          "$ref": "defs.schema.json#/$defs/animate",
+          "x-missing": "none"
         },
         "speed": {
-          "description": "How fast it moves: slow, normal or fast (designer/v7 defs animationResolved speed), a step and never a time, so the page keeps one timing for each. Left out, the base's.",
-          "$ref": "defs.schema.json#/$defs/animationResolved/properties/speed"
+          "description": "How fast it moves: slow, normal or fast (designer/v7 defs animationResolved speed), a step and never a time, so the page keeps one timing for each. Left out, the base's. Nothing reads animation files yet (no reader in Designer or here), so a missing speed stays missing: no value is filled in.",
+          "$ref": "defs.schema.json#/$defs/animationResolved/properties/speed",
+          "x-missing": "none"
         },
         "strength": {
-          "description": "How far it moves: soft, medium or strong (designer/v7 defs animationResolved strength). Left out, the base's.",
-          "$ref": "defs.schema.json#/$defs/animationResolved/properties/strength"
+          "description": "How far it moves: soft, medium or strong (designer/v7 defs animationResolved strength). Left out, the base's. Nothing reads animation files yet (no reader in Designer or here), so a missing strength stays missing: no value is filled in.",
+          "$ref": "defs.schema.json#/$defs/animationResolved/properties/strength",
+          "x-missing": "none"
         },
         "repeat": {
-          "description": "How often it runs: forever, 3-times or once (designer/v7 defs animationResolved repeat). Left out, the base's.",
-          "$ref": "defs.schema.json#/$defs/animationResolved/properties/repeat"
+          "description": "How often it runs: forever, 3-times or once (designer/v7 defs animationResolved repeat). Left out, the base's. Nothing reads animation files yet (no reader in Designer or here), so a missing repeat stays missing: no value is filled in.",
+          "$ref": "defs.schema.json#/$defs/animationResolved/properties/repeat",
+          "x-missing": "none"
         },
         "rest": {
-          "description": "What the thing keeps when the reader asks for reduced motion and nothing moves: none, thicker-border (a box's) or thicker-line (a line's) (designer/v7 defs animationResolved rest), so a still mark keeps what the animation showed. A rest the thing cannot show is refused by nw-designer check, not here. Left out, the base's.",
-          "$ref": "defs.schema.json#/$defs/animationResolved/properties/rest"
+          "description": "What the thing keeps when the reader asks for reduced motion and nothing moves: none, thicker-border (a box's) or thicker-line (a line's) (designer/v7 defs animationResolved rest), so a still mark keeps what the animation showed. A rest the thing cannot show is refused by nw-designer check, not here. Left out, the base's. Nothing reads animation files yet (no reader in Designer or here), so a missing rest stays missing: no value is filled in.",
+          "$ref": "defs.schema.json#/$defs/animationResolved/properties/rest",
+          "x-missing": "none"
         },
         "description": {
-          "description": "What the animation means, in markdown, written by the design's user, such as \"waiting on another team\", so a reader knows why a thing moves. Left to the base when left out; one set here replaces the base's. It sits in the spec, not in metadata, which is designer/v4's and closed, as a look's does.",
-          "type": "string"
+          "description": "What the animation means, in markdown, written by the design's user, such as \"waiting on another team\", so a reader knows why a thing moves. Left to the base when left out; one set here replaces the base's. It sits in the spec, not in metadata, which is designer/v4's and closed, as a look's does. Nothing reads animation files yet (no reader in Designer or here), so a missing description stays missing: no value is filled in.",
+          "type": "string",
+          "x-missing": "none"
         }
       },
       "propertyNames": {
