@@ -250,6 +250,18 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 		return nil
 	}
 	c.walked[key] = true
+	// a then whose if always holds on this path, as a kind's const meets the if's, is no branch: the path holds it
+	path := append(slices.Clip(always), branch...)
+	for _, s := range fresh {
+		if _, ok := s.node["then"]; !ok || !sureIf(asMap(s.node["if"]), path) || slices.ContainsFunc(path, func(p schema) bool { return p.place == s.at("then") }) {
+			continue
+		}
+		taken, err := c.together(s.at("then"))
+		if err != nil {
+			return err
+		}
+		return c.value(append(slices.Clip(always), taken...), branch, append(slices.Clip(fresh), taken...))
+	}
 	var branches [][]schema
 	for _, s := range fresh {
 		var ps []place
@@ -258,8 +270,9 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 				ps = append(ps, s.at(kw, strconv.Itoa(i)))
 			}
 		}
+		sure := sureIf(asMap(s.node["if"]), path)
 		for _, kw := range branchOnes {
-			if _, ok := s.node[kw]; ok {
+			if _, ok := s.node[kw]; ok && !sure {
 				ps = append(ps, s.at(kw))
 			}
 		}
@@ -270,6 +283,12 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 			taken, err := c.together(b)
 			if err != nil {
 				return err
+			}
+			// where a then holds, its if does, so a field the if requires is there
+			if b == s.at("then") {
+				if req, ok := asMap(s.node["if"])["required"]; ok {
+					taken = append(taken, schema{s.at("if"), map[string]any{"required": req}, s.own})
+				}
 			}
 			branches = append(branches, taken)
 		}
@@ -447,6 +466,35 @@ func empty(v any) bool {
 		return len(v) == 0
 	}
 	return false
+}
+
+// sureIf says whether the if always holds for a value of set: it says only properties, each a const, and required, and set gives each of them the same const and requires each field the if requires.
+func sureIf(cond map[string]any, set []schema) bool {
+	props := asMap(cond["properties"])
+	if len(props) == 0 {
+		return false
+	}
+	for k := range cond {
+		if k != "properties" && k != "required" && k != "description" {
+			return false
+		}
+	}
+	required := requiredIn(set)
+	for name, p := range props {
+		want, ok := asMap(p)["const"]
+		if !ok || !slices.ContainsFunc(set, func(s schema) bool {
+			got, ok := asMap(asMap(s.node["properties"])[name])["const"]
+			return ok && reflect.DeepEqual(got, want)
+		}) {
+			return false
+		}
+	}
+	for _, r := range asList(cond["required"]) {
+		if name, ok := r.(string); !ok || !required[name] {
+			return false
+		}
+	}
+	return true
 }
 
 // requiredIn is every field the schemas of set require.
@@ -693,6 +741,16 @@ func TestMarkerCheckTakesOneMarkerAcrossAFieldDeclaredTwice(t *testing.T) {
 	wantProblems(t, markerCase(t, "declared-twice-marked/v1"),
 		[]string{`"note" has 2 markers (x-missing, x-missing)`},
 		[]string{`"text" has 2 markers (x-missing, x-missing)`})
+}
+
+// A then whose if always holds, as the thing's const kind meets it, is part of the path, not a branch: the field it declares again takes its one marker there, and its else is never walked.
+func TestMarkerCheckFoldsAThenWhoseIfAlwaysHolds(t *testing.T) {
+	wantProblems(t, markerCase(t, "sure-if/v1"))
+}
+
+// Where a then holds its if does, so a field the if requires needs no marker in the then.
+func TestMarkerCheckReadsAFieldTheIfRequiresAsRequired(t *testing.T) {
+	wantProblems(t, markerCase(t, "if-required/v1"))
 }
 
 func TestMarkerCheckRefusesAnUnknownRule(t *testing.T) {
