@@ -6,7 +6,7 @@
 //
 // Where a value is read: a present key takes its properties schema and each patternProperties schema whose pattern matches it, and an additionalProperties schema only where neither does, as JSON Schema reads them, schema object by schema object; a list entry takes its prefixItems schema, and items past them. When two schemas read together give one missing field different values, the first one read wins: a schema before its $ref, its allOf and its branches, depth first.
 //
-// Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a filled field is left out where a not of the schemas holding for its object refuses it, but no other keyword is judged; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else.
+// Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a filled field is left out where a not of the schemas holding for its object refuses it, but no other keyword is judged, nor a not on an object holding it, so a field such a not refuses is still filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else.
 //
 // Inputs: what Fill, Full, Changes and MoveUp give depends only on the thing, its schema, the up Step that Fill, Changes and MoveUp take, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. The Step is contracts' own upgrade steps (such as UpgradeDesignerV8), run in turn for an older thing, never product logic. Around holds data only, never a func, and Readings holds JSON values only, what encoding/json decodes into an any (map[string]any, []any, string, float64 or json.Number, bool, nil), never a Go type of a product, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
 //
@@ -111,7 +111,7 @@ func New(root string, schemas map[string]json.RawMessage) (*Schema, error) {
 }
 
 // Fill is thing as the newest version reads it: each missing field given its default, by its schema's marker. A thing of an older version names its step up, and goes through it first, so it reads with its own version's defaults; up is nil for a thing of the newest version. Nothing is written: the file stays as it is.
-// A default value is given as written; a field x-missing: none marks stays missing, as missing and none mean the same, so no object is built from its children's defaults; an x-default gives what its rule works out, or leaves the field missing when the rule gives nothing. A value a not of the schemas holding at that point refuses is never given: the field stays missing, as design.yml and definitions.yml take no name-from-id. Defaults inside a value apply only where that object or list entry is present, or was given as a default.
+// A default value is given as written; a field x-missing: none marks stays missing, as missing and none mean the same, so no object is built from its children's defaults; an x-default gives what its rule works out, or leaves the field missing when the rule gives nothing. A value a not of the schemas holding at that point refuses is never given: the field stays missing. Defaults inside a value apply only where that object or list entry is present, or was given as a default.
 func (s *Schema) Fill(thing []byte, up Step, around Around) ([]byte, error) {
 	v, err := s.read(thing, up)
 	if err != nil {
@@ -411,6 +411,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				if t[name], err = s.fill(clone(value), fields[name], at, nil, bare, around.inside(t, name)); err != nil {
 					return nil, err
 				}
+				// fields are filled in sorted order, so where a not refuses several together, such as not: {required: [a, b]}, the last of them in that order is the one left out
 				if refused, err := s.refuses(set, t, name); err != nil {
 					return nil, err
 				} else if refused {
