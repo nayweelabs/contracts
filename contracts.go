@@ -18,6 +18,7 @@ import (
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"github.com/santhosh-tekuri/jsonschema/v6/kind"
+	"go.naywee.com/contracts/v2/internal/jsonptr"
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
 )
@@ -286,7 +287,7 @@ func fragmentOf(schemaURL string) []string {
 		if unescaped, err := url.PathUnescape(t); err == nil {
 			t = unescaped
 		}
-		tokens[i] = strings.NewReplacer("~1", "/", "~0", "~").Replace(t)
+		tokens[i] = jsonptr.Unescape(t)
 	}
 	return tokens
 }
@@ -428,14 +429,7 @@ func keywordAt(schemaURL string) string {
 }
 
 // pointerOf writes tokens as a JSON pointer.
-func pointerOf(tokens []string) string {
-	var b strings.Builder
-	escape := strings.NewReplacer("~", "~0", "/", "~1")
-	for _, t := range tokens {
-		b.WriteString("/" + escape.Replace(t))
-	}
-	return b.String()
-}
+func pointerOf(tokens []string) string { return jsonptr.Of(tokens...) }
 
 // schemaAt is the compiled schema at p, compiled the first time it is asked for with what it refers to, so a call pays only for the schemas it uses.
 func schemaAt(p string) (*jsonschema.Schema, error) {
