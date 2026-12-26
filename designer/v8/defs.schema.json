@@ -1148,8 +1148,9 @@
               "minLength": 1
             },
             "name": {
-              "description": "A resource's name (resourceName), shown and typed instead of its id; design.yml and definitions.yml have none.",
-              "$ref": "#/$defs/resourceName"
+              "description": "A resource's name (resourceName), shown and typed instead of its id; design.yml and definitions.yml have none. Left out, the resource's id (src/cli/internal/design/resource.go:79-85, Name).",
+              "$ref": "#/$defs/resourceName",
+              "x-default": "name-from-id"
             },
             "title": {
               "description": "The resource's title for people, shown on its card on the board: free text that may repeat and never finds a resource (ADR-ID-1).",
@@ -1936,13 +1937,14 @@
             "minLength": 1
           },
           "draws": {
-            "description": "The kinds the view draws; absent when it draws every kind, including kinds a design adds later; empty draws nothing until a component names the view in place.views.",
+            "description": "The kinds the view draws; absent when it draws every kind, including kinds a design adds later; empty draws nothing until a component names the view in place.views. Left out, every kind, the ones to come too, which no list written out says (src/cli/internal/design/board.go:406-413, drawsOf).",
             "type": "array",
             "items": {
               "description": "One kind the view draws, by its name.",
               "type": "string",
               "minLength": 1
-            }
+            },
+            "x-default": "all-when-absent"
           }
         },
         "required": [
@@ -2415,8 +2417,9 @@
           "type": "object",
           "properties": {
             "method": {
-              "description": "The HTTP method, in upper case.",
-              "type": "string"
+              "description": "The HTTP method, in upper case. Left out, the request's initial method; with none, Designer reads the request as unsendable (src/cli/internal/taken/taken.go:288-305, bindingOf).",
+              "type": "string",
+              "x-default": "send-method-from-initial"
             },
             "path": {
               "description": "The path to send to.",
@@ -4153,18 +4156,25 @@
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
         },
         "description": {
-          "description": "What the rule is for, in words for people.",
+          "description": "What the rule is for, in words for people. Left out, a rule overriding one of the same id keeps the earlier one's; a new rule without it is not used (src/cli/internal/definitions/styles.go:607-636).",
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "x-default": "earlier-rule-value"
         },
         "given": {
-          "$ref": "#/$defs/ruleGiven"
+          "description": "What must hold of the thing for the rule to apply. Left out, a rule overriding one of the same id keeps the earlier one's; a new rule without it is not used (src/cli/internal/definitions/styles.go:607-636).",
+          "$ref": "#/$defs/ruleGiven",
+          "x-default": "earlier-rule-value"
         },
         "when": {
-          "$ref": "#/$defs/ruleWhen"
+          "description": "When the rule applies. Left out, a rule overriding one of the same id keeps the earlier one's; a new rule without it is not used (src/cli/internal/definitions/styles.go:607-636).",
+          "$ref": "#/$defs/ruleWhen",
+          "x-default": "earlier-rule-value"
         },
         "then": {
-          "$ref": "#/$defs/ruleThenWritten"
+          "description": "What the rule does. Left out, a rule overriding one of the same id keeps the earlier one's; a new rule without it is not used (src/cli/internal/definitions/styles.go:607-636).",
+          "$ref": "#/$defs/ruleThenWritten",
+          "x-default": "earlier-rule-value"
         }
       },
       "required": [
@@ -4585,8 +4595,9 @@
           "pattern": "^(\"[^\"]+\"|[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*)*)$"
         },
         "color": {
-          "description": "The label's colour, drawn as its fill with the text in contrast; absent takes the colour of the box's text (text-color).",
-          "$ref": "#/$defs/colorName"
+          "description": "The label's colour, drawn as its fill with the text in contrast; absent takes the colour of the box's text (text-color). Designer gives the box's own text colour as its style works it out (src/cli/internal/definitions/resolve.go:233-236, drawnLabels).",
+          "$ref": "#/$defs/colorName",
+          "x-default": "product-derived"
         }
       },
       "required": [

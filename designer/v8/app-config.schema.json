@@ -51,12 +51,13 @@
           "x-missing": "none"
         },
         "projects_home": {
-          "description": "The folder new projects go in, as designer/v4 app-config's projects_home.",
+          "description": "The folder new projects go in, as designer/v4 app-config's projects_home. Left out, projects/ in the app's data folder (G-STACK-8), which only the machine knows (src/cli/internal/appconfig/appconfig.go:62).",
           "type": [
             "string",
             "null"
           ],
-          "pattern": "^/"
+          "pattern": "^/",
+          "x-default": "product-derived"
         }
       },
       "unevaluatedProperties": false

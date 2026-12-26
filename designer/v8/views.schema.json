@@ -69,12 +69,13 @@
                     "x-missing": "none"
                   },
                   "draws": {
-                    "description": "The kinds the view draws: one kind or a list as written, blank names left out; absent when the file says none, so the view draws every kind; empty draws nothing.",
+                    "description": "The kinds the view draws: one kind or a list as written, blank names left out; absent when the file says none, so the view draws every kind; empty draws nothing. Left out, every kind, the ones to come too, which no list written out says (src/cli/internal/design/board.go:406-413, drawsOf).",
                     "type": "array",
                     "items": {
                       "description": "One kind the view draws, by its name.",
                       "type": "string"
-                    }
+                    },
+                    "x-default": "all-when-absent"
                   },
                   "drawsUnreadable": {
                     "description": "True when the view's draws is neither a kind nor a list, so a reader shows it and never writes over it.",
