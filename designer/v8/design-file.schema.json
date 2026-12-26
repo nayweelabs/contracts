@@ -49,8 +49,7 @@
               "type": "array",
               "items": {
                 "$ref": "defs.schema.json#/$defs/resourceId"
-              },
-              "x-missing": "none"
+              }
             },
             "note": {
               "description": "Why the design is focused so, in the user's words.",
@@ -63,8 +62,7 @@
               "format": "date",
               "x-missing": "none"
             }
-          },
-          "x-missing": "none"
+          }
         },
         "board": {
           "description": "How the board opens and draws what is not a look: canvas, display, views, filters and ui. e-designer refuses a section it does not read.",

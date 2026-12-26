@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/declared-twice/v1/thing.schema.json",
+  "type": "object",
+  "properties": {
+    "kind": { "enum": ["round", "square"], "x-missing": "none" },
+    "note": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "round" } }, "required": ["kind"] },
+      "then": {
+        "properties": {
+          "note": {
+            "type": "object",
+            "properties": {
+              "text": { "type": "string", "x-missing": "none" }
+            },
+            "x-missing": "none"
+          }
+        }
+      }
+    }
+  ]
+}
