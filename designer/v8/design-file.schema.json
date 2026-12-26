@@ -164,7 +164,8 @@
                         "minLength": 1
                       },
                       "roles": {
-                        "description": "The roles that stand in the band: one role word, or a list of them.",
+                        "description": "The roles that stand in the band: one role word, or a list of them. Left out, the band stands with no role in it, as Designer draws it (src/cli/internal/design/resolved.go:299-311, bandsOf).",
+                        "x-missing": "none",
                         "oneOf": [
                           {
                             "description": "One role word.",
@@ -191,8 +192,7 @@
                       }
                     },
                     "required": [
-                      "label",
-                      "roles"
+                      "label"
                     ]
                   },
                   "x-default": "product-derived"

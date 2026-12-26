@@ -23,7 +23,7 @@ func TestUpgradeDesignFileV6Refuses(t *testing.T) {
 	}
 }
 
-// v8 requires what Designer refuses, drops or reads as nothing when it is missing, so the step refuses a design/v5 file without it rather than carry it up: a Flow without steps or a step's at (taken/flows.go:276-279, 303-306), an emission without to or a leg's at (taken/flows.go:175-186), a Suite step without its request (taken/suites.go:116-119), a presentation without its widget (definitions/check.go:181-183), and a hexagon band without its roles, which Designer draws with no role in it (design/resolved.go:299-311).
+// v8 requires what Designer refuses, drops or reads as nothing when it is missing, so the step refuses a design/v5 file without it rather than carry it up: a Flow without steps or a step's at (taken/flows.go:276-279, 303-306), an emission without to or a leg's at (taken/flows.go:175-186), a Suite step without its request (taken/suites.go:116-119), and a presentation without its widget (definitions/check.go:181-183). A hexagon band without roles is not refused: Designer draws it with no role in it (design/resolved.go:299-311).
 func TestUpgradeDesignFileV6RefusesWhatV8Requires(t *testing.T) {
 	step := reader.UpgradeDesignFileV6(strings.ToLower, nil, nil)
 	head := `"apiVersion": "naywee/designer/design/v5", "metadata": {"id": "0b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e", "name": "one"}`
@@ -36,7 +36,6 @@ func TestUpgradeDesignFileV6RefusesWhatV8Requires(t *testing.T) {
 		{"a Suite without steps", "steps", `{` + head + `, "kind": "Suite", "spec": {}}`},
 		{"a Suite step without a request", "request", `{` + head + `, "kind": "Suite", "spec": {"steps": [{}]}}`},
 		{"a presentation without a widget", "widget", `{"apiVersion": "naywee/designer/design/v5", "kind": "Definitions", "metadata": {"id": "definitions"}, "spec": {"properties": {"status": {"label": "Status", "type": "text"}}, "presentations": {"status": {"property": "status"}}}}`},
-		{"a hexagon band without roles", "roles", `{"apiVersion": "naywee/designer/design/v5", "kind": "Design", "metadata": {"id": "0b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e"}, "spec": {"board": {"display": {"hexagon": [{"label": "Core"}]}}}}`},
 	} {
 		_, err := step([]byte(c.file))
 		if err == nil || !strings.Contains(err.Error(), "the step does not give a design/v6") || !strings.Contains(err.Error(), "missing property '"+c.missing+"'") {
