@@ -1,0 +1,18 @@
+{
+  "kind": "report",
+  "status": 200,
+  "data": {
+    "project": "shop",
+    "from": [
+      "naywee/designer/design/v4"
+    ],
+    "to": "naywee/designer/design/v6",
+    "said": [
+      {
+        "code": "aliases_written_out",
+        "count": 2,
+        "sentence": "2 YAML aliases in definitions.yml are written out in full, so every copy holds its value."
+      }
+    ]
+  }
+}

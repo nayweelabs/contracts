@@ -4,8 +4,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/url"
-	"strconv"
 	"strings"
+
+	"go.naywee.com/contracts/v2/internal/jsonptr"
 )
 
 // Closure is the schema at p, a path in FS with an optional JSON pointer fragment (RFC 6901, percent-encoded as in a URI) such as designer/v3/defs.schema.json#/$defs/document, and every schema it reaches by $ref: root is the $id of p's file with the fragment, and schemas holds each reached file's text by its $id, and also by the released address a $ref names it by when that differs (CT-RULE-1 keeps such a $ref's text), so a reader follows every $ref without contracts. A fragment root reaches only what its part of the file reaches.
@@ -114,45 +115,15 @@ func refs(node any, found []string) []string {
 }
 
 // point is the part of doc the JSON pointer names, so a root never names what is not there.
-func point(doc any, pointer string) (any, error) {
-	if pointer == "" {
-		return doc, nil
+func point(doc any, p string) (any, error) {
+	node, found, err := jsonptr.At(doc, p)
+	if err != nil {
+		return nil, fmt.Errorf("the fragment %q is not a JSON pointer", p)
 	}
-	if !strings.HasPrefix(pointer, "/") {
-		return nil, fmt.Errorf("the fragment %q is not a JSON pointer", pointer)
-	}
-	node := doc
-	for _, token := range tokensOf(pointer) {
-		switch n := node.(type) {
-		case map[string]any:
-			next, ok := n[token]
-			if !ok {
-				return nil, fmt.Errorf("nothing at %s", pointer)
-			}
-			node = next
-		case []any:
-			i, err := strconv.Atoi(token)
-			if err != nil || i < 0 || i >= len(n) {
-				return nil, fmt.Errorf("nothing at %s", pointer)
-			}
-			node = n[i]
-		default:
-			return nil, fmt.Errorf("nothing at %s", pointer)
-		}
+	if !found {
+		return nil, fmt.Errorf("nothing at %s", p)
 	}
 	return node, nil
-}
-
-// tokensOf is a JSON pointer's tokens, unescaped.
-func tokensOf(pointer string) []string {
-	if pointer == "" {
-		return nil
-	}
-	tokens := strings.Split(pointer[1:], "/")
-	for i, t := range tokens {
-		tokens[i] = strings.NewReplacer("~1", "/", "~0", "~").Replace(t)
-	}
-	return tokens
 }
 
 // Draft 2020-12 keywords by what their value holds: one schema, an array of schemas, or schemas by name.
@@ -166,7 +137,8 @@ var (
 func schemaPlace(pointer string, node any) bool {
 	const schema, many, other = 0, 1, 2
 	at := schema
-	for _, t := range tokensOf(pointer) {
+	tokens, _ := jsonptr.Tokens(pointer)
+	for _, t := range tokens {
 		switch {
 		case at == many:
 			at = schema

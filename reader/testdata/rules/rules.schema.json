@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/reader/rules/rules.schema.json",
+  "description": "A thing with a field read by each of Designer's rules.",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "x-default": "name-from-id" }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": { "label": { "type": "string", "x-default": "name-of-entry" } }
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "x-default": "name-of-entry" },
+          "draws": { "type": "array", "items": { "type": "string" }, "x-default": "all-when-absent" }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "x-default": "earlier-rule-value" }
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "initial": { "type": "object" },
+        "send": {
+          "type": "object",
+          "properties": { "method": { "type": "string", "x-default": "send-method-from-initial" } }
+        }
+      }
+    },
+    "root": { "type": "string", "x-default": "implementation-root" }
+  }
+}

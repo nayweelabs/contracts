@@ -1,0 +1,257 @@
+package reader_test
+
+import (
+	"bytes"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+
+	"go.naywee.com/contracts/v2/reader"
+)
+
+// testSchema is the schema at root, read from the schema files in testdata/<folder>, each by its $id.
+func testSchema(t *testing.T, folder, root string) *reader.Schema {
+	t.Helper()
+	files, _ := filepath.Glob(filepath.Join("testdata", folder, "*.schema.json"))
+	schemas := map[string]json.RawMessage{}
+	for _, f := range files {
+		text, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var head struct {
+			ID string `json:"$id"`
+		}
+		if err := json.Unmarshal(text, &head); err != nil {
+			t.Fatal(err)
+		}
+		schemas[head.ID] = text
+	}
+	s, err := reader.New(root, schemas)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+const thingSchema = "https://example.test/reader/thing/v2/thing.schema.json"
+
+// findingR1 says r1 is the one finding.
+var findingR1 = reader.Around{Findings: map[string]bool{"r1": true}}
+
+// upFromV1 is a tiny upgrade step from example/thing/v1, whose size was small when missing, to v2, whose size is medium when missing: the step writes v1's default out (G-CODE-9 bullet 5).
+func upFromV1(old []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := json.Unmarshal(old, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = "example/thing/v2"
+	if _, ok := doc["size"]; !ok {
+		doc["size"] = "small"
+	}
+	return json.Marshal(doc)
+}
+
+func sameJSON(t *testing.T, got []byte, want string) {
+	t.Helper()
+	var g, w any
+	if err := json.Unmarshal(got, &g); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal([]byte(want), &w); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(g, w) {
+		t.Errorf("got  %s\nwant %s", got, want)
+	}
+}
+
+// A thing of the newest version is filled from its own schema's markers, in every value it holds and through $ref, allOf and if/then; a written field is kept as written.
+func TestFillNewestVersion(t *testing.T) {
+	s := testSchema(t, "thing", thingSchema)
+	for _, c := range []struct {
+		name, thing, want string
+		around            reader.Around
+	}{
+		{
+			"every marker, a finding at the link's from",
+			`{"apiVersion":"example/thing/v2","kind":"Box","parts":[{"name":"a"}],"link":{"from":"r1","to":"b1"}}`,
+			`{"apiVersion":"example/thing/v2","kind":"Box","size":"medium","parts":[{"name":"a","count":1}],"link":{"from":"r1","to":"b1","type":"about"},"width":10}`,
+			findingR1,
+		},
+		{
+			"no finding at the link's ends gives it no type",
+			`{"apiVersion":"example/thing/v2","kind":"Box","link":{"from":"a1","to":"b1"}}`,
+			`{"apiVersion":"example/thing/v2","kind":"Box","size":"medium","link":{"from":"a1","to":"b1"},"width":10}`,
+			findingR1,
+		},
+		{
+			"a then holds only when its if does",
+			`{"apiVersion":"example/thing/v2","kind":"Note"}`,
+			`{"apiVersion":"example/thing/v2","kind":"Note","size":"medium"}`,
+			reader.Around{},
+		},
+		{
+			"written fields are kept as written",
+			`{"apiVersion":"example/thing/v2","kind":"Box","size":"large","labels":["x"],"note":"n","style":{"border":"thick"},"width":3,"link":{"from":"r1","to":"b1","type":"flow"}}`,
+			`{"apiVersion":"example/thing/v2","kind":"Box","size":"large","labels":["x"],"note":"n","style":{"border":"thick"},"width":3,"link":{"from":"r1","to":"b1","type":"flow"}}`,
+			findingR1,
+		},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, err := s.Fill([]byte(c.thing), nil, c.around)
+			if err != nil {
+				t.Fatal(err)
+			}
+			sameJSON(t, got, c.want)
+		})
+	}
+}
+
+// A field x-missing: none marks stays missing, as missing and none mean the same, so no object is built from its children's defaults; inside a present object or list entry the defaults apply.
+func TestFillLeavesNoneMissing(t *testing.T) {
+	s := testSchema(t, "thing", thingSchema)
+	for _, c := range []struct{ name, thing, want string }{
+		{"a missing style stays missing", `{"apiVersion":"example/thing/v2","kind":"Note","size":"large"}`, `{"apiVersion":"example/thing/v2","kind":"Note","size":"large"}`},
+		{"a present style takes its border", `{"apiVersion":"example/thing/v2","kind":"Note","size":"large","style":{}}`, `{"apiVersion":"example/thing/v2","kind":"Note","size":"large","style":{"border":"thin"}}`},
+		{"a present list entry takes its count", `{"apiVersion":"example/thing/v2","kind":"Note","size":"large","labels":[],"parts":[{"name":"a"}]}`, `{"apiVersion":"example/thing/v2","kind":"Note","size":"large","labels":[],"parts":[{"name":"a","count":1}]}`},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, err := s.Fill([]byte(c.thing), nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			sameJSON(t, got, c.want)
+		})
+	}
+}
+
+// A thing of an older version is read through its upgrade step, so it keeps its old default; the bytes given stay as they are.
+func TestFillOlderVersionThroughItsStep(t *testing.T) {
+	s := testSchema(t, "thing", thingSchema)
+	old := []byte(`{"apiVersion":"example/thing/v1","kind":"Note"}`)
+	kept := bytes.Clone(old)
+	got, err := s.Fill(old, upFromV1, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sameJSON(t, got, `{"apiVersion":"example/thing/v2","kind":"Note","size":"small"}`)
+	if !bytes.Equal(old, kept) {
+		t.Errorf("the old thing changed: %s", old)
+	}
+}
+
+// Full gives each missing field with a value, by its pointer, and none that x-missing: none leaves out; a thing given them reads the same as before.
+func TestFullGivesTheFieldsToWrite(t *testing.T) {
+	s := testSchema(t, "thing", thingSchema)
+	thing := `{"apiVersion":"example/thing/v2","kind":"Box","parts":[{"name":"a"}],"link":{"from":"r1","to":"b1"}}`
+	add, err := s.Full([]byte(thing), findingR1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []reader.Field{
+		{Pointer: "/link/type", Value: "about"},
+		{Pointer: "/parts/0/count", Value: json.Number("1")},
+		{Pointer: "/size", Value: "medium"},
+		{Pointer: "/width", Value: json.Number("10")},
+	}
+	if !reflect.DeepEqual(add, want) {
+		t.Fatalf("got %#v\nwant %#v", add, want)
+	}
+
+	var doc map[string]any
+	_ = json.Unmarshal([]byte(thing), &doc)
+	doc["link"].(map[string]any)["type"] = "about"
+	doc["parts"].([]any)[0].(map[string]any)["count"] = 1
+	doc["size"], doc["width"] = "medium", 10
+	written, _ := json.Marshal(doc)
+	before, _ := s.Fill([]byte(thing), nil, findingR1)
+	after, err := s.Fill(written, nil, findingR1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sameJSON(t, after, string(before))
+	if again, err := s.Full(written, findingR1); err != nil || len(again) != 0 {
+		t.Errorf("a full thing gives %v, %v", again, err)
+	}
+}
+
+// MoveUp puts an old thing through its step, so a default that differs is written out, and gives what Full gives the moved thing; a step the newest schema refuses, or none, is an error.
+func TestMoveUp(t *testing.T) {
+	s := testSchema(t, "thing", thingSchema)
+	old := []byte(`{"apiVersion":"example/thing/v1","kind":"Box"}`)
+	moved, add, err := s.MoveUp(old, upFromV1, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sameJSON(t, moved, `{"apiVersion":"example/thing/v2","kind":"Box","size":"small"}`)
+	if want := []reader.Field{{Pointer: "/width", Value: json.Number("10")}}; !reflect.DeepEqual(add, want) {
+		t.Errorf("add %#v, want %#v", add, want)
+	}
+
+	keepsV1 := func(old []byte) ([]byte, error) { return old, nil }
+	if _, _, err := s.MoveUp(old, keepsV1, reader.Around{}); err == nil || !strings.Contains(err.Error(), "newest schema") {
+		t.Errorf("a step that keeps v1 gave %v", err)
+	}
+	if _, _, err := s.MoveUp(old, nil, reader.Around{}); err == nil {
+		t.Error("move up with no step gave no error")
+	}
+}
+
+// Setting a field to the value it already reads as, written or by its default, changes nothing, so the command writes nothing.
+func TestChangesOnlyForAnotherValue(t *testing.T) {
+	s := testSchema(t, "thing", thingSchema)
+	thing := []byte(`{"apiVersion":"example/thing/v2","kind":"Box","width":3,"link":{"from":"r1","to":"b1"}}`)
+	old := []byte(`{"apiVersion":"example/thing/v1","kind":"Note"}`)
+	for _, c := range []struct {
+		name    string
+		thing   []byte
+		up      reader.Step
+		pointer string
+		value   any
+		changes bool
+	}{
+		{"a link at a finding already reads as about", thing, nil, "/link/type", "about", false},
+		{"flow changes it", thing, nil, "/link/type", "flow", true},
+		{"a missing size already reads as medium", thing, nil, "/size", "medium", false},
+		{"large changes it", thing, nil, "/size", "large", true},
+		{"a written width is the same number", thing, nil, "/width", 3, false},
+		{"a field with no value reads as none, so a note changes it", thing, nil, "/note", "n", true},
+		{"an old thing reads with its old default", old, upFromV1, "/size", "small", false},
+		{"so the new default changes it", old, upFromV1, "/size", "medium", true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, err := s.Changes(c.thing, c.up, c.pointer, c.value, findingR1)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got != c.changes {
+				t.Errorf("changes %v, want %v", got, c.changes)
+			}
+		})
+	}
+}
+
+// An x-default naming no rule in contracts is an error, never a guess.
+func TestFillRefusesAnUnknownRule(t *testing.T) {
+	s := testSchema(t, "unknown-rule", "https://example.test/reader/unknown-rule/thing.schema.json")
+	if _, err := s.Fill([]byte(`{}`), nil, reader.Around{}); err == nil || !strings.Contains(err.Error(), "link-type-by-label") {
+		t.Errorf("got %v", err)
+	}
+}
+
+// Load reads a schema of contracts with what it reaches; designer/v7 has no markers, so nothing is filled.
+func TestLoadFromContracts(t *testing.T) {
+	s, err := reader.Load("designer/v7/defs.schema.json#/$defs/link")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := s.Fill([]byte(`{"from":"a","to":"b"}`), nil, findingR1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sameJSON(t, got, `{"from":"a","to":"b"}`)
+}

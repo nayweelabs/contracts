@@ -38,9 +38,6 @@ func ValidateInline(schema string, doc []byte) error {
 // ProblemListsIn lets the tests ask where a designer/app/v5 answer keeps problems with a level.
 var ProblemListsIn = problemListsIn
 
-// DefaultRules lets the tests hold every x-default to the rules contracts has.
-var DefaultRules = defaultRules
-
 // Point lets the tests find the schema a JSON pointer names in a schema file.
 var Point = point
 

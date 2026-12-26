@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/changes.schema.json",
+  "title": "changes",
+  "description": "What a write answers when it has no answer of its own: every file it touched, each with the id and name of the resource it holds, so one reader reads them all and a create says the id and name it gave. These writes answer it: resource create, edit, delete and move; link create, delete and sides unset; design create, edit, rename, move and delete; layout box set and unset, layout line set and layout view set; view set; vocabulary add, edit, move, remove and rename; flow step edit; config apply; look create, edit and delete. A write with an answer of its own gives that instead: apply (Apply), focus set and unset (FocusSet, FocusClear), layout tidy, line tidy and arrange (TidyLayout, TidyLines, ArrangeLayout), project add, create, rename, move and remove (ProjectList), project migrate (ProjectMigrate), and mankit's for features, licenses, the queue, the store and the servers. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Changes, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Changes"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's changes answer (designer/v6/changes.schema.json).",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/writtenV4"
+          }
+        }
+      }
+    }
+  ]
+}
