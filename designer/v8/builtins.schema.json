@@ -4,7 +4,7 @@
   "title": "builtins",
   "description": "The form of designer/v8/builtins.json: Designer's built-in tables, each keyed and ordered as Designer's own Go table, so a reader's rules fill from it (CT-RULE-7 x-default) and a Designer test loads it and compares it to its tables one to one. Every field is required but an output's wide, which says what is missing.",
   "type": "object",
-  "required": ["$schema", "description", "kinds", "class", "label", "order", "output", "icon", "parts", "hexagon"],
+  "required": ["$schema", "description", "kinds", "class", "label", "order", "output", "namePrefix", "meaning", "sections", "properties", "icon", "parts", "hexagon"],
   "additionalProperties": false,
   "properties": {
     "$schema": {
@@ -24,7 +24,7 @@
       "uniqueItems": true
     },
     "class": {
-      "description": "Each built-in kind's Class in BuiltInSchemas, by kind.",
+      "description": "Each built-in kind's Class in BuiltInSchemas, by kind; data only, which no rule fills a field from.",
       "type": "object",
       "additionalProperties": {"type": "string", "minLength": 1}
     },
@@ -56,6 +56,44 @@
             "x-missing": "none",
             "type": "array",
             "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "namePrefix": {
+      "description": "Each built-in kind's NamePrefix in BuiltInSchemas, for the kinds that have one, by kind.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "meaning": {
+      "description": "Each built-in kind's Meaning in BuiltInSchemas, by kind.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "sections": {
+      "description": "Each built-in kind's Sections in BuiltInSchemas, the inspector sections it draws, by kind.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1}
+      }
+    },
+    "properties": {
+      "description": "Each built-in kind's Properties in BuiltInSchemas as Designer's raw definitions hold them, in order, by kind.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["presentation"],
+          "additionalProperties": false,
+          "properties": {
+            "presentation": {"description": "The presentation's name.", "type": "string", "minLength": 1},
+            "required": {
+              "description": "true where Designer's entry says the value is required; missing where it says nothing (SchemaProperty.Required is a pointer, omitempty).",
+              "x-missing": "none",
+              "type": "boolean"
+            }
           }
         }
       }

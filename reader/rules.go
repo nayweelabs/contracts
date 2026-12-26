@@ -15,7 +15,7 @@ import (
 	"go.naywee.com/contracts/v2"
 )
 
-// Rule works out a missing field's value from the rest of its thing (CT-RULE-7 x-default): holder is a copy of the object the field is missing from, as written with its fixed defaults filled but no field another rule gives, and around what the product knows of the things around it. ok is false when the rule gives no value, so the field stays missing.
+// Rule works out a missing field's value from the rest of its thing (CT-RULE-7 x-default): holder is a copy of the object the field is missing from, as written with its fixed defaults filled but no field another rule gives, and around what the product knows of the things around it. Only the holder is read as written: the objects holding it (around's up) are the thing as filled so far, so an earlier sibling or list entry may already hold rule values. ok is false when the rule gives no value, so the field stays missing.
 type Rule func(holder map[string]any, around Around) (value any, ok bool)
 
 // LinkTypeByEnds is the rule an untyped Link's type is read by in Designer's first version with markers: about when a finding is at either end, else no value.
@@ -37,10 +37,8 @@ const (
 	ReasonFromRequires = "reason-from-requires"
 	// OutputFromClass: a kind's missing output is its built-in kind's when the schema is written without a class, so it amends it; else id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:194-215 and 230-247).
 	OutputFromClass = "output-from-class"
-	// LabelOfKind: a kind's missing label is the built-in kind's own label when its schema has no class, which keeps the built-in kind's fields, else the kind itself (src/cli/internal/definitions/raw.go:230-247, amendment; kindresolved.go:54-57).
-	LabelOfKind = "label-of-kind"
-	// OrderOfKind: a kind's missing order is its built-in kind's own order when the schema is written without a class, else its place among the built-in kinds; a design's own kind follows them in its file's order, which a decoded object does not keep, so it gets none (src/cli/internal/definitions/kindresolved.go:58-61, raw.go:230-266).
-	OrderOfKind = "order-of-kind"
+	// AmendsBuiltinKind: a schema written without a class amends the built-in kind of its key field by field, so a field it leaves out is the built-in kind's: its label, order, namePrefix, meaning, sections or properties (src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment). A schema written with a class is the whole kind, and so is one whose key is no built-in kind: its label is the kind (kindresolved.go:54-57), its order its place among the built-in kinds, none for a design's own kind, which follows them in its file's order that a decoded object does not keep (kindresolved.go:58-61), and every other field none. Whether class is written is read, never a class filled in.
+	AmendsBuiltinKind = "amends-builtin-kind"
 	// BuiltinOfKind: a missing field is the built-in table's value for the key its thing is filed under, a section's icon or a kind's box parts; a key the table lacks takes the design's own default entry's, else the table's default, else none (src/cli/internal/definitions/kindresolved.go:133-137, src/cli/internal/design/resolved.go:272-283).
 	BuiltinOfKind = "builtin-of-kind"
 	// BandsFromReadings: missing hexagon bands are the built-in bands, each standing the roles the design's readings cast in its part, arc full (src/cli/internal/design/resolved.go:285-296, bandsOf).
@@ -63,8 +61,7 @@ var ruleOf = map[string]Rule{
 	SendMethodFromInitial: sendMethodFromInitial,
 	ReasonFromRequires:    reasonFromRequires,
 	OutputFromClass:       outputFromClass,
-	LabelOfKind:           labelOfKind,
-	OrderOfKind:           orderOfKind,
+	AmendsBuiltinKind:     amendsBuiltinKind,
 	BuiltinOfKind:         builtinOfKind,
 	BandsFromReadings:     bandsFromReadings,
 	ProjectsInDataFolder:  projectsInDataFolder,
@@ -112,7 +109,7 @@ func allWhenAbsent(map[string]any, Around) (any, bool) {
 // ruleParts is what a new rule writes, every one, for Designer to use it.
 var ruleParts = []string{"description", "given", "when", "then"}
 
-// earlierRuleValue is the missing field's value in the rule of the holder's id as the entries before it in its rules list read, merged in order as Designer's readRules merges them.
+// earlierRuleValue is the missing field's value in the rule of the holder's id as the entries before it in its rules list read, merged in order as Designer's readRules merges them. A part counts as written when its key is present; Designer also treats an empty description or a then that is no map as not written (styles.go:642-652 and 687-697), which the schema refuses (description minLength 1, then an object), so only a file the schema refuses reads differently.
 func earlierRuleValue(holder map[string]any, around Around) (any, bool) {
 	id, _ := holder["id"].(string)
 	if id == "" || len(around.up) == 0 {
@@ -245,26 +242,21 @@ func outputFromClass(holder map[string]any, around Around) (any, bool) {
 	return map[string]any{"columns": columns}, true
 }
 
-// labelOfKind is the built-in kind's own label for a schema written without a class, else the kind.
-func labelOfKind(holder map[string]any, around Around) (any, bool) {
+// amendsBuiltinKind is the built-in kind's value of the missing field for a schema written without a class, from the table of the field's name; else, for a whole kind, the kind as its label and its place among the built-in kinds as its order, and none of any other field.
+func amendsBuiltinKind(holder map[string]any, around Around) (any, bool) {
 	if _, whole := holder["class"]; !whole {
-		if v, ok := builtin(around, "label", around.key); ok {
+		if v, ok := builtin(around, around.field, around.key); ok {
 			return v, true
 		}
 	}
-	return nameOfEntry(holder, around)
-}
-
-// orderOfKind is the built-in kind's own order for a schema written without a class, else its place among the built-in kinds; none for a design's own kind.
-func orderOfKind(holder map[string]any, around Around) (any, bool) {
-	if _, whole := holder["class"]; !whole {
-		if v, ok := builtin(around, "order", around.key); ok {
-			return v, true
+	switch around.field {
+	case "label":
+		return nameOfEntry(holder, around)
+	case "order":
+		kinds, _ := builtinValue(around, "kinds").([]any)
+		if i := slices.Index(kinds, any(around.key)); i >= 0 {
+			return json.Number(strconv.Itoa(i)), true
 		}
-	}
-	kinds, _ := builtinValue(around, "kinds").([]any)
-	if i := slices.Index(kinds, any(around.key)); i >= 0 {
-		return json.Number(strconv.Itoa(i)), true
 	}
 	return nil, false
 }

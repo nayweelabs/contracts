@@ -13,7 +13,7 @@ import (
 
 // The rules an x-default may name, the one list the marker check reads too (defaults_test.go).
 func TestRules(t *testing.T) {
-	want := []string{reader.AllWhenAbsent, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LabelOfKind, reader.LinkTypeByEnds, reader.NameFromID, reader.NameOfEntry, reader.OrderOfKind, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
+	want := []string{reader.AllWhenAbsent, reader.AmendsBuiltinKind, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LinkTypeByEnds, reader.NameFromID, reader.NameOfEntry, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
 	if got := reader.Rules(); !slices.Equal(got, want) {
 		t.Errorf("rules %v", got)
 	}
@@ -130,35 +130,49 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 		want                map[string]string
 	}{
 		{
-			"a definitions file",
+			"a definitions file: a schema without a class amends its built-in kind, one with a class is the whole kind",
 			"designer/v8/definitions-file.schema.json",
-			`{"spec":{"schemas":{"Block":{"properties":[]},"Open":{"label":"Undecided","properties":[]},"Adr":{"class":"document","properties":[]},"Risk":{"class":"document","label":"R","properties":[]},"Loan":{"class":"document","label":"Loan","properties":[]},"Shelf":{"class":"action","label":"Shelf","properties":[]},"Cart":{"label":"Cart","properties":[]}},
+			`{"spec":{"schemas":{"Block":{},"Open":{"label":"Undecided"},"Group":{"output":{"columns":["id"]}},"Adr":{"class":"document","properties":[]},"Risk":{"class":"document","label":"R","properties":[]},"Loan":{"class":"document","label":"Loan","properties":[]},"Shelf":{"class":"action","label":"Shelf","properties":[]},"Cart":{"label":"Cart","properties":[]}},
 			"sections":{"look":{"label":"Look"},"loan":{"label":"Loan"},"ends":{"label":"Ends"}},
 			"features":{"loans":{"requires":["Loan","Book","Block","Cover"],"type":"check"},"books":{"requires":["Book"],"type":"check","whenUndefined":"invisible"},"blocks":{"requires":["Block"],"type":"check"},"always":{"requires":[],"type":"check"}}}}`,
 			reader.Around{},
 			map[string]string{
-				"/spec/schemas/Block/class":    `"action"`,
-				"/spec/schemas/Open/class":     `"document"`,
-				"/spec/schemas/Adr/class":      `"document"`,
-				"/spec/schemas/Cart/class":     ``,
-				"/spec/schemas/Block/label":    `"Building block"`,
-				"/spec/schemas/Open/label":     `"Undecided"`,
-				"/spec/schemas/Adr/label":      `"Adr"`,
-				"/spec/schemas/Shelf/label":    `"Shelf"`,
-				"/spec/schemas/Block/order":    `6`,
-				"/spec/schemas/Block/output":   `{"columns":["id","title","place.group","place.role","status"],"wide":["code.service","code.implements"]}`,
-				"/spec/schemas/Risk/order":     `2`,
-				"/spec/schemas/Risk/output":    `{"columns":["id","title","status","severity"]}`,
-				"/spec/schemas/Loan/order":     ``,
-				"/spec/schemas/Loan/output":    `{"columns":["id","title","status","severity"]}`,
-				"/spec/schemas/Shelf/output":   `{"columns":["id","title"]}`,
-				"/spec/sections/look/icon":     `"screen"`,
-				"/spec/sections/loan/icon":     ``,
-				"/spec/sections/ends/icon":     ``,
-				"/spec/features/loans/reason":  `"needs Book, Cover, which this design does not declare"`,
-				"/spec/features/books/reason":  ``,
-				"/spec/features/blocks/reason": ``,
-				"/spec/features/always/reason": ``,
+				"/spec/schemas/Block/class":        ``,
+				"/spec/schemas/Open/class":         ``,
+				"/spec/schemas/Cart/class":         ``,
+				"/spec/schemas/Block/namePrefix":   `"BLK"`,
+				"/spec/schemas/Block/meaning":      `"a part of the system itself"`,
+				"/spec/schemas/Block/sections":     `["values","contract","tags","flows","code","links","source"]`,
+				"/spec/schemas/Block/properties/0": `{"presentation":"caption-multi","required":false}`,
+				"/spec/schemas/Open/namePrefix":    `"OPN"`,
+				"/spec/schemas/Open/properties/2":  `{"presentation":"note-text","required":false}`,
+				"/spec/schemas/Group/output":       `{"columns":["id"]}`,
+				"/spec/schemas/Group/properties":   `[{"presentation":"order-text","required":false},{"presentation":"group-group","required":false},{"presentation":"look-look","required":false}]`,
+				"/spec/schemas/Group/label":        `"Group"`,
+				"/spec/schemas/Adr/namePrefix":     ``,
+				"/spec/schemas/Adr/meaning":        ``,
+				"/spec/schemas/Adr/sections":       ``,
+				"/spec/schemas/Adr/order":          `6`,
+				"/spec/schemas/Cart/namePrefix":    ``,
+				"/spec/schemas/Cart/properties/0":  ``,
+				"/spec/schemas/Block/label":        `"Building block"`,
+				"/spec/schemas/Open/label":         `"Undecided"`,
+				"/spec/schemas/Adr/label":          `"Adr"`,
+				"/spec/schemas/Shelf/label":        `"Shelf"`,
+				"/spec/schemas/Block/order":        `6`,
+				"/spec/schemas/Block/output":       `{"columns":["id","title","place.group","place.role","status"],"wide":["code.service","code.implements"]}`,
+				"/spec/schemas/Risk/order":         `2`,
+				"/spec/schemas/Risk/output":        `{"columns":["id","title","status","severity"]}`,
+				"/spec/schemas/Loan/order":         ``,
+				"/spec/schemas/Loan/output":        `{"columns":["id","title","status","severity"]}`,
+				"/spec/schemas/Shelf/output":       `{"columns":["id","title"]}`,
+				"/spec/sections/look/icon":         `"screen"`,
+				"/spec/sections/loan/icon":         ``,
+				"/spec/sections/ends/icon":         ``,
+				"/spec/features/loans/reason":      `"needs Book, Cover, which this design does not declare"`,
+				"/spec/features/books/reason":      ``,
+				"/spec/features/blocks/reason":     ``,
+				"/spec/features/always/reason":     ``,
 			},
 		},
 		{
@@ -294,5 +308,32 @@ func TestBoxTextColorReadsAsInherit(t *testing.T) {
 	}
 	if changes, err := s.Changes(missing, nil, "/spec/label/color", "ink", reader.Around{}); err != nil || !changes {
 		t.Errorf("writing ink: changes %v, %v; want a change", changes, err)
+	}
+}
+
+// Whether a schema writes its class is what it means (Designer's amendment): Full gives a schema written without one no class, and the amendment is never the same as the entry with the built-in class written, which is a whole kind.
+func TestAnAmendmentKeepsItsClassUnwritten(t *testing.T) {
+	s, err := reader.Load("designer/v8/definitions-file.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	amendment := []byte(`{"spec":{"schemas":{"Block":{}}}}`)
+	whole := []byte(`{"spec":{"schemas":{"Block":{"class":"action"}}}}`)
+	fields, err := s.Full(amendment, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	label := false
+	for _, f := range fields {
+		if f.Pointer == "/spec/schemas/Block/class" {
+			t.Errorf("Full gives the amendment the class %v; want none", f.Value)
+		}
+		label = label || f.Pointer == "/spec/schemas/Block/label" && f.Value == "Building block"
+	}
+	if !label {
+		t.Errorf("Full gives the amendment no label Building block: %v", fields)
+	}
+	if same, err := s.Same(amendment, whole, reader.Around{}); err != nil || same {
+		t.Errorf("the amendment against the whole kind: same %v, %v; want different", same, err)
 	}
 }
