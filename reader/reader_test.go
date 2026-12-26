@@ -40,7 +40,7 @@ func testSchema(t *testing.T, folder, root string) *reader.Schema {
 const thingSchema = "https://example.test/reader/thing/v2/thing.schema.json"
 
 // findingR1 says r1 is the one finding.
-var findingR1 = reader.Around{Finding: func(id string) bool { return id == "r1" }}
+var findingR1 = reader.Around{Findings: map[string]bool{"r1": true}}
 
 // upFromV1 is a tiny upgrade step from example/thing/v1, whose size was small when missing, to v2, whose size is medium when missing: the step writes v1's default out (G-CODE-9 bullet 5).
 func upFromV1(old []byte) ([]byte, error) {

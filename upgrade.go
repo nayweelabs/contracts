@@ -418,6 +418,7 @@ const (
 	designFormV3 = "naywee/designer/design/v3"
 	designFormV4 = "naywee/designer/design/v4"
 	designFormV5 = "naywee/designer/design/v5"
+	designFormV6 = "naywee/designer/design/v6"
 )
 
 // UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, kind and label styles, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
@@ -794,8 +795,8 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
-// and designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}}
+// designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none, and designer/app/v8 with mankit/v6's ConfigList and the rest as v7 gives them.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}, "v8": {"v6", "v5", "v4"}}
 
 const designerV5 = "naywee/designer/app/v5"
 
@@ -914,6 +915,53 @@ func UpgradeDesignerV7(v6 []byte) ([]byte, error) {
 	}
 	source["contract"] = "v7"
 	return encodeChecked(doc, DesignerSchema("v7", kind))
+}
+
+const designerV8 = "naywee/designer/app/v8"
+
+// UpgradeDesignerV8 is the step from designer/app/v7 to v8: v8 is v7 written after CT-RULE-7, each optional field saying what a reader uses when it is missing, so each answer keeps its data and takes v8's form and contract.
+// Designer's own answers move from envelope/v3 to envelope/v4, so each Problem in errors becomes problem/v3; mankit's ConfigList moves to mankit/v6 by UpgradeMankitV6's step, and mankit's other answers stay as v7 gives them, on envelope/v3.
+// The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v5 to design/v6; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV6.
+// The one default v8 changes is an untyped Link's type, about at a finding (link-type-by-ends, defs link.type). The limit: an answer's Link holds no from, and the step cannot see a design's features.edges, so it cannot write out the type a v7 label gave; a Link the step moves keeps no type, as written. The file step, which reads the design whole, writes it out.
+func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := decodeAsWritten(v7, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV7 {
+		return nil, fmt.Errorf("not a designer/app/v7 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v7", kind), v7); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v7 %s: %w", kind, err)
+	}
+	switch {
+	case mankitAnswerIn("v6", kind):
+		moved, err := UpgradeMankitV6(v7)
+		if err != nil {
+			return nil, err
+		}
+		doc = nil
+		if err := decodeAsWritten(moved, &doc); err != nil {
+			return nil, err
+		}
+	case !mankitAnswerIn("v5", kind) && !mankitAnswerIn("v4", kind):
+		errs, _ := doc["errors"].([]any)
+		for _, p := range errs {
+			if problem, ok := p.(map[string]any); ok {
+				problem["apiVersion"] = problemV3
+			}
+		}
+		doc["data"] = swapForm(doc["data"], problemV2, problemV3)
+	}
+	doc["data"] = swapForm(doc["data"], designFormV5, designFormV6)
+	doc["apiVersion"] = designerV8
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v7 %s has no source", kind)
+	}
+	source["contract"] = "v8"
+	return encodeChecked(doc, DesignerSchema("v8", kind))
 }
 
 // upBoardAir drops a v5 Board's old dials, gives it the built-in unit, and gives each box in every view its built-in air, a group (by data.groups) its padding.

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/design-list.schema.json",
+  "title": "design list",
+  "description": "The designs in the root, from get design. A reader lists every design with what it is for, how big it is and how it is kept. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always DesignList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "DesignList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's design list answer (designer/v6/design-list.schema.json).",
+          "type": "array",
+          "items": {
+            "description": "One design: its design.yml, and what e-designer counts and reads about it; a design that cannot be read is still a row, saying why, so a reader lists every design.",
+            "type": "object",
+            "required": [
+              "design",
+              "components",
+              "resources"
+            ],
+            "properties": {
+              "design": {
+                "description": "The design's design.yml as written. The counts sit beside it, never in it, so they are never written into design.yml.",
+                "$ref": "defs.schema.json#/$defs/design"
+              },
+              "purpose": {
+                "description": "What the design counts as, a word of the purpose list: the one design.yml states, or the default (reference) when it states none, so a reader can treat every design by its purpose. Present exactly when the design reads, since only then is the purpose known.",
+                "type": "string",
+                "x-missing": "none"
+              },
+              "purpose_set": {
+                "description": "True when design.yml states the purpose; false when it is only the default. A reader can show it as not set, as get design does with reference (not set). Present exactly when the design reads.",
+                "type": "boolean",
+                "default": false
+              },
+              "components": {
+                "description": "How many resources the design holds that somebody writes, such as Blocks, Risks and Questions; a design's own definitions can add kinds. It says how big the design is in what people work on.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "resources": {
+                "description": "How many resources the design holds in all, derived ones included. Beside components, it explains a design folder larger than its components suggest.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "storage": {
+                "description": "How the design is kept: distributed, a folder with one file per resource, or single, one file holding every file but layout.yml (see design storage). Every reader and writer goes through e-designer, so only a person needs to know which. Present on every row of a design that reads; a row that cannot be read leaves it out when nobody could tell.",
+                "enum": [
+                  "distributed",
+                  "single"
+                ],
+                "x-missing": "none"
+              },
+              "unreadable": {
+                "description": "Why the design's design.yml cannot be read, or why the design cannot be read at all; present only then. Such a row names no purpose, since a default would claim what nobody knows, so a reader still lists the design and shows why it is unavailable.",
+                "type": "string",
+                "minLength": 1,
+                "x-missing": "none"
+              }
+            },
+            "additionalProperties": false,
+            "if": {
+              "required": [
+                "unreadable"
+              ]
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "purpose"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "purpose_set"
+                    ]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "purpose",
+                "purpose_set",
+                "storage"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "design": {
+      "description": "designer/v6 design-list's design, as it says there.",
+      "$ref": "defs.schema.json#/$defs/design"
+    }
+  }
+}

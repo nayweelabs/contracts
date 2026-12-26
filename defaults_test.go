@@ -20,12 +20,14 @@ import (
 	"go.naywee.com/contracts/v2/reader"
 )
 
-// defaultsOn is each new version the default marker checks hold for (CT-RULE-7, G-CODE-9), the one place they are turned on: its folder, such as designer/v8, and the key in steps of its upgrade step from the version before, "" for a product's first version. A version is listed once it is in, so contracts' CI stays green until then.
+// defaultsOn is each new version the default marker checks hold for (CT-RULE-7, G-CODE-9), the one place they are turned on: its folder, such as designer/v8, and the key in steps of its upgrade step from the version before, "" for a product's first version; a version with two steps, as designer/v8 has one for its answers and one for the design files it reads, is listed for each. A version is listed once it is in, so contracts' CI stays green until then.
 var defaultsOn = []struct{ version, step string }{
 	{"envelope/v4", "envelope/v3-v4"},
 	{"apiversion/v3", "apiversion/v2-v3"},
 	{"event/v3", "event/v2-v3"},
 	{"problem/v3", "problem/v2-v3"},
+	{"designer/v8", "designer/v7-v8"},
+	{"designer/v8", "design-file/v5-v6"},
 }
 
 // Each listed version's own schema files keep CT-RULE-7, and its upgrade step keeps what the old version read (CT-RULE-3): each testdata/defaults/steps/<step>/<case>.shortest.json, an old file with only what it needs, beside <case>.read.json, that file with every old default written out.
@@ -102,7 +104,7 @@ type schema struct {
 	own  bool
 }
 
-// markerCheck holds one version's own schema files to CT-RULE-7; a $ref into another folder is read for what it requires and declares, never checked, as those shapes are checked once their own new version is listed.
+// markerCheck holds one version's own schema files to CT-RULE-7; a $ref into another folder is read for what it requires and declares, never checked, as those shapes are checked once their own new version is listed. So mankit's shapes a designer version refers to, such as mankit/v5's in designer/v8, are left out: mankit/v5 is released and takes no markers.
 type markerCheck struct {
 	loader   jsonschema.URLLoader
 	folder   string
@@ -133,7 +135,7 @@ func markerProblems(loader jsonschema.URLLoader, files []string) ([]string, erro
 			if err != nil {
 				return nil, err
 			}
-			if err := c.value(set, nil, set); err != nil {
+			if err := c.value(set, nil, set, nil); err != nil {
 				return nil, err
 			}
 		}
@@ -241,23 +243,99 @@ func resolve(from place, ref string) (place, error) {
 	return place{u.String(), pointer}, nil
 }
 
-// value checks the fields of one value: always holds for it, branch holds when one branch is taken, and fresh is what this call added, whose own branches are walked next.
-func (c *markerCheck) value(always, branch, fresh []schema) error {
-	key := keyOf(always) + "||" + keyOf(branch)
+// value checks the fields of one value: always holds for it, branch holds when one branch is taken, fresh is what this call added, whose own branches are walked next, and deferred is the fields an earlier path left to this one, judged here as fresh.
+//
+// A field is judged per walk path, once: on the path whose newest schemas (fresh) declare it, unless a branch walked next declares it too. Then it is judged in every branch, with every declaration on that branch's path, the branches that do not declare it too, so a field declared more than once on one path takes exactly one marker across them and no path leaves it unjudged. Where the branches do not cover every case (an anyOf, a then without its else or an else without its then, a dependentSchemas entry), the path that takes none of them judges it as well. A field required on a path needs no marker there; a marker is refused only where the schema declaring it requires it, so a shared shape may mark a field that one of its users requires through a branch, an allOf sibling or an if/then.
+func (c *markerCheck) value(always, branch, fresh []schema, deferred []string) error {
+	key := keyOf(always) + "||" + keyOf(branch) + "||" + strings.Join(deferred, ",")
 	if c.walked[key] || !slices.ContainsFunc(append(slices.Clip(always), branch...), func(s schema) bool { return s.own }) {
 		return nil
 	}
 	c.walked[key] = true
+	// a then whose if always holds on this path, as a kind's const meets the if's, is no branch: the path holds it
+	path := append(slices.Clip(always), branch...)
+	for _, s := range fresh {
+		if _, ok := s.node["then"]; !ok || !sureIf(asMap(s.node["if"]), path) || slices.ContainsFunc(path, func(p schema) bool { return p.place == s.at("then") }) {
+			continue
+		}
+		taken, err := c.together(s.at("then"))
+		if err != nil {
+			return err
+		}
+		return c.value(append(slices.Clip(always), taken...), branch, append(slices.Clip(fresh), taken...), deferred)
+	}
+	var branches [][]schema
+	covered := true
+	for _, s := range fresh {
+		var ps []place
+		for _, kw := range branchLists {
+			for i := range asList(s.node[kw]) {
+				ps = append(ps, s.at(kw, strconv.Itoa(i)))
+			}
+		}
+		sure := sureIf(asMap(s.node["if"]), path)
+		_, then := s.node["then"]
+		_, otherwise := s.node["else"]
+		if len(asList(s.node["anyOf"])) > 0 || (then != otherwise && !sure) || len(asMap(s.node["dependentSchemas"])) > 0 {
+			covered = false
+		}
+		for _, kw := range branchOnes {
+			if _, ok := s.node[kw]; ok && !sure {
+				ps = append(ps, s.at(kw))
+			}
+		}
+		for _, name := range sortedNames(asMap(s.node["dependentSchemas"])) {
+			ps = append(ps, s.at("dependentSchemas", name))
+		}
+		for _, b := range ps {
+			taken, err := c.together(b)
+			if err != nil {
+				return err
+			}
+			// where a then holds, its if does, so a field the if requires is there
+			if b == s.at("then") {
+				if req, ok := asMap(s.node["if"])["required"]; ok {
+					taken = append(taken, schema{s.at("if"), map[string]any{"required": req}, s.own})
+				}
+			}
+			branches = append(branches, taken)
+		}
+	}
+	declaredIn := func(set []schema) map[string]bool {
+		names := map[string]bool{}
+		for _, s := range set {
+			for name := range asMap(s.node["properties"]) {
+				names[name] = true
+			}
+		}
+		return names
+	}
+	isFresh, later := declaredIn(fresh), map[string]bool{}
+	for _, name := range deferred {
+		isFresh[name] = true
+	}
+	for _, taken := range branches {
+		for name := range declaredIn(taken) {
+			later[name] = true
+		}
+	}
 	required, branchRequired := requiredIn(always), requiredIn(branch)
 	fields := map[string][]schema{}
 	inAlways := map[string]bool{}
+	selfRequired := map[place]bool{}
 	for i, s := range append(slices.Clip(always), branch...) {
 		for _, name := range sortedNames(asMap(s.node["properties"])) {
-			fields[name] = append(fields[name], schema{place: s.at("properties", name), own: s.own})
+			at := s.at("properties", name)
+			fields[name] = append(fields[name], schema{place: at, own: s.own})
 			inAlways[name] = inAlways[name] || i < len(always)
+			selfRequired[at] = slices.Contains(asList(s.node["required"]), any(name))
 		}
 	}
 	for _, name := range sortedNames(fields) {
+		// judged on an earlier path, or in every branch next with every declaration there, and here too where the branches leave a case out
+		if !isFresh[name] || later[name] && covered {
+			continue
+		}
 		declared := fields[name]
 		// a field is checked where the version's own files declare it; whether it is required is read from every declaration, another folder's too
 		var mine []schema
@@ -267,7 +345,7 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 			}
 		}
 		if len(mine) > 0 {
-			if err := c.field(name, mine, required[name] || branchRequired[name] && !inAlways[name]); err != nil {
+			if err := c.field(name, mine, required[name] || branchRequired[name] && !inAlways[name], selfRequired); err != nil {
 				return err
 			}
 		}
@@ -299,28 +377,14 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 			}
 		}
 	}
-	var branches []place
-	for _, s := range fresh {
-		for _, kw := range branchLists {
-			for i := range asList(s.node[kw]) {
-				branches = append(branches, s.at(kw, strconv.Itoa(i)))
-			}
-		}
-		for _, kw := range branchOnes {
-			if _, ok := s.node[kw]; ok {
-				branches = append(branches, s.at(kw))
-			}
-		}
-		for _, name := range sortedNames(asMap(s.node["dependentSchemas"])) {
-			branches = append(branches, s.at("dependentSchemas", name))
+	var next []string
+	for _, name := range sortedNames(fields) {
+		if isFresh[name] && later[name] {
+			next = append(next, name)
 		}
 	}
-	for _, b := range branches {
-		taken, err := c.together(b)
-		if err != nil {
-			return err
-		}
-		if err := c.value(always, append(slices.Clip(branch), taken...), taken); err != nil {
+	for _, taken := range branches {
+		if err := c.value(always, append(slices.Clip(branch), taken...), taken, next); err != nil {
 			return err
 		}
 	}
@@ -336,11 +400,11 @@ func (c *markerCheck) below(ps []place) error {
 	if err != nil {
 		return err
 	}
-	return c.value(set, nil, set)
+	return c.value(set, nil, set, nil)
 }
 
-// field checks the markers of one field, declared at each of declared, all of the checked version's own.
-func (c *markerCheck) field(name string, declared []schema, required bool) error {
+// field checks the markers of one field, declared at each of declared, all of the checked version's own; selfRequired says which declarations sit in a schema that itself requires the field.
+func (c *markerCheck) field(name string, declared []schema, required bool, selfRequired map[place]bool) error {
 	type mark struct {
 		key      string
 		value    any
@@ -363,13 +427,17 @@ func (c *markerCheck) field(name string, declared []schema, required bool) error
 		}
 	}
 	at := declared[0].place
-	var keys, marked []string
+	var keys, marked, refused []string
 	for _, m := range marks {
 		keys = append(keys, m.key)
 		marked = append(marked, m.at.String())
+		if selfRequired[m.decl] {
+			refused = append(refused, m.key)
+		}
 	}
 	switch {
-	case required && len(marks) > 0:
+	case required && len(refused) > 0:
+		keys = refused
 		c.problem("%s: the required field %q has %s (at %s); a required field has no marker", at, name, strings.Join(keys, ", "), strings.Join(marked, ", "))
 	case !required && len(marks) == 0:
 		c.problem("%s: the optional field %q has no marker; give it one of default, x-missing: none or x-default", at, name)
@@ -415,6 +483,35 @@ func empty(v any) bool {
 		return len(v) == 0
 	}
 	return false
+}
+
+// sureIf says whether the if always holds for a value of set: it says only properties, each a const, and required, and set gives each of them the same const and requires each field the if requires.
+func sureIf(cond map[string]any, set []schema) bool {
+	props := asMap(cond["properties"])
+	if len(props) == 0 {
+		return false
+	}
+	for k := range cond {
+		if k != "properties" && k != "required" && k != "description" {
+			return false
+		}
+	}
+	required := requiredIn(set)
+	for name, p := range props {
+		want, ok := asMap(p)["const"]
+		if !ok || !slices.ContainsFunc(set, func(s schema) bool {
+			got, ok := asMap(asMap(s.node["properties"])[name])["const"]
+			return ok && reflect.DeepEqual(got, want)
+		}) {
+			return false
+		}
+	}
+	for _, r := range asList(cond["required"]) {
+		if name, ok := r.(string); !ok || !required[name] {
+			return false
+		}
+	}
+	return true
 }
 
 // requiredIn is every field the schemas of set require.
@@ -648,6 +745,40 @@ func TestMarkerCheckRefusesTwoMarkersOnOneField(t *testing.T) {
 
 func TestMarkerCheckRefusesAMarkerOnARequiredField(t *testing.T) {
 	wantProblems(t, markerCase(t, "required-marker/v1"), []string{`the required field "name" has default`})
+}
+
+// A shape's field marked for its optional uses passes where a user requires it, through an allOf sibling, an if/then or a oneOf branch: a field required on a path needs no marker there, and only a marker in a schema that itself requires the field is refused.
+func TestMarkerCheckLetsAUserRequireAMarkedField(t *testing.T) {
+	wantProblems(t, markerCase(t, "required-by-user/v1"))
+}
+
+// A field declared twice on one path, at the top and in an if/then, takes one marker across both, and so does each field inside it; the path where the if fails has only the top one, so that one carries it.
+func TestMarkerCheckTakesOneMarkerAcrossAFieldDeclaredTwice(t *testing.T) {
+	wantProblems(t, markerCase(t, "declared-twice/v1"))
+	wantProblems(t, markerCase(t, "declared-twice-marked/v1"),
+		[]string{`"note" has 2 markers (x-missing, x-missing)`},
+		[]string{`"text" has 2 markers (x-missing, x-missing)`})
+}
+
+// A field a branch declares again is judged in every branch, and where the branches leave a case out, on the path that takes none: an unmarked note that one oneOf branch marks is unmarked in the other, and one a then marks is unmarked where its if fails.
+func TestMarkerCheckJudgesADeferredFieldOnEveryPath(t *testing.T) {
+	wantProblems(t, markerCase(t, "hole-oneof/v1"), []string{`thing.schema.json#/properties/note`, `"note" has no marker`})
+	wantProblems(t, markerCase(t, "hole-then/v1"), []string{`thing.schema.json#/properties/note`, `"note" has no marker`})
+}
+
+// An entry of prefixItems is a value of its own, walked as items is.
+func TestMarkerCheckWalksPrefixItems(t *testing.T) {
+	wantProblems(t, markerCase(t, "prefix-items/v1"), []string{`thing.schema.json#/prefixItems/0/properties/note`, `"note" has no marker`})
+}
+
+// A then whose if always holds, as the thing's const kind meets it, is part of the path, not a branch: the field it declares again takes its one marker there, and its else is never walked.
+func TestMarkerCheckFoldsAThenWhoseIfAlwaysHolds(t *testing.T) {
+	wantProblems(t, markerCase(t, "sure-if/v1"))
+}
+
+// Where a then holds its if does, so a field the if requires needs no marker in the then.
+func TestMarkerCheckReadsAFieldTheIfRequiresAsRequired(t *testing.T) {
+	wantProblems(t, markerCase(t, "if-required/v1"))
 }
 
 func TestMarkerCheckRefusesAnUnknownRule(t *testing.T) {

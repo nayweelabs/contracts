@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/export.schema.json",
+  "title": "export",
+  "description": "A whole design as one text, from export -o json and the board's GET …/designs/{design}/export, so a reader can save it as a file and apply it elsewhere to rebuild the design. Written to a file with --file, export answers Changes instead. A design with a file that cannot be read is refused, since the export would be incomplete. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Export, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Export"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's export answer (designer/v6/export.schema.json).",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "A stream of YAML documents, separated by ---. It opens with a header of comment lines in front of the first document, not a document of its own, naming the tool's version, the design and when it was exported; then come the design file, definitions.yml, every resource by kind and then by id, and layout.yml last. Each document meets its own kind's schema: the design's files in naywee/designer/design/v5, layout.yml as the naywee/designer/layout/v2 Resource (layout-file.schema.json). Documents keep the text they have on disk, comments and all, so applying the text to the design it came from changes nothing, and applying it to an empty design of the same name writes the same files. Only the header's exported line differs between two exports of one design by the same tool version.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

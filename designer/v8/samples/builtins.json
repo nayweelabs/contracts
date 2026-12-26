@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.naywee.com/designer/v8/builtins.schema.json",
+  "description": "A short example of the built-in tables: two kinds, one section and one band.",
+  "kinds": ["Block", "Group"],
+  "class": {"Block": "action", "Group": "structure"},
+  "label": {"Block": "Building block", "Group": "Group"},
+  "order": {"Block": 6},
+  "output": {
+    "Block": {"columns": ["id", "title", "status"], "wide": ["code.service"]},
+    "Group": {"columns": ["id", "title", "order"]}
+  },
+  "namePrefix": {"Block": "BLK", "Group": "GRP"},
+  "meaning": {"Block": "a part of the system itself", "Group": "a box the blocks and groups inside it belong to"},
+  "sections": {"Block": ["values", "source"], "Group": ["source"]},
+  "properties": {"Block": [{"presentation": "caption-multi"}], "Group": [{"presentation": "order-text", "required": true}]},
+  "icon": {"code": "code", "ends": ""},
+  "parts": {"default": ["title"], "block": ["icon", "title"]},
+  "hexagon": [{"label": "Core", "part": "inside"}]
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/project-list.schema.json",
+  "title": "project list",
+  "description": "The projects added on this machine, from project list; project add, create, rename, repath and remove answer it too, as it stands after the change. One server serves every project in it (ED-MISSION-2), so a reader such as the board's picker gets every project, and why one is unavailable, in one answer. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always ProjectList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProjectList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's project list answer (designer/v6/project-list.schema.json).",
+          "type": "array",
+          "items": {
+            "description": "One project: a folder holding a .designer/ design root. A project that cannot be read is still a row, saying why, so a reader lists every project and the rest carry on.",
+            "type": "object",
+            "required": [
+              "name",
+              "path"
+            ],
+            "properties": {
+              "name": {
+                "description": "The project's name on this machine, unique in the list: the name --project takes and a picker shows. It is the folder's name unless another was given when it was added, so two folders with the same name can both be added. Any text here, as a name listed before the rule is still a row; the rule and that row are projectName's (defs.schema.json).",
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "description": "The project's folder on this machine, absolute and with links resolved, so one folder reached two ways is one project: the folder holding .designer/. The list is kept on the machine, never in a repository, so the path is only meaningful here.",
+                "type": "string",
+                "pattern": "^/"
+              },
+              "designs": {
+                "description": "The ids of the designs in the project's .designer/, sorted, so a reader can offer them without asking again. Present exactly when the project reads.",
+                "type": "array",
+                "items": {
+                  "description": "A design's id, its folder's name.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "x-missing": "none"
+              },
+              "unreadable": {
+                "description": "Why the project cannot be read, such as its folder being gone or holding no .designer/; present only then. Such a row names no designs, since an empty list would claim the project holds none, so a reader still lists the project and shows why it is unavailable.",
+                "type": "string",
+                "minLength": 1,
+                "x-missing": "none"
+              }
+            },
+            "additionalProperties": false,
+            "if": {
+              "required": [
+                "unreadable"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "designs"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "designs"
+              ],
+              "properties": {
+                "name": {
+                  "description": "A project that reads has a name that meets projectName (defs.schema.json), the one rule for a served project's name.",
+                  "$ref": "defs.schema.json#/$defs/projectName"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

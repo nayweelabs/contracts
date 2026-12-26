@@ -1,0 +1,39 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "data": {
+    "markers": {
+      "3f1c0a9e2b7d4c6a8e5f1b2d3c4a5e6f": [
+        {
+          "color": "warn",
+          "count": 7.0,
+          "icon": "question",
+          "place": "border",
+          "rule": "open-questions",
+          "title": "2 linked Question, from the rule open-questions"
+        },
+        {
+          "count": 9007199254740993,
+          "place": "inside",
+          "rule": "loans",
+          "title": "1 linked loan, from the rule loans"
+        }
+      ],
+      "7a2e9c1b4d6f8a0c2e4b6d8f0a1c3e5b": [
+        {
+          "count": 3,
+          "place": "inside",
+          "rule": "loans",
+          "title": "3 linked loan, from the rule loans"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "kind": "BoardMarkers",
+  "source": {
+    "app": "designer",
+    "contract": "v8",
+    "name": "library",
+    "version": "12.1.0"
+  }
+}

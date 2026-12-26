@@ -1,0 +1,504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/board.schema.json",
+  "title": "board",
+  "description": "The design as the board draws it, from describe board: the design's contents, and what e-designer decided from them (which flows, requests and suites it takes, which flow each request enters, which findings are open, what it refuses and why), so the page only shapes the answer for drawing and decides nothing (G-STACK-7). In contract v7 (designer/app/v7), its data as designer/v6's, but each box and line it draws says how it moves, its animation resolved (designer/v7 defs animationResolved); and each Link that leaves a component or a group may say its type, about or flow (designer/v7 defs link). In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Board, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Board"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "designer/v6's board data (designer/v6/board.schema.json), each field referred to there, but its styles are on designer/v7 defs elementStyle, with each thing's animation resolved, and its components and groups are on designer/v7 defs component and group, so each Link that leaves one may say its type; its legs and findings are on designer/v7 defs leg and blockFindings, so a Link that says a type is read by it, a leg riding a flow Link and a block's findings tied by about Links, and a Link with no type by its label, as before.",
+          "type": "object",
+          "properties": {
+            "contents": {
+              "description": "designer/v6's design contents data, the design as read, so the board answer holds the documents once and each is a design/v5 document.",
+              "type": "object",
+              "properties": {
+                "kinds": {
+                  "description": "Every kind the design holds, with its documents, design.yml, definitions.yml and layout.yml included.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "description": "The kind's documents, in id order.",
+                    "type": "array",
+                    "items": {
+                      "description": "One document.",
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "description": "The document's kind, so a reader can group and draw it without opening the document.",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "The document's id: a resource's id, design.yml's the design's id, definitions.yml's the word definitions, and empty for layout.yml, so a reader can find the document by its id.",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "The resource's name, so a reader lists it without opening the document; absent for design.yml, definitions.yml and layout.yml.",
+                          "$ref": "defs.schema.json#/$defs/resourceName",
+                          "x-missing": "none"
+                        },
+                        "path": {
+                          "description": "The file it is in, relative to the design.",
+                          "type": "string"
+                        },
+                        "changedAt": {
+                          "description": "The file's last change, in Unix milliseconds, 0 when it could not be read, so a reader can tell what changed since it last looked.",
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "document": {
+                          "description": "The document as its file holds it: a resource, or for the kind Layout, layout.yml, as the layout/v2 Resource or the bare form layout/v1 before it.",
+                          "oneOf": [
+                            {
+                              "$ref": "defs.schema.json#/$defs/document"
+                            },
+                            {
+                              "$ref": "layout-file.schema.json"
+                            },
+                            {
+                              "description": "layout.yml as read in the form layout/v1 (apiversion/v2/forms.yaml names it and its upgrade): where the boxes and lines of each view sit, which may leave boxes without a place.",
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "description": "The form of layout.yml, so a reader knows how to read views: 2; 3, which adds each line's sides in the view; or 4, which adds each line's label place.",
+                                  "type": "integer",
+                                  "enum": [
+                                    2,
+                                    3,
+                                    4
+                                  ]
+                                },
+                                "views": {
+                                  "description": "Each view's boxes, lines and hexagon, keyed by view name, as apply --help describes them; the board writes them, so their inner shape is the layout program's.",
+                                  "type": "object"
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "views"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "id",
+                        "path",
+                        "changedAt",
+                        "document"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "broken": {
+                  "description": "Every file e-designer could not read, and why, so a reader shows it instead of drawing a design with a hole in it (G-CODE-6).",
+                  "type": "array",
+                  "items": {
+                    "description": "One file.",
+                    "type": "object",
+                    "properties": {
+                      "file": {
+                        "description": "The file, relative to the design.",
+                        "type": "string"
+                      },
+                      "message": {
+                        "description": "Why it could not be read, for people.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "file",
+                      "message"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "board": {
+                  "description": "designer/v5 design contents' board, each field referred to there, but its problems are designer/v6's.",
+                  "type": "object",
+                  "properties": {
+                    "section": {
+                      "description": "The section with every entry e-designer refuses left out. Written by the design's user, so it stays open.",
+                      "type": "object"
+                    },
+                    "problems": {
+                      "description": "designer/v5 design contents' board problems, as their description says, each a designer/v6 problem.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "defs.schema.json#/$defs/problem"
+                      }
+                    }
+                  },
+                  "required": [
+                    "section",
+                    "problems"
+                  ],
+                  "additionalProperties": false
+                },
+                "focus": {
+                  "description": "What the design is focused on now, as designer/v6 defs' focus, whose problems may name their undeclared key.",
+                  "$ref": "defs.schema.json#/$defs/focus"
+                },
+                "purpose": {
+                  "description": "What the design counts as, read as get design reads it; null when design.yml cannot be read.",
+                  "oneOf": [
+                    {
+                      "type": "null",
+                      "description": "design.yml cannot be read, so the purpose is not known."
+                    },
+                    {
+                      "description": "The purpose.",
+                      "type": "object",
+                      "properties": {
+                        "purpose": {
+                          "description": "The word of the purpose list.",
+                          "type": "string"
+                        },
+                        "set": {
+                          "description": "True when design.yml states it; false when it is the default.",
+                          "type": "boolean"
+                        },
+                        "label": {
+                          "description": "How get design names it, such as reference (not set).",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "purpose",
+                        "set",
+                        "label"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "storage": {
+                  "description": "How the design is kept: distributed, one file per resource, or single, one file (design storage).",
+                  "enum": [
+                    "distributed",
+                    "single"
+                  ]
+                }
+              },
+              "required": [
+                "kinds",
+                "broken",
+                "board",
+                "focus",
+                "purpose",
+                "storage"
+              ],
+              "additionalProperties": false
+            },
+            "resolved": {
+              "description": "design.yml's spec.board resolved, every default filled (designer/v6 defs boardResolved).",
+              "$ref": "defs.schema.json#/$defs/boardResolved"
+            },
+            "components": {
+              "description": "designer/v6 board's components, as their description says, each on designer/v7 defs component, so each Link that leaves a component may say its type, about or flow.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A component's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/component"
+              }
+            },
+            "groups": {
+              "description": "designer/v6 board's groups, as their description says, each on designer/v7 defs group, so each Link that leaves a group may say its type, about or flow.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A group's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/group"
+              }
+            },
+            "layoutSha256": {
+              "description": "The sha256 of layout.yml's bytes on disk, in lower-case hex, or of no bytes when the design has no layout.yml, the sum --replaces takes, so a layout write names the file it changes and one changed since is refused. Absent only when layout.yml is in contents.broken, version 1 or unreadable, and then no layout write is allowed.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "x-missing": "none"
+            },
+            "defaultViews": {
+              "description": "The views the board draws when design.yml says nothing about views, as defs defaultViews describes; always given, so a reader never keeps its own list.",
+              "$ref": "defs.schema.json#/$defs/defaultViews",
+              "x-missing": "none"
+            },
+            "openView": {
+              "description": "The view the board opens on, and the one a layout request naming no view is filed under: the first view design.yml declares; when design.yml says nothing about views, the first of defaultViews; empty when it declares an empty views list, a design with no views. Always given, so a reader with no view chosen, or one whose choice the design no longer declares, opens this one and decides no default of its own.",
+              "type": "string"
+            },
+            "layoutPages": {
+              "description": "Each view the board draws, by name, with the page of layout.yml its positions are read from now, so a reader looks a view up and keeps no rule of its own: the view's own page; for the view the board opens on, the file's default page when the file holds no page of that name, since a write files that page under the view. When design.yml says nothing about views, the views are defaultViews; when it declares an empty views list, there is one entry, under the empty name: the file's first page, else default. Always given.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "The page of layout.yml, a key under its views, as written in the file.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "styles": {
+              "description": "designer/v6 board's styles, as their description says, each thing's style on designer/v7 defs elementStyle, so a box or a line carries the animation it draws, resolved, and the page draws every animation from this one place.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "One view's things, by id.",
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "defs.schema.json#/$defs/elementStyle"
+                },
+                "propertyNames": {
+                  "description": "A block's, group's or Link's id.",
+                  "$ref": "defs.schema.json#/$defs/resourceId"
+                }
+              }
+            },
+            "colors": {
+              "description": "Every colour name the styles may use, with what it draws as on a light and a dark canvas, after both layers, so the page needs no table of its own.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "defs.schema.json#/$defs/colorName"
+              },
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/colorPair"
+              }
+            },
+            "icons": {
+              "description": "designer/v5's board icons.",
+              "allOf": [
+                {
+                  "description": "Every icon the board needs by name (iconName), by that name, with where its picture comes from: the icons the boxes draw, and the icons of the styles the design declares that no box wears, so the look picker shows them. The page fetches each once from GET …/designs/{design}/icons/{name} and keeps it by its sum; absent when no box draws an icon by name and no style or kind the page lists has one.",
+                  "type": "object",
+                  "propertyNames": {
+                    "$ref": "defs.schema.json#/$defs/iconName"
+                  },
+                  "additionalProperties": {
+                    "$ref": "defs.schema.json#/$defs/iconSource"
+                  }
+                },
+                {
+                  "propertyNames": {
+                    "$ref": "defs.schema.json#/$defs/iconNameV6"
+                  },
+                  "description": "Each icon's name is a designer/v6 iconName."
+                }
+              ],
+              "x-missing": "none"
+            },
+            "groupMembers": {
+              "description": "Which blocks each group holds, at any depth, per view and per flow walked ('' for none), by the view's name, the flow's id and the group's id, worked out by e-designer, so the page counts nothing.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "One view's groups, per flow walked.",
+                "type": "object",
+                "additionalProperties": {
+                  "description": "Each group with its blocks, in the order the board draws them.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "description": "The ids of the blocks inside, at any depth.",
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "description": "A block's id.",
+                      "$ref": "defs.schema.json#/$defs/resourceId"
+                    }
+                  },
+                  "propertyNames": {
+                    "description": "A group's id.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  }
+                },
+                "propertyNames": {
+                  "description": "A walked flow's id, or '' for no flow walked.",
+                  "anyOf": [
+                    {
+                      "description": "No flow walked.",
+                      "const": ""
+                    },
+                    {
+                      "$ref": "defs.schema.json#/$defs/resourceId"
+                    }
+                  ]
+                }
+              }
+            },
+            "flows": {
+              "description": "The flows the board takes, in id order; a flow it refuses is in refused instead.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/flow"
+              }
+            },
+            "blockRoles": {
+              "description": "What each id the flows name does across every flow the board takes, worked out by e-designer from the flows and never declared, so the board draws roles and coverage counts them from one rule. The keys are the ids the flows name, which may name no block; an id no flow names is left out.",
+              "type": "object",
+              "propertyNames": {
+                "description": "An id a flow names.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              },
+              "additionalProperties": {
+                "description": "One id's part.",
+                "type": "object",
+                "properties": {
+                  "visitedBy": {
+                    "$ref": "defs.schema.json#/$defs/visitedBy"
+                  },
+                  "touchedBy": {
+                    "$ref": "defs.schema.json#/$defs/touchedBy"
+                  }
+                },
+                "required": [
+                  "visitedBy",
+                  "touchedBy"
+                ],
+                "additionalProperties": false
+              },
+              "x-missing": "none"
+            },
+            "journeys": {
+              "description": "Where each id first comes in each flow, so a view can be laid along the request.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A flow's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              },
+              "additionalProperties": {
+                "description": "One flow's journey, by the ids it names.",
+                "type": "object",
+                "propertyNames": {
+                  "description": "An id the flow names.",
+                  "$ref": "defs.schema.json#/$defs/resourceId"
+                },
+                "additionalProperties": {
+                  "description": "Where the id first comes: the place of the first step standing on it, from 0; an id a step only sends to comes half a step after the step whose emitted object first lands on it, the first leg of the send. A step with no at places nothing.",
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "x-missing": "none"
+            },
+            "legs": {
+              "description": "designer/v6 board's legs, as their description says, each on designer/v7 defs leg, so a leg rides a Link whose type is flow, or one with no type whose label traverses.",
+              "type": "object",
+              "propertyNames": {
+                "description": "A flow's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              },
+              "additionalProperties": {
+                "description": "One flow's legs, in step order, as designer/v4 board's legs say.",
+                "type": "array",
+                "items": {
+                  "$ref": "defs.schema.json#/$defs/leg"
+                }
+              },
+              "x-missing": "none"
+            },
+            "requests": {
+              "description": "The saved requests the board takes, in id order; a request it refuses is in refused instead.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/request"
+              }
+            },
+            "suites": {
+              "description": "The suites the board takes, in id order; a suite it refuses is in refused instead.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/suite"
+              }
+            },
+            "bindings": {
+              "description": "Which flow each request enters, by request id, one entry per request in requests, so a reader shows a request no flow or several flows cover.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/binding"
+              },
+              "propertyNames": {
+                "description": "A request's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              }
+            },
+            "findings": {
+              "description": "designer/v6 board's findings, as their description says, each on designer/v7 defs blockFindings, so what a block has attached is what a Link whose type is about ties to it, or one with no type whose label annotates.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "defs.schema.json#/$defs/blockFindings"
+              },
+              "propertyNames": {
+                "description": "A block's id.",
+                "$ref": "defs.schema.json#/$defs/resourceId"
+              }
+            },
+            "refused": {
+              "description": "Every file e-designer read but the board does not take, and why: a flow, request or suite it refuses. Files that could not be read at all, and a version 1 layout.yml, are in contents.broken, so no file is said twice (G-CODE-6).",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/refusal"
+              }
+            },
+            "problems": {
+              "description": "designer/v5 board's problems, as their description says, each a designer/v6 boardProblem, with the undeclared key it is about.",
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/boardProblem"
+              }
+            },
+            "spacingUnit": {
+              "description": "The spacing unit the board is laid out in, in pixels (designer/v6 defs spacingUnit), so the page multiplies the rings and tidy dials by it and keeps no unit of its own.",
+              "$ref": "defs.schema.json#/$defs/spacingUnit"
+            }
+          },
+          "required": [
+            "contents",
+            "resolved",
+            "components",
+            "groups",
+            "openView",
+            "layoutPages",
+            "styles",
+            "colors",
+            "groupMembers",
+            "flows",
+            "requests",
+            "suites",
+            "bindings",
+            "findings",
+            "refused",
+            "problems",
+            "spacingUnit"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

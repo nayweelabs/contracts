@@ -8,6 +8,8 @@
 //
 // Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else.
 //
+// Inputs: what Fill, Full, Changes and MoveUp give depends only on the thing, its schema, the up Step that Fill, Changes and MoveUp take, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. The Step is contracts' own upgrade steps (such as UpgradeDesignerV8), run in turn for an older thing, never product logic. Around holds data only, never a func, and Readings holds JSON values only, what encoding/json decodes into an any (map[string]any, []any, string, float64 or json.Number, bool, nil), never a Go type of a product, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
+//
 // Three calls: Fill reads a thing as its newest version means it, Full gives the fields a command writes into a thing it changed, and MoveUp moves an old thing a command changes to the newest version. Changes says whether setting a field changes what the thing reads as, as a set to the value it already reads as writes nothing.
 package reader
 
@@ -17,6 +19,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"math/big"
 	"net/url"
 	"reflect"
@@ -36,8 +39,25 @@ type Step func(older []byte) ([]byte, error)
 
 // Around is what a rule asks about the things around the one it fills, given by the product that reads them.
 type Around struct {
-	// Finding says whether the thing with this id is a finding (link-type-by-ends); nil when no thing is.
-	Finding func(id string) bool
+	// Findings is the ids of the design's things that are findings, each true (link-type-by-ends); nil when no thing is.
+	Findings map[string]bool
+	// Readings is the readings answer of the same design, decoded from JSON in its contracts shape (designer/v8 config.schema.json readings; bands-from-readings reads its hexagon, the roles cast in each part): JSON values only, what encoding/json decodes (maps of string keys, []any, string, float64 or json.Number, bool, nil), never a Go type; nil when the product reads none.
+	Readings map[string]any
+	// DataFolder is the product's data folder on this machine (projects-in-data-folder); "" when not known.
+	DataFolder string
+	// ProjectFolder is the folder of the project the design is in, and ImplRoot what NW_IMPL_ROOT says where the product runs (implementation-root); "" when not known or not set.
+	ProjectFolder, ImplRoot string
+
+	// set by fill for the rule it asks: the holder's key in the object holding it ("" in a list or at the root), the objects holding it, nearest first, the missing field's name, the address of the schema that names the rule, and the holder itself, as it sits in the thing, where the rule is given a copy as written
+	key, field, schema string
+	up                 []map[string]any
+	self               map[string]any
+}
+
+// inside is around for the value at key name of holder: name, and holder nearest of the objects holding it.
+func (a Around) inside(holder map[string]any, name string) Around {
+	a.key, a.up = name, append([]map[string]any{holder}, a.up...)
+	return a
 }
 
 // Field is one field to write into a thing: where, as a JSON pointer (RFC 6901) from the thing's root, and its value, decoded from JSON with numbers as json.Number; json.Number is a string type, so a product's writer must write it as a number, not as a quoted string.
@@ -348,7 +368,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 			if err != nil {
 				return nil, err
 			}
-			if t[name], err = s.fill(t[name], below, ptr+"/"+jsonptr.Escape(name), record, bare, around); err != nil {
+			if t[name], err = s.fill(t[name], below, ptr+"/"+jsonptr.Escape(name), record, bare, around.inside(t, name)); err != nil {
 				return nil, err
 			}
 			if bare && isNone(t[name]) {
@@ -361,8 +381,12 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				}
 			}
 		}
-		// fixed values first, so a rule reads the thing with them
+		// fixed values first, so a rule reads the thing with them; every rule reads the holder as it is then, never another rule's value, so one reads whether a field such as a schema's class was written
+		var written map[string]any
 		for _, rules := range []bool{false, true} {
+			if rules {
+				written = maps.Clone(t)
+			}
 			for _, name := range sortedNames(fields) {
 				if _, ok := t[name]; ok {
 					continue
@@ -372,7 +396,9 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				if err != nil {
 					return nil, err
 				}
-				how, value, ok, err := missing(fset, t, around, rules)
+				asked := around
+				asked.field, asked.self = name, t
+				how, value, ok, err := missing(fset, written, asked, rules)
 				if err != nil {
 					return nil, fmt.Errorf("%s: %w", at, err)
 				}
@@ -382,7 +408,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				if !ok {
 					continue
 				}
-				if t[name], err = s.fill(clone(value), fields[name], at, nil, bare, around); err != nil {
+				if t[name], err = s.fill(clone(value), fields[name], at, nil, bare, around.inside(t, name)); err != nil {
 					return nil, err
 				}
 				if record != nil {
@@ -400,7 +426,9 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 					below = append(below, sc.at("items"))
 				}
 			}
-			if t[i], err = s.fill(t[i], below, ptr+"/"+strconv.Itoa(i), record, bare, around); err != nil {
+			item := around
+			item.key = ""
+			if t[i], err = s.fill(t[i], below, ptr+"/"+strconv.Itoa(i), record, bare, item); err != nil {
 				return nil, err
 			}
 		}
@@ -462,6 +490,7 @@ func missing(set []schema, holder map[string]any, around Around, rules bool) (ho
 			if !known {
 				return "", nil, false, fmt.Errorf("x-default names %v, which is no rule in contracts (%s)", name, strings.Join(Rules(), ", "))
 			}
+			around.schema = sc.file
 			value, ok := rule(holder, around)
 			return byRule, value, ok, nil
 		case hasKey(sc.node, byDefault):

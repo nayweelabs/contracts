@@ -118,6 +118,26 @@ func TestEverySampleMeetsItsSchema(t *testing.T) {
 	}
 }
 
+// A product's built-in tables (builtins.json), which the reader's rules fill from, meet the builtins schema beside them.
+func TestEveryBuiltinsMeetsItsSchema(t *testing.T) {
+	c := compiler(t)
+	tables, _ := filepath.Glob("*/*/builtins.json")
+	if len(tables) == 0 {
+		t.Fatal("no builtins.json found")
+	}
+	for _, path := range tables {
+		t.Run(path, func(t *testing.T) {
+			schema, err := c.Compile(schemaID(t, filepath.Join(filepath.Dir(path), "builtins"+schemaSuffix)))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := schema.Validate(readJSON(t, path)); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+}
+
 func TestEverySchemaHasASample(t *testing.T) {
 	for _, dir := range versionDirs(t) {
 		schemas, _ := filepath.Glob(filepath.Join(dir, "*"+schemaSuffix))
@@ -690,8 +710,8 @@ func formsListEveryFormOnce(t *testing.T, v string) {
 		}
 		current[row.New] = true
 		// The frozen v1 table keeps the design form it was released with.
-		if v == "v2" && slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v5" {
-			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to naywee/designer/design/v5", row.New)
+		if v == "v2" && slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v5" && row.New != "naywee/designer/design/v6" {
+			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to naywee/designer/design/v5 and v6", row.New)
 		}
 		if len(row.Old) == 0 {
 			continue

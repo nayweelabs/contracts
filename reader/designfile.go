@@ -1,0 +1,93 @@
+package reader
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+
+	"go.naywee.com/contracts/v2"
+)
+
+// The design forms the design-file step moves between (apiversion/v2/forms.yaml): design/v5, which designer/app/v6 and v7 read, and design/v6, which designer/app/v8 reads.
+const (
+	designFormV5 = "naywee/designer/design/v5"
+	designFormV6 = "naywee/designer/design/v6"
+)
+
+// designFileOf is the schema of each design file kind with one of its own, at design/v5 (designer/v6 and v7) and at design/v6 (designer/v8); every other kind is a resource, defs document.
+var designFileOf = map[string][2]string{
+	"Design":      {"designer/v6/design-file.schema.json", "designer/v8/design-file.schema.json"},
+	"Definitions": {"designer/v6/definitions-file.schema.json", "designer/v8/definitions-file.schema.json"},
+	"Markers":     {"designer/v6/markers-file.schema.json", "designer/v8/markers-file.schema.json"},
+	"Look":        {"designer/v7/look-file.schema.json", "designer/v8/look-file.schema.json"},
+	"Animation":   {"designer/v7/animation-file.schema.json", "designer/v8/animation-file.schema.json"},
+}
+
+// DesignFileSchemas is the schema a file of kind meets at design/v5, which UpgradeDesignFileV6 reads, and at design/v6, which it gives.
+func DesignFileSchemas(kind string) (from, to string) {
+	if s, ok := designFileOf[kind]; ok {
+		return s[0], s[1]
+	}
+	return "designer/v6/defs.schema.json#/$defs/document", "designer/v8/defs.schema.json#/$defs/document"
+}
+
+// UpgradeDesignFileV6 is the step for one file of a design from design/v5 to design/v6 (CT-RULE-3, Q6 A): every file takes design/v6, and a Link file whose spec gives no type, or one that is neither about nor flow, gets the type its label gave in designer/app/v7, written out, as v8 reads an untyped Link at a finding as about (link-type-by-ends) where v7 read its label.
+// labelKey folds a label as Designer compares labels (its LabelKey, whose one home is Designer), and annotates and traverses are the design's features.edges readings, keyed the same way.
+// A label that gives neither leaves the Link as it is, so v8 reads it by link-type-by-ends, about at a finding, and else by its label as v7 did; a label in both is refused, as Designer's check refuses it.
+func UpgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[string]bool) Step {
+	return func(v5 []byte) ([]byte, error) {
+		var doc map[string]any
+		if err := decodeAsWritten(v5, &doc); err != nil {
+			return nil, err
+		}
+		if doc["apiVersion"] != designFormV5 {
+			return nil, fmt.Errorf("not a design/v5 file: apiVersion is %q", doc["apiVersion"])
+		}
+		kind, _ := doc["kind"].(string)
+		from, to := DesignFileSchemas(kind)
+		if err := contracts.Validate(from, v5); err != nil {
+			return nil, fmt.Errorf("not a design/v5 %s file: %w", kind, err)
+		}
+		doc["apiVersion"] = designFormV6
+		if spec, ok := doc["spec"].(map[string]any); ok && kind == "Link" {
+			written, _ := spec["type"].(string)
+			label, _ := spec["label"].(string)
+			if t := LinkTypeOf(written, labelKey(label), false, annotates, traverses); t.Type == "" {
+				switch {
+				case t.About() && t.Flow():
+					return nil, fmt.Errorf("the Link %v: its label %q is in both features.edges annotates and traverses", doc["id"], label)
+				case t.About():
+					spec["type"] = LinkAbout
+				case t.Flow():
+					spec["type"] = LinkFlow
+				}
+			}
+		}
+		var buf bytes.Buffer
+		enc := json.NewEncoder(&buf)
+		enc.SetEscapeHTML(false)
+		enc.SetIndent("", "  ")
+		if err := enc.Encode(doc); err != nil {
+			return nil, err
+		}
+		if err := contracts.Validate(to, buf.Bytes()); err != nil {
+			return nil, fmt.Errorf("the step does not give a design/v6 %s file: %w", kind, err)
+		}
+		return buf.Bytes(), nil
+	}
+}
+
+// decodeAsWritten decodes one JSON value with its numbers as written.
+func decodeAsWritten(b []byte, v any) error {
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.UseNumber()
+	if err := dec.Decode(v); err != nil {
+		return err
+	}
+	if _, err := dec.Token(); !errors.Is(err, io.EOF) {
+		return errors.New("invalid character after top-level value")
+	}
+	return nil
+}
