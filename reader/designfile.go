@@ -25,7 +25,7 @@ var designFileOf = map[string][2]string{
 	"Animation":   {"designer/v7/animation-file.schema.json", "designer/v8/animation-file.schema.json"},
 }
 
-// DesignFileSchemas is the schema a file of kind meets at design/v5, which UpgradeDesignFileV6 reads, and at design/v6, which it gives.
+// DesignFileSchemas is the schema a file of kind meets at design/v5, which UpgradeDesignFileV6Folded reads, and at design/v6, which it gives.
 func DesignFileSchemas(kind string) (from, to string) {
 	if s, ok := designFileOf[kind]; ok {
 		return s[0], s[1]
@@ -33,10 +33,33 @@ func DesignFileSchemas(kind string) (from, to string) {
 	return "designer/v6/defs.schema.json#/$defs/document", "designer/v8/defs.schema.json#/$defs/document"
 }
 
+// UpgradeDesignFileV6Folded is the step for one file of a design from design/v5 to design/v6 (CT-RULE-3, Q6 A): every file takes design/v6, and a Link file whose spec gives no type, or one that is neither about nor flow, gets a type written out, as v8 reads an untyped Link at a finding as about (link-type-by-ends) where v7 read its label.
+// It follows D504: the type is the one its label gave in designer/app/v7, and about when the label gives neither; a label in both is refused, as Designer's check refuses it.
+// annotates and traverses are the design's features.edges readings, by label as written or already folded: the step folds their keys and each Link's label with LabelKey itself, into maps of its own, so the caller's maps stay as they are.
+func UpgradeDesignFileV6Folded(annotates, traverses map[string]bool) Step {
+	return upgradeDesignFileV6(LabelKey, foldKeys(annotates), foldKeys(traverses), true)
+}
+
+// foldKeys is m with each key folded by LabelKey, in a new map; a label is true when any of its spellings is.
+func foldKeys(m map[string]bool) map[string]bool {
+	folded := make(map[string]bool, len(m))
+	for k, v := range m {
+		folded[LabelKey(k)] = folded[LabelKey(k)] || v
+	}
+	return folded
+}
+
 // UpgradeDesignFileV6 is the step for one file of a design from design/v5 to design/v6 (CT-RULE-3, Q6 A): every file takes design/v6, and a Link file whose spec gives no type, or one that is neither about nor flow, gets the type its label gave in designer/app/v7, written out, as v8 reads an untyped Link at a finding as about (link-type-by-ends) where v7 read its label.
-// labelKey folds a label as Designer compares labels (its LabelKey, whose one home is Designer), and annotates and traverses are the design's features.edges readings, keyed the same way.
-// A label that gives neither leaves the Link as it is, so v8 reads it by link-type-by-ends, about at a finding, and else by its label as v7 did; a label in both is refused, as Designer's check refuses it.
+// labelKey folds a label as Designer compares labels, and annotates and traverses are the design's features.edges readings, keyed the same way.
+// A label that gives neither leaves the Link as it is, which is not D504's rule (migrate writes about then); a label in both is refused, as Designer's check refuses it.
+//
+// Deprecated: use UpgradeDesignFileV6Folded, which folds labels with LabelKey itself and follows D504.
 func UpgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[string]bool) Step {
+	return upgradeDesignFileV6(labelKey, annotates, traverses, false)
+}
+
+// upgradeDesignFileV6 is both design-file steps; aboutForNeither writes about on a Link whose label gives neither type (D504).
+func upgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[string]bool, aboutForNeither bool) Step {
 	return func(v5 []byte) ([]byte, error) {
 		var doc map[string]any
 		if err := decodeAsWritten(v5, &doc); err != nil {
@@ -62,6 +85,8 @@ func UpgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[
 					spec["type"] = LinkAbout
 				case t.Flow():
 					spec["type"] = LinkFlow
+				case aboutForNeither:
+					spec["type"] = LinkAbout
 				}
 			}
 		}

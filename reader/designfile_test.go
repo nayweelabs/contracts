@@ -1,6 +1,7 @@
 package reader_test
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 
@@ -40,6 +41,112 @@ func TestUpgradeDesignFileV6RefusesWhatV8Requires(t *testing.T) {
 		_, err := step([]byte(c.file))
 		if err == nil || !strings.Contains(err.Error(), "the step does not give a design/v6") || !strings.Contains(err.Error(), "missing property '"+c.missing+"'") {
 			t.Errorf("%s: got %v, want the step to refuse it as no design/v6 file, missing %s", c.name, err, c.missing)
+		}
+	}
+}
+
+// designLink is a design/v5 Link file with label and, when typ is not "", spec.type typ.
+func designLink(label, typ string) []byte {
+	spec := `"from": "3f1c0a9e2b7d4c6a8e5f1b2d3c4a5e6f", "to": "7a2e9c1b4d6f8a0c2e4b6d8f0a1c3e5b", "label": "` + label + `"`
+	if typ != "" {
+		spec += `, "type": "` + typ + `"`
+	}
+	return []byte(`{"apiVersion": "naywee/designer/design/v5", "kind": "Link", "metadata": {"id": "0b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e", "name": "one"}, "spec": {` + spec + `}}`)
+}
+
+// linkTypeOf is the spec.type a step writes on a Link file, "" for none.
+func linkTypeOf(t *testing.T, file []byte) string {
+	t.Helper()
+	var doc struct {
+		APIVersion string `json:"apiVersion"`
+		Spec       struct {
+			Type string `json:"type"`
+		} `json:"spec"`
+	}
+	if err := json.Unmarshal(file, &doc); err != nil {
+		t.Fatal(err)
+	}
+	if doc.APIVersion != "naywee/designer/design/v6" {
+		t.Fatalf("apiVersion %q, want design/v6", doc.APIVersion)
+	}
+	return doc.Spec.Type
+}
+
+// The folded step writes each untyped Link's type from its label, folded with LabelKey in any case, and about when the label gives neither (D504); a written type is kept.
+func TestUpgradeDesignFileV6FoldedWritesTheType(t *testing.T) {
+	step := reader.UpgradeDesignFileV6Folded(map[string]bool{"reads": true, "καλεσ": true}, map[string]bool{"calls": true})
+	for _, c := range []struct{ label, written, want string }{
+		{"Reads", "", "about"},
+		{"reads", "", "about"},
+		{"ΚΑΛΕΣ", "", "about"},
+		{"καλες", "", "about"},
+		{"CALLS", "", "flow"},
+		{"calls", "", "flow"},
+		{"depends on", "", "about"},
+		{"calls", "about", "about"},
+		{"reads", "flow", "flow"},
+		{"calls", "sends", "flow"},
+		{"depends on", "sends", "about"},
+	} {
+		got, err := step(designLink(c.label, c.written))
+		if err != nil {
+			t.Errorf("label %q, type %q: %v", c.label, c.written, err)
+			continue
+		}
+		if typ := linkTypeOf(t, got); typ != c.want {
+			t.Errorf("label %q, type %q: wrote %q, want %q", c.label, c.written, typ, c.want)
+		}
+	}
+}
+
+// The folded step folds the features.edges keys too, so a raw key matches a label in another case, and the caller's maps stay as they are.
+func TestUpgradeDesignFileV6FoldedFoldsTheKeys(t *testing.T) {
+	annotates, traverses := map[string]bool{"Reads": true}, map[string]bool{"Calls": true, "ΚΑΛΕΣ": true}
+	step := reader.UpgradeDesignFileV6Folded(annotates, traverses)
+	for _, c := range []struct{ label, want string }{
+		{"reads", "about"},
+		{"READS", "about"},
+		{"calls", "flow"},
+		{"καλεσ", "flow"},
+	} {
+		got, err := step(designLink(c.label, ""))
+		if err != nil {
+			t.Errorf("label %q: %v", c.label, err)
+			continue
+		}
+		if typ := linkTypeOf(t, got); typ != c.want {
+			t.Errorf("label %q: wrote %q, want %q", c.label, typ, c.want)
+		}
+	}
+	if len(annotates) != 1 || !annotates["Reads"] || len(traverses) != 2 || !traverses["Calls"] || !traverses["ΚΑΛΕΣ"] {
+		t.Errorf("the caller's maps changed: %v, %v", annotates, traverses)
+	}
+}
+
+// The folded step refuses a label in both features.edges readings, in any case.
+func TestUpgradeDesignFileV6FoldedRefusesBoth(t *testing.T) {
+	both := map[string]bool{"calls": true}
+	_, err := reader.UpgradeDesignFileV6Folded(both, both)(designLink("Calls", ""))
+	if err == nil || !strings.Contains(err.Error(), "both features.edges annotates and traverses") {
+		t.Errorf("got %v, want an error saying the label is in both", err)
+	}
+}
+
+// The old step behaves as before: a label that gives neither leaves the Link untyped, and its fold is the one it is given.
+func TestUpgradeDesignFileV6KeepsItsBehaviour(t *testing.T) {
+	step := reader.UpgradeDesignFileV6(strings.ToLower, map[string]bool{"reads": true}, map[string]bool{"calls": true})
+	for _, c := range []struct{ label, want string }{
+		{"depends on", ""},
+		{"Reads", "about"},
+		{"CALLS", "flow"},
+	} {
+		got, err := step(designLink(c.label, ""))
+		if err != nil {
+			t.Errorf("label %q: %v", c.label, err)
+			continue
+		}
+		if typ := linkTypeOf(t, got); typ != c.want {
+			t.Errorf("label %q: wrote %q, want %q", c.label, typ, c.want)
 		}
 	}
 }
