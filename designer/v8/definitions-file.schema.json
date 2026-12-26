@@ -197,7 +197,7 @@
           "x-missing": "none"
         },
         "schemas": {
-          "description": "What each kind declares, by the kind, so no second field can disagree with it. A kind the design adds needs a namePrefix; idPrefix and palette are design/v2's and are refused. A built-in kind's key may leave its class out, to amend that kind; any other key is a kind the design adds, which needs a class and properties, as Designer refuses a schema whose kind has no class or no properties list after the merge (src/cli/internal/definitions/check.go:202-208).",
+          "description": "What each kind declares, by the kind, so no second field can disagree with it. A built-in kind's key may leave its class out, to amend that kind; any other key is a kind the design adds, which needs a class, properties and a namePrefix, as Designer refuses a schema whose kind has no class or no properties list after the merge (src/cli/internal/definitions/check.go:202-208), and a kind of its own with no namePrefix (check.go:617-618, namePrefixProblems; such a kind is left out of the resolved kinds, kindresolved.go:46-52). idPrefix is design/v2's and refused (check.go:614-615). palette is design/v2's too: Designer's upgrade moves it into a style (up.go:181-186, upgrade.go:1200-1214); in a file already on this form Designer refuses none, only checks that it gives fill, border and text (check.go:262-274), and draws nothing from it.",
           "type": "object",
           "patternProperties": {
             "^(Block|Contradiction|Risk|Open|Question|Suggestion|Adr|Group|Link|Flow|Suite|Request|Design)$": {
@@ -206,11 +206,12 @@
             }
           },
           "additionalProperties": {
-            "description": "A kind the design adds: it needs its class and properties (src/cli/internal/definitions/check.go:202-208).",
+            "description": "A kind the design adds: it needs its class, properties and namePrefix (src/cli/internal/definitions/check.go:202-208, 617-618).",
             "$ref": "#/$defs/kindSchema",
             "required": [
               "class",
-              "properties"
+              "properties",
+              "namePrefix"
             ]
           },
           "x-missing": "none"
@@ -513,7 +514,12 @@
   },
   "$defs": {
     "kindSchema": {
-      "description": "One kind's schema.",
+      "description": "One kind's schema. idPrefix, design/v2's, is refused, as Designer refuses it (src/cli/internal/definitions/check.go:614-615).",
+      "not": {
+        "required": [
+          "idPrefix"
+        ]
+      },
       "type": "object",
       "properties": {
         "class": {
@@ -552,7 +558,7 @@
           "x-default": "amends-builtin-kind"
         },
         "namePrefix": {
-          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1). Left out, a schema without a class keeps its built-in kind's, as BLK for Block (designer/v8 builtins.json namePrefix; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a whole kind has none, and check refuses a kind the design adds without one (src/cli/internal/definitions/kindresolved.go:46-52).",
+          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1). Left out, a schema without a class keeps its built-in kind's, as BLK for Block (designer/v8 builtins.json namePrefix; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a whole kind of a built-in key has none, and a kind the design adds needs one, as check refuses it without (src/cli/internal/definitions/check.go:617-618; kindresolved.go:46-52 leaves it out).",
           "type": "string",
           "pattern": "^[A-Z][A-Z0-9]*$",
           "x-default": "amends-builtin-kind"
@@ -605,6 +611,30 @@
             "columns"
           ],
           "x-default": "output-from-class"
+        },
+        "palette": {
+          "description": "The three colours the kind's boxes are drawn in, by name: design/v2's. Designer's upgrade moves a palette into a style (src/cli/internal/definitions/up.go:181-186); in a file on this form Designer refuses none, only checks that it gives fill, border and text, each a string (check.go:262-274), and draws nothing from it. Left out, there is none.",
+          "type": "object",
+          "required": [
+            "fill",
+            "border",
+            "text"
+          ],
+          "properties": {
+            "fill": {
+              "description": "The fill colour.",
+              "type": "string"
+            },
+            "border": {
+              "description": "The border colour.",
+              "type": "string"
+            },
+            "text": {
+              "description": "The text colour.",
+              "type": "string"
+            }
+          },
+          "x-missing": "none"
         }
       },
       "if": {

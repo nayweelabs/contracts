@@ -401,7 +401,7 @@ func assertOneFailure(t *testing.T, name, schema, doc string, want contracts.Fai
 	}
 }
 
-// Only a built-in kind's key may leave its class out, to amend that kind; a kind the design adds needs its class and properties, as Designer refuses it otherwise (src/cli/internal/definitions/check.go:202-208).
+// Only a built-in kind's key may leave its class out, to amend that kind; a kind the design adds needs its class, properties and namePrefix, no kind may write design/v2's idPrefix, and a palette gives fill, border and text, as Designer refuses them otherwise (src/cli/internal/definitions/check.go:202-208, 262-274, 614-618).
 func TestADesignsOwnKindNeedsItsClass(t *testing.T) {
 	const spec = "designer/v8/definitions-file.schema.json#/properties/spec"
 	for _, c := range []struct {
@@ -413,7 +413,13 @@ func TestADesignsOwnKindNeedsItsClass(t *testing.T) {
 		{`{"schemas":{"Block":{"class":"action"}}}`, false},
 		{`{"schemas":{"Cart":{"label":"Cart"}}}`, false},
 		{`{"schemas":{"Cart":{"label":"Cart","properties":[]}}}`, false},
-		{`{"schemas":{"Cart":{"class":"action","properties":[]}}}`, true},
+		{`{"schemas":{"Cart":{"class":"action","properties":[]}}}`, false},
+		{`{"schemas":{"Cart":{"class":"action","properties":[],"namePrefix":"CRT"}}}`, true},
+		{`{"schemas":{"Block":{"idPrefix":"X"}}}`, false},
+		{`{"schemas":{"Block":{"palette":1}}}`, false},
+		{`{"schemas":{"Block":{"palette":{"fill":"a","border":"b"}}}}`, false},
+		{`{"schemas":{"Block":{"palette":{"fill":"a","border":"b","text":"c"}}}}`, true},
+		{`{"schemas":{"Cart":{"class":"action","properties":[],"namePrefix":"CRT","idPrefix":"X"}}}`, false},
 	} {
 		if err := contracts.Validate(spec, []byte(c.doc)); (err == nil) != c.good {
 			t.Errorf("%s: got %v, want good %v", c.doc, err, c.good)
