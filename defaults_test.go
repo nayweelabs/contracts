@@ -28,6 +28,7 @@ var defaultsOn = []struct{ version, step string }{
 	{"problem/v3", "problem/v2-v3"},
 	{"designer/v8", "designer/v7-v8"},
 	{"designer/v8", "design-file/v5-v6"},
+	{"rule-kit/v3", ""},
 }
 
 // Each listed version's own schema files keep CT-RULE-7, and its upgrade step keeps what the old version read (CT-RULE-3): each testdata/defaults/steps/<step>/<case>.shortest.json, an old file with only what it needs, beside <case>.read.json, that file with every old default written out.

@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: first-blocker
+spec:
+  given: Card
+  when:
+    links.about.Blocker.count: { from: 0, to: { over: 0 } }
+  then:
+    - animate: pulse
+      for: 3s

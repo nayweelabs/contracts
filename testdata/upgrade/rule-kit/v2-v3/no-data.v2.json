@@ -1,0 +1,55 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v2",
+  "kind": "Rule",
+  "metadata": {
+    "id": "show-every-pull"
+  },
+  "spec": {
+    "description": "Show every pull request opened on the shop repository, and pass it on.",
+    "given": {
+      "source": "/github/shop"
+    },
+    "when": {
+      "event": "github.pull.opened"
+    },
+    "then": [
+      {
+        "run": {
+          "program": "nw-kanban",
+          "args": [
+            "card",
+            "show",
+            "{data.number}",
+            "--from={source}",
+            "{{literal}}"
+          ],
+          "env": {
+            "PULL_TYPE": "{type}",
+            "PULL_SUBJECT": "{subject}"
+          }
+        }
+      },
+      {
+        "event": {
+          "type": "shop.pull.seen"
+        }
+      },
+      {
+        "event": {
+          "type": "shop.pull.noted",
+          "data": {
+            "pull": "{data.number}",
+            "tags": [
+              "{data.base.ref}",
+              "fixed"
+            ],
+            "by": {
+              "who": "{subject}"
+            },
+            "size": 3
+          }
+        }
+      }
+    ]
+  }
+}

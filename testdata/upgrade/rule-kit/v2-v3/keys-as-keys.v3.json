@@ -1,0 +1,37 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v3",
+  "kind": "Rule",
+  "metadata": {
+    "id": "tell-on-a-big-blocked-move"
+  },
+  "spec": {
+    "description": "Tell the owner when a card with three items moves to blocked.",
+    "given": [
+      {
+        "Event.source": "/designer/*"
+      },
+      {
+        "Event.data.Blocker": "settled"
+      },
+      {
+        "Event.data.items.count": 3
+      },
+      {
+        "Event.data.to": "blocked"
+      }
+    ],
+    "when": [
+      {
+        "onEvent": "designer.card.moved"
+      }
+    ],
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "text": "Card {Event.subject} moved from {Event.data.from} with {Event.data.items.count} items"
+        }
+      }
+    ]
+  }
+}

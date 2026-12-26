@@ -1,0 +1,17 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: ready-to-done
+spec:
+  given: Card
+  when:
+    - onChange:
+        from:
+          status: ready
+        to:
+          status: done
+          links.about.Blocker.settled: false
+          "!links.about.Question":
+  then:
+    - looks: warning
+      for: 5s

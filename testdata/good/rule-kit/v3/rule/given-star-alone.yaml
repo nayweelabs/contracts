@@ -1,0 +1,8 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: every-kind
+spec:
+  given: "*"
+  then:
+    - looks: plain

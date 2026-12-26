@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: always-and-create
+spec:
+  given: Card
+  when: [always, onCreate]
+  then:
+    - looks: warning
+      for: 3s

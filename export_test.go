@@ -40,3 +40,6 @@ var ProblemListsIn = problemListsIn
 
 // Point lets the tests find the schema a JSON pointer names in a schema file.
 var Point = point
+
+// RuleV3Codes is UpgradeRuleKitRuleV3's own code list, so a test holds every code to a refused sample.
+var RuleV3Codes = ruleV3Codes

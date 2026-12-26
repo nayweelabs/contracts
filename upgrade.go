@@ -8,6 +8,7 @@ import (
 	"io"
 	"io/fs"
 	"net/url"
+	"regexp"
 	"sort"
 	"strings"
 	"unicode"
@@ -177,6 +178,192 @@ func UpgradeRuleKitRule(v1 []byte) ([]byte, error) {
 	}
 	doc["apiVersion"] = "naywee/rule-kit/rule/v2"
 	return encodeChecked(doc, "rule-kit/v2/rule.schema.json")
+}
+
+// ruleV3Codes is UpgradeRuleKitRuleV3's own code list: each reason code it refuses a rule with, and what rule-kit/v3 cannot say.
+// Comparing as text (N2) also changes what no code can catch, as it is in the event, not the rule: a rule's 7 no longer matches an event's 7.0, and a rule's false now matches an event's text "false", which v2 kept apart.
+var ruleV3Codes = map[string]string{
+	"null_data":    "a when.data value null: v2 matches only a field that is null, a v3 condition with no value holds when the field is there at all",
+	"not_value":    "a when.data text that starts with !: v3 reads it as not this value",
+	"star_value":   `a when.data text "*": v3 reads it as every value`,
+	"event_id":     "a placeholder {id}: the Event kind has no id fact (rule-kit/v3 defs eventFacts)",
+	"notify_word":  "a notify.as word that is not one of the meanings in rule-kit/v3 defs meaning",
+	"bad_template": "a text in an event action's data that is not a v2 template, so its placeholders cannot be moved",
+	"number_form":  "a when.data number not in its plain form (7.0, 1e3, -0): v2 matches it by value, v3 compares it as text, as written (N2), so it would stop matching the plain number",
+}
+
+// ruleV3Plain is a JSON number in its plain form: no exponent, no fraction ending in 0, no leading zero and no -0, so its text is the one v3 compares an event's number by.
+var ruleV3Plain = regexp.MustCompile(`^-?(0|[1-9][0-9]*)(\.[0-9]*[1-9])?$`)
+
+// RuleRefused is a rule UpgradeRuleKitRuleV3 cannot say in rule-kit/v3, with its reason code from the step's code list, so a reader skips that rule alone and logs the code (D417).
+type RuleRefused struct {
+	Code   string
+	Detail string
+}
+
+func (e *RuleRefused) Error() string {
+	return "rule-kit/v3 cannot say this rule (" + e.Code + "): " + e.Detail
+}
+
+func refuseRule(code, detail string) error {
+	return &RuleRefused{Code: code, Detail: detail + "; " + ruleV3Codes[code]}
+}
+
+// UpgradeRuleKitRuleV3 is the step from a rule file of naywee/rule-kit/rule/v2 to v3, by the design's 7.3 row for rule-kit: the thing is the event itself, so given.source becomes the given item Event.source and each when.data field the given item Event.data.<field>, in the order of their paths, and when.event becomes when: [ onEvent: <type> ].
+// A v1 file goes v1 to v2 (UpgradeRuleKitRule) to v3. Every placeholder becomes its Event path ({subject} is {Event.subject}, {data.number} is {Event.data.number}), in notify.text, run's args and env, and the texts of an event action's data. Values are kept as written; a when.data number is kept only in its plain form, as v3 compares it as text.
+// v2's defaults are written where v3's differ (CT-RULE-7): an event action with no data sends an empty object in v2, so it gets data: {}. A notify with no as keeps none, as v2's fallback is the product's and v3's is info.
+// A rule v3 cannot say is refused with a RuleRefused, its code one of ruleV3Codes.
+func UpgradeRuleKitRuleV3(old []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+	}
+	if json.Unmarshal(old, &head) == nil && head.APIVersion == "naywee/rule-kit/rule/v1" {
+		v2, err := UpgradeRuleKitRule(old)
+		if err != nil {
+			return nil, err
+		}
+		old = v2
+	}
+	if err := Validate("rule-kit/v2/rule.schema.json", old); err != nil {
+		return nil, fmt.Errorf("not a naywee/rule-kit/rule/v2 file: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(old, &doc); err != nil {
+		return nil, err
+	}
+	spec := doc["spec"].(map[string]any)
+	given := []any{map[string]any{"Event.source": spec["given"].(map[string]any)["source"]}}
+	when := spec["when"].(map[string]any)
+	data, _ := when["data"].(map[string]any)
+	fields := make([]string, 0, len(data))
+	for field := range data {
+		fields = append(fields, field)
+	}
+	sort.Strings(fields)
+	for _, field := range fields {
+		value := data[field]
+		text, isText := value.(string)
+		switch {
+		case value == nil:
+			return nil, refuseRule("null_data", "when.data."+field)
+		case isText && strings.HasPrefix(text, "!"):
+			return nil, refuseRule("not_value", "when.data."+field)
+		case isText && text == "*":
+			return nil, refuseRule("star_value", "when.data."+field)
+		}
+		if n, ok := value.(json.Number); ok && (!ruleV3Plain.MatchString(n.String()) || n.String() == "-0") {
+			return nil, refuseRule("number_form", "when.data."+field+" "+n.String())
+		}
+		given = append(given, map[string]any{"Event.data." + field: value})
+	}
+	spec["given"] = given
+	spec["when"] = []any{map[string]any{"onEvent": when["event"]}}
+	for _, item := range spec["then"].([]any) {
+		if err := ruleV3Action(item.(map[string]any)); err != nil {
+			return nil, err
+		}
+	}
+	doc["apiVersion"] = "naywee/rule-kit/rule/v3"
+	return encodeChecked(doc, "rule-kit/v3/rule.schema.json")
+}
+
+// ruleV3Action moves one v2 then item: its texts' placeholders to Event paths, notify.as kept only as a v3 meaning, and an event's missing data written as the empty object v2 sends.
+func ruleV3Action(item map[string]any) error {
+	if notify, ok := item["notify"].(map[string]any); ok {
+		if as, ok := notify["as"]; ok {
+			meaning, err := schemaAt("rule-kit/v3/defs.schema.json#/$defs/meaning")
+			if err != nil {
+				return err
+			}
+			if meaning.Validate(as) != nil {
+				return refuseRule("notify_word", fmt.Sprintf("notify.as %v", as))
+			}
+		}
+		text, err := ruleV3Template(notify["text"].(string))
+		if err != nil {
+			return err
+		}
+		notify["text"] = text
+	}
+	if run, ok := item["run"].(map[string]any); ok {
+		for _, key := range []string{"args", "env"} {
+			if values, ok := run[key]; ok {
+				moved, err := ruleV3Texts(values)
+				if err != nil {
+					return err
+				}
+				run[key] = moved
+			}
+		}
+	}
+	if event, ok := item["event"].(map[string]any); ok {
+		data, ok := event["data"]
+		if !ok {
+			data = map[string]any{}
+		}
+		moved, err := ruleV3Texts(data)
+		if err != nil {
+			return err
+		}
+		event["data"] = moved
+	}
+	return nil
+}
+
+// ruleV3Texts moves the placeholders of every text in v, at any depth.
+func ruleV3Texts(v any) (any, error) {
+	switch v := v.(type) {
+	case string:
+		return ruleV3Template(v)
+	case []any:
+		for i, item := range v {
+			moved, err := ruleV3Texts(item)
+			if err != nil {
+				return nil, err
+			}
+			v[i] = moved
+		}
+	case map[string]any:
+		for key, item := range v {
+			moved, err := ruleV3Texts(item)
+			if err != nil {
+				return nil, err
+			}
+			v[key] = moved
+		}
+	}
+	return v, nil
+}
+
+// ruleV3Template is a v2 template with each placeholder as its Event path; {{ and }} stay as written. The text is checked against rule-kit/v2 defs template first, so every { that is not {{ opens a v2 placeholder.
+func ruleV3Template(text string) (string, error) {
+	template, err := schemaAt("rule-kit/v2/rule.schema.json#/$defs/template")
+	if err != nil {
+		return "", err
+	}
+	if template.Validate(text) != nil {
+		return "", refuseRule("bad_template", fmt.Sprintf("%q", text))
+	}
+	var b strings.Builder
+	for i := 0; i < len(text); {
+		switch rest := text[i:]; {
+		case strings.HasPrefix(rest, "{{"), strings.HasPrefix(rest, "}}"):
+			b.WriteString(rest[:2])
+			i += 2
+		case rest[0] == '{':
+			end := strings.IndexByte(rest, '}')
+			name := rest[1:end]
+			if name == "id" {
+				return "", refuseRule("event_id", fmt.Sprintf("%q", text))
+			}
+			b.WriteString("{Event." + name + "}")
+			i += end + 1
+		default:
+			b.WriteByte(rest[0])
+			i++
+		}
+	}
+	return b.String(), nil
 }
 
 // The words mankit/v3's LicenseShow gives for v2's, by field: a state and where a feature is unlocked from. Only the words of an answer that lists no license are here, as the step refuses the others.

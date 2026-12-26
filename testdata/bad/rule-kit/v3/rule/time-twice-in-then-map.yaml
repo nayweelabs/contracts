@@ -1,0 +1,8 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: time-twice-in-then-map
+spec:
+  given: Card
+  when: onCreate
+  then: { badge: { text: "!", for: 3s }, for: 5s }

@@ -1,0 +1,24 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v1",
+  "kind": "Rule",
+  "metadata": {
+    "id": "no-text"
+  },
+  "spec": {
+    "description": "A v1 rule with an empty notify text.",
+    "given": {
+      "source": "/shop/*"
+    },
+    "when": {
+      "event": "shop.order.shipped"
+    },
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "text": ""
+        }
+      }
+    ]
+  }
+}

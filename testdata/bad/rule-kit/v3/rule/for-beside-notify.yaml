@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: for-beside-notify
+spec:
+  given: Card
+  when: onCreate
+  then:
+    - notify: { text: hi }
+      for: 3s

@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: many-questions
+spec:
+  given:
+    - Card
+    - { links.about.Question[status=open].count: { over: 3 } }
+  when: always
+  then:
+    - badge: "?"

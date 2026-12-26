@@ -1,0 +1,32 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v3",
+  "kind": "Rule",
+  "metadata": {
+    "id": "paid-shipped"
+  },
+  "spec": {
+    "description": "Tell the owner when a paid order ships.",
+    "given": [
+      {
+        "Event.source": "/shop/*"
+      },
+      {
+        "Event.data.paid": true
+      }
+    ],
+    "when": [
+      {
+        "onEvent": "shop.order.shipped"
+      }
+    ],
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "as": "info",
+          "text": "Order {Event.subject} shipped"
+        }
+      }
+    ]
+  }
+}

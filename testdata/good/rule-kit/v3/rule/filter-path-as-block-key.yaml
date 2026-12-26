@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: led-to-highlight
+spec:
+  given:
+    - Card.links.flow.in[label="led to"].Blocker
+    - Card.links.flow.in[label=led].Blocker: true
+  when: always
+  then:
+    - looks: highlight

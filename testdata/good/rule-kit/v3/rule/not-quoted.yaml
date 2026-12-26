@@ -1,0 +1,12 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: not-done
+spec:
+  given:
+    - Card
+    - "!links.about.Blocker"
+    - status: "!done"
+  when: always
+  then:
+    - looks: clear
