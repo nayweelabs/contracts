@@ -12,7 +12,7 @@ spec:
   description: |+
     ## What
 
-    Default values 1.4a: the new versions envelope/v4 (from v3), problem/v3 (from v2), apiversion/v3 (from v2) and event/v3 (from v2), each a copy of the newest with CT-RULE-7's markers on its own optional fields, its upgrade step from the version before, and the three turned on in the default marker checks (defaultsOn).
+    Default values 1.4a: the new versions envelope/v4 (from v3), problem/v3 (from v2), apiversion/v3 (from v2) and event/v3 (from v2), each a copy of the newest with CT-RULE-7's markers on its own optional fields, its upgrade step from the version before, and the four turned on in the default marker checks (defaultsOn).
 
     ## Why
 
