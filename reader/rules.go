@@ -6,6 +6,7 @@ import (
 	"net/url"
 	"path"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
@@ -14,7 +15,7 @@ import (
 	"go.naywee.com/contracts/v2"
 )
 
-// Rule works out a missing field's value from the rest of its thing (CT-RULE-7 x-default): holder is the object the field is missing from, as read so far, and around what the product knows of the things around it. ok is false when the rule gives no value, so the field stays missing.
+// Rule works out a missing field's value from the rest of its thing (CT-RULE-7 x-default): holder is a copy of the object the field is missing from, as written with its fixed defaults filled but no field another rule gives, and around what the product knows of the things around it. ok is false when the rule gives no value, so the field stays missing.
 type Rule func(holder map[string]any, around Around) (value any, ok bool)
 
 // LinkTypeByEnds is the rule an untyped Link's type is read by in Designer's first version with markers: about when a finding is at either end, else no value.
@@ -28,7 +29,7 @@ const (
 	NameOfEntry = "name-of-entry"
 	// AllWhenAbsent: a missing list means every one there is, now and later, which no list written out says, so the field stays missing (src/cli/internal/design/board.go:406-413, drawsOf: none written draws every kind).
 	AllWhenAbsent = "all-when-absent"
-	// EarlierRuleValue: a rule that overrides one of the same id keeps the earlier rule's value of a field it leaves out; a new rule gives none, and Designer says it is not used (src/cli/internal/definitions/styles.go:607-636).
+	// EarlierRuleValue: a rule that overrides one of the same id earlier in the same rules list keeps that rule's value of a field it leaves out, the earlier entries of the id merged in order, each part it writes replacing the whole part; a new rule gives none, and Designer does not use one that leaves a part out, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636, readRules; Designer's built-in layer holds no rule, builtin_styles.go:13, so the earlier rule is always in the same file).
 	EarlierRuleValue = "earlier-rule-value"
 	// SendMethodFromInitial: a Request's send with no method sends the request's initial method; with none, no value, and Designer reads the request as unsendable (src/cli/internal/taken/taken.go:288-305, bindingOf).
 	SendMethodFromInitial = "send-method-from-initial"
@@ -44,8 +45,6 @@ const (
 	BuiltinOfKind = "builtin-of-kind"
 	// BandsFromReadings: missing hexagon bands are the built-in bands, each standing the roles the design's readings cast in its part, arc full (src/cli/internal/design/resolved.go:285-296, bandsOf).
 	BandsFromReadings = "bands-from-readings"
-	// AnnotatingLabels: a marker rule's missing via is the link labels the design's readings say annotate (designer/v4 markers-file: the items tied by a link whose label annotates).
-	AnnotatingLabels = "annotating-labels"
 	// ProjectsInDataFolder: a missing projects_home is projects/ in the product's data folder on this machine (src/cli/internal/appconfig/appconfig.go:62-70, ProjectsHomeKey).
 	ProjectsInDataFolder = "projects-in-data-folder"
 	// ImplementationRoot: a missing implementation.root is what NW_IMPL_ROOT says, else the design's project folder (src/cli/internal/checks/conformance.go:53-66, ImplementationRoot).
@@ -68,7 +67,6 @@ var ruleOf = map[string]Rule{
 	OrderOfKind:           orderOfKind,
 	BuiltinOfKind:         builtinOfKind,
 	BandsFromReadings:     bandsFromReadings,
-	AnnotatingLabels:      annotatingLabels,
 	ProjectsInDataFolder:  projectsInDataFolder,
 	ImplementationRoot:    implementationRoot,
 	BoxTextColor:          allWhenAbsent,
@@ -111,18 +109,45 @@ func allWhenAbsent(map[string]any, Around) (any, bool) {
 	return nil, false
 }
 
-// earlierRuleValue is the missing field's value in the earlier rule of the holder's id, as around gives it.
+// ruleParts is what a new rule writes, every one, for Designer to use it.
+var ruleParts = []string{"description", "given", "when", "then"}
+
+// earlierRuleValue is the missing field's value in the rule of the holder's id as the entries before it in its rules list read, merged in order as Designer's readRules merges them.
 func earlierRuleValue(holder map[string]any, around Around) (any, bool) {
 	id, _ := holder["id"].(string)
-	if around.EarlierRule == nil || id == "" {
+	if id == "" || len(around.up) == 0 {
 		return nil, false
 	}
-	earlier, ok := around.EarlierRule(id)
-	if !ok {
-		return nil, false
+	rules, _ := around.up[0]["rules"].([]any)
+	read := map[string]map[string]any{}
+	for _, entry := range rules {
+		rule, _ := entry.(map[string]any)
+		if rule == nil {
+			continue
+		}
+		if reflect.ValueOf(rule).Pointer() == reflect.ValueOf(around.self).Pointer() {
+			value, ok := read[id][around.field]
+			return clone(value), ok
+		}
+		other, _ := rule["id"].(string)
+		if other == "" {
+			continue
+		}
+		merged, known := read[other]
+		if !known {
+			if slices.ContainsFunc(ruleParts, func(part string) bool { _, ok := rule[part]; return !ok }) {
+				continue
+			}
+			merged = map[string]any{}
+			read[other] = merged
+		}
+		for _, part := range ruleParts {
+			if v, ok := rule[part]; ok {
+				merged[part] = v
+			}
+		}
 	}
-	value, ok := earlier[around.field]
-	return value, ok
+	return nil, false
 }
 
 // sendMethodFromInitial is the initial method of the Request holding send: Designer sends send.method when it is not empty, else initial.method.
@@ -131,8 +156,9 @@ func sendMethodFromInitial(_ map[string]any, around Around) (any, bool) {
 		return nil, false
 	}
 	initial, _ := around.up[0]["initial"].(map[string]any)
+	// presence, not emptiness, as Designer reads it: an initial method written empty is the method (src/cli/internal/taken/taken.go:290-295)
 	method, ok := initial["method"].(string)
-	return method, ok && method != ""
+	return method, ok
 }
 
 // builtinsBeside is the built-in tables (builtins.json) in the folder of the schema at address, read once a folder; nil when there are none.
@@ -182,7 +208,7 @@ func (a Around) root(holder map[string]any) map[string]any {
 	return a.up[len(a.up)-1]
 }
 
-// reasonFromRequires is the reason Designer gives a feature that lacks a kind it requires: a kind is declared when it is built in or the file's spec.schemas names it.
+// reasonFromRequires is the reason Designer gives a feature that lacks a kind it requires: a kind is declared when it is built in or the file's spec.schemas names it; every word listed is judged, an empty one too (src/cli/internal/definitions/unavailable.go:17-42).
 func reasonFromRequires(holder map[string]any, around Around) (any, bool) {
 	if holder["whenUndefined"] == "invisible" {
 		return nil, false
@@ -194,7 +220,7 @@ func reasonFromRequires(holder map[string]any, around Around) (any, bool) {
 	var lacks []string
 	for _, r := range requires {
 		kind, _ := r.(string)
-		if _, ok := declared[kind]; ok || kind == "" || slices.Contains(kinds, any(kind)) {
+		if _, ok := declared[kind]; ok || slices.Contains(kinds, any(kind)) {
 			continue
 		}
 		lacks = append(lacks, kind)
@@ -243,27 +269,59 @@ func orderOfKind(holder map[string]any, around Around) (any, bool) {
 	return nil, false
 }
 
-// builtinOfKind is the built-in table's value of the missing field for the holder's key; a key it lacks takes the design's own default entry's value, then the table's default.
+// builtinOfKind is the built-in table's value of the missing field for the holder's key; a key it lacks takes the design's own default entry's value, then the table's default. A kind's box parts are keyed by the kind lowercased, the design's own entries too, as Designer folds ui.node keys (src/cli/internal/design/board.go:448-450, uiKind); a section's id is taken as written (definitions/kindresolved.go:133-137).
 func builtinOfKind(_ map[string]any, around Around) (any, bool) {
-	if v, ok := builtin(around, around.field, around.key); ok {
+	key, fold := around.key, around.field == "parts"
+	if fold {
+		key = strings.ToLower(key)
+	}
+	if v, ok := builtin(around, around.field, key); ok {
 		return v, true
 	}
-	if around.key == "" {
+	if key == "" {
 		return nil, false
 	}
 	if _, ok := builtin(around, around.field, "default"); !ok {
 		return nil, false
 	}
 	if len(around.up) > 0 {
-		own, _ := around.up[0]["default"].(map[string]any)
-		if v, ok := own[around.field]; ok {
-			return clone(v), true
+		for _, name := range sortedNames(around.up[0]) {
+			if name != "default" && !(fold && strings.ToLower(name) == "default") {
+				continue
+			}
+			own, _ := around.up[0][name].(map[string]any)
+			if v, ok := own[around.field]; ok {
+				if fold {
+					return labelsForTags(v), true
+				}
+				return clone(v), true
+			}
 		}
 	}
 	return builtin(around, around.field, "default")
 }
 
-// bandsFromReadings is the built-in bands, each with the roles the readings cast in its part.
+// labelsForTags is written box parts as Designer draws them: tags, which drew the written labels in designer/v2, is labels, dropped where labels is listed too (src/cli/internal/design/resolved.go:75-91, 219-222).
+func labelsForTags(parts any) any {
+	list, _ := parts.([]any)
+	if !slices.Contains(list, any("tags")) {
+		return clone(parts)
+	}
+	labelled := slices.Contains(list, any("labels"))
+	out := []any{}
+	for _, p := range list {
+		switch {
+		case p != "tags":
+			out = append(out, p)
+		case !labelled:
+			out = append(out, "labels")
+			labelled = true
+		}
+	}
+	return out
+}
+
+// bandsFromReadings is the built-in bands, each with the roles the readings cast in its part; with no readings the roles are not known, so it fills nothing.
 func bandsFromReadings(_ map[string]any, around Around) (any, bool) {
 	cast, ok := around.Readings["hexagon"].(map[string]any)
 	if !ok {
@@ -283,12 +341,6 @@ func bandsFromReadings(_ map[string]any, around Around) (any, bool) {
 func partOf(band map[string]any) string {
 	part, _ := band["part"].(string)
 	return part
-}
-
-// annotatingLabels is the link labels the readings say annotate; none when they name none, as via takes at least one.
-func annotatingLabels(_ map[string]any, around Around) (any, bool) {
-	labels, _ := around.Readings["annotates"].([]any)
-	return append([]any{}, labels...), len(labels) > 0
 }
 
 // projectsInDataFolder is projects/ in the data folder around gives.

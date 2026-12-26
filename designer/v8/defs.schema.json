@@ -4156,23 +4156,23 @@
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
         },
         "description": {
-          "description": "What the rule is for, in words for people. Left out, a rule overriding one of the same id keeps the earlier one's; a new rule without it is not used (src/cli/internal/definitions/styles.go:607-636).",
+          "description": "What the rule is for, in words for people. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it is not used, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636).",
           "type": "string",
           "minLength": 1,
           "x-default": "earlier-rule-value"
         },
         "given": {
-          "description": "What must hold of the thing for the rule to apply. Left out, a rule overriding one of the same id keeps the earlier one's; a new rule without it is not used (src/cli/internal/definitions/styles.go:607-636).",
+          "description": "What must hold of the thing for the rule to apply. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it is not used, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636).",
           "$ref": "#/$defs/ruleGiven",
           "x-default": "earlier-rule-value"
         },
         "when": {
-          "description": "When the rule applies. Left out, a rule overriding one of the same id keeps the earlier one's; a new rule without it is not used (src/cli/internal/definitions/styles.go:607-636).",
+          "description": "When the rule applies. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it is not used, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636).",
           "$ref": "#/$defs/ruleWhen",
           "x-default": "earlier-rule-value"
         },
         "then": {
-          "description": "What the rule does. Left out, a rule overriding one of the same id keeps the earlier one's; a new rule without it is not used (src/cli/internal/definitions/styles.go:607-636).",
+          "description": "What the rule does. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it is not used, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636).",
           "$ref": "#/$defs/ruleThenWritten",
           "x-default": "earlier-rule-value"
         }

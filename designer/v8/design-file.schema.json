@@ -152,7 +152,7 @@
                   "default": "rows"
                 },
                 "hexagon": {
-                  "description": "The hexagon's bands, innermost first. Left out, the built-in bands Core, Ports and Adapters (designer/v8 builtins.json hexagon), each standing the roles the design's readings cast in its part, arc full (src/cli/internal/design/resolved.go:285-296, bandsOf).",
+                  "description": "The hexagon's bands, innermost first. Left out, the built-in bands Core, Ports and Adapters (designer/v8 builtins.json hexagon), each standing the roles the design's readings cast in its part, arc full (src/cli/internal/design/resolved.go:285-296, bandsOf); with no readings given, which roles each band stands is not known, so nothing is filled.",
                   "type": "array",
                   "items": {
                     "description": "One band, whose place in the list is its identity.",
@@ -351,7 +351,7 @@
                     "type": "object",
                     "properties": {
                       "parts": {
-                        "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one. labels draws the box's style labels (boxStyle labels) beside its title. tags drew the row of the labels a user wrote at the box's foot in designer/v2; since designer/v3 those show as style labels through the rule tags-labels, so the board resolves a listed tags as labels (dropped where labels is listed too) and nw-designer project migrate writes labels in its place; tags stays listed only so a design's written parts and a v2 reader keep their word. Left out, the built-in parts for the kind; a kind with none takes the design's own default node's parts, else the built-in default's (designer/v8 builtins.json parts; src/cli/internal/design/resolved.go:96-100 and 272-283, builtInParts and kindValue).",
+                        "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one. labels draws the box's style labels (boxStyle labels) beside its title. tags drew the row of the labels a user wrote at the box's foot in designer/v2; since designer/v3 those show as style labels through the rule tags-labels, so the board resolves a listed tags as labels (dropped where labels is listed too) and nw-designer project migrate writes labels in its place; tags stays listed only so a design's written parts and a v2 reader keep their word. Left out, the built-in parts for the kind, its key read lowercased; a kind with none takes the design's own default node's parts, its key read in any case and a listed tags read as labels (resolved.go:75-91), else the built-in default's (designer/v8 builtins.json parts; src/cli/internal/design/board.go:448-450, uiKind; resolved.go:96-100 and 272-283, builtInParts and kindValue).",
                         "type": "array",
                         "items": {
                           "description": "One part.",

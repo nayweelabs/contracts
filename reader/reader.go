@@ -17,6 +17,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"math/big"
 	"net/url"
 	"reflect"
@@ -38,18 +39,17 @@ type Step func(older []byte) ([]byte, error)
 type Around struct {
 	// Finding says whether the thing with this id is a finding (link-type-by-ends); nil when no thing is.
 	Finding func(id string) bool
-	// EarlierRule is the rule with this id that a rule of the same id overrides, as the product read it before (earlier-rule-value); nil, or false, when none is.
-	EarlierRule func(id string) (map[string]any, bool)
-	// Readings is the readings the product's merged definitions give (designer config readings: hexagon, the roles cast in each part, and annotates, the link labels that attach a note), as decoded JSON (bands-from-readings, annotating-labels); nil when the product reads none.
+	// Readings is the readings the product's merged definitions give (designer config readings: hexagon, the roles cast in each part), as decoded JSON (bands-from-readings); nil when the product reads none.
 	Readings map[string]any
 	// DataFolder is the product's data folder on this machine (projects-in-data-folder); "" when not known.
 	DataFolder string
 	// ProjectFolder is the folder of the project the design is in, and ImplRoot what NW_IMPL_ROOT says where the product runs (implementation-root); "" when not known or not set.
 	ProjectFolder, ImplRoot string
 
-	// set by fill for the rule it asks: the holder's key in the object holding it ("" in a list or at the root), the objects holding it, nearest first, the missing field's name, and the address of the schema that names the rule
+	// set by fill for the rule it asks: the holder's key in the object holding it ("" in a list or at the root), the objects holding it, nearest first, the missing field's name, the address of the schema that names the rule, and the holder itself, as it sits in the thing, where the rule is given a copy as written
 	key, field, schema string
 	up                 []map[string]any
+	self               map[string]any
 }
 
 // inside is around for the value at key name of holder: name, and holder nearest of the objects holding it.
@@ -379,8 +379,12 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				}
 			}
 		}
-		// fixed values first, so a rule reads the thing with them
+		// fixed values first, so a rule reads the thing with them; every rule reads the holder as it is then, never another rule's value, so one reads whether a field such as a schema's class was written
+		var written map[string]any
 		for _, rules := range []bool{false, true} {
+			if rules {
+				written = maps.Clone(t)
+			}
 			for _, name := range sortedNames(fields) {
 				if _, ok := t[name]; ok {
 					continue
@@ -391,8 +395,8 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 					return nil, err
 				}
 				asked := around
-				asked.field = name
-				how, value, ok, err := missing(fset, t, asked, rules)
+				asked.field, asked.self = name, t
+				how, value, ok, err := missing(fset, written, asked, rules)
 				if err != nil {
 					return nil, fmt.Errorf("%s: %w", at, err)
 				}

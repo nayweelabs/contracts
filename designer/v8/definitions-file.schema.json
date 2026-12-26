@@ -204,9 +204,10 @@
             "type": "object",
             "properties": {
               "class": {
-                "description": "The name of the kind's class, in classes; a schema needs one, as it is never guessed.",
+                "description": "The name of the kind's class, in classes. Left out, the schema amends the built-in kind of its key, which keeps that kind's class (designer/v8 builtins.json class; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a kind the design adds has none, which Designer refuses: a schema needs a class, it cannot be guessed (src/cli/internal/definitions/check.go:202-206).",
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "x-default": "builtin-of-kind"
               },
               "properties": {
                 "description": "What the kind draws, in order, each through a presentation.",
@@ -293,7 +294,6 @@
               }
             },
             "required": [
-              "class",
               "properties"
             ]
           },
