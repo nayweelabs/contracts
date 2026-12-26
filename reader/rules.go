@@ -83,7 +83,7 @@ func Rules() []string {
 func linkTypeByEnds(holder map[string]any, around Around) (any, bool) {
 	from, _ := holder["from"].(string)
 	to, _ := holder["to"].(string)
-	finding := around.Finding != nil && (around.Finding(from) || around.Finding(to))
+	finding := around.Findings[from] || around.Findings[to]
 	if t := LinkTypeOf("", "", finding, nil, nil); t.Type != "" {
 		return t.Type, true
 	}

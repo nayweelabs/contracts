@@ -8,6 +8,8 @@
 //
 // Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else.
 //
+// Inputs: what Fill, Full, Changes and MoveUp give depends only on the thing, its schema, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. Around holds data only, never a func or an interface, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
+//
 // Three calls: Fill reads a thing as its newest version means it, Full gives the fields a command writes into a thing it changed, and MoveUp moves an old thing a command changes to the newest version. Changes says whether setting a field changes what the thing reads as, as a set to the value it already reads as writes nothing.
 package reader
 
@@ -37,9 +39,9 @@ type Step func(older []byte) ([]byte, error)
 
 // Around is what a rule asks about the things around the one it fills, given by the product that reads them.
 type Around struct {
-	// Finding says whether the thing with this id is a finding (link-type-by-ends); nil when no thing is.
-	Finding func(id string) bool
-	// Readings is the readings the product's merged definitions give (designer config readings: hexagon, the roles cast in each part), as decoded JSON (bands-from-readings); nil when the product reads none.
+	// Findings is the ids of the design's things that are findings, each true (link-type-by-ends); nil when no thing is.
+	Findings map[string]bool
+	// Readings is the readings answer of the same design, decoded from JSON in its contracts shape (designer/v8 config.schema.json readings; bands-from-readings reads its hexagon, the roles cast in each part), never a product type; nil when the product reads none.
 	Readings map[string]any
 	// DataFolder is the product's data folder on this machine (projects-in-data-folder); "" when not known.
 	DataFolder string
