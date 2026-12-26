@@ -67,7 +67,7 @@
           "x-missing": "none"
         },
         "board": {
-          "description": "How the board opens and draws what is not a look: canvas, display, views and ui. e-designer refuses a section it does not read.",
+          "description": "How the board opens and draws what is not a look: canvas, display, views, filters and ui. e-designer refuses a section it does not read.",
           "type": "object",
           "properties": {
             "canvas": {
@@ -254,6 +254,26 @@
                         }
                       }
                     ]
+                  },
+                  "filter": {
+                    "description": "The view's default filter, what the view opens with (D178), so each view can start on the work it is about. Left out, the view opens unfiltered.",
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "description": "Which items the view opens showing, as defs filterQuery writes it.",
+                        "$ref": "defs.schema.json#/$defs/filterQuery"
+                      },
+                      "dim": {
+                        "description": "Whether the filter dims or hides what does not match (defs filterDim): left out, false, it is hidden; true draws it faded in its place.",
+                        "$ref": "defs.schema.json#/$defs/filterDim",
+                        "default": false
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ],
+                    "additionalProperties": false,
+                    "x-missing": "none"
                   }
                 },
                 "required": [
@@ -283,6 +303,39 @@
                   "draws": []
                 }
               }
+            },
+            "filters": {
+              "description": "The design's saved filters, in the file's order, each kept under a name so a person can pick it again on any view instead of typing its query. Each name is used once in the list: JSON Schema refuses only two filters that are the same throughout, so the writer refuses a name used twice. Left out when the design saves none; an empty list is never written, as the key is left out instead.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "description": "One saved filter: its name, its query and whether it dims or hides.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "What the filter is called, the one way a person picks it and the key that tells it apart from the design's other saved filters. Never empty or blank.",
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "query": {
+                    "description": "Which items the filter keeps, as defs filterQuery writes it.",
+                    "$ref": "defs.schema.json#/$defs/filterQuery"
+                  },
+                  "dim": {
+                    "description": "Whether the filter dims or hides what does not match (defs filterDim): left out, false, it is hidden; true draws it faded in its place.",
+                    "$ref": "defs.schema.json#/$defs/filterDim",
+                    "default": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "x-missing": "none"
             },
             "ui": {
               "description": "What each kind's box and inspector show, only what is shown, never behaviour.",

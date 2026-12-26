@@ -90,7 +90,9 @@
                         "$ref": "defs.schema.json#/$defs/filterQuery"
                       },
                       "dim": {
-                        "$ref": "defs.schema.json#/$defs/filterDim"
+                        "description": "Whether the filter dims or hides what does not match (defs filterDim): left out, false, it is hidden; true draws it faded in its place.",
+                        "$ref": "defs.schema.json#/$defs/filterDim",
+                        "default": false
                       }
                     },
                     "required": [
@@ -126,7 +128,9 @@
                     "$ref": "defs.schema.json#/$defs/filterQuery"
                   },
                   "dim": {
-                    "$ref": "defs.schema.json#/$defs/filterDim"
+                    "description": "Whether the filter dims or hides what does not match (defs filterDim): left out, false, it is hidden; true draws it faded in its place.",
+                    "$ref": "defs.schema.json#/$defs/filterDim",
+                    "default": false
                   }
                 },
                 "required": [

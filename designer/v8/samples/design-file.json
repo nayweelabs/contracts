@@ -62,9 +62,24 @@
         },
         "loans": {
           "title": "Loans",
-          "draws": "Flow"
+          "draws": "Flow",
+          "filter": {
+            "query": "status:todo,doing",
+            "dim": true
+          }
         }
       },
+      "filters": [
+        {
+          "name": "open work",
+          "query": "status:todo,doing"
+        },
+        {
+          "name": "not done",
+          "query": "-status:done",
+          "dim": true
+        }
+      ],
       "ui": {
         "node": {
           "default": {
