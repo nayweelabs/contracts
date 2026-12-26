@@ -13,7 +13,7 @@ spec:
   work:
     agent: claude-opus-5-5
     branch: feat/rule-v3-upgrade/upgrade-v2-v3
-  description: |
+  description: |+
     ## Why
 
     Step 1.2 of the MVP Rules: given / when / then (owner D534, MVP card KBN-20261226-16ca on the constitution board). Plan: https://claude.ai/artifact/9Ebs84XSk2yHajaW6YfG2z. Design page (the grammar; it wins where the plan differs): https://claude.ai/artifact/9dnBAjFnYxc6rtyhRvvnf6.
@@ -29,7 +29,8 @@ spec:
     ## Done when
 
     - [x] The rule-kit row of the 7.3 table has samples, old in, new out (CT-RULE-3); the design/v5 rows go to 1.3 and 4.4.
-    - [ ] CI is green.
+    - [x] CI is green.
+
   lifecycle:
     active_at: 2026-12-25T23:58:20.192Z
     active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
