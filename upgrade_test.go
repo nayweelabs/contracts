@@ -35,8 +35,11 @@ var steps = map[string]struct {
 	"hubman-catalog/v1-v2": {contracts.UpgradeHubmanCatalog, fixed("hubman/v1/catalog.schema.json"), fixed("hubman/v2/catalog.schema.json")},
 	"license-file/v2-v3":   {contracts.UpgradeLicenseFile, fixed("mankit/v3/license-file.schema.json"), fixed("mankit/v4/license-file.schema.json")},
 	"envelope/v2-v3":       {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
+	"envelope/v3-v4":       {contracts.UpgradeEnvelopeV4, fixed("envelope/v3/envelope.schema.json"), fixed("envelope/v4/envelope.schema.json")},
 	"problem/v1-v2":        {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
+	"problem/v2-v3":        {contracts.UpgradeProblemV3, fixed("problem/v2/problem.schema.json"), fixed("problem/v3/problem.schema.json")},
 	"event/v1-v2":          {contracts.UpgradeEvent, fixed("event/v1/event.schema.json"), fixed("event/v2/event.schema.json")},
+	"event/v2-v3":          {contracts.UpgradeEventV3, fixed("event/v2/event.schema.json"), fixed("event/v3/event.schema.json")},
 	"question/v1-v2":       {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
 	"version/v1-v2":        {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
 	"mankit/v3-v4":         {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
@@ -45,6 +48,7 @@ var steps = map[string]struct {
 	// A released mankit file form and its naywee next version, each kind in the set it was released in.
 	"mankit-file/v1-v2": {contracts.UpgradeMankitFile, contracts.MankitFileSchema, mankitSchema("v4")},
 	"apiversion/v1-v2":  {contracts.UpgradeForms, fixed("apiversion/v1/forms.schema.json"), fixed("apiversion/v2/forms.schema.json")},
+	"apiversion/v2-v3":  {contracts.UpgradeFormsV3, fixed("apiversion/v2/forms.schema.json"), fixed("apiversion/v3/forms.schema.json")},
 	// A license payload, moved for nw-licenser to sign again, as a signed file cannot be.
 	"license-payload/v3-v4": {contracts.UpgradeLicensePayload, fixed("mankit/v3/license-payload.schema.json"), fixed("mankit/v5/license-payload.schema.json")},
 }
