@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/block.schema.json",
+  "title": "block",
+  "description": "One block in full, from describe: where it is, the file as written and the block as read, so a reader can show the block or the file it comes from. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Block, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Block"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's block answer (designer/v6/block.schema.json).",
+          "type": "object",
+          "required": [
+            "kind",
+            "id",
+            "name",
+            "path",
+            "text",
+            "document"
+          ],
+          "properties": {
+            "kind": {
+              "description": "Always Block. describe answers for any kind of resource, so data says which kind it describes.",
+              "const": "Block"
+            },
+            "id": {
+              "description": "The block's id, unique in the design, so the id alone names the block (ADR-ID-1).",
+              "$ref": "defs.schema.json#/$defs/resourceId"
+            },
+            "name": {
+              "description": "The block's name, shown and typed instead of its id.",
+              "$ref": "defs.schema.json#/$defs/resourceName"
+            },
+            "path": {
+              "description": "The file, relative to the design, so a reader can open it or point to it.",
+              "type": "string"
+            },
+            "text": {
+              "description": "The file as it is on disk, comments and all, for a reader that shows the file itself rather than the block as read. It is never rewritten by a contract step, so it stays in its own form (design/v3) until nw-designer project migrate moves it; document is the file read in the current form.",
+              "type": "string"
+            },
+            "document": {
+              "description": "The block as read from its file, the same shape get blocks gives for each block.",
+              "$ref": "defs.schema.json#/$defs/documentV6Block"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "document": {
+      "description": "designer/v6 block's document, as it says there.",
+      "$ref": "defs.schema.json#/$defs/documentV6Block"
+    }
+  }
+}

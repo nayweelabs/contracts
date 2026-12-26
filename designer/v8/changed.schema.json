@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/changed.schema.json",
+  "title": "changed",
+  "description": "What changed since a git ref, from describe changed --since <ref>: the resources whose file differs from the ref, for the board's history view, which dims the rest. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Changed, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Changed"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's changed answer (designer/v6/changed.schema.json).",
+          "oneOf": [
+            {
+              "description": "Known: the resources whose text differs from the ref, uncommitted and untracked work included.",
+              "type": "object",
+              "properties": {
+                "known": {
+                  "description": "Always true here.",
+                  "const": true
+                },
+                "ref": {
+                  "description": "The ref compared against, as asked.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ids": {
+                  "description": "The ids of resources in the design now whose text differs from their text at the ref, or that the ref does not hold, sorted; a resource removed since the ref is not named. Empty when none differs.",
+                  "type": "array",
+                  "items": {
+                    "description": "A resource's id.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "known",
+                "ref",
+                "ids"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "description": "Not known, with why, so a reader knows what would answer it.",
+              "type": "object",
+              "properties": {
+                "known": {
+                  "description": "Always false here.",
+                  "const": false
+                },
+                "why": {
+                  "description": "Why it cannot be known, an open word a program decides by (G-STACK-15). Known words: no_git: git is not on this machine; not_a_checkout: the design is not inside a git checkout, or git could not compare it; unknown_ref: the ref is not a commit this checkout knows; unreadable_at_ref: the design as it was at the ref cannot be read.",
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "says": {
+                  "description": "The same for people, never a machine path; programs never decide by it.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "known",
+                "why",
+                "says"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

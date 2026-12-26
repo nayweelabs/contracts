@@ -1,0 +1,21 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "kind": "FocusClear",
+  "source": {
+    "name": "releases",
+    "app": "designer",
+    "version": "6.10.0",
+    "contract": "v8"
+  },
+  "data": [
+    {
+      "event": "updated",
+      "file": ".designer/releases/design.yml",
+      "kind": "Design",
+      "id": "releases",
+      "before": "1111111111111111111111111111111111111111111111111111111111111111",
+      "after": "7777777777777777777777777777777777777777777777777777777777777777"
+    }
+  ],
+  "errors": []
+}

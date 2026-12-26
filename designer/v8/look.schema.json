@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/look.schema.json",
+  "title": "look",
+  "description": "One look, from look show <key|name> (GET …/designs/{design}/looks/{key}): its row as look list gives it, what it says itself and what it comes to once its bases are followed, so a reader sees both without reading a file. New in contract v7 (designer/app/v7); in contract v8 (designer/app/v8) the same, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Look, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Look"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The look: look list's row (designer/v7 defs lookRow), with its own parts and its resolved parts.",
+          "type": "object",
+          "properties": {
+            "own": {
+              "description": "What the look says itself (designer/v7 defs lookParts): a custom look's spec as its file holds it, or the parts e-designer gives a built-in look; open, as a spec is (CT-RULE-4). Its base is the truth; the row's base is a copy of it for the list.",
+              "$ref": "defs.schema.json#/$defs/lookParts"
+            },
+            "resolved": {
+              "description": "What the look comes to, its bases followed (designer/v7 defs lookResolved): what a thing wearing it alone is drawn with, and what it means.",
+              "$ref": "defs.schema.json#/$defs/lookResolved"
+            }
+          },
+          "required": [
+            "own",
+            "resolved"
+          ],
+          "unevaluatedProperties": false,
+          "$ref": "defs.schema.json#/$defs/lookRow"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/look-file.schema.json",
+  "title": "LookFile",
+  "description": "A look of a design, filed as look/<id>.yml in the form naywee/designer/design/v5: the appearance of one thing, its fill, border, text and icon colours, icon, border style and width, a link's line parts and, since designer/app/v7, how it moves (animate). It is the one home of a custom look: definitions.yml holds no looks map (definitions-file). A box picks a look, built-in or custom, in a rule's then.looks or its own ui-design.styles; a look never says which thing wears it, as rules alone do that (ADR-STYLE-1). It names no other resource of the design but its base, so it can be shared as one file. The form is design/v5's, as designer/v6 look-file says it; v7 types animate, which design/v5's open spec already allowed, so a v6 reader keeps the file and leaves animate as written. In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "description": "A Look is a resource of the design: checked as defs document, so its id is a resource id and it has a name (ADR-ID-1).",
+      "$ref": "defs.schema.json#/$defs/document"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/designer/design/v6, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+      "const": "naywee/designer/design/v6"
+    },
+    "kind": {
+      "description": "Always Look.",
+      "const": "Look"
+    },
+    "metadata": {
+      "description": "What names the file: for a resource its id, name and title (ADR-ID-1); design.yml and definitions.yml keep the id they have always had and take no name, as neither is a resource in the design.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "A resource's id (resourceId), which everything that points at it holds (ADR-ID-2). design.yml's is the design's id, its folder's name; definitions.yml's is the word definitions.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "A resource's name (resourceName), shown and typed instead of its id; design.yml and definitions.yml have none.",
+          "$ref": "defs.schema.json#/$defs/resourceName"
+        },
+        "title": {
+          "description": "The resource's title for people, shown on its card on the board: free text that may repeat and never finds a resource (ADR-ID-1).",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Labels the design's user puts on the resource.",
+          "type": "array",
+          "items": {
+            "description": "One label, as the user wrote it, so a reader can filter by it.",
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "What the look says (designer/v7 defs lookParts): the style parts, animate, an optional base and an optional description, what the look means; the spec stays open (CT-RULE-4), a key not known is allowed. A look with none wears its base unchanged.",
+      "$ref": "defs.schema.json#/$defs/lookParts"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata"
+  ],
+  "additionalProperties": false
+}

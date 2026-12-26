@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/edges-report.schema.json",
+  "title": "edges report",
+  "description": "What check edges finds, from check edges -o json: every link that does not land on a component, then the labels no check reads. A link that lands nowhere fails the check; an unread label does not. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always EdgesReport, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "EdgesReport"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's edges report answer (designer/v6/edges-report.schema.json).",
+          "type": "object",
+          "properties": {
+            "findings": {
+              "description": "Faults first, then unread labels.",
+              "type": "array",
+              "items": {
+                "description": "One finding.",
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "description": "What is wrong, an open word. Known words: dangling: an end names nothing on the board; not_a_component: an end names something that is not a component; unread: a label no selector names, so no check reads its links.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  },
+                  "link": {
+                    "description": "The link's id; absent for unread, which is about a label.",
+                    "$ref": "defs.schema.json#/$defs/resourceId",
+                    "x-missing": "none"
+                  },
+                  "end": {
+                    "description": "Which end: from or to; absent for unread.",
+                    "enum": [
+                      "from",
+                      "to"
+                    ],
+                    "x-missing": "none"
+                  },
+                  "id": {
+                    "description": "What the end names, or the unread label.",
+                    "type": "string"
+                  },
+                  "message": {
+                    "description": "The same for people; programs never decide by it.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "rule",
+                  "id",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

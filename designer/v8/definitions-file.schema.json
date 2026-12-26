@@ -1,0 +1,586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/definitions-file.schema.json",
+  "title": "DefinitionsFile",
+  "description": "A design's definitions.yml in the form naywee/designer/design/v5: designer/v4's definitions-file (designer/v4/definitions-file.schema.json), its kind and each spec section referred to there, on the design/v5 document (designer/v6 defs.schema.json), but with no styles and no looks map (a custom look is its own file, look-file), its rules' then.looks naming a built-in look's word or a custom look's id or giving the rule's own properties, margin and padding among them, and its settings the spacing-unit. layout.yml stays designer/v4's layout-file (layout/v2). In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "defs.schema.json#/$defs/document"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "kind": {
+      "description": "Always Definitions: definitions.yml is the design's one document of this kind.",
+      "const": "Definitions"
+    },
+    "spec": {
+      "description": "The design's declarations, each section a map by name or id that adds to or replaces the built-in entries of the same name.",
+      "type": "object",
+      "properties": {
+        "classes": {
+          "description": "The classes a kind can be, by name. A class carries no behaviour, only a name for a feature's selectors to point at.",
+          "type": "object",
+          "additionalProperties": {
+            "description": "One class.",
+            "type": "object",
+            "properties": {
+              "label": {
+                "description": "What the class is called for people; a class needs one.",
+                "type": "string",
+                "minLength": 1
+              },
+              "hint": {
+                "description": "What the class is for, in words for people.",
+                "type": "string",
+                "x-missing": "none"
+              }
+            },
+            "required": [
+              "label"
+            ]
+          },
+          "x-missing": "none"
+        },
+        "properties": {
+          "description": "What a value may be, by the property's name, which a presentation points at.",
+          "type": "object",
+          "additionalProperties": {
+            "description": "One property.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "description": "The spec key the property writes, when it differs from its name; it may be dotted once into a group, such as place.group.",
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "description": "What the property is called for people; a property needs one.",
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "description": "What the value is.",
+                "enum": [
+                  "text",
+                  "enum",
+                  "list",
+                  "markdown",
+                  "code",
+                  "flag",
+                  "number",
+                  "date"
+                ]
+              },
+              "values": {
+                "description": "The name of the vocabulary list the value comes from, for an enum or a list; a list the vocabulary does not hold is said by check, not read as empty.",
+                "type": "string",
+                "minLength": 1,
+                "x-missing": "none"
+              },
+              "hint": {
+                "description": "What the value is for, in words for people.",
+                "type": "string",
+                "x-missing": "none"
+              },
+              "section": {
+                "description": "The id of the section, in sections, the inspector shows the value under.",
+                "type": "string",
+                "minLength": 1,
+                "x-missing": "none"
+              }
+            },
+            "required": [
+              "label",
+              "type"
+            ]
+          },
+          "x-missing": "none"
+        },
+        "sections": {
+          "description": "designer/v4 definitions' sections.",
+          "allOf": [
+            {
+              "description": "The inspector's headings, by id, so a heading can be reworded without touching every property that sits under it.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "One section.",
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "description": "The heading as shown; a section needs one.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "hint": {
+                    "description": "What the section holds, in words for people.",
+                    "type": "string",
+                    "x-missing": "none"
+                  },
+                  "icon": {
+                    "description": "The section icon, drawn on its card in Properties; left out, the built-in one for the section, if there is one.",
+                    "$ref": "defs.schema.json#/$defs/styleIconV4"
+                  },
+                  "color": {
+                    "description": "The colour of the tile the section icon is drawn on; left out, none.",
+                    "$ref": "defs.schema.json#/$defs/colorName",
+                    "x-missing": "none"
+                  }
+                },
+                "required": [
+                  "label"
+                ]
+              }
+            },
+            {
+              "additionalProperties": {
+                "properties": {
+                  "icon": {
+                    "$ref": "defs.schema.json#/$defs/styleIcon"
+                  }
+                }
+              },
+              "description": "A section's icon is a designer/v6 styleIcon."
+            }
+          ],
+          "x-missing": "none"
+        },
+        "presentations": {
+          "description": "How a value is asked for on screen, by the presentation's name, which a kind's schema lists; one property may have several.",
+          "type": "object",
+          "additionalProperties": {
+            "description": "One presentation.",
+            "type": "object",
+            "properties": {
+              "property": {
+                "description": "The name of the property, in properties, the presentation asks for; a presentation needs one.",
+                "type": "string",
+                "minLength": 1
+              },
+              "widget": {
+                "description": "How the value is asked for. group: one of the design's groups, shown by name and written by id (ADR-ID-2).",
+                "enum": [
+                  "combo",
+                  "multi-select",
+                  "text",
+                  "label",
+                  "flag",
+                  "markdown",
+                  "date",
+                  "number",
+                  "group"
+                ]
+              },
+              "empty": {
+                "description": "How absence reads on screen; it never supplies a value.",
+                "type": "string",
+                "x-missing": "none"
+              },
+              "suggestFrom": {
+                "description": "Where values already used in the design are offered from; a suggestion, never a check.",
+                "type": "string",
+                "x-missing": "none"
+              },
+              "label": {
+                "description": "The label shown for this presentation only, in place of the property's.",
+                "type": "string",
+                "x-missing": "none"
+              }
+            },
+            "required": [
+              "property"
+            ]
+          },
+          "x-missing": "none"
+        },
+        "schemas": {
+          "description": "What each kind declares, by the kind, so no second field can disagree with it. A kind the design adds needs a namePrefix; idPrefix and palette are design/v2's and are refused.",
+          "type": "object",
+          "additionalProperties": {
+            "description": "One kind's schema.",
+            "type": "object",
+            "properties": {
+              "class": {
+                "description": "The name of the kind's class, in classes; a schema needs one, as it is never guessed.",
+                "type": "string",
+                "minLength": 1
+              },
+              "properties": {
+                "description": "What the kind draws, in order, each through a presentation.",
+                "type": "array",
+                "items": {
+                  "description": "One property the kind draws.",
+                  "type": "object",
+                  "properties": {
+                    "presentation": {
+                      "description": "The name of the presentation, in presentations; an entry needs one.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "required": {
+                      "description": "Whether a resource of the kind must hold the value; left out says nothing, which differs from false.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "presentation"
+                  ]
+                }
+              },
+              "label": {
+                "description": "What the kind is called for people; left out, the kind itself.",
+                "type": "string"
+              },
+              "namePrefix": {
+                "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1); every kind the design adds needs one, and check refuses a kind without it.",
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*$",
+                "x-missing": "none"
+              },
+              "meaning": {
+                "description": "What the kind is for, so kinds can be told apart.",
+                "type": "string",
+                "x-missing": "none"
+              },
+              "sections": {
+                "description": "The inspector sections a resource of the kind draws.",
+                "type": "array",
+                "items": {
+                  "description": "One section, by its id.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "x-missing": "none"
+              },
+              "order": {
+                "description": "Where the kind sorts among the kinds; left out, its place in the declarations.",
+                "type": "integer"
+              },
+              "output": {
+                "description": "The columns a list of the kind shows, in the terminal and on the board.",
+                "type": "object",
+                "properties": {
+                  "columns": {
+                    "description": "The columns, in order: id, title, labels, a property's name or a spec path, each headed by its last word; output needs them.",
+                    "type": "array",
+                    "items": {
+                      "description": "One column.",
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "wide": {
+                    "description": "The columns added after them for -o wide.",
+                    "type": "array",
+                    "items": {
+                      "description": "One column.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "x-missing": "none"
+                  }
+                },
+                "required": [
+                  "columns"
+                ]
+              }
+            },
+            "required": [
+              "class",
+              "properties"
+            ]
+          },
+          "x-missing": "none"
+        },
+        "features": {
+          "description": "What each piece of the UI needs to mean anything, and what it works on, by the feature's name.",
+          "type": "object",
+          "additionalProperties": {
+            "description": "One feature.",
+            "type": "object",
+            "properties": {
+              "requires": {
+                "description": "The kinds, by their schema name, the design must declare for the feature to mean anything; a feature needs the list, and empty means it always applies.",
+                "type": "array",
+                "items": {
+                  "description": "One kind, by its name.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "type": {
+                "description": "What kind of feature it is, never guessed: a check, a panel, a reading or a concept.",
+                "enum": [
+                  "check",
+                  "panel",
+                  "reading",
+                  "concept"
+                ]
+              },
+              "whenUndefined": {
+                "description": "What its control does when what it requires is missing: disabled, shown greyed out with its reason, which is the default when left out; or invisible.",
+                "enum": [
+                  "disabled",
+                  "invisible"
+                ],
+                "default": "disabled"
+              },
+              "label": {
+                "description": "What the feature is called for people.",
+                "type": "string"
+              },
+              "reason": {
+                "description": "Why the feature is off when it is, in words for people.",
+                "type": "string"
+              },
+              "panel": {
+                "description": "Where the feature's own panel is offered.",
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "description": "The key the panel is offered under; empty is a real value.",
+                    "type": "string",
+                    "x-missing": "none"
+                  },
+                  "width": {
+                    "description": "How wide the panel opens, as written.",
+                    "type": "string",
+                    "x-missing": "none"
+                  }
+                },
+                "x-missing": "none"
+              },
+              "selectors": {
+                "description": "What the feature works on, by the selector's name, such as edges' traverses and annotates.",
+                "type": "object",
+                "additionalProperties": {
+                  "description": "One selector.",
+                  "type": "object",
+                  "properties": {
+                    "by": {
+                      "description": "What the selector picks by, each checked against its own list: class, kind, role, phase or link-label.",
+                      "enum": [
+                        "class",
+                        "kind",
+                        "role",
+                        "phase",
+                        "link-label"
+                      ]
+                    },
+                    "values": {
+                      "description": "The words it picks.",
+                      "type": "array",
+                      "items": {
+                        "description": "One word of the list by names.",
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "by",
+                    "values"
+                  ]
+                },
+                "x-missing": "none"
+              },
+              "config": {
+                "description": "Settings the feature's own code reads and this contract cannot check, such as runs' namespace, dotted words.",
+                "type": "object",
+                "x-missing": "none"
+              }
+            },
+            "required": [
+              "requires",
+              "type"
+            ]
+          },
+          "x-missing": "none"
+        },
+        "vocabulary": {
+          "description": "The word lists a property's values name, by the list's name, such as purpose, role, phase, link-label, release, request-axis, status and severity.",
+          "type": "object",
+          "additionalProperties": {
+            "description": "One list, in order.",
+            "type": "array",
+            "items": {
+              "description": "One entry: a word, or a mapping when the word carries more than itself.",
+              "oneOf": [
+                {
+                  "description": "The word.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "description": "The word and what it carries.",
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "description": "The word; an entry written as a mapping still needs it.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "note": {
+                      "description": "A sentence about the word: what is not true of it yet.",
+                      "type": "string",
+                      "minLength": 1,
+                      "x-missing": "none"
+                    },
+                    "settled": {
+                      "description": "For a status: whether a finding with it needs no more answer.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "with": {
+                      "description": "The other values picking this one also picks, by the list they come from.",
+                      "type": "object",
+                      "additionalProperties": {
+                        "description": "One value picked alongside this one.",
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "x-missing": "none"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ]
+                }
+              ]
+            }
+          },
+          "x-missing": "none"
+        },
+        "settings": {
+          "description": "How the design is exported and seeded. layout is no longer a setting and is refused.",
+          "type": "object",
+          "properties": {
+            "exportTo": {
+              "description": "Where board:export writes the register; left out, nothing is exported.",
+              "type": "string",
+              "x-missing": "none"
+            },
+            "whereDocument": {
+              "description": "Which document a component's where points into; left out, the export target's own file name.",
+              "type": "string"
+            },
+            "register": {
+              "description": "The tables of the exported register, one per kind; left out, the built-in ones.",
+              "type": "array",
+              "items": {
+                "description": "One kind's table.",
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "description": "The kind the table lists.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "heading": {
+                    "description": "The heading the table is written under.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "marker": {
+                    "description": "The marker letter of the table's rows.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "columns": {
+                    "description": "The table's columns, in order; at least one.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "description": "One column.",
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "description": "The column's heading.",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "from": {
+                          "description": "What the column draws, from a closed list so a typo is caught.",
+                          "enum": [
+                            "id",
+                            "title",
+                            "severity",
+                            "where",
+                            "prose"
+                          ]
+                        },
+                        "strip": {
+                          "description": "Text kept with the column as written; e-designer reads it and nothing draws from it yet.",
+                          "type": "string",
+                          "x-missing": "none"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "from"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "heading",
+                  "marker",
+                  "columns"
+                ]
+              }
+            },
+            "diagrams": {
+              "description": "The headings board:seed reads component diagrams under; left out, the two board:reverse writes.",
+              "type": "array",
+              "items": {
+                "description": "One heading.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "spacing-unit": {
+              "description": "The design's spacing unit in pixels, the one length margin, padding and the spacing dials are shares of (designer/v6 defs spaceStep); left out, the built-in one (designer/v6 defs spacingUnit).",
+              "$ref": "defs.schema.json#/$defs/spacingUnit",
+              "default": 42
+            }
+          },
+          "x-missing": "none"
+        },
+        "colors": {
+          "description": "The colour names the design adds, each drawn on a light and on a dark canvas.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "defs.schema.json#/$defs/colorName"
+          },
+          "additionalProperties": {
+            "$ref": "defs.schema.json#/$defs/colorPair"
+          },
+          "x-missing": "none"
+        },
+        "rules": {
+          "description": "The design's rules, read top to bottom, the only link between what a thing is and how it looks. Whether for goes with an event is checked on the rules in use (defs ruleForEvent), not here, since a later rule with the same id may write then alone.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/rule"
+          },
+          "x-missing": "none"
+        }
+      },
+      "not": {
+        "description": "A custom look lives in look/<id>.yml alone, so definitions.yml holds neither looks nor styles (ADR-LOOK-5): looks is refused, and so is styles, as design/v4 and earlier design/v5 files wrote it; the design/v5 note of apiversion/v2/forms.yaml says the step that moves it.",
+        "anyOf": [
+          {
+            "required": [
+              "looks"
+            ]
+          },
+          {
+            "required": [
+              "styles"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
