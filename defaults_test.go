@@ -29,7 +29,7 @@ var defaultsOn = []struct{ version, step string }{
 }
 
 // Each listed version's own schema files keep CT-RULE-7, and its upgrade step keeps what the old version read (CT-RULE-3): each testdata/defaults/steps/<step>/<case>.shortest.json, an old file with only what it needs, beside <case>.read.json, that file with every old default written out.
-// A shortest file with no read file beside it is one the old version reads no value into: every field it leaves out reads as none there, so the step must let no default in either.
+// A shortest file with an empty <case>.reads-none beside it instead is one the old version reads no value into: every field it leaves out reads as none there, so the step must let no default in either. A shortest file with neither fails, so the weaker check is always asked for by name.
 func TestDefaultMarkersInNewVersions(t *testing.T) {
 	for _, on := range defaultsOn {
 		t.Run(on.version, func(t *testing.T) {
@@ -60,19 +60,11 @@ func TestDefaultMarkersInNewVersions(t *testing.T) {
 				t.Fatalf("the step %s has no shortest old file in testdata/defaults/steps", on.step)
 			}
 			for _, p := range shortest {
-				old := readFile(t, p)
-				schema, err := reader.Load(s.to(kindOf(t, old)))
+				schema, err := reader.Load(s.to(kindOf(t, readFile(t, p))))
 				if err != nil {
 					t.Fatal(err)
 				}
-				readPath := strings.TrimSuffix(p, ".shortest.json") + ".read.json"
-				if _, err := os.Stat(readPath); errors.Is(err, fs.ErrNotExist) {
-					if err := stepAddsNoDefault(schema, s.step, old); err != nil {
-						t.Errorf("%s: %v", p, err)
-					}
-					continue
-				}
-				if err := stepKeepsDefaults(schema, s.step, old, readFile(t, readPath)); err != nil {
+				if err := stepCase(schema, s.step, p); err != nil {
 					t.Errorf("%s: %v", p, err)
 				}
 			}
@@ -501,6 +493,33 @@ func stepKeepsDefaults(schema *reader.Schema, step func([]byte) ([]byte, error),
 	return nil
 }
 
+// stepCase checks one shortest file of a step by what lies beside it: its <case>.read.json, by stepKeepsDefaults, or an empty <case>.reads-none, by stepAddsNoDefault; neither, or both, is an error, so leaving a file out never picks the weaker check.
+func stepCase(schema *reader.Schema, step func([]byte) ([]byte, error), shortestPath string) error {
+	base := strings.TrimSuffix(shortestPath, ".shortest.json")
+	old, err := os.ReadFile(shortestPath)
+	if err != nil {
+		return err
+	}
+	read, readErr := os.ReadFile(base + ".read.json")
+	if readErr != nil && !errors.Is(readErr, fs.ErrNotExist) {
+		return readErr
+	}
+	_, noneErr := os.Stat(base + ".reads-none")
+	if noneErr != nil && !errors.Is(noneErr, fs.ErrNotExist) {
+		return noneErr
+	}
+	hasRead, readsNone := readErr == nil, noneErr == nil
+	switch {
+	case hasRead && readsNone:
+		return fmt.Errorf("both %s.read.json and %s.reads-none: say one, what the old version reads in or that it reads nothing", base, base)
+	case hasRead:
+		return stepKeepsDefaults(schema, step, old, read)
+	case readsNone:
+		return stepAddsNoDefault(schema, step, old)
+	}
+	return fmt.Errorf("neither %s.read.json, the file with every old default written out, nor %s.reads-none, saying the old version reads nothing in", base, base)
+}
+
 // stepAddsNoDefault is nil when step moves shortest, an old file its old version reads no value into, to a file the new version reads no value into either: Fill of the moved file gives nothing it does not hold; else what came in.
 func stepAddsNoDefault(schema *reader.Schema, step func([]byte) ([]byte, error), shortest []byte) error {
 	moved, _, err := schema.MoveUp(shortest, step, reader.Around{})
@@ -728,5 +747,57 @@ func TestStepCheckHoldsAStepThatAddsNoDefault(t *testing.T) {
 	}
 	if err := stepAddsNoDefault(schema, up, readFile(t, "testdata/defaults/step-check/thing.shortest.json")); err == nil || !strings.Contains(err.Error(), `"size":"medium"`) {
 		t.Errorf("a step that lets the new default in got %v, want an error naming size medium", err)
+	}
+}
+
+// A shortest file is checked only by what is beside it: a read file or a reads-none mark picks the check, and neither or both fails rather than picking one.
+func TestStepCheckAsksForAReadFileOrReadsNone(t *testing.T) {
+	to := "https://example.test/step-check/v2/thing.schema.json"
+	schema, err := reader.New(to, map[string]json.RawMessage{to: readFile(t, "testdata/defaults/step-check/v2/thing.schema.json")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	up := func(v1 []byte) ([]byte, error) {
+		var doc map[string]any
+		if err := json.Unmarshal(v1, &doc); err != nil {
+			return nil, err
+		}
+		doc["apiVersion"] = "example/thing/v2"
+		if _, ok := doc["size"]; !ok {
+			doc["size"] = "small"
+		}
+		return json.Marshal(doc)
+	}
+	small := readFile(t, "testdata/defaults/step-check/thing.read.json")
+	bare := readFile(t, "testdata/defaults/step-check/thing.shortest.json")
+	for _, c := range []struct {
+		name     string
+		shortest []byte
+		files    map[string][]byte
+		wantWord string
+	}{
+		{"neither", small, map[string][]byte{}, "neither"},
+		{"both", bare, map[string][]byte{"a.read.json": small, "a.reads-none": nil}, "both"},
+		{"reads none", small, map[string][]byte{"a.reads-none": nil}, ""},
+		{"a read file", bare, map[string][]byte{"a.read.json": small}, ""},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			dir := t.TempDir()
+			if err := os.WriteFile(filepath.Join(dir, "a.shortest.json"), c.shortest, 0o600); err != nil {
+				t.Fatal(err)
+			}
+			for name, b := range c.files {
+				if err := os.WriteFile(filepath.Join(dir, name), b, 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			err := stepCase(schema, up, filepath.Join(dir, "a.shortest.json"))
+			if c.wantWord == "" && err != nil {
+				t.Errorf("refused: %v", err)
+			}
+			if c.wantWord != "" && (err == nil || !strings.Contains(err.Error(), c.wantWord)) {
+				t.Errorf("got %v, want an error saying %q", err, c.wantWord)
+			}
+		})
 	}
 }
