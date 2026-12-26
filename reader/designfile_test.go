@@ -99,6 +99,30 @@ func TestUpgradeDesignFileV6FoldedWritesTheType(t *testing.T) {
 	}
 }
 
+// The folded step folds the features.edges keys too, so a raw key matches a label in another case, and the caller's maps stay as they are.
+func TestUpgradeDesignFileV6FoldedFoldsTheKeys(t *testing.T) {
+	annotates, traverses := map[string]bool{"Reads": true}, map[string]bool{"Calls": true, "ΚΑΛΕΣ": true}
+	step := reader.UpgradeDesignFileV6Folded(annotates, traverses)
+	for _, c := range []struct{ label, want string }{
+		{"reads", "about"},
+		{"READS", "about"},
+		{"calls", "flow"},
+		{"καλεσ", "flow"},
+	} {
+		got, err := step(designLink(c.label, ""))
+		if err != nil {
+			t.Errorf("label %q: %v", c.label, err)
+			continue
+		}
+		if typ := linkTypeOf(t, got); typ != c.want {
+			t.Errorf("label %q: wrote %q, want %q", c.label, typ, c.want)
+		}
+	}
+	if len(annotates) != 1 || !annotates["Reads"] || len(traverses) != 2 || !traverses["Calls"] || !traverses["ΚΑΛΕΣ"] {
+		t.Errorf("the caller's maps changed: %v, %v", annotates, traverses)
+	}
+}
+
 // The folded step refuses a label in both features.edges readings, in any case.
 func TestUpgradeDesignFileV6FoldedRefusesBoth(t *testing.T) {
 	both := map[string]bool{"calls": true}
