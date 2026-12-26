@@ -13,7 +13,7 @@ spec:
   work:
     agent: claude-opus-5-5
     branch: feat/rule-v3-schema/grammar
-  description: |
+  description: |+
     ## Why
 
     Step 1.1 of the MVP Rules: given / when / then (owner D534, MVP card KBN-20261226-16ca on the constitution board). Plan: https://claude.ai/artifact/9Ebs84XSk2yHajaW6YfG2z. Design page (the grammar; it wins where the plan differs): https://claude.ai/artifact/9dnBAjFnYxc6rtyhRvvnf6.
@@ -28,7 +28,8 @@ spec:
     - [x] The Default values 1.2 test passes for rule-kit/v3.
     - [x] Every optional field has the marker in the plan's table (plan, Defaults table): description, given, when, an event's conditions, onChange from and to, Event source, subject and data.* and a then item's `for` are `x-missing: none`; `notify.as` is `default: info`; `notify.to` is `x-missing: none`; `badge.text` is `x-missing: none`; `features.rules.write` is `x-missing: none`; write.change `default: field`, write.kind `default: word`, write.every `default: star` (the design page's settings table lists `star` (4b) first and keeps `"*"` as the written default; the plan's row names 4b too, which is star), write.conditions `default: short`, write.always `default: always`, write.look `default: looks`, write.for `default: under`, write.notify `default: lines`; `metadata.created` and `metadata.changed` (at, by) are `x-missing: none`.
     - [x] Each value is checked against the design page; where one differs, the design page wins and the PR says so.
-    - [ ] CI is green.
+    - [x] CI is green.
+
   lifecycle:
     active_at: 2026-12-25T23:50:41.287Z
     active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
