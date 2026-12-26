@@ -1,0 +1,36 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v2",
+  "kind": "Rule",
+  "metadata": {
+    "id": "warn-on-main-pull"
+  },
+  "spec": {
+    "description": "Warn when a pull request to main is opened by the bot.",
+    "given": {
+      "source": "/github/*"
+    },
+    "when": {
+      "event": "github.pull.opened",
+      "data": {
+        "pull.base": "main",
+        "author": "bot",
+        "draft": false
+      }
+    },
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "as": "warning",
+          "text": "Pull {data.pull.number} to {data.pull.base}"
+        }
+      },
+      {
+        "notify": {
+          "to": "team",
+          "text": "Pull {data.pull.number} is open, {{draft}} kept"
+        }
+      }
+    ]
+  }
+}
