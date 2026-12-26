@@ -10,7 +10,7 @@
   "data": null,
   "errors": [
     {
-      "apiVersion": "naywee/contracts/problem/v2",
+      "apiVersion": "naywee/contracts/problem/v3",
       "kind": "Problem",
       "type": "refused",
       "reason": "token"

@@ -37,6 +37,7 @@ var steps = map[string]struct {
 	"envelope/v2-v3":       {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
 	"envelope/v3-v4":       {contracts.UpgradeEnvelopeV4, fixed("envelope/v3/envelope.schema.json"), fixed("envelope/v4/envelope.schema.json")},
 	"problem/v1-v2":        {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
+	"problem/v2-v3":        {contracts.UpgradeProblemV3, fixed("problem/v2/problem.schema.json"), fixed("problem/v3/problem.schema.json")},
 	"event/v1-v2":          {contracts.UpgradeEvent, fixed("event/v1/event.schema.json"), fixed("event/v2/event.schema.json")},
 	"event/v2-v3":          {contracts.UpgradeEventV3, fixed("event/v2/event.schema.json"), fixed("event/v3/event.schema.json")},
 	"question/v1-v2":       {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},

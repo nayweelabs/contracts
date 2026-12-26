@@ -1215,6 +1215,7 @@ func encodeChecked(doc any, schema string) ([]byte, error) {
 // The B6 forms: each released elderlygate form and its naywee next version, the same shape under the org word naywee (CT-RULE-1).
 const (
 	problemV2  = "naywee/contracts/problem/v2"
+	problemV3  = "naywee/contracts/problem/v3"
 	questionV1 = "elderlygate/contracts/question/v1"
 	questionV2 = "naywee/contracts/question/v2"
 	versionV1  = "elderlygate/contracts/version/v1"
@@ -1249,7 +1250,7 @@ func UpgradeEnvelopeV3(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, "envelope/v3/envelope.schema.json")
 }
 
-// UpgradeEnvelopeV4 is the step from envelope/v3 to envelope/v4: v4 is v3 written after CT-RULE-7, every field of its own required, so no default changes and the answer stays as it is; each error is still a problem/v2. The app's own apiVersion, kind, source and data are untouched: they name its contract, not the envelope.
+// UpgradeEnvelopeV4 is the step from envelope/v3 to envelope/v4: v4 is v3 written after CT-RULE-7, every field of its own required, so no default changes; each Problem in errors becomes problem/v3, problem/v2 with its markers. The app's own apiVersion, kind, source and data are untouched: they name its contract, not the envelope.
 func UpgradeEnvelopeV4(v3 []byte) ([]byte, error) {
 	if err := Validate("envelope/v3/envelope.schema.json", v3); err != nil {
 		return nil, fmt.Errorf("not an envelope/v3 answer: %w", err)
@@ -1257,6 +1258,9 @@ func UpgradeEnvelopeV4(v3 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := decodeAsWritten(v3, &doc); err != nil {
 		return nil, err
+	}
+	for _, p := range doc["errors"].([]any) {
+		p.(map[string]any)["apiVersion"] = problemV3
 	}
 	return encodeChecked(doc, "envelope/v4/envelope.schema.json")
 }
@@ -1284,6 +1288,19 @@ func UpgradeEvent(v1 []byte) ([]byte, error) {
 		return nil, err
 	}
 	return encodeChecked(doc, "event/v2/event.schema.json")
+}
+
+// UpgradeProblemV3 is the step from problem/v2 to problem/v3 for a Problem on its own: only its apiVersion changes, as v3's title, reason, at and a place's fields each read as none when missing, as v2's readers read them.
+func UpgradeProblemV3(v2 []byte) ([]byte, error) {
+	if err := Validate("problem/v2/problem.schema.json", v2); err != nil {
+		return nil, fmt.Errorf("not a problem/v2 Problem: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v2, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = problemV3
+	return encodeChecked(doc, "problem/v3/problem.schema.json")
 }
 
 // UpgradeEventV3 is the step from event/v2 to event/v3: v3 is v2 with CT-RULE-7's markers, and its optional tracestate, actor and actorsource each read as none when missing, as v2's readers read them, so the event stays as it is.
