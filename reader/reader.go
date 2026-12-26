@@ -6,7 +6,7 @@
 //
 // Where a value is read: a present key takes its properties schema and each patternProperties schema whose pattern matches it, and an additionalProperties schema only where neither does, as JSON Schema reads them, schema object by schema object; a list entry takes its prefixItems schema, and items past them. When two schemas read together give one missing field different values, the first one read wins: a schema before its $ref, its allOf and its branches, depth first.
 //
-// Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else.
+// Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a filled field is left out where a not of the schemas holding for its object refuses it, but no other keyword is judged; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else.
 //
 // Inputs: what Fill, Full, Changes and MoveUp give depends only on the thing, its schema, the up Step that Fill, Changes and MoveUp take, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. The Step is contracts' own upgrade steps (such as UpgradeDesignerV8), run in turn for an older thing, never product logic. Around holds data only, never a func, and Readings holds JSON values only, what encoding/json decodes into an any (map[string]any, []any, string, float64 or json.Number, bool, nil), never a Go type of a product, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
 //
@@ -111,7 +111,7 @@ func New(root string, schemas map[string]json.RawMessage) (*Schema, error) {
 }
 
 // Fill is thing as the newest version reads it: each missing field given its default, by its schema's marker. A thing of an older version names its step up, and goes through it first, so it reads with its own version's defaults; up is nil for a thing of the newest version. Nothing is written: the file stays as it is.
-// A default value is given as written; a field x-missing: none marks stays missing, as missing and none mean the same, so no object is built from its children's defaults; an x-default gives what its rule works out, or leaves the field missing when the rule gives nothing. Defaults inside a value apply only where that object or list entry is present, or was given as a default.
+// A default value is given as written; a field x-missing: none marks stays missing, as missing and none mean the same, so no object is built from its children's defaults; an x-default gives what its rule works out, or leaves the field missing when the rule gives nothing. A value a not of the schemas holding at that point refuses is never given: the field stays missing, as design.yml and definitions.yml take no name-from-id. Defaults inside a value apply only where that object or list entry is present, or was given as a default.
 func (s *Schema) Fill(thing []byte, up Step, around Around) ([]byte, error) {
 	v, err := s.read(thing, up)
 	if err != nil {
@@ -411,6 +411,12 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				if t[name], err = s.fill(clone(value), fields[name], at, nil, bare, around.inside(t, name)); err != nil {
 					return nil, err
 				}
+				if refused, err := s.refuses(set, t, name); err != nil {
+					return nil, err
+				} else if refused {
+					delete(t, name)
+					continue
+				}
 				if record != nil {
 					record(how, Field{Pointer: at, Value: clone(t[name])})
 				}
@@ -434,6 +440,30 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 		}
 	}
 	return v, nil
+}
+
+// refuses is whether a schema in set, the schemas that hold for holder, forbids its field name by its not: the not's schema fails holder without the field and meets it with the field filled in, as a design file's metadata takes no name. Only a not is judged, as it is how a schema refuses a field its properties give.
+func (s *Schema) refuses(set []schema, holder map[string]any, name string) (bool, error) {
+	value := holder[name]
+	for _, sc := range set {
+		if _, ok := sc.node["not"]; !ok {
+			continue
+		}
+		with, err := s.meets(sc.at("not"), holder)
+		if err != nil || !with {
+			if err != nil {
+				return false, err
+			}
+			continue
+		}
+		delete(holder, name)
+		without, err := s.meets(sc.at("not"), holder)
+		holder[name] = value
+		if err != nil || !without {
+			return err == nil, err
+		}
+	}
+	return false, nil
 }
 
 // keyed is the schemas a present key name is read at, in set: per schema object, its properties schema and each patternProperties schema whose pattern matches name, else its additionalProperties schema.

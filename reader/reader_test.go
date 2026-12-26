@@ -255,3 +255,49 @@ func TestLoadFromContracts(t *testing.T) {
 	}
 	sameJSON(t, got, `{"from":"a","to":"b"}`)
 }
+
+// A filled value the schema refuses at that point is never given: design.yml and definitions.yml take no name, so name-from-id fills none there, while a resource of any other kind still reads its id as its name.
+func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
+	for _, c := range []struct {
+		name, schema, thing string
+		named               bool
+	}{
+		{"a design file", "designer/v8/design-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Design","metadata":{"id":"shop"}}`, false},
+		{"a definitions file", "designer/v8/definitions-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Definitions","metadata":{"id":"definitions"}}`, false},
+		{"a block", "designer/v8/defs.schema.json#/$defs/document", `{"apiVersion":"naywee/designer/design/v6","kind":"Block","metadata":{"id":"cart"}}`, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			s, err := reader.Load(c.schema)
+			if err != nil {
+				t.Fatal(err)
+			}
+			filled, err := s.Fill([]byte(c.thing), nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var doc struct {
+				Metadata map[string]any `json:"metadata"`
+			}
+			if err := json.Unmarshal(filled, &doc); err != nil {
+				t.Fatal(err)
+			}
+			name, has := doc.Metadata["name"]
+			if has != c.named || (c.named && name != doc.Metadata["id"]) {
+				t.Errorf("Fill gives %s", filled)
+			}
+			add, err := s.Full([]byte(c.thing), reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			gives := false
+			for _, f := range add {
+				if f.Pointer == "/metadata/name" {
+					gives = f.Value == doc.Metadata["id"]
+				}
+			}
+			if gives != c.named {
+				t.Errorf("Full gives %v", add)
+			}
+		})
+	}
+}
