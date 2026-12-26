@@ -135,7 +135,7 @@ func markerProblems(loader jsonschema.URLLoader, files []string) ([]string, erro
 			if err != nil {
 				return nil, err
 			}
-			if err := c.value(set, nil, set); err != nil {
+			if err := c.value(set, nil, set, nil); err != nil {
 				return nil, err
 			}
 		}
@@ -243,11 +243,11 @@ func resolve(from place, ref string) (place, error) {
 	return place{u.String(), pointer}, nil
 }
 
-// value checks the fields of one value: always holds for it, branch holds when one branch is taken, and fresh is what this call added, whose own branches are walked next.
+// value checks the fields of one value: always holds for it, branch holds when one branch is taken, fresh is what this call added, whose own branches are walked next, and deferred is the fields an earlier path left to this one, judged here as fresh.
 //
-// A field is judged per walk path, once: on the path whose newest schemas (fresh) declare it, unless a branch walked next declares it too, where it is judged with every declaration on that path, so a field declared more than once on one path takes exactly one marker across them. A field required on a path needs no marker there; a marker is refused only where the schema declaring it requires it, so a shared shape may mark a field that one of its users requires through a branch, an allOf sibling or an if/then.
-func (c *markerCheck) value(always, branch, fresh []schema) error {
-	key := keyOf(always) + "||" + keyOf(branch)
+// A field is judged per walk path, once: on the path whose newest schemas (fresh) declare it, unless a branch walked next declares it too. Then it is judged in every branch, with every declaration on that branch's path, the branches that do not declare it too, so a field declared more than once on one path takes exactly one marker across them and no path leaves it unjudged. Where the branches do not cover every case (an anyOf, a then without its else or an else without its then, a dependentSchemas entry), the path that takes none of them judges it as well. A field required on a path needs no marker there; a marker is refused only where the schema declaring it requires it, so a shared shape may mark a field that one of its users requires through a branch, an allOf sibling or an if/then.
+func (c *markerCheck) value(always, branch, fresh []schema, deferred []string) error {
+	key := keyOf(always) + "||" + keyOf(branch) + "||" + strings.Join(deferred, ",")
 	if c.walked[key] || !slices.ContainsFunc(append(slices.Clip(always), branch...), func(s schema) bool { return s.own }) {
 		return nil
 	}
@@ -262,9 +262,10 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 		if err != nil {
 			return err
 		}
-		return c.value(append(slices.Clip(always), taken...), branch, append(slices.Clip(fresh), taken...))
+		return c.value(append(slices.Clip(always), taken...), branch, append(slices.Clip(fresh), taken...), deferred)
 	}
 	var branches [][]schema
+	covered := true
 	for _, s := range fresh {
 		var ps []place
 		for _, kw := range branchLists {
@@ -273,6 +274,11 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 			}
 		}
 		sure := sureIf(asMap(s.node["if"]), path)
+		_, then := s.node["then"]
+		_, otherwise := s.node["else"]
+		if len(asList(s.node["anyOf"])) > 0 || (then != otherwise && !sure) || len(asMap(s.node["dependentSchemas"])) > 0 {
+			covered = false
+		}
 		for _, kw := range branchOnes {
 			if _, ok := s.node[kw]; ok && !sure {
 				ps = append(ps, s.at(kw))
@@ -305,6 +311,9 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 		return names
 	}
 	isFresh, later := declaredIn(fresh), map[string]bool{}
+	for _, name := range deferred {
+		isFresh[name] = true
+	}
 	for _, taken := range branches {
 		for name := range declaredIn(taken) {
 			later[name] = true
@@ -323,8 +332,8 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 		}
 	}
 	for _, name := range sortedNames(fields) {
-		// judged on an earlier path, or on the next one with every declaration
-		if !isFresh[name] || later[name] {
+		// judged on an earlier path, or in every branch next with every declaration there, and here too where the branches leave a case out
+		if !isFresh[name] || later[name] && covered {
 			continue
 		}
 		declared := fields[name]
@@ -368,8 +377,14 @@ func (c *markerCheck) value(always, branch, fresh []schema) error {
 			}
 		}
 	}
+	var next []string
+	for _, name := range sortedNames(fields) {
+		if isFresh[name] && later[name] {
+			next = append(next, name)
+		}
+	}
 	for _, taken := range branches {
-		if err := c.value(always, append(slices.Clip(branch), taken...), taken); err != nil {
+		if err := c.value(always, append(slices.Clip(branch), taken...), taken, next); err != nil {
 			return err
 		}
 	}
@@ -385,7 +400,7 @@ func (c *markerCheck) below(ps []place) error {
 	if err != nil {
 		return err
 	}
-	return c.value(set, nil, set)
+	return c.value(set, nil, set, nil)
 }
 
 // field checks the markers of one field, declared at each of declared, all of the checked version's own; selfRequired says which declarations sit in a schema that itself requires the field.
@@ -737,12 +752,23 @@ func TestMarkerCheckLetsAUserRequireAMarkedField(t *testing.T) {
 	wantProblems(t, markerCase(t, "required-by-user/v1"))
 }
 
-// A field declared twice on one path, at the top and in an if/then, takes one marker across both, and so does each field inside it.
+// A field declared twice on one path, at the top and in an if/then, takes one marker across both, and so does each field inside it; the path where the if fails has only the top one, so that one carries it.
 func TestMarkerCheckTakesOneMarkerAcrossAFieldDeclaredTwice(t *testing.T) {
 	wantProblems(t, markerCase(t, "declared-twice/v1"))
 	wantProblems(t, markerCase(t, "declared-twice-marked/v1"),
 		[]string{`"note" has 2 markers (x-missing, x-missing)`},
 		[]string{`"text" has 2 markers (x-missing, x-missing)`})
+}
+
+// A field a branch declares again is judged in every branch, and where the branches leave a case out, on the path that takes none: an unmarked note that one oneOf branch marks is unmarked in the other, and one a then marks is unmarked where its if fails.
+func TestMarkerCheckJudgesADeferredFieldOnEveryPath(t *testing.T) {
+	wantProblems(t, markerCase(t, "hole-oneof/v1"), []string{`thing.schema.json#/properties/note`, `"note" has no marker`})
+	wantProblems(t, markerCase(t, "hole-then/v1"), []string{`thing.schema.json#/properties/note`, `"note" has no marker`})
+}
+
+// An entry of prefixItems is a value of its own, walked as items is.
+func TestMarkerCheckWalksPrefixItems(t *testing.T) {
+	wantProblems(t, markerCase(t, "prefix-items/v1"), []string{`thing.schema.json#/prefixItems/0/properties/note`, `"note" has no marker`})
 }
 
 // A then whose if always holds, as the thing's const kind meets it, is part of the path, not a branch: the field it declares again takes its one marker there, and its else is never walked.

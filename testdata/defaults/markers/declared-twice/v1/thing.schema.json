@@ -7,8 +7,9 @@
     "note": {
       "type": "object",
       "properties": {
-        "text": { "type": "string" }
-      }
+        "text": { "type": "string", "x-missing": "none" }
+      },
+      "x-missing": "none"
     }
   },
   "allOf": [
@@ -19,9 +20,8 @@
           "note": {
             "type": "object",
             "properties": {
-              "text": { "type": "string", "x-missing": "none" }
-            },
-            "x-missing": "none"
+              "text": { "minLength": 1 }
+            }
           }
         }
       }
