@@ -28,7 +28,7 @@ spec:
 
     ## Done when
 
-    - [x] Each row of the 7.3 table has a sample, old in, new out (CT-RULE-3).
+    - [x] The rule-kit row of the 7.3 table has samples, old in, new out (CT-RULE-3); the design/v5 rows go to 1.3 and 4.4.
     - [ ] CI is green.
   lifecycle:
     active_at: 2026-12-25T23:58:20.192Z
