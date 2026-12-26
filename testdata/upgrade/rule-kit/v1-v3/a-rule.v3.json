@@ -11,7 +11,7 @@
         "Event.source": "/designer/shop-*"
       },
       {
-        "Event.data.to": "blocked"
+        "Event.data.column": "blocked"
       }
     ],
     "when": [

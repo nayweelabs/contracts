@@ -1,0 +1,27 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v2",
+  "kind": "Rule",
+  "metadata": {
+    "id": "data-word"
+  },
+  "spec": {
+    "description": "A rule rule-kit/v3 cannot say.",
+    "given": {
+      "source": "/shop/*"
+    },
+    "when": {
+      "event": "shop.order.shipped",
+      "data": {
+        "items.count": 3
+      }
+    },
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "text": "Order {subject} shipped"
+        }
+      }
+    ]
+  }
+}

@@ -12,7 +12,7 @@
     "when": {
       "event": "designer.card.moved",
       "data": {
-        "to": "blocked"
+        "column": "blocked"
       }
     },
     "then": [

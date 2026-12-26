@@ -28,7 +28,7 @@
       {
         "notify": {
           "to": "team",
-          "text": "Pull {data.pull.number} is open"
+          "text": "Pull {data.pull.number} is open, {{draft}} kept"
         }
       }
     ]

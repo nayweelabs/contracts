@@ -1,0 +1,27 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v2",
+  "kind": "Rule",
+  "metadata": {
+    "id": "number-form"
+  },
+  "spec": {
+    "description": "A rule rule-kit/v3 cannot say.",
+    "given": {
+      "source": "/shop/*"
+    },
+    "when": {
+      "event": "shop.order.shipped",
+      "data": {
+        "size": 7.0
+      }
+    },
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "text": "Order {subject} shipped"
+        }
+      }
+    ]
+  }
+}

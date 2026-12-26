@@ -5,14 +5,14 @@
     "id": "tell-on-a-big-order"
   },
   "spec": {
-    "description": "Tell the owner when an order of size 7.0 comes in, its numbers kept as written.",
+    "description": "Tell the owner when an order of size 7.5 comes in, its numbers kept as written.",
     "given": {
       "source": "/shop/orders"
     },
     "when": {
       "event": "shop.order.placed",
       "data": {
-        "size": 7.0,
+        "size": 7.5,
         "order": 9007199254740993
       }
     },
