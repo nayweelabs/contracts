@@ -400,3 +400,23 @@ func assertOneFailure(t *testing.T, name, schema, doc string, want contracts.Fai
 		t.Errorf("%s: got %v %+v, want only %+v", name, err, invalid, want)
 	}
 }
+
+// Only a built-in kind's key may leave its class out, to amend that kind; a kind the design adds needs its class and properties, as Designer refuses it otherwise (src/cli/internal/definitions/check.go:202-208).
+func TestADesignsOwnKindNeedsItsClass(t *testing.T) {
+	const spec = "designer/v8/definitions-file.schema.json#/properties/spec"
+	for _, c := range []struct {
+		doc  string
+		good bool
+	}{
+		{`{"schemas":{"Block":{}}}`, true},
+		{`{"schemas":{"Block":{"class":"action","properties":[]}}}`, true},
+		{`{"schemas":{"Block":{"class":"action"}}}`, false},
+		{`{"schemas":{"Cart":{"label":"Cart"}}}`, false},
+		{`{"schemas":{"Cart":{"label":"Cart","properties":[]}}}`, false},
+		{`{"schemas":{"Cart":{"class":"action","properties":[]}}}`, true},
+	} {
+		if err := contracts.Validate(spec, []byte(c.doc)); (err == nil) != c.good {
+			t.Errorf("%s: got %v, want good %v", c.doc, err, c.good)
+		}
+	}
+}

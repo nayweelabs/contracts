@@ -8,7 +8,7 @@
 //
 // Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else.
 //
-// Inputs: what Fill, Full, Changes and MoveUp give depends only on the thing, its schema, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. Around holds data only, never a func or an interface, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
+// Inputs: what Fill, Full, Changes and MoveUp give depends only on the thing, its schema, the up Step that Fill, Changes and MoveUp take, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. The Step is contracts' own upgrade steps (such as UpgradeDesignerV8), run in turn for an older thing, never product logic. Around holds data only, never a func, and Readings holds JSON values only, what encoding/json decodes into an any (map[string]any, []any, string, float64 or json.Number, bool, nil), never a Go type of a product, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
 //
 // Three calls: Fill reads a thing as its newest version means it, Full gives the fields a command writes into a thing it changed, and MoveUp moves an old thing a command changes to the newest version. Changes says whether setting a field changes what the thing reads as, as a set to the value it already reads as writes nothing.
 package reader
@@ -41,7 +41,7 @@ type Step func(older []byte) ([]byte, error)
 type Around struct {
 	// Findings is the ids of the design's things that are findings, each true (link-type-by-ends); nil when no thing is.
 	Findings map[string]bool
-	// Readings is the readings answer of the same design, decoded from JSON in its contracts shape (designer/v8 config.schema.json readings; bands-from-readings reads its hexagon, the roles cast in each part), never a product type; nil when the product reads none.
+	// Readings is the readings answer of the same design, decoded from JSON in its contracts shape (designer/v8 config.schema.json readings; bands-from-readings reads its hexagon, the roles cast in each part): JSON values only, what encoding/json decodes (maps of string keys, []any, string, float64 or json.Number, bool, nil), never a Go type; nil when the product reads none.
 	Readings map[string]any
 	// DataFolder is the product's data folder on this machine (projects-in-data-folder); "" when not known.
 	DataFolder string

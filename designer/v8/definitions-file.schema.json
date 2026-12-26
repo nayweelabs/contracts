@@ -197,113 +197,21 @@
           "x-missing": "none"
         },
         "schemas": {
-          "description": "What each kind declares, by the kind, so no second field can disagree with it. A kind the design adds needs a namePrefix; idPrefix and palette are design/v2's and are refused.",
+          "description": "What each kind declares, by the kind, so no second field can disagree with it. A kind the design adds needs a namePrefix; idPrefix and palette are design/v2's and are refused. A built-in kind's key may leave its class out, to amend that kind; any other key is a kind the design adds, which needs a class and properties, as Designer refuses a schema whose kind has no class or no properties list after the merge (src/cli/internal/definitions/check.go:202-208).",
           "type": "object",
-          "additionalProperties": {
-            "description": "One kind's schema.",
-            "type": "object",
-            "properties": {
-              "class": {
-                "description": "The name of the kind's class, in classes. Whether it is written is what the schema means: left out, the schema amends the built-in kind of its key field by field, each field it leaves out keeping the built-in kind's; written, the schema is the whole kind, replacing a built-in kind of its key (src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment). So no class is filled in: an amendment reads the same with its class left out, and writing the built-in class would make it a whole kind. A kind the design adds needs one, as Designer refuses a schema whose kind has no class after the merge (src/cli/internal/definitions/check.go:202-206).",
-                "type": "string",
-                "minLength": 1,
-                "x-missing": "none"
-              },
-              "properties": {
-                "description": "What the kind draws, in order, each through a presentation. Left out, a schema without a class keeps its built-in kind's, so an amendment may write its columns alone (designer/v8 builtins.json properties; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a schema with a class needs the list, as Designer checks it after the merge (src/cli/internal/definitions/check.go:207-208).",
-                "type": "array",
-                "items": {
-                  "description": "One property the kind draws.",
-                  "type": "object",
-                  "properties": {
-                    "presentation": {
-                      "description": "The name of the presentation, in presentations; an entry needs one.",
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "required": {
-                      "description": "Whether a resource of the kind must hold the value. Left out, false: Designer keeps the field only when it is a boolean and an answer leaves it out when it is not set, and nothing reads a missing required otherwise than false (the board's inspector shows a field as required only when it is true).",
-                      "type": "boolean",
-                      "default": false
-                    }
-                  },
-                  "required": [
-                    "presentation"
-                  ]
-                },
-                "x-default": "amends-builtin-kind"
-              },
-              "label": {
-                "description": "What the kind is called for people. Left out, a schema without a class keeps its built-in kind's label, as Building block for Block (designer/v8 builtins.json label; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); else the kind, its key here (src/cli/internal/definitions/kindresolved.go:54-57).",
-                "type": "string",
-                "x-default": "amends-builtin-kind"
-              },
-              "namePrefix": {
-                "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1). Left out, a schema without a class keeps its built-in kind's, as BLK for Block (designer/v8 builtins.json namePrefix; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a whole kind has none, and check refuses a kind the design adds without one (src/cli/internal/definitions/kindresolved.go:46-52).",
-                "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*$",
-                "x-default": "amends-builtin-kind"
-              },
-              "meaning": {
-                "description": "What the kind is for, so kinds can be told apart. Left out, a schema without a class keeps its built-in kind's (designer/v8 builtins.json meaning; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a whole kind has none.",
-                "type": "string",
-                "x-default": "amends-builtin-kind"
-              },
-              "sections": {
-                "description": "The inspector sections a resource of the kind draws. Left out, a schema without a class keeps its built-in kind's (designer/v8 builtins.json sections; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a whole kind draws none.",
-                "type": "array",
-                "items": {
-                  "description": "One section, by its id.",
-                  "type": "string",
-                  "minLength": 1
-                },
-                "x-default": "amends-builtin-kind"
-              },
-              "order": {
-                "description": "Where the kind sorts among the kinds. Left out, a schema without a class keeps its built-in kind's order (designer/v8 builtins.json order; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); else its place among the built-in kinds (designer/v8 builtins.json kinds); a design's own kind follows them in its file's order, which a decoded object does not keep, so it gets none (src/cli/internal/definitions/kindresolved.go:58-61, raw.go:230-266).",
-                "type": "integer",
-                "x-default": "amends-builtin-kind"
-              },
-              "output": {
-                "description": "The columns a list of the kind shows, in the terminal and on the board. Left out, a built-in kind's own when the schema has no class (designer/v8 builtins.json output), else the columns id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:194-215, Columns).",
-                "type": "object",
-                "properties": {
-                  "columns": {
-                    "description": "The columns, in order: id, title, labels, a property's name or a spec path, each headed by its last word; output needs them.",
-                    "type": "array",
-                    "items": {
-                      "description": "One column.",
-                      "type": "string",
-                      "minLength": 1
-                    }
-                  },
-                  "wide": {
-                    "description": "The columns added after them for -o wide.",
-                    "type": "array",
-                    "items": {
-                      "description": "One column.",
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "x-missing": "none"
-                  }
-                },
-                "required": [
-                  "columns"
-                ],
-                "x-default": "output-from-class"
-              }
-            },
-            "if": {
-              "required": [
-                "class"
-              ]
-            },
-            "then": {
-              "required": [
-                "properties"
-              ]
+          "patternProperties": {
+            "^(Block|Contradiction|Risk|Open|Question|Suggestion|Adr|Group|Link|Flow|Suite|Request|Design)$": {
+              "description": "A built-in kind (designer/v8 builtins.json kinds): amended when its class is left out, replaced whole when it is written.",
+              "$ref": "#/$defs/kindSchema"
             }
+          },
+          "additionalProperties": {
+            "description": "A kind the design adds: it needs its class and properties (src/cli/internal/definitions/check.go:202-208).",
+            "$ref": "#/$defs/kindSchema",
+            "required": [
+              "class",
+              "properties"
+            ]
           },
           "x-missing": "none"
         },
@@ -599,6 +507,114 @@
               "styles"
             ]
           }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "kindSchema": {
+      "description": "One kind's schema.",
+      "type": "object",
+      "properties": {
+        "class": {
+          "description": "The name of the kind's class, in classes. Whether it is written is what the schema means: left out, the schema amends the built-in kind of its key field by field, each field it leaves out keeping the built-in kind's; written, the schema is the whole kind, replacing a built-in kind of its key (src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment). So no class is filled in: an amendment reads the same with its class left out, and writing the built-in class would make it a whole kind. A kind the design adds needs one, as Designer refuses a schema whose kind has no class after the merge (src/cli/internal/definitions/check.go:202-206).",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "properties": {
+          "description": "What the kind draws, in order, each through a presentation. Left out, a schema without a class keeps its built-in kind's, so an amendment may write its columns alone (designer/v8 builtins.json properties; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a schema with a class needs the list, as Designer checks it after the merge (src/cli/internal/definitions/check.go:207-208).",
+          "type": "array",
+          "items": {
+            "description": "One property the kind draws.",
+            "type": "object",
+            "properties": {
+              "presentation": {
+                "description": "The name of the presentation, in presentations; an entry needs one.",
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "description": "Whether a resource of the kind must hold the value. Left out, false: Designer keeps the field only when it is a boolean and an answer leaves it out when it is not set, and nothing reads a missing required otherwise than false (the board's inspector shows a field as required only when it is true).",
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "required": [
+              "presentation"
+            ]
+          },
+          "x-default": "amends-builtin-kind"
+        },
+        "label": {
+          "description": "What the kind is called for people. Left out, a schema without a class keeps its built-in kind's label, as Building block for Block (designer/v8 builtins.json label; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); else the kind, its key here (src/cli/internal/definitions/kindresolved.go:54-57).",
+          "type": "string",
+          "x-default": "amends-builtin-kind"
+        },
+        "namePrefix": {
+          "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1). Left out, a schema without a class keeps its built-in kind's, as BLK for Block (designer/v8 builtins.json namePrefix; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a whole kind has none, and check refuses a kind the design adds without one (src/cli/internal/definitions/kindresolved.go:46-52).",
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*$",
+          "x-default": "amends-builtin-kind"
+        },
+        "meaning": {
+          "description": "What the kind is for, so kinds can be told apart. Left out, a schema without a class keeps its built-in kind's (designer/v8 builtins.json meaning; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a whole kind has none.",
+          "type": "string",
+          "x-default": "amends-builtin-kind"
+        },
+        "sections": {
+          "description": "The inspector sections a resource of the kind draws. Left out, a schema without a class keeps its built-in kind's (designer/v8 builtins.json sections; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); a whole kind draws none.",
+          "type": "array",
+          "items": {
+            "description": "One section, by its id.",
+            "type": "string",
+            "minLength": 1
+          },
+          "x-default": "amends-builtin-kind"
+        },
+        "order": {
+          "description": "Where the kind sorts among the kinds. Left out, a schema without a class keeps its built-in kind's order (designer/v8 builtins.json order; src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment); else its place among the built-in kinds (designer/v8 builtins.json kinds); a design's own kind follows them in its file's order, which a decoded object does not keep, so it gets none (src/cli/internal/definitions/kindresolved.go:58-61, raw.go:230-266).",
+          "type": "integer",
+          "x-default": "amends-builtin-kind"
+        },
+        "output": {
+          "description": "The columns a list of the kind shows, in the terminal and on the board. Left out, a built-in kind's own when the schema has no class (designer/v8 builtins.json output), else the columns id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:194-215, Columns).",
+          "type": "object",
+          "properties": {
+            "columns": {
+              "description": "The columns, in order: id, title, labels, a property's name or a spec path, each headed by its last word; output needs them.",
+              "type": "array",
+              "items": {
+                "description": "One column.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "wide": {
+              "description": "The columns added after them for -o wide.",
+              "type": "array",
+              "items": {
+                "description": "One column.",
+                "type": "string",
+                "minLength": 1
+              },
+              "x-missing": "none"
+            }
+          },
+          "required": [
+            "columns"
+          ],
+          "x-default": "output-from-class"
+        }
+      },
+      "if": {
+        "required": [
+          "class"
+        ]
+      },
+      "then": {
+        "required": [
+          "properties"
         ]
       }
     }
