@@ -3682,7 +3682,7 @@
       ]
     },
     "rule": {
-      "description": "One rule as definitions.yml writes it, the only link between what a thing is and how it looks: an id of Designer's own and rule-kit/v3's given, when and then (rule-kit/v3 defs, referred to and never copied), then's product key holding Designer's own actions (actions, D638). Each of description, given, when and then left out keeps the earlier entry's of the same id, as in designer/v8, the merge by id being Designer's and never rule-kit's. A new rule that leaves out when holds always, as rule-kit/v3 reads it (design 5.3); a new rule that leaves out description, given or then is not used.",
+      "description": "One rule as definitions.yml writes it, the only link between what a thing is and how it looks: an id of Designer's own and rule-kit/v3's given, when and then (rule-kit/v3 defs, referred to and never copied), then's product key holding Designer's own actions (actions, D638), and whether it is on (enabled). Each of description, enabled, given, when and then left out keeps the earlier entry's of the same id, as in designer/v8, the merge by id being Designer's and never rule-kit's. A new rule that leaves out when holds always, as rule-kit/v3 reads it (design 5.3); a new rule that leaves out description, given or then is not used.",
       "type": "object",
       "properties": {
         "id": {
@@ -3694,6 +3694,11 @@
           "description": "What the rule is for, in words for people. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it is not used, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636).",
           "type": "string",
           "minLength": 1,
+          "x-default": "earlier-rule-value"
+        },
+        "enabled": {
+          "description": "Whether the rule is on, as rule-kit/v3 rule's spec.enabled says it (design 5.8): false, it is off, still read and checked but never acting; true, it is on. Merged by id like every other part, the latest entry of the id that writes it winning: an entry with the id of a built-in rule or of an earlier one that writes only enabled: false switches that rule off and keeps its given, when and then. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it, and an override of a rule no entry switched, is on, as rule-kit/v3 reads a missing enabled (design 5.8).",
+          "type": "boolean",
           "x-default": "earlier-rule-value"
         },
         "given": {

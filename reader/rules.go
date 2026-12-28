@@ -29,7 +29,7 @@ const (
 	NameOfEntry = "name-of-entry"
 	// AllWhenAbsent: a missing list means every one there is, now and later, which no list written out says, so the field stays missing (src/cli/internal/design/board.go:406-413, drawsOf: none written draws every kind).
 	AllWhenAbsent = "all-when-absent"
-	// EarlierRuleValue: a rule that overrides one of the same id earlier in the same rules list keeps that rule's value of a field it leaves out, the earlier entries of the id merged in order, each part it writes replacing the whole part; a new rule gives none, and Designer does not use one that leaves a part out, so a later entry of its id is a new rule again; from designer/v9 a new rule that leaves out only when is used, holding always (design 5.3), so a later entry of its id overrides it (src/cli/internal/definitions/styles.go:563-636, readRules; Designer's built-in layer holds no rule, builtin_styles.go:13, so the earlier rule is always in the same file).
+	// EarlierRuleValue: a rule that overrides one of the same id earlier in the same rules list keeps that rule's value of a field it leaves out, the earlier entries of the id merged in order, each part it writes replacing the whole part; a new rule gives none, and Designer does not use one that leaves a part out, so a later entry of its id is a new rule again; from designer/v9 a new rule that leaves out only when is used, holding always (design 5.3), so a later entry of its id overrides it, and enabled merges like the other parts, a new rule without it being on (design 5.8) (src/cli/internal/definitions/styles.go:563-636, readRules; Designer's built-in layer holds no rule, builtin_styles.go:13, so the earlier rule is always in the same file).
 	EarlierRuleValue = "earlier-rule-value"
 	// SendMethodFromInitial: a Request's send with no method sends the request's initial method; with none, no value, and Designer reads the request as unsendable (src/cli/internal/taken/taken.go:288-305, bindingOf).
 	SendMethodFromInitial = "send-method-from-initial"
@@ -109,6 +109,9 @@ func allWhenAbsent(map[string]any, Around) (any, bool) {
 // ruleParts is what a new rule writes, every one, for Designer to use it.
 var ruleParts = []string{"description", "given", "when", "then"}
 
+// ruleMerged is every part the entries of an id merge in order: ruleParts, and from designer/v9 enabled, which no new rule needs to write (design 5.8).
+var ruleMerged = append(slices.Clone(ruleParts), "enabled")
+
 // ruleWritten is the parts a new rule must write for Designer to use it, by the designer/vN its schema at address is in: from designer/v9 a new rule without when holds always (design 5.3), so it is used without one; before, every part of ruleParts.
 func ruleWritten(address string) []string {
 	u, err := url.Parse(address)
@@ -157,7 +160,7 @@ func earlierRuleValue(holder map[string]any, around Around) (any, bool) {
 			merged = map[string]any{}
 			read[other] = merged
 		}
-		for _, part := range ruleParts {
+		for _, part := range ruleMerged {
 			if v, ok := rule[part]; ok {
 				merged[part] = v
 			}

@@ -1,0 +1,11 @@
+apiVersion: naywee/designer/design/v7
+kind: Definitions
+metadata:
+  id: definitions
+spec:
+  rules:
+    - id: shelves-roomy
+      description: A shelf group keeps wide air inside its wall.
+      given: Group
+      then:
+        looks: quiet

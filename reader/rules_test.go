@@ -119,7 +119,7 @@ func TestFillByDesignersRules(t *testing.T) {
 	}
 }
 
-// From designer/v9 a new rule without when holds always (design 5.3), so Designer uses it and a later entry of its id that writes only then reads the first one's description and given; designer/v8 does not use such a rule, so the later entry is a new rule that reads none.
+// From designer/v9 a new rule without when holds always (design 5.3), so Designer uses it and a later entry of its id that writes only then reads the first one's description and given; designer/v8 does not use such a rule, so the later entry is a new rule that reads none. enabled merges by id like the other parts (design 5.8).
 func TestFillByDesignerV9RulesUseANewRuleWithoutWhen(t *testing.T) {
 	for _, c := range []struct {
 		name, schema, thing, want string
@@ -129,6 +129,18 @@ func TestFillByDesignerV9RulesUseANewRuleWithoutWhen(t *testing.T) {
 			"designer/v9/definitions-file.schema.json",
 			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","then":{"looks":"ticked"}}]}}`,
 			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"ticked"}}]}}`,
+		},
+		{
+			"designer/v9: an entry that writes only enabled: false switches the rule off and keeps its parts, and a later entry of its id stays off",
+			"designer/v9/definitions-file.schema.json",
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":false},{"id":"shelves-roomy","then":{"looks":"ticked"}}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":false,"description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":false,"description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"ticked"}}]}}`,
+		},
+		{
+			"designer/v9: a new rule without enabled reads none, on, and the latest entry that writes it wins",
+			"designer/v9/definitions-file.schema.json",
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":false},{"id":"shelves-roomy","enabled":true}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":false,"description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":true,"description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}}]}}`,
 		},
 		{
 			"designer/v8: the first rule is not used, so the next of its id reads none",
