@@ -740,7 +740,7 @@ func TestRuleV3TakesAProductsOwnActions(t *testing.T) {
 	}
 }
 
-// ruleV3PathCodes is, for each rule-kit/v3 bad sample of a path or a function (D650), the error code the design's 5.6 table gives it, the part of the file that is wrong, and what to write instead.
+// ruleV3PathCodes is, for each rule-kit/v3 bad sample of a path or a function (D650), its error code, the part of the file that is wrong, and what to write instead. unknown_function, function_prefix and bare_compare are the design's 5.6 table's; count_step and kind_filter were settled in step 1.1c, as the table names no code for them.
 var ruleV3PathCodes = map[string]struct{ code, wrong, fix string }{
 	"function-unknown.yaml":             {"unknown_function", "nwfn.sum", "nwfn.count"},
 	"function-without-prefix-pipe.yaml": {"function_prefix", "| count", "| nwfn.count"},
@@ -748,6 +748,8 @@ var ruleV3PathCodes = map[string]struct{ code, wrong, fix string }{
 	"count-step.yaml":                   {"count_step", "links.about.Blocker.count", "links.about.Blocker | nwfn.count"},
 	"count-step-in-text.yaml":           {"count_step", "{links.about.Risk.count}", "{links.about.Risk | nwfn.count}"},
 	"kind-filter.yaml":                  {"kind_filter", "links.about[kind=Risk]", "links.about.Risk"},
+	"function-name-as-path.yaml":        {"unknown_function", "nwfn.sum", "nwfn.count(links.about.Risk)"},
+	"function-unknown-in-badge.yaml":    {"unknown_function", "nwfn.sum", "nwfn.count"},
 	"kind-filter-path.yaml":             {"kind_filter", "links.about[kind=Risk]", "links.about.Risk"},
 	"bare-compare.yaml":                 {"bare_compare", "{ over: 0, from: 1 }", "{ from: 1, to: { over: 0 } }"},
 }
@@ -825,6 +827,122 @@ func TestFunctionFormsReadTheSame(t *testing.T) {
 			}
 		})
 	}
+}
+
+// rule-kit/v3's path grammar (design 5.1, D650) is written as a regular expression in four places of defs.schema.json: path, functionPath, arrow and template. A pattern cannot point to another, so each holds its own copy of the step and the filter. ruleV3Patterns builds all four from one set of pieces, and the schema's text must be exactly what it builds, so a change to a step, a filter or a function is made once here and the copies never drift.
+func TestRuleV3PathPatternsAreBuiltFromOnePiece(t *testing.T) {
+	var defs struct {
+		Defs map[string]struct {
+			Pattern string `json:"pattern"`
+		} `json:"$defs"`
+	}
+	raw, err := os.ReadFile(filepath.Join("rule-kit", "v3", "defs"+schemaSuffix))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(raw, &defs); err != nil {
+		t.Fatal(err)
+	}
+	for name, want := range ruleV3Patterns() {
+		if got := defs.Defs[name].Pattern; got != want {
+			t.Errorf("$defs/%s pattern is not the one built from the pieces:\n got %s\nwant %s", name, got, want)
+		}
+	}
+}
+
+// ruleV3Patterns is the four patterns of rule-kit/v3's path grammar, built from one set of pieces. A step is any word but count and nwfn: how many is a function, and nwfn. starts every function. A step's filter key is any word but kind, as the kind is a step; after spec. or data. every part is a key, so there the filter key may be kind. In a template a filter value takes no brace, so a stray brace is still caught.
+func ruleV3Patterns() map[string]string {
+	const (
+		first     = "A-Za-z_"
+		rest      = "A-Za-z0-9_-"
+		key       = "[" + first + "][" + rest + "]*"
+		function  = `nwfn\.count`
+		value     = `("[^"]*"|!?[^\s\[\],"]+)`
+		values    = `(` + value + `|\[` + value + `(, ?` + value + `)*\])`
+		arrowTail = `( ` + values + `)? ->( ` + values + `)?$`
+	)
+	step := anyWordBut(first, rest, "count", "nwfn")
+	filter := func(filterKey, noValue string) string {
+		test := filterKey + `!?=("[^"]*"|[^,\]"` + noValue + `]+)`
+		return `(\[` + test + `(,` + test + `)*\])?`
+	}
+	body := func(stepFilter, keyFilter string) string {
+		return "(" + step + stepFilter + `(\.` + step + stepFilter + `)*(\.(spec|data)(\.` + key + keyFilter + `)*)?|(spec|data)(\.` + key + keyFilter + `)*)`
+	}
+	withFilters := func(noValue string) string {
+		return body(filter(anyWordBut("a-z", rest, "kind"), noValue), filter("[a-z]["+rest+"]*", noValue))
+	}
+	onPath := func(noValue string) string {
+		path := withFilters(noValue)
+		return "(" + path + ` *\| *` + function + "|" + function + `\(` + path + `\))`
+	}
+	return map[string]string{
+		"path":         "^!?" + withFilters("") + "$",
+		"functionPath": "^" + onPath("") + "$",
+		"arrow":        "^" + withFilters("") + arrowTail,
+		"template":     `^([^{}]|\{\{|\}\}|\{(` + body("", "") + "|" + onPath("{}") + `)\})*$`,
+	}
+}
+
+// anyWordBut is a pattern for one word whose first character is in the class first and every other in rest, but none of words; RE2 has no look-ahead, so each left-out word is spelled out a character at a time. Each word is lower case, and no two have the same length.
+func anyWordBut(first, rest string, words ...string) string {
+	byLength := map[int]string{}
+	longest := 0
+	for _, w := range words {
+		byLength[len(w)] = w
+		longest = max(longest, len(w))
+	}
+	var parts []string
+	free := 0
+	for n := 1; n <= longest; n++ {
+		w, left := byLength[n]
+		if !left {
+			free++
+			continue
+		}
+		if free > 0 {
+			parts = append(parts, "["+first+"]"+times(rest, n-free-1, n-2))
+			free = 0
+		}
+		for i := range n {
+			class := rest
+			if i == 0 {
+				class = first
+			}
+			parts = append(parts, w[:i]+"["+withoutLetter(class, w[i])+"]"+times(rest, n-i-1, n-i-1))
+		}
+	}
+	parts = append(parts, "["+first+"]["+rest+"]{"+strconv.Itoa(longest)+",}")
+	return "(" + strings.Join(parts, "|") + ")"
+}
+
+// times is the character class class, from lo to hi times, as a pattern; nothing when hi is 0.
+func times(class string, lo, hi int) string {
+	switch {
+	case hi == 0:
+		return ""
+	case lo == 1 && hi == 1:
+		return "[" + class + "]"
+	case lo == hi:
+		return "[" + class + "]{" + strconv.Itoa(lo) + "}"
+	}
+	return "[" + class + "]{" + strconv.Itoa(lo) + "," + strconv.Itoa(hi) + "}"
+}
+
+// withoutLetter is the character class class with the lower-case letter c taken out of its a-z.
+func withoutLetter(class string, c byte) string {
+	part := func(lo, hi byte) string {
+		switch {
+		case lo > hi:
+			return ""
+		case lo == hi:
+			return string(lo)
+		case lo+1 == hi:
+			return string([]byte{lo, hi})
+		}
+		return string(lo) + "-" + string(hi)
+	}
+	return strings.Replace(class, "a-z", part('a', c-1)+part(c+1, 'z'), 1)
 }
 
 // sampleCases is every .json and .yaml file in testdata/<class>/<dir>/<version>/<kind>/.
