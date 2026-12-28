@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/server-list.schema.json",
+  "title": "server list",
+  "description": "The ServerList answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v4's ServerList, each field as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. What it answers is mankit/v1's server-list.schema.json; its data is v1's, each record in its naywee form (server.schema.json here). mankit/v4's ServerList is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "defs.schema.json#/$defs/serverListKindV1"
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "data": {
+      "description": "One row per server record found on this machine.",
+      "type": "array",
+      "items": {
+        "description": "One server: its record and whether it answers.",
+        "type": "object",
+        "required": [
+          "record",
+          "answering"
+        ],
+        "properties": {
+          "record": {
+            "$ref": "server.schema.json",
+            "description": "The record the server wrote when it started (server.schema.json). It says what the server claimed; only answering says whether it runs now."
+          },
+          "answering": {
+            "description": "The record's address answered as this app just now. A record can outlive its server, so this is the field to believe.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
