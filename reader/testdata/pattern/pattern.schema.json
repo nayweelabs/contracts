@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/reader/pattern/pattern.schema.json",
+  "description": "A thing whose keys a patternProperties entry gives, in a list entry and in a nested object, with keys a JSON pointer writes escaped (~ and /).",
+  "type": "object",
+  "properties": {
+    "rows": {
+      "type": "array",
+      "x-missing": "none",
+      "items": {
+        "type": "object",
+        "properties": { "name": { "type": "string", "x-missing": "none" } },
+        "patternProperties": { "^size\\.[a-z]+$": { "type": "string", "default": "small" } }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "x-missing": "none",
+      "patternProperties": { "^[a-z~/]+$": { "type": "string", "default": "open" } }
+    }
+  }
+}

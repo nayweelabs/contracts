@@ -42,7 +42,7 @@ func Of(tokens ...string) string {
 	return b.String()
 }
 
-// At is the value at p in doc, a JSON value decoded into maps and lists; found is false when nothing is there. A malformed pointer is an error.
+// At is the value at p in doc, a JSON value decoded into maps and lists; found is false when nothing is there. A malformed pointer is an error, and so is a number with a leading zero or a sign where p meets a list, such as 01, as RFC 6901 writes a list index as 0 or a number that starts with no 0.
 func At(doc any, p string) (v any, found bool, err error) {
 	tokens, err := Tokens(p)
 	if err != nil {
@@ -58,7 +58,10 @@ func At(doc any, p string) (v any, found bool, err error) {
 			doc = next
 		case []any:
 			i, err := strconv.Atoi(t)
-			if err != nil || i < 0 || i >= len(n) {
+			if err == nil && (i < 0 || strconv.Itoa(i) != t) {
+				return nil, false, fmt.Errorf("%q: %s is no list index, which is 0 or a number that starts with no 0 or sign", p, t)
+			}
+			if err != nil || i >= len(n) {
 				return nil, false, nil
 			}
 			doc = n[i]
