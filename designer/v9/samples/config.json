@@ -709,7 +709,8 @@
         "id": "held-books",
         "source": "design",
         "then": {
-          "look": "held-up"
+          "look": "held-up",
+          "animation": "blocked"
         },
         "when": "always"
       }
