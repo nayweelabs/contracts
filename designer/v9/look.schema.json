@@ -10,7 +10,7 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v9: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "description": "Always naywee/designer/app/v9: the form of nw-designer's answers in contract v9, designer/v8's answers on envelope/v4 and the design form naywee/designer/design/v7, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
           "const": "naywee/designer/app/v9"
         },
         "kind": {
@@ -25,17 +25,17 @@
               "const": "designer"
             },
             "contract": {
-              "description": "Always v8, the contract version this schema belongs to.",
+              "description": "Always v9, the contract version this schema belongs to.",
               "const": "v9"
             }
           }
         },
         "data": {
-          "description": "The look: look list's row (designer/v7 defs lookRow), with its own parts and its resolved parts.",
+          "description": "The look: look list's row (designer/v9 defs lookRow), with its own parts and its resolved parts.",
           "type": "object",
           "properties": {
             "own": {
-              "description": "What the look says itself (designer/v7 defs lookParts): a custom look's spec as its file holds it, or the parts e-designer gives a built-in look; open, as a spec is (CT-RULE-4). Its base is the truth; the row's base is a copy of it for the list.",
+              "description": "What the look says itself (designer/v7 defs lookParts): an overridden or custom look's spec as its file holds it, or the parts e-designer gives a built-in look; open, as a spec is (CT-RULE-4). Its base is the truth; the row's base is a copy of it for the list.",
               "$ref": "defs.schema.json#/$defs/lookParts"
             },
             "resolved": {

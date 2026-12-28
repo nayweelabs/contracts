@@ -28,7 +28,6 @@
       "text-color": "ink",
       "icon": "flag",
       "icon-color": "violet",
-      "animate": "glow",
       "description": "Waiting on another team."
     }
   },

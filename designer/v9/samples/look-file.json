@@ -15,7 +15,6 @@
     "text-color": "ink",
     "icon": "flag",
     "icon-color": "violet",
-    "line-color": "muted",
-    "animate": "glow"
+    "line-color": "muted"
   }
 }

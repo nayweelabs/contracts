@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v9/config.schema.json",
   "title": "config",
-  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v7 (designer/app/v7), its data as designer/v6's, but each look in use may say how it moves (designer/v7 defs styleProperties, animate), and each kind style its animation resolved (designer/v7 defs boxStyle). In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7). In designer/v9 its rules in use say given, when and then as rule-kit/v3 does, Designer's own actions under then.product (defs actions; productActions here gives them the anchor).",
+  "description": "What every field of the design is called and how it is drawn, from config: the definitions in use after every layer, where each entry came from, and what the design cannot offer, so a reader draws the design without knowing the layers. In contract v7 (designer/app/v7), its data as designer/v6's, but each look in use may say how it moves (designer/v7 defs styleProperties, animate), and each kind style its animation resolved (designer/v7 defs boxStyle). In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7). In designer/v8 a look in use says nothing about motion (designer/v8 defs styleProperties), while each kind style keeps its animation resolved. In designer/v9 its rules in use say given, when and then as rule-kit/v3 does, Designer's own actions under then.product (defs actions; productActions here gives them the anchor).",
   "allOf": [
     {
       "$ref": "../../envelope/v4/envelope.schema.json"
@@ -10,7 +10,7 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/app/v9: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "description": "Always naywee/designer/app/v9: the form of nw-designer's answers in contract v9, designer/v8's answers on envelope/v4 and the design form naywee/designer/design/v7, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
           "const": "naywee/designer/app/v9"
         },
         "kind": {
@@ -25,13 +25,13 @@
               "const": "designer"
             },
             "contract": {
-              "description": "Always v8, the contract version this schema belongs to.",
+              "description": "Always v9, the contract version this schema belongs to.",
               "const": "v9"
             }
           }
         },
         "data": {
-          "description": "designer/v6's config data (designer/v6/config.schema.json), each field referred to there, but its styles and kind styles are on designer/v7 defs, with animate; its readings' traverses and annotates decide only for the Links that say no type.",
+          "description": "designer/v6's config data (designer/v6/config.schema.json), each field referred to there, but its styles and kind styles are on designer/v9 defs, a look's with no animate and a kind style's with its animation resolved; its readings' traverses and annotates decide only for the Links that say no type.",
           "type": "object",
           "properties": {
             "sections": {
@@ -343,7 +343,7 @@
               "x-missing": "none"
             },
             "styles": {
-              "description": "designer/v6 config's styles, as their description says, each look's properties on designer/v7 defs styleProperties, so a look's animate is shown, and a look with a name says it (name), so a page shows a person the name and not a custom look's id.",
+              "description": "designer/v6 config's styles, as their description says, each look's properties on designer/v9 defs styleProperties, which say nothing about motion, and a look with a name says it (name), so a page shows a person the name and not a custom look's id.",
               "type": "object",
               "propertyNames": {
                 "$ref": "defs.schema.json#/$defs/lookId"
@@ -353,7 +353,7 @@
                 "type": "object",
                 "properties": {
                   "properties": {
-                    "description": "What the look comes to, how it moves included (designer/v7 defs styleProperties).",
+                    "description": "What the look comes to (designer/v9 defs styleProperties).",
                     "$ref": "defs.schema.json#/$defs/styleProperties"
                   },
                   "source": {
