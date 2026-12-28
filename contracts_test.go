@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"slices"
 	"strconv"
@@ -645,8 +646,9 @@ func TestMoreSamplesAreTaken(t *testing.T) {
 // parseErrors is, for each parse- sample, a part of the error YAML must give for it, so the case fails for the reason its name says and not for a typo elsewhere in the file.
 var parseErrors = map[string]string{
 	"parse-duplicate-key.yaml":                  "already defined",
+	"parse-function-first.yaml":                 "did not find expected comment or line break",
 	"parse-two-keys-on-one-line.yaml":           "mapping values are not allowed",
-	"parse-unquoted-filter-path-in-braces.yaml": "did not find expected ',' or '}'",
+	"parse-unquoted-filter-path-in-braces.yaml": "found character that cannot start any token",
 	"parse-unquoted-question-badge.yaml":        "mapping keys are not allowed in this context",
 	"parse-unquoted-star.yaml":                  "did not find expected alphabetic or numeric character",
 }
@@ -738,6 +740,93 @@ func TestRuleV3TakesAProductsOwnActions(t *testing.T) {
 	}
 }
 
+// ruleV3PathCodes is, for each rule-kit/v3 bad sample of a path or a function (D650), the error code the design's 5.6 table gives it, the part of the file that is wrong, and what to write instead.
+var ruleV3PathCodes = map[string]struct{ code, wrong, fix string }{
+	"function-unknown.yaml":             {"unknown_function", "nwfn.sum", "nwfn.count"},
+	"function-without-prefix-pipe.yaml": {"function_prefix", "| count", "| nwfn.count"},
+	"function-without-prefix-call.yaml": {"function_prefix", "count(links", "nwfn.count(links"},
+	"count-step.yaml":                   {"count_step", "links.about.Blocker.count", "links.about.Blocker | nwfn.count"},
+	"count-step-in-text.yaml":           {"count_step", "{links.about.Risk.count}", "{links.about.Risk | nwfn.count}"},
+	"kind-filter.yaml":                  {"kind_filter", "links.about[kind=Risk]", "links.about.Risk"},
+	"kind-filter-path.yaml":             {"kind_filter", "links.about[kind=Risk]", "links.about.Risk"},
+	"bare-compare.yaml":                 {"bare_compare", "{ over: 0, from: 1 }", "{ from: 1, to: { over: 0 } }"},
+}
+
+// Each sample in ruleV3PathCodes is refused by rule-kit/v3's rule schema and taken once its wrong part is written as the fix says, so it is refused for the reason its code names and not for a typo elsewhere; and rule-kit/v3/defs.schema.json names the code where it says what is refused.
+func TestEveryRuleV3PathCodeHasARefusedSample(t *testing.T) {
+	c := compiler(t)
+	schema, err := c.Compile(schemaID(t, filepath.Join("rule-kit", "v3", "rule"+schemaSuffix)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defs, err := os.ReadFile(filepath.Join("rule-kit", "v3", "defs"+schemaSuffix))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, code := range ruleV3PathCodes {
+		t.Run(name, func(t *testing.T) {
+			if !strings.Contains(string(defs), "error code "+code.code) {
+				t.Errorf("defs.schema.json does not name the error code %s", code.code)
+			}
+			raw, err := os.ReadFile(filepath.Join("testdata", "bad", "rule-kit", "v3", "rule", name))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(string(raw), code.wrong) {
+				t.Fatalf("the sample does not hold %q", code.wrong)
+			}
+			for _, f := range []struct {
+				raw  []byte
+				take bool
+			}{{raw, false}, {[]byte(strings.ReplaceAll(string(raw), code.wrong, code.fix)), true}} {
+				doc, err := parseSample(f.raw, true)
+				if err != nil {
+					t.Fatal(err)
+				}
+				switch err := schema.Validate(doc); {
+				case f.take && err != nil:
+					t.Fatalf("with %q written as %q it is still refused: %v", code.wrong, code.fix, err)
+				case !f.take && err == nil:
+					t.Fatal("a broken sample was accepted")
+				}
+			}
+		})
+	}
+}
+
+// Every rule-kit/v3 good sample of a function in the pipe form, function-<case>-pipe.yaml, has its partner in the call form, function-<case>-call.yaml, and the two say the same rule (D650): with each path | nwfn.<name> written as nwfn.<name>(path), the pipe file reads as the same document as its partner.
+func TestFunctionFormsReadTheSame(t *testing.T) {
+	dir := filepath.Join("testdata", "good", "rule-kit", "v3", "rule")
+	pipe := regexp.MustCompile(`([A-Za-z_][^\s{}|"(),]*) *\| *(nwfn\.[a-z]+)`)
+	pipes, _ := filepath.Glob(filepath.Join(dir, "function-*-pipe.yaml"))
+	calls, _ := filepath.Glob(filepath.Join(dir, "function-*-call.yaml"))
+	if len(pipes) == 0 || len(pipes) != len(calls) {
+		t.Fatalf("%d pipe samples and %d call samples; each pipe needs its call partner", len(pipes), len(calls))
+	}
+	for _, path := range pipes {
+		t.Run(path, func(t *testing.T) {
+			raw, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !pipe.Match(raw) {
+				t.Fatal("a pipe sample holds no pipe")
+			}
+			got, err := parseSample(pipe.ReplaceAll(raw, []byte("$2($1)")), true)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want, err := readSample(strings.TrimSuffix(path, "-pipe.yaml") + "-call.yaml")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(got, want) {
+				t.Fatalf("the pipe form reads as %v, its call partner as %v", got, want)
+			}
+		})
+	}
+}
+
 // sampleCases is every .json and .yaml file in testdata/<class>/<dir>/<version>/<kind>/.
 func sampleCases(class string) ([]string, error) {
 	var cases []string
@@ -757,7 +846,13 @@ func readSample(path string) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	if filepath.Ext(path) == ".yaml" {
+	return parseSample(raw, filepath.Ext(path) == ".yaml")
+}
+
+// parseSample reads a sample's bytes as readSample does, as YAML when asYAML is set.
+func parseSample(raw []byte, asYAML bool) (any, error) {
+	var err error
+	if asYAML {
 		var doc any
 		if err := yaml.Unmarshal(raw, &doc); err != nil {
 			return nil, err

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/rule-kit/v3/defs.schema.json",
   "title": "rule grammar",
-  "description": "The one home of the rule grammar, given / when / then with kind paths (design: Rules: Given / When / Then with kind paths), written once and referenced with $ref by rule-kit/v3's rule and by Designer's rule defs, so the two never drift. Paths, items, the six events, the then actions, the Event kind's facts, the reserved words and the write setting's shape. What only a reader can see is the reader's, never the schema's: an unquoted ! (unquoted_not, walked over the YAML nodes), a path naming no real fact, a when root that differs from given's; a rule with such a problem is skipped with a log entry and a warning note (D417). Only a file YAML cannot read is refused as a whole. Its sample gives one value of each shape listed here, but for product: rule-kit/v3 alone takes no product action (productActions), so the test product shop shows them (testdata/rule-kit/v3/product-actions).",
+  "description": "The one home of the rule grammar, given / when / then with kind paths (design: Rules: Given / When / Then with kind paths), written once and referenced with $ref by rule-kit/v3's rule and by Designer's rule defs, so the two never drift. Paths, functions on paths (nwfn.count), items, the six events, the then actions, the Event kind's facts, the reserved words and the write setting's shape. What only a reader can see is the reader's, never the schema's: an unquoted ! (unquoted_not, walked over the YAML nodes), a path naming no real fact, a when root that differs from given's; a rule with such a problem is skipped with a log entry and a warning note (D417). Only a file YAML cannot read is refused as a whole. Its sample gives one value of each shape listed here, but for product: rule-kit/v3 alone takes no product action (productActions), so the test product shop shows them (testdata/rule-kit/v3/product-actions).",
   "type": "object",
   "properties": {
     "given": {
@@ -23,6 +23,11 @@
     "path": {
       "description": "One path in dot notation.",
       "$ref": "#/$defs/path",
+      "x-missing": "none"
+    },
+    "functionPath": {
+      "description": "One function on a path, in either form.",
+      "$ref": "#/$defs/functionPath",
       "x-missing": "none"
     },
     "arrow": {
@@ -66,9 +71,25 @@
       ]
     },
     "path": {
-      "description": "A path in dot notation, one step at a time (design 5.1): a full path starts at a kind (Card.status, Thing.links.about.Blocker.settled), a short one at a lower-case step and starts from the one kind given names (status is Card.status under given: Card). A step is a fact, spec or data and its keys, from or to on a Link, links, about or flow, in or out after flow, a kind at the other end of a link, or count; any step may keep only the items a filter fits, [label=\"led to\"] or [status!=open], several conditions split by commas. Every part after spec. or data. is a key, never a step or a kind: Event.data.items.count names the key count, not how many, and Event.data.Blocker the key Blocker. A leading ! means not: the path reaches nothing, or the fact is not true; it is quoted in YAML, as a bare ! starts a tag. A path holding a filter is quoted inside { }. Whether each step names a real fact is the reader's check against the product's kind list, never the schema's: a bad path skips only its rule, with a log entry and a warning note (D417).",
+      "description": "A path in dot notation, one step at a time (design 5.1): a full path starts at a kind (Card.status, Thing.links.about.Blocker.settled), a short one at a lower-case step and starts from the one kind given names (status is Card.status under given: Card). A step is a fact, spec or data and its keys, from or to on a Link, links, about or flow, in or out after flow, or a kind at the other end of a link (links.about.Risk); any step may keep only the items a filter fits, [label=\"led to\"] or [status!=open], several conditions split by commas. The kind is always a step, never a filter: links.about[kind=Risk] is refused (error code kind_filter; write links.about.Risk). count is no step: how many is a function on the path (functionPath, D650), so Card.links.about.Blocker.count is refused (error code count_step; write Card.links.about.Blocker | nwfn.count). Every part after spec. or data. is a key, never a step, a kind or a function: Event.data.items.count names the key count, not how many, and Event.data.Blocker the key Blocker. A leading ! means not: the path reaches nothing, or the fact is not true; it is quoted in YAML, as a bare ! starts a tag. A path holding a filter is quoted inside { }. Whether each step names a real fact is the reader's check against the product's kind list, never the schema's: a bad path skips only its rule, with a log entry and a warning note (D417).",
       "type": "string",
-      "pattern": "^!?[A-Za-z_][A-Za-z0-9_-]*(\\[[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+)(,[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+)(,[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*$"
+      "pattern": "^!?(([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*(\\.(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)?|(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)$"
+    },
+    "functionPath": {
+      "description": "A function on a path (design 5.1, D650): a calculation on what the path reaches, never a step in it. Every function starts with the prefix nwfn.; today there is one, nwfn.count, how many things the path reaches. Two forms are read, and they mean the same: the pipe, the path then | and the function (links.about.Risk | nwfn.count, the built-in written form), and the call, the function with the path in brackets (nwfn.count(links.about.Risk)). The path is a path as in path, with no leading !, and may keep a filter: links.about.Question[status=open] | nwfn.count. Any other name is refused: nwfn.sum is no function (error code unknown_function), and a function without its prefix, | count or count(links.about.Risk), is refused too (error code function_prefix; write nwfn.count). A value that starts with | (text: | nwfn.count) is a YAML block scalar, so YAML cannot read the file and the whole file is refused: the path comes first. Which form is written is the write setting's function (write).",
+      "type": "string",
+      "pattern": "^((([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*(\\.(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)?|(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*) *\\| *nwfn\\.count|nwfn\\.count\\((([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*(\\.(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)?|(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)\\))$"
+    },
+    "valuePath": {
+      "description": "Where a value is read (design 5.1): a path, or a function on a path (functionPath). It is a condition's key in given and in when, and a key inside a change, so links.about.Question[status=open] | nwfn.count: { over: 3 } and links.about.Blocker | nwfn.count: { from: { over: 0 }, to: 0 } read how many.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/path"
+        },
+        {
+          "$ref": "#/$defs/functionPath"
+        }
+      ]
     },
     "duration": {
       "description": "A time span: a whole number above 0 and its unit, ms, s, m, h or d, such as 300ms, 5s or 3d.",
@@ -149,7 +170,7 @@
       ]
     },
     "change": {
-      "description": "A change of one path (onChange on the field, 1a and 1c): from held just before the change and to holds just after, each a condition as in a when item. One of them is what makes the item a change; status: done alone is only a condition checked at the moment.",
+      "description": "A change of one path (onChange on the field, 1a and 1c): from held just before the change and to holds just after, each a condition as in a when item. One of them is what makes the item a change; status: done alone is only a condition checked at the moment. A change stays nested: over and under go inside from or to, { from: { over: 0 }, to: 0 }; an over or under beside from or to, { over: 0, from: 1 }, is refused (error code bare_compare; write { from: 1, to: { over: 0 } }).",
       "type": "object",
       "minProperties": 1,
       "properties": {
@@ -167,9 +188,9 @@
       "additionalProperties": false
     },
     "arrow": {
-      "description": "A change in one line, the shorthand of a change (1b): a path, the values before, ->, the values after, such as status ready -> done, status -> !done or status [ready, open] -> done. Either side may be left out, meaning any value; a value with a space is in quotes. It has no over or under (design 6.6).",
+      "description": "A change in one line, the shorthand of a change (1b): a path, the values before, ->, the values after, such as status ready -> done, status -> !done or status [ready, open] -> done. Either side may be left out, meaning any value; a value with a space is in quotes. Its path is a path as in path, never a function (a function's change is written with from and to), and it has no over or under (design 6.6).",
       "type": "string",
-      "pattern": "^[A-Za-z_][A-Za-z0-9_-]*(\\[[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+)(,[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+)(,[a-z][A-Za-z0-9_-]*!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*( ((\"[^\"]*\"|!?[^\\s\\[\\],\"]+)|\\[(\"[^\"]*\"|!?[^\\s\\[\\],\"]+)(, ?(\"[^\"]*\"|!?[^\\s\\[\\],\"]+))*\\]))? ->( ((\"[^\"]*\"|!?[^\\s\\[\\],\"]+)|\\[(\"[^\"]*\"|!?[^\\s\\[\\],\"]+)(, ?(\"[^\"]*\"|!?[^\\s\\[\\],\"]+))*\\]))?$"
+      "pattern": "^(([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*(\\.(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)?|(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)( ((\"[^\"]*\"|!?[^\\s\\[\\],\"]+)|\\[(\"[^\"]*\"|!?[^\\s\\[\\],\"]+)(, ?(\"[^\"]*\"|!?[^\\s\\[\\],\"]+))*\\]))? ->( ((\"[^\"]*\"|!?[^\\s\\[\\],\"]+)|\\[(\"[^\"]*\"|!?[^\\s\\[\\],\"]+)(, ?(\"[^\"]*\"|!?[^\\s\\[\\],\"]+))*\\]))?$"
     },
     "nested": {
       "description": "A map under a kind or a step, the path going on (5c, 5d, 6c): each key is the next step or a path from there, and its value is a condition or a deeper map, so Card: { links: { about: { Blocker: { settled: false } } } } is Card.links.about.Blocker.settled: false. All its keys must hold.",
@@ -191,10 +212,10 @@
       }
     },
     "givenKey": {
-      "description": "A key in given: a path, never a bare from or to (a change is when only, and a Link's from and to are written dotted, from.Blocker) and never an on… word (no event in given).",
+      "description": "A key in given: a path or a function on a path (valuePath), never a bare from or to (a change is when only, and a Link's from and to are written dotted, from.Blocker) and never an on… word (no event in given).",
       "allOf": [
         {
-          "$ref": "#/$defs/path"
+          "$ref": "#/$defs/valuePath"
         }
       ],
       "not": {
@@ -348,11 +369,11 @@
       ]
     },
     "changeSide": {
-      "description": "One side of onChange's long form (1e): each key a path, each value its condition, all of them AND. A key with no value reads as null and means what the bare path means.",
+      "description": "One side of onChange's long form (1e): each key a path or a function on a path (valuePath), each value its condition, all of them AND. A key with no value reads as null and means what the bare path means.",
       "type": "object",
       "minProperties": 1,
       "propertyNames": {
-        "$ref": "#/$defs/path"
+        "$ref": "#/$defs/valuePath"
       },
       "additionalProperties": {
         "$ref": "#/$defs/condition"
@@ -383,13 +404,13 @@
           "additionalProperties": false
         },
         {
-          "description": "The field first (1f): each key a path, each value its change.",
+          "description": "The field first (1f): each key a path or a function on a path (valuePath), each value its change.",
           "type": "object",
           "minProperties": 1,
           "propertyNames": {
             "allOf": [
               {
-                "$ref": "#/$defs/path"
+                "$ref": "#/$defs/valuePath"
               }
             ],
             "not": {
@@ -469,14 +490,14 @@
           "additionalProperties": false
         },
         {
-          "description": "One path and its condition, or its change.",
+          "description": "One path or function on a path (valuePath) and its condition, or its change.",
           "type": "object",
           "minProperties": 1,
           "maxProperties": 1,
           "propertyNames": {
             "allOf": [
               {
-                "$ref": "#/$defs/path"
+                "$ref": "#/$defs/valuePath"
               }
             ],
             "not": {
@@ -591,7 +612,7 @@
               {
                 "allOf": [
                   {
-                    "$ref": "#/$defs/path"
+                    "$ref": "#/$defs/valuePath"
                   }
                 ],
                 "not": {
@@ -714,9 +735,9 @@
       ]
     },
     "template": {
-      "description": "A text that may hold placeholders, each a path in braces filled in with its value when the action runs, the same dot paths the rule's conditions read: {Card.title}, {Blocker.title}, {Event.subject}, or a short path from given's one kind, such as {title}. A value fills its place inside this one text, so it never becomes another argument or shell text; one that starts with '-' is refused in a run's args and env values (error code dash_value), and a missing, null, object or array value has nothing to write (error code no_value), as in rule-kit/v2. {{ writes one { and }} writes one }. Any other brace is refused, so a mistyped placeholder is caught when the rule is read.",
+      "description": "A text that may hold placeholders, each a path in braces filled in with its value when the action runs, the same dot paths the rule's conditions read: {Card.title}, {Blocker.title}, {Event.subject}, or a short path from given's one kind, such as {title}, with no filter and no count step (path); or a function on a path (functionPath), filled in with its value: {links.about.Risk | nwfn.count} or {nwfn.count(links.about.Risk)}. A value fills its place inside this one text, so it never becomes another argument or shell text; one that starts with '-' is refused in a run's args and env values (error code dash_value), and a missing, null, object or array value has nothing to write (error code no_value), as in rule-kit/v2. {{ writes one { and }} writes one }. Any other brace is refused, so a mistyped placeholder is caught when the rule is read.",
       "type": "string",
-      "pattern": "^([^{}]|\\{\\{|\\}\\}|\\{[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*)*\\})*$"
+      "pattern": "^([^{}]|\\{\\{|\\}\\}|\\{((([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\.([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-]))*(\\.(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*)*)?|(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*)*)|((([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*(\\.(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)?|(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*) *\\| *nwfn\\.count|nwfn\\.count\\((([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?(\\.([A-Za-z_][A-Za-z0-9_-]{0,3}|[A-Za-z_][A-Za-z0-9_-]{5,}|[A-Zabd-z_][A-Za-z0-9_-]{4}|c[A-Za-np-z0-9_-][A-Za-z0-9_-]{3}|co[A-Za-tv-z0-9_-][A-Za-z0-9_-]{2}|cou[A-Za-mo-z0-9_-][A-Za-z0-9_-]|coun[A-Za-su-z0-9_-])(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*(\\.(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)?|(spec|data)(\\.[A-Za-z_][A-Za-z0-9_-]*(\\[([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+)(,([a-z][A-Za-z0-9_-]{0,2}|[a-z][A-Za-z0-9_-]{4,}|[a-jl-z][A-Za-z0-9_-]{3}|k[A-Za-hj-z0-9_-][A-Za-z0-9_-]{2}|ki[A-Za-mo-z0-9_-][A-Za-z0-9_-]|kin[A-Za-ce-z0-9_-])!?=(\"[^\"]*\"|[^,\\]\"]+))*\\])?)*)\\)))\\})*$"
     },
     "meaning": {
       "description": "What a note means to the person, so the product's notification module decides how it shows by the person's settings; the rule never draws: exactly info, warning, error or success, as in Notifications (11c, decided 25 Dec). The key is warning, never warn.",
@@ -788,10 +809,10 @@
       ]
     },
     "badgeValue": {
-      "description": "A badge on the thing: its text alone (badge: \"!\"), or a map with its text and its time inside (10c). Its text is free, so its time is never in the text (10b is never for a badge); badge: \"? for 5s\" shows the text \"? for 5s\".",
+      "description": "A badge on the thing: its text alone (badge: \"!\"), or a map with its text and its time inside (10c). Its text is free, so its time is never in the text (10b is never for a badge); badge: \"? for 5s\" shows the text \"? for 5s\". A text that is a function on a path (functionPath) shows the function's value: badge: { text: links.about.Risk | nwfn.count } shows how many Risks.",
       "anyOf": [
         {
-          "description": "The badge's text.",
+          "description": "The badge's text, or a function on a path whose value it shows.",
           "type": "string",
           "minLength": 1
         },
@@ -800,7 +821,7 @@
           "type": "object",
           "properties": {
             "text": {
-              "description": "The badge's text. Left out: a badge with no text.",
+              "description": "The badge's text, or a function on a path whose value it shows. Left out: a badge with no text.",
               "type": "string",
               "minLength": 1,
               "x-missing": "none"
@@ -1377,7 +1398,7 @@
       ]
     },
     "reservedWord": {
-      "description": "The words a rule's grammar keeps for itself (design 5.1), so no fact may use them: spec, data, from, to, always, Thing and view, and every word that starts with on and a capital, such as onChange. -> is the arrow sign, used only in when.",
+      "description": "The words a rule's grammar keeps for itself (design 5.1), so no fact may use them: spec, data, from, to, always, Thing and view; nwfn, the prefix every function starts with (functionPath); and every word that starts with on and a capital, such as onChange. -> is the arrow sign, used only in when, and | joins a path to its function.",
       "anyOf": [
         {
           "description": "A reserved word.",
@@ -1388,7 +1409,8 @@
             "to",
             "always",
             "Thing",
-            "view"
+            "view",
+            "nwfn"
           ]
         },
         {
@@ -1507,6 +1529,14 @@
             "single"
           ],
           "default": "lines"
+        },
+        "function": {
+          "description": "How a function on a path is written (D650, functionPath): pipe, the path then the function, links.about.Risk | nwfn.count (B); call, the function with the path in brackets, nwfn.count(links.about.Risk) (A). Left out: pipe.",
+          "enum": [
+            "pipe",
+            "call"
+          ],
+          "default": "pipe"
         }
       },
       "additionalProperties": false

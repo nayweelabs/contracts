@@ -10,6 +10,7 @@
     { "warning": "High: {Blocker.title}" }
   ],
   "path": "Card.links.flow.in[label=\"led to\"].Blocker",
+  "functionPath": "Card.links.about.Question[status=open] | nwfn.count",
   "arrow": "status [ready, open] -> done",
   "eventFacts": {
     "type": "shop.order.shipped",
@@ -28,7 +29,8 @@
       "always": "always",
       "look": "look",
       "for": "inside",
-      "notify": "lines"
+      "notify": "lines",
+      "function": "call"
     }
   }
 }
