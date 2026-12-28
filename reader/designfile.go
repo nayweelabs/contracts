@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"regexp"
+	"sync"
 
 	"go.naywee.com/contracts/v2"
 )
@@ -70,7 +72,14 @@ func upgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[
 		}
 		kind, _ := doc["kind"].(string)
 		from, to := DesignFileSchemas(kind)
-		if err := contracts.Validate(from, v5); err != nil {
+		checked := v5
+		if kind == "Definitions" {
+			var err error
+			if checked, err = withoutBuiltinAmendments(v5, doc); err != nil {
+				return nil, err
+			}
+		}
+		if err := contracts.Validate(from, checked); err != nil {
 			return nil, fmt.Errorf("not a design/v5 %s file: %w", kind, err)
 		}
 		doc["apiVersion"] = designFormV6
@@ -103,6 +112,84 @@ func upgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[
 		return buf.Bytes(), nil
 	}
 }
+
+// withoutBuiltinAmendments is the Definitions file v5, decoded as doc, without its spec.schemas entries that amend a built-in kind and give neither class nor properties, such as one that only recolours Risk.
+// The design/v5 schema refuses such an entry, but v5 Designer's code took it, so released Designers wrote it; design/v6 allows it, so the step checks the rest against design/v5 and carries the entry over unchanged.
+// An entry with only one of class and properties is kept, so design/v5 refuses it as before.
+func withoutBuiltinAmendments(v5 []byte, doc map[string]any) ([]byte, error) {
+	spec, _ := doc["spec"].(map[string]any)
+	schemas, _ := spec["schemas"].(map[string]any)
+	builtins, err := builtinKindKeys()
+	if err != nil {
+		return nil, err
+	}
+	kept := make(map[string]any, len(schemas))
+	for key, entry := range schemas {
+		fields, _ := entry.(map[string]any)
+		_, class := fields["class"]
+		_, properties := fields["properties"]
+		if fields != nil && !class && !properties && builtins(key) {
+			continue
+		}
+		kept[key] = entry
+	}
+	if len(kept) == len(schemas) {
+		return v5, nil
+	}
+	copySpec := make(map[string]any, len(spec))
+	for k, v := range spec {
+		copySpec[k] = v
+	}
+	copySpec["schemas"] = kept
+	copyDoc := make(map[string]any, len(doc))
+	for k, v := range doc {
+		copyDoc[k] = v
+	}
+	copyDoc["spec"] = copySpec
+	return json.Marshal(copyDoc)
+}
+
+// builtinKindKeys tells whether a spec.schemas key is a built-in kind's, by the keys design/v6's definitions-file schema gives their own patternProperties (designer/v8/definitions-file.schema.json), so the list is kept in one place.
+var builtinKindKeys = sync.OnceValues(func() (func(string) bool, error) {
+	_, to := DesignFileSchemas("Definitions")
+	text, err := contracts.FS.ReadFile(to)
+	if err != nil {
+		return nil, err
+	}
+	var schema struct {
+		Properties struct {
+			Spec struct {
+				Properties struct {
+					Schemas struct {
+						PatternProperties map[string]json.RawMessage `json:"patternProperties"`
+					} `json:"schemas"`
+				} `json:"properties"`
+			} `json:"spec"`
+		} `json:"properties"`
+	}
+	if err := json.Unmarshal(text, &schema); err != nil {
+		return nil, err
+	}
+	var patterns []*regexp.Regexp
+	for p := range schema.Properties.Spec.Properties.Schemas.PatternProperties {
+		re, err := regexp.Compile(p)
+		if err != nil {
+			return nil, err
+		}
+		patterns = append(patterns, re)
+	}
+	if len(patterns) == 0 {
+		return nil, fmt.Errorf("%s gives no built-in kinds in spec.schemas.patternProperties", to)
+	}
+	return func(key string) bool {
+		for _, re := range patterns {
+			if re.MatchString(key) {
+				return true
+			}
+		}
+		return false
+	}, nil
+})
 
 // decodeAsWritten decodes one JSON value with its numbers as written.
 func decodeAsWritten(b []byte, v any) error {
