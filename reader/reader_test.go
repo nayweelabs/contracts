@@ -257,20 +257,47 @@ func TestLoadFromContracts(t *testing.T) {
 	sameJSON(t, got, `{"from":"a","to":"b"}`)
 }
 
-// A filled value the schema refuses at that point is never given: design.yml and definitions.yml take no name, so name-from-id fills none there, while a resource of any other kind, valid with no name, still reads its id as its name.
+// A filled value the schema refuses at that point is never given: a not refuses label on the kind Design, so its default fills none there, while any other kind still takes it.
 func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
+	s := testSchema(t, "not", "https://example.test/reader/not/thing.schema.json")
+	for _, c := range []struct {
+		kind  string
+		given bool
+	}{{"Design", false}, {"Block", true}} {
+		t.Run(c.kind, func(t *testing.T) {
+			thing := []byte(`{"kind":"` + c.kind + `","metadata":{}}`)
+			filled, err := s.Fill(thing, nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := bytes.Contains(filled, []byte(`"label":"plain"`)); got != c.given {
+				t.Errorf("Fill gives %s", filled)
+			}
+			add, err := s.Full(thing, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := len(add) == 1 && add[0].Pointer == "/metadata/label"; got != c.given {
+				t.Errorf("Full gives %v", add)
+			}
+		})
+	}
+}
+
+// designer/v8 gives a resource's name no default (resourceName refuses an id-shaped name, and a name nobody gives is a counter made when the resource is): Fill and Full never give a name, design.yml and definitions.yml take none, and a resource's file with no name is refused.
+func TestDesignerV8NameHasNoDefault(t *testing.T) {
 	for _, c := range []struct {
 		name, schema, thing string
-		named               bool
+		valid               bool
 	}{
-		{"a design file", "designer/v8/design-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Design","metadata":{"id":"shop"}}`, false},
-		{"a definitions file", "designer/v8/definitions-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Definitions","metadata":{"id":"definitions"}}`, false},
-		{"a block", "designer/v8/defs.schema.json#/$defs/document", `{"apiVersion":"naywee/designer/design/v6","kind":"Block","metadata":{"id":"0e26162d7dca515e3238f80e7eea946f"}}`, true},
-		{"a look", "designer/v8/look-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Look","metadata":{"id":"5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"},"spec":{"base":"kind-risk"}}`, true},
+		{"a design file", "designer/v8/design-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Design","metadata":{"id":"shop"}}`, true},
+		{"a definitions file", "designer/v8/definitions-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Definitions","metadata":{"id":"definitions"}}`, true},
+		{"a block", "designer/v8/defs.schema.json#/$defs/document", `{"apiVersion":"naywee/designer/design/v6","kind":"Block","metadata":{"id":"0e26162d7dca515e3238f80e7eea946f"}}`, false},
+		{"a look", "designer/v8/look-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Look","metadata":{"id":"5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"},"spec":{"base":"kind-risk"}}`, false},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			if err := contracts.Validate(c.schema, []byte(c.thing)); err != nil {
-				t.Fatalf("a file with no name is refused: %v", err)
+			if err := contracts.Validate(c.schema, []byte(c.thing)); (err == nil) != c.valid {
+				t.Errorf("valid %v, want %v: %v", err == nil, c.valid, err)
 			}
 			s, err := reader.Load(c.schema)
 			if err != nil {
@@ -280,28 +307,17 @@ func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			var doc struct {
-				Metadata map[string]any `json:"metadata"`
-			}
-			if err := json.Unmarshal(filled, &doc); err != nil {
-				t.Fatal(err)
-			}
-			name, has := doc.Metadata["name"]
-			if has != c.named || (c.named && name != doc.Metadata["id"]) {
+			if bytes.Contains(filled, []byte(`"name"`)) {
 				t.Errorf("Fill gives %s", filled)
 			}
 			add, err := s.Full([]byte(c.thing), reader.Around{})
 			if err != nil {
 				t.Fatal(err)
 			}
-			gives := false
 			for _, f := range add {
 				if f.Pointer == "/metadata/name" {
-					gives = f.Value == doc.Metadata["id"]
+					t.Errorf("Full gives %v", f)
 				}
-			}
-			if gives != c.named {
-				t.Errorf("Full gives %v", add)
 			}
 		})
 	}
