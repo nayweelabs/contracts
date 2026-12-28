@@ -1520,7 +1520,6 @@
             "margin": "normal",
             "padding": "none",
             "edge-color": "bad",
-            "pulse": true,
             "animate": {
               "kind": "glow",
               "speed": "normal",

@@ -660,7 +660,8 @@
         "id": "held-books",
         "source": "design",
         "then": {
-          "looks": "held-up"
+          "looks": "held-up",
+          "animation": "blocked"
         },
         "when": {
           "linkedBy": {

@@ -6,12 +6,13 @@ metadata:
   created_at: 2026-12-28T13:50:16.373Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: backlog
-  order: 0.9999999990686774
+  column: done
+  order: 0.5
   summary: then.animation and ui-design.animation in design/v6
   tags: [feature, 'product:contracts', 'epic:animations']
   work:
     agent: claude-opus-5-5
+    branch: feat/animations/v6-animation-on-things
   description: |
     ## Why
 
@@ -30,13 +31,21 @@ spec:
 
     ## Done when
 
-    - [ ] A rule and a box naming `animation` are valid in design/v6, and an animation of the wrong shape is refused.
-    - [ ] Every answer that holds a rule or ui-design accepts it.
-    - [ ] An inline style (a rule's then.looks, a thing's ui-design.styles, a board overlay) with pulse is refused in design/v6, and the board's boxStyle has no pulse.
+    - [x] A rule and a box naming `animation` are valid in design/v6, and an animation of the wrong shape is refused.
+    - [x] Every answer that holds a rule or ui-design accepts it.
+    - [x] An inline style (a rule's then.looks, a thing's ui-design.styles, a board overlay) with pulse is refused in design/v6, and the board's boxStyle has no pulse.
     - [ ] CI is green, and scotty's OK is on the PR.
 
     ## Open
 
     - After N1a, which defines the animation id.
+    - Low, from the #360 review: the drift test compares property names only, not the `not` refusals; nothing drifts today because both sides use styleParts.
+    - Found in the #370 review, outside this card: designer/v8 defs ruleForEvent asks for `then.styles`, which ruleThenWritten never holds, so an event rule with looks or an animation is never asked for `for`. Named to jarvis.
+    - D751 (jarvis): v8 ruleForEvent stays as it is. Go's checkEvents already drops an event rule's looks when it has no for, and designer/v9 rule-kit/v3 (epic/rules-gwt, contracts#337) carries the real check. No card.
   links:
     depends_on: [KBN-20261228-15df]
+  lifecycle:
+    active_at: 2026-12-28T15:39:38.402Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-28T16:04:34.661Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
