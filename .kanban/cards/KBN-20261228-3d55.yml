@@ -41,6 +41,7 @@ spec:
     - After N1a, which defines the animation id.
     - Low, from the #360 review: the drift test compares property names only, not the `not` refusals; nothing drifts today because both sides use styleParts.
     - Found in the #370 review, outside this card: designer/v8 defs ruleForEvent asks for `then.styles`, which ruleThenWritten never holds, so an event rule with looks or an animation is never asked for `for`. Named to jarvis.
+    - D751 (jarvis): v8 ruleForEvent stays as it is. Go's checkEvents already drops an event rule's looks when it has no for, and designer/v9 rule-kit/v3 (epic/rules-gwt, contracts#337) carries the real check. No card.
   links:
     depends_on: [KBN-20261228-15df]
   lifecycle:
