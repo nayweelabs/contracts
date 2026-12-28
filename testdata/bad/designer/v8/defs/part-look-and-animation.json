@@ -20,10 +20,7 @@
       {
         "rule": "risks-stand-out",
         "styles": [
-          "kind-risk",
-          {
-            "border-style": "dashed"
-          }
+          "kind-risk"
         ]
       },
       {
@@ -39,10 +36,10 @@
     "rules": [],
     "parts": {
       "fill": {
-        "own": true,
+        "look": "kind-block",
         "animation": {
           "id": "glow",
-          "own": true
+          "rule": "risks-stand-out"
         }
       },
       "border-color": {
