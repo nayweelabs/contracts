@@ -355,7 +355,7 @@
       },
       "patternProperties": {
         "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
-          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning. Empty, a meaning no key maps is shown as notify.as.fallback's word is (warning when empty); when that word maps to no kind, as warning is (standard when empty); when even that maps to none, as standard. Only the kind is given so: the app's log line says the message fell back.",
+          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning. Empty, a meaning no key maps is shown as notify.as.fallback's word is (warning when empty); when that word maps to no kind, as warning is (standard when empty); when even that maps to none, as standard. Only the kind is given so: the app's log line says the message fell back. The five named keys, notify.as.question.show, notify.as.success.show, notify.as.info.show, notify.as.warning.show and notify.as.error.show, also match this pattern but take their own default, as a key's properties entry comes first.",
           "$ref": "#/$defs/displayKind",
           "x-default": "notify-show-by-fallback"
         }

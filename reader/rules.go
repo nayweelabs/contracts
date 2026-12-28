@@ -55,7 +55,7 @@ const (
 
 // The rules mankit's notify keys that its code works out are read by, each from mankit's code as its Notifications epic (ai/epic/notifications c94354b) has it; a key written empty (null) or with a word the code does not take reads as that key's default, as the code reads it (notice/shown.go:291-308, value and setting).
 const (
-	// NotifyUndoPlaceByKind: a missing notify.arrange.undo.place is the place of the Undo's kind, notify.<kind>.place, the kind notify.arrange.undo.kind, toast when missing, and that place its own default when missing (notice/shown.go:257-282, Undo and look).
+	// NotifyUndoPlaceByKind: a missing notify.arrange.undo.place is the place of the Undo's kind, notify.<kind>.place, the kind notify.arrange.undo.kind, toast when missing, and that place its own default when missing (notice/shown.go:257-282, Undo and look). Fill gives only a missing key its value: a notify.arrange.undo.place written null stays null, and the app reads it as missing.
 	NotifyUndoPlaceByKind = "notify-undo-place-by-kind"
 	// NotifyUndoTimeFromToast: a missing notify.arrange.undo.time is notify.toast.time, 10s when missing, when the Undo's kind is toast; with question or standard no value, as the message stays until it is answered or closed (notice/shown.go:264-282, look).
 	NotifyUndoTimeFromToast = "notify-undo-time-from-toast"
