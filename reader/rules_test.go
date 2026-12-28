@@ -208,7 +208,7 @@ func TestFillByDesignerV9RulesSwitchOffByEnabled(t *testing.T) {
 }
 
 // designer/v8's and v9's rules that fill from the built-in tables beside their schemas (builtins.json), the file itself, the readings and the machine give what Designer gives; a field nothing gives a value for stays missing.
-func TestFillByDesignerV8Builtins(t *testing.T) {
+func TestFillByDesignerV8V9Builtins(t *testing.T) {
 	readings := map[string]any{
 		"hexagon": map[string]any{"inside": []any{"domain"}, "boundary": []any{"port"}, "adapter": []any{}, "outside": []any{}},
 	}

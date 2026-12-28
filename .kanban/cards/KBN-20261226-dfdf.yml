@@ -36,7 +36,7 @@ spec:
 
     ## Done when
 
-    - [x] Every card of the steps above is Done and the epic merges to main with the owner (contracts#337, released as v2.38.0). No new major.
+    - [x] Every card of the steps above is Done, and the epic merges to main with the owner through contracts#337; the release workflow cuts v2.38.0 when it merges. No new major.
 
   features:
     - id: rule-v3-schema
@@ -61,6 +61,8 @@ spec:
       what: 'Step 1.1g: designer/v9 level with main''s v8'
     - id: rule-v9-carried
       what: 'Step 1.1h: v9 upgrade knows carried findings'
+    - id: rule-v9-audit
+      what: 'Step 1.1i: audit fixes before 1.4'
   lifecycle:
     done_at: 2026-12-28T15:00:09.798Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

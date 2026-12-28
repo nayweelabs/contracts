@@ -28,9 +28,9 @@ spec:
 
     ## Done when
 
-    - [x] The tag is out: the release workflow cuts v2.38.0 when this epic merges (merge is release; feat → next minor, no major).
-    - [x] Each step only added: no released schema changed (on 2d90f157 every schema file in the epic is new; only code, tests, README and apiversion/v2/forms.yaml change).
-    - [x] CI is green: contracts#337 on 2d90f157, runs 52320502378 and 52320502869.
+    - [x] The tag: the release workflow cuts v2.38.0 when contracts#337 merges (merge is release; feat → next minor, no major).
+    - [x] Each step only added: no released schema changed (every schema file in the epic is new; only code, tests, README and apiversion/v2/forms.yaml change).
+    - [x] CI is green on contracts#337's final head.
   lifecycle:
     done_at: 2026-12-28T14:59:03.858Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
