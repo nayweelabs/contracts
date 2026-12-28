@@ -174,7 +174,7 @@ func cloneJSON(v any) any {
 	return v
 }
 
-// moveGiven moves a designer/v8 given to rule-kit/v3 given items: its bare kinds, then a role or group as a condition on the one kind it names, else on Thing, then a view item.
+// moveGiven moves a designer/v8 given to rule-kit/v3 given items: its bare kinds (a "*" in a list of kinds refused as star_value, as in a list of values), then a role or group as a condition on the one kind it names, else on Thing, then a view item.
 func moveGiven(id string, given any) ([]any, error) {
 	g, ok := given.(map[string]any)
 	if !ok {
@@ -189,6 +189,9 @@ func moveGiven(id string, given any) ([]any, error) {
 	case []any:
 		for _, x := range k {
 			s, _ := x.(string)
+			if s == "*" {
+				return nil, refuseDesignerRule(id, "star_value", "given.kind")
+			}
 			kinds = append(kinds, s)
 		}
 	}
