@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/testdata/shop/rule.schema.json",
+  "title": "shop rule",
+  "description": "A test-only product, shop, that shows how a product fills rule-kit/v3's product slot (D638): its rules are rule-kit/v3's rules, and its own actions in then's product key take the shape below. No real product's words are here.",
+  "$ref": "https://schemas.naywee.com/rule-kit/v3/rule.schema.json",
+  "$defs": {
+    "actions": {
+      "$dynamicAnchor": "productActions",
+      "description": "shop's own actions, the shape rule-kit/v3's productActions takes from the product.",
+      "type": "object",
+      "properties": {
+        "shelf": {
+          "description": "Where the thing shows on shop's shelf. Left out: where it was.",
+          "enum": [
+            "front",
+            "back"
+          ],
+          "x-missing": "none"
+        },
+        "stamp": {
+          "description": "A stamp shop prints on the thing. Left out: no stamp.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

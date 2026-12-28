@@ -28,7 +28,8 @@ var defaultsOn = []struct{ version, step string }{
 	{"problem/v3", "problem/v2-v3"},
 	{"designer/v8", "designer/v7-v8"},
 	{"designer/v8", "design-file/v5-v6"},
-	{"rule-kit/v3", ""},
+	{"rule-kit/v3", "rule-kit/v2-v3"},
+	{"rule-kit/v3", "rule-kit/v1-v3"},
 }
 
 // Each listed version's own schema files keep CT-RULE-7, and its upgrade step keeps what the old version read (CT-RULE-3): each testdata/defaults/steps/<step>/<case>.shortest.json, an old file with only what it needs, beside <case>.read.json, that file with every old default written out.
@@ -650,8 +651,20 @@ func decodeNumbers(b []byte) (any, error) {
 	return v, err
 }
 
-// within is whether every field of part is in whole, with the same value or, for a map, one within it.
+// within is whether every field of part is in whole, with the same value or, for a map, one within it, and for a list, the same number of items, each within its partner, so a default an old version reads inside a list item, such as rule-kit/v2's empty data of an event action, can be written out.
 func within(part, whole any) bool {
+	if items, ok := part.([]any); ok {
+		all, ok := whole.([]any)
+		if !ok || len(all) != len(items) {
+			return false
+		}
+		for i := range items {
+			if !within(items[i], all[i]) {
+				return false
+			}
+		}
+		return true
+	}
 	p, ok := part.(map[string]any)
 	if !ok {
 		return reflect.DeepEqual(part, whole)

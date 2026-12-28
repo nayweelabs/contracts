@@ -899,8 +899,19 @@
       },
       "additionalProperties": false
     },
+    "product": {
+      "description": "The product's own actions (D638): a map of one or more of them, each under its own key, all done, in the shape the product gives (productActions). rule-kit hands them to the product that carries it, which does them; rule-kit/v3 knows none of them and names no product word. A time a product action needs is inside its own value, as the product's shape says, never in a for beside it.",
+      "type": "object",
+      "minProperties": 1,
+      "$dynamicRef": "#productActions"
+    },
+    "productActions": {
+      "$dynamicAnchor": "productActions",
+      "description": "The shape of a product's own actions (D638), the way a product gives its kinds: rule-kit/v3 alone knows no product action, so here none is taken. A product with actions of its own gives their shape in the schema its rules are checked against, which refers to rule-kit/v3's rule or then by $ref: a $defs entry there with \"$dynamicAnchor\": \"productActions\" holds in this one's place, and lists each action with its description and marker, closed (CT-RULE-4). Rules with no product key read the same with or without it.",
+      "not": {}
+    },
     "thenItem": {
-      "description": "One action of then: exactly one action key (N3), run in order. Only looks, look, animate and badge may have a for beside them (the design's then table); notify, the four meaning keys, run and event never do.",
+      "description": "One action of then: exactly one action key (N3), run in order. Only looks, look, animate and badge may have a for beside them (the design's then table); notify, the four meaning keys, run, event and product never do.",
       "oneOf": [
         {
           "description": "A then item that wears a look (9a, the written default).",
@@ -1163,11 +1174,25 @@
             }
           },
           "additionalProperties": false
+        },
+        {
+          "description": "A then item that does the product's own actions (D638).",
+          "type": "object",
+          "required": [
+            "product"
+          ],
+          "properties": {
+            "product": {
+              "description": "Do the product's own actions (D638).",
+              "$ref": "#/$defs/product"
+            }
+          },
+          "additionalProperties": false
         }
       ]
     },
     "then": {
-      "description": "What the rule does, in order. A list holds one action per item (looks, look, animate, badge, notify, the four meaning keys, run, event); looks, look, animate and badge may have an optional for. A map with no list (11d) is one item, its for its helper, and several action keys in it all happen, like a list (decided 25 Dec); then: {} is switched off. A state rule gives looks, animate and badge with no for; a moment rule may notify, run, send an event, and give looks that say for.",
+      "description": "What the rule does, in order. A list holds one action per item (looks, look, animate, badge, notify, the four meaning keys, run, event, and product for the product's own actions, D638); looks, look, animate and badge may have an optional for. A map with no list (11d) is one item, its for its helper, and several action keys in it all happen, like a list (decided 25 Dec); then: {} is switched off. A state rule gives looks, animate and badge with no for; a moment rule may notify, run, send an event, and give looks that say for.",
       "anyOf": [
         {
           "description": "The actions, in order.",
@@ -1234,6 +1259,11 @@
             "event": {
               "description": "Send a CloudEvent. Left out: not done.",
               "$ref": "#/$defs/event",
+              "x-missing": "none"
+            },
+            "product": {
+              "description": "Do the product's own actions (D638). Left out: none done.",
+              "$ref": "#/$defs/product",
               "x-missing": "none"
             },
             "for": {

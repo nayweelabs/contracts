@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: sold-out-to-the-back
+spec:
+  given: Card
+  when:
+    status: sold-out
+  then:
+    - looks: warning
+    - product: { shelf: back, stamp: sold out }
