@@ -89,11 +89,11 @@
                     "const": "fill"
                   },
                   "color": {
-                    "description": "The part's colour by name, as the look's parts write it (defs colorName).",
+                    "description": "The part's colour by name, as the draft look's resolved parts write it (data.look.resolved, its bases followed; defs colorName).",
                     "$ref": "defs.schema.json#/$defs/colorName"
                   },
                   "fill": {
-                    "description": "The fill's colour by name, as the look's parts write it (defs colorName).",
+                    "description": "The fill's colour by name, as the draft look's resolved parts write it (data.look.resolved, its bases followed; defs colorName).",
                     "$ref": "defs.schema.json#/$defs/colorName"
                   },
                   "mode": {
