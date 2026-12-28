@@ -37,11 +37,11 @@ spec:
 
     ## Done when
 
-    - [ ] A look with `animate` or `pulse` is refused in v8.
-    - [ ] An Animation file with motion, speed, strength, repeat and base is valid; one with `rest`, or motion flow or dot, is refused.
-    - [ ] The drift test fails when a property is added to looks but not to animations.
-    - [ ] partSource accepts {animation} and {own, animation}, and still refuses {look} alone and {}.
-    - [ ] CI is green, and scotty's OK is on the PR.
+    - [x] A look with `animate` or `pulse` is refused in v8.
+    - [x] An Animation file with motion, speed, strength, repeat and base is valid; one with `rest`, or motion flow or dot, is refused.
+    - [x] The drift test fails when a property is added to looks but not to animations.
+    - [x] partSource accepts {animation} and {own, animation}, and still refuses {look} alone and {}.
+    - [x] CI is green, and scotty's OK is on the PR.
 
     ## Open
 
