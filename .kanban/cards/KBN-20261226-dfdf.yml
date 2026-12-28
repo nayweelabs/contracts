@@ -57,3 +57,5 @@ spec:
       what: 'Step 1.1e: then writes look: by default'
     - id: rule-v3-tidy
       what: 'Step 1.1f: review leftovers from #356 and #357'
+    - id: v9-v8-level
+      what: 'Step 1.1g: designer/v9 level with main''s v8'
