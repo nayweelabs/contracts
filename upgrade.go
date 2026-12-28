@@ -1162,7 +1162,7 @@ const designerV9 = "naywee/designer/app/v9"
 
 // UpgradeDesignerV9 is the step from designer/app/v8 to v9: each answer keeps its data and takes v9's form and contract, and the design form inside it moves from design/v6 to design/v7, which adds only optional fields (metadata created and changed, a new event type).
 // The rules an answer carries move to rule-kit/v3's given, when and then by the design's 7.3 table (DesignerRulesV9): a Config's rules in use, and the rules of each definitions.yml an answer carries whole. A finding's linkedBy reads about links only (7.3), so the step must know which kinds are findings: a Config says it in its kinds (finding); in another answer each carried definitions.yml says it with its kinds and designer/v8's built-in kinds (definitionsFindingsV8), such as the Blocker of the rule blocker-linked migrate writes into every design. A linkedBy kind neither says is refused (linked_kind).
-// A look's mark, a style's parts and ruleLook, and a look with no motion beside its own animation file are v8's in v9, so the step keeps them as written.
+// A look's mark, a style's parts and ruleLook, and a look with no motion beside its own animation file are v8's in v9, so the step keeps them as written; so are a Look's givenBy and a LookDraft's contrast (#368), and a thing's own ui-design.animation and a rule's then.animation (#370), which stays then.animation, the key rule-kit/v3 writes (D763).
 // A rule the table cannot move refuses the answer with a RuleRefused, its code one of designerRuleV9Codes; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV7.
 func UpgradeDesignerV9(v8 []byte) ([]byte, error) {
 	var doc map[string]any
