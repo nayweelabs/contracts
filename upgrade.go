@@ -924,6 +924,7 @@ const designerV8 = "naywee/designer/app/v8"
 // The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v5 to design/v6; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV6Folded.
 // The one default v8 changes is an untyped Link's type, about at a finding (link-type-by-ends, defs link.type). The limit: an answer's Link holds no from, and the step cannot see a design's features.edges, so it cannot write out the type a v7 label gave; a Link the step moves keeps no type, as written. The file step, which reads the design whole, writes it out.
 // A look's mark (v8 defs originMark) says overridden where v7 said custom, replaces built-in, so the step writes each LookList row's, a Look's and a LookDraft's look's mark anew.
+// A v8 look says nothing about motion (D671, D672): the step drops pulse and animate from a look's properties (a Config's styles, a Look's and a LookDraft's look, own and resolved), and rest from each resolved animation (a Board's and a LookDraft's drawn styles, a Config's kindStyles). A resolved animation of kind idle, flow or dot goes whole, as idle already means still and flow and dot are no motion until the Flow redesign (D679, D712). These answers are views a v8 Designer works out again, so nothing is lost; the files are moved by nw-designer project migrate. The step moves nothing else.
 func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := decodeAsWritten(v7, &doc); err != nil {
@@ -957,6 +958,7 @@ func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 	}
 	doc["data"] = swapForm(doc["data"], designFormV5, designFormV6)
 	upLookMarks(kind, doc["data"])
+	upLookMotion(kind, doc["data"])
 	doc["apiVersion"] = designerV8
 	source, ok := doc["source"].(map[string]any)
 	if !ok {
@@ -982,6 +984,66 @@ func upLookMarks(kind string, data any) {
 		if look, ok := l.(map[string]any); ok && look["mark"] == "custom, replaces built-in" {
 			look["mark"] = "overridden"
 		}
+	}
+}
+
+// upLookMotion drops pulse and animate from each look's properties a Config, Look or LookDraft carries, and rest from each resolved animation of a Board's, a LookDraft's and a Config's styles, or the whole animation when its kind is idle, flow or dot.
+func upLookMotion(kind string, data any) {
+	d, _ := data.(map[string]any)
+	dropMotion := func(v any) {
+		if parts, ok := v.(map[string]any); ok {
+			delete(parts, "pulse")
+			delete(parts, "animate")
+		}
+	}
+	dropRest := func(v any) {
+		if style, ok := v.(map[string]any); ok {
+			if animate, ok := style["animate"].(map[string]any); ok {
+				switch animate["kind"] {
+				case "idle", "flow", "dot":
+					delete(style, "animate")
+				default:
+					delete(animate, "rest")
+				}
+			}
+		}
+	}
+	dropDrawnRest := func(v any) {
+		views, _ := v.(map[string]any)
+		for _, things := range views {
+			byID, _ := things.(map[string]any)
+			for _, t := range byID {
+				if element, ok := t.(map[string]any); ok {
+					dropRest(element["style"])
+				}
+			}
+		}
+	}
+	look := func(v any) {
+		if l, ok := v.(map[string]any); ok {
+			dropMotion(l["own"])
+			dropMotion(l["resolved"])
+		}
+	}
+	switch kind {
+	case "Config":
+		styles, _ := d["styles"].(map[string]any)
+		for _, s := range styles {
+			if style, ok := s.(map[string]any); ok {
+				dropMotion(style["properties"])
+			}
+		}
+		kindStyles, _ := d["kindStyles"].(map[string]any)
+		for _, s := range kindStyles {
+			dropRest(s)
+		}
+	case "Look":
+		look(d)
+	case "LookDraft":
+		look(d["look"])
+		dropDrawnRest(d["wears"])
+	case "Board":
+		dropDrawnRest(d["styles"])
 	}
 }
 

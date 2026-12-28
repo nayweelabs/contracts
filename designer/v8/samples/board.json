@@ -1525,8 +1525,7 @@
               "kind": "glow",
               "speed": "normal",
               "strength": "medium",
-              "repeat": "forever",
-              "rest": "none"
+              "repeat": "forever"
             }
           },
           "marginPx": 21,
