@@ -523,7 +523,7 @@
       ]
     },
     "when": {
-      "description": "The moment the rule acts: at most one on… event, plus conditions checked at that moment, all AND. when: always (7a, the written default) is a state: the rule acts as long as given holds, and then gives looks, animate and badge only. An empty when (7b) or no when (7c) means the same. One item needs no list; a list holds items (2b); a map with no dashes (2c) is the same as the list, all its keys AND. always stands alone, never beside an event or in a list.",
+      "description": "The moment the rule acts: at most one on… event, plus conditions checked at that moment, all AND. when: always (7a, the written default) is a state: the rule acts as long as given holds, and then gives a look, an animation or a badge only. An empty when (7b) or no when (7c) means the same. One item needs no list; a list holds items (2b); a map with no dashes (2c) is the same as the list, all its keys AND. always stands alone, never beside an event or in a list.",
       "anyOf": [
         {
           "description": "An empty when (7b): the same as always.",
