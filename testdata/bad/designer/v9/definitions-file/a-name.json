@@ -1,0 +1,9 @@
+{
+  "apiVersion": "naywee/designer/design/v7",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions",
+    "name": "DEF-1"
+  },
+  "spec": {}
+}
