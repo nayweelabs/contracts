@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "designer/v6's board data (designer/v6/board.schema.json), each field referred to there, but its styles are on designer/v7 defs elementStyle, with each thing's animation resolved, and its components and groups are on designer/v7 defs component and group, so each Link that leaves one may say its type; its legs and findings are on designer/v7 defs leg and blockFindings, so a Link that says a type is read by it, a leg riding a flow Link and a block's findings tied by about Links, and a Link with no type by its label, as before.",
+          "description": "designer/v6's board data (designer/v6/board.schema.json), each field referred to there, but its styles are on designer/v8 defs elementStyle, with each thing's animation resolved, and its components and groups are on designer/v7 defs component and group, so each Link that leaves one may say its type; its legs and findings are on designer/v7 defs leg and blockFindings, so a Link that says a type is read by it, a leg riding a flow Link and a block's findings tied by about Links, and a Link with no type by its label, as before.",
           "type": "object",
           "properties": {
             "contents": {
@@ -268,7 +268,7 @@
               }
             },
             "styles": {
-              "description": "designer/v6 board's styles, as their description says, each thing's style on designer/v7 defs elementStyle, so a box or a line carries the animation it draws, resolved, and the page draws every animation from this one place.",
+              "description": "designer/v6 board's styles, as their description says, each thing's style on designer/v8 defs elementStyle, so a box or a line carries the animation it draws, resolved, and where each drawn part came from, and the page draws every animation from this one place.",
               "type": "object",
               "additionalProperties": {
                 "description": "One view's things, by id.",
