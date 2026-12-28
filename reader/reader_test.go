@@ -3,12 +3,14 @@ package reader_test
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
 
+	"go.naywee.com/contracts/v2"
 	"go.naywee.com/contracts/v2/reader"
 )
 
@@ -254,6 +256,106 @@ func TestLoadFromContracts(t *testing.T) {
 		t.Fatal(err)
 	}
 	sameJSON(t, got, `{"from":"a","to":"b"}`)
+}
+
+// shopSchema is the test product shop's rule schema (D638), read with rule-kit/v3's closure: shop refers to rule-kit/v3's rule by $ref and gives its own actions' shape under the productActions $dynamicAnchor.
+func shopSchema(t *testing.T) *reader.Schema {
+	t.Helper()
+	_, schemas, err := contracts.Closure("rule-kit/v3/rule.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	text, err := os.ReadFile(filepath.Join("..", "testdata", "rule-kit", "v3", "product-actions", "shop-rule.schema.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	const shop = "https://schemas.naywee.com/testdata/shop/rule.schema.json"
+	schemas[shop] = text
+	s, err := reader.New(shop, schemas)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+// valueAt is the value at a JSON pointer's tokens in the JSON text got.
+func valueAt(t *testing.T, got []byte, tokens ...any) any {
+	t.Helper()
+	var v any
+	if err := json.Unmarshal(got, &v); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range tokens {
+		switch k := k.(type) {
+		case string:
+			v = v.(map[string]any)[k]
+		case int:
+			v = v.([]any)[k]
+		}
+	}
+	return v
+}
+
+// A product's own action reads with the product's shape, bound from the root's dynamic scope: notify beside it keeps its default, and the product action's own default is filled, in the list form and in the map form; Same and Changes read them the same way.
+func TestFillReadsAProductsOwnActions(t *testing.T) {
+	s := shopSchema(t)
+	const head = `{"apiVersion":"naywee/rule-kit/rule/v3","kind":"Rule","metadata":{"id":"r"},"spec":{"given":"Card","when":"onCreate","then":`
+	for _, c := range []struct {
+		name, then, filled string
+		notify, product    []any
+	}{
+		{"in a list", `[{"notify":{"text":"hi"}},{"product":{"stamp":"sold out"}}]`, `[{"notify":{"text":"hi","as":"info"}},{"product":{"stamp":"sold out","shelf":"front"}}]`, []any{0, "notify"}, []any{1, "product"}},
+		{"in the map", `{"notify":{"text":"hi"},"product":{"stamp":"sold out"}}`, `{"notify":{"text":"hi","as":"info"},"product":{"stamp":"sold out","shelf":"front"}}`, []any{"notify"}, []any{"product"}},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			thing := []byte(head + c.then + `}}`)
+			got, err := s.Fill(thing, nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			at := func(path []any, key string) any {
+				return valueAt(t, got, append(append([]any{"spec", "then"}, path...), key)...)
+			}
+			if as := at(c.notify, "as"); as != "info" {
+				t.Errorf("notify as %v, want info", as)
+			}
+			if shelf := at(c.product, "shelf"); shelf != "front" {
+				t.Errorf("product shelf %v, want front", shelf)
+			}
+			same, err := s.Same(thing, []byte(head+c.filled+`}}`), reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !same {
+				t.Error("the rule and the rule with its defaults written do not read the same")
+			}
+			pointer := func(path []any, key string) string {
+				p := "/spec/then"
+				for _, k := range append(path, key) {
+					p += "/" + fmt.Sprint(k)
+				}
+				return p
+			}
+			for _, set := range []struct {
+				pointer string
+				value   any
+				changes bool
+			}{
+				{pointer(c.notify, "as"), "info", false},
+				{pointer(c.notify, "as"), "warning", true},
+				{pointer(c.product, "shelf"), "front", false},
+				{pointer(c.product, "shelf"), "back", true},
+			} {
+				changes, err := s.Changes(thing, nil, set.pointer, set.value, reader.Around{})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if changes != set.changes {
+					t.Errorf("%s set to %v: changes %v, want %v", set.pointer, set.value, changes, set.changes)
+				}
+			}
+		})
+	}
 }
 
 // A filled value the schema refuses at that point is never given: design.yml and definitions.yml take no name, so name-from-id fills none there, while a resource of any other kind still reads its id as its name.

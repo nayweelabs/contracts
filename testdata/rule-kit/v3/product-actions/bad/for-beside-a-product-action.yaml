@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: front-for-a-while
+spec:
+  given: Card
+  when: onCreate
+  then:
+    - product: { shelf: front }
+      for: 3s

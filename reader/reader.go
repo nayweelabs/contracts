@@ -6,7 +6,9 @@
 //
 // Where a value is read: a present key takes its properties schema and each patternProperties schema whose pattern matches it, and an additionalProperties schema only where neither does, as JSON Schema reads them, schema object by schema object; a list entry takes its prefixItems schema, and items past them. When two schemas read together give one missing field different values, the first one read wins: a schema before its $ref, its allOf and its branches, depth first.
 //
-// Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a filled field is left out where a not of the schemas holding for its object refuses it, but no other keyword is judged, nor a not on an object holding it, so a field such a not refuses is still filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else.
+// Dynamic anchors: a $dynamicRef is read as a $ref to the anchor it names, and each $dynamicAnchor the root's file holds is the one read in every file the root reaches, branches and their checks included, as JSON Schema reads the outermost resource in the dynamic scope, and evaluation starts at the root. So a product's schema that holds an anchor and refers to a shared schema by $ref fills its own shape where the shared schema's $dynamicRef stands (rule-kit/v3's productActions, D638).
+//
+// Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a filled field is left out where a not of the schemas holding for its object refuses it, but no other keyword is judged, nor a not on an object holding it, so a field such a not refuses is still filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else; a $dynamicAnchor is taken from the root's file, else where its $dynamicRef names it, never from a file between them.
 //
 // Inputs: what Fill, Full, Changes and MoveUp give depends only on the thing, its schema, the up Step that Fill, Changes and MoveUp take, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. The Step is contracts' own upgrade steps (such as UpgradeDesignerV8), run in turn for an older thing, never product logic. Around holds data only, never a func, and Readings holds JSON values only, what encoding/json decodes into an any (map[string]any, []any, string, float64 or json.Number, bool, nil), never a Go type of a product, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
 //
@@ -104,6 +106,7 @@ func New(root string, schemas map[string]json.RawMessage) (*Schema, error) {
 	if _, err := s.node(s.root); err != nil {
 		return nil, err
 	}
+	s.bind()
 	s.compiler = jsonschema.NewCompiler()
 	s.compiler.DefaultDraft(jsonschema.Draft2020)
 	s.compiler.UseLoader(loaderOf(s.docs))
@@ -566,12 +569,14 @@ func (s *Schema) together(ps []place, v any, present bool) ([]schema, error) {
 		}
 		all = append(all, schema{p, n})
 		var next []place
-		if ref, ok := n["$ref"].(string); ok {
-			to, err := s.resolve(p, ref)
-			if err != nil {
-				return err
+		for _, kw := range []string{"$ref", "$dynamicRef"} {
+			if ref, ok := n[kw].(string); ok {
+				to, err := s.resolve(p, ref)
+				if err != nil {
+					return err
+				}
+				next = append(next, to)
 			}
-			next = append(next, to)
 		}
 		for i := range asList(n["allOf"]) {
 			next = append(next, p.at("allOf", strconv.Itoa(i)))
@@ -664,7 +669,7 @@ func (s *Schema) node(p place) (map[string]any, error) {
 	return m, nil
 }
 
-// resolve is the place a $ref in the schema at from names, against its file's $id.
+// resolve is the place a $ref or $dynamicRef in the schema at from names, against its file's $id: a fragment is a JSON pointer, or the name of an $anchor or $dynamicAnchor in that file.
 func (s *Schema) resolve(from place, ref string) (place, error) {
 	baseText := from.file
 	if doc, ok := s.docs[from.file].(map[string]any); ok {
@@ -683,7 +688,84 @@ func (s *Schema) resolve(from place, ref string) (place, error) {
 	u := base.ResolveReference(r)
 	pointer := u.Fragment
 	u.Fragment, u.RawFragment = "", ""
+	if pointer != "" && !strings.HasPrefix(pointer, "/") {
+		at, ok := anchored(s.docs[u.String()], "", pointer)
+		if !ok {
+			return place{}, fmt.Errorf("%s#%s: %s names no anchor in %s", from.file, from.pointer, ref, u.String())
+		}
+		pointer = at
+	}
 	return place{u.String(), pointer}, nil
+}
+
+// bind makes each $dynamicAnchor the root's file holds the one every other file reads: a same-named $dynamicAnchor there takes the root's by $ref, so Fill and the compiled checks of branches both read the root's anchor, as the outermost resource in the dynamic scope wins.
+func (s *Schema) bind() {
+	roots := map[string]string{}
+	anchors(s.docs[s.root.file], "", func(name, pointer string, _ map[string]any) {
+		if _, ok := roots[name]; !ok {
+			roots[name] = pointer
+		}
+	})
+	if len(roots) == 0 {
+		return
+	}
+	for address, doc := range s.docs {
+		if address == s.root.file {
+			continue
+		}
+		var bound []map[string]any
+		anchors(doc, "", func(name, _ string, n map[string]any) {
+			if _, ok := roots[name]; ok {
+				bound = append(bound, n)
+			}
+		})
+		for _, n := range bound {
+			name := n["$dynamicAnchor"].(string)
+			clear(n)
+			n["$dynamicAnchor"] = name
+			n["$ref"] = s.root.file + "#" + (&url.URL{Fragment: roots[name]}).EscapedFragment()
+		}
+	}
+}
+
+// anchors calls found with each schema object under v, at pointer, that holds a $dynamicAnchor, in key order; it goes no deeper into one that does.
+func anchors(v any, pointer string, found func(name, pointer string, n map[string]any)) {
+	switch t := v.(type) {
+	case map[string]any:
+		if name, ok := t["$dynamicAnchor"].(string); ok {
+			found(name, pointer, t)
+			return
+		}
+		for _, k := range sortedNames(t) {
+			anchors(t[k], pointer+"/"+jsonptr.Escape(k), found)
+		}
+	case []any:
+		for i, x := range t {
+			anchors(x, pointer+"/"+strconv.Itoa(i), found)
+		}
+	}
+}
+
+// anchored is the pointer to the schema object in v that names anchor by $anchor or $dynamicAnchor.
+func anchored(v any, pointer, anchor string) (string, bool) {
+	switch t := v.(type) {
+	case map[string]any:
+		if t["$anchor"] == anchor || t["$dynamicAnchor"] == anchor {
+			return pointer, true
+		}
+		for _, k := range sortedNames(t) {
+			if p, ok := anchored(t[k], pointer+"/"+jsonptr.Escape(k), anchor); ok {
+				return p, true
+			}
+		}
+	case []any:
+		for i, x := range t {
+			if p, ok := anchored(x, pointer+"/"+strconv.Itoa(i), anchor); ok {
+				return p, true
+			}
+		}
+	}
+	return "", false
 }
 
 // decode is the one JSON value in b, numbers as json.Number; anything after it is an error.
