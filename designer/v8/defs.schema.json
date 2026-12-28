@@ -29,7 +29,7 @@
   "additionalProperties": false,
   "$defs": {
     "animationId": {
-      "description": "An animation, by one definition for every field that names one (an Animation's base, partSource's animation): a built-in animation by its word, or a custom animation by its id, the metadata.id of an Animation in the same project (a resource id, ADR-ID-2), filed as animation/<id>.yml. The built-ins are pulse (the edge pulses), glow (a soft light in the thing's own border colour grows and fades), blink (the whole thing fades to about a quarter strength and back) and blocked, which pulses and sets border-color bad, with no fallback colour, so a Blocked box stays red, standing still too (D679). A built-in never changes; an animation file whose name is a built-in's word overrides it wherever the word is named, so an animation is built-in, overridden or custom as a look is (originMark, D632, D634). The word is open, as a built-in look's is (lookId): a word or an id nobody defines is a problem of level notice naming it, never a schema error, so the schema refuses only a value of the wrong shape, and flow and dot, which are no animation (D679).",
+      "description": "An animation, by one definition for every field that names one (an Animation's base, partSource's animation): a built-in animation by its word, or a custom animation by its id, the metadata.id of an Animation in the same project (a resource id, ADR-ID-2), filed as animation/<id>.yml. The built-ins are pulse (the edge pulses), glow (a soft light in the thing's own border colour grows and fades), blink (the whole thing fades to about a quarter strength and back) and blocked, which pulses and sets border-color bad, with no fallback colour, so a Blocked box stays red, standing still too (D672, D679). A built-in never changes; an animation file whose name is a built-in's word overrides it wherever the word is named, so an animation is built-in, overridden or custom as a look is (originMark, D632, D634). The word is open, as a built-in look's is (lookId): a word or an id nobody defines is a problem of level notice naming it, never a schema error, so the schema refuses only a value of the wrong shape, and flow and dot, which are no animation (D679).",
       "anyOf": [
         {
           "description": "A custom animation, by its id (designer/v4 defs resourceId).",
@@ -215,18 +215,15 @@
       "$ref": "#/$defs/styleParts"
     },
     "animationResolved": {
-      "description": "How a box or a line moves on the board, worked out by e-designer from the animation it wears (animationId): a built-in, or a custom animation followed through its bases to the built-in they end in, every step filled from its bases and the built-in defaults. It exists so the page draws every animation in one place, custom steps included, and never reads an animation file or decides a default. Every field is given. It holds only the motion: the look properties an animation sets are already laid into the style it sits in (boxStyle, lineStyle), so a thing standing still for reduced motion keeps them. Absent on a style, the thing stands still.",
+      "description": "How a box or a line moves on the board, worked out by e-designer from the animation it wears (animationId): a built-in, or a custom animation filled from its base, if it names one, followed to the end of its bases, and the built-in defaults. An animation's base is optional: one with none moves only by its own motion. It exists so the page draws every animation in one place, custom steps included, and never reads an animation file or decides a default. Every field is given. It holds only the motion: the look properties an animation sets are already laid into the style it sits in (boxStyle, lineStyle), so a thing standing still for reduced motion keeps them. Absent on a style, the thing stands still, so no kind says still.",
       "type": "object",
       "properties": {
         "kind": {
-          "description": "The built-in kind the animation ends in: idle (still), pulse (the edge pulses), glow (a soft light in the thing's own border colour grows and fades), blink (the whole thing fades to about a quarter strength and back), flow (dashes run along the line) or dot (a dot travels from one end to the other); flow and dot are a line's alone.",
+          "description": "How it moves: pulse (the edge pulses), glow (a soft light in the thing's own border colour grows and fades) or blink (the whole thing fades to about a quarter strength and back), the same on a box and a line. flow and dot are no motion and are refused (D679); still is no kind, as a thing that stands still has no animate.",
           "enum": [
-            "idle",
             "pulse",
             "glow",
-            "blink",
-            "flow",
-            "dot"
+            "blink"
           ]
         },
         "speed": {
@@ -362,24 +359,8 @@
           "default": false
         },
         "animate": {
-          "description": "How the box moves, resolved (animationResolved): never flow or dot, a line's alone. Given only when the box wears an animation: absent, the box stands still.",
-          "allOf": [
-            {
-              "$ref": "#/$defs/animationResolved"
-            },
-            {
-              "properties": {
-                "kind": {
-                  "not": {
-                    "enum": [
-                      "flow",
-                      "dot"
-                    ]
-                  }
-                }
-              }
-            }
-          ],
+          "description": "How the box moves, resolved (animationResolved). Given only when the box wears an animation: absent, the box stands still.",
+          "$ref": "#/$defs/animationResolved",
           "x-missing": "none"
         }
       },
