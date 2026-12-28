@@ -1305,6 +1305,12 @@
             },
             "text-color": {
               "rule": "blocks-plain"
+            },
+            "border-width": {
+              "animation": {
+                "id": "blocked",
+                "rule": "blocks-plain"
+              }
             }
           },
           "ruleLook": {

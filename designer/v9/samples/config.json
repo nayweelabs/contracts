@@ -800,9 +800,7 @@
       },
       "held-up": {
         "properties": {
-          "edge-color": "bad",
-          "pulse": true,
-          "animate": "pulse"
+          "edge-color": "bad"
         },
         "source": "design"
       }

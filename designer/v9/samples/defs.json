@@ -2,12 +2,10 @@
   "lookParts": {
     "base": "kind-block",
     "edge-color": "good",
-    "animate": "flow",
-    "description": "Work moving along this line."
+    "description": "A line the work runs along."
   },
   "styleProperties": {
-    "border-color": "caution",
-    "animate": "0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c"
+    "border-color": "caution"
   },
   "elementStyle": {
     "style": {
@@ -16,11 +14,10 @@
       "line-width": "normal",
       "fade": "none",
       "animate": {
-        "kind": "flow",
+        "kind": "glow",
         "speed": "normal",
         "strength": "medium",
-        "repeat": "forever",
-        "rest": "thicker-line"
+        "repeat": "forever"
       }
     },
     "applied": [],
