@@ -29,9 +29,9 @@ spec:
     - Board data (partSource from contracts#358):
       - animationSource.id points at the animation id def;
       - partSource also takes `{animation}` over the built-in base and `{own, animation}` over an own inline value;
-      - animationResolved loses `rest`.
+      - animationResolved loses `rest`, and its kind is narrowed to pulse, glow and blink.
     - The samples and good and bad cases follow.
-    - The forms.yaml note says what changes, and that the step from app/v7 moves nothing (migrate's N4 does).
+    - The forms.yaml note says what changes, and that the step from app/v7 drops a look's pulse and animate, a resolved animation's rest, and a whole animate of kind idle, flow or dot (D709, D712); the files are moved by migrate (N4).
 
     Out: `animation` on rules and things (N1b), Designer Go code (N2–N4).
 
