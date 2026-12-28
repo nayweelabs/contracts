@@ -23,9 +23,11 @@ const LinkTypeByEnds = "link-type-by-ends"
 
 // The rules Designer's fields that its code works out are read by, each from Designer's code as e-designer d306d061b has it; the field's description names the line.
 const (
-	// NameFromID: a resource's missing name is its id (src/cli/internal/design/resource.go:79-85, Name).
+	// NameFromID was a rule that gave a resource's missing name as its id; no rule of that name is read any more, as designer/v8's resourceName refuses an id-shaped name.
+	//
+	// Deprecated: no designer/v8 field uses it.
 	NameFromID = "name-from-id"
-	// NameOfEntry: a missing field is the key its thing is filed under in the object holding it, as a feature's label is its name (src/board/web/components/Inspector.tsx:271) and a property's key its name (src/cli/internal/definitions/raw.go:217-227, KeyOf).
+	// NameOfEntry: a missing field is the key its thing is filed under in the object holding it, as a feature's label is its name (src/board/web/components/Inspector.tsx:271) and a property's key its name (src/cli/internal/definitions/raw.go:219-229, KeyOf).
 	NameOfEntry = "name-of-entry"
 	// AllWhenAbsent: a missing list means every one there is, now and later, which no list written out says, so the field stays missing (src/cli/internal/design/board.go:406-413, drawsOf: none written draws every kind).
 	AllWhenAbsent = "all-when-absent"
@@ -35,9 +37,9 @@ const (
 	SendMethodFromInitial = "send-method-from-initial"
 	// ReasonFromRequires: a feature's missing reason is "needs <the kinds it requires that the design does not declare>, which this design does not declare", the built-in kinds declared too; none when it lacks nothing or shows invisible (src/cli/internal/definitions/unavailable.go:15-41).
 	ReasonFromRequires = "reason-from-requires"
-	// OutputFromClass: a kind's missing output is its built-in kind's when the schema is written without a class, so it amends it; else id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:194-215 and 230-247).
+	// OutputFromClass: a kind's missing output is its built-in kind's when the schema is written without a class, so it amends it; else id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:196-217 and 249-266).
 	OutputFromClass = "output-from-class"
-	// AmendsBuiltinKind: a schema written without a class amends the built-in kind of its key field by field, so a field it leaves out is the built-in kind's: its label, order, namePrefix, meaning, sections or properties (src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment). A schema written with a class is the whole kind, and so is one whose key is no built-in kind: its label is the kind (kindresolved.go:54-57), its order its place among the built-in kinds, none for a design's own kind, which follows them in its file's order that a decoded object does not keep (kindresolved.go:58-61), and every other field none. Whether class is written is read, never a class filled in.
+	// AmendsBuiltinKind: a schema written without a class amends the built-in kind of its key field by field, so a field it leaves out is the built-in kind's: its label, order, namePrefix, meaning, sections or properties (src/cli/internal/definitions/raw.go:136-139 and 249-266, amendment). A schema written with a class is the whole kind, and so is one whose key is no built-in kind: its label is the kind (kindresolved.go:54-57), its order its place among the built-in kinds, none for a design's own kind, which follows them in its file's order that a decoded object does not keep (kindresolved.go:58-61), and every other field none. Whether class is written is read, never a class filled in.
 	AmendsBuiltinKind = "amends-builtin-kind"
 	// BuiltinOfKind: a missing field is the built-in table's value for the key its thing is filed under, a section's icon or a kind's box parts; a key the table lacks takes the design's own default entry's, else the table's default, else none (src/cli/internal/definitions/kindresolved.go:133-137, src/cli/internal/design/resolved.go:272-283).
 	BuiltinOfKind = "builtin-of-kind"
@@ -54,7 +56,6 @@ const (
 // ruleOf is every rule an x-default may name, by its name, the one home of each.
 var ruleOf = map[string]Rule{
 	LinkTypeByEnds:        linkTypeByEnds,
-	NameFromID:            nameFromID,
 	NameOfEntry:           nameOfEntry,
 	AllWhenAbsent:         allWhenAbsent,
 	EarlierRuleValue:      earlierRuleValue,
@@ -88,12 +89,6 @@ func linkTypeByEnds(holder map[string]any, around Around) (any, bool) {
 		return t.Type, true
 	}
 	return nil, false
-}
-
-// nameFromID is the holder's id, as Designer's Name falls back to ID.
-func nameFromID(holder map[string]any, _ Around) (any, bool) {
-	id, _ := holder["id"].(string)
-	return id, id != ""
 }
 
 // nameOfEntry is the key the holder is filed under in the object holding it; none in a list or at the root.
@@ -283,7 +278,7 @@ func amendsBuiltinKind(holder map[string]any, around Around) (any, bool) {
 	return nil, false
 }
 
-// builtinOfKind is the built-in table's value of the missing field for the holder's key; a key it lacks takes the design's own default entry's value, then the table's default. A kind's box parts are keyed by the kind lowercased, the design's own entries too, as Designer folds ui.node keys (src/cli/internal/design/board.go:448-450, uiKind); a section's id is taken as written (definitions/kindresolved.go:133-137).
+// builtinOfKind is the built-in table's value of the missing field for the holder's key; a key it lacks takes the design's own default entry's value, then the table's default. A kind's box parts are keyed by the kind lowercased, the design's own entries too, as Designer folds ui.node keys (src/cli/internal/design/board.go:464-465, uiKind), and taken as written (resolved.go:194-199); a section's id is taken as written (definitions/kindresolved.go:133-137).
 func builtinOfKind(_ map[string]any, around Around) (any, bool) {
 	key, fold := around.key, around.field == "parts"
 	if fold {
@@ -305,34 +300,11 @@ func builtinOfKind(_ map[string]any, around Around) (any, bool) {
 			}
 			own, _ := around.up[0][name].(map[string]any)
 			if v, ok := own[around.field]; ok {
-				if fold {
-					return labelsForTags(v), true
-				}
 				return clone(v), true
 			}
 		}
 	}
 	return builtin(around, around.field, "default")
-}
-
-// labelsForTags is written box parts as Designer draws them: tags, which drew the written labels in designer/v2, is labels, dropped where labels is listed too (src/cli/internal/design/resolved.go:75-91, 219-222).
-func labelsForTags(parts any) any {
-	list, _ := parts.([]any)
-	if !slices.Contains(list, any("tags")) {
-		return clone(parts)
-	}
-	labelled := slices.Contains(list, any("labels"))
-	out := []any{}
-	for _, p := range list {
-		switch {
-		case p != "tags":
-			out = append(out, p)
-		case !labelled:
-			out = append(out, "labels")
-			labelled = true
-		}
-	}
-	return out
 }
 
 // bandsFromReadings is the built-in bands, each with the roles the readings cast in its part; with no readings the roles are not known, so it fills nothing.
@@ -392,7 +364,7 @@ func (t LinkType) About() bool { return t.about }
 // Flow is whether the link is a hop the checks follow (call graph, coverage, hexagon, legs).
 func (t LinkType) Flow() bool { return t.flow }
 
-// LinkTypeOf is the one reading of a Link's type, moved from designer#762. written is its spec.type, "" for none, read first: about or flow decides alone. With none, or a bad one, a link with a finding at an end is about by default, written nowhere (D480); else it means what its label meant before types (designer/v7), each list asked on its own: about when annotates names the label, flow when traverses does. labelKey is the label already folded with Designer's LabelKey (designer/v7 compares labels that way; its one home is Designer), and annotates and traverses are keyed the same way; the default never makes a link flow nor takes flow from it.
+// LinkTypeOf is the one reading of a Link's type, moved from designer#762. written is its spec.type, "" for none, read first: about or flow decides alone. With none, or a bad one, a link with a finding at an end is about by default, written nowhere (D480); else it means what its label meant before types (designer/v7), each list asked on its own: about when annotates names the label, flow when traverses does. labelKey is the label already folded with LabelKey (designer/v7 compares labels that way), and annotates and traverses are keyed the same way; the default never makes a link flow nor takes flow from it.
 // Designer's upgrade step from v7 calls it with finding false to write out the type v7's label gives (Q6 A).
 func LinkTypeOf(written, labelKey string, finding bool, annotates, traverses map[string]bool) LinkType {
 	switch written {

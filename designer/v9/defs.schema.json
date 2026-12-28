@@ -1152,9 +1152,9 @@
               "minLength": 1
             },
             "name": {
-              "description": "A resource's name (resourceName), shown and typed instead of its id; design.yml and definitions.yml have none. Left out, the resource's id (src/cli/internal/design/resource.go:79-85, Name).",
+              "description": "A resource's name (resourceName), shown and typed instead of its id; design.yml and definitions.yml have none. A resource's file always gives it, as no reader can work it out: a name nobody gives is a counter per kind, handed out when the resource is made.",
               "$ref": "#/$defs/resourceName",
-              "x-default": "name-from-id"
+              "x-missing": "none"
             },
             "title": {
               "description": "The resource's title for people, shown on its card on the board: free text that may repeat and never finds a resource (ADR-ID-1).",
