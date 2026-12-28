@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v9/project-migrate.schema.json",
   "title": "project migrate",
-  "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "description": "The answer of nw-designer project migrate [<name>] [--dry-run]: every design of one project brought up one level, to the forms this build writes (ADR-S16), or what it would do. A file two or more levels older, newer, or unreadable is refused and nothing is written. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7). In contract v9 (designer/app/v9), its data as designer/v8's on the design form design/v7: each design's run gains a fifth step, rules (project-migrate-step), after styles, which moves definitions.yml's rules to rule-kit/v3's given, when and then and every file from design/v6 to design/v7; the answer's blocks stay designer/v8's.",
   "allOf": [
     {
       "$ref": "../../envelope/v4/envelope.schema.json"
