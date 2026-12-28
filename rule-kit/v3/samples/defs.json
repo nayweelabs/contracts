@@ -1,0 +1,37 @@
+{
+  "given": ["Card", "Question", { "Thing.status": "open" }],
+  "when": [
+    "onCreate",
+    { "severity": "high" }
+  ],
+  "then": [
+    { "look": "warning", "for": "3s" },
+    { "looks": "raised" },
+    { "badge": { "text": "!", "for": "5s" } },
+    { "warning": "High: {Blocker.title}" }
+  ],
+  "path": "Card.links.flow.in[label=\"led to\"].Blocker",
+  "functionPath": "Card.links.about.Question[status=open] | nwfn.count",
+  "arrow": "status [ready, open] -> done",
+  "eventFacts": {
+    "type": "shop.order.shipped",
+    "source": "/shop/orders",
+    "subject": "order-1042",
+    "data": { "paid": true }
+  },
+  "reservedWord": "onChange",
+  "eventName": "onIdleFor",
+  "rulesFeature": {
+    "write": {
+      "change": "arrow",
+      "kind": "word",
+      "every": "star",
+      "conditions": "short",
+      "always": "always",
+      "look": "look",
+      "for": "inside",
+      "notify": "lines",
+      "function": "call"
+    }
+  }
+}

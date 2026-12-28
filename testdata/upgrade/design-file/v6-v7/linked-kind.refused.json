@@ -1,0 +1,24 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "id": "r",
+        "description": "d",
+        "given": "*",
+        "when": {
+          "linkedBy": {
+            "kind": "Lamp"
+          }
+        },
+        "then": {
+          "looks": "quiet"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "apiVersion": "naywee/designer/design/v7",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "description": "What a write just changed is lit up.",
+        "given": "*",
+        "id": "just-moved",
+        "then": {
+          "for": "1500ms",
+          "look": "ticked"
+        },
+        "when": [
+          {
+            "onEvent": "designer.board.changed"
+          }
+        ]
+      }
+    ]
+  }
+}

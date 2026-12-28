@@ -1,0 +1,28 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v2",
+  "kind": "Rule",
+  "metadata": {
+    "id": "event-id"
+  },
+  "spec": {
+    "description": "A rule rule-kit/v3 cannot say.",
+    "given": {
+      "source": "/shop/*"
+    },
+    "when": {
+      "event": "shop.order.shipped"
+    },
+    "then": [
+      {
+        "run": {
+          "program": "nw-kanban",
+          "args": [
+            "card",
+            "show",
+            "{id}"
+          ]
+        }
+      }
+    ]
+  }
+}

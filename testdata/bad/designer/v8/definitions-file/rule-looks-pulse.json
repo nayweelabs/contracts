@@ -1,0 +1,15 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Definitions",
+  "metadata": {"id": "definitions"},
+  "spec": {
+    "rules": [
+      {
+        "id": "books-pulse",
+        "description": "An inline look says no pulse; the rule names an animation instead.",
+        "given": {"kind": "Block"},
+        "then": {"looks": {"border-color": "bad", "pulse": true}}
+      }
+    ]
+  }
+}

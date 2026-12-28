@@ -1,0 +1,7 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: quiet
+spec:
+  given: Card
+  then: {}

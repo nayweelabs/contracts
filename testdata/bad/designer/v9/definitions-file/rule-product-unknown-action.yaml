@@ -1,0 +1,12 @@
+apiVersion: naywee/designer/design/v7
+kind: Definitions
+metadata:
+  id: definitions
+spec:
+  rules:
+    - id: shelves-shaken
+      description: A shelf shakes when it is lent out.
+      given: Shelf
+      then:
+        product:
+          shake: true
