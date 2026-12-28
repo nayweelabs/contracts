@@ -21,10 +21,12 @@ spec:
     ## What
 
     - GW-010: an old-in, new-out upgrade pair where a rule's when.action hovered becomes the page fact Thing.hovered.
-    - GW-008: a carried refused sample for linked_about (a plain kind in a carried linkedBy). The two test names that say V8 but loop over v9 name both versions. builtinClassesV8 reports a read or parse error of builtins.json instead of returning nil.
+    - GW-008: a carried refused sample for linked_about (a plain kind in a carried linkedBy). The two test names that say V8 but loop over v9 name both versions. builtinClassesV8 reports a read or parse error of builtins.json, or a missing class table, instead of returning nil.
     - GW-011: a designer/v9 bad sample where Designer's shape refuses a wrong product action.
     - GW-012: good rule-kit/v3 samples for a view as a given item and for Thing.kind.
     - The project-migrate v9 sentence says "parts" instead of "blocks", so it can't be read as the Block kind.
+    - GW-013 (D750): a refused rule-kit/v3 sample for `when: {}`; empty when means null only, and the design page 2.1 says so.
+    - GW-002 (D750): the release boxes on 52cd and dfdf are worded for the merge, and both cards stay Done (G-CARD-8).
 
     ## Done when
 
@@ -32,7 +34,7 @@ spec:
     - [x] The carried linked_about refused sample exists, and no test name says V8 while looping over v9.
     - [x] A read error of builtins.json is reported, not hidden.
     - [x] The designer/v9 product-action bad sample and the given-view and Thing.kind good samples are taken by their tests.
-    - [ ] CI is green.
+    - [x] CI is green on contracts#371's final head.
   lifecycle:
     done_at: 2026-12-28T16:06:30.392Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
