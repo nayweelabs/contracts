@@ -132,7 +132,7 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 		{
 			"a definitions file: a schema without a class amends its built-in kind, one with a class is the whole kind",
 			"designer/v8/definitions-file.schema.json",
-			`{"spec":{"schemas":{"Block":{},"Open":{"label":"Undecided"},"Group":{"output":{"columns":["id"]}},"Adr":{"class":"document","properties":[],"namePrefix":"ADX"},"Risk":{"class":"document","label":"R","properties":[],"namePrefix":"RSX"},"Loan":{"class":"document","label":"Loan","properties":[],"namePrefix":"LON"},"Shelf":{"class":"action","label":"Shelf","properties":[],"namePrefix":"SHF"}},
+			`{"spec":{"schemas":{"Block":{},"Blocker":{},"Open":{"label":"Undecided"},"Group":{"output":{"columns":["id"]}},"Adr":{"class":"document","properties":[],"namePrefix":"ADX"},"Risk":{"class":"document","label":"R","properties":[],"namePrefix":"RSX"},"Loan":{"class":"document","label":"Loan","properties":[],"namePrefix":"LON"},"Shelf":{"class":"action","label":"Shelf","properties":[],"namePrefix":"SHF"}},
 			"sections":{"look":{"label":"Look"},"loan":{"label":"Loan"},"ends":{"label":"Ends"}},
 			"features":{"loans":{"requires":["Loan","Book","Block","Cover"],"type":"check"},"books":{"requires":["Book"],"type":"check","whenUndefined":"invisible"},"blocks":{"requires":["Block"],"type":"check"},"always":{"requires":[],"type":"check"}}}}`,
 			reader.Around{},
@@ -144,6 +144,8 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 				"/spec/schemas/Block/sections":     `["values","contract","tags","flows","code","links","source"]`,
 				"/spec/schemas/Block/properties/0": `{"presentation":"caption-multi","required":false}`,
 				"/spec/schemas/Open/namePrefix":    `"OPN"`,
+				"/spec/schemas/Blocker/namePrefix": `"BKR"`,
+				"/spec/schemas/Blocker/order":      `6`,
 				"/spec/schemas/Open/properties/2":  `{"presentation":"note-text","required":false}`,
 				"/spec/schemas/Group/output":       `{"columns":["id"]}`,
 				"/spec/schemas/Group/properties":   `[{"presentation":"order-text","required":false},{"presentation":"group-group","required":false},{"presentation":"look-look","required":false}]`,
@@ -155,7 +157,7 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 				"/spec/schemas/Open/label":         `"Undecided"`,
 				"/spec/schemas/Adr/label":          `"Adr"`,
 				"/spec/schemas/Shelf/label":        `"Shelf"`,
-				"/spec/schemas/Block/order":        `6`,
+				"/spec/schemas/Block/order":        `7`,
 				"/spec/schemas/Block/output":       `{"columns":["id","title","place.group","place.role","status"],"wide":["code.service","code.implements"]}`,
 				"/spec/schemas/Risk/order":         `2`,
 				"/spec/schemas/Risk/output":        `{"columns":["id","title","status","severity"]}`,
@@ -193,7 +195,7 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 			map[string]string{
 				"/spec/implementation/root":         `"/work/app"`,
 				"/spec/board/display/hexagon":       `[{"label":"Core","roles":["domain"],"arc":"full"},{"label":"Ports","roles":["port"],"arc":"full"},{"label":"Adapters","roles":[],"arc":"full"}]`,
-				"/spec/board/ui/node/block/parts":   `["start","trace","severity","status","icon","title","labels","caption","code","findings"]`,
+				"/spec/board/ui/node/block/parts":   `["start","trace","severity","status","icon","title","labels","caption","tags","code","findings"]`,
 				"/spec/board/ui/node/risk/parts":    `["title"]`,
 				"/spec/board/ui/node/default/parts": `["title"]`,
 			},
@@ -204,7 +206,7 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 			`{"kind":"Design","spec":{"board":{"ui":{"node":{"Block":{},"Risk":{},"Default":{"parts":["tags","title"]}}}}}}`,
 			reader.Around{},
 			map[string]string{
-				"/spec/board/ui/node/Block/parts":   `["start","trace","severity","status","icon","title","labels","caption","code","findings"]`,
+				"/spec/board/ui/node/Block/parts":   `["start","trace","severity","status","icon","title","labels","caption","tags","code","findings"]`,
 				"/spec/board/ui/node/Risk/parts":    `["labels","title"]`,
 				"/spec/board/ui/node/Default/parts": `["tags","title"]`,
 			},
@@ -217,7 +219,7 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 			map[string]string{
 				"/spec/implementation/root":      `"/impl"`,
 				"/spec/board/display/hexagon":    ``,
-				"/spec/board/ui/node/risk/parts": `["severity","status","icon","title","labels"]`,
+				"/spec/board/ui/node/risk/parts": `["severity","status","icon","title","labels","tags"]`,
 			},
 		},
 		{
