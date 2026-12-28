@@ -22,7 +22,7 @@ spec:
 
     In designer/v8:
 
-    - A look has no `animate`: lookParts and the box and line style parts drop `animate` and `pulse`.
+    - A look has no `animate`: lookParts and the style parts drop `animate` and `pulse`; the board's boxStyle keeps its inline pulse until N1b.
     - The Animation file holds the look properties, taken from the one shared list (allOf, not a copy), plus `motion` (pulse, glow or blink; flow and dot are refused, D679), `speed`, `strength`, `repeat`, `base` (another animation's id) and `description`. `rest` goes.
     - A drift test fails when the Animation file's properties stop matching the look's.
     - An animation id def: a built-in's id (pulse, glow, blink, blocked) or a custom animation's id. Built-in Blocked is pulse with `border-color: bad`, with no fallback colour. Its mark is built-in, overridden or custom (originMark, D632/D634).

@@ -25,12 +25,14 @@ spec:
     - A box's or link's own `ui-design` takes an optional `animation: <id>`.
     - Every v8 answer that copies a rule or ui-design (config, project facts, project list, design list, migrate, roundtrip) carries it.
     - The step from app/v7 adds nothing, and the v7 down-answer drops both fields, as it drops margin, padding and linkedBy.
+    - Inline styles (stylePartsV6: a rule's then.looks, a thing's ui-design.styles and the board's overlays) lose pulse once `animation` is there, and the board's boxStyle.pulse goes with it.
     - The samples and good and bad cases follow.
 
     ## Done when
 
     - [ ] A rule and a box naming `animation` are valid in design/v6, and an animation of the wrong shape is refused.
     - [ ] Every answer that holds a rule or ui-design accepts it.
+    - [ ] An inline style (a rule's then.looks, a thing's ui-design.styles, a board overlay) with pulse is refused in design/v6, and the board's boxStyle has no pulse.
     - [ ] CI is green, and scotty's OK is on the PR.
 
     ## Open
