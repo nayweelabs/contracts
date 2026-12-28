@@ -84,7 +84,27 @@
       "said": [
         "look/7c1e4a9b2d5f8e0a3c6b9d2e5f8a1b4c.yml replaces the built-in look kind-risk where a rule names it"
       ]
-    }
+    },
+    "contrast": [
+      {
+        "part": "text-color",
+        "on": "fill",
+        "color": "ink",
+        "fill": "warn-soft",
+        "mode": "dark",
+        "ratio": 3.12,
+        "needs": 4.5
+      },
+      {
+        "part": "icon-color",
+        "on": "fill",
+        "color": "violet",
+        "fill": "warn-soft",
+        "mode": "light",
+        "ratio": 2.41,
+        "needs": 3
+      }
+    ]
   },
   "errors": []
 }
