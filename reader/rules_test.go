@@ -174,6 +174,27 @@ func TestFillByMankitNotifyRules(t *testing.T) {
 	}
 }
 
+// Fill gives only a missing key its value, so a notify.arrange.undo.place written null stays null, as NotifyUndoPlaceByKind says.
+func TestFillLeavesANullNotifyUndoPlace(t *testing.T) {
+	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := appConfig.Fill([]byte(`{"spec":{"notify.arrange.undo.place":null}}`), nil, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct {
+		Spec map[string]any `json:"spec"`
+	}
+	if err := json.Unmarshal(got, &doc); err != nil {
+		t.Fatal(err)
+	}
+	if v, ok := doc.Spec["notify.arrange.undo.place"]; !ok || v != nil {
+		t.Errorf("notify.arrange.undo.place: got %v (there %v), want null", v, ok)
+	}
+}
+
 // designer/v8's rules that fill from the built-in tables beside its schemas (builtins.json), the file itself, the readings and the machine give what Designer gives; a field nothing gives a value for stays missing.
 func TestFillByDesignerV8Builtins(t *testing.T) {
 	readings := map[string]any{

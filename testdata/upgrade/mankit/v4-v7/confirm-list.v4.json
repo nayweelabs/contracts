@@ -1,14 +1,14 @@
 {
-  "apiVersion": "naywee/example/app/v3",
+  "apiVersion": "naywee/acme-app/app/v3",
   "kind": "ConfirmList",
   "source": {
-    "name": "example",
-    "app": "example",
+    "name": "acme-app",
+    "app": "acme-app",
     "version": "1.0.0",
     "contract": "v3"
   },
   "data": {
-    "file": "/home/ada/.config/naywee/example/config.yaml",
+    "file": "/home/ada/.config/naywee/acme-app/config.yaml",
     "rows": [
       {
         "type": "create",

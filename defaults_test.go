@@ -31,6 +31,8 @@ var defaultsOn = []struct{ version, step string }{
 	{"mankit/v7", "mankit/v5-v7"},
 	{"mankit/v7", "mankit/v6-v7"},
 	{"mankit/v7", "mankit-file/v5-v7"},
+	{"mankit/v7", "mankit/v4-v7"},
+	{"mankit/v7", "mankit-file/v4-v7"},
 }
 
 // Each listed version's own schema files keep CT-RULE-7, and its upgrade step keeps what the old version read (CT-RULE-3): each testdata/defaults/steps/<step>/<case>.shortest.json, an old file with only what it needs, beside <case>.read.json, that file with every old default written out.
@@ -375,6 +377,18 @@ func (c *markerCheck) value(always, branch, fresh []schema, deferred []string) e
 			}
 		}
 		for _, pattern := range sortedNames(asMap(s.node["patternProperties"])) {
+			// a pattern's key is never asked by name, so only its x-default is checked here: the rule must be one contracts has
+			set, err := c.together(s.at("patternProperties", pattern))
+			if err != nil {
+				return err
+			}
+			for _, x := range set {
+				if v, ok := x.node["x-default"]; ok && x.own {
+					if rule, ok := v.(string); !ok || !slices.Contains(reader.Rules(), rule) {
+						c.problem("%s: x-default of the pattern %q names %v, which is no rule in contracts (%s)", x.place, pattern, v, strings.Join(reader.Rules(), ", "))
+					}
+				}
+			}
 			if err := c.below([]place{s.at("patternProperties", pattern)}); err != nil {
 				return err
 			}
@@ -652,8 +666,20 @@ func decodeNumbers(b []byte) (any, error) {
 	return v, err
 }
 
-// within is whether every field of part is in whole, with the same value or, for a map, one within it.
+// within is whether every field of part is in whole, with the same value or, for a map, one within it; a list is within a list as long, each item within the item at its place, so a read file writes out a default inside a list's items too.
 func within(part, whole any) bool {
+	if pl, ok := part.([]any); ok {
+		wl, ok := whole.([]any)
+		if !ok || len(pl) != len(wl) {
+			return false
+		}
+		for i := range pl {
+			if !within(pl[i], wl[i]) {
+				return false
+			}
+		}
+		return true
+	}
 	p, ok := part.(map[string]any)
 	if !ok {
 		return reflect.DeepEqual(part, whole)
@@ -786,6 +812,11 @@ func TestMarkerCheckReadsAFieldTheIfRequiresAsRequired(t *testing.T) {
 
 func TestMarkerCheckRefusesAnUnknownRule(t *testing.T) {
 	wantProblems(t, markerCase(t, "unknown-rule/v1"), []string{`x-default of "type" names link-type-by-label, which is no rule`})
+}
+
+// A patternProperties entry's x-default names a rule as a field's does; the entry that names one is not refused.
+func TestMarkerCheckRefusesAnUnknownRuleOnAPattern(t *testing.T) {
+	wantProblems(t, markerCase(t, "unknown-rule-pattern/v1"), []string{`patternProperties/^colour`, `x-default of the pattern "^colour\\.[a-z]+$" names colour-by-label, which is no rule`})
 }
 
 func TestMarkerCheckRefusesAMissingOtherThanNone(t *testing.T) {
