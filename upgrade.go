@@ -1249,7 +1249,7 @@ func definitionsFindingsV8(spec map[string]any) func(string) (bool, bool) {
 	}
 }
 
-// builtinClassesV8 is the class of each of designer/v8's built-in kinds, from designer/v8/builtins.json. The file is embedded in FS, so a read or parse failure is a broken build, not a design's fault: it panics rather than leave every kind unknown.
+// builtinClassesV8 is the class of each of designer/v8's built-in kinds, from designer/v8/builtins.json. The file is embedded in FS, so a read or parse failure, or a missing class table, is a broken build, not a design's fault: it panics rather than leave every kind unknown.
 var builtinClassesV8 = sync.OnceValue(func() map[string]string {
 	text, err := FS.ReadFile("designer/v8/builtins.json")
 	if err != nil {
@@ -1260,6 +1260,9 @@ var builtinClassesV8 = sync.OnceValue(func() map[string]string {
 	}
 	if err := json.Unmarshal(text, &tables); err != nil {
 		panic("contracts: embedded designer/v8/builtins.json: " + err.Error())
+	}
+	if len(tables.Class) == 0 {
+		panic("contracts: embedded designer/v8/builtins.json: no class table")
 	}
 	return tables.Class
 })
