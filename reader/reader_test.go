@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"go.naywee.com/contracts/v2"
 	"go.naywee.com/contracts/v2/reader"
 )
 
@@ -256,7 +257,7 @@ func TestLoadFromContracts(t *testing.T) {
 	sameJSON(t, got, `{"from":"a","to":"b"}`)
 }
 
-// A filled value the schema refuses at that point is never given: design.yml and definitions.yml take no name, so name-from-id fills none there, while a resource of any other kind still reads its id as its name.
+// A filled value the schema refuses at that point is never given: design.yml and definitions.yml take no name, so name-from-id fills none there, while a resource of any other kind, valid with no name, still reads its id as its name.
 func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
 	for _, c := range []struct {
 		name, schema, thing string
@@ -264,9 +265,13 @@ func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
 	}{
 		{"a design file", "designer/v8/design-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Design","metadata":{"id":"shop"}}`, false},
 		{"a definitions file", "designer/v8/definitions-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Definitions","metadata":{"id":"definitions"}}`, false},
-		{"a block", "designer/v8/defs.schema.json#/$defs/document", `{"apiVersion":"naywee/designer/design/v6","kind":"Block","metadata":{"id":"cart"}}`, true},
+		{"a block", "designer/v8/defs.schema.json#/$defs/document", `{"apiVersion":"naywee/designer/design/v6","kind":"Block","metadata":{"id":"0e26162d7dca515e3238f80e7eea946f"}}`, true},
+		{"a look", "designer/v8/look-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Look","metadata":{"id":"5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"},"spec":{"base":"kind-risk"}}`, true},
 	} {
 		t.Run(c.name, func(t *testing.T) {
+			if err := contracts.Validate(c.schema, []byte(c.thing)); err != nil {
+				t.Fatalf("a file with no name is refused: %v", err)
+			}
 			s, err := reader.Load(c.schema)
 			if err != nil {
 				t.Fatal(err)

@@ -1181,7 +1181,7 @@
       "additionalProperties": false,
       "allOf": [
         {
-          "description": "design.yml and definitions.yml keep their own ids and take no name; every other kind is a resource, with an id and a name (ADR-ID-1).",
+          "description": "design.yml and definitions.yml keep their own ids and take no name; every other kind is a resource, with an id and a name (ADR-ID-1), its name left out when it is its id (name-from-id).",
           "if": {
             "properties": {
               "kind": {
@@ -1210,8 +1210,7 @@
             "properties": {
               "metadata": {
                 "required": [
-                  "id",
-                  "name"
+                  "id"
                 ],
                 "properties": {
                   "id": {
