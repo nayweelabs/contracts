@@ -1,0 +1,32 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261228-cf57
+  title: '1.5 designer/v9 level with v8 (#368, #370)'
+  created_at: 2026-12-28T17:52:13.048Z
+  created_by: ElderlyGate AI <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: in-progress
+  order: 0.5
+  tags: [feature, 'mvp:rules-gwt', 'feature:rule-v9-level', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/rule-v3-v9/level-v8
+  description: |
+    ## Why
+
+    contracts#368 (givenBy, contrast) and #370 (animation on things) changed designer/v8 after #337 brought designer/v9 and rule-kit/v3 to main. v9 keeps its own copies of board, defs, look-file, look and look-draft, so without this step the v8→v9 upgrade would lose the new fields, and the design v6→v7 step would refuse a rule with `then.animation` (D755, D763).
+
+    ## What
+
+    - designer/v9: the same givenBy, contrast and animation additions in board, defs, look-file, look and look-draft, and their samples; UpgradeDesignerV9 carries them as written.
+    - rule-kit/v3: then writes `animation: <id>` by default; `animate:` is still read (D763, like look/looks in D696).
+    - design v6→v7 (UpgradeDesignFileV7) carries `then.animation` as written.
+    - forms.yaml notes for app/v9 and design/v7.
+
+    ## Done when
+
+    - [ ] Every v8 sample #368 and #370 add upgrades to v9 unchanged, with an upgrade pair for each new field (CT-RULE-3) and one default marker for each new optional field (CT-RULE-7).
+    - [ ] A full v6 rule with `when` and `then.animation` runs through UpgradeDesignFileV7 and UpgradeDesignerV9; the old refusal is gone.
+    - [ ] rule-kit/v3 samples write `animation:`; one keeps `animate:` and is still taken.
+    - [ ] CI is green on the PR's final head, and a fresh review approves.
