@@ -438,7 +438,7 @@
               }
             },
             "rules": {
-              "description": "Every rule in use, in the order they are read, each whole after any later rule with its id replaced parts of it, and where its last part came from. A rule switched off (then: {}) is listed, so a reader can show why it draws nothing.",
+              "description": "Every rule in use, in the order they are read, each whole after any later rule with its id replaced parts of it, and where its last part came from. A rule switched off (then: {}, or enabled: false) is listed, so a reader can show why it draws nothing.",
               "type": "array",
               "items": {
                 "description": "One rule in use.",
@@ -465,6 +465,11 @@
                   "then": {
                     "description": "What the rule does, as rule-kit/v3 then says it, Designer's own actions under product (defs actions); an empty then switches it off.",
                     "$ref": "../../rule-kit/v3/defs.schema.json#/$defs/then"
+                  },
+                  "enabled": {
+                    "description": "Whether the rule is on, as its entries' enabled merges by id (defs rule enabled): false, it is off, listed so a reader can show it as off, and never acting; true, it is on (design 5.8). Left out: on.",
+                    "type": "boolean",
+                    "default": true
                   },
                   "source": {
                     "description": "Where the one in use came from: always design (the design's definitions.yml, where the app's rules sit like the design's own), since the built-in layer holds no rule (ADR-STYLE-1); kept so a rule says its source as a style and a colour do.",

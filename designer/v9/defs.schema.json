@@ -3697,7 +3697,7 @@
           "x-default": "earlier-rule-value"
         },
         "enabled": {
-          "description": "Whether the rule is on, as rule-kit/v3 rule's spec.enabled says it (design 5.8): false, it is off, still read and checked but never acting; true, it is on. Merged by id like every other part, the latest entry of the id that writes it winning: an entry with the id of a built-in rule or of an earlier one that writes only enabled: false switches that rule off and keeps its given, when and then. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it, and an override of a rule no entry switched, is on, as rule-kit/v3 reads a missing enabled (design 5.8).",
+          "description": "Whether the rule is on, as rule-kit/v3 rule's spec.enabled says it (design 5.8): false, it is off, still read and checked but never acting; true, it is on. Merged by id like every other part, the latest entry of the id that writes it winning, the built-in rules counting as earlier than every file: an entry with the id of a built-in rule or of an earlier one that writes only enabled: false switches that rule off and keeps its given, when and then. A switch must come after the rule it names; written above it, it is a new rule that is not used, and the rule below stays on. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it, and an override of a rule no entry switched, is on, as rule-kit/v3 reads a missing enabled (design 5.8).",
           "type": "boolean",
           "x-default": "earlier-rule-value"
         },
