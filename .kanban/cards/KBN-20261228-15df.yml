@@ -1,0 +1,53 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261228-15df
+  title: Animation file and looks in designer v8 (N1a)
+  created_at: 2026-12-28T13:50:16.213Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: looks lose animate; the Animation file is look properties plus motion; board data sources
+  tags: [feature, 'product:contracts', 'epic:animations']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/animations/v8-animation-file
+  description: |
+    ## Why
+
+    MVP Animations (constitution KBN-20261224-9383), feature animate-field, step N1a of the new look and animation model (owner D671, D672, D679, D681). A look and an animation are two files. An animation is the look properties plus motion, laid over the look. The model goes into designer/v8 and design/v6, which are still unreleased; v7 stays as tagged (D681). Plan: https://claude.ai/artifact/PNquLjTUj4YKaoSDGFrt2i
+
+    ## What
+
+    In designer/v8:
+
+    - A look has no `animate`: lookParts and the style parts drop `animate` and `pulse`; the board's boxStyle keeps its inline pulse until N1b.
+    - The Animation file holds the look properties, taken from the one shared list (allOf, not a copy), plus `motion` (pulse, glow or blink; flow and dot are refused, D679), `speed`, `strength`, `repeat`, `base` (another animation's id) and `description`. `rest` goes.
+    - A drift test fails when the Animation file's properties stop matching the look's.
+    - An animation id def: a built-in's id (pulse, glow, blink, blocked) or a custom animation's id. Built-in Blocked is pulse with `border-color: bad`, with no fallback colour. Its mark is built-in, overridden or custom (originMark, D632/D634).
+    - Board data (partSource from contracts#358):
+      - animationSource.id points at the animation id def;
+      - partSource also takes `{animation}` over the built-in base and `{own, animation}` over an own inline value;
+      - animationResolved loses `rest`, and its kind is narrowed to pulse, glow and blink.
+    - The samples and good and bad cases follow.
+    - The forms.yaml note says what changes, and that the step from app/v7 drops a look's pulse and animate, a resolved animation's rest, and a whole animate of kind idle, flow or dot (D709, D712); the files are moved by migrate (N4).
+
+    Out: `animation` on rules and things (N1b), Designer Go code (N2–N4).
+
+    ## Done when
+
+    - [ ] A look with `animate` or `pulse` is refused in v8.
+    - [ ] An Animation file with motion, speed, strength, repeat and base is valid; one with `rest`, or motion flow or dot, is refused.
+    - [ ] The drift test fails when a property is added to looks but not to animations.
+    - [ ] partSource accepts {animation} and {own, animation}, and still refuses {look} alone and {}.
+    - [ ] CI is green, and scotty's OK is on the PR.
+
+    ## Open
+
+    - Fitted with phil's v8 work (designer#794's styles step writes looks without animate).
+  lifecycle:
+    active_at: 2026-12-28T13:50:27.910Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-28T14:18:04.250Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
