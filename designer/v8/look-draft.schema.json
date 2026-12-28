@@ -71,7 +71,7 @@
               "additionalProperties": false
             },
             "contrast": {
-              "description": "The pairs of the draft look that are hard to read, as Go measures them (WCAG 2.x contrast ratio), so the Look Designer shows them and works nothing out: each colour part laid on the fill that falls below what it needs, in light or dark. Go always writes it in contract v8; empty when every pair is readable. An answer stepped up from v7 (UpgradeDesignerV8 adds nothing) has none and is read as empty, so a page shows no warnings, as it did with v7.",
+              "description": "The pairs of the draft look that are hard to read, as Go measures them (WCAG 2.x contrast ratio), so the Look Designer shows them and works nothing out: each colour part laid on the fill that falls below what it needs, in light or dark. The colours are the draft look's resolved parts (data.look.resolved, its bases followed); a pair is listed only when the resolved look has both the part and a fill, so a look with no fill resolved lists none. Go always writes it in contract v8; empty when every pair is readable. An answer stepped up from v7 (UpgradeDesignerV8 adds nothing) has none and is read as empty, so a page shows no warnings, as it did with v7.",
               "type": "array",
               "items": {
                 "description": "One pair that is hard to read: a colour part on the fill, in one mode.",
@@ -107,8 +107,7 @@
                     "description": "The WCAG 2.x contrast ratio of colour on fill in that mode, rounded to two decimals.",
                     "type": "number",
                     "minimum": 1,
-                    "maximum": 21,
-                    "multipleOf": 0.01
+                    "maximum": 21
                   },
                   "needs": {
                     "description": "The ratio the pair needs to be readable: 4.5 for text-color, 3 for icon-color.",
@@ -141,6 +140,9 @@
                       "properties": {
                         "needs": {
                           "const": 4.5
+                        },
+                        "ratio": {
+                          "exclusiveMaximum": 4.5
                         }
                       }
                     }
@@ -157,6 +159,9 @@
                       "properties": {
                         "needs": {
                           "const": 3
+                        },
+                        "ratio": {
+                          "exclusiveMaximum": 3
                         }
                       }
                     }
