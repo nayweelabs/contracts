@@ -59,6 +59,8 @@ spec:
       what: 'Step 1.1f: review leftovers from #356 and #357'
     - id: v9-v8-level
       what: 'Step 1.1g: designer/v9 level with main''s v8'
+    - id: rule-v9-carried
+      what: 'Step 1.1h: v9 upgrade knows carried findings'
   lifecycle:
     done_at: 2026-12-28T15:00:09.798Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
