@@ -24,7 +24,7 @@
         ],
         "id": "r",
         "then": {
-          "looks": "ticked"
+          "look": "ticked"
         },
         "when": "always"
       }

@@ -10,6 +10,6 @@ spec:
       given: Book
       when: always
       then:
-        looks: warning
+        look: warning
     - id: overdue-books
       enabled: false

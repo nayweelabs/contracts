@@ -9,4 +9,4 @@ spec:
       enabled: false
       given: Group
       then:
-        looks: quiet
+        look: quiet

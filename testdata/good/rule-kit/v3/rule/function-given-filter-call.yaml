@@ -6,4 +6,4 @@ spec:
   given:
     - nwfn.count(Card.links.about.Question[status=open]): { over: 3 }
   then:
-    - looks: warning
+    - look: warning

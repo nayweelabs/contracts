@@ -9,5 +9,5 @@ spec:
       from: ready
       to: done
   then:
-    - looks: warning
+    - look: warning
       for: 5s

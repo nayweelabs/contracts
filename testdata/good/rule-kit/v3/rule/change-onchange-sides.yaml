@@ -13,5 +13,5 @@ spec:
           links.about.Blocker.settled: false
           "!links.about.Question":
   then:
-    - looks: warning
+    - look: warning
       for: 5s

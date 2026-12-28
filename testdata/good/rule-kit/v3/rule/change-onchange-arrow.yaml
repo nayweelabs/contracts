@@ -7,5 +7,5 @@ spec:
   when:
     onChange: status ready ->
   then:
-    - looks: warning
+    - look: warning
       for: 5s

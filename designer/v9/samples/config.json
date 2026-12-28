@@ -585,7 +585,7 @@
         "id": "groups-quiet",
         "source": "design",
         "then": {
-          "looks": "quiet"
+          "look": "quiet"
         },
         "when": "always"
       },
@@ -637,7 +637,7 @@
         "id": "decided-is-ticked",
         "source": "design",
         "then": {
-          "looks": "ticked"
+          "look": "ticked"
         },
         "when": "always"
       },
@@ -681,7 +681,7 @@
         "id": "just-changed",
         "source": "design",
         "then": {
-          "looks": "ticked",
+          "look": "ticked",
           "for": "3s"
         },
         "when": [
@@ -709,7 +709,7 @@
         "id": "held-books",
         "source": "design",
         "then": {
-          "looks": "held-up"
+          "look": "held-up"
         },
         "when": "always"
       }

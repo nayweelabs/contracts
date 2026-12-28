@@ -22,7 +22,7 @@
         ],
         "id": "open-risks",
         "then": {
-          "looks": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"
+          "look": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"
         },
         "when": "always"
       },
@@ -43,7 +43,7 @@
         "id": "open-risks",
         "then": {
           "for": "2s",
-          "looks": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"
+          "look": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"
         }
       },
       {
@@ -57,7 +57,7 @@
         ],
         "id": "quiet-roles",
         "then": {
-          "looks": "quiet",
+          "look": "quiet",
           "product": {
             "onBlock": "shown"
           }

@@ -9,4 +9,4 @@ spec:
     - status: "!done"
   when: always
   then:
-    - looks: clear
+    - look: clear

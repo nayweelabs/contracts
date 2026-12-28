@@ -28,7 +28,7 @@
         ],
         "id": "lent-books",
         "then": {
-          "looks": "ticked"
+          "look": "ticked"
         },
         "when": "always"
       }

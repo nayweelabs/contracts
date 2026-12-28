@@ -12,7 +12,7 @@
         "id": "just-moved",
         "then": {
           "for": "1500ms",
-          "looks": "ticked"
+          "look": "ticked"
         },
         "when": [
           {

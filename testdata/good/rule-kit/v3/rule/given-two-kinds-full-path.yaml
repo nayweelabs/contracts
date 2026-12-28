@@ -9,4 +9,4 @@ spec:
     - Thing.status: open
   when: always
   then:
-    - looks: status-open
+    - look: status-open

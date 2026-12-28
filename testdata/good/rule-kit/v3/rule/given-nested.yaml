@@ -12,4 +12,4 @@ spec:
             settled: false
   when: always
   then:
-    - looks: blocker-linked
+    - look: blocker-linked

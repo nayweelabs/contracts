@@ -12,7 +12,7 @@
         "id": "r",
         "then": {
           "for": "5s",
-          "looks": "ticked"
+          "look": "ticked"
         },
         "when": [
           {
