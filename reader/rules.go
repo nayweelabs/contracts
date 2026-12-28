@@ -370,7 +370,7 @@ func (t LinkType) About() bool { return t.about }
 // Flow is whether the link is a hop the checks follow (call graph, coverage, hexagon, legs).
 func (t LinkType) Flow() bool { return t.flow }
 
-// LinkTypeOf is the one reading of a Link's type, moved from designer#762. written is its spec.type, "" for none, read first: about or flow decides alone. With none, or a bad one, a link with a finding at an end is about by default, written nowhere (D480); else it means what its label meant before types (designer/v7), each list asked on its own: about when annotates names the label, flow when traverses does. labelKey is the label already folded with Designer's LabelKey (designer/v7 compares labels that way; its one home is Designer), and annotates and traverses are keyed the same way; the default never makes a link flow nor takes flow from it.
+// LinkTypeOf is the one reading of a Link's type, moved from designer#762. written is its spec.type, "" for none, read first: about or flow decides alone. With none, or a bad one, a link with a finding at an end is about by default, written nowhere (D480); else it means what its label meant before types (designer/v7), each list asked on its own: about when annotates names the label, flow when traverses does. labelKey is the label already folded with LabelKey (designer/v7 compares labels that way), and annotates and traverses are keyed the same way; the default never makes a link flow nor takes flow from it.
 // Designer's upgrade step from v7 calls it with finding false to write out the type v7's label gives (Q6 A).
 func LinkTypeOf(written, labelKey string, finding bool, annotates, traverses map[string]bool) LinkType {
 	switch written {

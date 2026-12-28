@@ -921,7 +921,7 @@ const designerV8 = "naywee/designer/app/v8"
 
 // UpgradeDesignerV8 is the step from designer/app/v7 to v8: v8 is v7 written after CT-RULE-7, each optional field saying what a reader uses when it is missing, so each answer keeps its data and takes v8's form and contract.
 // Designer's own answers move from envelope/v3 to envelope/v4, so each Problem in errors becomes problem/v3; mankit's ConfigList moves to mankit/v6 by UpgradeMankitV6's step, and mankit's other answers stay as v7 gives them, on envelope/v3.
-// The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v5 to design/v6; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV6.
+// The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v5 to design/v6; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV6Folded.
 // The one default v8 changes is an untyped Link's type, about at a finding (link-type-by-ends, defs link.type). The limit: an answer's Link holds no from, and the step cannot see a design's features.edges, so it cannot write out the type a v7 label gave; a Link the step moves keeps no type, as written. The file step, which reads the design whole, writes it out.
 func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 	var doc map[string]any
