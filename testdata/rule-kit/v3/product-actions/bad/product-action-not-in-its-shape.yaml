@@ -1,0 +1,9 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: on-the-side
+spec:
+  given: Card
+  when: always
+  then:
+    - product: { shelf: side }

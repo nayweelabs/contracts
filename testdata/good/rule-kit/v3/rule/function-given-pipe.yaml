@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: many-risks
+spec:
+  given:
+    - Card
+    - links.about.Risk | nwfn.count: { over: 2 }
+  then:
+    - look: warning

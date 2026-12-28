@@ -1,0 +1,23 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v2",
+  "kind": "Rule",
+  "metadata": {
+    "id": "pass-shipped-orders"
+  },
+  "spec": {
+    "description": "Pass every shipped order on to the store's feed.",
+    "given": {
+      "source": "/shop/*"
+    },
+    "when": {
+      "event": "shop.order.shipped"
+    },
+    "then": [
+      {
+        "event": {
+          "type": "store.order.seen"
+        }
+      }
+    ]
+  }
+}
