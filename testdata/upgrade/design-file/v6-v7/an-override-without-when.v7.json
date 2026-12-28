@@ -14,7 +14,7 @@
         "id": "just-shelved",
         "then": {
           "for": "2s",
-          "looks": "ticked"
+          "look": "ticked"
         },
         "when": [
           {
@@ -27,7 +27,7 @@
         "id": "just-shelved",
         "then": {
           "for": "3s",
-          "looks": "ticked"
+          "look": "ticked"
         }
       }
     ]

@@ -10,4 +10,4 @@ spec:
       status: open
   when: always
   then:
-    - looks: highlight
+    - look: highlight

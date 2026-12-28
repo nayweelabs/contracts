@@ -948,14 +948,14 @@
       "description": "One action of then: exactly one action key (N3), run in order. Only looks, look, animate and badge may have a for beside them (the design's then table); notify, the four meaning keys, run, event and product never do.",
       "oneOf": [
         {
-          "description": "A then item that wears a look (9a, the written default).",
+          "description": "A then item that wears a look, the same as look (9a).",
           "type": "object",
           "required": [
             "looks"
           ],
           "properties": {
             "looks": {
-              "description": "Wear a look (9a, the written default).",
+              "description": "Wear a look, the same as look (9a).",
               "$ref": "#/$defs/lookValue"
             },
             "for": {
@@ -990,14 +990,14 @@
           }
         },
         {
-          "description": "A then item that wears a look, the same as looks (9b).",
+          "description": "A then item that wears a look (9b, the written default).",
           "type": "object",
           "required": [
             "look"
           ],
           "properties": {
             "look": {
-              "description": "Wear a look, the same as looks (9b).",
+              "description": "Wear a look (9b, the written default).",
               "$ref": "#/$defs/lookValue"
             },
             "for": {
@@ -1241,12 +1241,12 @@
           "type": "object",
           "properties": {
             "looks": {
-              "description": "Wear a look (9a, the written default). Left out: not done.",
+              "description": "Wear a look, the same as look (9a). Left out: not done.",
               "$ref": "#/$defs/lookValue",
               "x-missing": "none"
             },
             "look": {
-              "description": "Wear a look, the same as looks (9b). Left out: not done.",
+              "description": "Wear a look (9b, the written default). Left out: not done.",
               "$ref": "#/$defs/lookValue",
               "x-missing": "none"
             },
@@ -1517,12 +1517,12 @@
           "default": "always"
         },
         "look": {
-          "description": "The key for a look (group 9): looks (9a); look (9b). Left out: looks.",
+          "description": "The key for a look (group 9): look (9b); looks (9a). Left out: look.",
           "enum": [
-            "looks",
-            "look"
+            "look",
+            "looks"
           ],
-          "default": "looks"
+          "default": "look"
         },
         "for": {
           "description": "Where for goes (group 10): under, for under the action (10a); text, in the text, only for looks and animations (10b); inside, inside the action (10c). Left out: under.",

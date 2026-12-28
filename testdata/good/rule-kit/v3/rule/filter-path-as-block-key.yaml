@@ -8,4 +8,4 @@ spec:
     - Card.links.flow.in[label=led].Blocker: true
   when: always
   then:
-    - looks: highlight
+    - look: highlight

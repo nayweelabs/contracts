@@ -595,7 +595,7 @@
         "id": "groups-quiet",
         "source": "design",
         "then": {
-          "looks": "quiet"
+          "look": "quiet"
         },
         "when": "always"
       },
@@ -631,7 +631,7 @@
         "id": "decided-is-ticked",
         "source": "design",
         "then": {
-          "looks": "ticked"
+          "look": "ticked"
         },
         "when": "always"
       },
@@ -676,7 +676,7 @@
         "source": "design",
         "then": {
           "for": "3s",
-          "looks": "ticked"
+          "look": "ticked"
         },
         "when": [
           {
@@ -703,7 +703,7 @@
         "id": "held-blocks",
         "source": "design",
         "then": {
-          "looks": "planned"
+          "look": "planned"
         },
         "when": "always"
       }

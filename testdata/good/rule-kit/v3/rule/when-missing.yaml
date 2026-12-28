@@ -7,4 +7,4 @@ spec:
     - Card
     - status: decided
   then:
-    - looks: status-decided
+    - look: status-decided

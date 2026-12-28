@@ -35,7 +35,7 @@ var ruleKitFor = regexp.MustCompile(`^[1-9][0-9]*(ms|s)$`)
 
 // DesignerRulesV9 moves the rules of one rules list, designer/v8 rules (definitions.yml's spec.rules, a Config's rules in use), to designer/v9's, rule-kit/v3's given, when and then, by the design's 7.3 table, in place, and keeps each rule's meaning but one: a finding's linkedBy reads about links only (7.3).
 // given's kind is its bare kinds, a role or group a condition on the one kind given names (Thing with two or more), a view a view item; when's status, label, severity and release are given conditions on Thing, settled the fact Thing.settled or its not, an action the page fact Thing.<action>, linkedBy a path through about links for a finding kind, with its status and settled as one filter, and a plain kind's refused (linked_about, D684); an event is when's one onEvent, and with none when is always.
-// then keeps its map: a look's word or id stays then.looks with its for, and looks as properties or a list, and onBlock, are Designer's own actions under then.product (designer/v9 defs actions). then: {} stays switched off.
+// then keeps its map: a look's word or id moves to then.look with its for, the key rule-kit/v3 writes (9b, D696), and looks as properties or a list, and onBlock, are Designer's own actions under then.product (designer/v9 defs actions). then: {} stays switched off.
 // The step reads the whole list as designer/v8 merges it by id (styles.go:563-636) and writes each entry so that designer/v9's merge gives the same rule: a new rule writes all four parts; an override writes the parts it wrote and any part whose move changed with it, so an entry that writes only when also writes the given its conditions moved into. What designer/v8 draws nothing for is written with then: {} (switched off, 7.3): an entry it does not use (a new rule that leaves a part out, the next of its id being a new rule again), a rule whose given or when is an empty map (it never holds), and an event rule with no for (styles.go:744-746, it draws nothing). isFinding says whether a kind is a finding; known is false for a kind it does not know.
 // A rule the table cannot move is refused with a RuleRefused, its code one of designerRuleV9Codes.
 func DesignerRulesV9(rules []any, isFinding func(kind string) (finding, known bool)) error {
@@ -357,12 +357,16 @@ func moveValues(id, field string, v any) (any, error) {
 	return v, check(v)
 }
 
-// moveThen moves a designer/v8 then in place: a look's word or id stays looks, with its for; looks as properties or a list, and onBlock, go under product.
+// moveThen moves a designer/v8 then in place: a look's word or id moves from looks to look (rule-kit/v3's written default, 9b), with its for; looks as properties or a list, and onBlock, go under product.
 func moveThen(id string, then map[string]any) error {
 	product := map[string]any{}
 	looks, hasLooks := then["looks"]
-	if _, word := looks.(string); hasLooks && !word {
-		product["looks"] = looks
+	if hasLooks {
+		if _, word := looks.(string); word {
+			then["look"] = looks
+		} else {
+			product["looks"] = looks
+		}
 		delete(then, "looks")
 	}
 	if onBlock, ok := then["onBlock"]; ok {
@@ -371,7 +375,7 @@ func moveThen(id string, then map[string]any) error {
 	}
 	if f, ok := then["for"]; ok {
 		text, _ := f.(string)
-		if _, word := then["looks"]; !word {
+		if _, word := then["look"]; !word {
 			return refuseDesignerRule(id, "timed_product", "then.for "+text)
 		}
 		// designer/v8's for may start with zeros, 05s being 5s; rule-kit/v3's starts with a digit from 1 to 9

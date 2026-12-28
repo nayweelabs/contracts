@@ -5,4 +5,4 @@ metadata:
 spec:
   given: "*"
   then:
-    - looks: plain
+    - look: plain

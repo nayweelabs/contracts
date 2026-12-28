@@ -8,4 +8,4 @@ spec:
       description: A shelf group keeps wide air inside its wall.
       given: Group
       then:
-        looks: quiet
+        look: quiet

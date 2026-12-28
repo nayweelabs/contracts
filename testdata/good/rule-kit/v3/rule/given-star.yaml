@@ -8,4 +8,4 @@ spec:
     - selected: true
   when: always
   then:
-    - looks: raised
+    - look: raised

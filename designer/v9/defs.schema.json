@@ -29,7 +29,7 @@
   "additionalProperties": false,
   "$defs": {
     "animate": {
-      "description": "How a box or a link wearing the look moves, so a thing shows what flows, what waits or what is new; it never changes what the thing means. It holds a built-in animation's kind or a custom animation's id. The built-in kinds are idle (still, the default), pulse, glow (a soft light in the thing's own border colour, growing and fading) and blink (the whole thing fades to about a quarter strength and back) for boxes and links alike, and flow (dashes run along the line) and dot (a dot travels from one end to the other) for links only; the built-in ones cannot be changed. A custom animation is a resource of the same project, kind Animation, filed as animation/<id>.yml, and is named here by its metadata.id (32 lowercase hex, ADR-ID-2), as a rule's then.looks names a custom look, so this field joins the fields that hold an id; a custom animation may take a built-in's name and then replaces it. The value is an open word: a kind a box cannot wear (flow or dot on a look a box wears) is refused by nw-designer check, and a word or an id that nobody defines is a problem of level notice naming it, never a schema error, as an unknown look is (ADR-LOOK-1); the schema refuses only a value of the wrong shape. It names no colour (D282): an animation moves in the thing's own colours. Left out, the look takes its base's, and with none the thing stands still. When the reader asks for reduced motion nothing moves. designer/v6 defs' pulse stays beside it until nw-designer project migrate rewrites pulse to animate.",
+      "description": "How a box or a link wearing the look moves, so a thing shows what flows, what waits or what is new; it never changes what the thing means. It holds a built-in animation's kind or a custom animation's id. The built-in kinds are idle (still, the default), pulse, glow (a soft light in the thing's own border colour, growing and fading) and blink (the whole thing fades to about a quarter strength and back) for boxes and links alike, and flow (dashes run along the line) and dot (a dot travels from one end to the other) for links only; the built-in ones cannot be changed. A custom animation is a resource of the same project, kind Animation, filed as animation/<id>.yml, and is named here by its metadata.id (32 lowercase hex, ADR-ID-2), as a rule's then.look (or then.looks) names a custom look, so this field joins the fields that hold an id; a custom animation may take a built-in's name and then replaces it. The value is an open word: a kind a box cannot wear (flow or dot on a look a box wears) is refused by nw-designer check, and a word or an id that nobody defines is a problem of level notice naming it, never a schema error, as an unknown look is (ADR-LOOK-1); the schema refuses only a value of the wrong shape. It names no colour (D282): an animation moves in the thing's own colours. Left out, the look takes its base's, and with none the thing stands still. When the reader asks for reduced motion nothing moves. designer/v6 defs' pulse stays beside it until nw-designer project migrate rewrites pulse to animate.",
       "anyOf": [
         {
           "description": "A custom animation, by its id (designer/v4 defs resourceId).",
@@ -78,7 +78,7 @@
       "type": "object",
       "properties": {
         "key": {
-          "description": "What names the look in a rule's then.looks or a look's base (designer/v6 defs lookId): a custom look's id, or a built-in look's kebab word.",
+          "description": "What names the look in a rule's then.look (or then.looks) or a look's base (designer/v6 defs lookId): a custom look's id, or a built-in look's kebab word.",
           "$ref": "#/$defs/lookId"
         },
         "name": {
@@ -1508,7 +1508,7 @@
           "description": "Since design/v5 the built-in finding kinds of the document class are Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker: a Blocker is a finding that holds up the thing a Link from it reaches, its generated names prefixed BKR (BLK is Block's), drawn with the built-in icon lock; its status and note are those of every finding (designer/v4 defs document, spec.state.note), so a Blocker moved to a settled status needs a note and stops holding the thing up."
         },
         {
-          "description": "Since design/v5 a design may hold looks of its own: kind Look, filed as look/<id>.yml and described whole by designer/v6 look-file.schema.json, its generated names prefixed LOK, with no built-in icon. A look is the appearance of one thing, the parts a style gives (lookParts); a box wears it as a rule's then.looks names it or as its own ui-design.styles names it, both by lookId. A Look spec.base holds a look id (lookId), a resource id when the look is the project's, so it joins the fields that hold an id (ADR-ID-2)."
+          "description": "Since design/v5 a design may hold looks of its own: kind Look, filed as look/<id>.yml and described whole by designer/v6 look-file.schema.json, its generated names prefixed LOK, with no built-in icon. A look is the appearance of one thing, the parts a style gives (lookParts); a box wears it as a rule's then.look (or then.looks) names it or as its own ui-design.styles names it, both by lookId. A Look spec.base holds a look id (lookId), a resource id when the look is the project's, so it joins the fields that hold an id (ADR-ID-2)."
         }
       ]
     },
@@ -2947,7 +2947,7 @@
       ]
     },
     "lookId": {
-      "description": "A look, by one definition for every field that names one (a rule's then.looks and a Look's base): a built-in look by its kebab word, an open word, so a new built-in look needs no new contract; or a custom look by its id, the metadata.id of a Look in the same project (a resource id, ADR-ID-2). A word or an id that nobody defines is not a schema error: Designer reports it as a problem of level notice naming it, never an error (ADR-LOOK-1).",
+      "description": "A look, by one definition for every field that names one (a rule's then.look (or then.looks) and a Look's base): a built-in look by its kebab word, an open word, so a new built-in look needs no new contract; or a custom look by its id, the metadata.id of a Look in the same project (a resource id, ADR-ID-2). A word or an id that nobody defines is not a schema error: Designer reports it as a problem of level notice naming it, never an error (ADR-LOOK-1).",
       "anyOf": [
         {
           "$ref": "#/$defs/resourceId"
@@ -4226,7 +4226,7 @@
       "type": "object",
       "properties": {
         "looks": {
-          "description": "What the rule gives what it matches when that is more than one look's word or id: properties of the rule's own (stylePropertiesV6), such as a Group's padding or every box's margin, or a list of items taken in order, the last to say a part winning, each a look (lookId) or properties (elementStyles). Left out: none given. A single look's word or id is rule-kit/v3's then.looks, never this.",
+          "description": "What the rule gives what it matches when that is more than one look's word or id: properties of the rule's own (stylePropertiesV6), such as a Group's padding or every box's margin, or a list of items taken in order, the last to say a part winning, each a look (lookId) or properties (elementStyles). Left out: none given. A single look's word or id is rule-kit/v3's then.look (or then.looks), never this.",
           "anyOf": [
             {
               "$ref": "#/$defs/stylePropertiesV6"

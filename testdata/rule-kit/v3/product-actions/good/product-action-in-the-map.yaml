@@ -6,6 +6,6 @@ spec:
   given: Card
   when: onCreate
   then:
-    looks: new for 3s
+    look: new for 3s
     product:
       shelf: front

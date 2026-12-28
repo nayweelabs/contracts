@@ -7,4 +7,4 @@ spec:
     - Card
     - nwfn.count(links.about.Risk): { over: 2 }
   then:
-    - looks: warning
+    - look: warning

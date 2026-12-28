@@ -6,5 +6,5 @@ spec:
   given: Card
   when: status * -> done
   then:
-    - looks: warning
+    - look: warning
       for: 5s

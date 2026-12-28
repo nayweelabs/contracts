@@ -5,7 +5,8 @@
     { "severity": "high" }
   ],
   "then": [
-    { "looks": "warning", "for": "3s" },
+    { "look": "warning", "for": "3s" },
+    { "looks": "raised" },
     { "badge": { "text": "!", "for": "5s" } },
     { "warning": "High: {Blocker.title}" }
   ],

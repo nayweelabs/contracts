@@ -8,4 +8,4 @@ spec:
     - status: decided
   when: always
   then:
-    - looks: status-decided
+    - look: status-decided

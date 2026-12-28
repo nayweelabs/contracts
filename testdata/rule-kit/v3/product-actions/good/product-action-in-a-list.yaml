@@ -7,5 +7,5 @@ spec:
   when:
     status: sold-out
   then:
-    - looks: warning
+    - look: warning
     - product: { shelf: back, stamp: sold out }
