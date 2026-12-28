@@ -27,7 +27,12 @@
         "text-color": "ink",
         "icon": "flag",
         "icon-color": "violet"
-      }
+      },
+      "givenBy": [
+        {
+          "rule": "risky-is-marked"
+        }
+      ]
     },
     "wears": {
       "runtime": {

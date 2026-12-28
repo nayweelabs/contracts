@@ -41,6 +41,26 @@
             "resolved": {
               "description": "What the look comes to, its bases followed (designer/v7 defs lookResolved): what a thing wearing it alone is drawn with, and what it means.",
               "$ref": "defs.schema.json#/$defs/lookResolved"
+            },
+            "givenBy": {
+              "description": "The rules of the design that give this look, Go's answer, so the Look Designer says \"Given by the rules …\" and works nothing out: each rule whose then.looks names the look (by the built-in look's word or the custom look's id), in the order definitions.yml lists the rules. A rule's then.animation (the Animations epic, beside then.looks) does not count, and nor does a thing's own pick: a look worn only by own picks has an empty list, as has a look no rule names.",
+              "type": "array",
+              "items": {
+                "description": "One rule that names the look in its then.looks.",
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "description": "The id of the rule, as definitions.yml writes it.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                  }
+                },
+                "required": [
+                  "rule"
+                ],
+                "additionalProperties": false
+              },
+              "x-missing": "none"
             }
           },
           "required": [
