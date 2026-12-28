@@ -924,7 +924,7 @@ const designerV8 = "naywee/designer/app/v8"
 // The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v5 to design/v6; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV6Folded.
 // The one default v8 changes is an untyped Link's type, about at a finding (link-type-by-ends, defs link.type). The limit: an answer's Link holds no from, and the step cannot see a design's features.edges, so it cannot write out the type a v7 label gave; a Link the step moves keeps no type, as written. The file step, which reads the design whole, writes it out.
 // A look's mark (v8 defs originMark) says overridden where v7 said custom, replaces built-in, so the step writes each LookList row's, a Look's and a LookDraft's look's mark anew.
-// A v8 look says nothing about motion (D671, D672): the step drops pulse and animate from a look's properties (a Config's styles, a Look's and a LookDraft's look, own and resolved), and rest from each resolved animation (a Board's and a LookDraft's drawn styles, a Config's kindStyles). A resolved animation of kind idle, flow or dot goes whole, as idle already means still and flow and dot are no motion until the Flow redesign (D679, D712). These answers are views a v8 Designer works out again, so nothing is lost; the files are moved by nw-designer project migrate. The step moves nothing else.
+// A v8 look says nothing about motion (D671, D672): the step drops pulse and animate from a look's properties (a Config's styles, a Look's and a LookDraft's look, own and resolved), and rest from each resolved animation (a Board's and a LookDraft's drawn styles, a Config's kindStyles). A resolved animation of kind idle, flow or dot goes whole, as idle already means still and flow and dot are no motion until the Flow redesign (D679, D712). These answers are views a v8 Designer works out again, so nothing is lost; the files are moved by nw-designer project migrate. A v8 thing moves only by naming an animation, so the step also drops pulse from every inline style (a rule's then.looks, a thing's ui-design.styles, a board overlay) and from a box style, and writes no animation in its place (D709, D736). The step moves nothing else.
 func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := decodeAsWritten(v7, &doc); err != nil {
@@ -959,6 +959,7 @@ func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 	doc["data"] = swapForm(doc["data"], designFormV5, designFormV6)
 	upLookMarks(kind, doc["data"])
 	upLookMotion(kind, doc["data"])
+	upInlinePulse(kind, doc["data"])
 	doc["apiVersion"] = designerV8
 	source, ok := doc["source"].(map[string]any)
 	if !ok {
@@ -1044,6 +1045,96 @@ func upLookMotion(kind string, data any) {
 		dropDrawnRest(d["wears"])
 	case "Board":
 		dropDrawnRest(d["styles"])
+	}
+}
+
+// upInlinePulse drops pulse from each inline style a v7 answer carries, as a v8 thing moves only by naming an animation (D709, D736): a rule's then.looks (a Config's rules and a carried definitions.yml's), a thing's own ui-design.styles (a carried design file's and each drawn style's own step), a drawn style's rule steps and overlays, and the box style itself (a Board's and a LookDraft's drawn styles, a Config's kindStyles). It writes no animation in its place: these answers are views a v8 Designer works out again.
+func upInlinePulse(kind string, data any) {
+	d, _ := data.(map[string]any)
+	dropPulse := func(v any) {
+		if style, ok := v.(map[string]any); ok {
+			delete(style, "pulse")
+		}
+	}
+	dropEach := func(v any) {
+		if list, ok := v.([]any); ok {
+			for _, item := range list {
+				dropPulse(item)
+			}
+			return
+		}
+		dropPulse(v)
+	}
+	dropRules := func(v any) {
+		rules, _ := v.([]any)
+		for _, r := range rules {
+			if rule, ok := r.(map[string]any); ok {
+				if then, ok := rule["then"].(map[string]any); ok {
+					dropEach(then["looks"])
+				}
+			}
+		}
+	}
+	dropDrawn := func(v any) {
+		views, _ := v.(map[string]any)
+		for _, things := range views {
+			byID, _ := things.(map[string]any)
+			for _, t := range byID {
+				element, ok := t.(map[string]any)
+				if !ok {
+					continue
+				}
+				dropPulse(element["style"])
+				applied, _ := element["applied"].([]any)
+				for _, a := range applied {
+					if step, ok := a.(map[string]any); ok {
+						dropEach(step["styles"])
+					}
+				}
+				overlays, _ := element["rules"].([]any)
+				for _, o := range overlays {
+					if overlay, ok := o.(map[string]any); ok {
+						dropPulse(overlay["style"])
+					}
+				}
+			}
+		}
+	}
+	var dropFiles func(v any)
+	dropFiles = func(v any) {
+		switch t := v.(type) {
+		case map[string]any:
+			if t["apiVersion"] == designFormV6 {
+				if spec, ok := t["spec"].(map[string]any); ok {
+					if ui, ok := spec["ui-design"].(map[string]any); ok {
+						dropEach(ui["styles"])
+					}
+					if t["kind"] == "Definitions" {
+						dropRules(spec["rules"])
+					}
+				}
+			}
+			for _, x := range t {
+				dropFiles(x)
+			}
+		case []any:
+			for _, x := range t {
+				dropFiles(x)
+			}
+		}
+	}
+	dropFiles(d)
+	switch kind {
+	case "Config":
+		dropRules(d["rules"])
+		kindStyles, _ := d["kindStyles"].(map[string]any)
+		for _, s := range kindStyles {
+			dropPulse(s)
+		}
+	case "LookDraft":
+		dropDrawn(d["wears"])
+	case "Board":
+		dropDrawn(d["styles"])
 	}
 }
 
