@@ -6,7 +6,7 @@ metadata:
   created_at: 2026-12-28T15:39:34.835Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: in-progress
+  column: done
   order: 0.5
   summary: 'mankit/v7: v6 config-list + v5 shapes, every optional field marked, upgrade step'
   tags: [feature]
@@ -33,11 +33,15 @@ spec:
 
     ## Done when
 
-    - [ ] mankit/v7 is in, with a marker on every own optional field, each from mankit's code
-    - [ ] the upgrade step to v7 writes out each old default v7 gives another value, tested on shortest old files
-    - [ ] forms rows and README list mankit/v7; the marker, step, upgrade, sample, forms and closure tests pass; mankit/v7 is in defaultsOn
-    - [ ] where two readers disagree today, it went to jarvis before anything was written
-    - [ ] the PR body counts the markers per kind, and names the release it got
+    - [x] mankit/v7 is in, with a marker on every own optional field, each from mankit's code
+    - [x] the upgrade step to v7 writes out each old default v7 gives another value, tested on shortest old files
+    - [x] forms rows and README list mankit/v7; the marker, step, upgrade, sample, forms and closure tests pass; mankit/v7 is in defaultsOn
+    - [x] where two readers disagree today, it went to jarvis before anything was written
+    - [x] the PR body counts the markers per kind, and names the release it got
+
+    Merged as 6682210f (contracts#367), released as v2.40.0.
   lifecycle:
     active_at: 2026-12-28T15:39:49.718Z
     active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-28T17:44:43.324Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
