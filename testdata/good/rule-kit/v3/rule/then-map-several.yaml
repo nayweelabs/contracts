@@ -5,4 +5,4 @@ metadata:
 spec:
   given: Blocker
   when: onDelete
-  then: { look: warning, animate: blink, for: 3s }
+  then: { look: warning, animation: blink, for: 3s }
