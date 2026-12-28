@@ -1294,6 +1294,23 @@
               ]
             }
           ],
+          "parts": {
+            "border-color": {
+              "look": "plain",
+              "rule": "blocks-plain"
+            },
+            "fill": {
+              "look": "plain",
+              "own": true
+            },
+            "text-color": {
+              "rule": "blocks-plain"
+            }
+          },
+          "ruleLook": {
+            "rule": "blocks-plain",
+            "look": "plain"
+          },
           "marginPx": 21,
           "paddingPx": 0,
           "rules": [

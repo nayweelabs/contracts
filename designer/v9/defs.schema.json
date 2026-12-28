@@ -73,25 +73,29 @@
       },
       "$ref": "#/$defs/lookPartsV6"
     },
+    "originMark": {
+      "description": "Where a thing a list shows, such as a look, comes from, so the list marks each one: built-in (made by e-designer, with no file in the design), overridden (a file of the design whose name is a built-in's word: it replaces that built-in wherever the word is named, and removing the file brings the built-in back, ADR-LOOK-6) or custom (a file of the design with a new name, only in this design). New in designer/v8, where overridden takes the place of designer/v7's custom, replaces built-in.",
+      "enum": [
+        "built-in",
+        "overridden",
+        "custom"
+      ]
+    },
     "lookRow": {
-      "description": "One look as look list gives it and look show starts with: which look it is, built-in or custom, and what it is for. Its fields are written here once; each answer closes the row itself (look-list, look). A built-in look has no path and is keyed by its word; a custom look is keyed by its id and lives in its file.",
+      "description": "One look as look list gives it and look show starts with: which look it is, built-in, overridden or custom, and what it is for. Its fields are written here once; each answer closes the row itself (look-list, look). A built-in look has no path and is keyed by its word; an overridden or custom look is keyed by its id and lives in its file.",
       "type": "object",
       "properties": {
         "key": {
-          "description": "What names the look in a rule's then.look (or then.looks) or a look's base (designer/v6 defs lookId): a custom look's id, or a built-in look's kebab word.",
+          "description": "What names the look in a rule's then.look (or then.looks) or a look's base (designer/v6 defs lookId): an overridden or custom look's id, or a built-in look's kebab word.",
           "$ref": "#/$defs/lookId"
         },
         "name": {
-          "description": "What a person reads and types: a custom look's metadata.name, or a built-in look's word (designer/v4 defs resourceName).",
+          "description": "What a person reads and types: an overridden or custom look's metadata.name, or a built-in look's word (designer/v4 defs resourceName).",
           "$ref": "#/$defs/resourceName"
         },
         "mark": {
-          "description": "Where the look comes from, so a list marks each one: built-in (made by e-designer and never changed), custom (a look/<id>.yml of the design), or custom, replaces built-in (a custom look whose name is a built-in's word, which it replaces wherever a rule names that word, ADR-LOOK-6).",
-          "enum": [
-            "built-in",
-            "custom",
-            "custom, replaces built-in"
-          ]
+          "description": "Where the look comes from (originMark): built-in, overridden or custom.",
+          "$ref": "#/$defs/originMark"
         },
         "for": {
           "description": "What may wear the look: line when what it comes to holds only a line's parts (line-color, line-style, line-width and the like), else box, so a picker offers a box only box looks and a link only line looks.",
@@ -106,7 +110,7 @@
           "x-missing": "none"
         },
         "path": {
-          "description": "The custom look's file, relative to the design, look/<id>.yml, its one home: the same path a Resource answer gives as path; absent for a built-in look.",
+          "description": "The overridden or custom look's file, relative to the design, look/<id>.yml, its one home: the same path a Resource answer gives as path; absent for a built-in look.",
           "type": "string",
           "pattern": "^look/[0-9a-f]{32}\\.yml$",
           "x-missing": "none"
@@ -143,7 +147,7 @@
             }
           },
           "else": {
-            "description": "A custom look is keyed by its id and names its path.",
+            "description": "An overridden or custom look is keyed by its id and names its path.",
             "properties": {
               "key": {
                 "$ref": "#/$defs/resourceId"
@@ -158,7 +162,7 @@
           "if": {
             "properties": {
               "mark": {
-                "const": "custom, replaces built-in"
+                "const": "overridden"
               }
             },
             "required": [
@@ -166,7 +170,7 @@
             ]
           },
           "then": {
-            "description": "A custom look replaces a built-in only by taking its name (ADR-LOOK-6), so its name is a built-in look's word (designer/v6 defs lookId, a built-in look).",
+            "description": "A look overrides a built-in only by taking its name (ADR-LOOK-6), so an overridden look's name is a built-in look's word (designer/v6 defs lookId, a built-in look).",
             "properties": {
               "name": {
                 "description": "A built-in look, in kebab case.",
@@ -447,7 +451,7 @@
       "additionalProperties": false
     },
     "elementStyle": {
-      "description": "designer/v6 defs' elementStyle, each field as it says, its style on the v7 boxStyle and lineStyle, which say how the thing moves: how one block, group or line is drawn in one view.",
+      "description": "designer/v6 defs' elementStyle, each field as it says, its style on the v7 boxStyle and lineStyle, which say how the thing moves: how one block, group or line is drawn in one view. New in designer/v8: where each drawn part came from (parts) and the look the rules alone would give (ruleLook), both Go's answers.",
       "type": "object",
       "properties": {
         "style": {
@@ -516,6 +520,39 @@
             "$ref": "#/$defs/styleOverlay"
           }
         },
+        "parts": {
+          "description": "Where each part that style draws came from, Go's answer, so an inspector shows which rule's look or which own pick gives each part; the page shows it and never works it out. Keyed by the part's name, a key of style (the parts of designer/v9 defs styleProperties, where the names are written once); only a part style draws appears, and a part that no rule step and no own step says, which only the built-in base gives, is absent.",
+          "type": "object",
+          "propertyNames": {
+            "description": "A part's name, as style gives it (styleProperties).",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/partSource"
+          },
+          "x-missing": "none"
+        },
+        "ruleLook": {
+          "description": "The look the rules would give this thing if it had no own pick, Go's answer, so a look picker shows what removing the own pick leaves; the page shows it and never works it out. It is the last rule step, in Go's order (applied), that names a look: that step's rule and look. When that step names several looks, or looks beside inline maps, look is the last look it names. Absent when no rule step names a look.",
+          "type": "object",
+          "properties": {
+            "rule": {
+              "description": "The id of the rule whose step names the look.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "look": {
+              "description": "The look that step names last: a built-in look's kebab word or a custom look's id (lookId).",
+              "$ref": "#/$defs/lookId"
+            }
+          },
+          "required": [
+            "rule",
+            "look"
+          ],
+          "additionalProperties": false,
+          "x-missing": "none"
+        },
         "marginPx": {
           "description": "The box's margin in pixels, on each side: its style's margin step times the spacing unit (spaceStep), worked out by e-designer so the page lays the board out and decides nothing. Given for a box, never for a line.",
           "type": "number",
@@ -577,6 +614,122 @@
               }
             ]
           }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "partSource": {
+      "description": "Where one drawn part of a thing's style comes from, Go's answer (elementStyle parts): the look under the part and what picked that look, a rule or the thing's own pick; {rule} alone, a rule's inline value; with an animation that sets the part, the animation and what picked it; or, alone, an old inline colour of the thing's own. The page shows it (from Look when look, Animation when animation) and never works it out.",
+      "type": "object",
+      "properties": {
+        "look": {
+          "description": "The look the part comes from, the one a rule or the thing's own pick names: a built-in look's kebab word or a custom look's id (lookId), the one named even when the part came to it from that look's base.",
+          "$ref": "#/$defs/lookId",
+          "x-missing": "none"
+        },
+        "rule": {
+          "description": "The id of the rule that picked the look, or, without look, gave the part as an inline value: the last rule step in applied to say the part.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "x-missing": "none"
+        },
+        "own": {
+          "description": "Always true: with look, the thing's own ui-design.styles picked the look; alone, the part is an old inline value of the thing's own, such as a box's own colour.",
+          "const": true,
+          "x-missing": "none"
+        },
+        "animation": {
+          "$ref": "#/$defs/animationSource",
+          "x-missing": "none"
+        }
+      },
+      "oneOf": [
+        {
+          "description": "A rule gave the part: with look, the rule picked that look; alone, the part is the rule's inline value.",
+          "required": [
+            "rule"
+          ],
+          "not": {
+            "required": [
+              "own"
+            ]
+          }
+        },
+        {
+          "description": "The thing's own styles picked the look.",
+          "required": [
+            "look",
+            "own"
+          ],
+          "not": {
+            "required": [
+              "rule"
+            ]
+          }
+        },
+        {
+          "description": "An old inline value of the thing's own: own alone.",
+          "required": [
+            "own"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "look"
+                ]
+              },
+              {
+                "required": [
+                  "rule"
+                ]
+              },
+              {
+                "required": [
+                  "animation"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "animationSource": {
+      "description": "The animation that sets one drawn part, and what picked it, Go's answer (partSource animation): present only when an animation sets the part, which is then drawn from the animation; a rule may pick the look while the thing's own styles pick the animation. Exactly one of rule and own.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The animation: a built-in animation's kind or a custom animation's id, as animate names one (designer/v9 defs animate).",
+          "$ref": "#/$defs/animate"
+        },
+        "rule": {
+          "description": "The id of the rule that picked the animation.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "x-missing": "none"
+        },
+        "own": {
+          "description": "Always true: the thing's own ui-design.styles picked the animation.",
+          "const": true,
+          "x-missing": "none"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "oneOf": [
+        {
+          "description": "A rule picked it.",
+          "required": [
+            "rule"
+          ]
+        },
+        {
+          "description": "The thing's own styles picked it.",
+          "required": [
+            "own"
+          ]
         }
       ],
       "additionalProperties": false
@@ -1286,7 +1439,7 @@
                   "description": "Where the resource stands: its status, severity and note; written by the design's user, so only note is checked here.",
                   "properties": {
                     "note": {
-                      "description": "Why a finding has its status, in the person's words: for a question its answer, for a risk how it is handled, for a contradiction how it was settled. A finding of any kind the definitions give the document class has one, the built-in Question, Risk, Open, Contradiction, Suggestion and Adr too. A finding moved to a status the definitions mark settled needs a note, given with the move or kept from before, on the page and in the CLI; a move that would leave it without one is refused as note_needed (problem/v2), and so is taking the note from a settled finding. A finding written new, as an import writes it, is no move. An open finding may have none. It is one text: a new note replaces the old one, a status change without one keeps it, and git keeps the history. A settled finding stays in the design with its note.",
+                      "description": "Why a finding has its status, in the person's words: for a question its answer, for a risk how it is handled, for a contradiction how it was settled. A finding of any kind the definitions give the document class has one, the built-in Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker too. A finding moved to a status the definitions mark settled needs a note, given with the move or kept from before, on the page and in the CLI; a move that would leave it without one is refused as note_needed (problem/v2), and so is taking the note from a settled finding. A finding written new, as an import writes it, is no move. An open finding may have none. It is one text: a new note replaces the old one, a status change without one keeps it, and git keeps the history. A settled finding stays in the design with its note.",
                       "type": "string",
                       "minLength": 1,
                       "x-missing": "none"
@@ -1831,7 +1984,7 @@
                 "type": "object",
                 "properties": {
                   "parts": {
-                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one. labels draws the box's style labels (boxStyle labels) beside its title. tags drew the row of the labels a user wrote at the box's foot in designer/v2; since designer/v3 those show as style labels through the rule tags-labels, so the board resolves a listed tags as labels (dropped where labels is listed too) and nw-designer project migrate writes labels in its place; tags stays listed only so a design's written parts and a v2 reader keep their word.",
+                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one. labels draws the box's style labels (boxStyle labels) beside its title. tags draws the box's tags, its metadata.tags, in a row of their own, its last text row, after the caption and before the finding badges (src/cli/internal/design/resolved.go:68-71); a listed part is drawn as written, so a listed tags draws the tags and never stands for labels (resolved.go:194-199).",
                     "type": "array",
                     "items": {
                       "description": "One part.",
