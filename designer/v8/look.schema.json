@@ -41,6 +41,26 @@
             "resolved": {
               "description": "What the look comes to, its bases followed (designer/v7 defs lookResolved): what a thing wearing it alone is drawn with, and what it means.",
               "$ref": "defs.schema.json#/$defs/lookResolved"
+            },
+            "givenBy": {
+              "description": "The rules of the design that give this look, Go's answer, so the Look Designer works nothing out: each rule whose then.looks (designer/v8 defs ruleThenWritten) names the look, by the built-in look's word or the custom look's id, in the order definitions.yml lists the rules. A rule's then.animation is not counted, and nor is a thing's own pick: a look worn only by own picks has an empty list, as has a look no rule names. Go always writes it in contract v8; an answer stepped up from v7 (UpgradeDesignerV8 adds nothing) has none and is read as none, an empty list.",
+              "type": "array",
+              "items": {
+                "description": "One rule that names the look in its then.looks.",
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "description": "The id of the rule, as definitions.yml writes it.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                  }
+                },
+                "required": [
+                  "rule"
+                ],
+                "additionalProperties": false
+              },
+              "x-missing": "none"
             }
           },
           "required": [
