@@ -619,7 +619,7 @@
       "additionalProperties": false
     },
     "partSource": {
-      "description": "Where one drawn part of a thing's style comes from, Go's answer (elementStyle parts): the look under the part and what picked that look, a rule or the thing's own pick; with an animation that sets the part, the animation and what picked it; or, alone, an old inline colour of the thing's own. The page shows it (from Look when look, Animation when animation) and never works it out.",
+      "description": "Where one drawn part of a thing's style comes from, Go's answer (elementStyle parts): the look under the part and what picked that look, a rule or the thing's own pick; {rule} alone, a rule's inline value; with an animation that sets the part, the animation and what picked it; or, alone, an old inline colour of the thing's own. The page shows it (from Look when look, Animation when animation) and never works it out.",
       "type": "object",
       "properties": {
         "look": {
@@ -628,7 +628,7 @@
           "x-missing": "none"
         },
         "rule": {
-          "description": "The id of the rule that picked the look, the last rule step in applied to say the part.",
+          "description": "The id of the rule that picked the look, or, without look, gave the part as an inline value: the last rule step in applied to say the part.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
           "x-missing": "none"
@@ -645,24 +645,27 @@
       },
       "oneOf": [
         {
-          "description": "A look, picked by exactly one of a rule and the thing's own styles.",
+          "description": "A rule gave the part: with look, the rule picked that look; alone, the part is the rule's inline value.",
           "required": [
-            "look"
+            "rule"
           ],
-          "oneOf": [
-            {
-              "description": "A rule picked it.",
-              "required": [
-                "rule"
-              ]
-            },
-            {
-              "description": "The thing's own styles picked it.",
-              "required": [
-                "own"
-              ]
-            }
-          ]
+          "not": {
+            "required": [
+              "own"
+            ]
+          }
+        },
+        {
+          "description": "The thing's own styles picked the look.",
+          "required": [
+            "look",
+            "own"
+          ],
+          "not": {
+            "required": [
+              "rule"
+            ]
+          }
         },
         {
           "description": "An old inline value of the thing's own: own alone.",
