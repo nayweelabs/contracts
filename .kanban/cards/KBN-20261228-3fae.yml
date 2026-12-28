@@ -1,0 +1,18 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261228-3fae
+  title: '1.1f Review leftovers from #356 and #357'
+  created_at: 2026-12-28T14:14:24.483Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [feature, 'epic:rules-gwt', 'feature:rule-v3-tidy', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: fix/review-leftovers/rule-v3-tidy
+  description: "## Why\n\nReview leftovers from contracts#356 and contracts#357: two wordings that read wrong, and two samples that prove what the schemas say.\n\n## Done when\n\n- [x] The two wordings are fixed (designer/v9 defs rule enabled; rule-kit/v3 defs when).\n- [x] A good sample that switches an earlier rule off with `enabled: false` is taken.\n- [x] A good sample that writes `looks:` in the then map form is taken.\n- [x] CI is green.\n"
+  lifecycle:
+    done_at: 2026-12-28T14:19:36.539Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

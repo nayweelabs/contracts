@@ -1,0 +1,9 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: colour
+spec:
+  given: Card
+  when: always
+  then:
+    - colour: red

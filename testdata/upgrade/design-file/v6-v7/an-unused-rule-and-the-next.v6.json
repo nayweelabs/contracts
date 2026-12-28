@@ -1,0 +1,37 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "id": "r",
+        "when": {
+          "status": "open"
+        },
+        "then": {
+          "looks": "quiet"
+        }
+      },
+      {
+        "id": "r",
+        "then": {
+          "looks": "ticked"
+        }
+      },
+      {
+        "id": "r",
+        "description": "d",
+        "given": "*",
+        "when": {
+          "status": "done"
+        },
+        "then": {
+          "looks": "ticked"
+        }
+      }
+    ]
+  }
+}

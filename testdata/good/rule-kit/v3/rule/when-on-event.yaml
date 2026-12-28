@@ -1,0 +1,14 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: paid-order-shipped
+spec:
+  given:
+    - Event
+    - source: /shop/*
+    - data.paid: true
+  when:
+    onEvent: shop.order.shipped
+  then:
+    - notify:
+        text: "Order {Event.subject} shipped"

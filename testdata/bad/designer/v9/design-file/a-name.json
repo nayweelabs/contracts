@@ -1,0 +1,12 @@
+{
+  "apiVersion": "naywee/designer/design/v7",
+  "kind": "Design",
+  "metadata": {
+    "id": "lending",
+    "name": "LEND-1",
+    "title": "Lending library"
+  },
+  "spec": {
+    "purpose": "architecture"
+  }
+}

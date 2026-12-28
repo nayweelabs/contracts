@@ -21,14 +21,25 @@ import (
 )
 
 // defaultsOn is each new version the default marker checks hold for (CT-RULE-7, G-CODE-9), the one place they are turned on: its folder, such as designer/v8, and the key in steps of its upgrade step from the version before, "" for a product's first version; a version with two steps, as designer/v8 has one for its answers and one for the design files it reads, is listed for each. A version is listed once it is in, so contracts' CI stays green until then.
-var defaultsOn = []struct{ version, step string }{
-	{"envelope/v4", "envelope/v3-v4"},
-	{"apiversion/v3", "apiversion/v2-v3"},
-	{"event/v3", "event/v2-v3"},
-	{"problem/v3", "problem/v2-v3"},
-	{"designer/v8", "designer/v7-v8"},
-	{"designer/v8", "design-file/v5-v6"},
+// added is each field, by its dotted path, that the new version adds with a default saying what the old version did with no field at all, so the new version reads it into a moved file the old one read as none: rule-kit/v3's spec.enabled, true, as every rule-kit/v1 and v2 rule is on (design 5.8).
+var defaultsOn = []struct {
+	version, step string
+	added         map[string]any
+}{
+	{"envelope/v4", "envelope/v3-v4", nil},
+	{"apiversion/v3", "apiversion/v2-v3", nil},
+	{"event/v3", "event/v2-v3", nil},
+	{"problem/v3", "problem/v2-v3", nil},
+	{"designer/v8", "designer/v7-v8", nil},
+	{"designer/v8", "design-file/v5-v6", nil},
+	{"designer/v9", "designer/v8-v9", nil},
+	{"designer/v9", "design-file/v6-v7", nil},
+	{"rule-kit/v3", "rule-kit/v2-v3", ruleOn},
+	{"rule-kit/v3", "rule-kit/v1-v3", ruleOn},
 }
+
+// ruleOn is rule-kit/v3's spec.enabled, which no rule-kit/v1 or v2 rule has, every one being on.
+var ruleOn = map[string]any{"spec.enabled": true}
 
 // Each listed version's own schema files keep CT-RULE-7, and its upgrade step keeps what the old version read (CT-RULE-3): each testdata/defaults/steps/<step>/<case>.shortest.json, an old file with only what it needs, beside <case>.read.json, that file with every old default written out.
 // A shortest file with an empty <case>.reads-none beside it instead is one the old version reads no value into: every field it leaves out reads as none there, so the step must let no default in either. A shortest file with neither fails, so the weaker check is always asked for by name.
@@ -66,7 +77,7 @@ func TestDefaultMarkersInNewVersions(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				if err := stepCase(schema, s.step, p); err != nil {
+				if err := stepCase(schema, s.step, p, on.added); err != nil {
 					t.Errorf("%s: %v", p, err)
 				}
 			}
@@ -591,7 +602,7 @@ func stepKeepsDefaults(schema *reader.Schema, step func([]byte) ([]byte, error),
 }
 
 // stepCase checks one shortest file of a step by what lies beside it: its <case>.read.json, by stepKeepsDefaults, or an empty <case>.reads-none, by stepAddsNoDefault; neither, or both, is an error, so leaving a file out never picks the weaker check.
-func stepCase(schema *reader.Schema, step func([]byte) ([]byte, error), shortestPath string) error {
+func stepCase(schema *reader.Schema, step func([]byte) ([]byte, error), shortestPath string, added map[string]any) error {
 	base := strings.TrimSuffix(shortestPath, ".shortest.json")
 	old, err := os.ReadFile(shortestPath)
 	if err != nil {
@@ -612,13 +623,13 @@ func stepCase(schema *reader.Schema, step func([]byte) ([]byte, error), shortest
 	case hasRead:
 		return stepKeepsDefaults(schema, step, old, read)
 	case readsNone:
-		return stepAddsNoDefault(schema, step, old)
+		return stepAddsNoDefault(schema, step, old, added)
 	}
 	return fmt.Errorf("neither %s.read.json, the file with every old default written out, nor %s.reads-none, saying the old version reads nothing in", base, base)
 }
 
-// stepAddsNoDefault is nil when step moves shortest, an old file its old version reads no value into, to a file the new version reads no value into either: Fill of the moved file gives nothing it does not hold; else what came in.
-func stepAddsNoDefault(schema *reader.Schema, step func([]byte) ([]byte, error), shortest []byte) error {
+// stepAddsNoDefault is nil when step moves shortest, an old file its old version reads no value into, to a file the new version reads no value into either: Fill of the moved file gives nothing it does not hold but a field of added, at its value, that the old version had no field for; else what came in.
+func stepAddsNoDefault(schema *reader.Schema, step func([]byte) ([]byte, error), shortest []byte, added map[string]any) error {
 	moved, _, err := schema.MoveUp(shortest, step, reader.Around{})
 	if err != nil {
 		return err
@@ -635,10 +646,35 @@ func stepAddsNoDefault(schema *reader.Schema, step func([]byte) ([]byte, error),
 	if err != nil {
 		return err
 	}
+	for path, value := range added {
+		keys := strings.Split(path, ".")
+		if _, written := fieldAt(a, keys); written {
+			continue
+		}
+		if in, ok := fieldAt(b, keys[:len(keys)-1]); ok {
+			if m, ok := in.(map[string]any); ok && reflect.DeepEqual(m[keys[len(keys)-1]], value) {
+				delete(m, keys[len(keys)-1])
+			}
+		}
+	}
 	if !reflect.DeepEqual(a, b) {
 		return fmt.Errorf("after the step the new version reads defaults into the shortest file, which the old version read as none:\n%s", held)
 	}
 	return nil
+}
+
+// fieldAt is the value at keys inside v, each key a map's, and whether there is one.
+func fieldAt(v any, keys []string) (any, bool) {
+	for _, k := range keys {
+		m, ok := v.(map[string]any)
+		if !ok {
+			return nil, false
+		}
+		if v, ok = m[k]; !ok {
+			return nil, false
+		}
+	}
+	return v, true
 }
 
 func decodeNumbers(b []byte) (any, error) {
@@ -649,8 +685,20 @@ func decodeNumbers(b []byte) (any, error) {
 	return v, err
 }
 
-// within is whether every field of part is in whole, with the same value or, for a map, one within it.
+// within is whether every field of part is in whole, with the same value or, for a map, one within it, and for a list, the same number of items, each within its partner, so a default an old version reads inside a list item, such as rule-kit/v2's empty data of an event action, can be written out.
 func within(part, whole any) bool {
+	if items, ok := part.([]any); ok {
+		all, ok := whole.([]any)
+		if !ok || len(all) != len(items) {
+			return false
+		}
+		for i := range items {
+			if !within(items[i], all[i]) {
+				return false
+			}
+		}
+		return true
+	}
 	p, ok := part.(map[string]any)
 	if !ok {
 		return reflect.DeepEqual(part, whole)
@@ -858,7 +906,7 @@ func TestStepCheckHoldsAStepToWhatTheOldVersionRead(t *testing.T) {
 	}
 }
 
-// A shortest file with no read file is one the old version reads no value into: a step that keeps it so passes, and one that lets v2's medium in is refused.
+// A shortest file with no read file is one the old version reads no value into: a step that keeps it so passes, and one that lets v2's medium in is refused, unless size is named as a field v2 adds with medium its default.
 func TestStepCheckHoldsAStepThatAddsNoDefault(t *testing.T) {
 	to := "https://example.test/step-check/v2/thing.schema.json"
 	schema, err := reader.New(to, map[string]json.RawMessage{to: readFile(t, "testdata/defaults/step-check/v2/thing.schema.json")})
@@ -873,11 +921,17 @@ func TestStepCheckHoldsAStepThatAddsNoDefault(t *testing.T) {
 		doc["apiVersion"] = "example/thing/v2"
 		return json.Marshal(doc)
 	}
-	if err := stepAddsNoDefault(schema, up, readFile(t, "testdata/defaults/step-check/thing.read.json")); err != nil {
+	if err := stepAddsNoDefault(schema, up, readFile(t, "testdata/defaults/step-check/thing.read.json"), nil); err != nil {
 		t.Errorf("a step whose file reads no default was refused: %v", err)
 	}
-	if err := stepAddsNoDefault(schema, up, readFile(t, "testdata/defaults/step-check/thing.shortest.json")); err == nil || !strings.Contains(err.Error(), `"size":"medium"`) {
+	if err := stepAddsNoDefault(schema, up, readFile(t, "testdata/defaults/step-check/thing.shortest.json"), nil); err == nil || !strings.Contains(err.Error(), `"size":"medium"`) {
 		t.Errorf("a step that lets the new default in got %v, want an error naming size medium", err)
+	}
+	if err := stepAddsNoDefault(schema, up, readFile(t, "testdata/defaults/step-check/thing.shortest.json"), map[string]any{"size": "medium"}); err != nil {
+		t.Errorf("a field v2 adds, named with its default, was refused: %v", err)
+	}
+	if err := stepAddsNoDefault(schema, up, readFile(t, "testdata/defaults/step-check/thing.shortest.json"), map[string]any{"size": "small"}); err == nil || !strings.Contains(err.Error(), `"size":"medium"`) {
+		t.Errorf("a field named with another value than its default got %v, want an error naming size medium", err)
 	}
 }
 
@@ -922,7 +976,7 @@ func TestStepCheckAsksForAReadFileOrReadsNone(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			err := stepCase(schema, up, filepath.Join(dir, "a.shortest.json"))
+			err := stepCase(schema, up, filepath.Join(dir, "a.shortest.json"), nil)
 			if c.wantWord == "" && err != nil {
 				t.Errorf("refused: %v", err)
 			}

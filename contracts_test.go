@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"slices"
 	"strconv"
@@ -616,10 +617,10 @@ func TestNoSamplesWithoutSchemas(t *testing.T) {
 	}
 }
 
-// Each file in testdata/good/<dir>/<version>/<kind>/ must meet <dir>/<version>/<kind>.schema.json: the shapes a schema takes beyond its one sample.
+// Each file in testdata/good/<dir>/<version>/<kind>/ must meet <dir>/<version>/<kind>.schema.json: the shapes a schema takes beyond its one sample. A .yaml file is a file a person writes, read as YAML first.
 func TestMoreSamplesAreTaken(t *testing.T) {
 	c := compiler(t)
-	cases, err := filepath.Glob("testdata/good/*/*/*/*.json")
+	cases, err := sampleCases("good")
 	if err != nil || len(cases) == 0 {
 		t.Fatalf("no more samples found: %v", err)
 	}
@@ -631,17 +632,31 @@ func TestMoreSamplesAreTaken(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err := schema.Validate(readJSON(t, path)); err != nil {
+			doc, err := readSample(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := schema.Validate(doc); err != nil {
 				t.Fatal(err)
 			}
 		})
 	}
 }
 
-// Each file in testdata/bad/<dir>/<version>/<kind>/ must fail <dir>/<version>/<kind>.schema.json.
+// parseErrors is, for each parse- sample, a part of the error YAML must give for it, so the case fails for the reason its name says and not for a typo elsewhere in the file.
+var parseErrors = map[string]string{
+	"parse-duplicate-key.yaml":                  "already defined",
+	"parse-function-first.yaml":                 "did not find expected comment or line break",
+	"parse-two-keys-on-one-line.yaml":           "mapping values are not allowed",
+	"parse-unquoted-filter-path-in-braces.yaml": "found character that cannot start any token",
+	"parse-unquoted-question-badge.yaml":        "mapping keys are not allowed in this context",
+	"parse-unquoted-star.yaml":                  "did not find expected alphabetic or numeric character",
+}
+
+// Each file in testdata/bad/<dir>/<version>/<kind>/ must fail <dir>/<version>/<kind>.schema.json; one whose name starts with parse- is instead a .yaml file YAML cannot read, which a reader refuses as a whole before any schema, with the error parseErrors names for it.
 func TestBrokenSamplesAreRefused(t *testing.T) {
 	c := compiler(t)
-	cases, _ := filepath.Glob("testdata/bad/*/*/*/*.json")
+	cases, _ := sampleCases("bad")
 	if len(cases) == 0 {
 		t.Fatal("no broken samples found")
 	}
@@ -653,11 +668,318 @@ func TestBrokenSamplesAreRefused(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if schema.Validate(readJSON(t, path)) == nil {
+			doc, err := readSample(path)
+			unreadable := strings.HasPrefix(filepath.Base(path), "parse-")
+			switch {
+			case unreadable && err == nil:
+				t.Fatal("a parse- sample is one YAML cannot read, and this one was read")
+			case unreadable:
+				want, ok := parseErrors[filepath.Base(path)]
+				if !ok {
+					t.Fatal("a parse- sample needs the error it expects in parseErrors")
+				}
+				if !strings.Contains(err.Error(), want) {
+					t.Fatalf("YAML refused it with %q, not with %q", err, want)
+				}
+				return
+			case err != nil:
+				t.Fatal(err)
+			}
+			if schema.Validate(doc) == nil {
 				t.Fatal("a broken sample was accepted")
 			}
 		})
 	}
+}
+
+// A product fills rule-kit/v3's product slot (D638) with the shape of its own actions: testdata/rule-kit/v3/product-actions/ holds a test-only product, shop, whose rule schema gives that shape; each file in good/ meets it and each in bad/ fails it. Rules with no product key read the same through shop's schema as through rule-kit/v3's own: every rule-kit/v3 rule in testdata/good, JSON or YAML, and rule-kit/v3's own sample rule.json pass it, and every one in testdata/bad YAML can read still fails it, but product-action-without-a-product.yaml, which rule-kit/v3 alone refuses as no product gives a shape there, and which shop's shape takes.
+func TestRuleV3TakesAProductsOwnActions(t *testing.T) {
+	dir := filepath.Join("testdata", "rule-kit", "v3", "product-actions")
+	c := compiler(t)
+	shop := readJSON(t, filepath.Join(dir, "shop-rule.schema.json"))
+	id, _ := shop.(map[string]any)["$id"].(string)
+	if err := c.AddResource(id, shop); err != nil {
+		t.Fatal(err)
+	}
+	schema, err := c.Compile(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, class := range []string{"good", "bad"} {
+		var own, rules []string
+		for _, ext := range []string{"*.json", "*.yaml"} {
+			found, _ := filepath.Glob(filepath.Join(dir, class, ext))
+			own = append(own, found...)
+			found, _ = filepath.Glob(filepath.Join("testdata", class, "rule-kit", "v3", "rule", ext))
+			rules = append(rules, found...)
+		}
+		if class == "good" {
+			rules = append(rules, filepath.Join("rule-kit", "v3", "samples", "rule.json"))
+		}
+		if len(own) == 0 || len(rules) == 0 {
+			t.Fatalf("no %s samples in %s or for rule-kit/v3's rule", class, dir)
+		}
+		for _, path := range append(own, rules...) {
+			if base := filepath.Base(path); strings.HasPrefix(base, "parse-") || base == "product-action-without-a-product.yaml" {
+				continue
+			}
+			t.Run(path, func(t *testing.T) {
+				doc, err := readSample(path)
+				if err != nil {
+					t.Fatal(err)
+				}
+				err = schema.Validate(doc)
+				switch {
+				case class == "good" && err != nil:
+					t.Fatal(err)
+				case class == "bad" && err == nil:
+					t.Fatal("shop's rule schema took a broken rule")
+				}
+			})
+		}
+	}
+}
+
+// ruleV3PathCodes is, for each rule-kit/v3 bad sample of a path or a function (D650), its error code, the part of the file that is wrong, and what to write instead. unknown_function, function_prefix and bare_compare are the design's 5.6 table's; count_step and kind_filter were settled in step 1.1c, as the table names no code for them.
+var ruleV3PathCodes = map[string]struct{ code, wrong, fix string }{
+	"function-unknown.yaml":             {"unknown_function", "nwfn.sum", "nwfn.count"},
+	"function-without-prefix-pipe.yaml": {"function_prefix", "| count", "| nwfn.count"},
+	"function-without-prefix-call.yaml": {"function_prefix", "count(links", "nwfn.count(links"},
+	"count-step.yaml":                   {"count_step", "links.about.Blocker.count", "links.about.Blocker | nwfn.count"},
+	"count-step-in-text.yaml":           {"count_step", "{links.about.Risk.count}", "{links.about.Risk | nwfn.count}"},
+	"kind-filter.yaml":                  {"kind_filter", "links.about[kind=Risk]", "links.about.Risk"},
+	"function-name-as-path.yaml":        {"unknown_function", "nwfn.sum", "nwfn.count(links.about.Risk)"},
+	"function-unknown-in-badge.yaml":    {"unknown_function", "nwfn.sum", "nwfn.count"},
+	"kind-filter-path.yaml":             {"kind_filter", "links.about[kind=Risk]", "links.about.Risk"},
+	"bare-compare.yaml":                 {"bare_compare", "{ over: 0, from: 1 }", "{ from: 1, to: { over: 0 } }"},
+}
+
+// Each sample in ruleV3PathCodes is refused by rule-kit/v3's rule schema and taken once its wrong part is written as the fix says, so it is refused for the reason its code names and not for a typo elsewhere; and rule-kit/v3/defs.schema.json names the code where it says what is refused.
+func TestEveryRuleV3PathCodeHasARefusedSample(t *testing.T) {
+	c := compiler(t)
+	schema, err := c.Compile(schemaID(t, filepath.Join("rule-kit", "v3", "rule"+schemaSuffix)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defs, err := os.ReadFile(filepath.Join("rule-kit", "v3", "defs"+schemaSuffix))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, code := range ruleV3PathCodes {
+		t.Run(name, func(t *testing.T) {
+			if !strings.Contains(string(defs), "error code "+code.code) {
+				t.Errorf("defs.schema.json does not name the error code %s", code.code)
+			}
+			raw, err := os.ReadFile(filepath.Join("testdata", "bad", "rule-kit", "v3", "rule", name))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(string(raw), code.wrong) {
+				t.Fatalf("the sample does not hold %q", code.wrong)
+			}
+			for _, f := range []struct {
+				raw  []byte
+				take bool
+			}{{raw, false}, {[]byte(strings.ReplaceAll(string(raw), code.wrong, code.fix)), true}} {
+				doc, err := parseSample(f.raw, true)
+				if err != nil {
+					t.Fatal(err)
+				}
+				switch err := schema.Validate(doc); {
+				case f.take && err != nil:
+					t.Fatalf("with %q written as %q it is still refused: %v", code.wrong, code.fix, err)
+				case !f.take && err == nil:
+					t.Fatal("a broken sample was accepted")
+				}
+			}
+		})
+	}
+}
+
+// Every rule-kit/v3 good sample of a function in the pipe form, function-<case>-pipe.yaml, has its partner in the call form, function-<case>-call.yaml, and the two say the same rule (D650): with each path | nwfn.<name> written as nwfn.<name>(path), the pipe file reads as the same document as its partner.
+func TestFunctionFormsReadTheSame(t *testing.T) {
+	dir := filepath.Join("testdata", "good", "rule-kit", "v3", "rule")
+	pipe := regexp.MustCompile(`([A-Za-z_][^\s{}|"(),]*) *\| *(nwfn\.[a-z]+)`)
+	pipes, _ := filepath.Glob(filepath.Join(dir, "function-*-pipe.yaml"))
+	calls, _ := filepath.Glob(filepath.Join(dir, "function-*-call.yaml"))
+	if len(pipes) == 0 || len(pipes) != len(calls) {
+		t.Fatalf("%d pipe samples and %d call samples; each pipe needs its call partner", len(pipes), len(calls))
+	}
+	for _, path := range pipes {
+		t.Run(path, func(t *testing.T) {
+			raw, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !pipe.Match(raw) {
+				t.Fatal("a pipe sample holds no pipe")
+			}
+			got, err := parseSample(pipe.ReplaceAll(raw, []byte("$2($1)")), true)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want, err := readSample(strings.TrimSuffix(path, "-pipe.yaml") + "-call.yaml")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(got, want) {
+				t.Fatalf("the pipe form reads as %v, its call partner as %v", got, want)
+			}
+		})
+	}
+}
+
+// rule-kit/v3's path grammar (design 5.1, D650) is written as a regular expression in four places of defs.schema.json: path, functionPath, arrow and template. A pattern cannot point to another, so each holds its own copy of the step and the filter. ruleV3Patterns builds all four from one set of pieces, and the schema's text must be exactly what it builds, so a change to a step, a filter or a function is made once here and the copies never drift.
+func TestRuleV3PathPatternsAreBuiltFromOnePiece(t *testing.T) {
+	var defs struct {
+		Defs map[string]struct {
+			Pattern string `json:"pattern"`
+		} `json:"$defs"`
+	}
+	raw, err := os.ReadFile(filepath.Join("rule-kit", "v3", "defs"+schemaSuffix))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(raw, &defs); err != nil {
+		t.Fatal(err)
+	}
+	for name, want := range ruleV3Patterns() {
+		if got := defs.Defs[name].Pattern; got != want {
+			t.Errorf("$defs/%s pattern is not the one built from the pieces:\n got %s\nwant %s", name, got, want)
+		}
+	}
+}
+
+// ruleV3Patterns is the four patterns of rule-kit/v3's path grammar, built from one set of pieces. A step is any word but count and nwfn: how many is a function, and nwfn. starts every function. A step's filter key is any word but kind, as the kind is a step; after spec. or data. every part is a key, so there the filter key may be kind. In a template a filter value takes no brace, so a stray brace is still caught.
+func ruleV3Patterns() map[string]string {
+	const (
+		first     = "A-Za-z_"
+		rest      = "A-Za-z0-9_-"
+		key       = "[" + first + "][" + rest + "]*"
+		function  = `nwfn\.count`
+		value     = `("[^"]*"|!?[^\s\[\],"]+)`
+		values    = `(` + value + `|\[` + value + `(, ?` + value + `)*\])`
+		arrowTail = `( ` + values + `)? ->( ` + values + `)?$`
+	)
+	step := anyWordBut(first, rest, "count", "nwfn")
+	filter := func(filterKey, noValue string) string {
+		test := filterKey + `!?=("[^"]*"|[^,\]"` + noValue + `]+)`
+		return `(\[` + test + `(,` + test + `)*\])?`
+	}
+	body := func(stepFilter, keyFilter string) string {
+		return "(" + step + stepFilter + `(\.` + step + stepFilter + `)*(\.(spec|data)(\.` + key + keyFilter + `)*)?|(spec|data)(\.` + key + keyFilter + `)*)`
+	}
+	withFilters := func(noValue string) string {
+		return body(filter(anyWordBut("a-z", rest, "kind"), noValue), filter("[a-z]["+rest+"]*", noValue))
+	}
+	onPath := func(noValue string) string {
+		path := withFilters(noValue)
+		return "(" + path + ` *\| *` + function + "|" + function + `\(` + path + `\))`
+	}
+	return map[string]string{
+		"path":         "^!?" + withFilters("") + "$",
+		"functionPath": "^" + onPath("") + "$",
+		"arrow":        "^" + withFilters("") + arrowTail,
+		"template":     `^([^{}]|\{\{|\}\}|\{(` + body("", "") + "|" + onPath("{}") + `)\})*$`,
+	}
+}
+
+// anyWordBut is a pattern for one word whose first character is in the class first and every other in rest, but none of words; RE2 has no look-ahead, so each left-out word is spelled out a character at a time. Each word is lower case, and no two have the same length.
+func anyWordBut(first, rest string, words ...string) string {
+	byLength := map[int]string{}
+	longest := 0
+	for _, w := range words {
+		byLength[len(w)] = w
+		longest = max(longest, len(w))
+	}
+	var parts []string
+	free := 0
+	for n := 1; n <= longest; n++ {
+		w, left := byLength[n]
+		if !left {
+			free++
+			continue
+		}
+		if free > 0 {
+			parts = append(parts, "["+first+"]"+times(rest, n-free-1, n-2))
+			free = 0
+		}
+		for i := range n {
+			class := rest
+			if i == 0 {
+				class = first
+			}
+			parts = append(parts, w[:i]+"["+withoutLetter(class, w[i])+"]"+times(rest, n-i-1, n-i-1))
+		}
+	}
+	parts = append(parts, "["+first+"]["+rest+"]{"+strconv.Itoa(longest)+",}")
+	return "(" + strings.Join(parts, "|") + ")"
+}
+
+// times is the character class class, from lo to hi times, as a pattern; nothing when hi is 0.
+func times(class string, lo, hi int) string {
+	switch {
+	case hi == 0:
+		return ""
+	case lo == 1 && hi == 1:
+		return "[" + class + "]"
+	case lo == hi:
+		return "[" + class + "]{" + strconv.Itoa(lo) + "}"
+	}
+	return "[" + class + "]{" + strconv.Itoa(lo) + "," + strconv.Itoa(hi) + "}"
+}
+
+// withoutLetter is the character class class with the lower-case letter c taken out of its a-z.
+func withoutLetter(class string, c byte) string {
+	part := func(lo, hi byte) string {
+		switch {
+		case lo > hi:
+			return ""
+		case lo == hi:
+			return string(lo)
+		case lo+1 == hi:
+			return string([]byte{lo, hi})
+		}
+		return string(lo) + "-" + string(hi)
+	}
+	return strings.Replace(class, "a-z", part('a', c-1)+part(c+1, 'z'), 1)
+}
+
+// sampleCases is every .json and .yaml file in testdata/<class>/<dir>/<version>/<kind>/.
+func sampleCases(class string) ([]string, error) {
+	var cases []string
+	for _, ext := range []string{".json", ".yaml"} {
+		found, err := filepath.Glob(filepath.Join("testdata", class, "*", "*", "*", "*"+ext))
+		if err != nil {
+			return nil, err
+		}
+		cases = append(cases, found...)
+	}
+	return cases, nil
+}
+
+// readSample reads one sample file; a .yaml file is read as YAML, with every key in a map once, and handed on as the JSON it is.
+func readSample(path string) (any, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	return parseSample(raw, filepath.Ext(path) == ".yaml")
+}
+
+// parseSample reads a sample's bytes as readSample does, as YAML when asYAML is set.
+func parseSample(raw []byte, asYAML bool) (any, error) {
+	var err error
+	if asYAML {
+		var doc any
+		if err := yaml.Unmarshal(raw, &doc); err != nil {
+			return nil, err
+		}
+		if raw, err = json.Marshal(doc); err != nil {
+			return nil, err
+		}
+	}
+	return jsonschema.UnmarshalJSON(strings.NewReader(string(raw)))
 }
 
 // apiversion/v2/forms.yaml is the live table; apiversion/v1/forms.yaml is kept frozen as released, and both meet their own schema.
@@ -710,8 +1032,8 @@ func formsListEveryFormOnce(t *testing.T, v string) {
 		}
 		current[row.New] = true
 		// The frozen v1 table keeps the design form it was released with.
-		if v == "v2" && slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v5" && row.New != "naywee/designer/design/v6" {
-			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to naywee/designer/design/v5 and v6", row.New)
+		if v == "v2" && slices.Contains(row.Kinds, "*") && row.New != "naywee/designer/design/v5" && row.New != "naywee/designer/design/v6" && row.New != "naywee/designer/design/v7" {
+			t.Errorf("%s: only a design's kinds are open, \"*\" belongs to naywee/designer/design/v5, v6 and v7", row.New)
 		}
 		if len(row.Old) == 0 {
 			continue

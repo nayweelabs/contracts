@@ -1,0 +1,13 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: new-card
+spec:
+  given: Card
+  when: onLoad
+  then:
+    - look: warning for 3s
+    - animate: glow for 3s
+    - animate: { name: glow, for: 3s }
+    - looks: { name: raised }
+    - badge: "? for 5s"

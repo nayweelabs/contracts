@@ -1,0 +1,35 @@
+{
+  "apiVersion": "naywee/designer/design/v7",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "description": "A book just put back is lit up.",
+        "given": [
+          "Book"
+        ],
+        "id": "just-shelved",
+        "then": {
+          "for": "2s",
+          "look": "ticked"
+        },
+        "when": [
+          {
+            "onEvent": "designer.board.changed"
+          }
+        ]
+      },
+      {
+        "description": "A book just put back is lit up a little longer.",
+        "id": "just-shelved",
+        "then": {
+          "for": "3s",
+          "look": "ticked"
+        }
+      }
+    ]
+  }
+}

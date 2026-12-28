@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: many-risks
+spec:
+  given: Card
+  when:
+    nwfn.sum: { over: 2 }
+  then:
+    - looks: warning

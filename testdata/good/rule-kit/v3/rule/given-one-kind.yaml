@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: new-card
+spec:
+  given: Card
+  when: onCreate
+  then:
+    - animate: glow
+      for: 3s
