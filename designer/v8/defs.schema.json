@@ -619,35 +619,111 @@
       "additionalProperties": false
     },
     "partSource": {
-      "description": "Where one drawn part of a thing's style came from, Go's answer (elementStyle parts): a rule step, by its rule, or the thing's own ui-design.styles (own), exactly one of the two, each with the look it named or, with no look, an inline value of its own. The page shows it and never works it out.",
+      "description": "Where one drawn part of a thing's style comes from, Go's answer (elementStyle parts): the look under the part and what picked that look, a rule or the thing's own pick; with an animation that sets the part, the animation and what picked it; or, alone, an old inline colour of the thing's own. The page shows it (from Look when look, Animation when animation) and never works it out.",
       "type": "object",
       "properties": {
         "look": {
-          "description": "The look the step named that gave the part, a built-in look's kebab word or a custom look's id (lookId), the one named even when the part came to it from its base; absent when the step gave the part as an inline value, such as a box's own colour.",
+          "description": "The look the part comes from, the one a rule or the thing's own pick names: a built-in look's kebab word or a custom look's id (lookId), the one named even when the part came to it from that look's base.",
           "$ref": "#/$defs/lookId",
           "x-missing": "none"
         },
         "rule": {
-          "description": "The id of the rule whose step gave the part, the last step in applied to say it.",
+          "description": "The id of the rule that picked the look, the last rule step in applied to say the part.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
           "x-missing": "none"
         },
         "own": {
-          "description": "Always true: the thing's own ui-design.styles gave the part, its own pick of a look (with look) or its own inline value (without).",
+          "description": "Always true: with look, the thing's own ui-design.styles picked the look; alone, the part is an old inline value of the thing's own, such as a box's own colour.",
           "const": true,
+          "x-missing": "none"
+        },
+        "animation": {
+          "$ref": "#/$defs/animationSource",
           "x-missing": "none"
         }
       },
       "oneOf": [
         {
-          "description": "A rule step gave the part.",
+          "description": "A look, picked by exactly one of a rule and the thing's own styles.",
+          "required": [
+            "look"
+          ],
+          "oneOf": [
+            {
+              "description": "A rule picked it.",
+              "required": [
+                "rule"
+              ]
+            },
+            {
+              "description": "The thing's own styles picked it.",
+              "required": [
+                "own"
+              ]
+            }
+          ]
+        },
+        {
+          "description": "An old inline value of the thing's own: own alone.",
+          "required": [
+            "own"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "look"
+                ]
+              },
+              {
+                "required": [
+                  "rule"
+                ]
+              },
+              {
+                "required": [
+                  "animation"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "animationSource": {
+      "description": "The animation that sets one drawn part, and what picked it, Go's answer (partSource animation): present only when an animation sets the part, which is then drawn from the animation; a rule may pick the look while the thing's own styles pick the animation. Exactly one of rule and own.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The animation: a built-in animation's kind or a custom animation's id, as animate names one (designer/v8 defs animate).",
+          "$ref": "#/$defs/animate"
+        },
+        "rule": {
+          "description": "The id of the rule that picked the animation.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "x-missing": "none"
+        },
+        "own": {
+          "description": "Always true: the thing's own ui-design.styles picked the animation.",
+          "const": true,
+          "x-missing": "none"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "oneOf": [
+        {
+          "description": "A rule picked it.",
           "required": [
             "rule"
           ]
         },
         {
-          "description": "The thing's own styles gave the part.",
+          "description": "The thing's own styles picked it.",
           "required": [
             "own"
           ]

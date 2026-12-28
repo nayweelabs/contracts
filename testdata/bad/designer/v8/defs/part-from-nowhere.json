@@ -43,9 +43,14 @@
       },
       "border-color": {
         "look": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
-        "own": true
+        "own": true,
+        "animation": {
+          "id": "glow",
+          "rule": "risks-stand-out"
+        }
       },
       "border-style": {
+        "look": "kind-risk",
         "rule": "risks-stand-out"
       },
       "text-color": {
