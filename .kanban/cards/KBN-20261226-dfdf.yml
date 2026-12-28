@@ -55,3 +55,5 @@ spec:
       what: 'Step 1.1d: rules on and off (spec.enabled)'
     - id: rule-v3-look
       what: 'Step 1.1e: then writes look: by default'
+    - id: rule-v3-tidy
+      what: 'Step 1.1f: review leftovers from #356 and #357'
