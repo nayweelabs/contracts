@@ -41,6 +41,7 @@ func DesignFileSchemas(kind string) (from, to string) {
 // It follows D504: the type is the one its label gave in designer/app/v7, and about when the label gives neither; a label in both is refused, as Designer's check refuses it.
 // annotates and traverses are the design's features.edges readings, by label as written or already folded: the step folds their keys and each Link's label with LabelKey itself, into maps of its own, so the caller's maps stay as they are.
 // It drops each word in design.yml's spec.board.ui.inspector that is no inspector section design/v6 has (D659); UpgradeDesignFileV6Noted says which.
+// It moves an inline pulse, in a rule's then.looks or a thing's ui-design.styles, onto animation pulse (D743).
 func UpgradeDesignFileV6Folded(annotates, traverses map[string]bool) Step {
 	return withoutNotes(UpgradeDesignFileV6Noted(annotates, traverses))
 }
@@ -112,6 +113,7 @@ func upgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[
 			return nil, nil, fmt.Errorf("not a design/v5 %s file: %w", kind, err)
 		}
 		doc["apiVersion"] = designFormV6
+		movePulse(kind, doc)
 		if spec, ok := doc["spec"].(map[string]any); ok && kind == "Link" {
 			written, _ := spec["type"].(string)
 			label, _ := spec["label"].(string)
@@ -139,6 +141,48 @@ func upgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[
 			return nil, nil, fmt.Errorf("the step does not give a design/v6 %s file: %w", kind, err)
 		}
 		return buf.Bytes(), notes, nil
+	}
+}
+
+// movePulse moves a design/v5 file's inline pulse onto the animation design/v6 names (D743, D671): a Definitions file's rule whose then.looks holds an inline style with pulse true gets then.animation pulse, and a thing whose ui-design.styles holds one gets ui-design.animation pulse; an animation already named is kept.
+// The pulse key goes from each inline style, true or false; a style left with no property stays, as {}.
+func movePulse(kind string, doc map[string]any) {
+	spec, _ := doc["spec"].(map[string]any)
+	// dropPulse removes pulse from each inline style in looks, a string, a style or a list of both, and tells whether one said true.
+	dropPulse := func(looks any) bool {
+		items, ok := looks.([]any)
+		if !ok {
+			items = []any{looks}
+		}
+		pulsed := false
+		for _, item := range items {
+			if style, ok := item.(map[string]any); ok {
+				if on, _ := style["pulse"].(bool); on {
+					pulsed = true
+				}
+				delete(style, "pulse")
+			}
+		}
+		return pulsed
+	}
+	// animate names the animation pulse on holder when it names none.
+	animate := func(holder map[string]any) {
+		if _, named := holder["animation"]; !named {
+			holder["animation"] = "pulse"
+		}
+	}
+	if ui, ok := spec["ui-design"].(map[string]any); ok && dropPulse(ui["styles"]) {
+		animate(ui)
+	}
+	if kind != "Definitions" {
+		return
+	}
+	rules, _ := spec["rules"].([]any)
+	for _, r := range rules {
+		rule, _ := r.(map[string]any)
+		if then, ok := rule["then"].(map[string]any); ok && dropPulse(then["looks"]) {
+			animate(then)
+		}
 	}
 }
 

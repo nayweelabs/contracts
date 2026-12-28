@@ -1,0 +1,62 @@
+{
+  "apiVersion": "naywee/designer/design/v5",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "id": "held-books",
+        "description": "A rule of the shelf.",
+        "given": {
+          "kind": "Block"
+        },
+        "then": {
+          "looks": [
+            "held-up",
+            {
+              "border-color": "bad",
+              "pulse": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "quiet-books",
+        "description": "A rule of the shelf.",
+        "given": {
+          "kind": "Block"
+        },
+        "then": {
+          "looks": {
+            "fill": "panel",
+            "pulse": false
+          }
+        }
+      },
+      {
+        "id": "only-pulse",
+        "description": "A rule of the shelf.",
+        "given": {
+          "kind": "Block"
+        },
+        "then": {
+          "looks": {
+            "pulse": true
+          }
+        }
+      },
+      {
+        "id": "plain-books",
+        "description": "A rule of the shelf.",
+        "given": {
+          "kind": "Block"
+        },
+        "then": {
+          "looks": "plain"
+        }
+      }
+    ]
+  }
+}

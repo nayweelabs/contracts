@@ -1,0 +1,23 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Block",
+  "metadata": {
+    "id": "44c9b2e1a64cccba976ea3dbdcece900",
+    "name": "CMP-LOCKS"
+  },
+  "spec": {
+    "place": {
+      "group": "92935535ab65450eca537189d86e8979",
+      "role": "handler"
+    },
+    "ui-design": {
+      "styles": [
+        "quiet",
+        {
+          "fill": "good"
+        }
+      ],
+      "animation": "pulse"
+    }
+  }
+}
