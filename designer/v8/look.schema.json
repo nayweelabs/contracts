@@ -31,7 +31,7 @@
           }
         },
         "data": {
-          "description": "The look: look list's row (designer/v7 defs lookRow), with its own parts and its resolved parts.",
+          "description": "The look: look list's row (designer/v8 defs lookRow), with its own parts and its resolved parts.",
           "type": "object",
           "properties": {
             "own": {
