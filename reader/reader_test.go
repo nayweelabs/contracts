@@ -403,3 +403,70 @@ func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
 		})
 	}
 }
+
+// inlineSchema is the schema at the root of the first of docs, each schema file's text by its $id, read with New.
+func inlineSchema(docs ...string) (*reader.Schema, error) {
+	schemas := map[string]json.RawMessage{}
+	root := ""
+	for _, text := range docs {
+		var head struct {
+			ID string `json:"$id"`
+		}
+		if err := json.Unmarshal([]byte(text), &head); err != nil {
+			return nil, err
+		}
+		if root == "" {
+			root = head.ID
+		}
+		schemas[head.ID] = json.RawMessage(text)
+	}
+	return reader.New(root, schemas)
+}
+
+// A $dynamicAnchor in a file between the root and the $dynamicRef is read nowhere, so New refuses it and names it, where the same anchor in the root's file, or as the default home beside its $dynamicRef, reads (D638), the $dynamicRef naming it by the fragment, its file's name or its full address; one written inside an enum, const, examples or default value is data, never an anchor.
+func TestNewRefusesAnAnchorReadNowhere(t *testing.T) {
+	const kit = `{"$id":"https://example.test/reader/anchor/kit.schema.json","properties":{"act":{"$dynamicRef":"#acts"}},"$defs":{"acts":{"$dynamicAnchor":"acts","not":{}}}}`
+	const between = `{"$id":"https://example.test/reader/anchor/between.schema.json","$ref":"kit.schema.json","$defs":{"acts":{"$dynamicAnchor":"acts","type":"object"}}}`
+	const decoy = `{"$id":"https://example.test/reader/anchor/between.schema.json","$ref":"kit.schema.json","$defs":{"acts":{"enum":[{"$dynamicAnchor":"acts"}],"const":{"$dynamicAnchor":"acts"},"examples":[{"$dynamicAnchor":"acts"}],"default":{"$dynamicAnchor":"acts"}}}}`
+	const root = `{"$id":"https://example.test/reader/anchor/root.schema.json","$ref":"between.schema.json"}`
+	const kitNamed = `{"$id":"https://example.test/reader/anchor/kit.schema.json","properties":{"act":{"$dynamicRef":"kit.schema.json#acts"},"also":{"$dynamicRef":"https://example.test/reader/anchor/kit.schema.json#acts"}},"$defs":{"acts":{"$dynamicAnchor":"acts","not":{}}}}`
+	const rootWithIt = `{"$id":"https://example.test/reader/anchor/root.schema.json","$ref":"between.schema.json","$defs":{"acts":{"$dynamicAnchor":"acts","type":"object"}}}`
+	for _, c := range []struct {
+		name   string
+		docs   []string
+		refuse bool
+	}{
+		{"between the root and the $dynamicRef", []string{root, between, kit}, true},
+		{"in the root's file too", []string{rootWithIt, between, kit}, false},
+		{"only the default home beside its $dynamicRef", []string{root, decoy, kit}, false},
+		{"the default home named by its file's name or full address", []string{root, decoy, kitNamed}, false},
+		{"between the root and a $dynamicRef that names its own file", []string{root, between, kitNamed}, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			_, err := inlineSchema(c.docs...)
+			if c.refuse {
+				if err == nil || !strings.Contains(err.Error(), "between.schema.json") || !strings.Contains(err.Error(), "acts") {
+					t.Errorf("got %v, want an error naming between.schema.json and acts", err)
+				}
+				return
+			}
+			if err != nil {
+				t.Errorf("got %v", err)
+			}
+		})
+	}
+}
+
+// A plain $ref "#name" names an $anchor, never a $dynamicAnchor of the same name, and an anchor written inside an enum, const, examples or default value is data, never the schema a $ref names.
+func TestRefNamesOnlyAPlainAnchor(t *testing.T) {
+	s, err := inlineSchema(`{"$id":"https://example.test/reader/anchor/plain.schema.json","type":"object","properties":{"size":{"$ref":"#size"}},
+		"$defs":{"a":{"$dynamicAnchor":"size","default":"dynamic"},"b":{"const":{"$anchor":"size","default":"const"},"enum":[{"$anchor":"size","default":"enum"}],"examples":[{"$anchor":"size","default":"examples"}],"default":{"$anchor":"size","default":"default"}},"c":{"$anchor":"size","default":"plain"}}}`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := s.Fill([]byte(`{}`), nil, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sameJSON(t, got, `{"size":"plain"}`)
+}

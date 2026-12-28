@@ -28,8 +28,11 @@ var steps = map[string]struct {
 	"designer/v5-v6": {contracts.UpgradeDesignerV6, designerSchema("v5"), designerSchema("v6")},
 	"designer/v6-v7": {contracts.UpgradeDesignerV7, designerSchema("v6"), designerSchema("v7")},
 	"designer/v7-v8": {contracts.UpgradeDesignerV8, designerSchema("v7"), designerSchema("v8")},
+	"designer/v8-v9": {contracts.UpgradeDesignerV9, designerSchema("v8"), designerSchema("v9")},
 	// One file of a design, read with Designer's built-in features.edges: calls traverses, related annotates.
-	"design-file/v5-v6":    {reader.UpgradeDesignFileV6(strings.ToLower, map[string]bool{"related": true}, map[string]bool{"calls": true}), designFile(0), designFile(1)},
+	"design-file/v5-v6": {reader.UpgradeDesignFileV6(strings.ToLower, map[string]bool{"related": true}, map[string]bool{"calls": true}), designFile(0), designFile(1)},
+	// One file of a design, read with Blocker and Risk as finding kinds and Book, Block and Group as plain ones.
+	"design-file/v6-v7":    {reader.UpgradeDesignFileV7(reader.Findings{"Blocker": true, "Risk": true}, map[string]bool{"Book": true, "Block": true, "Group": true}), designFileV7(0), designFileV7(1)},
 	"mankit/v1-v2":         {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"rule-kit/v1-v2":       {contracts.UpgradeRuleKitRule, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v2/rule.schema.json")},
@@ -64,6 +67,14 @@ var steps = map[string]struct {
 func designFile(form int) func(string) string {
 	return func(kind string) string {
 		from, to := reader.DesignFileSchemas(kind)
+		return []string{from, to}[form]
+	}
+}
+
+// designFileV7 is the schema of a design file kind at design/v6 (0) or design/v7 (1).
+func designFileV7(form int) func(string) string {
+	return func(kind string) string {
+		from, to := reader.DesignFileSchemasV7(kind)
 		return []string{from, to}[form]
 	}
 }
@@ -246,6 +257,31 @@ func TestEveryRuleV3CodeHasARefusedSample(t *testing.T) {
 	for code := range contracts.RuleV3Codes {
 		if !seen[code] {
 			t.Errorf("code %s has no refused sample in testdata/upgrade/rule-kit/v2-v3", code)
+		}
+	}
+}
+
+// Each code DesignerRulesV9 refuses a designer/v8 rule with has a refused sample, a design file or an answer whose step refuses it with that code (CT-RULE-3).
+func TestEveryDesignerRuleV9CodeHasARefusedSample(t *testing.T) {
+	seen := map[string]bool{}
+	for _, folder := range []string{"design-file/v6-v7", "designer/v8-v9"} {
+		refused, _ := filepath.Glob(filepath.Join("testdata", "upgrade", folder, "*.refused.json"))
+		for _, path := range refused {
+			code := strings.TrimSpace(string(readFile(t, strings.TrimSuffix(path, ".json")+".txt")))
+			if _, ok := contracts.DesignerRuleV9Codes[code]; !ok {
+				continue
+			}
+			_, err := steps[folder].step(readFile(t, path))
+			var refusal *contracts.RuleRefused
+			if !errors.As(err, &refusal) || refusal.Code != code {
+				t.Errorf("%s: refused with %v, want a RuleRefused with code %s", path, err, code)
+			}
+			seen[code] = true
+		}
+	}
+	for code := range contracts.DesignerRuleV9Codes {
+		if !seen[code] {
+			t.Errorf("code %s has no refused sample in testdata/upgrade/design-file/v6-v7 or designer/v8-v9", code)
 		}
 	}
 }

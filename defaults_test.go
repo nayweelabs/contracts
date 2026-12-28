@@ -28,6 +28,8 @@ var defaultsOn = []struct{ version, step string }{
 	{"problem/v3", "problem/v2-v3"},
 	{"designer/v8", "designer/v7-v8"},
 	{"designer/v8", "design-file/v5-v6"},
+	{"designer/v9", "designer/v8-v9"},
+	{"designer/v9", "design-file/v6-v7"},
 	{"rule-kit/v3", "rule-kit/v2-v3"},
 	{"rule-kit/v3", "rule-kit/v1-v3"},
 }

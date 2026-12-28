@@ -43,3 +43,6 @@ var Point = point
 
 // RuleV3Codes is UpgradeRuleKitRuleV3's own code list, so a test holds every code to a refused sample.
 var RuleV3Codes = ruleV3Codes
+
+// DesignerRuleV9Codes is DesignerRulesV9's own code list, so a test holds every code to a refused sample.
+var DesignerRuleV9Codes = designerRuleV9Codes

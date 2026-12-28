@@ -1,0 +1,37 @@
+{
+  "lookParts": {
+    "base": "kind-block",
+    "edge-color": "good",
+    "animate": "flow",
+    "description": "Work moving along this line."
+  },
+  "styleProperties": {
+    "border-color": "caution",
+    "animate": "0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c"
+  },
+  "elementStyle": {
+    "style": {
+      "line-color": "good",
+      "line-style": "solid",
+      "line-width": "normal",
+      "fade": "none",
+      "animate": {
+        "kind": "flow",
+        "speed": "normal",
+        "strength": "medium",
+        "repeat": "forever",
+        "rest": "thicker-line"
+      }
+    },
+    "applied": [],
+    "rules": []
+  },
+  "eventType": "designer.project.upgraded",
+  "link": {
+    "id": "24fc44e82d05d355b46959ce56da8ead",
+    "name": "RSK-3--about--CMP-LEDGER",
+    "to": "43da773104009297164d6c799af8c731",
+    "label": "affects",
+    "type": "about"
+  }
+}

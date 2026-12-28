@@ -1,9 +1,11 @@
 package reader_test
 
 import (
+	"errors"
 	"strings"
 	"testing"
 
+	"go.naywee.com/contracts/v2"
 	"go.naywee.com/contracts/v2/reader"
 )
 
@@ -41,5 +43,52 @@ func TestUpgradeDesignFileV6RefusesWhatV8Requires(t *testing.T) {
 		if err == nil || !strings.Contains(err.Error(), "the step does not give a design/v6") || !strings.Contains(err.Error(), "missing property '"+c.missing+"'") {
 			t.Errorf("%s: got %v, want the step to refuse it as no design/v6 file, missing %s", c.name, err, c.missing)
 		}
+	}
+}
+
+// A designer/v9 rule takes Designer's own actions under then.product, bound by the productActions anchor each root that reaches a rule carries, and nothing else there; the shared reader reads each such root.
+func TestDesignFileV7RulesTakeDesignersOwnActions(t *testing.T) {
+	const head = `{"apiVersion": "naywee/designer/design/v7", "kind": "Definitions", "metadata": {"id": "definitions"}, "spec": {"rules": [{"id": "quiet", "description": "d", "given": "Group", "when": "always", "then": `
+	for _, c := range []struct {
+		name, then string
+		ok         bool
+	}{
+		{"onBlock", `{"product": {"onBlock": "hidden"}}`, true},
+		{"looks as properties", `{"product": {"looks": {"padding": "wide"}}}`, true},
+		{"a key Designer has not", `{"product": {"stamp": "sold out"}}`, false},
+		{"a word for onBlock", `{"product": {"onBlock": "maybe"}}`, false},
+	} {
+		err := contracts.Validate("designer/v9/definitions-file.schema.json", []byte(head+c.then+`}]}}`))
+		if (err == nil) != c.ok {
+			t.Errorf("%s: got %v, want accepted %v", c.name, err, c.ok)
+		}
+	}
+	for _, root := range []string{"designer/v9/definitions-file.schema.json", "designer/v9/config.schema.json"} {
+		if _, err := reader.Load(root); err != nil {
+			t.Errorf("%s: %v", root, err)
+		}
+	}
+}
+
+// The design-file step to design/v7 moves definitions.yml's rules by the design's 7.3 table and refuses one it cannot say with its reason code; every other file only takes the form.
+func TestUpgradeDesignFileV7MovesRules(t *testing.T) {
+	step := reader.UpgradeDesignFileV7(reader.Findings{"Blocker": true}, map[string]bool{"Card": true})
+	const head = `{"apiVersion": "naywee/designer/design/v6", "kind": "Definitions", "metadata": {"id": "definitions"}, "spec": {"rules": [`
+	got, err := step([]byte(head + `{"id": "held", "description": "d", "given": {"kind": "Card"}, "when": {"linkedBy": {"kind": "Blocker", "settled": false}}, "then": {"onBlock": "hidden"}}]}}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`"Thing.links.about.Blocker[settled=false]"`, `"when": "always"`, `"product": {`, `"naywee/designer/design/v7"`} {
+		if !strings.Contains(string(got), want) {
+			t.Errorf("the moved file has no %s:\n%s", want, got)
+		}
+	}
+	_, err = step([]byte(head + `{"id": "held", "description": "d", "given": "*", "when": {"linkedBy": {"kind": "Lamp"}}, "then": {}}]}}`))
+	var refusal *contracts.RuleRefused
+	if !errors.As(err, &refusal) || refusal.Code != "linked_kind" {
+		t.Errorf("a linkedBy of a kind the step does not know: got %v, want a RuleRefused with code linked_kind", err)
+	}
+	if _, err := step([]byte(`{"apiVersion": "naywee/designer/design/v7", "kind": "Component", "metadata": {"id": "8a5da52ed126447d359e70c05721a8aa", "name": "api"}}`)); err == nil || !strings.Contains(err.Error(), "not a design/v6 file") {
+		t.Errorf("a design/v7 file: got %v, want it refused as not design/v6", err)
 	}
 }
