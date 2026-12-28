@@ -39,6 +39,7 @@ spec:
     ## Open
 
     - After N1a, which defines the animation id.
+    - Low, from the #360 review: the drift test compares property names only, not the `not` refusals; nothing drifts today because both sides use styleParts.
   links:
     depends_on: [KBN-20261228-15df]
   lifecycle:
