@@ -451,7 +451,7 @@
       "additionalProperties": false
     },
     "elementStyle": {
-      "description": "designer/v6 defs' elementStyle, each field as it says, its style on the v7 boxStyle and lineStyle, which say how the thing moves: how one block, group or line is drawn in one view.",
+      "description": "designer/v6 defs' elementStyle, each field as it says, its style on the v7 boxStyle and lineStyle, which say how the thing moves: how one block, group or line is drawn in one view. New in designer/v8: where each drawn part came from (parts) and the look the rules alone would give (ruleLook), both Go's answers.",
       "type": "object",
       "properties": {
         "style": {
@@ -520,6 +520,39 @@
             "$ref": "#/$defs/styleOverlay"
           }
         },
+        "parts": {
+          "description": "Where each part that style draws came from, Go's answer, so an inspector shows which rule's look or which own pick gives each part; the page shows it and never works it out. Keyed by the part's name, a key of style (the parts of designer/v8 defs styleProperties, where the names are written once); only a part style draws appears, and a part that no rule step and no own step says, which only the built-in base gives, is absent.",
+          "type": "object",
+          "propertyNames": {
+            "description": "A part's name, as style gives it (styleProperties).",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/partSource"
+          },
+          "x-missing": "none"
+        },
+        "ruleLook": {
+          "description": "The look the rules would give this thing if it had no own pick, Go's answer, so a look picker shows what removing the own pick leaves; the page shows it and never works it out. It is the last rule step, in Go's order (applied), that names a look: that step's rule and look. When that step names several looks, or looks beside inline maps, look is the last look it names. Absent when no rule step names a look.",
+          "type": "object",
+          "properties": {
+            "rule": {
+              "description": "The id of the rule whose step names the look.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "look": {
+              "description": "The look that step names last: a built-in look's kebab word or a custom look's id (lookId).",
+              "$ref": "#/$defs/lookId"
+            }
+          },
+          "required": [
+            "rule",
+            "look"
+          ],
+          "additionalProperties": false,
+          "x-missing": "none"
+        },
         "marginPx": {
           "description": "The box's margin in pixels, on each side: its style's margin step times the spacing unit (spaceStep), worked out by e-designer so the page lays the board out and decides nothing. Given for a box, never for a line.",
           "type": "number",
@@ -581,6 +614,43 @@
               }
             ]
           }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "partSource": {
+      "description": "Where one drawn part of a thing's style came from, Go's answer (elementStyle parts): a rule step, by its rule, or the thing's own ui-design.styles (own), exactly one of the two, each with the look it named or, with no look, an inline value of its own. The page shows it and never works it out.",
+      "type": "object",
+      "properties": {
+        "look": {
+          "description": "The look the step named that gave the part, a built-in look's kebab word or a custom look's id (lookId), the one named even when the part came to it from its base; absent when the step gave the part as an inline value, such as a box's own colour.",
+          "$ref": "#/$defs/lookId",
+          "x-missing": "none"
+        },
+        "rule": {
+          "description": "The id of the rule whose step gave the part, the last step in applied to say it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "x-missing": "none"
+        },
+        "own": {
+          "description": "Always true: the thing's own ui-design.styles gave the part, its own pick of a look (with look) or its own inline value (without).",
+          "const": true,
+          "x-missing": "none"
+        }
+      },
+      "oneOf": [
+        {
+          "description": "A rule step gave the part.",
+          "required": [
+            "rule"
+          ]
+        },
+        {
+          "description": "The thing's own styles gave the part.",
+          "required": [
+            "own"
+          ]
         }
       ],
       "additionalProperties": false
