@@ -68,6 +68,13 @@ func TestV8AnimationTakesTheLookProperties(t *testing.T) {
 	if v8LookPropertyDrift(t, docs) == "" {
 		t.Error("a property added to a look's parts alone was not caught")
 	}
+	// An animation that declares a look property again, with a type of its own, shadows the one list, so that is drift too.
+	docs = read()
+	spec := asMap(asMap(docs["animation-file.schema.json"].(map[string]any)["properties"])["spec"])
+	asMap(spec["properties"])["border-color"] = map[string]any{"type": "boolean"}
+	if v8LookPropertyDrift(t, docs) == "" {
+		t.Error("a look property declared again in an animation's spec was not caught")
+	}
 }
 
 // v8LookPropertyDrift says how the look properties a Look's spec and an Animation's spec reach differ, or "" when they are the same.
@@ -75,6 +82,18 @@ func v8LookPropertyDrift(t *testing.T, docs map[string]any) string {
 	t.Helper()
 	look := v8PropertiesOf(t, docs, "defs.schema.json", "#/$defs/lookParts", map[string]bool{})
 	animation := v8PropertiesOf(t, docs, "animation-file.schema.json", "#/properties/spec", map[string]bool{})
+	shared := v8PropertiesOf(t, docs, "defs.schema.json", "#/$defs/styleParts", map[string]bool{})
+	spec, _ := lookup(docs["animation-file.schema.json"], "#/properties/spec")
+	var shadowed []string
+	for name := range asMap(asMap(spec)["properties"]) {
+		if shared[name] {
+			shadowed = append(shadowed, name)
+		}
+	}
+	if len(shadowed) > 0 {
+		slices.Sort(shadowed)
+		return "an animation's spec declares look properties again, beside the one list (defs styleParts): " + strings.Join(shadowed, ", ")
+	}
 	if !look["fill"] {
 		t.Fatalf("a look's parts reach no fill: %v", slices.Sorted(maps.Keys(look)))
 	}
