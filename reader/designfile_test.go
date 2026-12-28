@@ -2,9 +2,11 @@ package reader_test
 
 import (
 	"encoding/json"
+	"reflect"
 	"strings"
 	"testing"
 
+	"go.naywee.com/contracts/v2"
 	"go.naywee.com/contracts/v2/reader"
 )
 
@@ -148,5 +150,98 @@ func TestUpgradeDesignFileV6KeepsItsBehaviour(t *testing.T) {
 		if typ := linkTypeOf(t, got); typ != c.want {
 			t.Errorf("label %q: wrote %q, want %q", c.label, typ, c.want)
 		}
+	}
+}
+
+// designWithInspector is designer/v6's design-file sample, a design/v5 Design file, with spec.board.ui.inspector set to inspector.
+func designWithInspector(t *testing.T, inspector string) []byte {
+	t.Helper()
+	text, err := contracts.FS.ReadFile("designer/v6/samples/design-file.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(text, &doc); err != nil {
+		t.Fatal(err)
+	}
+	var sections any
+	if err := json.Unmarshal([]byte(inspector), &sections); err != nil {
+		t.Fatal(err)
+	}
+	doc["spec"].(map[string]any)["board"].(map[string]any)["ui"].(map[string]any)["inspector"] = sections
+	out, err := json.Marshal(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
+
+// checkDropsInspectorWord runs the noted step on a Design file with inspector, and checks it gives a design/v6 file whose inspector is want, noting the dropped words as notes.
+func checkDropsInspectorWord(t *testing.T, inspector, want string, notes []string) {
+	t.Helper()
+	var heard []string
+	got, err := reader.UpgradeDesignFileV6Noted(nil, nil, func(n string) { heard = append(heard, n) })(designWithInspector(t, inspector))
+	if err != nil {
+		t.Fatalf("the step refused the design: %v", err)
+	}
+	if err := contracts.Validate("designer/v8/design-file.schema.json", got); err != nil {
+		t.Fatalf("the step's file is no design/v6 Design file: %v", err)
+	}
+	var doc struct {
+		APIVersion string `json:"apiVersion"`
+		Spec       struct {
+			Board struct {
+				UI struct {
+					Inspector json.RawMessage `json:"inspector"`
+				} `json:"ui"`
+			} `json:"board"`
+		} `json:"spec"`
+	}
+	if err := json.Unmarshal(got, &doc); err != nil {
+		t.Fatal(err)
+	}
+	if doc.APIVersion != "naywee/designer/design/v6" {
+		t.Errorf("apiVersion %q, want design/v6", doc.APIVersion)
+	}
+	var gotInspector, wantInspector any
+	if err := json.Unmarshal(doc.Spec.Board.UI.Inspector, &gotInspector); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal([]byte(want), &wantInspector); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(gotInspector, wantInspector) {
+		t.Errorf("inspector %s, want %s", doc.Spec.Board.UI.Inspector, want)
+	}
+	if !reflect.DeepEqual(heard, notes) {
+		t.Errorf("notes %q, want %q", heard, notes)
+	}
+}
+
+// Designer v11.1.0+ wrote description into a kind's inspector, which design/v5 and design/v6 both refuse; the step drops it, in a list or a tab, and notes each one with its kind (D659).
+func TestUpgradeDesignFileV6DropsInspectorDescription(t *testing.T) {
+	checkDropsInspectorWord(t,
+		`{"default": ["values", "description", "links"], "block": {"fields": ["description", "values"], "links": ["links"]}}`,
+		`{"default": ["values", "links"], "block": {"fields": ["values"], "links": ["links"]}}`,
+		[]string{
+			`spec.board.ui.inspector.block.fields: dropped "description", no inspector section in design/v6`,
+			`spec.board.ui.inspector.default: dropped "description", no inspector section in design/v6`,
+		})
+}
+
+// Any other word that is no inspector section is dropped and noted the same way, and a design with none is carried over without a note.
+func TestUpgradeDesignFileV6DropsUnknownInspectorWord(t *testing.T) {
+	checkDropsInspectorWord(t,
+		`{"risk": {"drawn": ["labels", "summary"]}}`,
+		`{"risk": {"drawn": ["labels"]}}`,
+		[]string{`spec.board.ui.inspector.risk.drawn: dropped "summary", no inspector section in design/v6`})
+	checkDropsInspectorWord(t, `{"default": ["values"]}`, `{"default": ["values"]}`, nil)
+}
+
+// Only a word is dropped: anything else in an inspector list is still refused by design/v5.
+func TestUpgradeDesignFileV6RefusesInspectorNonWord(t *testing.T) {
+	_, err := reader.UpgradeDesignFileV6Noted(nil, nil, nil)(designWithInspector(t, `{"default": ["values", 7]}`))
+	if err == nil || !strings.Contains(err.Error(), "not a design/v5 Design file") {
+		t.Errorf("got %v, want the step to refuse it as no design/v5 Design file", err)
 	}
 }
