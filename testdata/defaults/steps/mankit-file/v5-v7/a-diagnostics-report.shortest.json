@@ -1,0 +1,58 @@
+{
+  "apiVersion": "naywee/mankit/diagnostics/v1",
+  "kind": "DiagnosticsReport",
+  "metadata": {
+    "id": "20261218-153012.123456789-nw-acme-app-thing-show",
+    "time": "2026-12-18T15:30:12.123456789Z",
+    "tool": "acme-app",
+    "version": "1.4.0"
+  },
+  "spec": {
+    "environment": {
+      "os": "linux",
+      "arch": "amd64",
+      "wsl": true,
+      "go": "go1.26.0",
+      "line": 1,
+      "released": true
+    },
+    "command": {
+      "program": "nw-acme-app",
+      "line": "nw-acme-app thing show --diagnose --token=[redacted] https://example.com/things sample-thing",
+      "start": "2026-12-18T15:30:11.900000000Z",
+      "end": "2026-12-18T15:30:12.123456789Z",
+      "durationMs": 223
+    },
+    "steps": [
+      {
+        "name": "read things",
+        "start": "2026-12-18T15:30:11.910000000Z",
+        "durationMs": 120
+      }
+    ],
+    "result": {
+      "ok": true,
+      "exit": 0
+    },
+    "paths": {},
+    "settings": [
+      {
+        "key": "api-token",
+        "source": "file",
+        "redacted": true
+      }
+    ],
+    "variables": [],
+    "facts": {},
+    "leftOut": [
+      "the contents of every file",
+      "the values of flags whose name holds a secret word: password, passwd, passphrase, secret, credential, pwd, apikey, privatekey, accesskey, secretkey, sshkey, signingkey, encryptionkey or token anywhere (not tokens); pass, auth, authorization, authorisation, cookie, dsn, sessionid or session-id as a word; key as the last word after another (api-key, not public-key) or under a parent other than store, settings, config, sort, public, primary, map, cache, keys (api.key, not store.key)",
+      "the arguments a command marks secret, such as a license key",
+      "the user and password of a URL",
+      "the values of NW_ variables outside the safe list",
+      "license keys and the license text",
+      "the values of secret settings",
+      "the home folder, written as ~"
+    ]
+  }
+}

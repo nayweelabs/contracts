@@ -1,0 +1,15 @@
+{
+  "apiVersion": "naywee/example/app/v3",
+  "kind": "ConfigList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "/home/someone/.config/naywee/example/config.yaml",
+    "rows": []
+  },
+  "errors": []
+}
