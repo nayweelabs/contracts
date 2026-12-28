@@ -149,7 +149,8 @@ func withoutBuiltinAmendments(v5 []byte, doc map[string]any) ([]byte, error) {
 	return json.Marshal(copyDoc)
 }
 
-// builtinKindKeys tells whether a spec.schemas key is a built-in kind's, by the keys design/v6's definitions-file schema gives their own patternProperties (designer/v8/definitions-file.schema.json), so the list is kept in one place.
+// builtinKindKeys tells whether a spec.schemas key is a recolourable built-in kind's, by the first key design/v6's definitions-file schema gives its own patternProperties (designer/v8/definitions-file.schema.json, Block, Risk and the other built-in kinds with a name prefix), so the list is kept in one place.
+// Design, which has a patternProperties key of its own after it, is not one: an entry for it with no class and no properties is refused as before.
 var builtinKindKeys = sync.OnceValues(func() (func(string) bool, error) {
 	_, to := DesignFileSchemas("Definitions")
 	text, err := contracts.FS.ReadFile(to)
@@ -161,7 +162,7 @@ var builtinKindKeys = sync.OnceValues(func() (func(string) bool, error) {
 			Spec struct {
 				Properties struct {
 					Schemas struct {
-						PatternProperties map[string]json.RawMessage `json:"patternProperties"`
+						PatternProperties json.RawMessage `json:"patternProperties"`
 					} `json:"schemas"`
 				} `json:"properties"`
 			} `json:"spec"`
@@ -170,25 +171,20 @@ var builtinKindKeys = sync.OnceValues(func() (func(string) bool, error) {
 	if err := json.Unmarshal(text, &schema); err != nil {
 		return nil, err
 	}
-	var patterns []*regexp.Regexp
-	for p := range schema.Properties.Spec.Properties.Schemas.PatternProperties {
-		re, err := regexp.Compile(p)
-		if err != nil {
-			return nil, err
-		}
-		patterns = append(patterns, re)
+	dec := json.NewDecoder(bytes.NewReader(schema.Properties.Spec.Properties.Schemas.PatternProperties))
+	if open, err := dec.Token(); err != nil || open != json.Delim('{') {
+		return nil, fmt.Errorf("%s gives no spec.schemas.patternProperties", to)
 	}
-	if len(patterns) == 0 {
+	first, err := dec.Token()
+	key, ok := first.(string)
+	if err != nil || !ok {
 		return nil, fmt.Errorf("%s gives no built-in kinds in spec.schemas.patternProperties", to)
 	}
-	return func(key string) bool {
-		for _, re := range patterns {
-			if re.MatchString(key) {
-				return true
-			}
-		}
-		return false
-	}, nil
+	re, err := regexp.Compile(key)
+	if err != nil {
+		return nil, err
+	}
+	return re.MatchString, nil
 })
 
 // decodeAsWritten decodes one JSON value with its numbers as written.
