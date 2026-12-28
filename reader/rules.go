@@ -25,7 +25,7 @@ const LinkTypeByEnds = "link-type-by-ends"
 const (
 	// NameFromID: a resource's missing name is its id (src/cli/internal/design/resource.go:79-85, Name).
 	NameFromID = "name-from-id"
-	// NameOfEntry: a missing field is the key its thing is filed under in the object holding it, as a feature's label is its name (src/board/web/components/Inspector.tsx:271) and a property's key its name (src/cli/internal/definitions/raw.go:217-227, KeyOf).
+	// NameOfEntry: a missing field is the key its thing is filed under in the object holding it, as a feature's label is its name (src/board/web/components/Inspector.tsx:271) and a property's key its name (src/cli/internal/definitions/raw.go:219-229, KeyOf).
 	NameOfEntry = "name-of-entry"
 	// AllWhenAbsent: a missing list means every one there is, now and later, which no list written out says, so the field stays missing (src/cli/internal/design/board.go:406-413, drawsOf: none written draws every kind).
 	AllWhenAbsent = "all-when-absent"
@@ -35,9 +35,9 @@ const (
 	SendMethodFromInitial = "send-method-from-initial"
 	// ReasonFromRequires: a feature's missing reason is "needs <the kinds it requires that the design does not declare>, which this design does not declare", the built-in kinds declared too; none when it lacks nothing or shows invisible (src/cli/internal/definitions/unavailable.go:15-41).
 	ReasonFromRequires = "reason-from-requires"
-	// OutputFromClass: a kind's missing output is its built-in kind's when the schema is written without a class, so it amends it; else id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:194-215 and 230-247).
+	// OutputFromClass: a kind's missing output is its built-in kind's when the schema is written without a class, so it amends it; else id and title, and for a finding kind (class document) id, title, status and severity (src/cli/internal/definitions/raw.go:196-217 and 249-266).
 	OutputFromClass = "output-from-class"
-	// AmendsBuiltinKind: a schema written without a class amends the built-in kind of its key field by field, so a field it leaves out is the built-in kind's: its label, order, namePrefix, meaning, sections or properties (src/cli/internal/definitions/raw.go:134-137 and 230-247, amendment). A schema written with a class is the whole kind, and so is one whose key is no built-in kind: its label is the kind (kindresolved.go:54-57), its order its place among the built-in kinds, none for a design's own kind, which follows them in its file's order that a decoded object does not keep (kindresolved.go:58-61), and every other field none. Whether class is written is read, never a class filled in.
+	// AmendsBuiltinKind: a schema written without a class amends the built-in kind of its key field by field, so a field it leaves out is the built-in kind's: its label, order, namePrefix, meaning, sections or properties (src/cli/internal/definitions/raw.go:136-139 and 249-266, amendment). A schema written with a class is the whole kind, and so is one whose key is no built-in kind: its label is the kind (kindresolved.go:54-57), its order its place among the built-in kinds, none for a design's own kind, which follows them in its file's order that a decoded object does not keep (kindresolved.go:58-61), and every other field none. Whether class is written is read, never a class filled in.
 	AmendsBuiltinKind = "amends-builtin-kind"
 	// BuiltinOfKind: a missing field is the built-in table's value for the key its thing is filed under, a section's icon or a kind's box parts; a key the table lacks takes the design's own default entry's, else the table's default, else none (src/cli/internal/definitions/kindresolved.go:133-137, src/cli/internal/design/resolved.go:272-283).
 	BuiltinOfKind = "builtin-of-kind"
