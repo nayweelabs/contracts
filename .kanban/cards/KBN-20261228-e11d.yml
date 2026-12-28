@@ -1,0 +1,14 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261228-e11d
+  title: v6 step keeps built-in recolours
+  created_at: 2026-12-28T07:34:02.727Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999962747097
+  tags: [feature, 'product:contracts', 'epic:default-values']
+  description: "The design/v5 to design/v6 step (reader.UpgradeDesignFileV6Folded) checks its input strictly against the released design/v5 definitions-file schema, which requires class and properties on every spec.schemas entry. v5 Designer's code accepted a recolour-only entry for a built-in kind, such as `Risk: {palette: {...}}`, so migrate refused files that released Designers really wrote. design/v6 already allows such an entry.\n\nThe step now accepts an entry whose key is a built-in kind (the keys design/v6's definitions-file schema gives their own patternProperties) and which has neither class nor properties, and carries it over unchanged. Every other entry missing class or properties is refused with today's error. No released schema changes (CT-RULE-1).\n\n## Done when\n- [ ] A recoloured built-in kind passes the step and comes out unchanged.\n- [ ] A custom kind with no class is refused with today's error.\n- [ ] A built-in key with class but no properties keeps today's behaviour.\n- [ ] No released schema file changed.\n"
+  work:
+    agent: claude-opus-5-5
