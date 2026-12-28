@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261228-d871
+  title: 1.1i audit fixes
+  created_at: 2026-12-28T15:58:35.773Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: refined
+  order: 0.5
+  summary: 'Step 1.1i: audit fixes before 1.4'
+  tags: [fix, 'epic:rules-gwt', 'feature:rule-v9-audit', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: fix/rule-v3-v9/audit-fixes
+  description: |
+    ## Why
+
+    The auditor's end-of-MVP audit of the contracts epic (run 1 on 035796e5, https://claude.ai/artifact/5pBgBM3nF7zDHRedvdhpuK) passes with fixes. One 7.3 row has no upgrade pair (GW-010). Some leftovers from the #366 review stay open (GW-008), one ticked Done-when line of 1.1b has no proving sample (GW-011), and two accepted given forms have no good sample (GW-012). Plan: https://claude.ai/artifact/9Ebs84XSk2yHajaW6YfG2z.
+
+    ## What
+
+    - GW-010: an old-in, new-out upgrade pair where a rule's when.action hovered becomes the page fact Thing.hovered.
+    - GW-008: a carried refused sample for linked_about (a plain kind in a carried linkedBy). The two test names that say V8 but loop over v9 name both versions. builtinClassesV8 reports a read or parse error of builtins.json instead of returning nil.
+    - GW-011: a designer/v9 bad sample where Designer's shape refuses a wrong product action.
+    - GW-012: good rule-kit/v3 samples for a view as a given item and for Thing.kind.
+    - The project-migrate v9 sentence says "parts" instead of "blocks", so it can't be read as the Block kind.
+
+    ## Done when
+
+    - [ ] The hovered pair exists and TestUpgradeStepsMatchTheirSamples takes it.
+    - [ ] The carried linked_about refused sample exists, and no test name says V8 while looping over v9.
+    - [ ] A read error of builtins.json is reported, not hidden.
+    - [ ] The designer/v9 product-action bad sample and the given-view and Thing.kind good samples are taken by their tests.
+    - [ ] CI is green.
