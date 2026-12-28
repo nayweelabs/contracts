@@ -346,7 +346,7 @@ func TestThenAnimationIsCarried(t *testing.T) {
 					t.Errorf("rule %v is no rule-kit/v3 rule: %v\n%s", rule["id"], err, one)
 				}
 			}
-			if animated < 3 {
+			if animated != 3 {
 				t.Errorf("%d rules keep then.animation: pulse, want 3:\n%s", animated, got)
 			}
 		})
