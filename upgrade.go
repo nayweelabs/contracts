@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"unicode"
 )
 
@@ -1159,7 +1160,7 @@ func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 const designerV9 = "naywee/designer/app/v9"
 
 // UpgradeDesignerV9 is the step from designer/app/v8 to v9: each answer keeps its data and takes v9's form and contract, and the design form inside it moves from design/v6 to design/v7, which adds only optional fields (metadata created and changed, a new event type).
-// The rules an answer carries move to rule-kit/v3's given, when and then by the design's 7.3 table (DesignerRulesV9): a Config's rules in use, and the rules of each definitions.yml an answer carries whole. A finding's linkedBy reads about links only (7.3), so the step must know which kinds are findings: a Config says it in its kinds (finding); another answer says it nowhere, so a linkedBy there is refused.
+// The rules an answer carries move to rule-kit/v3's given, when and then by the design's 7.3 table (DesignerRulesV9): a Config's rules in use, and the rules of each definitions.yml an answer carries whole. A finding's linkedBy reads about links only (7.3), so the step must know which kinds are findings: a Config says it in its kinds (finding); in another answer each carried definitions.yml says it with its kinds and designer/v8's built-in kinds (definitionsFindingsV8), such as the Blocker of the rule blocker-linked migrate writes into every design. A linkedBy kind neither says is refused (linked_kind).
 // A look's mark, a style's parts and ruleLook, and a look with no motion beside its own animation file are v8's in v9, so the step keeps them as written.
 // A rule the table cannot move refuses the answer with a RuleRefused, its code one of designerRuleV9Codes; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV7.
 func UpgradeDesignerV9(v8 []byte) ([]byte, error) {
@@ -1202,14 +1203,18 @@ func UpgradeDesignerV9(v8 []byte) ([]byte, error) {
 	return encodeChecked(doc, DesignerSchema("v9", kind))
 }
 
-// carriedRulesV9 moves the rules of every design/v6 definitions.yml inside v, as an answer carries a design's files whole.
+// carriedRulesV9 moves the rules of every design/v6 definitions.yml inside v, as an answer carries a design's files whole; isFinding nil, each file's finding kinds are its own (definitionsFindingsV8).
 func carriedRulesV9(v any, isFinding func(string) (bool, bool)) error {
 	switch t := v.(type) {
 	case map[string]any:
 		if t["apiVersion"] == designFormV6 && t["kind"] == "Definitions" {
 			if spec, ok := t["spec"].(map[string]any); ok {
 				if rules, ok := spec["rules"].([]any); ok {
-					if err := DesignerRulesV9(rules, isFinding); err != nil {
+					find := isFinding
+					if find == nil {
+						find = definitionsFindingsV8(spec)
+					}
+					if err := DesignerRulesV9(rules, find); err != nil {
 						return err
 					}
 				}
@@ -1229,6 +1234,35 @@ func carriedRulesV9(v any, isFinding func(string) (bool, bool)) error {
 	}
 	return nil
 }
+
+// definitionsFindingsV8 says which kinds are findings for the design whose definitions.yml spec is spec: a finding is a kind of the document class (designer/v8 defs, finding). A kind whose schema writes its class is that whole kind; one whose schema leaves it out amends the built-in kind of its name, as does a kind spec does not name, and designer/v8's built-in tables (builtins.json, class) give that kind's class. A kind that is neither is unknown.
+func definitionsFindingsV8(spec map[string]any) func(string) (bool, bool) {
+	schemas, _ := spec["schemas"].(map[string]any)
+	return func(k string) (bool, bool) {
+		if entry, ok := schemas[k].(map[string]any); ok {
+			if class, ok := entry["class"].(string); ok {
+				return class == "document", true
+			}
+		}
+		class, ok := builtinClassesV8()[k]
+		return class == "document", ok
+	}
+}
+
+// builtinClassesV8 is the class of each of designer/v8's built-in kinds, from designer/v8/builtins.json; nil when it cannot be read, so every kind is unknown.
+var builtinClassesV8 = sync.OnceValue(func() map[string]string {
+	text, err := FS.ReadFile("designer/v8/builtins.json")
+	if err != nil {
+		return nil
+	}
+	var tables struct {
+		Class map[string]string `json:"class"`
+	}
+	if json.Unmarshal(text, &tables) != nil {
+		return nil
+	}
+	return tables.Class
+})
 
 // upLookMarks writes v7's mark custom, replaces built-in as v8's overridden in each look a LookList, Look or LookDraft carries.
 func upLookMarks(kind string, data any) {
