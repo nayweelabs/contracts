@@ -8,8 +8,15 @@
     "rules": [
       {
         "id": "r",
+        "description": "d",
+        "given": {
+          "kind": "Book"
+        },
         "when": {
-          "status": "open"
+          "linkedBy": {
+            "kind": "Blocker",
+            "status": "a\"b"
+          }
         },
         "then": {
           "looks": "quiet"

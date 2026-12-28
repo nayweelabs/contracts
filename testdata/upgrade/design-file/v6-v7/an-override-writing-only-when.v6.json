@@ -9,12 +9,14 @@
       {
         "id": "r",
         "description": "d",
-        "given": "*",
+        "given": {
+          "kind": "Book"
+        },
         "when": {
           "status": "open"
         },
         "then": {
-          "looks": "quiet"
+          "onBlock": "hidden"
         }
       },
       {

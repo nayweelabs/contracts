@@ -780,11 +780,27 @@ func anchors(v any, pointer string, found func(name, pointer string, n map[strin
 	})
 }
 
-// namesDynamic is whether a $dynamicRef in the schema v names the anchor name in its own file, by the fragment alone.
+// namesDynamic is whether a $dynamicRef in the schema v names the anchor name in its own file: the ref resolved against the file's $id, so "#name", "kit.schema.json#name" and the full address all name it.
 func namesDynamic(v any, name string) bool {
+	doc, _ := v.(map[string]any)
+	id, _ := doc["$id"].(string)
+	base, err := url.Parse(id)
+	if err != nil {
+		return false
+	}
+	self := *base
+	self.Fragment, self.RawFragment = "", ""
 	named := false
 	subschemas(v, "", func(_ string, n map[string]any) bool {
-		if n["$dynamicRef"] == "#"+name {
+		ref, _ := n["$dynamicRef"].(string)
+		u, err := url.Parse(ref)
+		if err != nil || ref == "" {
+			return !named
+		}
+		to := base.ResolveReference(u)
+		fragment := to.Fragment
+		to.Fragment, to.RawFragment = "", ""
+		if fragment == name && to.String() == self.String() {
 			named = true
 		}
 		return !named

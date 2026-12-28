@@ -2,25 +2,24 @@ package contracts
 
 import (
 	"fmt"
+	"reflect"
 	"regexp"
+	"slices"
 	"strings"
 )
 
 // designerRuleV9Codes is DesignerRulesV9's own code list: each reason code it refuses a designer/v8 rule with, and why rule-kit/v3 cannot say it as the design's 7.3 table moves rules.
 var designerRuleV9Codes = map[string]string{
-	"empty_given":    "an empty given map: designer/v8 matches nothing by it, and a rule-kit/v3 given always matches something",
-	"empty_when":     "an empty when map: designer/v8 never holds by it, and a rule-kit/v3 when always can",
-	"kind_word":      "a kind that is no rule-kit/v3 kind word (a capital, then letters and digits), or Thing, which rule-kit/v3 reads as every kind",
-	"not_value":      "a value that starts with !: rule-kit/v3 reads it as not this value",
-	"star_value":     `a "*" inside a list of values: rule-kit/v3 reads it as every value`,
-	"action_any":     `a when.action of "*" or a list: an action moves to one page fact (7.3, hovered), and a rule-kit/v3 given list is AND`,
-	"event_any":      `a when.event of "*" or a list: a rule-kit/v3 when holds at most one event`,
-	"linked_kind":    "a linkedBy whose kind is not exactly one known kind: 7.3 moves linkedBy by its one kind, to about links for a finding and to flow links in for a plain kind",
-	"linked_values":  "a linkedBy status that is a list: one filter holds one value per key",
-	"timed_product":  "a then.for beside looks given as properties or a list, or beside onBlock alone: those are Designer's own actions under then.product, and rule-kit/v3's for goes with looks, look, animate or badge only",
-	"for_form":       "a then.for of 0 or with a leading zero: rule-kit/v3's duration starts with a digit from 1 to 9",
-	"split_override": "a later entry of a rule's id that writes given or when but not both, while what the rule's when says moves into given: the merge by id would replace in rule-kit/v3 what designer/v8 kept, or keep what it replaced",
-	"made_used":      "a first entry of a rule's id with no given whose when moves into given: the moved rule would say a given designer/v8 never read",
+	"kind_word":     "a kind that is no rule-kit/v3 kind word (a capital, then letters and digits), or Thing, which rule-kit/v3 reads as every kind",
+	"not_value":     "a value that starts with !: rule-kit/v3 reads it as not this value",
+	"star_value":    `a "*" inside a list of values: rule-kit/v3 reads it as every value`,
+	"action_any":    `a when.action of "*" or a list: an action moves to one page fact (7.3, hovered), and a rule-kit/v3 given list is AND`,
+	"event_any":     `a when.event of "*" or a list: a rule-kit/v3 when holds at most one event`,
+	"linked_kind":   "a linkedBy whose kind is not exactly one known kind: 7.3 moves linkedBy by its one kind, to about links for a finding and to flow links in for a plain kind",
+	"linked_values": "a linkedBy status that is a list: one filter holds one value per key",
+	"timed_product": "a then.for beside looks given as properties or a list, or beside onBlock alone: those are Designer's own actions under then.product, and rule-kit/v3's for goes with looks, look, animate or badge only",
+	"for_form":      "a then.for of 0: rule-kit/v3's duration starts with a digit from 1 to 9 (a leading zero is dropped, 05s moving as 5s)",
+	"quote_value":   `a linkedBy status holding a double quote: a rule-kit/v3 filter writes such a value quoted, and a quoted value holds no quote`,
 }
 
 func refuseDesignerRule(id, code, detail string) error {
@@ -35,74 +34,143 @@ var ruleKitFor = regexp.MustCompile(`^[1-9][0-9]*(ms|s)$`)
 
 // DesignerRulesV9 moves the rules of one rules list, designer/v8 rules (definitions.yml's spec.rules, a Config's rules in use), to designer/v9's, rule-kit/v3's given, when and then, by the design's 7.3 table, in place, and keeps each rule's meaning but one: a finding's linkedBy reads about links only (7.3).
 // given's kind is its bare kinds, a role or group a condition on the one kind given names (Thing with two or more), a view a view item; when's status, label, severity and release are given conditions on Thing, settled the fact Thing.settled or its not, an action the page fact Thing.<action>, linkedBy a path through about links for a finding kind and flow links in for a plain one, with its status and settled as one filter; an event is when's one onEvent, and with none when is always.
-// then keeps its map: a look's word or id stays then.looks with its for, and looks as properties or a list, and onBlock, are Designer's own actions under then.product (designer/v9 defs actions). then: {} stays switched off, and each entry designer/v8 does not use, a new rule that leaves a part out, is written with then: {} so it stays off, though designer/v9 reads a new rule without when as always and merges a later entry of its id into it.
-// The merge by id stays: an entry that writes only some fields moves only those, and one whose move would carry when's conditions into another entry's given is refused. isFinding says whether a kind is a finding; known is false for a kind it does not know.
+// then keeps its map: a look's word or id stays then.looks with its for, and looks as properties or a list, and onBlock, are Designer's own actions under then.product (designer/v9 defs actions). then: {} stays switched off.
+// The step reads the whole list as designer/v8 merges it by id (styles.go:563-636) and writes each entry so that designer/v9's merge gives the same rule: a new rule writes all four parts; an override writes the parts it wrote and any part whose move changed with it, so an entry that writes only when also writes the given its conditions moved into. What designer/v8 draws nothing for is written with then: {} (switched off, 7.3): an entry it does not use (a new rule that leaves a part out, the next of its id being a new rule again), a rule whose given or when is an empty map (it never holds), and an event rule with no for (styles.go:744-746, it draws nothing). isFinding says whether a kind is a finding; known is false for a kind it does not know.
 // A rule the table cannot move is refused with a RuleRefused, its code one of designerRuleV9Codes.
 func DesignerRulesV9(rules []any, isFinding func(kind string) (finding, known bool)) error {
-	crossed := map[string]bool{}
-	used := map[string]bool{}
+	// was is each used id's rule as designer/v8 merged it so far, written is the same rule as designer/v9 reads what the step wrote
+	was := map[string]map[string]any{}
+	written := map[string]map[string]any{}
 	for _, r := range rules {
 		rule, ok := r.(map[string]any)
 		if !ok {
 			continue
 		}
 		id, _ := rule["id"].(string)
-		_, seen := crossed[id]
-		given, hasGiven := rule["given"]
-		when, hasWhen := rule["when"]
-		// designer/v8 uses a new rule only when it writes all four parts, and a later entry of its id is a new rule again; designer/v9 reads a new rule without when as always (design 5.3) and merges a later entry into it, so each v8 entry that meant not used is switched off by an empty then (7.3), never by a part it leaves out
-		off := false
-		if !used[id] {
-			_, hasDescription := rule["description"]
-			_, hasThen := rule["then"]
-			used[id] = hasDescription && hasGiven && hasWhen && hasThen
-			off = !used[id]
-		}
-		var items []any
-		if hasGiven {
-			var err error
-			if items, err = moveGiven(id, given); err != nil {
-				return err
+		merged, used := was[id]
+		if !used {
+			if !slices.ContainsFunc(ruleV8Parts, func(part string) bool { _, ok := rule[part]; return !ok }) {
+				merged, used = map[string]any{}, true
 			}
 		}
-		var conditions []any
-		newWhen := any("always")
-		if hasWhen {
-			var err error
-			if conditions, newWhen, err = moveWhen(id, when, isFinding); err != nil {
-				return err
+		if !used {
+			offV8Rule(id, rule, isFinding)
+			continue
+		}
+		for _, part := range ruleV8Parts {
+			if v, ok := rule[part]; ok {
+				merged[part] = v
 			}
 		}
-		crosses := len(conditions) > 0
-		switch {
-		case crosses && !hasGiven && !seen:
-			return refuseDesignerRule(id, "made_used", "its when has conditions and it writes no given")
-		case crosses && !hasGiven, seen && hasGiven != hasWhen && crossed[id]:
-			return refuseDesignerRule(id, "split_override", "this entry writes only one of given and when")
+		was[id] = merged
+		target, err := moveV8Rule(id, merged, isFinding)
+		if err != nil {
+			return err
 		}
-		if hasGiven && hasWhen || !seen {
-			crossed[id] = crosses
-		}
-		if hasGiven {
-			items = append(items, conditions...)
-			if len(items) == 0 {
-				rule["given"] = "*"
+		before := written[id]
+		for _, part := range ruleV8Parts {
+			_, wrote := rule[part]
+			if wrote || before == nil || !reflect.DeepEqual(before[part], target[part]) {
+				rule[part] = target[part]
 			} else {
-				rule["given"] = items
+				delete(rule, part)
 			}
 		}
-		if hasWhen {
-			rule["when"] = newWhen
-		}
-		if off {
-			rule["then"] = map[string]any{}
-		} else if then, ok := rule["then"].(map[string]any); ok {
-			if err := moveThen(id, then); err != nil {
-				return err
-			}
-		}
+		written[id] = target
 	}
 	return nil
+}
+
+// ruleV8Parts is what a new designer/v8 rule writes, every one, for Designer to use it.
+var ruleV8Parts = []string{"description", "given", "when", "then"}
+
+// moveV8Rule is the designer/v9 rule for one designer/v8 rule as merged, all four parts written, the merged rule left as it is.
+func moveV8Rule(id string, merged map[string]any, isFinding func(string) (bool, bool)) (map[string]any, error) {
+	out := map[string]any{"description": merged["description"]}
+	g, _ := merged["given"].(map[string]any)
+	w, _ := merged["when"].(map[string]any)
+	_, givenMap := merged["given"].(map[string]any)
+	_, whenMap := merged["when"].(map[string]any)
+	if givenMap && len(g) == 0 || whenMap && len(w) == 0 {
+		// an empty given matches nothing and an empty when never holds, so designer/v8 draws nothing for the rule
+		out["given"], out["when"], out["then"] = "*", "always", map[string]any{}
+		return out, nil
+	}
+	items, err := moveGiven(id, merged["given"])
+	if err != nil {
+		return nil, err
+	}
+	conditions, newWhen, err := moveWhen(id, merged["when"], isFinding)
+	if err != nil {
+		return nil, err
+	}
+	items = append(items, conditions...)
+	out["given"], out["when"] = any("*"), newWhen
+	if len(items) > 0 {
+		out["given"] = items
+	}
+	then, _ := cloneJSON(merged["then"]).(map[string]any)
+	if then == nil {
+		then = map[string]any{}
+	}
+	if _, event := w["event"]; event {
+		if _, timed := then["for"]; !timed {
+			// designer/v8 draws nothing for an event rule with no for, and reads no onBlock while an event holds (styles.go:726-746)
+			then = map[string]any{}
+		}
+	}
+	if err := moveThen(id, then); err != nil {
+		return nil, err
+	}
+	out["then"] = then
+	return out, nil
+}
+
+// offV8Rule writes an entry designer/v8 does not use switched off, with then: {}: what of its given and when moves stays, and a part that cannot move is left out, as nothing reads it.
+func offV8Rule(id string, rule map[string]any, isFinding func(string) (bool, bool)) {
+	given, hasGiven := rule["given"]
+	when, hasWhen := rule["when"]
+	var items, conditions []any
+	newWhen := any("always")
+	givenErr, whenErr := error(nil), error(nil)
+	if hasGiven {
+		items, givenErr = moveGiven(id, given)
+	}
+	if hasWhen {
+		conditions, newWhen, whenErr = moveWhen(id, when, isFinding)
+	}
+	delete(rule, "given")
+	delete(rule, "when")
+	if hasGiven && givenErr == nil && whenErr == nil {
+		items = append(items, conditions...)
+		rule["given"] = any("*")
+		if len(items) > 0 {
+			rule["given"] = items
+		}
+	}
+	if hasWhen && whenErr == nil {
+		rule["when"] = newWhen
+	}
+	rule["then"] = map[string]any{}
+}
+
+// cloneJSON is a deep copy of a value decoded from JSON.
+func cloneJSON(v any) any {
+	switch t := v.(type) {
+	case map[string]any:
+		out := make(map[string]any, len(t))
+		for k, x := range t {
+			out[k] = cloneJSON(x)
+		}
+		return out
+	case []any:
+		out := make([]any, len(t))
+		for i, x := range t {
+			out[i] = cloneJSON(x)
+		}
+		return out
+	}
+	return v
 }
 
 // moveGiven moves a designer/v8 given to rule-kit/v3 given items: its bare kinds, then a role or group as a condition on the one kind it names, else on Thing, then a view item.
@@ -110,9 +178,6 @@ func moveGiven(id string, given any) ([]any, error) {
 	g, ok := given.(map[string]any)
 	if !ok {
 		return nil, nil
-	}
-	if len(g) == 0 {
-		return nil, refuseDesignerRule(id, "empty_given", "given: {}")
 	}
 	var kinds []string
 	switch k := g["kind"].(type) {
@@ -163,9 +228,6 @@ func moveWhen(id string, when any, isFinding func(string) (bool, bool)) ([]any, 
 	w, ok := when.(map[string]any)
 	if !ok {
 		return nil, "always", nil
-	}
-	if len(w) == 0 {
-		return nil, nil, refuseDesignerRule(id, "empty_when", "when: {}")
 	}
 	conditions := []any{}
 	for _, key := range []string{"status", "label", "severity", "release"} {
@@ -247,6 +309,9 @@ func moveLinkedBy(id string, v any, isFinding func(string) (bool, bool)) (string
 			if strings.HasPrefix(s, "!") {
 				return "", refuseDesignerRule(id, "not_value", "when.linkedBy.status "+s)
 			}
+			if strings.Contains(s, `"`) {
+				return "", refuseDesignerRule(id, "quote_value", "when.linkedBy.status "+s)
+			}
 			filter = append(filter, "status="+filterValue(s))
 		}
 	case []any:
@@ -261,9 +326,9 @@ func moveLinkedBy(id string, v any, isFinding func(string) (bool, bool)) (string
 	return path, nil
 }
 
-// filterValue is a filter's value as rule-kit/v3's path writes it: bare, or quoted when it holds a space, a comma, a ] or a quote's start.
+// filterValue is a filter's value as rule-kit/v3's path writes it: bare, or quoted when it holds a space, a comma or a ]; one holding a quote is refused before (quote_value).
 func filterValue(s string) string {
-	if strings.ContainsAny(s, " ,]\"") {
+	if strings.ContainsAny(s, " ,]") {
 		return `"` + s + `"`
 	}
 	return s
@@ -308,9 +373,12 @@ func moveThen(id string, then map[string]any) error {
 		if _, word := then["looks"]; !word {
 			return refuseDesignerRule(id, "timed_product", "then.for "+text)
 		}
-		if !ruleKitFor.MatchString(text) {
+		// designer/v8's for may start with zeros, 05s being 5s; rule-kit/v3's starts with a digit from 1 to 9
+		short := strings.TrimLeft(text, "0")
+		if !ruleKitFor.MatchString(short) {
 			return refuseDesignerRule(id, "for_form", "then.for "+text)
 		}
+		then["for"] = short
 	}
 	if len(product) > 0 {
 		then["product"] = product

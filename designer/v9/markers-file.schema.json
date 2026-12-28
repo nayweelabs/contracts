@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v9/markers-file.schema.json",
   "title": "MarkersFile",
-  "description": "A design's markers.yml in the form naywee/designer/design/v5: designer/v4's markers-file (designer/v4/markers-file.schema.json), its kind and metadata referred to there and each field of its spec as it says, but a marker rule names a look by designer/v6 defs lookId (a built-in word or a custom look's id), its icon is a designer/v6 iconName, its on may name any kind the design draws as a box, and its via may name the link labels it counts by. What the board draws from it is designer/v6 board-markers. In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "description": "A design's markers.yml in the form naywee/designer/design/v7: designer/v4's markers-file (designer/v4/markers-file.schema.json), its kind and metadata referred to there and each field of its spec as it says, but a marker rule names a look by designer/v6 defs lookId (a built-in word or a custom look's id), its icon is a designer/v6 iconName, its on may name any kind the design draws as a box, and its via may name the link labels it counts by. What the board draws from it is designer/v6 board-markers. In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
   "type": "object",
   "properties": {
     "apiVersion": {
