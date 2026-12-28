@@ -7,7 +7,6 @@
     "title": "Calm card"
   },
   "spec": {
-    "animate": "glow",
     "base": "kind-risk",
     "border-color": "caution",
     "border-style": "dashed",
