@@ -296,8 +296,9 @@ func TestDesignerV8NameHasNoDefault(t *testing.T) {
 		{"a look", "designer/v8/look-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Look","metadata":{"id":"5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"},"spec":{"base":"kind-risk"}}`, false},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			if err := contracts.Validate(c.schema, []byte(c.thing)); (err == nil) != c.valid {
-				t.Errorf("valid %v, want %v: %v", err == nil, c.valid, err)
+			err := contracts.Validate(c.schema, []byte(c.thing))
+			if (err == nil) != c.valid || (!c.valid && !strings.Contains(err.Error(), "missing property 'name'")) {
+				t.Errorf("valid %v, want %v, refused for a missing name: %v", err == nil, c.valid, err)
 			}
 			s, err := reader.Load(c.schema)
 			if err != nil {
