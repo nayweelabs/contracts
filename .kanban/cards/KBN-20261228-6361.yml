@@ -9,6 +9,6 @@ spec:
   column: backlog
   order: 0.9999999962747097
   tags: ['product:contracts', 'epic:default-values', chore]
-  description: "## Why\n\nSince contracts#352, no designer/v8 field uses the rule name-from-id, and the reader no longer reads it. `reader.NameFromID` stays exported, marked Deprecated, only because contracts is a public module and removing an exported name is a breaking change.\n\n## What\n\n- Remove the constant `reader.NameFromID` from `reader/rules.go`.\n- Remove anything else only it uses (none left in the reader after #352; check again then).\n\n## Done when\n\n- [ ] `reader.NameFromID` is gone at contracts' next major\n"
+  description: "## Why\n\nSince contracts#352, no designer/v8 field uses the rule name-from-id, and the reader no longer reads it. `reader.NameFromID` stays exported, marked Deprecated, only because contracts is a public module and removing an exported name is a breaking change.\n\n## What\n\n- Remove the constant `reader.NameFromID` from `reader/rules.go`.\n- Remove anything else only it uses (none left in the reader after #352; check again then).\n- Removing an exported name is a breaking change, so its PR takes the breaking title syntax (`fix!:` or `feat!:`), per D302: product code is feat/fix, never chore.\n\n## Done when\n\n- [ ] `reader.NameFromID` is gone at contracts' next major\n"
   work:
     agent: claude-opus-5-5
