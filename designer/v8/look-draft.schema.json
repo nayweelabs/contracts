@@ -104,7 +104,7 @@
                     ]
                   },
                   "ratio": {
-                    "description": "The WCAG 2.x contrast ratio of colour on fill in that mode, rounded to two decimals.",
+                    "description": "The WCAG 2.x contrast ratio of colour on fill in that mode, rounded down (cut) to two decimals, so a true 4.496 is written 4.49. A pair is listed when its true ratio is under needs, as WCAG does not round the threshold; cutting keeps a listed ratio under needs too.",
                     "type": "number",
                     "minimum": 1,
                     "maximum": 21
