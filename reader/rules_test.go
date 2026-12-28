@@ -13,7 +13,7 @@ import (
 
 // The rules an x-default may name, the one list the marker check reads too (defaults_test.go).
 func TestRules(t *testing.T) {
-	want := []string{reader.AllWhenAbsent, reader.AmendsBuiltinKind, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LinkTypeByEnds, reader.NameFromID, reader.NameOfEntry, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
+	want := []string{reader.AllWhenAbsent, reader.AmendsBuiltinKind, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LinkTypeByEnds, reader.NameOfEntry, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
 	if got := reader.Rules(); !slices.Equal(got, want) {
 		t.Errorf("rules %v", got)
 	}
@@ -58,7 +58,7 @@ func TestFindingsTouch(t *testing.T) {
 	}
 }
 
-// Each of Designer's rules fills its field from what its code reads (rules.go names the lines): a name from the id, a label from the key its thing is filed under, a rule's field from the entries of its id before it in the same list, send's method from the request's initial one, and the code's root from the project folder; all-when-absent and a rule with nothing to read from leave the field missing.
+// Each of Designer's rules fills its field from what its code reads (rules.go names the lines): a label from the key its thing is filed under, a rule's field from the entries of its id before it in the same list, send's method from the request's initial one, and the code's root from the project folder; all-when-absent and a rule with nothing to read from leave the field missing.
 func TestFillByDesignersRules(t *testing.T) {
 	s := testSchema(t, "rules", "https://example.test/reader/rules/rules.schema.json")
 	around := reader.Around{ProjectFolder: "/work/app"}
@@ -69,7 +69,7 @@ func TestFillByDesignersRules(t *testing.T) {
 		{
 			"every rule with something to read from",
 			`{"metadata":{"id":"a1"},"features":{"edges":{}},"views":[{}],"rules":[{"id":"r1","description":"Risks are red.","given":{},"when":{},"then":{}},{"id":"r1"}],"request":{"initial":{"method":"POST"},"send":{}}}`,
-			`{"metadata":{"id":"a1","name":"a1"},"features":{"edges":{"label":"edges"}},"views":[{}],"rules":[{"id":"r1","description":"Risks are red.","given":{},"when":{},"then":{}},{"id":"r1","description":"Risks are red."}],"request":{"initial":{"method":"POST"},"send":{"method":"POST"}},"root":"/work/app"}`,
+			`{"metadata":{"id":"a1"},"features":{"edges":{"label":"edges"}},"views":[{}],"rules":[{"id":"r1","description":"Risks are red.","given":{},"when":{},"then":{}},{"id":"r1","description":"Risks are red."}],"request":{"initial":{"method":"POST"},"send":{"method":"POST"}},"root":"/work/app"}`,
 			around,
 		},
 		{

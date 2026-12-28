@@ -23,7 +23,9 @@ const LinkTypeByEnds = "link-type-by-ends"
 
 // The rules Designer's fields that its code works out are read by, each from Designer's code as e-designer d306d061b has it; the field's description names the line.
 const (
-	// NameFromID: a resource's missing name is its id (src/cli/internal/design/resource.go:79-85, Name).
+	// NameFromID was a rule that gave a resource's missing name as its id; no rule of that name is read any more, as designer/v8's resourceName refuses an id-shaped name.
+	//
+	// Deprecated: no designer/v8 field uses it.
 	NameFromID = "name-from-id"
 	// NameOfEntry: a missing field is the key its thing is filed under in the object holding it, as a feature's label is its name (src/board/web/components/Inspector.tsx:271) and a property's key its name (src/cli/internal/definitions/raw.go:219-229, KeyOf).
 	NameOfEntry = "name-of-entry"
@@ -54,7 +56,6 @@ const (
 // ruleOf is every rule an x-default may name, by its name, the one home of each.
 var ruleOf = map[string]Rule{
 	LinkTypeByEnds:        linkTypeByEnds,
-	NameFromID:            nameFromID,
 	NameOfEntry:           nameOfEntry,
 	AllWhenAbsent:         allWhenAbsent,
 	EarlierRuleValue:      earlierRuleValue,
@@ -88,12 +89,6 @@ func linkTypeByEnds(holder map[string]any, around Around) (any, bool) {
 		return t.Type, true
 	}
 	return nil, false
-}
-
-// nameFromID is the holder's id, as Designer's Name falls back to ID.
-func nameFromID(holder map[string]any, _ Around) (any, bool) {
-	id, _ := holder["id"].(string)
-	return id, id != ""
 }
 
 // nameOfEntry is the key the holder is filed under in the object holding it; none in a list or at the root.
