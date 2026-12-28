@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"regexp"
 	"slices"
 	"sort"
 	"sync"
@@ -39,14 +40,23 @@ func DesignFileSchemas(kind string) (from, to string) {
 // UpgradeDesignFileV6Folded is the step for one file of a design from design/v5 to design/v6 (CT-RULE-3, Q6 A): every file takes design/v6, and a Link file whose spec gives no type, or one that is neither about nor flow, gets a type written out, as v8 reads an untyped Link at a finding as about (link-type-by-ends) where v7 read its label.
 // It follows D504: the type is the one its label gave in designer/app/v7, and about when the label gives neither; a label in both is refused, as Designer's check refuses it.
 // annotates and traverses are the design's features.edges readings, by label as written or already folded: the step folds their keys and each Link's label with LabelKey itself, into maps of its own, so the caller's maps stay as they are.
+// It drops each word in design.yml's spec.board.ui.inspector that is no inspector section design/v6 has (D659); UpgradeDesignFileV6Noted says which.
 func UpgradeDesignFileV6Folded(annotates, traverses map[string]bool) Step {
-	return UpgradeDesignFileV6Noted(annotates, traverses, nil)
+	return withoutNotes(UpgradeDesignFileV6Noted(annotates, traverses))
 }
 
-// UpgradeDesignFileV6Noted is UpgradeDesignFileV6Folded that also says, through note, each value the step drops: a word in design.yml's spec.board.ui.inspector that is no inspector section design/v6 has (D659), such as description, which Designer v11.1.0+ wrote and released Designers read as the problem inspector_section_unknown and drew without.
-// note is called once per dropped word, with its kind and, for tabs, its tab; a nil note says nothing.
-func UpgradeDesignFileV6Noted(annotates, traverses map[string]bool, note func(string)) Step {
-	return upgradeDesignFileV6(LabelKey, foldKeys(annotates), foldKeys(traverses), true, note)
+// UpgradeDesignFileV6Noted is UpgradeDesignFileV6Folded that also gives its notes, one for each value it drops, sorted: a word in design.yml's spec.board.ui.inspector that is no inspector section design/v6 has (D659), such as description, which Designer v11.1.0+ wrote and released Designers read as the problem inspector_section_unknown and drew without.
+// A note reads spec.board.ui.inspector.<kind>[.<tab>]: dropped "<word>".
+func UpgradeDesignFileV6Noted(annotates, traverses map[string]bool) func([]byte) ([]byte, []string, error) {
+	return upgradeDesignFileV6(LabelKey, foldKeys(annotates), foldKeys(traverses), true)
+}
+
+// withoutNotes is step as a Step, its notes left out.
+func withoutNotes(step func([]byte) ([]byte, []string, error)) Step {
+	return func(older []byte) ([]byte, error) {
+		newer, _, err := step(older)
+		return newer, err
+	}
 }
 
 // foldKeys is m with each key folded by LabelKey, in a new map; a label is true when any of its spellings is.
@@ -64,35 +74,42 @@ func foldKeys(m map[string]bool) map[string]bool {
 //
 // Deprecated: use UpgradeDesignFileV6Folded, which folds labels with LabelKey itself and follows D504.
 func UpgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[string]bool) Step {
-	return upgradeDesignFileV6(labelKey, annotates, traverses, false, nil)
+	return withoutNotes(upgradeDesignFileV6(labelKey, annotates, traverses, false))
 }
 
-// upgradeDesignFileV6 is both design-file steps; aboutForNeither writes about on a Link whose label gives neither type (D504), and note, when not nil, hears each value the step drops.
-func upgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[string]bool, aboutForNeither bool, note func(string)) Step {
-	return func(v5 []byte) ([]byte, error) {
+// upgradeDesignFileV6 is both design-file steps, with the notes of what it drops; aboutForNeither writes about on a Link whose label gives neither type (D504).
+func upgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[string]bool, aboutForNeither bool) func([]byte) ([]byte, []string, error) {
+	return func(v5 []byte) ([]byte, []string, error) {
 		var doc map[string]any
 		if err := decodeAsWritten(v5, &doc); err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		if doc["apiVersion"] != designFormV5 {
-			return nil, fmt.Errorf("not a design/v5 file: apiVersion is %q", doc["apiVersion"])
+			return nil, nil, fmt.Errorf("not a design/v5 file: apiVersion is %q", doc["apiVersion"])
 		}
 		kind, _ := doc["kind"].(string)
 		from, to := DesignFileSchemas(kind)
 		checked := v5
-		if kind == "Design" {
-			dropped, err := dropUnknownInspectorWords(doc, note)
-			if err != nil {
-				return nil, err
+		var notes []string
+		switch kind {
+		case "Definitions":
+			var err error
+			if checked, err = withoutBuiltinAmendments(v5, doc); err != nil {
+				return nil, nil, err
 			}
-			if dropped {
+		case "Design":
+			var err error
+			if notes, err = dropUnknownInspectorWords(doc); err != nil {
+				return nil, nil, err
+			}
+			if len(notes) > 0 {
 				if checked, err = json.Marshal(doc); err != nil {
-					return nil, err
+					return nil, nil, err
 				}
 			}
 		}
 		if err := contracts.Validate(from, checked); err != nil {
-			return nil, fmt.Errorf("not a design/v5 %s file: %w", kind, err)
+			return nil, nil, fmt.Errorf("not a design/v5 %s file: %w", kind, err)
 		}
 		doc["apiVersion"] = designFormV6
 		if spec, ok := doc["spec"].(map[string]any); ok && kind == "Link" {
@@ -101,7 +118,7 @@ func upgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[
 			if t := LinkTypeOf(written, labelKey(label), false, annotates, traverses); t.Type == "" {
 				switch {
 				case t.About() && t.Flow():
-					return nil, fmt.Errorf("the Link %v: its label %q is in both features.edges annotates and traverses", doc["id"], label)
+					return nil, nil, fmt.Errorf("the Link %v: its label %q is in both features.edges annotates and traverses", doc["id"], label)
 				case t.About():
 					spec["type"] = LinkAbout
 				case t.Flow():
@@ -116,70 +133,134 @@ func upgradeDesignFileV6(labelKey func(string) string, annotates, traverses map[
 		enc.SetEscapeHTML(false)
 		enc.SetIndent("", "  ")
 		if err := enc.Encode(doc); err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		if err := contracts.Validate(to, buf.Bytes()); err != nil {
-			return nil, fmt.Errorf("the step does not give a design/v6 %s file: %w", kind, err)
+			return nil, nil, fmt.Errorf("the step does not give a design/v6 %s file: %w", kind, err)
 		}
-		return buf.Bytes(), nil
+		return buf.Bytes(), notes, nil
 	}
 }
+
+// withoutBuiltinAmendments is the Definitions file v5, decoded as doc, without its spec.schemas entries that amend a built-in kind and give neither class nor properties, such as one that only recolours Risk.
+// The design/v5 schema refuses such an entry, but v5 Designer's code took it, so released Designers wrote it; design/v6 allows it, so the step checks the rest against design/v5 and carries the entry over unchanged.
+// An entry with only one of class and properties is kept, so design/v5 refuses it as before.
+func withoutBuiltinAmendments(v5 []byte, doc map[string]any) ([]byte, error) {
+	spec, _ := doc["spec"].(map[string]any)
+	schemas, _ := spec["schemas"].(map[string]any)
+	builtins, err := builtinKindKeys()
+	if err != nil {
+		return nil, err
+	}
+	kept := make(map[string]any, len(schemas))
+	for key, entry := range schemas {
+		fields, _ := entry.(map[string]any)
+		_, class := fields["class"]
+		_, properties := fields["properties"]
+		if fields != nil && !class && !properties && builtins(key) {
+			continue
+		}
+		kept[key] = entry
+	}
+	if len(kept) == len(schemas) {
+		return v5, nil
+	}
+	copySpec := make(map[string]any, len(spec))
+	for k, v := range spec {
+		copySpec[k] = v
+	}
+	copySpec["schemas"] = kept
+	copyDoc := make(map[string]any, len(doc))
+	for k, v := range doc {
+		copyDoc[k] = v
+	}
+	copyDoc["spec"] = copySpec
+	return json.Marshal(copyDoc)
+}
+
+// builtinKindKeys tells whether a spec.schemas key is a recolourable built-in kind's, by the first key design/v6's definitions-file schema gives its own patternProperties (designer/v8/definitions-file.schema.json, Block, Risk and the other built-in kinds with a name prefix), so the list is kept in one place.
+// Design, which has a patternProperties key of its own after it, is not one: an entry for it with no class and no properties is refused as before.
+var builtinKindKeys = sync.OnceValues(func() (func(string) bool, error) {
+	_, to := DesignFileSchemas("Definitions")
+	text, err := contracts.FS.ReadFile(to)
+	if err != nil {
+		return nil, err
+	}
+	var schema struct {
+		Properties struct {
+			Spec struct {
+				Properties struct {
+					Schemas struct {
+						PatternProperties json.RawMessage `json:"patternProperties"`
+					} `json:"schemas"`
+				} `json:"properties"`
+			} `json:"spec"`
+		} `json:"properties"`
+	}
+	if err := json.Unmarshal(text, &schema); err != nil {
+		return nil, err
+	}
+	dec := json.NewDecoder(bytes.NewReader(schema.Properties.Spec.Properties.Schemas.PatternProperties))
+	if open, err := dec.Token(); err != nil || open != json.Delim('{') {
+		return nil, fmt.Errorf("%s gives no spec.schemas.patternProperties", to)
+	}
+	first, err := dec.Token()
+	key, ok := first.(string)
+	if err != nil || !ok {
+		return nil, fmt.Errorf("%s gives no built-in kinds in spec.schemas.patternProperties", to)
+	}
+	re, err := regexp.Compile(key)
+	if err != nil {
+		return nil, err
+	}
+	return re.MatchString, nil
+})
 
 // inspectorTabs are the tabs a kind's inspector sections may be given in (designer/v8 design-file.schema.json spec.board.ui.inspector).
 var inspectorTabs = []string{"fields", "links", "flows", "drawn"}
 
-// dropUnknownInspectorWords takes out of the Design file doc each word in spec.board.ui.inspector, a kind's list or one of its tabs, that design/v6's inspectorSection enum does not have, and tells note each one, with its kind and tab.
+// dropUnknownInspectorWords takes out of the Design file doc each word in spec.board.ui.inspector, a kind's list or one of its tabs, that design/v6's inspectorSection enum does not have, and gives a note for each one, with its kind and tab, sorted.
 // Neither design/v5 nor design/v6 allows such a word, yet Designer v11.1.0+ wrote one (description) and released Designers drew the inspector without it (inspector_section_unknown), so the step drops it, as they did, before it checks the file against design/v5 (D659).
-// Only text is dropped: anything else in a list is kept, so design/v5 refuses it as before. It says whether it dropped any word.
-func dropUnknownInspectorWords(doc map[string]any, note func(string)) (bool, error) {
+// Only text is dropped: anything else in a list is kept, so design/v5 refuses it as before.
+func dropUnknownInspectorWords(doc map[string]any) ([]string, error) {
 	spec, _ := doc["spec"].(map[string]any)
 	board, _ := spec["board"].(map[string]any)
 	ui, _ := board["ui"].(map[string]any)
 	inspector, _ := ui["inspector"].(map[string]any)
 	if len(inspector) == 0 {
-		return false, nil
+		return nil, nil
 	}
 	known, err := inspectorSections()
 	if err != nil {
-		return false, err
+		return nil, err
 	}
-	dropped := false
-	keep := func(kind, tab string, list []any) []any {
+	var notes []string
+	keep := func(where string, list []any) []any {
 		kept := list[:0:0]
 		for _, item := range list {
 			if word, ok := item.(string); ok && !slices.Contains(known, word) {
-				dropped = true
-				if note != nil {
-					where := "spec.board.ui.inspector." + kind
-					if tab != "" {
-						where += "." + tab
-					}
-					note(fmt.Sprintf("%s: dropped %q, no inspector section in design/v6", where, word))
-				}
+				notes = append(notes, fmt.Sprintf("%s: dropped %q", where, word))
 				continue
 			}
 			kept = append(kept, item)
 		}
 		return kept
 	}
-	kinds := make([]string, 0, len(inspector))
-	for kind := range inspector {
-		kinds = append(kinds, kind)
-	}
-	sort.Strings(kinds)
-	for _, kind := range kinds {
-		switch sections := inspector[kind].(type) {
+	for kind, sections := range inspector {
+		where := "spec.board.ui.inspector." + kind
+		switch sections := sections.(type) {
 		case []any:
-			inspector[kind] = keep(kind, "", sections)
+			inspector[kind] = keep(where, sections)
 		case map[string]any:
 			for _, tab := range inspectorTabs {
 				if list, ok := sections[tab].([]any); ok {
-					sections[tab] = keep(kind, tab, list)
+					sections[tab] = keep(where+"."+tab, list)
 				}
 			}
 		}
 	}
-	return dropped, nil
+	sort.Strings(notes)
+	return notes, nil
 }
 
 // inspectorSections is design/v6's inspectorSection enum (designer/v8 defs.schema.json), read from the schema so the list is kept in one place.

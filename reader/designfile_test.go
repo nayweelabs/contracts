@@ -176,11 +176,10 @@ func designWithInspector(t *testing.T, inspector string) []byte {
 	return out
 }
 
-// checkDropsInspectorWord runs the noted step on a Design file with inspector, and checks it gives a design/v6 file whose inspector is want, noting the dropped words as notes.
+// checkDropsInspectorWord runs the noted step on a Design file with inspector, and checks it gives a design/v6 file whose inspector is want, with notes, sorted, for the dropped words.
 func checkDropsInspectorWord(t *testing.T, inspector, want string, notes []string) {
 	t.Helper()
-	var heard []string
-	got, err := reader.UpgradeDesignFileV6Noted(nil, nil, func(n string) { heard = append(heard, n) })(designWithInspector(t, inspector))
+	got, heard, err := reader.UpgradeDesignFileV6Noted(nil, nil)(designWithInspector(t, inspector))
 	if err != nil {
 		t.Fatalf("the step refused the design: %v", err)
 	}
@@ -224,8 +223,8 @@ func TestUpgradeDesignFileV6DropsInspectorDescription(t *testing.T) {
 		`{"default": ["values", "description", "links"], "block": {"fields": ["description", "values"], "links": ["links"]}}`,
 		`{"default": ["values", "links"], "block": {"fields": ["values"], "links": ["links"]}}`,
 		[]string{
-			`spec.board.ui.inspector.block.fields: dropped "description", no inspector section in design/v6`,
-			`spec.board.ui.inspector.default: dropped "description", no inspector section in design/v6`,
+			`spec.board.ui.inspector.block.fields: dropped "description"`,
+			`spec.board.ui.inspector.default: dropped "description"`,
 		})
 }
 
@@ -234,14 +233,64 @@ func TestUpgradeDesignFileV6DropsUnknownInspectorWord(t *testing.T) {
 	checkDropsInspectorWord(t,
 		`{"risk": {"drawn": ["labels", "summary"]}}`,
 		`{"risk": {"drawn": ["labels"]}}`,
-		[]string{`spec.board.ui.inspector.risk.drawn: dropped "summary", no inspector section in design/v6`})
+		[]string{`spec.board.ui.inspector.risk.drawn: dropped "summary"`})
 	checkDropsInspectorWord(t, `{"default": ["values"]}`, `{"default": ["values"]}`, nil)
 }
 
 // Only a word is dropped: anything else in an inspector list is still refused by design/v5.
 func TestUpgradeDesignFileV6RefusesInspectorNonWord(t *testing.T) {
-	_, err := reader.UpgradeDesignFileV6Noted(nil, nil, nil)(designWithInspector(t, `{"default": ["values", 7]}`))
+	_, _, err := reader.UpgradeDesignFileV6Noted(nil, nil)(designWithInspector(t, `{"default": ["values", 7]}`))
 	if err == nil || !strings.Contains(err.Error(), "not a design/v5 Design file") {
 		t.Errorf("got %v, want the step to refuse it as no design/v5 Design file", err)
+	}
+}
+
+// definitionsWith is a design/v5 Definitions file whose spec.schemas is schemas, as JSON.
+func definitionsWith(schemas string) []byte {
+	return []byte(`{"apiVersion": "naywee/designer/design/v5", "kind": "Definitions", "metadata": {"id": "definitions"}, "spec": {"schemas": ` + schemas + `}}`)
+}
+
+// The design/v5 schema refuses a spec.schemas entry with no class and no properties, but v5 Designer took one that amends a built-in kind with a name prefix, such as a recolour, so the step takes it and carries it over unchanged, as design/v6 allows it.
+func TestUpgradeDesignFileV6KeepsBuiltinRecolours(t *testing.T) {
+	palette := `{"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}`
+	for _, kind := range []string{"Risk", "Block", "Request"} {
+		got, err := reader.UpgradeDesignFileV6Folded(nil, nil)(definitionsWith(`{"` + kind + `": ` + palette + `}`))
+		if err != nil {
+			t.Errorf("a recoloured %s: %v", kind, err)
+			continue
+		}
+		var doc struct {
+			APIVersion string `json:"apiVersion"`
+			Spec       struct {
+				Schemas map[string]any `json:"schemas"`
+			} `json:"spec"`
+		}
+		if err := json.Unmarshal(got, &doc); err != nil {
+			t.Fatal(err)
+		}
+		var want map[string]any
+		if err := json.Unmarshal([]byte(palette), &want); err != nil {
+			t.Fatal(err)
+		}
+		if doc.APIVersion != "naywee/designer/design/v6" || len(doc.Spec.Schemas) != 1 || !reflect.DeepEqual(doc.Spec.Schemas[kind], want) {
+			t.Errorf("a recoloured %s: got %s, want it on design/v6 unchanged", kind, got)
+		}
+	}
+}
+
+// Every other entry missing class or properties is refused as before: a kind the design adds, Design, which is no recolourable kind, and a built-in kind's entry that gives only one of the two, even next to a recolour the step takes.
+func TestUpgradeDesignFileV6RefusesOtherSchemasAsBefore(t *testing.T) {
+	recolour := `"Risk": {"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}`
+	for _, c := range []struct{ name, schemas, says string }{
+		{"a kind the design adds", `{"Loan": {"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}}`, "at '/spec/schemas/Loan': missing properties 'class', 'properties'"},
+		{"a kind the design adds, next to a recolour", `{` + recolour + `, "Loan": {"namePrefix": "LN"}}`, "at '/spec/schemas/Loan': missing properties 'class', 'properties'"},
+		{"a recolour-only Design", `{"Design": {"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}}`, "at '/spec/schemas/Design': missing properties 'class', 'properties'"},
+		{"a built-in kind with class but no properties", `{"Risk": {"class": "finding"}}`, "at '/spec/schemas/Risk': missing property 'properties'"},
+		{"a built-in kind with properties but no class", `{"Risk": {"properties": []}}`, "at '/spec/schemas/Risk': missing property 'class'"},
+	} {
+		_, err := reader.UpgradeDesignFileV6Folded(nil, nil)(definitionsWith(c.schemas))
+		if err == nil || !strings.Contains(err.Error(), "not a design/v5 Definitions file") || !strings.Contains(err.Error(), c.says) {
+			t.Errorf("%s: got %v, want it refused as no design/v5 file, saying %q", c.name, err, c.says)
+		}
 	}
 }
