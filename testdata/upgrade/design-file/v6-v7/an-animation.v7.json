@@ -10,7 +10,6 @@
     "base": "glow",
     "description": "Waiting on someone outside the team.",
     "repeat": "forever",
-    "rest": "thicker-border",
     "speed": "slow",
     "strength": "soft"
   }
