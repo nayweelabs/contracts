@@ -385,9 +385,9 @@ func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
 	}
 }
 
-// designer/v8 gives a resource's name no default (resourceName refuses an id-shaped name, and a name nobody gives is a counter made when the resource is): Fill and Full never give a name, design.yml and definitions.yml take none, and a resource's file with no name is refused.
+// designer/v8 and v9 give a resource's name no default (resourceName refuses an id-shaped name, and a name nobody gives is a counter made when the resource is): Fill and Full never give a name, design.yml and definitions.yml take none, and a resource's file with no name is refused.
 func TestDesignerV8NameHasNoDefault(t *testing.T) {
-	for _, c := range []struct {
+	cases := []struct {
 		name, schema, thing string
 		valid               bool
 	}{
@@ -395,33 +395,39 @@ func TestDesignerV8NameHasNoDefault(t *testing.T) {
 		{"a definitions file", "designer/v8/definitions-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Definitions","metadata":{"id":"definitions"}}`, true},
 		{"a block", "designer/v8/defs.schema.json#/$defs/document", `{"apiVersion":"naywee/designer/design/v6","kind":"Block","metadata":{"id":"0e26162d7dca515e3238f80e7eea946f"}}`, false},
 		{"a look", "designer/v8/look-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Look","metadata":{"id":"5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"},"spec":{"base":"kind-risk"}}`, false},
-	} {
-		t.Run(c.name, func(t *testing.T) {
-			err := contracts.Validate(c.schema, []byte(c.thing))
-			if (err == nil) != c.valid || (!c.valid && !strings.Contains(err.Error(), "missing property 'name'")) {
-				t.Errorf("valid %v, want %v, refused for a missing name: %v", err == nil, c.valid, err)
-			}
-			s, err := reader.Load(c.schema)
-			if err != nil {
-				t.Fatal(err)
-			}
-			filled, err := s.Fill([]byte(c.thing), nil, reader.Around{})
-			if err != nil {
-				t.Fatal(err)
-			}
-			if bytes.Contains(filled, []byte(`"name"`)) {
-				t.Errorf("Fill gives %s", filled)
-			}
-			add, err := s.Full([]byte(c.thing), reader.Around{})
-			if err != nil {
-				t.Fatal(err)
-			}
-			for _, f := range add {
-				if f.Pointer == "/metadata/name" {
-					t.Errorf("Full gives %v", f)
+	}
+	form := map[string]string{"v8": "design/v6", "v9": "design/v7"}
+	for _, v := range []string{"v8", "v9"} {
+		for _, c := range cases {
+			t.Run(v+"/"+c.name, func(t *testing.T) {
+				schema := strings.Replace(c.schema, "designer/v8/", "designer/"+v+"/", 1)
+				thing := []byte(strings.Replace(c.thing, "design/v6", form[v], 1))
+				err := contracts.Validate(schema, thing)
+				if (err == nil) != c.valid || (!c.valid && !strings.Contains(err.Error(), "missing property 'name'")) {
+					t.Errorf("valid %v, want %v, refused for a missing name: %v", err == nil, c.valid, err)
 				}
-			}
-		})
+				s, err := reader.Load(schema)
+				if err != nil {
+					t.Fatal(err)
+				}
+				filled, err := s.Fill(thing, nil, reader.Around{})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if bytes.Contains(filled, []byte(`"name"`)) {
+					t.Errorf("Fill gives %s", filled)
+				}
+				add, err := s.Full(thing, reader.Around{})
+				if err != nil {
+					t.Fatal(err)
+				}
+				for _, f := range add {
+					if f.Pointer == "/metadata/name" {
+						t.Errorf("Full gives %v", f)
+					}
+				}
+			})
+		}
 	}
 }
 

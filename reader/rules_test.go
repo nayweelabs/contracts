@@ -207,12 +207,12 @@ func TestFillByDesignerV9RulesSwitchOffByEnabled(t *testing.T) {
 	}
 }
 
-// designer/v8's rules that fill from the built-in tables beside its schemas (builtins.json), the file itself, the readings and the machine give what Designer gives; a field nothing gives a value for stays missing.
+// designer/v8's and v9's rules that fill from the built-in tables beside their schemas (builtins.json), the file itself, the readings and the machine give what Designer gives; a field nothing gives a value for stays missing.
 func TestFillByDesignerV8Builtins(t *testing.T) {
 	readings := map[string]any{
 		"hexagon": map[string]any{"inside": []any{"domain"}, "boundary": []any{"port"}, "adapter": []any{}, "outside": []any{}},
 	}
-	for _, c := range []struct {
+	cases := []struct {
 		name, schema, thing string
 		around              reader.Around
 		want                map[string]string
@@ -338,54 +338,57 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 			reader.Around{},
 			map[string]string{"/spec/projects_home": ``},
 		},
-	} {
-		t.Run(c.name, func(t *testing.T) {
-			s, err := reader.Load(c.schema)
-			if err != nil {
-				t.Fatal(err)
-			}
-			got, err := s.Fill([]byte(c.thing), nil, c.around)
-			if err != nil {
-				t.Fatal(err)
-			}
-			var doc any
-			if err := json.Unmarshal(got, &doc); err != nil {
-				t.Fatal(err)
-			}
-			for pointer, want := range c.want {
-				v, ok := doc, true
-				for _, token := range strings.Split(pointer, "/")[1:] {
-					switch at := v.(type) {
-					case map[string]any:
-						v, ok = at[token]
-					case []any:
-						i, err := strconv.Atoi(token)
-						ok = err == nil && i < len(at)
-						if ok {
-							v = at[i]
-						}
-					default:
-						ok = false
-					}
-					if !ok {
-						break
-					}
-				}
-				if want == "" {
-					if ok {
-						t.Errorf("%s: got %v, want it missing", pointer, v)
-					}
-					continue
-				}
-				var w any
-				if err := json.Unmarshal([]byte(want), &w); err != nil {
+	}
+	for _, v := range []string{"v8", "v9"} {
+		for _, c := range cases {
+			t.Run(v+"/"+c.name, func(t *testing.T) {
+				s, err := reader.Load(strings.Replace(c.schema, "designer/v8/", "designer/"+v+"/", 1))
+				if err != nil {
 					t.Fatal(err)
 				}
-				if !ok || !reflect.DeepEqual(v, w) {
-					t.Errorf("%s: got %v (there %v), want %s", pointer, v, ok, want)
+				got, err := s.Fill([]byte(c.thing), nil, c.around)
+				if err != nil {
+					t.Fatal(err)
 				}
-			}
-		})
+				var doc any
+				if err := json.Unmarshal(got, &doc); err != nil {
+					t.Fatal(err)
+				}
+				for pointer, want := range c.want {
+					v, ok := doc, true
+					for _, token := range strings.Split(pointer, "/")[1:] {
+						switch at := v.(type) {
+						case map[string]any:
+							v, ok = at[token]
+						case []any:
+							i, err := strconv.Atoi(token)
+							ok = err == nil && i < len(at)
+							if ok {
+								v = at[i]
+							}
+						default:
+							ok = false
+						}
+						if !ok {
+							break
+						}
+					}
+					if want == "" {
+						if ok {
+							t.Errorf("%s: got %v, want it missing", pointer, v)
+						}
+						continue
+					}
+					var w any
+					if err := json.Unmarshal([]byte(want), &w); err != nil {
+						t.Fatal(err)
+					}
+					if !ok || !reflect.DeepEqual(v, w) {
+						t.Errorf("%s: got %v (there %v), want %s", pointer, v, ok, want)
+					}
+				}
+			})
+		}
 	}
 }
 
