@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/defs.schema.json",
+  "title": "shared shapes",
+  "description": "The shapes mankit/v7 gives every Go app, written once and referenced with $ref: mankit/v5 defs' shapes, and those it takes from mankit/v1, v3 and v4, copied in and written after CT-RULE-7, each optional field saying what a reader uses when it is missing. The document itself takes one of each, so its sample shows them.",
+  "type": "object",
+  "properties": {
+    "featureState": {
+      "$ref": "#/$defs/featureState",
+      "x-missing": "none"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "featureState": {
+      "description": "One feature an app can switch, and whether it is on on this machine: mankit/v4 defs' featureState, each field as it says, but its tier may be pro.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The feature's id, which the app's enable feature and disable feature take.",
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "description": "The feature's name for people.",
+          "type": "string"
+        },
+        "covers": {
+          "description": "What the feature covers, in words for people, so a reader says what switching it off closes.",
+          "type": "string"
+        },
+        "needs": {
+          "description": "The values the feature needs to run, so switching it on can name each one missing; absent when it needs none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/featureValueV1"
+          },
+          "x-missing": "none"
+        },
+        "startsOff": {
+          "description": "True for a feature that is off until switched on, so a reader says why it is off on a new machine; absent when it starts on.",
+          "const": true,
+          "x-missing": "none"
+        },
+        "tier": {
+          "$ref": "#/$defs/tier",
+          "default": "free"
+        },
+        "on": {
+          "description": "True when nothing closes the feature, so its routes and controls are open.",
+          "type": "boolean"
+        },
+        "by": {
+          "description": "mankit/v1's by, but the word license now also covers a pro feature: a pro or enterprise feature the active license does not open, while no trial runs (ADR-L2, L9).",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "x-missing": "none"
+        },
+        "missing": {
+          "description": "The values the feature needs that are not set, so a feature that is on but cannot run says why; absent when none is missing.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/featureValueV1"
+          },
+          "x-missing": "none"
+        },
+        "variable": {
+          "description": "The variable this machine switched the feature off with, NW_{PRODUCT}_FEATURE_{FEATURE}_OFF, as the app builds it from its command and the feature's id (ADR-E9): the app is its one home, so a page names it as given and never builds it. Given exactly when by is env.",
+          "type": "string",
+          "pattern": "^NW_[A-Z0-9_]+_FEATURE_[A-Z0-9_]+_OFF$",
+          "x-missing": "none"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "covers",
+        "on"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/lockedHasTier"
+        },
+        {
+          "$ref": "#/$defs/variableWithEnvV4"
+        }
+      ]
+    },
+    "tier": {
+      "description": "The feature's tier, so a reader knows whether a license can lock it (ADR-L2). The order of the tiers and what a tier opens are mankit/v7 license-payload's tier's to say (license-payload.schema.json#/$defs/product/properties/tier). free: it never needs a license; pro and enterprise: it is locked unless the active license opens it or the trial runs (ADR-L9). Absent means free, so an answer made before tiers stays valid.",
+      "enum": [
+        "free",
+        "pro",
+        "enterprise"
+      ]
+    },
+    "lockedHasTier": {
+      "description": "Only a pro or enterprise feature can be locked (ADR-L2), so a feature a license closes names its tier, pro or enterprise.",
+      "if": {
+        "required": [
+          "by"
+        ],
+        "properties": {
+          "by": {
+            "const": "license"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tier"
+        ],
+        "properties": {
+          "tier": {
+            "enum": [
+              "pro",
+              "enterprise"
+            ]
+          }
+        }
+      }
+    },
+    "featureValueV1": {
+      "description": "One value a feature needs, such as an environment variable or a settings row: mankit's features.Value.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The value's name, as it is set.",
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "description": "What the feature needs it for, in words for people.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "variableWithEnvV4": {
+      "description": "A feature closed by env names its variable, and no other names one, so a page shows the variable exactly when the machine holds the feature off.",
+      "if": {
+        "required": [
+          "by"
+        ],
+        "properties": {
+          "by": {
+            "const": "env"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "variable"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "variable"
+          ]
+        }
+      }
+    },
+    "productIdV3": {
+      "description": "A product id, the name the hubman catalog and every answer's source.app give the product (G-PLAN-12).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "refusedV3": {
+      "description": "One license file the app read but did not take, and why, in the words of the Problem shape (ADR-S21), so a person sees why and license remove <id> can name it.",
+      "type": "object",
+      "required": [
+        "file",
+        "type",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "description": "The name license show <id> and license remove <id> take for the file, always present. For a file in a licenses folder, it is the file name less .license, as <id>.license names it (ADR-L8), never the file's own metadata.id, which is not signed and which a junk file could fake. For an old single license file it is that metadata.id. If that cannot be read, as in an old single file too broken to give an id, it is old-org for the org's old file or old-app for the app's old file, by its place.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "file": {
+          "description": "The file's path on this machine, so a person finds it to replace or remove it. A machine path, shown to a person only.",
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "description": "What happened, a Problem type: refused, as the whole file was not taken.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "const": "refused"
+        },
+        "reason": {
+          "description": "Why it was refused, a Problem reason, so a program decides by it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "windowV3": {
+      "description": "The countdown the License group's bar shows, present only while one shows: a running trial (ADR-L9), or a license in the warning the threshold of ADR-L3 sets. Its days left are daysLeft beside it.",
+      "type": "object",
+      "required": [
+        "of"
+      ],
+      "properties": {
+        "of": {
+          "description": "The countdown's whole length in days: ADR-L9's trial length, or the warning window mankit reads from the threshold (ADR-L3), so the bar shows daysLeft out of it.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "featureIdV3": {
+      "description": "A product feature id, as the product's feature list names it, which is the one home of its ids (G-STACK-17): lowercase words joined by a hyphen, starting with a letter, at most 32 characters, like events, live-tracing or pdf-export. A license and a switch name a feature by it, so one form holds everywhere. A noun for what the feature is, never a tier or price word such as pro or premium; unique within its product; once released it never changes its meaning and is never reused. Only the form is this schema's to check.",
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "licenseShowKindV1": {
+      "description": "Always LicenseShow, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "LicenseShow"
+    },
+    "dayV3": {
+      "description": "A day, an RFC 3339 date in UTC: the one form every day in this answer takes.",
+      "type": "string",
+      "format": "date"
+    },
+    "trialV3": {
+      "description": "The app's trial, a rule in mankit and not a license: every enterprise feature of the app for ADR-L9's trial length from its first start, for the product line stamped in its build, with nothing signed (ADR-L9). When it started is the trial note's to say (trial-started.schema.json). Absent when the app has no trial, as on its first start it held a license and wrote no note.",
+      "type": "object",
+      "required": [
+        "until",
+        "daysLeft",
+        "ended"
+      ],
+      "properties": {
+        "until": {
+          "$ref": "#/$defs/dayV3",
+          "description": "The trial's last day: the note's day plus ADR-L9's trial length, less one, as the first day counts, so a reader shows when it ends."
+        },
+        "daysLeft": {
+          "description": "The days left until the trial's last day, 0 once it has ended. license check gives only this; when to warn is the threshold's to say (ADR-L3).",
+          "type": "integer",
+          "minimum": 0
+        },
+        "ended": {
+          "description": "True once the trial's last day has passed: the features it opened are locked again, and what they made stays readable (ADR-L3).",
+          "type": "boolean"
+        },
+        "window": {
+          "$ref": "#/$defs/windowV3",
+          "description": "The trial's countdown; its shape is license list's window, which is its one home (license-list.schema.json).",
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "An ended trial has no days left.",
+          "if": {
+            "properties": {
+              "ended": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "daysLeft": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "storeKeyV1": {
+      "description": "A thing's key in mankit's store: a slash path inside the store's scope, never a machine path (ADR-S21, S22), so nothing named by a key reaches outside the scope. Each thing has one key: the store normalises a key before using it, so a key it writes is never in another form, with no . or .. step, no empty step (no leading, trailing or doubled slash) and no backslash; and no drive letter or scheme such as file:, no leading ~ and no leading space, which would read as a machine path; so a key's first step holds no colon after its leading letters, as C:shop or file:shop would name a place outside the scope.",
+      "type": "string",
+      "pattern": "^[^/\\\\\\x00-\\x1f]+(/[^/\\\\\\x00-\\x1f]+)*$",
+      "not": {
+        "anyOf": [
+          {
+            "pattern": "(^|/)\\.\\.?(/|$)"
+          },
+          {
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+          },
+          {
+            "pattern": "^~"
+          },
+          {
+            "pattern": "^\\s"
+          }
+        ]
+      }
+    }
+  }
+}

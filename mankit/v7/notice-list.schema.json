@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/notice-list.schema.json",
+  "title": "notice list",
+  "description": "The NoticeList answer of mankit/v7, on envelope/v4 with problem/v3, GET /api/notices: mankit/v5's NoticeList, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. The bell's history, the messages the server showed, read from its log file so they outlast a restart, as many as the log still keeps. A page with live events off reads it when the bell opens (ADR-E9). mankit/v5's NoticeList is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always NoticeList, so a reader knows the answer is the bell's history.",
+          "const": "NoticeList"
+        },
+        "data": {
+          "description": "Each message the server showed, newest first, as the notice.shown event it sent, so the bell draws history and live messages alike, each with its trace id.",
+          "type": "array",
+          "items": {
+            "$ref": "notice.shown.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "apiVersion": "naywee/shop/app/v4",
+  "kind": "NoticeList",
+  "source": {
+    "name": "shop",
+    "app": "shop",
+    "version": "1.4.2",
+    "contract": "v4"
+  },
+  "data": [
+    {
+      "specversion": "1.0",
+      "id": "7c1e9a40b2d35f68-18",
+      "source": "/shop/default",
+      "type": "shop.notice.shown",
+      "subject": "notice",
+      "time": "2026-12-18T09:15:00Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "text": "Card Login page is blocked",
+        "meaning": "warning",
+        "details": {
+          "detail": "rule tell-when-blocked, on event shop.card.moved",
+          "at": [
+            {
+              "file": "cards/3f9a.yml",
+              "path": "status"
+            }
+          ]
+        },
+        "kind": "standard",
+        "place": "bottom-right"
+      },
+      "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+      "actor": "builder-ada",
+      "actorsource": "env"
+    },
+    {
+      "specversion": "1.0",
+      "id": "7c1e9a40b2d35f68-17",
+      "source": "/shop/default",
+      "type": "shop.notice.shown",
+      "subject": "notice",
+      "time": "2026-12-18T09:14:05Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "text": "Arranged 6 boxes",
+        "meaning": "success",
+        "kind": "toast",
+        "place": "bottom-right",
+        "time": "10s"
+      },
+      "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+      "actor": "builder-ada",
+      "actorsource": "env"
+    }
+  ],
+  "errors": []
+}
