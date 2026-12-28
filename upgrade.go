@@ -923,6 +923,7 @@ const designerV8 = "naywee/designer/app/v8"
 // Designer's own answers move from envelope/v3 to envelope/v4, so each Problem in errors becomes problem/v3; mankit's ConfigList moves to mankit/v6 by UpgradeMankitV6's step, and mankit's other answers stay as v7 gives them, on envelope/v3.
 // The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v5 to design/v6; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV6Folded.
 // The one default v8 changes is an untyped Link's type, about at a finding (link-type-by-ends, defs link.type). The limit: an answer's Link holds no from, and the step cannot see a design's features.edges, so it cannot write out the type a v7 label gave; a Link the step moves keeps no type, as written. The file step, which reads the design whole, writes it out.
+// A look's mark (v8 defs originMark) says overridden where v7 said custom, replaces built-in, so the step writes each LookList row's, a Look's and a LookDraft's look's mark anew.
 func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := decodeAsWritten(v7, &doc); err != nil {
@@ -955,6 +956,7 @@ func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 		doc["data"] = swapForm(doc["data"], problemV2, problemV3)
 	}
 	doc["data"] = swapForm(doc["data"], designFormV5, designFormV6)
+	upLookMarks(kind, doc["data"])
 	doc["apiVersion"] = designerV8
 	source, ok := doc["source"].(map[string]any)
 	if !ok {
@@ -962,6 +964,25 @@ func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 	}
 	source["contract"] = "v8"
 	return encodeChecked(doc, DesignerSchema("v8", kind))
+}
+
+// upLookMarks writes v7's mark custom, replaces built-in as v8's overridden in each look a LookList, Look or LookDraft carries.
+func upLookMarks(kind string, data any) {
+	d, _ := data.(map[string]any)
+	var looks []any
+	switch kind {
+	case "LookList":
+		looks, _ = d["looks"].([]any)
+	case "Look":
+		looks = []any{d}
+	case "LookDraft":
+		looks = []any{d["look"]}
+	}
+	for _, l := range looks {
+		if look, ok := l.(map[string]any); ok && look["mark"] == "custom, replaces built-in" {
+			look["mark"] = "overridden"
+		}
+	}
 }
 
 // upBoardAir drops a v5 Board's old dials, gives it the built-in unit, and gives each box in every view its built-in air, a group (by data.groups) its padding.

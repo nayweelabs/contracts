@@ -31,11 +31,11 @@
           }
         },
         "data": {
-          "description": "The look: look list's row (designer/v7 defs lookRow), with its own parts and its resolved parts.",
+          "description": "The look: look list's row (designer/v8 defs lookRow), with its own parts and its resolved parts.",
           "type": "object",
           "properties": {
             "own": {
-              "description": "What the look says itself (designer/v7 defs lookParts): a custom look's spec as its file holds it, or the parts e-designer gives a built-in look; open, as a spec is (CT-RULE-4). Its base is the truth; the row's base is a copy of it for the list.",
+              "description": "What the look says itself (designer/v7 defs lookParts): an overridden or custom look's spec as its file holds it, or the parts e-designer gives a built-in look; open, as a spec is (CT-RULE-4). Its base is the truth; the row's base is a copy of it for the list.",
               "$ref": "defs.schema.json#/$defs/lookParts"
             },
             "resolved": {
