@@ -174,6 +174,47 @@ func TestFillByMankitNotifyRules(t *testing.T) {
 	}
 }
 
+// From designer/v9 a new rule without when holds always (design 5.3), so Designer uses it and a later entry of its id that writes only then reads the first one's description and given; designer/v8 does not use such a rule, so the later entry is a new rule that reads none.
+func TestFillByDesignerV9RulesUseANewRuleWithoutWhen(t *testing.T) {
+	for _, c := range []struct {
+		name, schema, thing, want string
+	}{
+		{
+			"designer/v9: the override reads the first rule's description and given, and when stays missing, always",
+			"designer/v9/definitions-file.schema.json",
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","then":{"looks":"ticked"}}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"ticked"}}]}}`,
+		},
+		{
+			"designer/v8: the first rule is not used, so the next of its id reads none",
+			"designer/v8/definitions-file.schema.json",
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":{"kind":"Group"},"then":{"looks":"quiet"}},{"id":"shelves-roomy","then":{"looks":"ticked"}}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":{"kind":"Group"},"then":{"looks":"quiet"}},{"id":"shelves-roomy","then":{"looks":"ticked"}}]}}`,
+		},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			s, err := reader.Load(c.schema)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := s.Fill([]byte(c.thing), nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var doc map[string]any
+			if err := json.Unmarshal(got, &doc); err != nil {
+				t.Fatal(err)
+			}
+			spec, _ := doc["spec"].(map[string]any)
+			rules, err := json.Marshal(map[string]any{"spec": map[string]any{"rules": spec["rules"]}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			sameJSON(t, rules, c.want)
+		})
+	}
+}
+
 // Fill gives only a missing key its value, so a notify.arrange.undo.place written null stays null, as NotifyUndoPlaceByKind says.
 func TestFillLeavesANullNotifyUndoPlace(t *testing.T) {
 	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
@@ -195,12 +236,59 @@ func TestFillLeavesANullNotifyUndoPlace(t *testing.T) {
 	}
 }
 
-// designer/v8's rules that fill from the built-in tables beside its schemas (builtins.json), the file itself, the readings and the machine give what Designer gives; a field nothing gives a value for stays missing.
-func TestFillByDesignerV8Builtins(t *testing.T) {
+// designer/v9's enabled merges by id like the other parts (design 5.8), the latest entry that writes it winning: an entry that writes only enabled: false after the rule switches it off and keeps its parts, a later entry that leaves it out stays off, and a switch written above the rule it names is a new rule that is not used, so the rule below reads no enabled, on.
+func TestFillByDesignerV9RulesSwitchOffByEnabled(t *testing.T) {
+	for _, c := range []struct{ name, thing, want string }{
+		{
+			"a switch after the rule reads as off and keeps its parts",
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":false}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":false,"description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}}]}}`,
+		},
+		{
+			"an off rule stays off under a later entry that leaves enabled out",
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"},"enabled":false},{"id":"shelves-roomy","given":["Shelf"]}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"},"enabled":false},{"id":"shelves-roomy","enabled":false,"description":"A shelf group keeps wide air.","given":["Shelf"],"then":{"looks":"quiet"}}]}}`,
+		},
+		{
+			"the latest entry that writes enabled wins",
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":false},{"id":"shelves-roomy","enabled":true}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":false,"description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","enabled":true,"description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}}]}}`,
+		},
+		{
+			"a switch above the rule it names does nothing: the rule below reads no enabled, on",
+			`{"spec":{"rules":[{"id":"shelves-roomy","enabled":false},{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","enabled":false},{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}}]}}`,
+		},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			s, err := reader.Load("designer/v9/definitions-file.schema.json")
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := s.Fill([]byte(c.thing), nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var doc map[string]any
+			if err := json.Unmarshal(got, &doc); err != nil {
+				t.Fatal(err)
+			}
+			spec, _ := doc["spec"].(map[string]any)
+			rules, err := json.Marshal(map[string]any{"spec": map[string]any{"rules": spec["rules"]}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			sameJSON(t, rules, c.want)
+		})
+	}
+}
+
+// designer/v8's and v9's rules that fill from the built-in tables beside their schemas (builtins.json), the file itself, the readings and the machine give what Designer gives; a field nothing gives a value for stays missing.
+func TestFillByDesignerV8V9Builtins(t *testing.T) {
 	readings := map[string]any{
 		"hexagon": map[string]any{"inside": []any{"domain"}, "boundary": []any{"port"}, "adapter": []any{}, "outside": []any{}},
 	}
-	for _, c := range []struct {
+	cases := []struct {
 		name, schema, thing string
 		around              reader.Around
 		want                map[string]string
@@ -326,54 +414,57 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 			reader.Around{},
 			map[string]string{"/spec/projects_home": ``},
 		},
-	} {
-		t.Run(c.name, func(t *testing.T) {
-			s, err := reader.Load(c.schema)
-			if err != nil {
-				t.Fatal(err)
-			}
-			got, err := s.Fill([]byte(c.thing), nil, c.around)
-			if err != nil {
-				t.Fatal(err)
-			}
-			var doc any
-			if err := json.Unmarshal(got, &doc); err != nil {
-				t.Fatal(err)
-			}
-			for pointer, want := range c.want {
-				v, ok := doc, true
-				for _, token := range strings.Split(pointer, "/")[1:] {
-					switch at := v.(type) {
-					case map[string]any:
-						v, ok = at[token]
-					case []any:
-						i, err := strconv.Atoi(token)
-						ok = err == nil && i < len(at)
-						if ok {
-							v = at[i]
-						}
-					default:
-						ok = false
-					}
-					if !ok {
-						break
-					}
-				}
-				if want == "" {
-					if ok {
-						t.Errorf("%s: got %v, want it missing", pointer, v)
-					}
-					continue
-				}
-				var w any
-				if err := json.Unmarshal([]byte(want), &w); err != nil {
+	}
+	for _, v := range []string{"v8", "v9"} {
+		for _, c := range cases {
+			t.Run(v+"/"+c.name, func(t *testing.T) {
+				s, err := reader.Load(strings.Replace(c.schema, "designer/v8/", "designer/"+v+"/", 1))
+				if err != nil {
 					t.Fatal(err)
 				}
-				if !ok || !reflect.DeepEqual(v, w) {
-					t.Errorf("%s: got %v (there %v), want %s", pointer, v, ok, want)
+				got, err := s.Fill([]byte(c.thing), nil, c.around)
+				if err != nil {
+					t.Fatal(err)
 				}
-			}
-		})
+				var doc any
+				if err := json.Unmarshal(got, &doc); err != nil {
+					t.Fatal(err)
+				}
+				for pointer, want := range c.want {
+					v, ok := doc, true
+					for _, token := range strings.Split(pointer, "/")[1:] {
+						switch at := v.(type) {
+						case map[string]any:
+							v, ok = at[token]
+						case []any:
+							i, err := strconv.Atoi(token)
+							ok = err == nil && i < len(at)
+							if ok {
+								v = at[i]
+							}
+						default:
+							ok = false
+						}
+						if !ok {
+							break
+						}
+					}
+					if want == "" {
+						if ok {
+							t.Errorf("%s: got %v, want it missing", pointer, v)
+						}
+						continue
+					}
+					var w any
+					if err := json.Unmarshal([]byte(want), &w); err != nil {
+						t.Fatal(err)
+					}
+					if !ok || !reflect.DeepEqual(v, w) {
+						t.Errorf("%s: got %v (there %v), want %s", pointer, v, ok, want)
+					}
+				}
+			})
+		}
 	}
 }
 

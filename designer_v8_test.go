@@ -10,10 +10,16 @@ import (
 	"testing"
 )
 
-// A designer/v8 elementStyle's parts are keyed by the parts its style draws (defs elementStyle parts), a check the schema cannot make, so every v8 sample and good case is held to it.
+// A designer/v8 elementStyle's parts are keyed by the parts its style draws (defs elementStyle parts), a check the schema cannot make, so every v8 sample and good case is held to it, and v9's, which takes v8's elementStyle.
 func TestV8StylePartsAreDrawnParts(t *testing.T) {
-	files, _ := filepath.Glob("designer/v8/samples/*.json")
-	good, _ := filepath.Glob("testdata/good/designer/v8/*/*.json")
+	for _, v := range []string{"v8", "v9"} {
+		t.Run(v, func(t *testing.T) { stylePartsAreDrawnParts(t, v) })
+	}
+}
+
+func stylePartsAreDrawnParts(t *testing.T, v string) {
+	files, _ := filepath.Glob("designer/" + v + "/samples/*.json")
+	good, _ := filepath.Glob("testdata/good/designer/" + v + "/*/*.json")
 	files = append(files, good...)
 	seen := 0
 	for _, f := range files {
@@ -40,7 +46,7 @@ func TestV8StylePartsAreDrawnParts(t *testing.T) {
 		})
 	}
 	if seen == 0 {
-		t.Fatal("no v8 sample or good case gives an elementStyle parts")
+		t.Fatalf("no %s sample or good case gives an elementStyle parts", v)
 	}
 }
 
@@ -50,12 +56,18 @@ var (
 	v8AnimationOnly = []string{"base", "description", "motion", "speed", "strength", "repeat"}
 )
 
-// A designer/v8 Animation's spec takes the look properties from the one list a Look's spec takes (defs styleParts, D671), so the two lists cannot drift: their own fields aside, both reach the same properties.
+// A designer/v8 Animation's spec takes the look properties from the one list a Look's spec takes (defs styleParts, D671), so the two lists cannot drift: their own fields aside, both reach the same properties. designer/v9 takes v8's look and animation files, so it is held to the same.
 func TestV8AnimationTakesTheLookProperties(t *testing.T) {
+	for _, v := range []string{"v8", "v9"} {
+		t.Run(v, func(t *testing.T) { animationTakesTheLookProperties(t, v) })
+	}
+}
+
+func animationTakesTheLookProperties(t *testing.T, v string) {
 	read := func() map[string]any {
 		return map[string]any{
-			"defs.schema.json":           readJSON(t, "designer/v8/defs.schema.json"),
-			"animation-file.schema.json": readJSON(t, "designer/v8/animation-file.schema.json"),
+			"defs.schema.json":           readJSON(t, "designer/"+v+"/defs.schema.json"),
+			"animation-file.schema.json": readJSON(t, "designer/"+v+"/animation-file.schema.json"),
 		}
 	}
 	if drift := v8LookPropertyDrift(t, read()); drift != "" {
@@ -109,7 +121,7 @@ func v8LookPropertyDrift(t *testing.T, docs map[string]any) string {
 	return "a look's parts reach " + strings.Join(slices.Sorted(maps.Keys(look)), ", ") + "; an animation's spec reaches " + strings.Join(slices.Sorted(maps.Keys(animation)), ", ")
 }
 
-// v8PropertiesOf is every property name the schema at ref in file declares, its own and those of each $ref and allOf entry it holds with, followed into the other designer/v8 file.
+// v8PropertiesOf is every property name the schema at ref in file declares, its own and those of each $ref and allOf entry it holds with, followed into the other file of the same designer version.
 func v8PropertiesOf(t *testing.T, docs map[string]any, file, ref string, seen map[string]bool) map[string]bool {
 	t.Helper()
 	names := map[string]bool{}

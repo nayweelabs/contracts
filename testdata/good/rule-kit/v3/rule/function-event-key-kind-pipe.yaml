@@ -1,0 +1,13 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: big-book-order
+spec:
+  given:
+    - Event
+    - "Event.data.items[kind=book] | nwfn.count": { over: 2 }
+  when:
+    onEvent: shop.order.placed
+  then:
+    - notify:
+        text: "Order {Event.subject} holds over two books"

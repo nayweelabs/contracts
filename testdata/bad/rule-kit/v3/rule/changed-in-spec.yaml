@@ -1,0 +1,9 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: stamped
+spec:
+  changed:
+    at: 2026-12-26T10:30:00Z
+  then:
+    - looks: plain

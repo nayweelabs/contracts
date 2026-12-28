@@ -1,0 +1,67 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v3",
+  "kind": "Rule",
+  "metadata": {
+    "id": "done-while-blocked",
+    "created": {
+      "at": "2026-12-20T09:00:00Z",
+      "by": "owner"
+    },
+    "changed": {
+      "at": "2026-12-26T10:30:00Z",
+      "by": "owner"
+    }
+  },
+  "spec": {
+    "description": "Warn when a card with an unsettled Blocker is set to done.",
+    "given": [
+      "Card",
+      {
+        "tags": "release"
+      },
+      {
+        "links.about.Blocker.settled": false
+      }
+    ],
+    "when": {
+      "status": {
+        "from": "ready",
+        "to": "done"
+      }
+    },
+    "then": [
+      {
+        "notify": {
+          "to": "owner",
+          "as": "warning",
+          "text": "{Card.title} is done with an open Blocker"
+        }
+      },
+      {
+        "animate": "blink",
+        "for": "5s"
+      },
+      {
+        "run": {
+          "program": "nw-kanban",
+          "args": [
+            "card",
+            "show",
+            "{Card.id}"
+          ],
+          "env": {
+            "SHOP_CARD": "{id}"
+          }
+        }
+      },
+      {
+        "event": {
+          "type": "shop.card.flagged",
+          "data": {
+            "card": "{Card.id}"
+          }
+        }
+      }
+    ]
+  }
+}

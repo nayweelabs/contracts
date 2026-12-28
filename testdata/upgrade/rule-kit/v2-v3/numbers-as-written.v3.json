@@ -1,0 +1,37 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v3",
+  "kind": "Rule",
+  "metadata": {
+    "id": "tell-on-a-big-order"
+  },
+  "spec": {
+    "description": "Tell the owner when an order of size 7.5 comes in, its numbers kept as written.",
+    "given": [
+      {
+        "Event.source": "/shop/orders"
+      },
+      {
+        "Event.data.order": 9007199254740993
+      },
+      {
+        "Event.data.size": 7.5
+      }
+    ],
+    "when": [
+      {
+        "onEvent": "shop.order.placed"
+      }
+    ],
+    "then": [
+      {
+        "event": {
+          "type": "shop.order.flagged",
+          "data": {
+            "size": 7.0,
+            "order": "{Event.data.order}"
+          }
+        }
+      }
+    ]
+  }
+}

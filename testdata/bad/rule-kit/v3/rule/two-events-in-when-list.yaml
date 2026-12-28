@@ -1,0 +1,9 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: two-events-in-when-list
+spec:
+  given: Card
+  when: [onCreate, onDelete]
+  then:
+    - notify: { text: "{title} came and went" }

@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: first-risk
+spec:
+  given: Card
+  when:
+    nwfn.count(links.about.Risk): { over: 0, from: 1 }
+  then:
+    - animate: pulse
+      for: 3s

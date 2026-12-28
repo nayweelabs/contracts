@@ -1,0 +1,9 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: warn-word
+spec:
+  given: Card
+  when: onCreate
+  then:
+    - notify: { to: owner, as: warn, text: "New: {Card.title}" }

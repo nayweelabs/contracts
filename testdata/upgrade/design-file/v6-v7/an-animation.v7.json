@@ -1,0 +1,16 @@
+{
+  "apiVersion": "naywee/designer/design/v7",
+  "kind": "Animation",
+  "metadata": {
+    "id": "0b7e4c2a9d1f6e3b8a5c0d2f4e6a8b1c",
+    "name": "ANI-1",
+    "title": "Slow glow"
+  },
+  "spec": {
+    "base": "glow",
+    "description": "Waiting on someone outside the team.",
+    "repeat": "forever",
+    "speed": "slow",
+    "strength": "soft"
+  }
+}

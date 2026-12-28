@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: last-blocker-settled
+spec:
+  given: Card
+  when:
+    links.about.Blocker | nwfn.count: { from: { over: 0 }, to: 0 }
+  then:
+    - animate: pulse
+      for: 3s

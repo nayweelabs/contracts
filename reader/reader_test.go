@@ -3,6 +3,7 @@ package reader_test
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -257,6 +258,106 @@ func TestLoadFromContracts(t *testing.T) {
 	sameJSON(t, got, `{"from":"a","to":"b"}`)
 }
 
+// shopSchema is the test product shop's rule schema (D638), read with rule-kit/v3's closure: shop refers to rule-kit/v3's rule by $ref and gives its own actions' shape under the productActions $dynamicAnchor.
+func shopSchema(t *testing.T) *reader.Schema {
+	t.Helper()
+	_, schemas, err := contracts.Closure("rule-kit/v3/rule.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	text, err := os.ReadFile(filepath.Join("..", "testdata", "rule-kit", "v3", "product-actions", "shop-rule.schema.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	const shop = "https://schemas.naywee.com/testdata/shop/rule.schema.json"
+	schemas[shop] = text
+	s, err := reader.New(shop, schemas)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+// valueAt is the value at a JSON pointer's tokens in the JSON text got.
+func valueAt(t *testing.T, got []byte, tokens ...any) any {
+	t.Helper()
+	var v any
+	if err := json.Unmarshal(got, &v); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range tokens {
+		switch k := k.(type) {
+		case string:
+			v = v.(map[string]any)[k]
+		case int:
+			v = v.([]any)[k]
+		}
+	}
+	return v
+}
+
+// A product's own action reads with the product's shape, bound from the root's dynamic scope: notify beside it keeps its default, and the product action's own default is filled, in the list form and in the map form; Same and Changes read them the same way.
+func TestFillReadsAProductsOwnActions(t *testing.T) {
+	s := shopSchema(t)
+	const head = `{"apiVersion":"naywee/rule-kit/rule/v3","kind":"Rule","metadata":{"id":"r"},"spec":{"given":"Card","when":"onCreate","then":`
+	for _, c := range []struct {
+		name, then, filled string
+		notify, product    []any
+	}{
+		{"in a list", `[{"notify":{"text":"hi"}},{"product":{"stamp":"sold out"}}]`, `[{"notify":{"text":"hi","as":"info"}},{"product":{"stamp":"sold out","shelf":"front"}}]`, []any{0, "notify"}, []any{1, "product"}},
+		{"in the map", `{"notify":{"text":"hi"},"product":{"stamp":"sold out"}}`, `{"notify":{"text":"hi","as":"info"},"product":{"stamp":"sold out","shelf":"front"}}`, []any{"notify"}, []any{"product"}},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			thing := []byte(head + c.then + `}}`)
+			got, err := s.Fill(thing, nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			at := func(path []any, key string) any {
+				return valueAt(t, got, append(append([]any{"spec", "then"}, path...), key)...)
+			}
+			if as := at(c.notify, "as"); as != "info" {
+				t.Errorf("notify as %v, want info", as)
+			}
+			if shelf := at(c.product, "shelf"); shelf != "front" {
+				t.Errorf("product shelf %v, want front", shelf)
+			}
+			same, err := s.Same(thing, []byte(head+c.filled+`}}`), reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !same {
+				t.Error("the rule and the rule with its defaults written do not read the same")
+			}
+			pointer := func(path []any, key string) string {
+				p := "/spec/then"
+				for _, k := range append(path, key) {
+					p += "/" + fmt.Sprint(k)
+				}
+				return p
+			}
+			for _, set := range []struct {
+				pointer string
+				value   any
+				changes bool
+			}{
+				{pointer(c.notify, "as"), "info", false},
+				{pointer(c.notify, "as"), "warning", true},
+				{pointer(c.product, "shelf"), "front", false},
+				{pointer(c.product, "shelf"), "back", true},
+			} {
+				changes, err := s.Changes(thing, nil, set.pointer, set.value, reader.Around{})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if changes != set.changes {
+					t.Errorf("%s set to %v: changes %v, want %v", set.pointer, set.value, changes, set.changes)
+				}
+			}
+		})
+	}
+}
+
 // A filled value the schema refuses at that point is never given: a not refuses label on the kind Design, so its default fills none there, while any other kind still takes it.
 func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
 	s := testSchema(t, "not", "https://example.test/reader/not/thing.schema.json")
@@ -284,9 +385,9 @@ func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
 	}
 }
 
-// designer/v8 gives a resource's name no default (resourceName refuses an id-shaped name, and a name nobody gives is a counter made when the resource is): Fill and Full never give a name, design.yml and definitions.yml take none, and a resource's file with no name is refused.
-func TestDesignerV8NameHasNoDefault(t *testing.T) {
-	for _, c := range []struct {
+// designer/v8 and v9 give a resource's name no default (resourceName refuses an id-shaped name, and a name nobody gives is a counter made when the resource is): Fill and Full never give a name, design.yml and definitions.yml take none, and a resource's file with no name is refused.
+func TestDesignerV8V9NameHasNoDefault(t *testing.T) {
+	cases := []struct {
 		name, schema, thing string
 		valid               bool
 	}{
@@ -294,32 +395,105 @@ func TestDesignerV8NameHasNoDefault(t *testing.T) {
 		{"a definitions file", "designer/v8/definitions-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Definitions","metadata":{"id":"definitions"}}`, true},
 		{"a block", "designer/v8/defs.schema.json#/$defs/document", `{"apiVersion":"naywee/designer/design/v6","kind":"Block","metadata":{"id":"0e26162d7dca515e3238f80e7eea946f"}}`, false},
 		{"a look", "designer/v8/look-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Look","metadata":{"id":"5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"},"spec":{"base":"kind-risk"}}`, false},
+	}
+	form := map[string]string{"v8": "design/v6", "v9": "design/v7"}
+	for _, v := range []string{"v8", "v9"} {
+		for _, c := range cases {
+			t.Run(v+"/"+c.name, func(t *testing.T) {
+				schema := strings.Replace(c.schema, "designer/v8/", "designer/"+v+"/", 1)
+				thing := []byte(strings.Replace(c.thing, "design/v6", form[v], 1))
+				err := contracts.Validate(schema, thing)
+				if (err == nil) != c.valid || (!c.valid && !strings.Contains(err.Error(), "missing property 'name'")) {
+					t.Errorf("valid %v, want %v, refused for a missing name: %v", err == nil, c.valid, err)
+				}
+				s, err := reader.Load(schema)
+				if err != nil {
+					t.Fatal(err)
+				}
+				filled, err := s.Fill(thing, nil, reader.Around{})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if bytes.Contains(filled, []byte(`"name"`)) {
+					t.Errorf("Fill gives %s", filled)
+				}
+				add, err := s.Full(thing, reader.Around{})
+				if err != nil {
+					t.Fatal(err)
+				}
+				for _, f := range add {
+					if f.Pointer == "/metadata/name" {
+						t.Errorf("Full gives %v", f)
+					}
+				}
+			})
+		}
+	}
+}
+
+// inlineSchema is the schema at the root of the first of docs, each schema file's text by its $id, read with New.
+func inlineSchema(docs ...string) (*reader.Schema, error) {
+	schemas := map[string]json.RawMessage{}
+	root := ""
+	for _, text := range docs {
+		var head struct {
+			ID string `json:"$id"`
+		}
+		if err := json.Unmarshal([]byte(text), &head); err != nil {
+			return nil, err
+		}
+		if root == "" {
+			root = head.ID
+		}
+		schemas[head.ID] = json.RawMessage(text)
+	}
+	return reader.New(root, schemas)
+}
+
+// A $dynamicAnchor in a file between the root and the $dynamicRef is read nowhere, so New refuses it and names it, where the same anchor in the root's file, or as the default home beside its $dynamicRef, reads (D638), the $dynamicRef naming it by the fragment, its file's name or its full address; one written inside an enum, const, examples or default value is data, never an anchor.
+func TestNewRefusesAnAnchorReadNowhere(t *testing.T) {
+	const kit = `{"$id":"https://example.test/reader/anchor/kit.schema.json","properties":{"act":{"$dynamicRef":"#acts"}},"$defs":{"acts":{"$dynamicAnchor":"acts","not":{}}}}`
+	const between = `{"$id":"https://example.test/reader/anchor/between.schema.json","$ref":"kit.schema.json","$defs":{"acts":{"$dynamicAnchor":"acts","type":"object"}}}`
+	const decoy = `{"$id":"https://example.test/reader/anchor/between.schema.json","$ref":"kit.schema.json","$defs":{"acts":{"enum":[{"$dynamicAnchor":"acts"}],"const":{"$dynamicAnchor":"acts"},"examples":[{"$dynamicAnchor":"acts"}],"default":{"$dynamicAnchor":"acts"}}}}`
+	const root = `{"$id":"https://example.test/reader/anchor/root.schema.json","$ref":"between.schema.json"}`
+	const kitNamed = `{"$id":"https://example.test/reader/anchor/kit.schema.json","properties":{"act":{"$dynamicRef":"kit.schema.json#acts"},"also":{"$dynamicRef":"https://example.test/reader/anchor/kit.schema.json#acts"}},"$defs":{"acts":{"$dynamicAnchor":"acts","not":{}}}}`
+	const rootWithIt = `{"$id":"https://example.test/reader/anchor/root.schema.json","$ref":"between.schema.json","$defs":{"acts":{"$dynamicAnchor":"acts","type":"object"}}}`
+	for _, c := range []struct {
+		name   string
+		docs   []string
+		refuse bool
+	}{
+		{"between the root and the $dynamicRef", []string{root, between, kit}, true},
+		{"in the root's file too", []string{rootWithIt, between, kit}, false},
+		{"only the default home beside its $dynamicRef", []string{root, decoy, kit}, false},
+		{"the default home named by its file's name or full address", []string{root, decoy, kitNamed}, false},
+		{"between the root and a $dynamicRef that names its own file", []string{root, between, kitNamed}, true},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			err := contracts.Validate(c.schema, []byte(c.thing))
-			if (err == nil) != c.valid || (!c.valid && !strings.Contains(err.Error(), "missing property 'name'")) {
-				t.Errorf("valid %v, want %v, refused for a missing name: %v", err == nil, c.valid, err)
-			}
-			s, err := reader.Load(c.schema)
-			if err != nil {
-				t.Fatal(err)
-			}
-			filled, err := s.Fill([]byte(c.thing), nil, reader.Around{})
-			if err != nil {
-				t.Fatal(err)
-			}
-			if bytes.Contains(filled, []byte(`"name"`)) {
-				t.Errorf("Fill gives %s", filled)
-			}
-			add, err := s.Full([]byte(c.thing), reader.Around{})
-			if err != nil {
-				t.Fatal(err)
-			}
-			for _, f := range add {
-				if f.Pointer == "/metadata/name" {
-					t.Errorf("Full gives %v", f)
+			_, err := inlineSchema(c.docs...)
+			if c.refuse {
+				if err == nil || !strings.Contains(err.Error(), "between.schema.json") || !strings.Contains(err.Error(), "acts") {
+					t.Errorf("got %v, want an error naming between.schema.json and acts", err)
 				}
+				return
+			}
+			if err != nil {
+				t.Errorf("got %v", err)
 			}
 		})
 	}
+}
+
+// A plain $ref "#name" names an $anchor, never a $dynamicAnchor of the same name, and an anchor written inside an enum, const, examples or default value is data, never the schema a $ref names.
+func TestRefNamesOnlyAPlainAnchor(t *testing.T) {
+	s, err := inlineSchema(`{"$id":"https://example.test/reader/anchor/plain.schema.json","type":"object","properties":{"size":{"$ref":"#size"}},
+		"$defs":{"a":{"$dynamicAnchor":"size","default":"dynamic"},"b":{"const":{"$anchor":"size","default":"const"},"enum":[{"$anchor":"size","default":"enum"}],"examples":[{"$anchor":"size","default":"examples"}],"default":{"$anchor":"size","default":"default"}},"c":{"$anchor":"size","default":"plain"}}}`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := s.Fill([]byte(`{}`), nil, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sameJSON(t, got, `{"size":"plain"}`)
 }
