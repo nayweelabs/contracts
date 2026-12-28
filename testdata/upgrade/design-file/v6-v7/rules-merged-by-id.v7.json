@@ -1,0 +1,69 @@
+{
+  "apiVersion": "naywee/designer/design/v7",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "description": "An open risk draws as overdue.",
+        "given": [
+          "Risk",
+          {
+            "Thing.status": "open"
+          },
+          {
+            "Thing.severity": [
+              "high",
+              "critical"
+            ]
+          }
+        ],
+        "id": "open-risks",
+        "then": {
+          "looks": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"
+        },
+        "when": "always"
+      },
+      {
+        "given": [
+          "Risk",
+          {
+            "view": "Risks"
+          },
+          {
+            "Thing.status": "open"
+          }
+        ],
+        "id": "open-risks",
+        "when": "always"
+      },
+      {
+        "id": "open-risks",
+        "then": {
+          "for": "2s",
+          "looks": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"
+        }
+      },
+      {
+        "description": "Adapters draw quietly on every view.",
+        "given": [
+          "Block",
+          "Group",
+          {
+            "Thing.role": "adapter"
+          }
+        ],
+        "id": "quiet-roles",
+        "then": {
+          "looks": "quiet",
+          "product": {
+            "onBlock": "shown"
+          }
+        },
+        "when": "always"
+      }
+    ]
+  }
+}

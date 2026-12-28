@@ -1,0 +1,26 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "id": "books-on-shelf",
+        "description": "A book a returned Book links to draws ticked.",
+        "given": "*",
+        "when": {
+          "linkedBy": {
+            "kind": "Book",
+            "status": "returned"
+          },
+          "action": "hovered"
+        },
+        "then": {
+          "looks": "ticked"
+        }
+      }
+    ]
+  }
+}

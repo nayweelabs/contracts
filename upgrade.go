@@ -606,6 +606,7 @@ const (
 	designFormV4 = "naywee/designer/design/v4"
 	designFormV5 = "naywee/designer/design/v5"
 	designFormV6 = "naywee/designer/design/v6"
+	designFormV7 = "naywee/designer/design/v7"
 )
 
 // UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, kind and label styles, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
@@ -982,8 +983,8 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
-// designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none, and designer/app/v8 with mankit/v6's ConfigList and the rest as v7 gives them.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}, "v8": {"v6", "v5", "v4"}}
+// designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none, and designer/app/v8 and v9 with mankit/v6's ConfigList and the rest as v7 gives them.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}, "v8": {"v6", "v5", "v4"}, "v9": {"v6", "v5", "v4"}}
 
 const designerV5 = "naywee/designer/app/v5"
 
@@ -1149,6 +1150,79 @@ func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
 	}
 	source["contract"] = "v8"
 	return encodeChecked(doc, DesignerSchema("v8", kind))
+}
+
+const designerV9 = "naywee/designer/app/v9"
+
+// UpgradeDesignerV9 is the step from designer/app/v8 to v9: each answer keeps its data and takes v9's form and contract, and the design form inside it moves from design/v6 to design/v7, which adds only optional fields (metadata created and changed, a new event type).
+// The rules an answer carries move to rule-kit/v3's given, when and then by the design's 7.3 table (DesignerRulesV9): a Config's rules in use, and the rules of each definitions.yml an answer carries whole. A finding's linkedBy reads about links only (7.3), so the step must know which kinds are findings: a Config says it in its kinds (finding); another answer says it nowhere, so a linkedBy there is refused.
+// A rule the table cannot move refuses the answer with a RuleRefused, its code one of designerRuleV9Codes; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV7.
+func UpgradeDesignerV9(v8 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := decodeAsWritten(v8, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV8 {
+		return nil, fmt.Errorf("not a designer/app/v8 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v8", kind), v8); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v8 %s: %w", kind, err)
+	}
+	data, _ := doc["data"].(map[string]any)
+	var isFinding func(string) (bool, bool)
+	if kind == "Config" && data != nil {
+		kinds, _ := data["kinds"].(map[string]any)
+		isFinding = func(k string) (bool, bool) {
+			resolved, ok := kinds[k].(map[string]any)
+			finding, _ := resolved["finding"].(bool)
+			return finding, ok
+		}
+		if rules, ok := data["rules"].([]any); ok {
+			if err := DesignerRulesV9(rules, isFinding); err != nil {
+				return nil, err
+			}
+		}
+	}
+	if err := carriedRulesV9(doc["data"], isFinding); err != nil {
+		return nil, err
+	}
+	doc["data"] = swapForm(doc["data"], designFormV6, designFormV7)
+	doc["apiVersion"] = designerV9
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v8 %s has no source", kind)
+	}
+	source["contract"] = "v9"
+	return encodeChecked(doc, DesignerSchema("v9", kind))
+}
+
+// carriedRulesV9 moves the rules of every design/v6 definitions.yml inside v, as an answer carries a design's files whole.
+func carriedRulesV9(v any, isFinding func(string) (bool, bool)) error {
+	switch t := v.(type) {
+	case map[string]any:
+		if t["apiVersion"] == designFormV6 && t["kind"] == "Definitions" {
+			if spec, ok := t["spec"].(map[string]any); ok {
+				if rules, ok := spec["rules"].([]any); ok {
+					if err := DesignerRulesV9(rules, isFinding); err != nil {
+						return err
+					}
+				}
+			}
+		}
+		for _, x := range t {
+			if err := carriedRulesV9(x, isFinding); err != nil {
+				return err
+			}
+		}
+	case []any:
+		for _, x := range t {
+			if err := carriedRulesV9(x, isFinding); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 // upBoardAir drops a v5 Board's old dials, gives it the built-in unit, and gives each box in every view its built-in air, a group (by data.groups) its padding.

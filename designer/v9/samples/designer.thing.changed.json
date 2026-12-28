@@ -1,0 +1,27 @@
+{
+  "specversion": "1.0",
+  "id": "3c7b1e9a2f4d6b80-13",
+  "source": "/designer/shop",
+  "type": "designer.thing.changed",
+  "subject": "43da773104009297164d6c799af8c731",
+  "time": "2026-11-15T12:00:12Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "design": "default",
+    "kind": "Risk",
+    "changes": [
+      {
+        "path": "spec.severity",
+        "before": "low",
+        "after": "high"
+      },
+      {
+        "path": "spec.status",
+        "before": "open"
+      }
+    ]
+  },
+  "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b9c7c989f97918e1-01",
+  "actor": "Ada Lovelace",
+  "actorsource": "git"
+}
