@@ -15,7 +15,8 @@ var designerRuleV9Codes = map[string]string{
 	"star_value":    `a "*" inside a list of values: rule-kit/v3 reads it as every value`,
 	"action_any":    `a when.action of "*" or a list: an action moves to one page fact (7.3, hovered), and a rule-kit/v3 given list is AND`,
 	"event_any":     `a when.event of "*" or a list: a rule-kit/v3 when holds at most one event`,
-	"linked_kind":   "a linkedBy whose kind is not exactly one known kind: 7.3 moves linkedBy by its one kind, to about links for a finding and to flow links in for a plain kind",
+	"linked_kind":   "a linkedBy whose kind is not exactly one known kind: 7.3 moves linkedBy by its one kind, to about links for a finding",
+	"linked_about":  "a linkedBy of a plain kind, not a finding: designer/v8 counts a Link of any type at either end, so the owner says which is meant (D684); write it as links.flow.in.K or links.about.K",
 	"linked_values": "a linkedBy status that is a list: one filter holds one value per key",
 	"timed_product": "a then.for beside looks given as properties or a list, or beside onBlock alone: those are Designer's own actions under then.product, and rule-kit/v3's for goes with looks, look, animate or badge only",
 	"for_form":      "a then.for of 0: rule-kit/v3's duration starts with a digit from 1 to 9 (a leading zero is dropped, 05s moving as 5s)",
@@ -33,7 +34,7 @@ var ruleKitKind = regexp.MustCompile(`^[A-Z][A-Za-z0-9]*$`)
 var ruleKitFor = regexp.MustCompile(`^[1-9][0-9]*(ms|s)$`)
 
 // DesignerRulesV9 moves the rules of one rules list, designer/v8 rules (definitions.yml's spec.rules, a Config's rules in use), to designer/v9's, rule-kit/v3's given, when and then, by the design's 7.3 table, in place, and keeps each rule's meaning but one: a finding's linkedBy reads about links only (7.3).
-// given's kind is its bare kinds, a role or group a condition on the one kind given names (Thing with two or more), a view a view item; when's status, label, severity and release are given conditions on Thing, settled the fact Thing.settled or its not, an action the page fact Thing.<action>, linkedBy a path through about links for a finding kind and flow links in for a plain one, with its status and settled as one filter; an event is when's one onEvent, and with none when is always.
+// given's kind is its bare kinds, a role or group a condition on the one kind given names (Thing with two or more), a view a view item; when's status, label, severity and release are given conditions on Thing, settled the fact Thing.settled or its not, an action the page fact Thing.<action>, linkedBy a path through about links for a finding kind, with its status and settled as one filter, and a plain kind's refused (linked_about, D684); an event is when's one onEvent, and with none when is always.
 // then keeps its map: a look's word or id stays then.looks with its for, and looks as properties or a list, and onBlock, are Designer's own actions under then.product (designer/v9 defs actions). then: {} stays switched off.
 // The step reads the whole list as designer/v8 merges it by id (styles.go:563-636) and writes each entry so that designer/v9's merge gives the same rule: a new rule writes all four parts; an override writes the parts it wrote and any part whose move changed with it, so an entry that writes only when also writes the given its conditions moved into. What designer/v8 draws nothing for is written with then: {} (switched off, 7.3): an entry it does not use (a new rule that leaves a part out, the next of its id being a new rule again), a rule whose given or when is an empty map (it never holds), and an event rule with no for (styles.go:744-746, it draws nothing). isFinding says whether a kind is a finding; known is false for a kind it does not know.
 // A rule the table cannot move is refused with a RuleRefused, its code one of designerRuleV9Codes.
@@ -273,7 +274,7 @@ func moveWhen(id string, when any, isFinding func(string) (bool, bool)) ([]any, 
 	return conditions, newWhen, nil
 }
 
-// moveLinkedBy moves a designer/v8 linkedBy to one path: Thing.links.about.<Kind> for a finding kind, Thing.links.flow.in.<Kind> for a plain one, its status and settled one filter on the kind.
+// moveLinkedBy moves a designer/v8 linkedBy of a finding kind to one path, Thing.links.about.<Kind>, its status and settled one filter on the kind; a plain kind's is refused (linked_about, D684), as designer/v8 counts every Link of it at either end, which no one path says.
 func moveLinkedBy(id string, v any, isFinding func(string) (bool, bool)) (string, error) {
 	l, _ := v.(map[string]any)
 	var kind string
@@ -298,10 +299,10 @@ func moveLinkedBy(id string, v any, isFinding func(string) (bool, bool)) (string
 	if !known {
 		return "", refuseDesignerRule(id, "linked_kind", "when.linkedBy.kind "+kind+" is a kind the step does not know, so it cannot tell a finding")
 	}
-	path := "Thing.links.flow.in." + kind
-	if finding {
-		path = "Thing.links.about." + kind
+	if !finding {
+		return "", refuseDesignerRule(id, "linked_about", "when.linkedBy.kind "+kind+" is a plain kind; write it as links.flow.in."+kind+" or links.about."+kind)
 	}
+	path := "Thing.links.about." + kind
 	var filter []string
 	switch s := l["status"].(type) {
 	case string:

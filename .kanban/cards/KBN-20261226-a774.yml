@@ -20,7 +20,7 @@ spec:
 
     ## What
 
-    Designer's version after v8 (v9). Rules in definitions.yml and markers.yml point to rule-kit/v3. The design form's next version, with `metadata.created {at, by}` and `metadata.changed {at, by}` on every thing, each `x-missing: none`, never in `spec` (D542, D544). A change event with before and after values, for `onChange`. `project-migrate-step` knows the rules step. The apiversion forms row. The answer step from v8. Designer's own rule fields are listed on the PR the same way as the plan's defaults table.
+    Designer's version after v8 (v9). Rules in definitions.yml point to rule-kit/v3; markers.yml keeps its shape in v9 (D640). The design form's next version, with `metadata.created {at, by}` and `metadata.changed {at, by}` on every thing, each `x-missing: none`, never in `spec` (D542, D544). A change event with before and after values, for `onChange`. `project-migrate-step` knows the rules step. The apiversion forms row. The answer step from v8. Designer's own rule fields are listed on the PR the same way as the plan's defaults table.
 
     ## Waits and notes
 

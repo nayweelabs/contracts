@@ -8,12 +8,12 @@
     "rules": [
       {
         "id": "books-on-shelf",
-        "description": "A book a returned Book links to draws ticked.",
+        "description": "A thing an open Blocker is about draws ticked.",
         "given": "*",
         "when": {
           "linkedBy": {
-            "kind": "Book",
-            "status": "returned"
+            "kind": "Blocker",
+            "status": "open"
           },
           "action": "hovered"
         },
