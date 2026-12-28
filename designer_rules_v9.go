@@ -35,11 +35,12 @@ var ruleKitFor = regexp.MustCompile(`^[1-9][0-9]*(ms|s)$`)
 
 // DesignerRulesV9 moves the rules of one rules list, designer/v8 rules (definitions.yml's spec.rules, a Config's rules in use), to designer/v9's, rule-kit/v3's given, when and then, by the design's 7.3 table, in place, and keeps each rule's meaning but one: a finding's linkedBy reads about links only (7.3).
 // given's kind is its bare kinds, a role or group a condition on the one kind given names (Thing with two or more), a view a view item; when's status, label, severity and release are given conditions on Thing, settled the fact Thing.settled or its not, an action the page fact Thing.<action>, linkedBy a path through about links for a finding kind and flow links in for a plain one, with its status and settled as one filter; an event is when's one onEvent, and with none when is always.
-// then keeps its map: a look's word or id stays then.looks with its for, and looks as properties or a list, and onBlock, are Designer's own actions under then.product (designer/v9 defs actions). then: {} stays switched off.
+// then keeps its map: a look's word or id stays then.looks with its for, and looks as properties or a list, and onBlock, are Designer's own actions under then.product (designer/v9 defs actions). then: {} stays switched off, and a new rule without when, which designer/v8 does not use and designer/v9 reads as always, is written with then: {} so it stays off.
 // The merge by id stays: an entry that writes only some fields moves only those, and one whose move would carry when's conditions into another entry's given is refused. isFinding says whether a kind is a finding; known is false for a kind it does not know.
 // A rule the table cannot move is refused with a RuleRefused, its code one of designerRuleV9Codes.
 func DesignerRulesV9(rules []any, isFinding func(kind string) (finding, known bool)) error {
 	crossed := map[string]bool{}
+	used := map[string]bool{}
 	for _, r := range rules {
 		rule, ok := r.(map[string]any)
 		if !ok {
@@ -49,6 +50,14 @@ func DesignerRulesV9(rules []any, isFinding func(kind string) (finding, known bo
 		_, seen := crossed[id]
 		given, hasGiven := rule["given"]
 		when, hasWhen := rule["when"]
+		// designer/v8 uses a new rule only when it writes all four parts, and a later entry of its id is a new rule again; designer/v9 reads a new rule without when as always (design 5.3), so a v8 one that meant not used is switched off by an empty then (7.3), never by its missing when
+		off := false
+		if !used[id] {
+			_, hasDescription := rule["description"]
+			_, hasThen := rule["then"]
+			used[id] = hasDescription && hasGiven && hasWhen && hasThen
+			off = !hasWhen
+		}
 		var items []any
 		if hasGiven {
 			var err error
@@ -85,7 +94,9 @@ func DesignerRulesV9(rules []any, isFinding func(kind string) (finding, known bo
 		if hasWhen {
 			rule["when"] = newWhen
 		}
-		if then, ok := rule["then"].(map[string]any); ok {
+		if off {
+			rule["then"] = map[string]any{}
+		} else if then, ok := rule["then"].(map[string]any); ok {
 			if err := moveThen(id, then); err != nil {
 				return err
 			}

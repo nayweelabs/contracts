@@ -1,0 +1,34 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "id": "lent-books",
+        "description": "A lent book draws ticked.",
+        "given": {
+          "kind": "Book"
+        },
+        "then": {
+          "looks": "ticked"
+        }
+      },
+      {
+        "id": "lent-books",
+        "description": "A lent book draws ticked.",
+        "given": {
+          "kind": "Book"
+        },
+        "when": {
+          "status": "lent"
+        },
+        "then": {
+          "looks": "ticked"
+        }
+      }
+    ]
+  }
+}

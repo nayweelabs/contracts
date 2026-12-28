@@ -3682,7 +3682,7 @@
       ]
     },
     "rule": {
-      "description": "One rule as definitions.yml writes it, the only link between what a thing is and how it looks: an id of Designer's own and rule-kit/v3's given, when and then (rule-kit/v3 defs, referred to and never copied), then's product key holding Designer's own actions (actions, D638). Each of description, given, when and then left out keeps the earlier entry's of the same id, as in designer/v8; a new rule that leaves one out is not used, though rule-kit/v3 on its own reads a when left out as always, so the merge by id is Designer's and never rule-kit's.",
+      "description": "One rule as definitions.yml writes it, the only link between what a thing is and how it looks: an id of Designer's own and rule-kit/v3's given, when and then (rule-kit/v3 defs, referred to and never copied), then's product key holding Designer's own actions (actions, D638). Each of description, given, when and then left out keeps the earlier entry's of the same id, as in designer/v8, the merge by id being Designer's and never rule-kit's. A new rule that leaves out when holds always, as rule-kit/v3 reads it (design 5.3); a new rule that leaves out description, given or then is not used.",
       "type": "object",
       "properties": {
         "id": {
@@ -3702,7 +3702,7 @@
           "x-default": "earlier-rule-value"
         },
         "when": {
-          "description": "The moment the rule acts, as rule-kit/v3 when says it; always is a state, on as long as given holds. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it is not used, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636).",
+          "description": "The moment the rule acts, as rule-kit/v3 when says it; always is a state, on as long as given holds. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order (src/cli/internal/definitions/styles.go:563-636); a new rule without it holds always, the same as always written out (design 5.3).",
           "$ref": "../../rule-kit/v3/defs.schema.json#/$defs/when",
           "x-default": "earlier-rule-value"
         },

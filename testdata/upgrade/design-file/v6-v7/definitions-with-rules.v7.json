@@ -93,15 +93,7 @@
           "Group"
         ],
         "id": "shelves-roomy",
-        "then": {
-          "product": {
-            "looks": [
-              {
-                "padding": "wide"
-              }
-            ]
-          }
-        }
+        "then": {}
       },
       {
         "id": "overdue-books",
