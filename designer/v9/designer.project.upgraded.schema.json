@@ -45,7 +45,7 @@
               }
             },
             "to": {
-              "description": "The design form the project's designs are in now, the one this contract writes (naywee/designer/design/v6): a design form, not a designer contract version.",
+              "description": "The design form the project's designs are in now, the one this contract writes (naywee/designer/design/v7): a design form, not a designer contract version.",
               "const": "naywee/designer/design/v7"
             },
             "said": {
