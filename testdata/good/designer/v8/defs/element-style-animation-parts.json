@@ -60,6 +60,12 @@
       "text-color": {
         "look": "kind-risk",
         "rule": "risks-stand-out"
+      },
+      "border-width": {
+        "animation": {
+          "id": "blocked",
+          "rule": "risks-stand-out"
+        }
       }
     },
     "ruleLook": {
