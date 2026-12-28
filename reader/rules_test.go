@@ -13,7 +13,7 @@ import (
 
 // The rules an x-default may name, the one list the marker check reads too (defaults_test.go).
 func TestRules(t *testing.T) {
-	want := []string{reader.AllWhenAbsent, reader.AmendsBuiltinKind, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LinkTypeByEnds, reader.NameOfEntry, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
+	want := []string{reader.AllWhenAbsent, reader.AmendsBuiltinKind, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LinkTypeByEnds, reader.NameOfEntry, reader.NotifyShowByFallback, reader.NotifyUndoPlaceByKind, reader.NotifyUndoTimeFromToast, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
 	if got := reader.Rules(); !slices.Equal(got, want) {
 		t.Errorf("rules %v", got)
 	}
@@ -115,6 +115,61 @@ func TestFillByDesignersRules(t *testing.T) {
 				t.Fatal(err)
 			}
 			sameJSON(t, got, c.want)
+		})
+	}
+}
+
+// mankit/v7's notify rules give what mankit's code shows (rules.go names the lines): the Undo after Arrange takes its kind's place, and a toast's time only when it is a toast; a word no key maps takes the fallback word's show, then warning's, then standard.
+func TestFillByMankitNotifyRules(t *testing.T) {
+	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	words := testSchema(t, "notify", "https://example.test/reader/notify/notify.schema.json")
+	for _, c := range []struct {
+		name  string
+		s     *reader.Schema
+		thing string
+		want  map[string]any
+	}{
+		{"an Undo with no kind is a toast at a toast's place, for a toast's time", appConfig, `{"spec":{}}`,
+			map[string]any{"notify.arrange.undo.place": "bottom-right", "notify.arrange.undo.time": "10s"}},
+		{"a standard Undo takes the standard place and no time", appConfig, `{"spec":{"notify.arrange.undo.kind":"standard","notify.standard.place":"top-right","notify.toast.time":"45s"}}`,
+			map[string]any{"notify.arrange.undo.place": "top-right"}},
+		{"a toast Undo takes the toast time set", appConfig, `{"spec":{"notify.toast.time":"45s","notify.toast.place":"top-center"}}`,
+			map[string]any{"notify.arrange.undo.place": "top-center", "notify.arrange.undo.time": "45s"}},
+		{"an empty kind and place read as their defaults", appConfig, `{"spec":{"notify.arrange.undo.kind":null,"notify.toast.place":null}}`,
+			map[string]any{"notify.arrange.undo.place": "bottom-right", "notify.arrange.undo.time": "10s"}},
+		{"a question Undo takes the question place and no time", appConfig, `{"spec":{"notify.arrange.undo.kind":"question"}}`,
+			map[string]any{"notify.arrange.undo.place": "center"}},
+		{"an undo place and time written are kept", appConfig, `{"spec":{"notify.arrange.undo.place":"top-right","notify.arrange.undo.time":"5s"}}`,
+			map[string]any{"notify.arrange.undo.place": "top-right", "notify.arrange.undo.time": "5s"}},
+		{"another word with nothing set is shown as warning is, standard", words, `{}`,
+			map[string]any{"notify.as.dog.show": "standard"}},
+		{"another word takes the fallback word's default show", words, `{"notify.as.fallback":"info"}`,
+			map[string]any{"notify.as.dog.show": "toast"}},
+		{"a fallback word with no show and no default takes warning's show", words, `{"notify.as.fallback":"cat","notify.as.warning.show":"question"}`,
+			map[string]any{"notify.as.dog.show": "question"}},
+		{"another word's show written is kept", words, `{"notify.as.dog.show":"toast"}`,
+			map[string]any{"notify.as.dog.show": "toast"}},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, err := c.s.Fill([]byte(c.thing), nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var doc map[string]any
+			if err := json.Unmarshal(got, &doc); err != nil {
+				t.Fatal(err)
+			}
+			if spec, ok := doc["spec"].(map[string]any); ok {
+				doc = spec
+			}
+			for _, key := range []string{"notify.arrange.undo.place", "notify.arrange.undo.time", "notify.as.dog.show"} {
+				if v, ok := doc[key]; !reflect.DeepEqual(v, c.want[key]) || ok != (c.want[key] != nil) {
+					t.Errorf("%s: got %v (there %v), want %v", key, v, ok, c.want[key])
+				}
+			}
 		})
 	}
 }

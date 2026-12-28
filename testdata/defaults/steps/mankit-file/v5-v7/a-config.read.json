@@ -12,6 +12,19 @@
     "retention.events.days": 30,
     "retention.events.size-mb": 200,
     "retention.logs.days": 90,
-    "retention.logs.size-mb": 500
+    "retention.logs.size-mb": 500,
+    "notify.as.question.show": "question",
+    "notify.as.success.show": "toast",
+    "notify.as.info.show": "toast",
+    "notify.as.warning.show": "standard",
+    "notify.as.error.show": "standard",
+    "notify.as.fallback": "warning",
+    "notify.question.place": "center",
+    "notify.toast.place": "bottom-right",
+    "notify.toast.time": "10s",
+    "notify.standard.place": "bottom-right",
+    "notify.arrange.undo.kind": "toast",
+    "notify.arrange.undo.place": "bottom-right",
+    "notify.arrange.undo.time": "10s"
   }
 }

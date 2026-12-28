@@ -190,7 +190,8 @@
             "toast",
             "standard",
             null
-          ]
+          ],
+          "default": "question"
         },
         "notify.as.success.show": {
           "description": "How a message a sender means as success is shown, a display kind; empty is the default, toast.",
@@ -199,7 +200,8 @@
             "toast",
             "standard",
             null
-          ]
+          ],
+          "default": "toast"
         },
         "notify.as.info.show": {
           "description": "How a message a sender means as info is shown, a display kind; empty is the default, toast.",
@@ -208,7 +210,8 @@
             "toast",
             "standard",
             null
-          ]
+          ],
+          "default": "toast"
         },
         "notify.as.warning.show": {
           "description": "How a message a sender means as warning is shown, a display kind; empty is the default, standard.",
@@ -217,7 +220,8 @@
             "toast",
             "standard",
             null
-          ]
+          ],
+          "default": "standard"
         },
         "notify.as.error.show": {
           "description": "How a message a sender means as error is shown, a display kind; empty is the default, standard.",
@@ -226,7 +230,8 @@
             "toast",
             "standard",
             null
-          ]
+          ],
+          "default": "standard"
         },
         "notify.as.fallback": {
           "description": "The meaning a message takes when its sender gives none, or one no notify.as.<word>.show maps, so it is still shown; its log line says it was shown so. An open word, the meaning words' form; the app refuses a meaning it cannot show, by its code, when it reads the settings, and keeps the last good value. Known words: question, success, info, warning, error. Empty is the default, warning.",
@@ -234,7 +239,8 @@
             "string",
             "null"
           ],
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "default": "warning"
         },
         "notify.question.place": {
           "description": "Where a question is shown on the page; the default is center. A place word ($defs.placeWord).",
@@ -242,7 +248,8 @@
             "string",
             "null"
           ],
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "default": "center"
         },
         "notify.toast.place": {
           "description": "Where a toast is shown on the page; the default is bottom-right. A place word ($defs.placeWord).",
@@ -250,7 +257,8 @@
             "string",
             "null"
           ],
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "default": "bottom-right"
         },
         "notify.toast.time": {
           "description": "How long a toast stays before it leaves, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, such as 10s or 1m0s, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, 10s.",
@@ -261,7 +269,8 @@
             {
               "$ref": "#/$defs/duration"
             }
-          ]
+          ],
+          "default": "10s"
         },
         "notify.standard.place": {
           "description": "Where a standard message, which stays until it is closed, is shown on the page; the default is bottom-right. A place word ($defs.placeWord).",
@@ -269,7 +278,8 @@
             "string",
             "null"
           ],
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "default": "bottom-right"
         },
         "notify.arrange.undo.kind": {
           "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast.",
@@ -278,18 +288,20 @@
             "toast",
             "standard",
             null
-          ]
+          ],
+          "default": "toast"
         },
         "notify.arrange.undo.place": {
-          "description": "Where the Undo after Arrange is shown; the default is the place of its kind (notify.<kind>.place). A place word ($defs.placeWord).",
+          "description": "Where the Undo after Arrange is shown; the default is the place of its kind (notify.<kind>.place), its kind notify.arrange.undo.kind, toast when empty, and that place its own default when empty. A place word ($defs.placeWord).",
           "type": [
             "string",
             "null"
           ],
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "x-default": "notify-undo-place-by-kind"
         },
         "notify.arrange.undo.time": {
-          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time.",
+          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time (10s when empty), when its kind (notify.arrange.undo.kind, toast when empty) is toast. With question or standard it has no time, as the message stays until it is answered or closed.",
           "anyOf": [
             {
               "type": "null"
@@ -297,7 +309,8 @@
             {
               "$ref": "#/$defs/duration"
             }
-          ]
+          ],
+          "x-default": "notify-undo-time-from-toast"
         },
         "retention.events.days": {
           "description": "How many days of the app's events are kept on disk, for a page that resumes after a restart and for GET /api/events/history (mankit/v7 event-history), written flat like queue.wait: a whole number of days from 1 to 3650. Empty is the default, 30.",
@@ -342,8 +355,9 @@
       },
       "patternProperties": {
         "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
-          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning; a meaning no key maps takes notify.as.fallback.",
-          "$ref": "#/$defs/displayKind"
+          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning. Empty, a meaning no key maps is shown as notify.as.fallback's word is (warning when empty); when that word maps to no kind, as warning is (standard when empty); when even that maps to none, as standard. Only the kind is given so: the app's log line says the message fell back.",
+          "$ref": "#/$defs/displayKind",
+          "x-default": "notify-show-by-fallback"
         }
       },
       "propertyNames": {
