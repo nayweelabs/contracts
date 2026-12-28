@@ -174,6 +174,76 @@ func TestFillByMankitNotifyRules(t *testing.T) {
 	}
 }
 
+// Value gives a key a patternProperties entry names with that entry's marker, as mankit reads notify.as.<word>.show for any word (card KBN-20261228-d079); a key properties names takes its own marker first, a written value is kept, and a key nothing names reads as none.
+func TestValueByMankitNotifyPattern(t *testing.T) {
+	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		name, thing, pointer string
+		want                 any
+		ok                   bool
+	}{
+		{"another word's show with nothing set is shown as warning is, standard", `{"spec":{}}`, "/spec/notify.as.dog.show", "standard", true},
+		{"another word's show takes the fallback word's default show", `{"spec":{"notify.as.fallback":"info"}}`, "/spec/notify.as.dog.show", "toast", true},
+		{"a named word's show takes its own default, not the fallback's", `{"spec":{"notify.as.fallback":"question"}}`, "/spec/notify.as.info.show", "toast", true},
+		{"another word's show written is kept", `{"spec":{"notify.as.dog.show":"question"}}`, "/spec/notify.as.dog.show", "question", true},
+		{"a key no pattern and no properties names reads as none", `{"spec":{}}`, "/spec/notify.dog", nil, false},
+		{"a key inside a missing object reads as none", `{}`, "/spec/notify.as.dog.show", nil, false},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, ok, err := appConfig.Value([]byte(c.thing), nil, c.pointer, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(got, c.want) || ok != c.ok {
+				t.Errorf("%s: got %v (ok %v), want %v (ok %v)", c.pointer, got, ok, c.want, c.ok)
+			}
+		})
+	}
+	if _, _, err := appConfig.Value([]byte(`{"spec":{}}`), nil, "spec/notify.as.dog.show", reader.Around{}); err == nil {
+		t.Error("a pointer that does not start with / gives no error")
+	}
+}
+
+// Fill and Full make no key from a patternProperties entry, as no one asked for one: mankit/v7 app-config's notify.as.<word>.show is filled for its five named words only.
+func TestFillMakesNoPatternKey(t *testing.T) {
+	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	named := []string{"notify.as.error.show", "notify.as.info.show", "notify.as.question.show", "notify.as.success.show", "notify.as.warning.show"}
+	thing := []byte(`{"spec":{"notify.as.fallback":"info"}}`)
+	filled, err := appConfig.Fill(thing, nil, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct{ Spec map[string]any }
+	if err := json.Unmarshal(filled, &doc); err != nil {
+		t.Fatal(err)
+	}
+	var shows []string
+	for key := range doc.Spec {
+		if strings.HasPrefix(key, "notify.as.") && strings.HasSuffix(key, ".show") {
+			shows = append(shows, key)
+		}
+	}
+	slices.Sort(shows)
+	if !slices.Equal(shows, named) {
+		t.Errorf("Fill gives the shows %v, want %v", shows, named)
+	}
+	fields, err := appConfig.Full(thing, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range fields {
+		if key := strings.TrimPrefix(f.Pointer, "/spec/"); strings.HasPrefix(key, "notify.as.") && strings.HasSuffix(key, ".show") && !slices.Contains(named, key) {
+			t.Errorf("Full gives %s, which no one asked for", f.Pointer)
+		}
+	}
+}
+
 // From designer/v9 a new rule without when holds always (design 5.3), so Designer uses it and a later entry of its id that writes only then reads the first one's description and given; designer/v8 does not use such a rule, so the later entry is a new rule that reads none.
 func TestFillByDesignerV9RulesUseANewRuleWithoutWhen(t *testing.T) {
 	for _, c := range []struct {
