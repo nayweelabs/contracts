@@ -11,12 +11,12 @@
       "type": "object",
       "properties": {
         "shelf": {
-          "description": "Where the thing shows on shop's shelf. Left out: where it was.",
+          "description": "Where the thing shows on shop's shelf. Left out: front.",
           "enum": [
             "front",
             "back"
           ],
-          "x-missing": "none"
+          "default": "front"
         },
         "stamp": {
           "description": "A stamp shop prints on the thing. Left out: no stamp.",

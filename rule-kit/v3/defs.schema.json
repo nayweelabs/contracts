@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/rule-kit/v3/defs.schema.json",
   "title": "rule grammar",
-  "description": "The one home of the rule grammar, given / when / then with kind paths (design: Rules: Given / When / Then with kind paths), written once and referenced with $ref by rule-kit/v3's rule and by Designer's rule defs, so the two never drift. Paths, items, the six events, the then actions, the Event kind's facts, the reserved words and the write setting's shape. What only a reader can see is the reader's, never the schema's: an unquoted ! (unquoted_not, walked over the YAML nodes), a path naming no real fact, a when root that differs from given's; a rule with such a problem is skipped with a log entry and a warning note (D417). Only a file YAML cannot read is refused as a whole. Its sample gives one value of each shape listed here.",
+  "description": "The one home of the rule grammar, given / when / then with kind paths (design: Rules: Given / When / Then with kind paths), written once and referenced with $ref by rule-kit/v3's rule and by Designer's rule defs, so the two never drift. Paths, items, the six events, the then actions, the Event kind's facts, the reserved words and the write setting's shape. What only a reader can see is the reader's, never the schema's: an unquoted ! (unquoted_not, walked over the YAML nodes), a path naming no real fact, a when root that differs from given's; a rule with such a problem is skipped with a log entry and a warning note (D417). Only a file YAML cannot read is refused as a whole. Its sample gives one value of each shape listed here, but for product: rule-kit/v3 alone takes no product action (productActions), so the test product shop shows them (testdata/rule-kit/v3/product-actions).",
   "type": "object",
   "properties": {
     "given": {
@@ -907,7 +907,7 @@
     },
     "productActions": {
       "$dynamicAnchor": "productActions",
-      "description": "The shape of a product's own actions (D638), the way a product gives its kinds: rule-kit/v3 alone knows no product action, so here none is taken. A product with actions of its own gives their shape in the schema its rules are checked against, which refers to rule-kit/v3's rule or then by $ref: a $defs entry there with \"$dynamicAnchor\": \"productActions\" holds in this one's place, and lists each action with its description and marker, closed (CT-RULE-4). Rules with no product key read the same with or without it.",
+      "description": "The shape of a product's own actions (D638), the way a product gives its kinds: rule-kit/v3 alone knows no product action, so here none is taken. A product with actions of its own gives their shape in the schema its rules are checked against, which refers to rule-kit/v3's rule or then by $ref: a $defs entry there with \"$dynamicAnchor\": \"productActions\" holds in this one's place, and lists each action with its description and marker, closed (CT-RULE-4). That entry sits in a schema resource that evaluation enters on the way to rule-kit/v3's rule, best the product's own rule schema that a rule is checked against: JSON Schema takes the outermost such resource's anchor, so one in a file only reached from rule-kit/v3 is never read. Rules with no product key read the same with or without it.",
       "not": {}
     },
     "thenItem": {

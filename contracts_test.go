@@ -690,7 +690,7 @@ func TestBrokenSamplesAreRefused(t *testing.T) {
 	}
 }
 
-// A product fills rule-kit/v3's product slot (D638) with the shape of its own actions: testdata/rule-kit/v3/product-actions/ holds a test-only product, shop, whose rule schema gives that shape; each file in good/ meets it and each in bad/ fails it. Rules with no product key read the same through shop's schema as through rule-kit/v3's own: every rule-kit/v3 rule in testdata/good passes it, and every one in testdata/bad YAML can read still fails it, but product-action-without-a-product.yaml, which rule-kit/v3 alone refuses as no product gives a shape there, and which shop's shape takes.
+// A product fills rule-kit/v3's product slot (D638) with the shape of its own actions: testdata/rule-kit/v3/product-actions/ holds a test-only product, shop, whose rule schema gives that shape; each file in good/ meets it and each in bad/ fails it. Rules with no product key read the same through shop's schema as through rule-kit/v3's own: every rule-kit/v3 rule in testdata/good, JSON or YAML, and rule-kit/v3's own sample rule.json pass it, and every one in testdata/bad YAML can read still fails it, but product-action-without-a-product.yaml, which rule-kit/v3 alone refuses as no product gives a shape there, and which shop's shape takes.
 func TestRuleV3TakesAProductsOwnActions(t *testing.T) {
 	dir := filepath.Join("testdata", "rule-kit", "v3", "product-actions")
 	c := compiler(t)
@@ -704,8 +704,16 @@ func TestRuleV3TakesAProductsOwnActions(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, class := range []string{"good", "bad"} {
-		own, _ := filepath.Glob(filepath.Join(dir, class, "*.yaml"))
-		rules, _ := filepath.Glob(filepath.Join("testdata", class, "rule-kit", "v3", "rule", "*.yaml"))
+		var own, rules []string
+		for _, ext := range []string{"*.json", "*.yaml"} {
+			found, _ := filepath.Glob(filepath.Join(dir, class, ext))
+			own = append(own, found...)
+			found, _ = filepath.Glob(filepath.Join("testdata", class, "rule-kit", "v3", "rule", ext))
+			rules = append(rules, found...)
+		}
+		if class == "good" {
+			rules = append(rules, filepath.Join("rule-kit", "v3", "samples", "rule.json"))
+		}
 		if len(own) == 0 || len(rules) == 0 {
 			t.Fatalf("no %s samples in %s or for rule-kit/v3's rule", class, dir)
 		}
