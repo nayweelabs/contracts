@@ -18,6 +18,12 @@
       },
       {
         "id": "lent-books",
+        "then": {
+          "looks": "quiet"
+        }
+      },
+      {
+        "id": "lent-books",
         "description": "A lent book draws ticked.",
         "given": {
           "kind": "Book"

@@ -119,6 +119,47 @@ func TestFillByDesignersRules(t *testing.T) {
 	}
 }
 
+// From designer/v9 a new rule without when holds always (design 5.3), so Designer uses it and a later entry of its id that writes only then reads the first one's description and given; designer/v8 does not use such a rule, so the later entry is a new rule that reads none.
+func TestFillByDesignerV9RulesUseANewRuleWithoutWhen(t *testing.T) {
+	for _, c := range []struct {
+		name, schema, thing, want string
+	}{
+		{
+			"designer/v9: the override reads the first rule's description and given, and when stays missing, always",
+			"designer/v9/definitions-file.schema.json",
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","then":{"looks":"ticked"}}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"quiet"}},{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":["Group"],"then":{"looks":"ticked"}}]}}`,
+		},
+		{
+			"designer/v8: the first rule is not used, so the next of its id reads none",
+			"designer/v8/definitions-file.schema.json",
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":{"kind":"Group"},"then":{"looks":"quiet"}},{"id":"shelves-roomy","then":{"looks":"ticked"}}]}}`,
+			`{"spec":{"rules":[{"id":"shelves-roomy","description":"A shelf group keeps wide air.","given":{"kind":"Group"},"then":{"looks":"quiet"}},{"id":"shelves-roomy","then":{"looks":"ticked"}}]}}`,
+		},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			s, err := reader.Load(c.schema)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := s.Fill([]byte(c.thing), nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var doc map[string]any
+			if err := json.Unmarshal(got, &doc); err != nil {
+				t.Fatal(err)
+			}
+			spec, _ := doc["spec"].(map[string]any)
+			rules, err := json.Marshal(map[string]any{"spec": map[string]any{"rules": spec["rules"]}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			sameJSON(t, rules, c.want)
+		})
+	}
+}
+
 // designer/v8's rules that fill from the built-in tables beside its schemas (builtins.json), the file itself, the readings and the machine give what Designer gives; a field nothing gives a value for stays missing.
 func TestFillByDesignerV8Builtins(t *testing.T) {
 	readings := map[string]any{

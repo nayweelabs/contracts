@@ -29,7 +29,7 @@ const (
 	NameOfEntry = "name-of-entry"
 	// AllWhenAbsent: a missing list means every one there is, now and later, which no list written out says, so the field stays missing (src/cli/internal/design/board.go:406-413, drawsOf: none written draws every kind).
 	AllWhenAbsent = "all-when-absent"
-	// EarlierRuleValue: a rule that overrides one of the same id earlier in the same rules list keeps that rule's value of a field it leaves out, the earlier entries of the id merged in order, each part it writes replacing the whole part; a new rule gives none, and Designer does not use one that leaves a part out, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636, readRules; Designer's built-in layer holds no rule, builtin_styles.go:13, so the earlier rule is always in the same file).
+	// EarlierRuleValue: a rule that overrides one of the same id earlier in the same rules list keeps that rule's value of a field it leaves out, the earlier entries of the id merged in order, each part it writes replacing the whole part; a new rule gives none, and Designer does not use one that leaves a part out, so a later entry of its id is a new rule again; from designer/v9 a new rule that leaves out only when is used, holding always (design 5.3), so a later entry of its id overrides it (src/cli/internal/definitions/styles.go:563-636, readRules; Designer's built-in layer holds no rule, builtin_styles.go:13, so the earlier rule is always in the same file).
 	EarlierRuleValue = "earlier-rule-value"
 	// SendMethodFromInitial: a Request's send with no method sends the request's initial method; with none, no value, and Designer reads the request as unsendable (src/cli/internal/taken/taken.go:288-305, bindingOf).
 	SendMethodFromInitial = "send-method-from-initial"
@@ -109,6 +109,24 @@ func allWhenAbsent(map[string]any, Around) (any, bool) {
 // ruleParts is what a new rule writes, every one, for Designer to use it.
 var ruleParts = []string{"description", "given", "when", "then"}
 
+// ruleWritten is the parts a new rule must write for Designer to use it, by the designer/vN its schema at address is in: from designer/v9 a new rule without when holds always (design 5.3), so it is used without one; before, every part of ruleParts.
+func ruleWritten(address string) []string {
+	u, err := url.Parse(address)
+	if err != nil {
+		return ruleParts
+	}
+	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
+	for i := 0; i+1 < len(parts); i++ {
+		if parts[i] != "designer" || !strings.HasPrefix(parts[i+1], "v") {
+			continue
+		}
+		if n, err := strconv.Atoi(parts[i+1][1:]); err == nil && n >= 9 {
+			return []string{"description", "given", "then"}
+		}
+	}
+	return ruleParts
+}
+
 // earlierRuleValue is the missing field's value in the rule of the holder's id as the entries before it in its rules list read, merged in order as Designer's readRules merges them. A part counts as written when its key is present; Designer also treats an empty description or a then that is no map as not written (styles.go:642-652 and 687-697), which the schema refuses (description minLength 1, then an object), so only a file the schema refuses reads differently.
 func earlierRuleValue(holder map[string]any, around Around) (any, bool) {
 	id, _ := holder["id"].(string)
@@ -116,6 +134,7 @@ func earlierRuleValue(holder map[string]any, around Around) (any, bool) {
 		return nil, false
 	}
 	rules, _ := around.up[0]["rules"].([]any)
+	written := ruleWritten(around.schema)
 	read := map[string]map[string]any{}
 	for _, entry := range rules {
 		rule, _ := entry.(map[string]any)
@@ -132,7 +151,7 @@ func earlierRuleValue(holder map[string]any, around Around) (any, bool) {
 		}
 		merged, known := read[other]
 		if !known {
-			if slices.ContainsFunc(ruleParts, func(part string) bool { _, ok := rule[part]; return !ok }) {
+			if slices.ContainsFunc(written, func(part string) bool { _, ok := rule[part]; return !ok }) {
 				continue
 			}
 			merged = map[string]any{}
