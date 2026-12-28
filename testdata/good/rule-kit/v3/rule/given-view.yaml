@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: shelf-view-quiet
+spec:
+  given:
+    - Book
+    - view: shelves
+  when: always
+  then:
+    - look: quiet

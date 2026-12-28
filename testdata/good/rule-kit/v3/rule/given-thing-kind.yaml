@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: lent-out-raised
+spec:
+  given:
+    - Thing.kind: Book
+    - Thing.status: lent
+  when: always
+  then:
+    - look: raised
