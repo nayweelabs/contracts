@@ -31,15 +31,16 @@ spec:
 
     ## Done when
 
-    - [ ] A rule and a box naming `animation` are valid in design/v6, and an animation of the wrong shape is refused.
-    - [ ] Every answer that holds a rule or ui-design accepts it.
-    - [ ] An inline style (a rule's then.looks, a thing's ui-design.styles, a board overlay) with pulse is refused in design/v6, and the board's boxStyle has no pulse.
+    - [x] A rule and a box naming `animation` are valid in design/v6, and an animation of the wrong shape is refused.
+    - [x] Every answer that holds a rule or ui-design accepts it.
+    - [x] An inline style (a rule's then.looks, a thing's ui-design.styles, a board overlay) with pulse is refused in design/v6, and the board's boxStyle has no pulse.
     - [ ] CI is green, and scotty's OK is on the PR.
 
     ## Open
 
     - After N1a, which defines the animation id.
     - Low, from the #360 review: the drift test compares property names only, not the `not` refusals; nothing drifts today because both sides use styleParts.
+    - Found in the #370 review, outside this card: designer/v8 defs ruleForEvent asks for `then.styles`, which ruleThenWritten never holds, so an event rule with looks or an animation is never asked for `for`. Named to jarvis.
   links:
     depends_on: [KBN-20261228-15df]
   lifecycle:
