@@ -11,7 +11,7 @@ spec:
   tags: [feature, 'mvp:rules-gwt', 'feature:rule-v9-level', 'product:contracts']
   work:
     agent: claude-opus-5-5
-    branch: feat/rule-v3-v9/level-v8
+    branch: feat/rule-v3-v9/level-v8-2
   description: |
     ## Why
 
