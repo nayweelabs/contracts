@@ -6,10 +6,13 @@ metadata:
   created_at: 2026-12-28T11:38:32.816Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: in-progress
+  column: done
   order: 0.5
   tags: [feature, 'epic:rules-gwt', 'feature:rule-v3-look', 'product:contracts']
   work:
     agent: claude-opus-5-5
     branch: feat/rule-v3-look/look-default
-  description: "## Why\n\nOwner decision D696: a rule's then item that wears a look writes `look:` by default, the same word as on items and next to `animation:`. Today `looks:` is the written default. Both keys stay accepted when read.\n\n## Done when\n\n- [ ] The written default for a then look is `look:` in rule-kit/v3 (and designer/v9 where it says so).\n- [ ] Both `look:` and `looks:` are still accepted.\n- [ ] Samples write `look:`, and at least one keeps `looks:`.\n- [ ] CI is green.\n"
+  description: "## Why\n\nOwner decision D696: a rule's then item that wears a look writes `look:` by default, the same word as on items and next to `animation:`. Today `looks:` is the written default. Both keys stay accepted when read.\n\n## Done when\n\n- [x] The written default for a then look is `look:` in rule-kit/v3 (and designer/v9 where it says so).\n- [x] Both `look:` and `looks:` are still accepted.\n- [x] Samples write `look:`, and at least one keeps `looks:`.\n- [x] CI is green.\n"
+  lifecycle:
+    done_at: 2026-12-28T11:47:53.037Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

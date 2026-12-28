@@ -26,9 +26,11 @@ spec:
     - 1.1 rule-kit/v3 schema and grammar (KBN-20261226-2973)
     - 1.1b rule-kit/v3 product-actions slot (KBN-20261228-c2aa), owner D638
     - 1.1c rule-kit/v3 functions with the nwfn. prefix (KBN-20261228-83bd), owner D650
+    - 1.1d Rules on and off, spec.enabled (KBN-20261228-e787), owner D683
+    - 1.1e Then writes look: by default (KBN-20261228-5c29), owner D696
     - 1.2 Upgrade step v2 to v3 (KBN-20261226-8763)
     - 1.3 Designer v9: rules point to rule-kit/v3, metadata and change event (KBN-20261226-a774)
-    - 1.4 Release contracts with 1.1 to 1.3 (KBN-20261226-52cd)
+    - 1.4 Release contracts with 1.1 to 1.3, 1.1b to 1.1e included (KBN-20261226-52cd)
 
     The epic branch is `epic/rules-gwt`. A step PR merges into it after an independent review and green CI. The epic goes to main with the owner.
 
