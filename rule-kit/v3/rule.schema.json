@@ -45,7 +45,7 @@
       "additionalProperties": false
     },
     "spec": {
-      "description": "What the rule says: given, when and then.",
+      "description": "What the rule says: given, when and then, and whether it is on.",
       "type": "object",
       "required": [
         "then"
@@ -56,6 +56,11 @@
           "type": "string",
           "minLength": 1,
           "x-missing": "none"
+        },
+        "enabled": {
+          "description": "Whether the rule is on, so a rule can be switched off without being deleted (design 5.8). false: the rule is off; it is still read and checked, and rule check names its problems as for a rule that is on, but it never acts. true: it is on. Left out: on, so switching a rule on removes the field and switching it off writes false. When an off rule's given and when held for an event, so it would have acted, the run log says skipped: off for it, and only then; rule-kit/v3 gives no run log record of its own, and rule-kit/v1's rule-run records the actions of a rule that fired, so that entry's shape comes with the run log's next form.",
+          "type": "boolean",
+          "default": true
         },
         "given": {
           "description": "Which things the rule is about. Left out: no default root, so every path starts at a kind or Thing.",
