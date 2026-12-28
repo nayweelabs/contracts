@@ -127,8 +127,8 @@
             "text": "definitions.yml: status parked's badge P → style status-parked's label \"P\", drawn by the new rule status-parked"
           },
           {
-            "code": "tags_labels_rule",
-            "text": "definitions.yml: rule tags-labels written"
+            "code": "tags_labels_rule_dropped",
+            "text": "definitions.yml: rule tags-labels taken out; a thing's tags show in their own row on its box, not as style labels"
           },
           {
             "code": "role_icon_rules",
@@ -145,10 +145,6 @@
           {
             "code": "finding_rail_dropped",
             "text": "design.yml: spec.board.display.findingRail taken out; the board has no finding rail"
-          },
-          {
-            "code": "tags_part_to_labels",
-            "text": "design.yml: spec.board.ui.node.block.parts tags → labels"
           },
           {
             "code": "fill_renamed",

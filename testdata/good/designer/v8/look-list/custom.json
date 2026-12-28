@@ -1,0 +1,23 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "kind": "LookList",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v8"
+  },
+  "data": {
+    "looks": [
+      {
+        "key": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+        "name": "calm-card",
+        "mark": "custom",
+        "for": "box",
+        "base": "kind-risk",
+        "path": "look/5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c.yml"
+      }
+    ]
+  },
+  "errors": []
+}

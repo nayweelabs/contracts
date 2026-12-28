@@ -1,7 +1,9 @@
 package reader_test
 
 import (
+	"encoding/json"
 	"errors"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -42,6 +44,254 @@ func TestUpgradeDesignFileV6RefusesWhatV8Requires(t *testing.T) {
 		_, err := step([]byte(c.file))
 		if err == nil || !strings.Contains(err.Error(), "the step does not give a design/v6") || !strings.Contains(err.Error(), "missing property '"+c.missing+"'") {
 			t.Errorf("%s: got %v, want the step to refuse it as no design/v6 file, missing %s", c.name, err, c.missing)
+		}
+	}
+}
+
+// designLink is a design/v5 Link file with label and, when typ is not "", spec.type typ.
+func designLink(label, typ string) []byte {
+	spec := `"from": "3f1c0a9e2b7d4c6a8e5f1b2d3c4a5e6f", "to": "7a2e9c1b4d6f8a0c2e4b6d8f0a1c3e5b", "label": "` + label + `"`
+	if typ != "" {
+		spec += `, "type": "` + typ + `"`
+	}
+	return []byte(`{"apiVersion": "naywee/designer/design/v5", "kind": "Link", "metadata": {"id": "0b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e", "name": "one"}, "spec": {` + spec + `}}`)
+}
+
+// linkTypeOf is the spec.type a step writes on a Link file, "" for none.
+func linkTypeOf(t *testing.T, file []byte) string {
+	t.Helper()
+	var doc struct {
+		APIVersion string `json:"apiVersion"`
+		Spec       struct {
+			Type string `json:"type"`
+		} `json:"spec"`
+	}
+	if err := json.Unmarshal(file, &doc); err != nil {
+		t.Fatal(err)
+	}
+	if doc.APIVersion != "naywee/designer/design/v6" {
+		t.Fatalf("apiVersion %q, want design/v6", doc.APIVersion)
+	}
+	return doc.Spec.Type
+}
+
+// The folded step writes each untyped Link's type from its label, folded with LabelKey in any case, and about when the label gives neither (D504); a written type is kept.
+func TestUpgradeDesignFileV6FoldedWritesTheType(t *testing.T) {
+	step := reader.UpgradeDesignFileV6Folded(map[string]bool{"reads": true, "καλεσ": true}, map[string]bool{"calls": true})
+	for _, c := range []struct{ label, written, want string }{
+		{"Reads", "", "about"},
+		{"reads", "", "about"},
+		{"ΚΑΛΕΣ", "", "about"},
+		{"καλες", "", "about"},
+		{"CALLS", "", "flow"},
+		{"calls", "", "flow"},
+		{"depends on", "", "about"},
+		{"calls", "about", "about"},
+		{"reads", "flow", "flow"},
+		{"calls", "sends", "flow"},
+		{"depends on", "sends", "about"},
+	} {
+		got, err := step(designLink(c.label, c.written))
+		if err != nil {
+			t.Errorf("label %q, type %q: %v", c.label, c.written, err)
+			continue
+		}
+		if typ := linkTypeOf(t, got); typ != c.want {
+			t.Errorf("label %q, type %q: wrote %q, want %q", c.label, c.written, typ, c.want)
+		}
+	}
+}
+
+// The folded step folds the features.edges keys too, so a raw key matches a label in another case, and the caller's maps stay as they are.
+func TestUpgradeDesignFileV6FoldedFoldsTheKeys(t *testing.T) {
+	annotates, traverses := map[string]bool{"Reads": true}, map[string]bool{"Calls": true, "ΚΑΛΕΣ": true}
+	step := reader.UpgradeDesignFileV6Folded(annotates, traverses)
+	for _, c := range []struct{ label, want string }{
+		{"reads", "about"},
+		{"READS", "about"},
+		{"calls", "flow"},
+		{"καλεσ", "flow"},
+	} {
+		got, err := step(designLink(c.label, ""))
+		if err != nil {
+			t.Errorf("label %q: %v", c.label, err)
+			continue
+		}
+		if typ := linkTypeOf(t, got); typ != c.want {
+			t.Errorf("label %q: wrote %q, want %q", c.label, typ, c.want)
+		}
+	}
+	if len(annotates) != 1 || !annotates["Reads"] || len(traverses) != 2 || !traverses["Calls"] || !traverses["ΚΑΛΕΣ"] {
+		t.Errorf("the caller's maps changed: %v, %v", annotates, traverses)
+	}
+}
+
+// The folded step refuses a label in both features.edges readings, in any case.
+func TestUpgradeDesignFileV6FoldedRefusesBoth(t *testing.T) {
+	both := map[string]bool{"calls": true}
+	_, err := reader.UpgradeDesignFileV6Folded(both, both)(designLink("Calls", ""))
+	if err == nil || !strings.Contains(err.Error(), "both features.edges annotates and traverses") {
+		t.Errorf("got %v, want an error saying the label is in both", err)
+	}
+}
+
+// The old step behaves as before: a label that gives neither leaves the Link untyped, and its fold is the one it is given.
+func TestUpgradeDesignFileV6KeepsItsBehaviour(t *testing.T) {
+	step := reader.UpgradeDesignFileV6(strings.ToLower, map[string]bool{"reads": true}, map[string]bool{"calls": true})
+	for _, c := range []struct{ label, want string }{
+		{"depends on", ""},
+		{"Reads", "about"},
+		{"CALLS", "flow"},
+	} {
+		got, err := step(designLink(c.label, ""))
+		if err != nil {
+			t.Errorf("label %q: %v", c.label, err)
+			continue
+		}
+		if typ := linkTypeOf(t, got); typ != c.want {
+			t.Errorf("label %q: wrote %q, want %q", c.label, typ, c.want)
+		}
+	}
+}
+
+// designWithInspector is designer/v6's design-file sample, a design/v5 Design file, with spec.board.ui.inspector set to inspector.
+func designWithInspector(t *testing.T, inspector string) []byte {
+	t.Helper()
+	text, err := contracts.FS.ReadFile("designer/v6/samples/design-file.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(text, &doc); err != nil {
+		t.Fatal(err)
+	}
+	var sections any
+	if err := json.Unmarshal([]byte(inspector), &sections); err != nil {
+		t.Fatal(err)
+	}
+	doc["spec"].(map[string]any)["board"].(map[string]any)["ui"].(map[string]any)["inspector"] = sections
+	out, err := json.Marshal(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
+
+// checkDropsInspectorWord runs the noted step on a Design file with inspector, and checks it gives a design/v6 file whose inspector is want, with notes, sorted, for the dropped words.
+func checkDropsInspectorWord(t *testing.T, inspector, want string, notes []string) {
+	t.Helper()
+	got, heard, err := reader.UpgradeDesignFileV6Noted(nil, nil)(designWithInspector(t, inspector))
+	if err != nil {
+		t.Fatalf("the step refused the design: %v", err)
+	}
+	if err := contracts.Validate("designer/v8/design-file.schema.json", got); err != nil {
+		t.Fatalf("the step's file is no design/v6 Design file: %v", err)
+	}
+	var doc struct {
+		APIVersion string `json:"apiVersion"`
+		Spec       struct {
+			Board struct {
+				UI struct {
+					Inspector json.RawMessage `json:"inspector"`
+				} `json:"ui"`
+			} `json:"board"`
+		} `json:"spec"`
+	}
+	if err := json.Unmarshal(got, &doc); err != nil {
+		t.Fatal(err)
+	}
+	if doc.APIVersion != "naywee/designer/design/v6" {
+		t.Errorf("apiVersion %q, want design/v6", doc.APIVersion)
+	}
+	var gotInspector, wantInspector any
+	if err := json.Unmarshal(doc.Spec.Board.UI.Inspector, &gotInspector); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal([]byte(want), &wantInspector); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(gotInspector, wantInspector) {
+		t.Errorf("inspector %s, want %s", doc.Spec.Board.UI.Inspector, want)
+	}
+	if !reflect.DeepEqual(heard, notes) {
+		t.Errorf("notes %q, want %q", heard, notes)
+	}
+}
+
+// Designer v11.1.0+ wrote description into a kind's inspector, which design/v5 and design/v6 both refuse; the step drops it, in a list or a tab, and notes each one with its kind (D659).
+func TestUpgradeDesignFileV6DropsInspectorDescription(t *testing.T) {
+	checkDropsInspectorWord(t,
+		`{"default": ["values", "description", "links"], "block": {"fields": ["description", "values"], "links": ["links"]}}`,
+		`{"default": ["values", "links"], "block": {"fields": ["values"], "links": ["links"]}}`,
+		[]string{
+			`spec.board.ui.inspector.block.fields: dropped "description"`,
+			`spec.board.ui.inspector.default: dropped "description"`,
+		})
+}
+
+// Any other word that is no inspector section is dropped and noted the same way, and a design with none is carried over without a note.
+func TestUpgradeDesignFileV6DropsUnknownInspectorWord(t *testing.T) {
+	checkDropsInspectorWord(t,
+		`{"risk": {"drawn": ["labels", "summary"]}}`,
+		`{"risk": {"drawn": ["labels"]}}`,
+		[]string{`spec.board.ui.inspector.risk.drawn: dropped "summary"`})
+	checkDropsInspectorWord(t, `{"default": ["values"]}`, `{"default": ["values"]}`, nil)
+}
+
+// Only a word is dropped: anything else in an inspector list is still refused by design/v5.
+func TestUpgradeDesignFileV6RefusesInspectorNonWord(t *testing.T) {
+	_, _, err := reader.UpgradeDesignFileV6Noted(nil, nil)(designWithInspector(t, `{"default": ["values", 7]}`))
+	if err == nil || !strings.Contains(err.Error(), "not a design/v5 Design file") {
+		t.Errorf("got %v, want the step to refuse it as no design/v5 Design file", err)
+	}
+}
+
+// definitionsWith is a design/v5 Definitions file whose spec.schemas is schemas, as JSON.
+func definitionsWith(schemas string) []byte {
+	return []byte(`{"apiVersion": "naywee/designer/design/v5", "kind": "Definitions", "metadata": {"id": "definitions"}, "spec": {"schemas": ` + schemas + `}}`)
+}
+
+// The design/v5 schema refuses a spec.schemas entry with no class and no properties, but v5 Designer took one that amends a built-in kind with a name prefix, such as a recolour, so the step takes it and carries it over unchanged, as design/v6 allows it.
+func TestUpgradeDesignFileV6KeepsBuiltinRecolours(t *testing.T) {
+	palette := `{"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}`
+	for _, kind := range []string{"Risk", "Block", "Request"} {
+		got, err := reader.UpgradeDesignFileV6Folded(nil, nil)(definitionsWith(`{"` + kind + `": ` + palette + `}`))
+		if err != nil {
+			t.Errorf("a recoloured %s: %v", kind, err)
+			continue
+		}
+		var doc struct {
+			APIVersion string `json:"apiVersion"`
+			Spec       struct {
+				Schemas map[string]any `json:"schemas"`
+			} `json:"spec"`
+		}
+		if err := json.Unmarshal(got, &doc); err != nil {
+			t.Fatal(err)
+		}
+		var want map[string]any
+		if err := json.Unmarshal([]byte(palette), &want); err != nil {
+			t.Fatal(err)
+		}
+		if doc.APIVersion != "naywee/designer/design/v6" || len(doc.Spec.Schemas) != 1 || !reflect.DeepEqual(doc.Spec.Schemas[kind], want) {
+			t.Errorf("a recoloured %s: got %s, want it on design/v6 unchanged", kind, got)
+		}
+	}
+}
+
+// Every other entry missing class or properties is refused as before: a kind the design adds, Design, which is no recolourable kind, and a built-in kind's entry that gives only one of the two, even next to a recolour the step takes.
+func TestUpgradeDesignFileV6RefusesOtherSchemasAsBefore(t *testing.T) {
+	recolour := `"Risk": {"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}`
+	for _, c := range []struct{ name, schemas, says string }{
+		{"a kind the design adds", `{"Loan": {"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}}`, "at '/spec/schemas/Loan': missing properties 'class', 'properties'"},
+		{"a kind the design adds, next to a recolour", `{` + recolour + `, "Loan": {"namePrefix": "LN"}}`, "at '/spec/schemas/Loan': missing properties 'class', 'properties'"},
+		{"a recolour-only Design", `{"Design": {"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}}`, "at '/spec/schemas/Design': missing properties 'class', 'properties'"},
+		{"a built-in kind with class but no properties", `{"Risk": {"class": "finding"}}`, "at '/spec/schemas/Risk': missing property 'properties'"},
+		{"a built-in kind with properties but no class", `{"Risk": {"properties": []}}`, "at '/spec/schemas/Risk': missing property 'class'"},
+	} {
+		_, err := reader.UpgradeDesignFileV6Folded(nil, nil)(definitionsWith(c.schemas))
+		if err == nil || !strings.Contains(err.Error(), "not a design/v5 Definitions file") || !strings.Contains(err.Error(), c.says) {
+			t.Errorf("%s: got %v, want it refused as no design/v5 file, saying %q", c.name, err, c.says)
 		}
 	}
 }
