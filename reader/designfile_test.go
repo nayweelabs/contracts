@@ -2,6 +2,7 @@ package reader_test
 
 import (
 	"encoding/json"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -147,6 +148,56 @@ func TestUpgradeDesignFileV6KeepsItsBehaviour(t *testing.T) {
 		}
 		if typ := linkTypeOf(t, got); typ != c.want {
 			t.Errorf("label %q: wrote %q, want %q", c.label, typ, c.want)
+		}
+	}
+}
+
+// definitionsWith is a design/v5 Definitions file whose spec.schemas is schemas, as JSON.
+func definitionsWith(schemas string) []byte {
+	return []byte(`{"apiVersion": "naywee/designer/design/v5", "kind": "Definitions", "metadata": {"id": "definitions"}, "spec": {"schemas": ` + schemas + `}}`)
+}
+
+// The design/v5 schema refuses a spec.schemas entry with no class and no properties, but v5 Designer took one that amends a built-in kind with a name prefix, such as a recolour, so the step takes it and carries it over unchanged, as design/v6 allows it.
+func TestUpgradeDesignFileV6KeepsBuiltinRecolours(t *testing.T) {
+	palette := `{"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}`
+	for _, kind := range []string{"Risk", "Block", "Request"} {
+		got, err := reader.UpgradeDesignFileV6Folded(nil, nil)(definitionsWith(`{"` + kind + `": ` + palette + `}`))
+		if err != nil {
+			t.Errorf("a recoloured %s: %v", kind, err)
+			continue
+		}
+		var doc struct {
+			APIVersion string `json:"apiVersion"`
+			Spec       struct {
+				Schemas map[string]any `json:"schemas"`
+			} `json:"spec"`
+		}
+		if err := json.Unmarshal(got, &doc); err != nil {
+			t.Fatal(err)
+		}
+		var want map[string]any
+		if err := json.Unmarshal([]byte(palette), &want); err != nil {
+			t.Fatal(err)
+		}
+		if doc.APIVersion != "naywee/designer/design/v6" || len(doc.Spec.Schemas) != 1 || !reflect.DeepEqual(doc.Spec.Schemas[kind], want) {
+			t.Errorf("a recoloured %s: got %s, want it on design/v6 unchanged", kind, got)
+		}
+	}
+}
+
+// Every other entry missing class or properties is refused as before: a kind the design adds, Design, which is no recolourable kind, and a built-in kind's entry that gives only one of the two, even next to a recolour the step takes.
+func TestUpgradeDesignFileV6RefusesOtherSchemasAsBefore(t *testing.T) {
+	recolour := `"Risk": {"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}`
+	for _, c := range []struct{ name, schemas, says string }{
+		{"a kind the design adds", `{"Loan": {"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}}`, "at '/spec/schemas/Loan': missing properties 'class', 'properties'"},
+		{"a kind the design adds, next to a recolour", `{` + recolour + `, "Loan": {"namePrefix": "LN"}}`, "at '/spec/schemas/Loan': missing properties 'class', 'properties'"},
+		{"a recolour-only Design", `{"Design": {"palette": {"fill": "warn-soft", "border": "warn", "text": "ink"}}}`, "at '/spec/schemas/Design': missing properties 'class', 'properties'"},
+		{"a built-in kind with class but no properties", `{"Risk": {"class": "finding"}}`, "at '/spec/schemas/Risk': missing property 'properties'"},
+		{"a built-in kind with properties but no class", `{"Risk": {"properties": []}}`, "at '/spec/schemas/Risk': missing property 'class'"},
+	} {
+		_, err := reader.UpgradeDesignFileV6Folded(nil, nil)(definitionsWith(c.schemas))
+		if err == nil || !strings.Contains(err.Error(), "not a design/v5 Definitions file") || !strings.Contains(err.Error(), c.says) {
+			t.Errorf("%s: got %v, want it refused as no design/v5 file, saying %q", c.name, err, c.says)
 		}
 	}
 }
