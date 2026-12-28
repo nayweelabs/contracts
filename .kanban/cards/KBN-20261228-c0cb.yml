@@ -1,0 +1,28 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261228-c0cb
+  title: designer/v8 built-ins match Designer
+  created_at: 2026-12-28T08:04:49.306Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999962747097
+  tags: [feature]
+  description: |
+    ## Why
+
+    MVP Default values (D526, plan https://claude.ai/artifact/Cp3ZU1jrUuu7AXHk9haDMb). Designer's parity test finds designer/v8 builtins.json stale against Designer's own tables: it lacks the built-in kind Blocker (between Adr and Group, order 6, which moves Block to 7), and builtInParts' tags part (default ends with tags; block has tags between caption and code).
+
+    ## What
+
+    - builtins.json copies e-designer a55669d27 exactly: Blocker in kinds, class, label, order, output, namePrefix, meaning, sections and properties; Block's order 7; tags in parts. Description names the new commit and lines.
+    - Every list of built-in kinds in designer/v8 names Blocker too: definitions-file's built-in kind pattern, defs' state.note.
+    - CT-RULE-1: designer/v8 may change, as no Designer release answers v8 yet.
+    - Patch release: fix(designer).
+
+    ## Done when
+
+    - [ ] builtins.json matches Designer's builtInSchemaOrder, BuiltInSchemas and builtInParts at a55669d27
+    - [ ] builtins.schema.json validates it; reader tests updated
+    - [ ] CI green
