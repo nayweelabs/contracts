@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v8/defs.schema.json",
   "title": "shared shapes",
-  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow), and what a look comes to in look show (lookResolved). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list, designer.project.upgraded and designer.notice.shown, since the list is a fixed enum and a released list gains no name (CT-RULE-1). v7 also lets a Link say what it is, its type, about or flow (link), which a component's and a group's Links carry (component and group, designer/v4 and designer/v6 defs' with their links on link), the board's components and groups, and the component apply gives on a dry run (written, designer/v6 defs' with its component on component); the board's legs (leg) and a block's findings (blockFindings), designer/v4 defs' with a Link that says a type read by it; the sample shows a typed link. In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "description": "The shapes designer's answers share from designer/app/v7 on, written once and referenced with $ref; a shape not here is designer/v6 defs', or designer/v5 or designer/v4 defs' where v6 has none (CT-RULE-1). v7 adds animate, how a box or a link wearing a look moves, to a look's parts (lookParts) and to what a look comes to in an answer (styleProperties); its sample is one look's parts with it. v7 also gives the board the animation each box and line draws, already resolved (animationResolved on boxStyle, lineStyle and elementStyle), so the page draws every animation, a custom one's steps included, from one place and reads no animation file. v7 also writes once the row a look list gives for each look and a look show starts with (lookRow), and what a look comes to in look show (lookResolved). A rule's own properties stay designer/v6 defs' styleProperties, as definitions.yml stays in the form design/v5: a rule gives an animation by naming a look in then.looks. v7 also has its own eventType, designer/v4 defs' list, designer.project.upgraded and designer.notice.shown, since the list is a fixed enum and a released list gains no name (CT-RULE-1). v7 also lets a Link say what it is, its type, about or flow (link), which a component's and a group's Links carry (component and group, designer/v4 and designer/v6 defs' with their links on link), the board's components and groups, and the component apply gives on a dry run (written, designer/v6 defs' with its component on component); the board's legs (leg) and a block's findings (blockFindings), designer/v4 defs' with a Link that says a type read by it; the sample shows a typed link. In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7). designer/v8 takes motion off looks (D671, D672): a look's parts (styleParts, lookParts, styleProperties) say neither animate nor designer/v6's pulse, and an animation is its own file (animation-file), the look properties from that one list plus its motion, laid over the look of the thing that wears it and named by its own id (animationId); the board's resolved animation (animationResolved) loses rest, as the animation's own look properties say how a thing looks standing still.",
   "type": "object",
   "properties": {
     "lookParts": {
@@ -28,53 +28,72 @@
   },
   "additionalProperties": false,
   "$defs": {
-    "animate": {
-      "description": "How a box or a link wearing the look moves, so a thing shows what flows, what waits or what is new; it never changes what the thing means. It holds a built-in animation's kind or a custom animation's id. The built-in kinds are idle (still, the default), pulse, glow (a soft light in the thing's own border colour, growing and fading) and blink (the whole thing fades to about a quarter strength and back) for boxes and links alike, and flow (dashes run along the line) and dot (a dot travels from one end to the other) for links only; the built-in ones cannot be changed. A custom animation is a resource of the same project, kind Animation, filed as animation/<id>.yml, and is named here by its metadata.id (32 lowercase hex, ADR-ID-2), as a rule's then.looks names a custom look, so this field joins the fields that hold an id; a custom animation may take a built-in's name and then replaces it. The value is an open word: a kind a box cannot wear (flow or dot on a look a box wears) is refused by nw-designer check, and a word or an id that nobody defines is a problem of level notice naming it, never a schema error, as an unknown look is (ADR-LOOK-1); the schema refuses only a value of the wrong shape. It names no colour (D282): an animation moves in the thing's own colours. Left out, the look takes its base's, and with none the thing stands still. When the reader asks for reduced motion nothing moves. designer/v6 defs' pulse stays beside it until nw-designer project migrate rewrites pulse to animate.",
+    "animationId": {
+      "description": "An animation, by one definition for every field that names one (an Animation's base, partSource's animation): a built-in animation by its word, or a custom animation by its id, the metadata.id of an Animation in the same project (a resource id, ADR-ID-2), filed as animation/<id>.yml. The built-ins are pulse (the edge pulses), glow (a soft light in the thing's own border colour grows and fades), blink (the whole thing fades to about a quarter strength and back) and blocked, which pulses and sets border-color bad, with no fallback colour, so a Blocked box stays red, standing still too (D679). A built-in never changes; an animation file whose name is a built-in's word overrides it wherever the word is named, so an animation is built-in, overridden or custom as a look is (originMark, D632, D634). The word is open, as a built-in look's is (lookId): a word or an id nobody defines is a problem of level notice naming it, never a schema error, so the schema refuses only a value of the wrong shape, and flow and dot, which are no animation (D679).",
       "anyOf": [
         {
           "description": "A custom animation, by its id (designer/v4 defs resourceId).",
           "$ref": "#/$defs/resourceId"
         },
         {
-          "description": "A built-in animation's kind, in kebab case, an open word here, though a Board draws only the six kinds its animationResolved lists, so a new built-in kind is a new contract; never 8 or more lowercase hex characters, an id's prefix, as a name never is, so a cut-off id is refused rather than read as a word.",
+          "description": "A built-in animation's word, in kebab case; never 8 or more lowercase hex characters, an id's prefix, as a name never is, so a cut-off id is refused rather than read as a word.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
           "not": {
-            "description": "An id's prefix: 8 or more lowercase hex characters.",
-            "pattern": "^[0-9a-f]{8,}$"
+            "description": "An id's prefix, 8 or more lowercase hex characters, or flow or dot, which are no animation (D679).",
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{8,}$"
+              },
+              {
+                "enum": [
+                  "flow",
+                  "dot"
+                ]
+              }
+            ]
           }
         }
       ]
     },
     "styleParts": {
-      "description": "designer/v6 defs' styleParts, each part as it says, with animate: what a look says about how a thing is drawn and how it moves. The parts are open so a look can add its base beside them (lookParts); styleProperties closes them.",
+      "description": "designer/v6 defs' styleParts, each part as it says, but pulse: what a look says about how a thing is drawn, the one list of look properties that a Look's spec (lookParts) and an Animation's spec (animation-file) both take, never a copy. It says nothing about motion. The parts are open so a look can add its base beside them (lookParts); styleProperties closes them.",
       "type": "object",
-      "properties": {
-        "animate": {
-          "$ref": "#/$defs/animate",
-          "x-missing": "none"
-        }
+      "not": {
+        "description": "No part says how the thing moves: designer/v6's pulse and designer/v7's animate are gone, as an animation is its own file, named beside the look (D671, D672).",
+        "anyOf": [
+          {
+            "required": [
+              "pulse"
+            ]
+          },
+          {
+            "required": [
+              "animate"
+            ]
+          }
+        ]
       },
       "$ref": "#/$defs/stylePartsV6"
     },
     "styleProperties": {
-      "description": "The parts of a style as v7 styleParts says, closed: a style allows no part beyond them (CT-RULE-4). An answer gives what a look comes to in it (config's styles).",
+      "description": "The parts of a style as v8 styleParts says, closed: a style allows no part beyond them (CT-RULE-4), and none says how it moves. An answer gives what a look comes to in it (config's styles).",
       "unevaluatedProperties": false,
       "$ref": "#/$defs/styleParts"
     },
     "lookParts": {
-      "description": "designer/v6 defs' lookParts, each part as it says, with animate: what one look says, the spec of a Look. The spec stays open (CT-RULE-4): the parts known here are typed, a key not known is allowed and left as written.",
+      "description": "designer/v6 defs' lookParts, each part as it says, its style parts the v8 styleParts, so a look says nothing about motion: what one look says, the spec of a Look. The spec stays open (CT-RULE-4): the parts known here are typed, a key not known is allowed and left as written, but animate and pulse.",
       "type": "object",
-      "properties": {
-        "animate": {
-          "$ref": "#/$defs/animate",
-          "x-missing": "none"
+      "allOf": [
+        {
+          "description": "The look properties, the one list (styleParts).",
+          "$ref": "#/$defs/styleParts"
         }
-      },
+      ],
       "$ref": "#/$defs/lookPartsV6"
     },
     "originMark": {
-      "description": "Where a thing a list shows, such as a look, comes from, so the list marks each one: built-in (made by e-designer, with no file in the design), overridden (a file of the design whose name is a built-in's word: it replaces that built-in wherever the word is named, and removing the file brings the built-in back, ADR-LOOK-6) or custom (a file of the design with a new name, only in this design). New in designer/v8, where overridden takes the place of designer/v7's custom, replaces built-in.",
+      "description": "Where a thing a list shows, such as a look or an animation (animationId), comes from, so the list marks each one: built-in (made by e-designer, with no file in the design), overridden (a file of the design whose name is a built-in's word: it replaces that built-in wherever the word is named, and removing the file brings the built-in back, ADR-LOOK-6) or custom (a file of the design with a new name, only in this design). New in designer/v8, where overridden takes the place of designer/v7's custom, replaces built-in.",
       "enum": [
         "built-in",
         "overridden",
@@ -183,7 +202,7 @@
       ]
     },
     "lookResolved": {
-      "description": "What one look comes to, its bases followed and each part a later look sets taking the place of its base's: the parts of a style (v7 styleParts) and the look's meaning (description), which a look takes from its base when it sets none. Closed: no part beyond these (CT-RULE-4), and never base, as the bases are already followed.",
+      "description": "What one look comes to, its bases followed and each part a later look sets taking the place of its base's: the parts of a style (v8 styleParts) and the look's meaning (description), which a look takes from its base when it sets none. Closed: no part beyond these (CT-RULE-4), and never base, as the bases are already followed.",
       "type": "object",
       "properties": {
         "description": {
@@ -196,7 +215,7 @@
       "$ref": "#/$defs/styleParts"
     },
     "animationResolved": {
-      "description": "How a box or a line moves on the board, worked out by e-designer from the animate of the look it wears: a built-in kind, or a custom animation followed through its bases to the built-in they end in, every step filled from its bases and the built-in defaults. It exists so the page draws every animation in one place, custom steps included, and never reads an animation file or decides a default. Every field is given; no colour is (D282), as an animation moves in the thing's own colours. Absent on a style, the thing is idle.",
+      "description": "How a box or a line moves on the board, worked out by e-designer from the animation it wears (animationId): a built-in, or a custom animation followed through its bases to the built-in they end in, every step filled from its bases and the built-in defaults. It exists so the page draws every animation in one place, custom steps included, and never reads an animation file or decides a default. Every field is given. It holds only the motion: the look properties an animation sets are already laid into the style it sits in (boxStyle, lineStyle), so a thing standing still for reduced motion keeps them. Absent on a style, the thing stands still.",
       "type": "object",
       "properties": {
         "kind": {
@@ -233,22 +252,13 @@
             "3-times",
             "once"
           ]
-        },
-        "rest": {
-          "description": "What the thing keeps when the reader asks for reduced motion and nothing moves: none adds nothing, thicker-border a thicker border (a box's), thicker-line a thicker line (a line's); the look's own colour and border stay either way.",
-          "enum": [
-            "none",
-            "thicker-border",
-            "thicker-line"
-          ]
         }
       },
       "required": [
         "kind",
         "speed",
         "strength",
-        "repeat",
-        "rest"
+        "repeat"
       ],
       "additionalProperties": false
     },
@@ -352,7 +362,7 @@
           "default": false
         },
         "animate": {
-          "description": "How the box moves, resolved (animationResolved): never flow or dot, a line's alone, and never the rest thicker-line, as nw-designer check refuses a look with either on a box. Given only when the box's look animates: absent, the box stands still.",
+          "description": "How the box moves, resolved (animationResolved): never flow or dot, a line's alone. Given only when the box wears an animation: absent, the box stands still.",
           "allOf": [
             {
               "$ref": "#/$defs/animationResolved"
@@ -365,11 +375,6 @@
                       "flow",
                       "dot"
                     ]
-                  }
-                },
-                "rest": {
-                  "not": {
-                    "const": "thicker-line"
                   }
                 }
               }
@@ -424,21 +429,8 @@
           ]
         },
         "animate": {
-          "description": "How the line moves, resolved (animationResolved): never the rest thicker-border, a box's alone, as nw-designer check refuses a look with it on a link. Given only when the line's look animates: absent, the line stands still.",
-          "allOf": [
-            {
-              "$ref": "#/$defs/animationResolved"
-            },
-            {
-              "properties": {
-                "rest": {
-                  "not": {
-                    "const": "thicker-border"
-                  }
-                }
-              }
-            }
-          ],
+          "description": "How the line moves, resolved (animationResolved). Given only when the line wears an animation: absent, the line stands still.",
+          "$ref": "#/$defs/animationResolved",
           "x-missing": "none"
         }
       },
@@ -521,7 +513,7 @@
           }
         },
         "parts": {
-          "description": "Where each part that style draws came from, Go's answer, so an inspector shows which rule's look or which own pick gives each part; the page shows it and never works it out. Keyed by the part's name, a key of style (the parts of designer/v8 defs styleProperties, where the names are written once); only a part style draws appears, and a part that no rule step and no own step says, which only the built-in base gives, is absent.",
+          "description": "Where each part that style draws came from, Go's answer, so an inspector shows which rule's look or which own pick gives each part; the page shows it and never works it out. Keyed by the part's name, a key of style (the parts of designer/v8 defs styleProperties, where the names are written once); only a part style draws appears, and a part that no rule step, no own step and no animation says, which only the built-in base gives, is absent.",
           "type": "object",
           "propertyNames": {
             "description": "A part's name, as style gives it (styleProperties).",
@@ -619,7 +611,7 @@
       "additionalProperties": false
     },
     "partSource": {
-      "description": "Where one drawn part of a thing's style comes from, Go's answer (elementStyle parts): the look under the part and what picked that look, a rule or the thing's own pick; {rule} alone, a rule's inline value; with an animation that sets the part, the animation and what picked it; or, alone, an old inline colour of the thing's own. The page shows it (from Look when look, Animation when animation) and never works it out.",
+      "description": "Where one drawn part of a thing's style comes from, Go's answer (elementStyle parts): the look under the part and what picked that look, a rule or the thing's own pick; {rule} alone, a rule's inline value; own alone, an old inline value of the thing's own; and, with an animation that sets the part, the animation and what picked it, laid over any of these, or alone over a part only the built-in base gives. The page shows it (from Look when look, Animation when animation) and never works it out.",
       "type": "object",
       "properties": {
         "look": {
@@ -634,7 +626,7 @@
           "x-missing": "none"
         },
         "own": {
-          "description": "Always true: with look, the thing's own ui-design.styles picked the look; alone, the part is an old inline value of the thing's own, such as a box's own colour.",
+          "description": "Always true: with look, the thing's own ui-design.styles picked the look; without look, the part is an old inline value of the thing's own, such as a box's own colour.",
           "const": true,
           "x-missing": "none"
         },
@@ -668,9 +660,29 @@
           }
         },
         {
-          "description": "An old inline value of the thing's own: own alone.",
+          "description": "An old inline value of the thing's own, alone or with an animation over it.",
           "required": [
             "own"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "look"
+                ]
+              },
+              {
+                "required": [
+                  "rule"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "description": "An animation over a part that only the built-in base gives: animation alone.",
+          "required": [
+            "animation"
           ],
           "not": {
             "anyOf": [
@@ -686,7 +698,7 @@
               },
               {
                 "required": [
-                  "animation"
+                  "own"
                 ]
               }
             ]
@@ -700,8 +712,8 @@
       "type": "object",
       "properties": {
         "id": {
-          "description": "The animation: a built-in animation's kind or a custom animation's id, as animate names one (designer/v8 defs animate).",
-          "$ref": "#/$defs/animate"
+          "description": "The animation: a built-in animation's word or a custom animation's id (animationId).",
+          "$ref": "#/$defs/animationId"
         },
         "rule": {
           "description": "The id of the rule that picked the animation.",

@@ -8,10 +8,10 @@
   },
   "spec": {
     "base": "glow",
+    "border-color": "caution",
     "speed": "slow",
     "strength": "soft",
     "repeat": "forever",
-    "rest": "thicker-border",
     "description": "Waiting on someone outside the team."
   }
 }
