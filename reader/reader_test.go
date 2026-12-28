@@ -386,7 +386,7 @@ func TestFillGivesNoValueItsSchemaRefuses(t *testing.T) {
 }
 
 // designer/v8 and v9 give a resource's name no default (resourceName refuses an id-shaped name, and a name nobody gives is a counter made when the resource is): Fill and Full never give a name, design.yml and definitions.yml take none, and a resource's file with no name is refused.
-func TestDesignerV8NameHasNoDefault(t *testing.T) {
+func TestDesignerV8V9NameHasNoDefault(t *testing.T) {
 	cases := []struct {
 		name, schema, thing string
 		valid               bool
