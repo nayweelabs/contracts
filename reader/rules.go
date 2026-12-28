@@ -256,7 +256,7 @@ func amendsBuiltinKind(holder map[string]any, around Around) (any, bool) {
 	return nil, false
 }
 
-// builtinOfKind is the built-in table's value of the missing field for the holder's key; a key it lacks takes the design's own default entry's value, then the table's default. A kind's box parts are keyed by the kind lowercased, the design's own entries too, as Designer folds ui.node keys (src/cli/internal/design/board.go:448-450, uiKind); a section's id is taken as written (definitions/kindresolved.go:133-137).
+// builtinOfKind is the built-in table's value of the missing field for the holder's key; a key it lacks takes the design's own default entry's value, then the table's default. A kind's box parts are keyed by the kind lowercased, the design's own entries too, as Designer folds ui.node keys (src/cli/internal/design/board.go:464-465, uiKind), and taken as written (resolved.go:194-199); a section's id is taken as written (definitions/kindresolved.go:133-137).
 func builtinOfKind(_ map[string]any, around Around) (any, bool) {
 	key, fold := around.key, around.field == "parts"
 	if fold {
@@ -278,34 +278,11 @@ func builtinOfKind(_ map[string]any, around Around) (any, bool) {
 			}
 			own, _ := around.up[0][name].(map[string]any)
 			if v, ok := own[around.field]; ok {
-				if fold {
-					return labelsForTags(v), true
-				}
 				return clone(v), true
 			}
 		}
 	}
 	return builtin(around, around.field, "default")
-}
-
-// labelsForTags is written box parts as Designer draws them: tags, which drew the written labels in designer/v2, is labels, dropped where labels is listed too (src/cli/internal/design/resolved.go:75-91, 219-222).
-func labelsForTags(parts any) any {
-	list, _ := parts.([]any)
-	if !slices.Contains(list, any("tags")) {
-		return clone(parts)
-	}
-	labelled := slices.Contains(list, any("labels"))
-	out := []any{}
-	for _, p := range list {
-		switch {
-		case p != "tags":
-			out = append(out, p)
-		case !labelled:
-			out = append(out, "labels")
-			labelled = true
-		}
-	}
-	return out
 }
 
 // bandsFromReadings is the built-in bands, each with the roles the readings cast in its part; with no readings the roles are not known, so it fills nothing.

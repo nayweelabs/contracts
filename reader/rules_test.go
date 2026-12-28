@@ -201,13 +201,13 @@ func TestFillByDesignerV8Builtins(t *testing.T) {
 			},
 		},
 		{
-			"a design file whose ui.node kinds are written in mixed case, which Designer folds to lowercase, and whose default lists tags, drawn as labels",
+			"a design file whose ui.node kinds are written in mixed case, which Designer folds to lowercase, and whose default lists tags, taken as written",
 			"designer/v8/design-file.schema.json",
 			`{"kind":"Design","spec":{"board":{"ui":{"node":{"Block":{},"Risk":{},"Default":{"parts":["tags","title"]}}}}}}`,
 			reader.Around{},
 			map[string]string{
 				"/spec/board/ui/node/Block/parts":   `["start","trace","severity","status","icon","title","labels","caption","tags","code","findings"]`,
-				"/spec/board/ui/node/Risk/parts":    `["labels","title"]`,
+				"/spec/board/ui/node/Risk/parts":    `["tags","title"]`,
 				"/spec/board/ui/node/Default/parts": `["tags","title"]`,
 			},
 		},

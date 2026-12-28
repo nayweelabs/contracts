@@ -1821,7 +1821,7 @@
                 "type": "object",
                 "properties": {
                   "parts": {
-                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one. labels draws the box's style labels (boxStyle labels) beside its title. tags drew the row of the labels a user wrote at the box's foot in designer/v2; since designer/v3 those show as style labels through the rule tags-labels, so the board resolves a listed tags as labels (dropped where labels is listed too) and nw-designer project migrate writes labels in its place; tags stays listed only so a design's written parts and a v2 reader keep their word.",
+                    "description": "What the box shows, in order; a part not listed is not drawn. A box always shows its resource's name (ADR-ID-1) and the bar down its edge, its style's edge-color, so neither is a part. icon draws the style's icon before the name, when the style has one. labels draws the box's style labels (boxStyle labels) beside its title. tags draws the box's tags, its metadata.tags, in a row of their own, its last text row, after the caption and before the finding badges (src/cli/internal/design/resolved.go:68-71); a listed part is drawn as written, so a listed tags draws the tags and never stands for labels (resolved.go:194-199).",
                     "type": "array",
                     "items": {
                       "description": "One part.",
