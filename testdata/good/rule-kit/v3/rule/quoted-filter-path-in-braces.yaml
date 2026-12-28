@@ -5,7 +5,7 @@ metadata:
 spec:
   given:
     - Card
-    - { "links.about.Question[status=open].count": { over: 3 } }
+    - { "links.about.Question[status=open] | nwfn.count": { over: 3 } }
   when: always
   then:
     - badge: "?"

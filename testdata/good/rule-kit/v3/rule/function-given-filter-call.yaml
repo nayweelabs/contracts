@@ -1,0 +1,9 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: many-open-questions
+spec:
+  given:
+    - nwfn.count(Card.links.about.Question[status=open]): { over: 3 }
+  then:
+    - looks: warning
