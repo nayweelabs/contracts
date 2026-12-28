@@ -6,8 +6,8 @@ metadata:
   created_at: 2026-12-25T23:34:36.901Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: refined
-  order: 0.96875
+  column: done
+  order: 0.5
   summary: 'MVP Rules: given / when / then, the contracts steps'
   tags: [epic, 'mvp:rules-gwt', 'product:contracts']
   work:
@@ -36,7 +36,7 @@ spec:
 
     ## Done when
 
-    - [ ] Every card of the steps above is Done and the epic merges to main with the owner. No new major.
+    - [x] Every card of the steps above is Done and the epic merges to main with the owner (contracts#337, released as v2.38.0). No new major.
 
   features:
     - id: rule-v3-schema
@@ -59,3 +59,6 @@ spec:
       what: 'Step 1.1f: review leftovers from #356 and #357'
     - id: v9-v8-level
       what: 'Step 1.1g: designer/v9 level with main''s v8'
+  lifecycle:
+    done_at: 2026-12-28T15:00:09.798Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
