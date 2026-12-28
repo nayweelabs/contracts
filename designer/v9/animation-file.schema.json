@@ -101,7 +101,7 @@
         }
       },
       "not": {
-        "description": "An animation holds no rules: a rule lives in definitions.yml and gives an animation by naming a look in then.looks (ADR-STYLE-1).",
+        "description": "An animation holds no rules: a rule lives in definitions.yml and gives an animation by naming a look in then.look (or then.looks) (ADR-STYLE-1).",
         "required": [
           "rules"
         ]
