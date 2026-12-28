@@ -8,5 +8,5 @@ spec:
     - status: { to: done }
     - links.about.Blocker.settled: false
   then:
-    - animate: blink
+    - animation: blink
       for: 5s

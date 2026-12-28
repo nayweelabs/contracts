@@ -11,5 +11,5 @@ spec:
       to:
         nwfn.count(links.about.Blocker): { over: 0 }
   then:
-    - animate: pulse
+    - animation: pulse
       for: 3s
