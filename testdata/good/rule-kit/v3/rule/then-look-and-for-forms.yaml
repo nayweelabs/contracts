@@ -7,7 +7,7 @@ spec:
   when: onLoad
   then:
     - look: warning for 3s
-    - animate: glow for 3s
+    - animation: glow for 3s
     - animate: { name: glow, for: 3s }
     - looks: { name: raised }
     - badge: "? for 5s"

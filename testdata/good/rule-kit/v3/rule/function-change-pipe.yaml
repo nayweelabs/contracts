@@ -7,5 +7,5 @@ spec:
   when:
     links.about.Blocker | nwfn.count: { from: { over: 0 }, to: 0 }
   then:
-    - animate: pulse
+    - animation: pulse
       for: 3s

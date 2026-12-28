@@ -69,6 +69,106 @@
                 "said"
               ],
               "additionalProperties": false
+            },
+            "contrast": {
+              "description": "The pairs of the draft look that are hard to read, as Go measures them (WCAG 2.x contrast ratio), so the Look Designer shows them and works nothing out: each colour part laid on the fill that falls below what it needs, in light or dark. The colours are the draft look's resolved parts (data.look.resolved, its bases followed); a pair is listed only when the resolved look has both the part and a fill, so a look with no fill resolved lists none. Go always writes it in contract v8 and v9, and UpgradeDesignerV9 carries it as written; empty when every pair is readable. An answer stepped up from v7 (UpgradeDesignerV8 adds nothing) has none and is read as empty, so a page shows no warnings, as it did with v7.",
+              "type": "array",
+              "items": {
+                "description": "One pair that is hard to read: a colour part on the fill, in one mode.",
+                "type": "object",
+                "properties": {
+                  "part": {
+                    "description": "The colour part read on the fill: text-color for the text, icon-color for the icon.",
+                    "enum": [
+                      "text-color",
+                      "icon-color"
+                    ]
+                  },
+                  "on": {
+                    "description": "The part it is read on: always fill, the look's fill.",
+                    "const": "fill"
+                  },
+                  "color": {
+                    "description": "The part's colour by name, as the draft look's resolved parts write it (data.look.resolved, its bases followed; defs colorName).",
+                    "$ref": "defs.schema.json#/$defs/colorName"
+                  },
+                  "fill": {
+                    "description": "The fill's colour by name, as the draft look's resolved parts write it (data.look.resolved, its bases followed; defs colorName).",
+                    "$ref": "defs.schema.json#/$defs/colorName"
+                  },
+                  "mode": {
+                    "description": "The theme mode the pair was measured in, light or dark, as a colour name has one tone in each.",
+                    "enum": [
+                      "light",
+                      "dark"
+                    ]
+                  },
+                  "ratio": {
+                    "description": "The WCAG 2.x contrast ratio of colour on fill in that mode, rounded down (cut) to two decimals, so a true 4.496 is written 4.49. A pair is listed when its true ratio is under needs, as WCAG does not round the threshold; cutting keeps a listed ratio under needs too.",
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 21
+                  },
+                  "needs": {
+                    "description": "The ratio the pair needs to be readable: 4.5 for text-color, 3 for icon-color.",
+                    "enum": [
+                      4.5,
+                      3
+                    ]
+                  }
+                },
+                "required": [
+                  "part",
+                  "on",
+                  "color",
+                  "fill",
+                  "mode",
+                  "ratio",
+                  "needs"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "part": {
+                          "const": "text-color"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "needs": {
+                          "const": 4.5
+                        },
+                        "ratio": {
+                          "exclusiveMaximum": 4.5
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "part": {
+                          "const": "icon-color"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "needs": {
+                          "const": 3
+                        },
+                        "ratio": {
+                          "exclusiveMaximum": 3
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "x-missing": "none"
             }
           },
           "required": [

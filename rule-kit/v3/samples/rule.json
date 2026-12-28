@@ -38,7 +38,7 @@
         }
       },
       {
-        "animate": "blink",
+        "animation": "blink",
         "for": "5s"
       },
       {

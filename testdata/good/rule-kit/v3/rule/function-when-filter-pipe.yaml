@@ -8,5 +8,5 @@ spec:
     - onCreate
     - links.about.Question[status=open] | nwfn.count: { over: 3 }
   then:
-    - animate: blink
+    - animation: blink
       for: 5s

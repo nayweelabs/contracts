@@ -29,7 +29,15 @@
       "icon": "flag",
       "icon-color": "violet",
       "description": "Waiting on another team."
-    }
+    },
+    "givenBy": [
+      {
+        "rule": "waiting-is-calm"
+      },
+      {
+        "rule": "blocked-is-calm"
+      }
+    ]
   },
   "errors": []
 }

@@ -18,7 +18,7 @@ var designerRuleV9Codes = map[string]string{
 	"linked_kind":   "a linkedBy whose kind is not exactly one known kind: 7.3 moves linkedBy by its one kind, to about links for a finding",
 	"linked_about":  "a linkedBy of a plain kind, not a finding: designer/v8 counts a Link of any type at either end, so the owner says which is meant (D684); write it as links.flow.in.K or links.about.K",
 	"linked_values": "a linkedBy status that is a list: one filter holds one value per key",
-	"timed_product": "a then.for beside looks given as properties or a list, or beside onBlock alone: those are Designer's own actions under then.product, and rule-kit/v3's for goes with looks, look, animate or badge only",
+	"timed_product": "a then.for beside looks given as properties or a list, or beside onBlock alone: those are Designer's own actions under then.product, and rule-kit/v3's for goes with looks, look, animation, animate or badge only",
 	"for_form":      "a then.for of 0: rule-kit/v3's duration starts with a digit from 1 to 9 (a leading zero is dropped, 05s moving as 5s)",
 	"quote_value":   `a linkedBy status holding a double quote: a rule-kit/v3 filter writes such a value quoted, and a quoted value holds no quote`,
 }
@@ -35,7 +35,7 @@ var ruleKitFor = regexp.MustCompile(`^[1-9][0-9]*(ms|s)$`)
 
 // DesignerRulesV9 moves the rules of one rules list, designer/v8 rules (definitions.yml's spec.rules, a Config's rules in use), to designer/v9's, rule-kit/v3's given, when and then, by the design's 7.3 table, in place, and keeps each rule's meaning but one: a finding's linkedBy reads about links only (7.3).
 // given's kind is its bare kinds, a role or group a condition on the one kind given names (Thing with two or more), a view a view item; when's status, label, severity and release are given conditions on Thing, settled the fact Thing.settled or its not, an action the page fact Thing.<action>, linkedBy a path through about links for a finding kind, with its status and settled as one filter, and a plain kind's refused (linked_about, D684); an event is when's one onEvent, and with none when is always.
-// then keeps its map: a look's word or id moves to then.look with its for, the key rule-kit/v3 writes (9b, D696), and looks as properties or a list, and onBlock, are Designer's own actions under then.product (designer/v9 defs actions). then: {} stays switched off.
+// then keeps its map: a look's word or id moves to then.look with its for, the key rule-kit/v3 writes (9b, D696), an animation stays then.animation, the key rule-kit/v3 writes (D763), and looks as properties or a list, and onBlock, are Designer's own actions under then.product (designer/v9 defs actions). then: {} stays switched off.
 // The step reads the whole list as designer/v8 merges it by id (styles.go:563-636) and writes each entry so that designer/v9's merge gives the same rule: a new rule writes all four parts; an override writes the parts it wrote and any part whose move changed with it, so an entry that writes only when also writes the given its conditions moved into. What designer/v8 draws nothing for is written with then: {} (switched off, 7.3): an entry it does not use (a new rule that leaves a part out, the next of its id being a new rule again), a rule whose given or when is an empty map (it never holds), and an event rule with no for (styles.go:744-746, it draws nothing). isFinding says whether a kind is a finding; known is false for a kind it does not know.
 // A rule the table cannot move is refused with a RuleRefused, its code one of designerRuleV9Codes.
 func DesignerRulesV9(rules []any, isFinding func(kind string) (finding, known bool)) error {
@@ -361,6 +361,7 @@ func moveValues(id, field string, v any) (any, error) {
 }
 
 // moveThen moves a designer/v8 then in place: a look's word or id moves from looks to look (rule-kit/v3's written default, 9b), with its for; looks as properties or a list, and onBlock, go under product.
+// An animation stays then.animation as written, rule-kit/v3's written default (D763), and a for may go with it as with a look; a for beside looks that go under product is refused, as it would no longer reach them.
 func moveThen(id string, then map[string]any) error {
 	product := map[string]any{}
 	looks, hasLooks := then["looks"]
@@ -378,7 +379,9 @@ func moveThen(id string, then map[string]any) error {
 	}
 	if f, ok := then["for"]; ok {
 		text, _ := f.(string)
-		if _, word := then["look"]; !word {
+		_, word := then["look"]
+		_, animated := then["animation"]
+		if _, inline := product["looks"]; inline || !word && !animated {
 			return refuseDesignerRule(id, "timed_product", "then.for "+text)
 		}
 		// designer/v8's for may start with zeros, 05s being 5s; rule-kit/v3's starts with a digit from 1 to 9

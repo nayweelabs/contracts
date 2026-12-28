@@ -6,5 +6,5 @@ spec:
   given: Card
   when: onCreate
   then:
-    - animate: glow
+    - animation: glow
       for: 3s

@@ -206,6 +206,7 @@ func DesignFileSchemasV7(kind string) (from, to string) {
 
 // UpgradeDesignFileV7 is the step for one file of a design from design/v6 to design/v7 (CT-RULE-3): every file takes design/v7, which adds only optional fields (metadata created and changed), and definitions.yml's rules move to rule-kit/v3's given, when and then by the design's 7.3 table (contracts DesignerRulesV9). markers.yml keeps its shape, its marker rules as they are (D640).
 // findings is the design's finding kinds, built-in and declared, by name, which a rule's linkedBy moves by: about links for a finding, and a plain kind's refused (linked_about, D684); a linkedBy kind that is in neither findings nor kinds is refused, as the step cannot tell. kinds is every kind the design knows, by name.
+// A thing's own ui-design.animation and a rule's then.animation, with a for or none, are kept as written: design/v7 takes both.
 // A rule the table cannot move refuses the file with a contracts RuleRefused, so nw-designer project migrate stops and names it.
 func UpgradeDesignFileV7(findings Findings, kinds map[string]bool) Step {
 	return func(v6 []byte) ([]byte, error) {

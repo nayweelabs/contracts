@@ -311,6 +311,48 @@ func TestEveryDesignerRuleV9CodeHasARefusedSample(t *testing.T) {
 	}
 }
 
+// A designer/v8 rule's then.animation, beside a when, a look, looks for Designer or a for, stays then.animation as written through both steps (D763), where design/v7 once refused it as an additional property; the answer made meets designer/v9, and each rule it makes with none of Designer's own actions (then.product, which only designer/v9's schema knows) is a rule-kit/v3 rule alone.
+func TestThenAnimationIsCarried(t *testing.T) {
+	for path, rulesOf := range map[string]func(map[string]any) []any{
+		"testdata/upgrade/design-file/v6-v7/a-rule-animation.v6.json":   func(d map[string]any) []any { return d["spec"].(map[string]any)["rules"].([]any) },
+		"testdata/upgrade/designer/v8-v9/config-then-animation.v8.json": func(d map[string]any) []any { return d["data"].(map[string]any)["rules"].([]any) },
+	} {
+		t.Run(path, func(t *testing.T) {
+			step, _, toSchema := stepOf(t, path)
+			got, err := step(readFile(t, path))
+			if err != nil {
+				t.Fatalf("the step refused a then.animation: %v", err)
+			}
+			if err := contracts.Validate(toSchema(kindOf(t, got)), got); err != nil {
+				t.Fatalf("the answer made does not meet %s: %v", toSchema(kindOf(t, got)), err)
+			}
+			var doc map[string]any
+			if err := json.Unmarshal(got, &doc); err != nil {
+				t.Fatal(err)
+			}
+			animated := 0
+			for _, r := range rulesOf(doc) {
+				rule := r.(map[string]any)
+				then, _ := rule["then"].(map[string]any)
+				if then["animation"] == "pulse" {
+					animated++
+				}
+				if _, own := then["product"]; own {
+					continue
+				}
+				spec := map[string]any{"description": rule["description"], "given": rule["given"], "when": rule["when"], "then": rule["then"]}
+				one, _ := json.Marshal(map[string]any{"apiVersion": "naywee/rule-kit/rule/v3", "kind": "Rule", "metadata": map[string]any{"id": rule["id"]}, "spec": spec})
+				if err := contracts.Validate("rule-kit/v3/rule.schema.json", one); err != nil {
+					t.Errorf("rule %v is no rule-kit/v3 rule: %v\n%s", rule["id"], err, one)
+				}
+			}
+			if animated != 3 {
+				t.Errorf("%d rules keep then.animation: pulse, want 3:\n%s", animated, got)
+			}
+		})
+	}
+}
+
 // designer/app/v2 gives mankit's answers rather than copies, on envelope/v3 as mankit/v4's; its own kinds stay its own, and a mankit file that is no answer, such as the license file or a server record, is never one of its answers.
 func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 	for kind, want := range map[string]string{

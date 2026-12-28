@@ -1,0 +1,54 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "id": "held-books",
+        "description": "A book a Blocker holds up wears held-up and pulses.",
+        "given": {
+          "kind": "Block"
+        },
+        "when": "*",
+        "then": {
+          "looks": "held-up",
+          "animation": "pulse"
+        }
+      },
+      {
+        "id": "late-books",
+        "description": "A late book wears two looks and pulses.",
+        "given": {
+          "kind": "Block"
+        },
+        "when": {
+          "status": "late"
+        },
+        "then": {
+          "looks": [
+            "held-up",
+            {
+              "border-color": "bad"
+            }
+          ],
+          "animation": "pulse"
+        }
+      },
+      {
+        "id": "just-moved",
+        "description": "What a write just changed pulses for three seconds.",
+        "given": "*",
+        "when": {
+          "event": "designer.board.changed"
+        },
+        "then": {
+          "animation": "pulse",
+          "for": "3s"
+        }
+      }
+    ]
+  }
+}
