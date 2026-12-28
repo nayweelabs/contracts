@@ -1,0 +1,19 @@
+{
+  "apiVersion": "naywee/acme-app/app/v3",
+  "kind": "StoppedList",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "5.0.0",
+    "contract": "v3"
+  },
+  "data": [
+    {
+      "addr": "127.0.0.1:7480",
+      "pid": 4242,
+      "stale": false,
+      "stopped": false
+    }
+  ],
+  "errors": []
+}

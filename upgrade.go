@@ -2048,6 +2048,41 @@ func UpgradeMankitV6(v5 []byte) ([]byte, error) {
 	return encodeChecked(doc, MankitSchema("v6", head.Kind))
 }
 
+// UpgradeMankitV7 is the step to mankit/v7 for an answer mankit/v7 holds, from the version before that holds it: a mankit/v6 ConfigList; a mankit/v5 FeatureList, LicenseShow, LicenseList, License, LocationList or NoticeList; or a mankit/v4 CommandList, ConfirmList, ConfigFile, DocumentSchema, DocumentCheck, CommandSchema, Help, QueueSettings, ServerList, StoppedList, Link, StoreUnfinishedList or StoreUnfinishedCleared, whose mankit/v4 schema is the one mankit/v4 names (a CommandList's is commands.schema.json, after its route). v7 is that answer written after CT-RULE-7, each optional field saying what a reader uses when it is missing, each value the one mankit's own code reads, so no default changes and the data stays as it is. v7's answers are on envelope/v4, so each Problem in errors becomes problem/v3, as UpgradeEnvelopeV4 moves it. A v5 ConfigList is a v6 one, as v6 only adds a row's optional group, so it moves the same way; every other kind stays mankit/v5's, or mankit/v4's where v5 has none, such as FileSchema, FileCheck and QueueList, and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+func UpgradeMankitV7(old []byte) ([]byte, error) {
+	var head struct {
+		Kind string `json:"kind"`
+	}
+	if err := json.Unmarshal(old, &head); err != nil {
+		return nil, err
+	}
+	from, schema := "v4", MankitSchema("v4", head.Kind)
+	if head.Kind == "CommandList" {
+		schema = "mankit/v4/commands.schema.json"
+	}
+	for _, m := range []string{"v6", "v5"} {
+		if mankitAnswerIn(m, head.Kind) {
+			from, schema = m, MankitSchema(m, head.Kind)
+			break
+		}
+	}
+	if !mankitAnswerIn("v7", head.Kind) || !inFS(schema) {
+		return nil, fmt.Errorf("no mankit/v7 answer: kind %q is not an answer mankit/v7 changes", head.Kind)
+	}
+	if err := Validate(schema, old); err != nil {
+		return nil, fmt.Errorf("not a mankit/%s %s: %w", from, head.Kind, err)
+	}
+	moved, err := UpgradeEnvelopeV4(old)
+	if err != nil {
+		return nil, err
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(moved, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, MankitSchema("v7", head.Kind))
+}
+
 // licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
 const licenseFileV3 = "naywee/mankit/license/v3"
 

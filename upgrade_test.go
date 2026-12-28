@@ -55,10 +55,17 @@ var steps = map[string]struct {
 	"mankit/v3-v4":         {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
 	"mankit/v4-v5":         {contracts.UpgradeMankitV5, mankitSchema("v4"), mankitSchema("v5")},
 	"mankit/v5-v6":         {contracts.UpgradeMankitV6, mankitSchema("v5"), mankitSchema("v6")},
+	"mankit/v4-v7":         {contracts.UpgradeMankitV7, mankitV4Answer, mankitSchema("v7")},
+	"mankit/v5-v7":         {contracts.UpgradeMankitV7, mankitSchema("v5"), mankitSchema("v7")},
+	"mankit/v6-v7":         {contracts.UpgradeMankitV7, mankitSchema("v6"), mankitSchema("v7")},
 	// A released mankit file form and its naywee next version, each kind in the set it was released in.
 	"mankit-file/v1-v2": {contracts.UpgradeMankitFile, contracts.MankitFileSchema, mankitSchema("v4")},
 	"apiversion/v1-v2":  {contracts.UpgradeForms, fixed("apiversion/v1/forms.schema.json"), fixed("apiversion/v2/forms.schema.json")},
 	"apiversion/v2-v3":  {contracts.UpgradeFormsV3, fixed("apiversion/v2/forms.schema.json"), fixed("apiversion/v3/forms.schema.json")},
+	// A mankit file kept on disk, config.yaml or a diagnostics report, read at mankit/v7: its form stays, as v7 only says what a reader uses for each missing field, so the step takes the file as it is.
+	"mankit-file/v5-v7": {func(b []byte) ([]byte, error) { return b, nil }, mankitFile("v5"), mankitFile("v7")},
+	// The server record a detached serve writes, read at mankit/v7: its form naywee/mankit/server/v2 stays, as with config.yaml, so the step takes the record as it is.
+	"mankit-file/v4-v7": {func(b []byte) ([]byte, error) { return b, nil }, mankitFile("v4"), mankitFile("v7")},
 	// A license payload, moved for nw-licenser to sign again, as a signed file cannot be.
 	"license-payload/v3-v4": {contracts.UpgradeLicensePayload, fixed("mankit/v3/license-payload.schema.json"), fixed("mankit/v5/license-payload.schema.json")},
 }
@@ -87,6 +94,24 @@ func designerSchema(version string) func(string) string {
 
 func mankitSchema(version string) func(string) string {
 	return func(kind string) string { return contracts.MankitSchema(version, kind) }
+}
+
+// mankitV4Answer is the schema of a mankit/v4 answer kind; mankit/v4 names its CommandList's after the route, commands.schema.json.
+func mankitV4Answer(kind string) string {
+	if kind == "CommandList" {
+		return "mankit/v4/commands.schema.json"
+	}
+	return contracts.MankitSchema("v4", kind)
+}
+
+// mankitFile is the schema of a mankit file kept on disk at a mankit version: an app's config.yaml (Config) or a diagnostics report.
+func mankitFile(version string) func(string) string {
+	return func(kind string) string {
+		if kind == "Config" {
+			return "mankit/" + version + "/app-config.schema.json"
+		}
+		return contracts.MankitSchema(version, kind)
+	}
 }
 
 func licenserSchema(version string) func(string) string {

@@ -53,6 +53,16 @@ const (
 	BoxTextColor = "box-text-color"
 )
 
+// The rules mankit's notify keys that its code works out are read by, each from mankit's code as its Notifications epic (ai/epic/notifications c94354b) has it; a key written empty (null) or with a word the code does not take reads as that key's default, as the code reads it (notice/shown.go:291-308, value and setting).
+const (
+	// NotifyUndoPlaceByKind: a missing notify.arrange.undo.place is the place of the Undo's kind, notify.<kind>.place, the kind notify.arrange.undo.kind, toast when missing, and that place its own default when missing (notice/shown.go:257-282, Undo and look). Fill gives only a missing key its value: a notify.arrange.undo.place written null stays null, and the app reads it as missing.
+	NotifyUndoPlaceByKind = "notify-undo-place-by-kind"
+	// NotifyUndoTimeFromToast: a missing notify.arrange.undo.time is notify.toast.time, 10s when missing, when the Undo's kind is toast; with question or standard no value, as the message stays until it is answered or closed (notice/shown.go:264-282, look).
+	NotifyUndoTimeFromToast = "notify-undo-time-from-toast"
+	// NotifyShowByFallback: a missing notify.as.<word>.show for a word mankit gives no default is the show of notify.as.fallback's word, warning when missing; when that word maps to no kind, the show of warning, standard when missing; when even that maps to none, standard. Only the kind: the Technical details and log line of a message that fell back stay with the app (notice/shown.go:231-253, display).
+	NotifyShowByFallback = "notify-show-by-fallback"
+)
+
 // ruleOf is every rule an x-default may name, by its name, the one home of each.
 var ruleOf = map[string]Rule{
 	LinkTypeByEnds:        linkTypeByEnds,
@@ -68,6 +78,10 @@ var ruleOf = map[string]Rule{
 	ProjectsInDataFolder:  projectsInDataFolder,
 	ImplementationRoot:    implementationRoot,
 	BoxTextColor:          allWhenAbsent,
+
+	NotifyUndoPlaceByKind:   notifyUndoPlaceByKind,
+	NotifyUndoTimeFromToast: notifyUndoTimeFromToast,
+	NotifyShowByFallback:    notifyShowByFallback,
 }
 
 // Rules is the name of every rule an x-default may name, sorted.
@@ -343,6 +357,69 @@ func implementationRoot(_ map[string]any, around Around) (any, bool) {
 		return v, true
 	}
 	return around.ProjectFolder, around.ProjectFolder != ""
+}
+
+// mankit's notify words and the defaults of its keys, as its code has them (notice/shown.go:29-59, Keys), the same as mankit/v7 app-config's defaults.
+var (
+	notifyKinds    = []string{"question", "toast", "standard"}
+	notifyPlaces   = []string{"center", "top-center", "top-right", "bottom-right", "bottom-left"}
+	notifyDefaults = map[string]string{
+		"notify.as.question.show":  "question",
+		"notify.as.success.show":   "toast",
+		"notify.as.info.show":      "toast",
+		"notify.as.warning.show":   "standard",
+		"notify.as.error.show":     "standard",
+		"notify.as.fallback":       "warning",
+		"notify.question.place":    "center",
+		"notify.toast.place":       "bottom-right",
+		"notify.standard.place":    "bottom-right",
+		"notify.toast.time":        "10s",
+		"notify.arrange.undo.kind": "toast",
+	}
+)
+
+// notifySetting is key's value in holder, its default when missing or empty (notice/shown.go:300-308, setting).
+func notifySetting(holder map[string]any, key string) string {
+	if v, _ := holder[key].(string); v != "" {
+		return v
+	}
+	return notifyDefaults[key]
+}
+
+// notifyValue is key's value in holder when it is one of allowed, else its default (notice/shown.go:291-297, value).
+func notifyValue(holder map[string]any, key string, allowed []string) string {
+	if v := notifySetting(holder, key); slices.Contains(allowed, v) {
+		return v
+	}
+	return notifyDefaults[key]
+}
+
+// notifyUndoKind is the Undo after Arrange's kind (notice/shown.go:259, Undo).
+func notifyUndoKind(holder map[string]any) string {
+	return notifyValue(holder, "notify.arrange.undo.kind", notifyKinds)
+}
+
+// notifyUndoPlaceByKind is the place of the Undo's kind, as look reads it with no undo place set.
+func notifyUndoPlaceByKind(holder map[string]any, _ Around) (any, bool) {
+	return notifyValue(holder, "notify."+notifyUndoKind(holder)+".place", notifyPlaces), true
+}
+
+// notifyUndoTimeFromToast is notify.toast.time when the Undo is a toast, as look reads it with no undo time set; the schema refuses a time the code would not take.
+func notifyUndoTimeFromToast(holder map[string]any, _ Around) (any, bool) {
+	if notifyUndoKind(holder) != "toast" {
+		return nil, false
+	}
+	return notifySetting(holder, "notify.toast.time"), true
+}
+
+// notifyShowByFallback is the kind a message of the missing field's word is shown as, its word mapping to none.
+func notifyShowByFallback(holder map[string]any, _ Around) (any, bool) {
+	for _, word := range []string{notifySetting(holder, "notify.as.fallback"), notifyDefaults["notify.as.fallback"]} {
+		if kind := notifySetting(holder, "notify.as."+word+".show"); slices.Contains(notifyKinds, kind) {
+			return kind, true
+		}
+	}
+	return "standard", true
 }
 
 // The two link types (designer/v7 defs link.type): about says one thing is about another and has no direction; flow is a hop from one thing to the next.

@@ -36,6 +36,11 @@ var defaultsOn = []struct {
 	{"designer/v9", "design-file/v6-v7", nil},
 	{"rule-kit/v3", "rule-kit/v2-v3", ruleOn},
 	{"rule-kit/v3", "rule-kit/v1-v3", ruleOn},
+	{"mankit/v7", "mankit/v5-v7", nil},
+	{"mankit/v7", "mankit/v6-v7", nil},
+	{"mankit/v7", "mankit-file/v5-v7", nil},
+	{"mankit/v7", "mankit/v4-v7", nil},
+	{"mankit/v7", "mankit-file/v4-v7", nil},
 }
 
 // ruleOn is rule-kit/v3's spec.enabled, which no rule-kit/v1 or v2 rule has, every one being on.
@@ -383,6 +388,18 @@ func (c *markerCheck) value(always, branch, fresh []schema, deferred []string) e
 			}
 		}
 		for _, pattern := range sortedNames(asMap(s.node["patternProperties"])) {
+			// a pattern's key is never asked by name, so only its x-default is checked here: the rule must be one contracts has
+			set, err := c.together(s.at("patternProperties", pattern))
+			if err != nil {
+				return err
+			}
+			for _, x := range set {
+				if v, ok := x.node["x-default"]; ok && x.own {
+					if rule, ok := v.(string); !ok || !slices.Contains(reader.Rules(), rule) {
+						c.problem("%s: x-default of the pattern %q names %v, which is no rule in contracts (%s)", x.place, pattern, v, strings.Join(reader.Rules(), ", "))
+					}
+				}
+			}
 			if err := c.below([]place{s.at("patternProperties", pattern)}); err != nil {
 				return err
 			}
@@ -831,6 +848,11 @@ func TestMarkerCheckReadsAFieldTheIfRequiresAsRequired(t *testing.T) {
 
 func TestMarkerCheckRefusesAnUnknownRule(t *testing.T) {
 	wantProblems(t, markerCase(t, "unknown-rule/v1"), []string{`x-default of "type" names link-type-by-label, which is no rule`})
+}
+
+// A patternProperties entry's x-default names a rule as a field's does; the entry that names one is not refused.
+func TestMarkerCheckRefusesAnUnknownRuleOnAPattern(t *testing.T) {
+	wantProblems(t, markerCase(t, "unknown-rule-pattern/v1"), []string{`patternProperties/^colour`, `x-default of the pattern "^colour\\.[a-z]+$" names colour-by-label, which is no rule`})
 }
 
 func TestMarkerCheckRefusesAMissingOtherThanNone(t *testing.T) {
