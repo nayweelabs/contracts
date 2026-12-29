@@ -13,6 +13,7 @@ error/v1/           the one error format
 event/v1/           the event envelope every event shares (CloudEvents)
 apiversion/v1/      every apiVersion form, the old forms it replaces and its kinds (one table for every app)
 <app>/<version>/    one app's contract: <kind>.schema.json, samples/<kind>.json and events.asyncapi.yaml
+<app>/config/<version>/  one app's settings file (config.yaml): config.schema.json and samples/config.json, changed in place within the major
 ```
 
 ## Rules
