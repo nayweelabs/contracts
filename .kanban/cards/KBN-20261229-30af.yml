@@ -14,15 +14,15 @@ spec:
     agent: claude-opus-5-5
   description: |
     ## Why
-    scotty found that `reader.Load` followed by `Fill` fails on the mankit/v5 and mankit/v7 notice. It says "no schema" for envelope/v3 and question/v2. The main compiler loads the same schema without trouble, so the shared reader cannot fill a notice that the schemas allow. The bug was there before b781, and b781 does not depend on it. Reported by jarvis, 29 Dec 2026.
+    scotty found that `reader.Load` followed by `Fill` fails on the mankit/v5 and mankit/v7 notice. scotty saw "no schema" for envelope/v3 and question/v2; the envelope/v3 one is explained below, the question/v2 one may be an address mismatch (the released base against its schemas.naywee.com `$id`) and is checked when fixed. The main compiler loads the same schema without trouble, so the shared reader cannot fill a notice that the schemas allow. The bug was there before b781, and b781 does not depend on it. Reported by jarvis, 29 Dec 2026.
 
     ## What
-    - Cause: `contracts.Closure` (closure.go) follows a `$ref` that has a fragment (`notice.question` → question/v2), but it leaves out the schemas question/v2 itself refers to, such as envelope/v3.
-    - Fix: `Closure` gathers every schema reachable from a fragment `$ref`, the same set the main compiler loads.
+    - Cause: mankit/v5 and v7 `notice.schema.json` refer to `question/v2/question.schema.json#/allOf/1/properties/data`. `contracts.Closure` (closure.go) walks only what that part reaches, as its comment says ("A fragment root reaches only what its part of the file reaches"), so it never walks `allOf/0`, the `$ref` to envelope/v3. `reader.Load` builds its compiler from that set only, and the compiler needs the whole question/v2 resource.
+    - Fix: when a fragment `$ref` names a file, `reader.Load` gets every schema that file needs, either by `Closure` walking the whole file or by `Load` adding it; `Closure`'s partial-reach comment changes with it.
 
     ## Done when
     - [ ] A test loads the mankit/v5 and mankit/v7 notice with `reader.Load`, and `Fill` passes on a sample of each.
-    - [ ] `Closure` holds every schema the main compiler loads for the same root.
+    - [ ] `reader.Load` compiles every schema the main compiler compiles for the same root.
 
     ## Open
     - Fits the settings MVP reader work: the shared reader reading the x-nw- marker names (see KBN-20261229-176b, Open).
