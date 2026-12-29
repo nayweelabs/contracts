@@ -99,7 +99,7 @@
               "x-nw-missing": "none"
             },
             "suggested": {
-              "description": "The id of the option taken when the user presses Enter or passes --yes. Only a choose question has it.",
+              "description": "The id of the option taken when the user presses Enter or passes --yes: one of the ids in options. Only a choose question has it.",
               "type": "string",
               "minLength": 1,
               "x-nw-missing": "none"
