@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.test/reader/nw-names/thing.schema.json",
-  "description": "The x-nw- markers and notes (CT-RULE-7): size has a default changed once, colour is none when missing, label is replaced by name, a link's type comes from a rule, and shape was removed. An old note's value that looks like a schema is data.",
+  "description": "The x-nw- markers and notes (CT-RULE-7): size has a default changed once, colour is none when missing, label is replaced by name, a link's type comes from a rule, and shape was removed, its note in the root's x-nw-removed map (D887). An old note's value that looks like a schema is data.",
   "type": "object",
   "properties": {
     "size": {
@@ -34,9 +34,9 @@
           "type": { "enum": ["about", "flow"], "x-nw-default": "link-type-by-ends" }
         }
       }
-    },
-    "shape": {
-      "x-nw-removed": { "by": "size", "in": "v3", "$dynamicAnchor": "shape" }
     }
+  },
+  "x-nw-removed": {
+    "shape": { "by": "size", "in": "config/v3", "$dynamicAnchor": "shape" }
   }
 }
