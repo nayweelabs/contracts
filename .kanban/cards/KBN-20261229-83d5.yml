@@ -6,12 +6,13 @@ metadata:
   created_at: 2026-12-29T14:31:21.620Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: backlog
-  order: 0.9999999999708962
+  column: done
+  order: 0.5
   summary: 'Step 1.3: the reader reads the x-nw- names and loads every schema'
   tags: [feature, 'epic:app-settings', 'feature:reader-x-nw', 'product:contracts']
   work:
     agent: claude-opus-5-5
+    branch: feat/reader-x-nw/names
   description: |
     ## Why
 
@@ -24,8 +25,19 @@ spec:
 
     ## Done when
 
-    - [ ] The reader fills defaults from a config/v1 sample using the x-nw- names.
-    - [ ] KBN-20261229-30af is Done.
-    - [ ] CI is green.
+    - [x] The reader fills defaults from a config/v1 sample using the x-nw- names.
+    - [x] KBN-20261229-30af is Done.
+    - [x] CI is green (run 52548927985 on 88882cea; every root contracts.Validate compiles also loads).
+
+    ## Open
+
+    - From the review of contracts#390 (LOW), left for a later card:
+      - The test schema's anchor inside x-nw-removed is not proven skipped, because no $dynamicRef names it.
+      - Closure follows a `$ref` written inside a data value (enum, x-nw- notes), as it did before. No schema has one today.
   links:
     depends_on: [KBN-20261229-30af]
+  lifecycle:
+    active_at: 2026-12-29T14:57:15.770Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-29T15:04:04.928Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
