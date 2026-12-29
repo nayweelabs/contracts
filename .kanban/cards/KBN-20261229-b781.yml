@@ -12,6 +12,7 @@ spec:
   tags: [feature, 'epic:notifications', 'feature:notice-send', 'product:contracts']
   work:
     agent: claude-opus-5-5
+    branch: feat/v7-notice-send/notice-send
   description: |
     #feature
 
@@ -19,7 +20,7 @@ spec:
 
     ## Why
 
-    mankit/v7 copies notice, notice.shown and notice-list from mankit/v5, but not what a page sends to `POST /api/notices` (notice-send) or the `<product>.notice.asked` event. So an app on mankit v7 has no v7 shape for a page's own message or for a page question (D458, D460). The review of contracts#382 found the gap. It belongs to the Notifications epic: https://github.com/nayweelabs/designer/blob/main/.kanban/cards/KBN-20261225-90ce.yml
+    mankit/v7 copies notice, notice.shown and notice-list from mankit/v5, but not what a page sends to `POST /api/notices` (notice-send) or the `<product>.notice.asked` event. So an app on mankit v7 has no v7 shape for a page's own message or for a page question (D458, D460). The review of contracts#382 found the gap. It belongs to the Notifications epic, "Notices in the board (90ce)" on the designer board (a cross-board link is not possible).
 
     ## What
 
