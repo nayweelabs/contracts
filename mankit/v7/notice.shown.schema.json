@@ -34,6 +34,11 @@
               "$ref": "notice.schema.json#/properties/meaning",
               "description": "The sender's meaning as it sent it, even a word the settings do not map, which the Technical details then show beside the fallback's display (mankit/v7 notice meaning)."
             },
+            "shownAs": {
+              "description": "The meaning whose display the page shows, its kind, place and time, when the settings do not map the sender's meaning and the fallback (notify.as.fallback) was used, so the sender's own word stays in meaning and the page still knows which display it draws. Given only then; when it is missing, no fallback was used and the display is the sender's meaning's own (mankit/v7 notice meaning).",
+              "$ref": "notice.schema.json#/properties/meaning",
+              "x-missing": "none"
+            },
             "details": {
               "$ref": "notice.schema.json#/properties/details"
             },
