@@ -1,0 +1,53 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "ConfigCheck",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "file": "/home/ada/.config/naywee/acme-app/config.yaml",
+    "upToDate": false,
+    "from": "2.40.0",
+    "to": "2.44.0",
+    "defaults": [
+      {
+        "key": "retention.events.days",
+        "old": "30",
+        "new": "90"
+      }
+    ],
+    "asked": [
+      {
+        "key": "theme",
+        "value": "solarized",
+        "suggested": "default"
+      }
+    ],
+    "renames": [
+      {
+        "key": "sync.token",
+        "by": "sync.secret",
+        "value": "<hidden>",
+        "byValue": "<hidden>",
+        "conflict": true
+      },
+      {
+        "key": "serve.open",
+        "by": "serve.browser",
+        "value": "true",
+        "conflict": false
+      }
+    ],
+    "removals": [
+      {
+        "key": "notify.sound",
+        "by": "notify.as.question.show",
+        "value": "none"
+      }
+    ]
+  },
+  "errors": []
+}
