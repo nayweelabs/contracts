@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/stopped-list.schema.json",
+  "title": "stopped list",
+  "description": "The StoppedList answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v4's StoppedList, each field as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. What it answers, and its data, are mankit/v1's stopped-list.schema.json, the one home of both. mankit/v4's StoppedList is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "defs.schema.json#/$defs/stoppedListKindV1"
+        },
+        "data": {
+          "$ref": "defs.schema.json#/$defs/stoppedListDataV1"
+        }
+      }
+    }
+  ]
+}

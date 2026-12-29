@@ -1,0 +1,49 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "LookDraft",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v7"
+  },
+  "data": {
+    "look": {
+      "key": "2f9b6d1a4e8c3b7f0a5d9e2c6b1f4a8d",
+      "name": "quiet-note",
+      "mark": "custom",
+      "for": "box",
+      "base": "kind-risk",
+      "path": "look/2f9b6d1a4e8c3b7f0a5d9e2c6b1f4a8d.yml",
+      "own": {
+        "base": "kind-risk",
+        "border-style": "dotted"
+      },
+      "resolved": {
+        "fill": "warn-soft",
+        "border-color": "caution",
+        "border-style": "dotted",
+        "border-width": "thin",
+        "text-color": "ink",
+        "icon": "flag",
+        "icon-color": "violet"
+      }
+    },
+    "wears": {},
+    "writes": {
+      "files": [
+        {
+          "event": "created",
+          "file": ".designer/shop/look/2f9b6d1a4e8c3b7f0a5d9e2c6b1f4a8d.yml",
+          "kind": "Look",
+          "id": "2f9b6d1a4e8c3b7f0a5d9e2c6b1f4a8d",
+          "name": "quiet-note",
+          "before": null,
+          "after": "6e1c9a4f2b7d0e5a8c3f6b1d4e9a2c7f0b5d8e3a6c1f4b9d2e7a0c5f8b3d6e1a"
+        }
+      ],
+      "said": []
+    }
+  },
+  "errors": []
+}

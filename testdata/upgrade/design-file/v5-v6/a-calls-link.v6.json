@@ -1,0 +1,14 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Link",
+  "metadata": {
+    "id": "1158565723ac2ddf4f386777e076257d",
+    "name": "api calls store"
+  },
+  "spec": {
+    "from": "8a5da52ed126447d359e70c05721a8aa",
+    "to": "8cd892b7b97ef9489ae4479d3f4ef0fc",
+    "label": "Calls",
+    "type": "flow"
+  }
+}

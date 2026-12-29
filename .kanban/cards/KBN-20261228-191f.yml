@@ -1,0 +1,39 @@
+apiVersion: app/kanban/v1
+kind: Bug
+metadata:
+  id: KBN-20261228-191f
+  title: Stale tags-as-labels text in reader and v8 parts
+  created_at: 2026-12-28T08:19:21.230Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: v8 parts text and reader still turn tags into labels
+  tags: [bug, 'product:contracts', 'epic:default-values']
+  work:
+    agent: claude-opus-5-5
+    branch: fix/tags-labels-text
+  description: |
+    ## Why
+
+    Found while syncing built-ins for the Default values MVP (D526, plan https://claude.ai/artifact/Cp3ZU1jrUuu7AXHk9haDMb). Designer no longer turns a written `tags` box part into `labels`: since `feat: tags` (e-designer#606, da25713ae, first in v11.16.0) tags draw a row of their own and a design's parts are read as written (src/cli/internal/design/resolved.go:194-199 at a55669d). contracts still says the old thing:
+
+    - designer/v8 design-file and defs, `ui.node` parts: "the board resolves a listed tags as labels" and "a listed tags read as labels (resolved.go:75-91)", with resolved.go and board.go line citations that no longer point at the code.
+    - reader/rules.go `labelsForTags`: `builtin-of-kind` turns tags into labels when a kind takes the design's own default node's parts. Its only caller is that rule for `parts`, and only designer/v8 marks fields with `x-default`, so no v7 or older reader reaches it.
+
+    designer/v3 and v4 defs (and v5 to v7, which take v4's shapes) describe the old behaviour too; they are released, so they stay (CT-RULE-1). v8 has no Designer release yet (v11.21.2 serves v7), so it may change.
+
+    ## What
+
+    - designer/v8 design-file and defs `ui.node` parts: tags draws the box's tags in a row of their own; a listed part is read as written; citations corrected.
+    - reader: `builtin-of-kind` takes the design's own default node's parts as written; `labelsForTags` goes; its comment's citations corrected.
+    - A reader test: a default node listing tags gives tags.
+
+    ## Done when
+
+    - [x] v8 text and citations match Designer at a55669d.
+    - [x] The reader keeps a written tags; no released schema file changes.
+    - [ ] CI is green.
+  lifecycle:
+    done_at: 2026-12-28T08:22:30.930Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

@@ -1,0 +1,24 @@
+{
+  "note": [
+    "When two labels are one label: compared without regard to case, one code point at a time, so a Link \"Reads\" is the line word \"reads\".",
+    "Each code point is its simple lower case, except final sigma, which is sigma, and İ, which is i: so İ and I are i, ı stays ı, and ß stays ß, never ss.",
+    "Copied from e-designer test/parity/same-label.json; read by reader/samelabel_test.go (LabelKey, SameLabel), so contracts folds a label exactly as Designer does."
+  ],
+  "pairs": [
+    ["reads", "reads", true],
+    ["Reads", "reads", true],
+    ["SQL", "sql", true],
+    ["Äpfel", "äpfel", true],
+    ["reads from", "reads-from", false],
+    ["reads", "read", false],
+    ["İzler", "izler", true],
+    ["IZLER", "izler", true],
+    ["ızler", "izler", false],
+    ["IZLER", "ızler", false],
+    ["ΚΑΛΕΣ", "καλες", true],
+    ["καλεσ", "καλες", true],
+    ["ΚΑΛΕΣ", "καλεσ", true],
+    ["STRAẞE", "straße", true],
+    ["Straße", "strasse", false]
+  ]
+}

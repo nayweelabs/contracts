@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/no-marker/v1/thing.schema.json",
+  "type": "object",
+  "properties": {
+    "boxes": { "type": "array", "items": { "$ref": "defs.schema.json#/$defs/box" }, "x-missing": "none" }
+  }
+}

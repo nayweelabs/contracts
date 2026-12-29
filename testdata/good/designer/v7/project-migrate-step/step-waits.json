@@ -1,0 +1,7 @@
+{
+  "event": "step",
+  "text": "shop: styles: listed by the real run, as they wait for the steps before",
+  "design": "shop",
+  "step": "styles",
+  "state": "waits"
+}

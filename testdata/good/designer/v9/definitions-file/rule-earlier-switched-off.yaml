@@ -1,0 +1,15 @@
+apiVersion: naywee/designer/design/v7
+kind: Definitions
+metadata:
+  id: definitions
+spec:
+  rules:
+    - id: groups-quiet
+      description: Every group is drawn quietly.
+      given: Group
+      when: always
+      then:
+        look: quiet
+    # switches the earlier rule of this id off; its given, when and then stay
+    - id: groups-quiet
+      enabled: false

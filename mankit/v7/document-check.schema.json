@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/document-check.schema.json",
+  "title": "document check",
+  "description": "The DocumentCheck answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v4's DocumentCheck, each field as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. What the check route of /api/schemas and <app> schema check answer, on envelope/v4: the problems the server finds in a text, checked against the schema of the document its header names (document-schema.schema.json), each on its line, so an editor shows them as a person types. It names the document as mankit/v4's file-check.schema.json names a file by the app's word; that answer stays as released (CT-RULE-1). It changes nothing, so it never asks. mankit/v4's DocumentCheck is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always DocumentCheck, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "DocumentCheck"
+        },
+        "data": {
+          "description": "The document the text was checked as and what is wrong with the text.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "apiVersion",
+            "kind",
+            "problems"
+          ],
+          "properties": {
+            "apiVersion": {
+              "$ref": "document-schema.schema.json#/allOf/1/properties/data/properties/apiVersion",
+              "description": "The form the text was checked as, from its header or, for a text without one, the question; the same as document-schema.schema.json's data.apiVersion."
+            },
+            "kind": {
+              "$ref": "document-schema.schema.json#/allOf/1/properties/data/properties/kind",
+              "description": "The kind the text was checked as, from its header or, for a text without one, the question; the same as document-schema.schema.json's data.kind."
+            },
+            "problems": {
+              "description": "Every problem found in the text, in the order of their lines, each as mankit/v4's file-check.schema.json gives it; empty when the text is good, so a reader checks one list.",
+              "type": "array",
+              "items": {
+                "description": "One problem and where it is.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "line",
+                  "path",
+                  "detail"
+                ],
+                "properties": {
+                  "line": {
+                    "description": "The line of the text the problem is on, counted from 1, so an editor marks it; 0 when no line is known.",
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "path": {
+                    "description": "Where in the file's data the problem is, as a JSON pointer, such as /spec/theme; empty for the whole file or a text that is not YAML.",
+                    "type": "string",
+                    "format": "json-pointer"
+                  },
+                  "detail": {
+                    "description": "What is wrong, for a person to read; a program never decides by it.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

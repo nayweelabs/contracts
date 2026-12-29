@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/confirm-list.schema.json",
+  "title": "confirm list",
+  "description": "The ConfirmList answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v4's ConfirmList, each field as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. What it answers, and its data, are mankit/v3's confirm-list.schema.json, the one home of both. mankit/v4's ConfirmList is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always ConfirmList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ConfirmList"
+        },
+        "data": {
+          "description": "The app's config file the styles are read from, and one row per type of change the app makes.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The app's config.yaml the styles are read from (its confirm section), absolute, so a person knows which file a change goes to.",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^/"
+            },
+            "rows": {
+              "description": "One row per type of change the app makes, in the order the app shows them, so a page lists every type even when nobody picked a style for it.",
+              "type": "array",
+              "items": {
+                "description": "One type of change.",
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "description": "The type of change, an open word, as a new type of change may be added to the words every product shares (G-STACK-13). Known words: create, edit, move, focus, archive, close, delete, settings, connect, run.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z-]*$"
+                  },
+                  "style": {
+                    "$ref": "defs.schema.json#/$defs/confirmStyleV3",
+                    "description": "The style in use for this type now: the app's config's pick, else the default."
+                  },
+                  "source": {
+                    "description": "Where the style in use comes from: product when the app's config picks it, default when nobody did, so a page shows which ones the user set.",
+                    "enum": [
+                      "product",
+                      "default"
+                    ]
+                  },
+                  "default": {
+                    "$ref": "defs.schema.json#/$defs/confirmStyleV3",
+                    "description": "The style this type asks in when nobody picks one, so a page can offer to put it back."
+                  },
+                  "system": {
+                    "$ref": "defs.schema.json#/$defs/confirmStyleV3",
+                    "description": "The style a change of this type to the system itself asks in now, such as deleting a design, which also deletes its board; absent for a type none of whose verbs change the system itself. The user's never does not silence it, and its answer is never remembered (G-STACK-6).",
+                    "x-missing": "none"
+                  },
+                  "note": {
+                    "description": "What a person should know about this type's style, as the table shows it beside the style, such as that a change to the system itself still asks for the name; absent when there is nothing to say.",
+                    "type": "string",
+                    "minLength": 1,
+                    "x-missing": "none"
+                  }
+                },
+                "required": [
+                  "type",
+                  "style",
+                  "source",
+                  "default"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "file",
+            "rows"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

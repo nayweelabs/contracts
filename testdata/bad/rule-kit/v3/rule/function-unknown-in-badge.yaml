@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: risk-count
+spec:
+  given: Card
+  when: always
+  then:
+    - badge:
+        text: links.about.Risk | nwfn.sum

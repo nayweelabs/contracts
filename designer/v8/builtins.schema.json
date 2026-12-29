@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/builtins.schema.json",
+  "title": "builtins",
+  "description": "The form of designer/v8/builtins.json: Designer's built-in tables, each keyed and ordered as Designer's own Go table, so a reader's rules fill from it (CT-RULE-7 x-default) and a Designer test loads it and compares it to its tables one to one. Every field is required but an output's wide, which says what is missing.",
+  "type": "object",
+  "required": ["$schema", "description", "kinds", "class", "label", "order", "output", "namePrefix", "meaning", "sections", "properties", "icon", "parts", "hexagon"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "Always this schema's address.",
+      "const": "https://schemas.naywee.com/designer/v8/builtins.schema.json"
+    },
+    "description": {
+      "description": "What the tables are, with the Go file and lines in e-designer each table is copied from.",
+      "type": "string",
+      "minLength": 1
+    },
+    "kinds": {
+      "description": "builtInSchemaOrder: the built-in kinds in the order the board lists them.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "class": {
+      "description": "Each built-in kind's Class in BuiltInSchemas, by kind; data only, which no rule fills a field from.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "label": {
+      "description": "Each built-in kind's Label in BuiltInSchemas, by kind.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "order": {
+      "description": "Each built-in kind's Order in BuiltInSchemas, for the kinds that have one, by kind.",
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "output": {
+      "description": "Each built-in kind's Output in BuiltInSchemas, by kind.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["columns"],
+        "additionalProperties": false,
+        "properties": {
+          "columns": {
+            "description": "The columns of the kind's list.",
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          },
+          "wide": {
+            "description": "The columns added after them for -o wide; missing where the kind adds none (Output.Wide is omitempty).",
+            "x-missing": "none",
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "namePrefix": {
+      "description": "Each built-in kind's NamePrefix in BuiltInSchemas, for the kinds that have one, by kind.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "meaning": {
+      "description": "Each built-in kind's Meaning in BuiltInSchemas, by kind.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "sections": {
+      "description": "Each built-in kind's Sections in BuiltInSchemas, the inspector sections it draws, by kind.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1}
+      }
+    },
+    "properties": {
+      "description": "Each built-in kind's Properties in BuiltInSchemas as Designer's raw definitions hold them, in order, by kind.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["presentation"],
+          "additionalProperties": false,
+          "properties": {
+            "presentation": {"description": "The presentation's name.", "type": "string", "minLength": 1},
+            "required": {
+              "description": "true where Designer's entry says the value is required; missing where it says nothing (SchemaProperty.Required is a pointer, omitempty).",
+              "x-missing": "none",
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "icon": {
+      "description": "Each built-in section's Icon in BuiltInSections, by section id; empty where the section has none.",
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "parts": {
+      "description": "builtInParts: what a kind's box shows when the design says nothing, by ui key; default is every kind not named.",
+      "type": "object",
+      "required": ["default"],
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1}
+      }
+    },
+    "hexagon": {
+      "description": "hexagonBands: the built-in hexagon bands, innermost first.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "part"],
+        "additionalProperties": false,
+        "properties": {
+          "label": {"description": "The band's label.", "type": "string", "minLength": 1},
+          "part": {"description": "The hexagon part whose roles stand in the band.", "type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

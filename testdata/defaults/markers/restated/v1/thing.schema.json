@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/restated/v1/thing.schema.json",
+  "description": "Restates another folder's required kind, which takes no marker, and its optional note, which is this version's own field once written here, so it needs one.",
+  "allOf": [
+    { "$ref": "../../shared/v1/envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "Thing" },
+        "note": { "type": "string" }
+      }
+    }
+  ]
+}

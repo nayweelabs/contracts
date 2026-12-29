@@ -1,0 +1,24 @@
+{
+  "apiVersion": "naywee/example/app/v4",
+  "kind": "LocationList",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": [
+    {
+      "key": "config",
+      "label": "This app's config",
+      "path": "/home/ada/.config/naywee/example/config.yaml"
+    },
+    {
+      "key": "events",
+      "label": "Events history",
+      "path": "/home/ada/.local/share/naywee/example/events",
+      "usedBytes": 42991616
+    }
+  ],
+  "errors": []
+}

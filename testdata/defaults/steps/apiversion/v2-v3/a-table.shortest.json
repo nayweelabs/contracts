@@ -1,0 +1,12 @@
+{
+  "apiVersion": "naywee/contracts/forms/v2",
+  "kind": "ApiVersionForms",
+  "forms": [
+    {
+      "new": "naywee/example/app/v1",
+      "app": "example",
+      "kinds": ["Greeting"],
+      "note": "The answers of example"
+    }
+  ]
+}

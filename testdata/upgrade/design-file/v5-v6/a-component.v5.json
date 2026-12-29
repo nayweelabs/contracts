@@ -1,0 +1,8 @@
+{
+  "apiVersion": "naywee/designer/design/v5",
+  "kind": "Component",
+  "metadata": {
+    "id": "8a5da52ed126447d359e70c05721a8aa",
+    "name": "api"
+  }
+}

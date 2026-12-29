@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/license.schema.json",
+  "title": "license show <id>",
+  "description": "The License answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v5's License, as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. Its license is mankit/v7 license list's row, which names what it opens per product. mankit/v5's License is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always License, the kind of this answer, so a reader knows which schema its data meets. A license file is of its own form, elderlygate/mankit/license/v2, so the two never meet.",
+          "const": "License"
+        },
+        "data": {
+          "$ref": "license-list.schema.json#/$defs/license",
+          "description": "The license the id names, as mankit/v7 license list's row gives it."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/license-file.schema.json",
+  "title": "license file",
+  "description": "mankit/v5's license file, the same form, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. A license file of naywee/mankit/license/v4 on disk: mankit/v4's license-file, the same shape, but its payload meets mankit/v7's license-payload.schema.json, which names a tier per product. nw-licenser writes only this form, from licenser/v4 on. A license signed as v4 opens only apps on the mankit release that adds the tier and later; an app on an older mankit reads only license/v3 and license/v2 and refuses it. mankit reads naywee/mankit/license/v3 and elderlygate/mankit/license/v2 as well and never rewrites them: an issued license is signed bytes, passed on and kept as it was (ADR-S15). A file that is none of these shapes is refused as unreadable.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the file is in, so a reader knows which schema it meets (ADR-S15, apiversion/v2/forms.yaml). naywee/mankit/license/v3 is mankit/v4's license-file.",
+      "const": "naywee/mankit/license/v4"
+    },
+    "kind": {
+      "description": "Always License, the kind of this file.",
+      "const": "License"
+    },
+    "metadata": {
+      "description": "What names the file.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "The license's id: always the same as the signed payload's id, so a signed id names the file; mankit refuses a file whose two ids differ.",
+          "type": "string",
+          "pattern": "^\\S+$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "description": "The signed license: the payload's bytes and the signature over them. Open: a newer nw-licenser or app may add fields here, and an older app accepts them (CT-RULE-4).",
+      "type": "object",
+      "required": [
+        "payload",
+        "signature"
+      ],
+      "properties": {
+        "payload": {
+          "description": "The signed bytes, standard base64: JSON that meets mankit/v7's license-payload.schema.json. Kept as bytes, not as an object, so the signature is checked over exactly what was signed.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "contentEncoding": "base64",
+          "contentMediaType": "application/json",
+          "contentSchema": {
+            "$ref": "license-payload.schema.json"
+          }
+        },
+        "signature": {
+          "description": "The Ed25519 signature over the payload's bytes, standard base64: 64 bytes, so 88 characters ending ==, made with the key the payload's keyId names (ADR-L1, L6).",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{86}==$",
+          "contentEncoding": "base64"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

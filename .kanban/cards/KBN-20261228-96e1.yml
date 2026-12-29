@@ -1,0 +1,48 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261228-96e1
+  title: Three look marks in v8
+  created_at: 2026-12-28T07:20:52.979Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: 'designer/v8 look mark: built-in, overridden, custom'
+  tags: [feature, 'epic:look-kind', 'feature:look-contract', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/look-marks/look-contract
+  description: |
+    ## Why
+
+    MVP Look Designer (owner D632, D634, 28 Dec): every look and every animation has one of three marks. built-in is shipped with the designer and has no file; overridden is a project file that takes a built-in's name and replaces it everywhere, and removing the file brings the built-in back; custom is a new name, only in this project. designer/v8 today says "custom, replaces built-in" for the second. No designer release answers v8 yet, so v8 may still change (CT-RULE-1); v7 and older stay as they are.
+
+    ## What
+
+    - designer/v8 defs: the mark is its own def, `originMark` (a def named mark would read like the style part mark, one character) (built-in, overridden, custom, one description of the three); lookRow.mark takes it by $ref, so an animation row can take the same def later.
+    - The rule for the old third word moves to overridden: its name is a built-in look's word.
+    - Every v8 schema, sample and text that says the old word (look-list, look, look-draft, samples, forms.yaml, README) says overridden.
+    - UpgradeDesignerV8 writes a v7 mark "custom, replaces built-in" as overridden, with an upgrade pair; forms.yaml and README say the change from v7.
+    - Testdata: good rows for each mark (look-list built-in, overridden, custom); bad: the old word in v8, an overridden row whose name is not a built-in word, an unknown mark.
+    - look list flags (jarvis D633): --custom keeps new names only, a new --overridden keeps the overridden looks, --builtin the built-ins; forms.yaml and README say the flag change from v7.
+    - Out: designer's code, v7 and older, an animation list schema.
+
+    ## Done when
+
+    - [x] defs has the mark def and lookRow uses it; no v8 file keeps the old word.
+    - [x] The upgrade step, forms.yaml and README say the change; the schema, sample, testdata, upgrade and forms tests pass.
+    - [x] look-list says the D633 flags and the change from v7.
+
+    ## Notes
+
+    - Fix round on review of contracts#348: look-list flags follow D633 (--custom new names only, --overridden new, --builtin built-ins), forms.yaml and README name the flag change, look-list and look rows point to designer/v8 defs lookRow.
+
+    ## Open
+
+    none
+  lifecycle:
+    active_at: 2026-12-28T07:20:56.864Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-28T07:24:25.932Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
