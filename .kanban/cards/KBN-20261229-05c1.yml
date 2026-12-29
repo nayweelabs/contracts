@@ -18,7 +18,8 @@ spec:
 
     ## What
 
-    - Give confirm.<type> a reader rule in contracts, in reader/rules.go, named in a new mankit app-config version through x-default (CT-RULE-1: mankit/v7 does not change).
+    - Give confirm.<type> a reader rule in contracts, in reader/rules.go, named in a new mankit app-config version through x-default (CT-RULE-1: mankit/v7 was released in contracts v2.40.0 and does not change).
+    - confirm is a map of open words: the rule answers for the one type looked up (Value), and Fill does not write every known type into the map.
     - mankit then reads it through the reader and drops its own default.
 
     ## Done when
