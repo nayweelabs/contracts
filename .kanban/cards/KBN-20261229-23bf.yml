@@ -9,7 +9,7 @@ spec:
   column: done
   order: 0.5
   summary: not_found for an unknown project, bad_request for a body not of the shape
-  tags: [feature, 'product:contracts', 'epic:notifications']
+  tags: ['product:contracts', 'epic:notifications', fix]
   work:
     agent: claude-opus-5-5
     branch: fix/notifications/notice-refusals

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v9/designer.notice.asked.schema.json",
   "title": "notice asked",
-  "description": "Designer asked a person a page's question with choices, such as whether to save, discard or keep unsaved changes; the shared shape of mankit/v5, on event/v2, sent by designer, so a page asks Designer's questions the same way as every other app's. It is designer.notice.shown's twin for a question with choices; its own fields say what a reader uses when one is missing (CT-RULE-7).",
+  "description": "Designer asked a person a page's question with choices, such as whether to save, discard or keep unsaved changes; the shared shape of mankit/v5, on event/v2, sent by designer, so a page asks Designer's questions the same way as every other app's. It is designer.notice.shown's twin for a question with choices (mankit's shapes take their markers in mankit's own new version).",
   "allOf": [
     {
       "$ref": "../../mankit/v5/notice.asked.schema.json"
