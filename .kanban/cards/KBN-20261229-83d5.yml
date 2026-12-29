@@ -27,7 +27,13 @@ spec:
 
     - [x] The reader fills defaults from a config/v1 sample using the x-nw- names.
     - [x] KBN-20261229-30af is Done.
-    - [ ] CI is green.
+    - [x] CI is green (run 52548927985 on 88882cea; every root contracts.Validate compiles also loads).
+
+    ## Open
+
+    - From the review of contracts#390 (LOW), left for a later card:
+      - The test schema's anchor inside x-nw-removed is not proven skipped, because no $dynamicRef names it.
+      - Closure follows a `$ref` written inside a data value (enum, x-nw- notes), as it did before. No schema has one today.
   links:
     depends_on: [KBN-20261229-30af]
   lifecycle:
