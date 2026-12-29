@@ -19,7 +19,25 @@ permissions:
   contents: read
 
 jobs:
+  # Every release runs every test (G-TEST-7) on main before it is tagged, the default history check among them (D884).
+  test:
+    name: local · linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        # Every tag, for the default history check.
+        with:
+          fetch-depth: 0
+      # Actions cache save hangs on our self-hosted runners; Go's module cache stays on the runner.
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go test ./...
+
   release:
+    needs: test
     permissions:
       contents: write
     uses: nayweelabs/.github/.github/workflows/release.yml@main
