@@ -1,0 +1,32 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261230-dc55
+  title: notice.shown names the meaning shown (shownAs)
+  created_at: 2026-12-29T23:14:43.093Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: owner NU-001 A
+  tags: [feature, 'product:contracts', 'epic:notifications']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/notifications/shown-as
+  description: |
+    ## What
+
+    notice.shown gets one new optional field in data, `shownAs`: the meaning whose display was used when the sender's meaning was not mapped and the fallback (notify.as.fallback) was used. The sender's own word stays in `meaning`. A minor in place (CT-RULE-1, a new optional field with its marker, CT-RULE-7). Owner NU-001 = A, jarvis D1033.
+
+    ## Done when
+
+    - [x] 1. mankit/v5 and mankit/v7 notice.shown.schema.json have `shownAs` in data.properties, a `$ref` to notice meaning with its own description and `x-missing: none`, the same in both apart from version names.
+    - [x] 2. Every file that copies notice.shown's data fields has it too (designer v7, v8, v9 and notice-list only `$ref` mankit's shape).
+    - [x] 3. A good case where the fallback was used, for v5 and v7 (CT-RULE-2); the existing samples stay valid.
+    - [x] 4. One bad case per version under testdata/bad/mankit/<v>/notice.shown/: shownAs not a meaning word.
+    - [x] 5. README: the mankit/v5 line that lists notice.shown's fields names shownAs.
+  lifecycle:
+    active_at: 2026-12-29T23:14:47.413Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-29T23:16:07.392Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
