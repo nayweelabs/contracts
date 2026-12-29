@@ -6,13 +6,15 @@ metadata:
   created_at: 2026-12-29T18:08:09.623Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: in-progress
+  column: done
   order: 0.5
   tags: [feature, 'product:contracts', 'epic:notifications']
   work:
     agent: claude-opus-5-5
     branch: feat/notifications/designer-notice-asked
-  description: "## Why\n\nDesigner's page asks a person a question with choices (plan row 6d, D458/D460). mankit/v5 and v7 define notice.asked on this epic, but Designer's events catalog has no designer.notice.asked, so Designer cannot send it. CT-RULE-1 (changed 29 Dec) makes a new message in a folder's catalog a minor in place (D978, jarvis).\n\n## Done when\n\n- [ ] designer/v8 and designer/v9 each have designer.notice.asked.schema.json over mankit/v5's notice.asked, written the way designer.notice.shown is, and the message in events.asyncapi.yaml.\n- [ ] Each has a sample (CT-RULE-2) and good + bad testdata that pass and fail, and the file lists and README lines name it.\n"
+  description: "## Why\n\nDesigner's page asks a person a question with choices (plan row 6d, D458/D460). mankit/v5 and v7 define notice.asked on this epic, but Designer's events catalog has no designer.notice.asked, so Designer cannot send it. CT-RULE-1 (changed 29 Dec) makes a new message in a folder's catalog a minor in place (D978, jarvis).\n\n## Done when\n\n- [x] designer/v8 and designer/v9 each have designer.notice.asked.schema.json over mankit/v5's notice.asked, written the way designer.notice.shown is, and the message in events.asyncapi.yaml.\n- [x] Each has a sample (CT-RULE-2) and good + bad testdata that pass and fail, and the file lists and README lines name it.\n\n"
   lifecycle:
     active_at: 2026-12-29T18:08:27.230Z
     active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-29T18:11:57.559Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
