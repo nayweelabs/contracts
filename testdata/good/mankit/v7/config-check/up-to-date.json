@@ -1,0 +1,21 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "ConfigCheck",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "file": "/home/ada/.config/naywee/acme-app/config.yaml",
+    "upToDate": true,
+    "from": "2.44.0",
+    "to": "2.44.0",
+    "defaults": [],
+    "asked": [],
+    "renames": [],
+    "removals": []
+  },
+  "errors": []
+}
