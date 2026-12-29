@@ -40,6 +40,12 @@ func TestValidateCompilesManySchemasFromManyGoroutinesAtOnce(t *testing.T) {
 	if err != nil || len(samples) == 0 {
 		t.Fatalf("no samples: %v", err)
 	}
+	// an app's settings file has its folder one deeper, <app>/config/<version>/
+	settings, err := filepath.Glob("*/config/*/samples/*.json")
+	if err != nil || len(settings) == 0 {
+		t.Fatalf("no config samples: %v", err)
+	}
+	samples = append(samples, settings...)
 	part := []byte(`{"apiVersion":"naywee/designer/design/v3","kind":"Note","metadata":{"id":"0123456789abcdef0123456789abcdef","name":"a-note","title":"A note"}}`)
 	start := make(chan struct{})
 	var wg sync.WaitGroup

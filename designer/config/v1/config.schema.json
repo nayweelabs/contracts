@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/config/v1/config.schema.json",
+  "title": "app config",
+  "description": "Designer's config.yaml in the form naywee/designer/config/v1: designer/v8 app-config's keys and shapes with the same names, types, defaults and refusals, on mankit/config/v1 (mankit's shared keys, its notify and retention keys among them, and metadata.contracts). An empty (null) spec, key, projects or sample is read as left out, theme, background and commands are refused, and projects_home is optional. One file per major, changed in place within it as CT-RULE-1 allows, with the x-nw- marker names (CT-RULE-7); no copy per design format. A typo in a key is refused.",
+  "allOf": [
+    {
+      "$ref": "../../../mankit/config/v1/config.schema.json"
+    }
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "Always naywee/designer/config/v1, the form of Designer's config file (apiversion/v2/forms.yaml).",
+      "const": "naywee/designer/config/v1"
+    },
+    "metadata": {
+      "description": "What names the file, as mankit/config/v1's metadata, its id narrowed to Designer's.",
+      "properties": {
+        "id": {
+          "description": "Always designer, Designer's product ID, so the file is never taken for another app's config.",
+          "const": "designer"
+        }
+      }
+    },
+    "spec": {
+      "description": "mankit's keys (mankit/config/v1 $defs.spec, its notify and retention keys among them) and Designer's own: the projects added on this machine and the folder new projects go in. Empty holds no key.",
+      "allOf": [
+        {
+          "$ref": "../../../mankit/config/v1/config.schema.json#/$defs/spec"
+        }
+      ],
+      "properties": {
+        "theme": {
+          "description": "Not a Designer key: Designer has no terminal theme, so apply refuses it, empty or not.",
+          "not": {},
+          "x-nw-missing": "none"
+        },
+        "background": {
+          "description": "Not a Designer key: it goes with theme, which Designer does not read, so apply refuses it, empty or not.",
+          "not": {},
+          "x-nw-missing": "none"
+        },
+        "commands": {
+          "description": "Not a Designer key: Designer has no palette commands of the person's own, so apply refuses it, empty or not.",
+          "not": {},
+          "x-nw-missing": "none"
+        },
+        "projects": {
+          "description": "The projects added on this machine, as $defs.projects gives them.",
+          "$ref": "#/$defs/projects",
+          "x-nw-missing": "none"
+        },
+        "projects_home": {
+          "description": "The folder where project create --name and the page's New project make a project that has no folder of its own; absolute. Left out or empty, projects/ in the app's data folder (G-STACK-8), which the reader is given. Projects already added keep their own path.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^/",
+          "x-nw-default": "projects-in-data-folder"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  },
+  "$defs": {
+    "projects": {
+      "description": "The projects added on this machine, in the order project list shows them; the board serves each. Empty lists none.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    },
+    "project": {
+      "description": "One project added on this machine.",
+      "type": "object",
+      "required": [
+        "name",
+        "path"
+      ],
+      "properties": {
+        "name": {
+          "description": "The project's name, what project list and every route name it by ($defs.projectName).",
+          "$ref": "#/$defs/projectName"
+        },
+        "path": {
+          "description": "The project's folder on this machine, absolute, where its .designer/ folder is.",
+          "type": "string",
+          "pattern": "^/"
+        },
+        "sample": {
+          "description": "The built-in design config apply copies into the project while it has none; left out or empty makes an empty design.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "x-nw-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "projectName": {
+      "description": "A project's name as e-designer serves it: what an event's source and every route name it by. At most 64 letters, digits, '.', '_' and '-', and not only dots: it fits inside an event thing (event/v1 source, ADR-E2), so every served project can be an event's source. project add refuses any other name and says to give one with --name; a project listed with another name before this rule is listed as unavailable, saying why.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$",
+      "not": {
+        "pattern": "^\\.+$"
+      }
+    }
+  }
+}

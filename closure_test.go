@@ -60,7 +60,12 @@ func TestClosureHoldsEveryRefOfEverySchema(t *testing.T) {
 	if err != nil || len(files) == 0 {
 		t.Fatalf("no schemas: %v", err)
 	}
-	for _, file := range files {
+	// an app's settings file has its folder one deeper, <app>/config/<version>/
+	settings, err := filepath.Glob("*/config/*/*" + schemaSuffix)
+	if err != nil || len(settings) == 0 {
+		t.Fatalf("no config schemas: %v", err)
+	}
+	for _, file := range append(files, settings...) {
 		root, schemas, err := contracts.Closure(file)
 		if err != nil {
 			t.Errorf("%s: %v", file, err)
@@ -191,13 +196,21 @@ func TestClosureTakesAPercentEncodedPointer(t *testing.T) {
 	}
 }
 
-func TestClosureOfAFragmentHoldsOnlyWhatThePartReaches(t *testing.T) {
+// A compiler compiles the whole file a fragment is in, so a fragment's closure holds what the rest of its file reaches too.
+func TestClosureOfAFragmentHoldsWhatItsWholeFileReaches(t *testing.T) {
 	_, schemas, err := contracts.Closure("designer/v3/defs.schema.json#/$defs/document")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, ok := schemas["https://schemas.naywee.com/problem/v2/problem.schema.json"]; ok {
-		t.Error("a schema only the rest of the file reaches is in schemas")
+	if _, ok := schemas["https://schemas.naywee.com/problem/v2/problem.schema.json"]; !ok {
+		t.Error("a schema only the rest of the root's file reaches is missing")
+	}
+	_, schemas, err = contracts.Closure("mankit/v5/notice.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := schemas["https://schemas.naywee.com/envelope/v3/envelope.schema.json"]; !ok {
+		t.Error("a schema only the rest of a fragment $ref's file reaches is missing")
 	}
 	_, schemas, err = contracts.Closure("mankit/v3/license-list.schema.json#/$defs/data")
 	if err != nil {
