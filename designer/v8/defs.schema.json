@@ -723,7 +723,7 @@
       "additionalProperties": false
     },
     "eventType": {
-      "description": "An event by its CloudEvents type name, as designer/v7's events.asyncapi.yaml lists it: designer/v4 defs' eventType, every designer.<part>.changed, designer.project.upgraded, one upgrade of one project, and designer.notice.shown, a message Designer showed. designer/v4's list is an enum, so the new names are added here and not there.",
+      "description": "An event by its CloudEvents type name, as designer/v7's events.asyncapi.yaml lists it: designer/v4 defs' eventType, every designer.<part>.changed, designer.project.upgraded, one upgrade of one project, designer.notice.shown, a message Designer showed, and designer.notice.asked, a question Designer asked. designer/v4's list is an enum, so the new names are added here and not there.",
       "anyOf": [
         {
           "$ref": "#/$defs/eventTypeV4"
@@ -735,6 +735,10 @@
         {
           "description": "A message Designer showed a person (designer.notice.shown.schema.json).",
           "const": "designer.notice.shown"
+        },
+        {
+          "description": "A page's question with choices Designer asked a person (designer.notice.asked.schema.json).",
+          "const": "designer.notice.asked"
         }
       ]
     },
