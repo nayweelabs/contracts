@@ -28,16 +28,16 @@ spec:
 
     - New files `mankit/v7/notice-send.schema.json` and `mankit/v7/notice.asked.schema.json`, each mankit/v5's with CT-RULE-7's markers on every optional field, each value read from mankit's code (notice package).
     - Their samples in `mankit/v7/samples/`, and bad samples.
-    - They point only at v7's own files (notice, defs) and at event/v2.
+    - They point only at v7's own files (notice, defs) and at event/v3.
     - No existing mankit/v7 file changes: no new field, no `$ref` added to an existing file, no marker changed. The README's mankit/v7 line names the two files (the README is not a schema).
     - No upgrade step: the v5→v7 upgrade of these two shapes changes only the form line, as every v5 body is a valid v7 body. A test shows it on the shortest v5 samples.
 
     ## Done when
 
-    - [ ] mankit/v7 notice-send and notice.asked exist, with a marker on every optional field, and pass their samples and refuse their bad samples
-    - [ ] git diff against the base shows no change to any existing mankit/v7 file, only the new files, their samples and the README line
-    - [ ] the v5 samples of both shapes read as valid v7 bodies (test)
-    - [ ] jarvis checked the CT-RULE-1 way before the build
+    - [x] mankit/v7 notice-send and notice.asked exist, with a marker on every optional field, and pass their samples and refuse their bad samples
+    - [x] git diff against the base shows no change to any existing mankit/v7 file, only the new files, their samples and the README line
+    - [x] the v5 samples of both shapes read as valid v7 bodies (test)
+    - [x] jarvis checked the CT-RULE-1 way before the build
 
     ## Open
 
