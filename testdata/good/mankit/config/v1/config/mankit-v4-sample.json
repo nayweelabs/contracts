@@ -1,0 +1,18 @@
+{
+  "apiVersion": "naywee/garden/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "garden"
+  },
+  "spec": {
+    "theme": "nord",
+    "background": null,
+    "confirm": {
+      "delete": "name"
+    },
+    "commands": null,
+    "queue.wait": "45s",
+    "queue.limit": null,
+    "features": null
+  }
+}

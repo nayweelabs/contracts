@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/history/too-many/config.schema.json",
+  "description": "An invented settings file whose theme default changed.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "theme": {
+      "description": "The page's colours.",
+      "enum": ["light", "dark", "dusk"],
+      "default": "dusk",
+      "x-nw-default-history": [{ "version": "2.42.0", "value": "light" }, { "version": "2.42.0", "value": "dark" }, { "version": "2.43.1", "value": "light" }]
+    }
+  }
+}
