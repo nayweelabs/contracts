@@ -497,3 +497,22 @@ func TestRefNamesOnlyAPlainAnchor(t *testing.T) {
 	}
 	sameJSON(t, got, `{"size":"plain"}`)
 }
+
+// Load gets every schema a fragment $ref's file needs: mankit's notice refers to a part of question/v2, whose file refers to envelope/v3, and Fill compiles the notice's branches with them.
+func TestLoadFillsANoticeThroughAFragmentRef(t *testing.T) {
+	for _, version := range []string{"v5", "v7"} {
+		t.Run(version, func(t *testing.T) {
+			s, err := reader.Load("mankit/" + version + "/notice.schema.json")
+			if err != nil {
+				t.Fatal(err)
+			}
+			sample, err := os.ReadFile(filepath.Join("..", "mankit", version, "samples", "notice.json"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := s.Fill(sample, nil, reader.Around{}); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+}
