@@ -84,6 +84,7 @@ type Schema struct {
 
 // emptyIsMissing is the schema files, by their $id, whose descriptions say a key written empty (null) reads the same as left out; the one home of that list, which TestEmptyIsMissingMatchesTheDescriptions ties to the descriptions both ways.
 var emptyIsMissing = []string{
+	"https://schemas.naywee.com/designer/config/v1/config.schema.json",
 	"https://schemas.naywee.com/designer/v4/app-config.schema.json",
 	"https://schemas.naywee.com/designer/v7/app-config.schema.json",
 	"https://schemas.naywee.com/designer/v8/app-config.schema.json",
@@ -91,6 +92,7 @@ var emptyIsMissing = []string{
 	"https://schemas.naywee.com/mankit/v4/app-config.schema.json",
 	"https://schemas.naywee.com/mankit/v5/app-config.schema.json",
 	"https://schemas.naywee.com/mankit/v7/app-config.schema.json",
+	"https://schemas.naywee.com/mankit/config/v1/config.schema.json",
 }
 
 // Load is the schema at p in contracts, a path with an optional JSON pointer fragment as contracts.Closure takes it, such as designer/v7/defs.schema.json#/$defs/link.
