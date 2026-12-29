@@ -1,0 +1,32 @@
+{
+  "specversion": "1.0",
+  "id": "4f1c2a9e7b3d5c60-53",
+  "source": "/designer/shop",
+  "type": "shop.notice.asked",
+  "subject": "notice",
+  "time": "2026-12-29T12:00:30Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "text": "You have unsaved changes",
+    "meaning": "question",
+    "choices": [
+      {
+        "value": "save",
+        "label": "Save"
+      },
+      {
+        "value": "discard",
+        "label": "Discard"
+      },
+      {
+        "value": "stay",
+        "label": "Stay"
+      }
+    ],
+    "kind": "question",
+    "place": "center"
+  },
+  "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b9c7c989f97918e1-01",
+  "actor": "ada",
+  "actorsource": "os"
+}
