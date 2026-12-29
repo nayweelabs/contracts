@@ -1,0 +1,28 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261229-7a59
+  title: Release contracts, app-settings (S1)
+  created_at: 2026-12-29T14:31:22.000Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.999999999992724
+  summary: 'Step 1.5: epic to main with the owner, contracts released'
+  tags: [feature, 'epic:app-settings', 'feature:release', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+
+    Step 1.5 of the MVP Settings: app-settings and migrate (owner D923, MVP card KBN-20261229-7e64 on the constitution board). Build plan, version 1798554006-a56c: https://claude.ai/artifact/UFMPKa6UFmWacA66Mq6CDN (section 7, step S1 contracts).
+
+    ## What
+
+    epic/app-settings goes to main with the owner, after the auditor's check. The release workflow tags contracts. No new major.
+
+    ## Done when
+
+    - [ ] Steps 1.1 to 1.4 are Done.
+    - [ ] The auditor's MVP check is on the epic head.
+    - [ ] The epic is merged to main and contracts is released.

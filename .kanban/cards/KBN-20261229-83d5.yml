@@ -1,0 +1,31 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261229-83d5
+  title: Reader reads the x-nw- names (S1)
+  created_at: 2026-12-29T14:31:21.620Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999999708962
+  summary: 'Step 1.3: the reader reads the x-nw- names and loads every schema'
+  tags: [feature, 'epic:app-settings', 'feature:reader-x-nw', 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+
+    Step 1.3 of the MVP Settings: app-settings and migrate (owner D923, MVP card KBN-20261229-7e64 on the constitution board). Build plan, version 1798554006-a56c: https://claude.ai/artifact/UFMPKa6UFmWacA66Mq6CDN (section 7, step S1 contracts). mankit and every app read through contracts' one reader package (plan section 0), so the reader must know the x-nw- words and load every schema a file needs.
+
+    ## What
+
+    - `reader` reads the x-nw- names: `x-nw-missing`, `x-nw-default`, `x-nw-default-history`, `x-nw-replaced` and `x-nw-removed`, beside the old `x-missing` and `x-default` of released folders.
+    - The Closure bug is fixed here: KBN-20261229-30af.
+
+    ## Done when
+
+    - [ ] The reader fills defaults from a config/v1 sample using the x-nw- names.
+    - [ ] KBN-20261229-30af is Done.
+    - [ ] CI is green.
+  links:
+    depends_on: [KBN-20261229-30af]

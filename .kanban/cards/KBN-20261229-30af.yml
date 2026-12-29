@@ -9,7 +9,7 @@ spec:
   column: backlog
   order: 0.9999999997671694
   summary: 'reader.Load + Fill fails on mankit/v5 and v7 notice: Closure leaves out what question/v2 needs.'
-  tags: [bug, 'product:contracts', 'epic:default-values']
+  tags: [bug, 'product:contracts', 'epic:app-settings', 'feature:reader-x-nw']
   work:
     agent: claude-opus-5-5
   description: |
