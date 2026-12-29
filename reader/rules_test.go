@@ -401,6 +401,31 @@ func TestNullKeyReadsAsMissingInMankitV7(t *testing.T) {
 	}
 }
 
+// In mankit/v7 app-config a set to null takes the key out, and a key written null inside the value set reads as missing, so neither changes a config where the key is missing.
+func TestChangesReadsANullSetAsMissingInMankitV7(t *testing.T) {
+	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		name, pointer string
+		value         any
+	}{
+		{"a set to null", "/spec/notify.toast.time", json.RawMessage(`null`)},
+		{"a map with a null key", "/spec", map[string]any{"notify.toast.time": nil}},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			changed, err := appConfig.Changes([]byte(`{"spec":{}}`), nil, c.pointer, c.value, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if changed {
+				t.Errorf("Changes %s to %v: got true, want false", c.pointer, c.value)
+			}
+		})
+	}
+}
+
 // designer/v9 app-config reads an empty (null) projects, and a project's empty sample, as left out: projects reads as none, and no null is kept.
 func TestNullProjectsReadsAsMissingInDesignerV9(t *testing.T) {
 	appConfig, err := reader.Load("designer/v9/app-config.schema.json")

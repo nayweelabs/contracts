@@ -10,7 +10,7 @@
 //
 // Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a filled field is left out where a not of the schemas holding for its object refuses it, but no other keyword is judged, nor a not on an object holding it, so a field such a not refuses is still filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else; a $dynamicAnchor is taken from the root's file, else where its $dynamicRef names it, never from a file between them, and New refuses one in a file between them, as it would be read nowhere; a plain $ref names an $anchor, never a $dynamicAnchor; no anchor is looked for in an enum, const, examples or default value.
 //
-// Empty keys: a schema on emptyIsMissing says its files' keys may be written empty (null), as a YAML key with nothing under it is, and read as left out (an app's config.yaml, mankit/v4 app-config and the ones built on it). For such a schema the reader takes out every key written null, at any depth, inside list entries too, before it reads the thing, so Fill, Full, Value, Changes and Same read the key as missing and its rule sees it missing too. A null list entry is no key and is kept. Every other schema gives null its own meaning, so a null there is read as written.
+// Empty keys: a schema on emptyIsMissing says its files' keys may be written empty (null), as a YAML key with nothing under it is, and read as left out (an app's config.yaml, mankit/v4 app-config and the ones built on it). For such a schema the reader takes out every key written null, at any depth, inside list entries too, before it reads the thing, so Fill, Full, Value, Changes and Same read the key as missing and its rule sees it missing too. A null list entry is no key and is kept. Every other schema gives null its own meaning, so a null there is read as written. A schema is matched by its root's file address, as New is given it, against the listed $ids: Load of a listed file matches, with a fragment too, while another file, or a listed file given to New at another address, does not. Any depth holds while no listed schema gives a null below its top a meaning of its own; one that does needs its own reading before it is listed.
 //
 // Inputs: what Fill, Full, Changes, MoveUp and Value give depends only on the thing, its schema, the up Step that Fill, Changes, MoveUp and Value take, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. The Step is contracts' own upgrade steps (such as UpgradeDesignerV8), run in turn for an older thing, never product logic. Around holds data only, never a func, and Readings holds JSON values only, what encoding/json decodes into an any (map[string]any, []any, string, float64 or json.Number, bool, nil), never a Go type of a product, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
 //
@@ -78,8 +78,8 @@ type Schema struct {
 	mu       sync.Mutex
 	compiled map[place]*jsonschema.Schema
 	patterns map[string]*regexp.Regexp
-	// emptyIsMissing is whether the root's file is on emptyIsMissing, so a key written null reads as left out
-	emptyIsMissing bool
+	// readsEmptyAsMissing is whether the root's file is on emptyIsMissing, so a key written null reads as left out
+	readsEmptyAsMissing bool
 }
 
 // emptyIsMissing is the schema files, by their $id, whose descriptions say a key written empty (null) reads the same as left out; the one home of that list, which TestEmptyIsMissingMatchesTheDescriptions ties to the descriptions both ways.
@@ -118,7 +118,7 @@ func New(root string, schemas map[string]json.RawMessage) (*Schema, error) {
 		return nil, fmt.Errorf("%s: %w", root, err)
 	}
 	s.root = place{file, pointer}
-	s.emptyIsMissing = slices.Contains(emptyIsMissing, file)
+	s.readsEmptyAsMissing = slices.Contains(emptyIsMissing, file)
 	if _, err := s.node(s.root); err != nil {
 		return nil, err
 	}
@@ -199,7 +199,7 @@ func (s *Schema) Value(thing []byte, up Step, pointer string, around Around) (va
 	return jsonptr.At(v, pointer)
 }
 
-// Changes is whether setting the field at pointer to value changes what thing reads as, as Fill reads it with up: the thing as Fill reads it before the set against the thing as Fill reads it after, as Same compares them. A set to the value the field already reads as, written or by its default, writes nothing, so the file stays still. A nil value stands for taking the field out, so taking out a missing field, or one written with its default's value, changes nothing; setting a field x-missing: none marks to none (an empty list or map) changes nothing where it reads as none already. A set inside a missing object or list makes it. A malformed pointer is an error.
+// Changes is whether setting the field at pointer to value changes what thing reads as, as Fill reads it with up: the thing as Fill reads it before the set against the thing as Fill reads it after, as Same compares them. A set to the value the field already reads as, written or by its default, writes nothing, so the file stays still. A nil value stands for taking the field out, so taking out a missing field, or one written with its default's value, changes nothing; where a key written null reads as missing (Empty keys above), a value that is JSON null takes the field out too, and a key written null inside the value is taken out of it, as Fill would read it; setting a field x-missing: none marks to none (an empty list or map) changes nothing where it reads as none already. A set inside a missing object or list makes it. A malformed pointer is an error.
 func (s *Schema) Changes(thing []byte, up Step, pointer string, value any, around Around) (bool, error) {
 	tokens, err := jsonptr.Tokens(pointer)
 	if err != nil {
@@ -213,11 +213,11 @@ func (s *Schema) Changes(thing []byte, up Step, pointer string, value any, aroun
 	if err != nil {
 		return false, fmt.Errorf("the value: %w", err)
 	}
-	want, err := decode(text)
+	want, err := s.decode(text)
 	if err != nil {
 		return false, fmt.Errorf("the value: %w", err)
 	}
-	after, err := put(clone(before), tokens, want, value == nil)
+	after, err := put(clone(before), tokens, want, value == nil || (s.readsEmptyAsMissing && want == nil))
 	if err != nil {
 		return false, fmt.Errorf("%s: %w", pointer, err)
 	}
@@ -379,7 +379,7 @@ func (s *Schema) read(thing []byte, up Step) (any, error) {
 // decode is thing decoded, each key written null taken out where the schema reads an empty key as left out.
 func (s *Schema) decode(thing []byte) (any, error) {
 	v, err := decode(thing)
-	if err != nil || !s.emptyIsMissing {
+	if err != nil || !s.readsEmptyAsMissing {
 		return v, err
 	}
 	leaveOutEmpty(v)

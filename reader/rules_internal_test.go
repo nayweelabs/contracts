@@ -62,8 +62,8 @@ func TestNotifyTablesMatchMankitV7AppConfig(t *testing.T) {
 	}
 }
 
-// saysEmptyIsMissing is how a schema's description says a key written empty (null) reads the same as left out, in each wording the schemas use.
-var saysEmptyIsMissing = regexp.MustCompile(`(?i)empty \(null\)[^.]*(read as left out|reads the same as missing|takes its default)|reads an empty one as left out`)
+// saysEmptyIsMissing is how a schema's description says a key written empty (null) reads the same as left out, in each wording the schemas use, matched within the whole description, so a dotted key such as queue.wait between the two parts hides nothing.
+var saysEmptyIsMissing = regexp.MustCompile(`(?is)empty \(null\).*(read as left out|reads the same as missing|takes its default)|reads an empty one as left out`)
 
 // emptyIsMissing is every schema file whose descriptions say a key written empty reads as left out, and no other, so a new schema that says so cannot be missed.
 func TestEmptyIsMissingMatchesTheDescriptions(t *testing.T) {
