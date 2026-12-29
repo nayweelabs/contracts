@@ -98,7 +98,7 @@
           "$ref": "#/$defs/placeWord"
         },
         "notify.arrange.undo.kind": {
-          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast.",
+          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast. It is the display of every message of meaning undo (mankit/v5 notice meaning), Arrange, Tidy or a group alike, which notify.as.undo.show never maps.",
           "$ref": "#/$defs/displayKind"
         },
         "notify.arrange.undo.place": {
@@ -159,7 +159,7 @@
       },
       "patternProperties": {
         "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
-          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning; a meaning no key maps takes notify.as.fallback.",
+          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning; a meaning no key maps takes notify.as.fallback. notify.as.undo.show matches but is not read: a message of meaning undo shows as notify.arrange.undo.* say.",
           "$ref": "#/$defs/displayKind"
         }
       },
