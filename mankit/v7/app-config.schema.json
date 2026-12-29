@@ -282,7 +282,7 @@
           "default": "bottom-right"
         },
         "notify.arrange.undo.kind": {
-          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast.",
+          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast. It is the display of every message of meaning undo (mankit/v7 notice meaning), Arrange, Tidy or a group alike, which notify.as.undo.show never maps.",
           "enum": [
             "question",
             "toast",
@@ -355,7 +355,7 @@
       },
       "patternProperties": {
         "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
-          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning. Empty, a meaning no key maps is shown as notify.as.fallback's word is (warning when empty); when that word maps to no kind, as warning is (standard when empty); when even that maps to none, as standard. Only the kind is given so: the app's log line says the message fell back. The five named keys, notify.as.question.show, notify.as.success.show, notify.as.info.show, notify.as.warning.show and notify.as.error.show, also match this pattern but take their own default, as a key's properties entry comes first.",
+          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning. Empty, a meaning no key maps is shown as notify.as.fallback's word is (warning when empty); when that word maps to no kind, as warning is (standard when empty); when even that maps to none, as standard. Only the kind is given so: the app's log line says the message fell back. The five named keys, notify.as.question.show, notify.as.success.show, notify.as.info.show, notify.as.warning.show and notify.as.error.show, also match this pattern but take their own default, as a key's properties entry comes first. notify.as.undo.show matches too but is not read: a message of meaning undo shows as notify.arrange.undo.* say.",
           "$ref": "#/$defs/displayKind",
           "x-default": "notify-show-by-fallback"
         }
