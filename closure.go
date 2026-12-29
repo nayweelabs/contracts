@@ -9,17 +9,15 @@ import (
 	"go.naywee.com/contracts/v2/internal/jsonptr"
 )
 
-// Closure is the schema at p, a path in FS with an optional JSON pointer fragment (RFC 6901, percent-encoded as in a URI) such as designer/v3/defs.schema.json#/$defs/document, and every schema it reaches by $ref: root is the $id of p's file with the fragment, and schemas holds each reached file's text by its $id, and also by the released address a $ref names it by when that differs (CT-RULE-1 keeps such a $ref's text), so a reader follows every $ref without contracts. A fragment root reaches only what its part of the file reaches.
+// Closure is the schema at p, a path in FS with an optional JSON pointer fragment (RFC 6901, percent-encoded as in a URI) such as designer/v3/defs.schema.json#/$defs/document, and every schema it reaches by $ref: root is the $id of p's file with the fragment, and schemas holds each reached file's text by its $id, and also by the released address a $ref names it by when that differs (CT-RULE-1 keeps such a $ref's text), so a reader follows every $ref without contracts. A fragment, the root's or a $ref's, reaches all that its whole file reaches, as a compiler compiles the whole file a part is in.
 func Closure(p string) (root string, schemas map[string]json.RawMessage, err error) {
-	f, pointer, root, err := address(p)
+	f, _, root, err := address(p)
 	if err != nil {
 		return "", nil, err
 	}
 	schemas = map[string]json.RawMessage{}
-	// A part is one place a $ref names: the walk follows what each part holds, so it takes no more than the root reaches.
-	type part struct{ address, pointer string }
-	walked := map[part]bool{}
-	todo := []part{{f.id, pointer}}
+	walked := map[string]bool{}
+	todo := []string{f.id}
 	for len(todo) > 0 {
 		at := todo[len(todo)-1]
 		todo = todo[:len(todo)-1]
@@ -27,36 +25,40 @@ func Closure(p string) (root string, schemas map[string]json.RawMessage, err err
 			continue
 		}
 		walked[at] = true
-		f, err := locate(at.address)
+		f, err := locate(at)
 		if err != nil {
 			return "", nil, err
 		}
-		schemas[at.address], schemas[f.id] = f.text, f.text
+		schemas[at], schemas[f.id] = f.text, f.text
 		doc, err := f.doc()
 		if err != nil {
 			return "", nil, err
-		}
-		node, err := point(doc, at.pointer)
-		if err != nil {
-			return "", nil, fmt.Errorf("%s#%s: %w", f.path, at.pointer, err)
 		}
 		base, err := url.Parse(f.id)
 		if err != nil {
 			return "", nil, fmt.Errorf("%s: %w", f.path, err)
 		}
-		for _, ref := range refs(node, nil) {
+		for _, ref := range refs(doc, nil) {
 			r, err := url.Parse(ref)
 			if err != nil {
 				return "", nil, fmt.Errorf("%s: $ref %s: %w", f.path, ref, err)
 			}
 			u := base.ResolveReference(r)
-			next := part{pointer: u.Fragment}
+			pointer := u.Fragment
 			u.Fragment, u.RawFragment = "", ""
-			next.address = u.String()
-			if _, err := locate(next.address); err != nil {
+			next, err := locate(u.String())
+			if err != nil {
 				return "", nil, fmt.Errorf("%s: $ref %s: %w", f.path, ref, err)
 			}
-			todo = append(todo, next)
+			// the part a $ref names must be there, though the walk takes its whole file
+			nextDoc, err := next.doc()
+			if err != nil {
+				return "", nil, err
+			}
+			if _, err := point(nextDoc, pointer); err != nil {
+				return "", nil, fmt.Errorf("%s: $ref %s: %w", f.path, ref, err)
+			}
+			todo = append(todo, u.String())
 		}
 	}
 	return root, schemas, nil

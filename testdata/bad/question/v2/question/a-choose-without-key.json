@@ -1,0 +1,29 @@
+{
+  "apiVersion": "naywee/contracts/question/v2",
+  "kind": "Question",
+  "source": {
+    "name": "bakery",
+    "app": "designer",
+    "version": "9.9.0",
+    "contract": "v2"
+  },
+  "data": {
+    "id": "q7Hk2mPz9LwX4cVb",
+    "action": "settings",
+    "system": false,
+    "style": "choose",
+    "detail": "The file is from an older app form. Pick how to read the theme.",
+    "options": [
+      {
+        "id": "light",
+        "label": "Light"
+      },
+      {
+        "id": "dark",
+        "label": "Dark"
+      }
+    ],
+    "suggested": "light"
+  },
+  "errors": []
+}
