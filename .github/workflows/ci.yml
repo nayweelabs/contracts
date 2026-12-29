@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        # Every tag, for the default history check (D884).
+        with:
+          fetch-depth: 0
       # Actions cache save hangs on our self-hosted runners; Go's module cache stays on the runner.
       - uses: actions/setup-go@v6
         with:

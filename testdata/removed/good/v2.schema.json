@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/removed/boxes/config/v2/config.schema.json",
+  "description": "An invented app's settings file, its second major: serve.browser takes serve.open's place.",
+  "type": "object",
+  "properties": {
+    "spec": { "$ref": "#/$defs/spec" }
+  },
+  "$defs": {
+    "spec": {
+      "description": "The app's keys, written flat, dot and all.",
+      "type": "object",
+      "properties": {
+        "theme": { "description": "The page's colours.", "enum": ["light", "dark"], "default": "light" }
+      },
+      "allOf": [
+        {
+          "properties": {
+            "serve.browser": { "description": "The browser serve opens a page in; none opens no page.", "type": "string", "x-nw-missing": "none" },
+            "size": { "description": "How big each box is drawn.", "enum": ["small", "large"], "default": "large" }
+          }
+        }
+      ]
+    }
+  },
+  "x-nw-removed": { "serve.open": { "by": "serve.browser", "in": "config/v2" } }
+}
