@@ -26,7 +26,7 @@ spec:
     CT-RULE-1 allows a new word in an open word field in place, as a minor. meaning is an open word field (a pattern), so this changes descriptions only; no field, type or value list changes.
 
     - mankit/v5 and mankit/v7 notice.schema.json: meaning names `undo` as a known word: it offers to undo what the person just did (Arrange, Tidy, a group), shown as notify.arrange.undo.* say, never through notify.as.undo.show, which is not read for it; the Undo button is the page's to draw, as no field on the wire carries it.
-    - mankit/v5 and mankit/v7 app-config.schema.json: notify.arrange.undo.kind says it is the display of every message of meaning undo; the notify.as.<word>.show pattern says notify.as.undo.show matches but is not read.
+    - mankit/v5 and mankit/v7 app-config.schema.json, and mankit/config/v1 config.schema.json (which mirrors v7, so designer/config/v1 follows): notify.arrange.undo.kind says it is the display of every message of meaning undo; the notify.as.<word>.show pattern says notify.as.undo.show matches but is not read.
     - More samples: testdata/good/mankit/v5/notice/an-undo-after-tidy.json, testdata/good/mankit/v5/notice.shown/an-undo-toast.json, testdata/good/mankit/v7/notice.shown/an-undo-toast.json.
     - notify.as.undo.show stays a valid key: refusing it would narrow values, a new major.
 
