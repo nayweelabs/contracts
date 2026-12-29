@@ -67,7 +67,7 @@
           "$ref": "#/$defs/displayKind"
         },
         "notify.as.fallback": {
-          "description": "The meaning a message takes when its sender gives none, or one no notify.as.<word>.show maps, so it is still shown; its log line says it was shown so. An open word, the meaning words' form; the app refuses a meaning it cannot show, by its code, when it reads the settings, and keeps the last good value. Known words: question, success, info, warning, error. Empty is the default, warning.",
+          "description": "The meaning a message takes when its sender gives none, or one no notify.as.<word>.show maps, so it is still shown; its log line says it was shown so. An open word, the meaning words' form; the app refuses a meaning it cannot show, by its code, when it reads the settings, and keeps the last good value. undo is never a fallback, as only its sender offers an undo, so the app refuses it here. Known words: question, success, info, warning, error. Empty is the default, warning.",
           "type": [
             "string",
             "null"
