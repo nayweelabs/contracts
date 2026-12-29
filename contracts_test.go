@@ -365,7 +365,7 @@ func sortedKeys(set map[string]bool) []string {
 
 func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 	c := compiler(t)
-	// A released catalog takes no new message (CT-RULE-1), so a folder may add a catalog file that refers to it.
+	// A new message in a folder's catalog is a minor, in place (CT-RULE-1); a folder may also add a catalog file that refers to another, as designer/v7 did.
 	catalogs, _ := filepath.Glob("*/*/*.asyncapi.yaml")
 	if len(catalogs) == 0 {
 		t.Fatal("no events catalog found")

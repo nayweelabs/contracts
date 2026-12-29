@@ -90,8 +90,8 @@ func TestDefaultMarkersInNewVersions(t *testing.T) {
 	}
 }
 
-// markerKeys are CT-RULE-7's three markers, each saying what a reader uses for a missing optional field.
-var markerKeys = []string{"default", "x-missing", "x-default"}
+// markerKeys are CT-RULE-7's three markers, each saying what a reader uses for a missing optional field, with the names of major versions written before x-nw- (CT-RULE-7).
+var markerKeys = []string{"default", "x-nw-missing", "x-nw-default", "x-missing", "x-default"}
 
 // The keywords the walk follows, by what their schemas hold for: every allOf schema and $ref target holds with the schema it is in; a oneOf, anyOf, then or else schema, or a dependentSchemas entry, holds only sometimes and may add fields of its own; the rest hold for the values inside it. if and not are left out, as they test fields and never declare one.
 var (
@@ -388,15 +388,17 @@ func (c *markerCheck) value(always, branch, fresh []schema, deferred []string) e
 			}
 		}
 		for _, pattern := range sortedNames(asMap(s.node["patternProperties"])) {
-			// a pattern's key is never asked by name, so only its x-default is checked here: the rule must be one contracts has
+			// a pattern's key is never asked by name, so only its x-nw-default or x-default is checked here: the rule must be one contracts has
 			set, err := c.together(s.at("patternProperties", pattern))
 			if err != nil {
 				return err
 			}
 			for _, x := range set {
-				if v, ok := x.node["x-default"]; ok && x.own {
-					if rule, ok := v.(string); !ok || !slices.Contains(reader.Rules(), rule) {
-						c.problem("%s: x-default of the pattern %q names %v, which is no rule in contracts (%s)", x.place, pattern, v, strings.Join(reader.Rules(), ", "))
+				for _, key := range []string{"x-nw-default", "x-default"} {
+					if v, ok := x.node[key]; ok && x.own {
+						if rule, ok := v.(string); !ok || !slices.Contains(reader.Rules(), rule) {
+							c.problem("%s: %s of the pattern %q names %v, which is no rule in contracts (%s)", x.place, key, pattern, v, strings.Join(reader.Rules(), ", "))
+						}
 					}
 				}
 			}
@@ -468,23 +470,23 @@ func (c *markerCheck) field(name string, declared []schema, required bool, selfR
 		keys = refused
 		c.problem("%s: the required field %q has %s (at %s); a required field has no marker", at, name, strings.Join(keys, ", "), strings.Join(marked, ", "))
 	case !required && len(marks) == 0:
-		c.problem("%s: the optional field %q has no marker; give it one of default, x-missing: none or x-default", at, name)
+		c.problem("%s: the optional field %q has no marker; give it one of default, x-nw-missing: none or x-nw-default", at, name)
 	case !required && len(marks) > 1:
 		c.problem("%s: the optional field %q has %d markers (%s); it takes exactly one", at, name, len(marks), strings.Join(keys, ", "))
 	}
 	for _, m := range marks {
 		switch m.key {
-		case "x-missing":
+		case "x-nw-missing", "x-missing":
 			if m.value != "none" {
-				c.problem("%s: x-missing of %q is %v; it is only ever none", m.at, name, m.value)
+				c.problem("%s: %s of %q is %v; it is only ever none", m.at, m.key, name, m.value)
 			}
-		case "x-default":
+		case "x-nw-default", "x-default":
 			if rule, ok := m.value.(string); !ok || !slices.Contains(reader.Rules(), rule) {
-				c.problem("%s: x-default of %q names %v, which is no rule in contracts (%s)", m.at, name, m.value, strings.Join(reader.Rules(), ", "))
+				c.problem("%s: %s of %q names %v, which is no rule in contracts (%s)", m.at, m.key, name, m.value, strings.Join(reader.Rules(), ", "))
 			}
 		case "default":
 			if empty(m.value) {
-				c.problem("%s: the default of %q is empty; an empty value is x-missing: none", m.at, name)
+				c.problem("%s: the default of %q is empty; an empty value is x-nw-missing: none", m.at, name)
 				continue
 			}
 			s, err := c.compiler.Compile(m.decl.file + "#" + (&url.URL{Fragment: m.decl.pointer}).EscapedFragment())
@@ -500,7 +502,7 @@ func (c *markerCheck) field(name string, declared []schema, required bool, selfR
 	return nil
 }
 
-// empty is whether v is no value, an empty list or an empty map, which CT-RULE-7 writes as x-missing: none.
+// empty is whether v is no value, an empty list or an empty map, which CT-RULE-7 writes as x-nw-missing: none.
 func empty(v any) bool {
 	switch v := v.(type) {
 	case nil:
