@@ -1,0 +1,39 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "CommandSchema",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "What note list prints with -o json.",
+    "type": "object",
+    "required": [
+      "apiVersion",
+      "kind",
+      "data"
+    ],
+    "properties": {
+      "apiVersion": {
+        "description": "The answer's form.",
+        "const": "naywee/acme-app/app/v4"
+      },
+      "kind": {
+        "description": "Always NoteList.",
+        "const": "NoteList"
+      },
+      "data": {
+        "description": "The notes.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "description": "A note's title."
+        }
+      }
+    }
+  },
+  "errors": []
+}

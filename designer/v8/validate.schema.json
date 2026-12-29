@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/validate.schema.json",
+  "title": "validate",
+  "description": "What design check found: how many files it checked and its warnings. Each problem is an error of the envelope and makes the exit code non-zero, so a reader decides by the errors and shows the warnings. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Validate, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Validate"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's validate answer (designer/v6/validate.schema.json).",
+          "type": "object",
+          "properties": {
+            "files": {
+              "description": "How many files were checked, so a person sees the check covered the design.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "warnings": {
+              "description": "Each warning, in words for people, the lines the text form prints; a warning stops nothing and leaves the exit code alone, so it sits here and not with the errors.",
+              "type": "array",
+              "items": {
+                "description": "One warning.",
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "files",
+            "warnings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/look-draft.schema.json",
+  "title": "look draft",
+  "description": "One look not yet written, from look create --dry-run and look edit --dry-run with -o json (POST …/designs/{design}/looks and PATCH …/designs/{design}/looks/{key} with dry-run): the look as look show would answer it once written, how every thing that would wear it would be drawn, and what Save would write, so a page shows a draft live and resolves nothing itself. Nothing is written. New in contract v7 (designer/app/v7); in contract v8 (designer/app/v8) the same, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always LookDraft, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "LookDraft"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The draft: the look, the things that would wear it and what Save would write.",
+          "type": "object",
+          "properties": {
+            "look": {
+              "description": "The look as look show would answer it once written (designer/v7 look's data): its row, its own parts and its resolved parts. An edit names the look's own id, so look.path and writes.files are what Save writes. A create's dry run draws an id that only names the draft; Save draws its own, so for a create look.path, writes.files and the wearers' applied name the draft's id and not the saved file.",
+              "$ref": "look.schema.json#/allOf/1/properties/data"
+            },
+            "wears": {
+              "description": "Every block, group and line that would wear the look once written, drawn as the Board would draw it then (designer/v7 board's styles: per view, then by the thing's id). A thing wears the look when the look is in any step of its drawn style: directly, by a rule or its own pick, or as the base of a look it wears, since both change how it draws. The draft changes no one's choice of look, so this lists every thing wearing the look as it draws with the draft and none drop out. A view no wearer is drawn in is left out, and with no wearer the map is empty. A page swaps these things' drawn style for the draft's and resolves nothing.",
+              "$ref": "board.schema.json#/allOf/1/properties/data/properties/styles"
+            },
+            "writes": {
+              "description": "What Save would write, so the text dry run and this answer say the same.",
+              "type": "object",
+              "properties": {
+                "files": {
+                  "description": "Each file Save would write, in the order it would write them (designer/v7 defs written): the look's file look/<id>.yml, and definitions.yml when the draft names a raw colour there; after is the sha256 the file would have.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "defs.schema.json#/$defs/written"
+                  },
+                  "minItems": 1
+                },
+                "said": {
+                  "description": "Each line the text dry run says before its files, without its dry-run mark, such as a raw colour it would name in definitions.yml colors or the built-in look the draft would replace; empty when it says none.",
+                  "type": "array",
+                  "items": {
+                    "description": "One line, as the text dry run prints it without its dry-run mark.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "files",
+                "said"
+              ],
+              "additionalProperties": false
+            },
+            "contrast": {
+              "description": "The pairs of the draft look that are hard to read, as Go measures them (WCAG 2.x contrast ratio), so the Look Designer shows them and works nothing out: each colour part laid on the fill that falls below what it needs, in light or dark. The colours are the draft look's resolved parts (data.look.resolved, its bases followed); a pair is listed only when the resolved look has both the part and a fill, so a look with no fill resolved lists none. Go always writes it in contract v8; empty when every pair is readable. An answer stepped up from v7 (UpgradeDesignerV8 adds nothing) has none and is read as empty, so a page shows no warnings, as it did with v7.",
+              "type": "array",
+              "items": {
+                "description": "One pair that is hard to read: a colour part on the fill, in one mode.",
+                "type": "object",
+                "properties": {
+                  "part": {
+                    "description": "The colour part read on the fill: text-color for the text, icon-color for the icon.",
+                    "enum": [
+                      "text-color",
+                      "icon-color"
+                    ]
+                  },
+                  "on": {
+                    "description": "The part it is read on: always fill, the look's fill.",
+                    "const": "fill"
+                  },
+                  "color": {
+                    "description": "The part's colour by name, as the draft look's resolved parts write it (data.look.resolved, its bases followed; defs colorName).",
+                    "$ref": "defs.schema.json#/$defs/colorName"
+                  },
+                  "fill": {
+                    "description": "The fill's colour by name, as the draft look's resolved parts write it (data.look.resolved, its bases followed; defs colorName).",
+                    "$ref": "defs.schema.json#/$defs/colorName"
+                  },
+                  "mode": {
+                    "description": "The theme mode the pair was measured in, light or dark, as a colour name has one tone in each.",
+                    "enum": [
+                      "light",
+                      "dark"
+                    ]
+                  },
+                  "ratio": {
+                    "description": "The WCAG 2.x contrast ratio of colour on fill in that mode, rounded down (cut) to two decimals, so a true 4.496 is written 4.49. A pair is listed when its true ratio is under needs, as WCAG does not round the threshold; cutting keeps a listed ratio under needs too.",
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 21
+                  },
+                  "needs": {
+                    "description": "The ratio the pair needs to be readable: 4.5 for text-color, 3 for icon-color.",
+                    "enum": [
+                      4.5,
+                      3
+                    ]
+                  }
+                },
+                "required": [
+                  "part",
+                  "on",
+                  "color",
+                  "fill",
+                  "mode",
+                  "ratio",
+                  "needs"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "part": {
+                          "const": "text-color"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "needs": {
+                          "const": 4.5
+                        },
+                        "ratio": {
+                          "exclusiveMaximum": 4.5
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "part": {
+                          "const": "icon-color"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "needs": {
+                          "const": 3
+                        },
+                        "ratio": {
+                          "exclusiveMaximum": 3
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "x-missing": "none"
+            }
+          },
+          "required": [
+            "look",
+            "wears",
+            "writes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

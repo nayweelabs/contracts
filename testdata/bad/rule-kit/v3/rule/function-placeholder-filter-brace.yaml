@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: open-questions
+spec:
+  given: Card
+  when: always
+  then:
+    - notify:
+        text: "{links.about.Question[status=a}{b] | nwfn.count}"

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v7/project-upgrade-report.schema.json",
+  "title": "project upgrade report",
+  "description": "The body of POST /api/projects/{project}/upgrade, what nw-designer project migrate sends the running board about the upgrade of that project, so the board shows the run live in Console → Events (D473, D474): either a step, each as it happens, which the board sends on as designer.upgrade.stepped, or, when the run did its work, the report at the end, which the board sends on as designer.project.upgraded. A refused run sends no report: it ends at its refused step, and the board sends no designer.project.upgraded for it. Every body of one run comes with the command's one trace id in the request's traceparent header (W3C Trace Context), never in here, and the board's events carry it as their traceparent, so the whole run reads as one trace. The board answers 202 Accepted once it has taken the body; it refuses on envelope/v3 with designer's codes bad_request, for a body not of this shape, and not_found, for a project it does not serve, as problem/v2 answers them (contracts ReasonOf). No apiVersion: it is a request body, and the path names its form. New in contract v7 (designer/app/v7).",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/step"
+    },
+    {
+      "$ref": "#/$defs/report"
+    }
+  ],
+  "$defs": {
+    "step": {
+      "description": "One step of the run, as it happens.",
+      "type": "object",
+      "required": [
+        "kind",
+        "step"
+      ],
+      "properties": {
+        "kind": {
+          "description": "Always step, so the board tells a step from the report without guessing by fields.",
+          "const": "step"
+        },
+        "step": {
+          "description": "The step, as the migrate stream sends it (designer/v7 project-migrate-step).",
+          "$ref": "project-migrate-step.schema.json"
+        }
+      },
+      "additionalProperties": false
+    },
+    "report": {
+      "description": "The run's report, sent once, last, and only when the run did its work.",
+      "type": "object",
+      "required": [
+        "kind",
+        "status",
+        "data"
+      ],
+      "properties": {
+        "kind": {
+          "description": "Always report, so the board tells the report from a step without guessing by fields.",
+          "const": "report"
+        },
+        "status": {
+          "description": "How the run ended, as the HTTP status the board's migrate route would answer for it: a 2xx, 200 when it did what was asked. Never a refusal's status: a refused run ends at its refused step and sends no report.",
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 299
+        },
+        "data": {
+          "description": "The upgrade, as designer.project.upgraded's data says it (designer/v7 designer.project.upgraded), which the board sends on as that event.",
+          "$ref": "designer.project.upgraded.schema.json#/allOf/1/properties/data"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

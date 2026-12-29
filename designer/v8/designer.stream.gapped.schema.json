@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/designer.stream.gapped.schema.json",
+  "title": "stream gapped",
+  "description": "A board missed events and reloads its state; the shared shape of mankit/v5, on event/v2, sent by designer, so a board handles a gap the same way as every other app's client. In designer/v8 the same, still mankit/v5's shape on event/v2 (mankit's shapes take their markers in mankit's own new version); its own fields say what a reader uses when one is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../mankit/v5/stream.gapped.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the project e-designer serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always designer.stream.gapped (ADR-E2).",
+          "const": "designer.stream.gapped"
+        }
+      }
+    }
+  ]
+}

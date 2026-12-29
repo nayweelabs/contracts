@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: two-actions
+spec:
+  given: Card
+  when: onCreate
+  then:
+    - looks: warning
+      animate: blink

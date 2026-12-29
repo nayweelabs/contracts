@@ -1,0 +1,16 @@
+{
+  "apiVersion": "naywee/example/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "example"
+  },
+  "spec": {
+    "commands": [
+      {
+        "id": "open-shell",
+        "label": "Open a shell here",
+        "run": "sh"
+      }
+    ]
+  }
+}

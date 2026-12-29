@@ -1,0 +1,8 @@
+{
+  "event": "refused",
+  "text": "nothing was changed; next: update nw-designer, then run `nw-designer project migrate shop` again",
+  "design": "shop",
+  "step": "design files",
+  "file": "design.yml",
+  "next": "update"
+}

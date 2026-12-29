@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/reader/notify/notify.schema.json",
+  "description": "A settings object with mankit/v7 app-config's fallback keys and one other word, dog, written as a property, as Fill gives a missing field only a property names.",
+  "type": "object",
+  "properties": {
+    "notify.as.info.show": { "enum": ["question", "toast", "standard", null], "default": "toast" },
+    "notify.as.warning.show": { "enum": ["question", "toast", "standard", null], "default": "standard" },
+    "notify.as.fallback": { "type": ["string", "null"], "default": "warning" },
+    "notify.as.dog.show": { "enum": ["question", "toast", "standard", null], "x-default": "notify-show-by-fallback" }
+  }
+}

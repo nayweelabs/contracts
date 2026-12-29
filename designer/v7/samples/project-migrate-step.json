@@ -1,0 +1,9 @@
+{
+  "event": "step",
+  "text": "shop: links: 3 file(s): done (600ms)",
+  "design": "shop",
+  "step": "links",
+  "files": 3,
+  "state": "done",
+  "tookMs": 640
+}

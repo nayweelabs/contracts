@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: ready-to-done
+spec:
+  given: Card
+  when:
+    onChange: status ready ->
+  then:
+    - look: warning
+      for: 5s

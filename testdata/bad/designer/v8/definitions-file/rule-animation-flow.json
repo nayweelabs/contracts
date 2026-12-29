@@ -1,0 +1,15 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Definitions",
+  "metadata": {"id": "definitions"},
+  "spec": {
+    "rules": [
+      {
+        "id": "books-flow",
+        "description": "Flow is no animation (D679).",
+        "given": {"kind": "Block"},
+        "then": {"looks": "quiet", "animation": "flow"}
+      }
+    ]
+  }
+}

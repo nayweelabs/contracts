@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/location-list.schema.json",
+  "title": "location list",
+  "description": "The LocationList answer on envelope/v3 from mankit/v5 on. What it answers is mankit/v3's location-list.schema.json; its data is its own, since a place an app keeps a stream in, such as its events history or its log, also says how much space it uses and the most it may use (retention.*.size-mb, mankit/v5 app-config), so a page shows, for example, 41 MB of 200 MB. mankit/v4's LocationList is the answer before it, and meets this one with no change.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/location-list.schema.json#/allOf/1/properties/kind"
+        },
+        "data": {
+          "description": "One row per place, the app's config and data first, then its kept streams, then the app's own places.",
+          "type": "array",
+          "items": {
+            "description": "One place.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "description": "Names the place for a program, which never reads the label: an open word, as each app may add places of its own. Known words: config (the app's config.yaml), data (the app's data folder), events (the folder of the app's events history, GET /api/events/history), logs (the folder of the app's log, GET /api/logs/history).",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "label": {
+                "description": "The place for people, as the table shows it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "description": "Where it is on this machine, absolute, so it opens from anywhere; for a secret such as a token, its path only, never its value.",
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^/"
+              },
+              "note": {
+                "description": "What the place holds, for people; absent when the label says enough.",
+                "type": "string",
+                "minLength": 1,
+                "x-missing": "none"
+              },
+              "usedBytes": {
+                "description": "How many bytes the place uses on disk now, every file in it counted, so a page shows how full a kept stream is; absent when the app does not measure the place, as for its config file.",
+                "type": "integer",
+                "minimum": 0,
+                "x-missing": "none"
+              },
+              "capBytes": {
+                "description": "The most bytes the place may use before the app removes its oldest records, its retention size-mb (mankit/v5 app-config) times 1048576 (a megabyte is 2^20 bytes), so a page shows usedBytes next to it; absent when the place has no cap, as for the app's data folder.",
+                "type": "integer",
+                "minimum": 0,
+                "x-missing": "none"
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

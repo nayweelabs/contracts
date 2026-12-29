@@ -1,0 +1,18 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Animation",
+  "metadata": {
+    "id": "3c8e1a5f7b2d4e6a9c0b1d3f5e7a9c2b",
+    "name": "ANI-2",
+    "title": "Loud blocked"
+  },
+  "spec": {
+    "base": "blocked",
+    "motion": "glow",
+    "speed": "fast",
+    "strength": "strong",
+    "repeat": "3-times",
+    "border-width": "thick",
+    "description": "Blocked, and shouting about it."
+  }
+}

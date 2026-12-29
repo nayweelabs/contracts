@@ -1,0 +1,51 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261228-3d55
+  title: Animation on rules and things in design v6 (N1b)
+  created_at: 2026-12-28T13:50:16.373Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: then.animation and ui-design.animation in design/v6
+  tags: [feature, 'product:contracts', 'epic:animations']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/animations/v6-animation-on-things
+  description: |
+    ## Why
+
+    MVP Animations (constitution KBN-20261224-9383), feature animate-field, step N1b of the new model (owner D671, D672, D679, D681). A rule or a box or link names `animation: <id>` beside its look. Plan: https://claude.ai/artifact/PNquLjTUj4YKaoSDGFrt2i
+
+    ## What
+
+    In design/v6 (designer/v8):
+
+    - A rule's `then` takes an optional `animation: <id>`, the animation id def from N1a.
+    - A box's or link's own `ui-design` takes an optional `animation: <id>`.
+    - Every v8 answer that copies a rule or ui-design (config, project facts, project list, design list, migrate, roundtrip) carries it.
+    - The step from app/v7 adds nothing, and the v7 down-answer drops both fields, as it drops margin, padding and linkedBy.
+    - Inline styles (stylePartsV6: a rule's then.looks, a thing's ui-design.styles and the board's overlays) lose pulse once `animation` is there, and the board's boxStyle.pulse goes with it.
+    - The samples and good and bad cases follow.
+
+    ## Done when
+
+    - [x] A rule and a box naming `animation` are valid in design/v6, and an animation of the wrong shape is refused.
+    - [x] Every answer that holds a rule or ui-design accepts it.
+    - [x] An inline style (a rule's then.looks, a thing's ui-design.styles, a board overlay) with pulse is refused in design/v6, and the board's boxStyle has no pulse.
+    - [ ] CI is green, and scotty's OK is on the PR.
+
+    ## Open
+
+    - After N1a, which defines the animation id.
+    - Low, from the #360 review: the drift test compares property names only, not the `not` refusals; nothing drifts today because both sides use styleParts.
+    - Found in the #370 review, outside this card: designer/v8 defs ruleForEvent asks for `then.styles`, which ruleThenWritten never holds, so an event rule with looks or an animation is never asked for `for`. Named to jarvis.
+    - D751 (jarvis): v8 ruleForEvent stays as it is. Go's checkEvents already drops an event rule's looks when it has no for, and designer/v9 rule-kit/v3 (epic/rules-gwt, contracts#337) carries the real check. No card.
+  links:
+    depends_on: [KBN-20261228-15df]
+  lifecycle:
+    active_at: 2026-12-28T15:39:38.402Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-28T16:04:34.661Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

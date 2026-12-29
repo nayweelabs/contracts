@@ -1,7 +1,9 @@
 name: ci
 
 on:
+  # A draft is skipped in each job and runs once it is marked ready.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -13,6 +15,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: local · linux
     runs-on: ubuntu-latest
     timeout-minutes: 20

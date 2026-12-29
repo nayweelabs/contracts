@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/good/v1/defs.schema.json",
+  "$defs": {
+    "link": {
+      "type": "object",
+      "required": ["to"],
+      "properties": {
+        "to": { "type": "string" },
+        "type": { "enum": ["about", "flow"], "x-default": "link-type-by-ends" }
+      }
+    },
+    "size": { "enum": ["small", "medium"], "default": "medium" },
+    "unused": {
+      "type": "object",
+      "properties": { "count": { "type": "integer", "minimum": 0, "default": 0 } }
+    }
+  }
+}

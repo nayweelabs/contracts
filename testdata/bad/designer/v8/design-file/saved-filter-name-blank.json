@@ -1,0 +1,126 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Design",
+  "metadata": {
+    "id": "lending",
+    "title": "Lending library"
+  },
+  "spec": {
+    "purpose": "architecture",
+    "description": "How the lending library takes a loan and sends a reminder.",
+    "implementation": {
+      "root": "src"
+    },
+    "focus": {
+      "items": [
+        "0e26162d7dca515e3238f80e7eea946f",
+        "9bcccaab5ee86bc6d675cf9ca5e710a4"
+      ],
+      "note": "Reminders first, loans after.",
+      "since": "2026-03-01"
+    },
+    "board": {
+      "canvas": {
+        "theme": "light",
+        "routing": "curve",
+        "boxes": "components",
+        "releaseLanes": "rows",
+        "requestAxis": "member"
+      },
+      "display": {
+        "groupsOpen": true,
+        "allFindings": false,
+        "focus": true,
+        "follow": true,
+        "layout": "hexagon",
+        "hexagon": [
+          {
+            "label": "Core",
+            "roles": "handler"
+          },
+          {
+            "label": "Edges",
+            "roles": [
+              "interface",
+              "adapter"
+            ],
+            "arc": "top"
+          }
+        ],
+        "spacing": {
+          "tidy": 0.8
+        }
+      },
+      "views": {
+        "context": {
+          "title": "Context",
+          "question": "Who uses the library?",
+          "draws": [
+            "Block",
+            "Group"
+          ]
+        },
+        "loans": {
+          "title": "Loans",
+          "draws": "Flow",
+          "filter": {
+            "query": "status:todo,doing",
+            "dim": true
+          }
+        }
+      },
+      "filters": [
+        {
+          "name": "  ",
+          "query": "status:todo,doing"
+        },
+        {
+          "name": "not done",
+          "query": "-status:done",
+          "dim": true
+        }
+      ],
+      "ui": {
+        "node": {
+          "default": {
+            "parts": [
+              "kindBadge",
+              "icon",
+              "title",
+              "labels"
+            ]
+          },
+          "block": {
+            "parts": [
+              "title",
+              "status",
+              "findings"
+            ]
+          }
+        },
+        "inspector": {
+          "default": [
+            "values",
+            "links",
+            "body"
+          ],
+          "block": {
+            "fields": [
+              "values",
+              "status"
+            ],
+            "links": [
+              "links"
+            ],
+            "flows": [
+              "flows"
+            ],
+            "drawn": [
+              "labels"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

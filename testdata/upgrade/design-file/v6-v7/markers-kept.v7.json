@@ -1,0 +1,35 @@
+{
+  "apiVersion": "naywee/designer/design/v7",
+  "kind": "Markers",
+  "metadata": {
+    "id": "markers"
+  },
+  "spec": {
+    "markers": [
+      {
+        "description": "how many questions still wait on a shelf",
+        "id": "open-questions",
+        "linked": {
+          "kind": "Question"
+        },
+        "marker": {
+          "color": "warn",
+          "icon": "question",
+          "place": "border"
+        }
+      },
+      {
+        "id": "loans",
+        "linked": {
+          "look": "loan"
+        },
+        "marker": {
+          "place": "inside"
+        },
+        "on": {
+          "look": "branch"
+        }
+      }
+    ]
+  }
+}

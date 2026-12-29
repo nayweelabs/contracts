@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/roundtrip-report.schema.json",
+  "title": "roundtrip report",
+  "description": "What check roundtrip finds, from check roundtrip -o json: whether each flow comes back the same after e-designer writes it and reads it again. A flow that does not fails the check. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always RoundtripReport, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "RoundtripReport"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's roundtrip report answer (designer/v6/roundtrip-report.schema.json).",
+          "type": "object",
+          "properties": {
+            "flows": {
+              "description": "One per flow, in id order.",
+              "type": "array",
+              "items": {
+                "description": "One flow.",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "description": "The flow's id.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  },
+                  "name": {
+                    "description": "The flow's name, as the CLI shows it.",
+                    "$ref": "defs.schema.json#/$defs/resourceName"
+                  },
+                  "ok": {
+                    "description": "It came back the same.",
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "description": "Why not, an open word programs decide by (G-STACK-15); present exactly when ok is false. Known words: refused: e-designer would not write it again, or could not read it back; changed: it came back different from what was written.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$",
+                    "x-missing": "none"
+                  },
+                  "says": {
+                    "description": "The same for people; present exactly when reason is. Programs never decide by it.",
+                    "type": "string",
+                    "minLength": 1,
+                    "x-missing": "none"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "ok"
+                ],
+                "additionalProperties": false,
+                "if": {
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    }
+                  }
+                },
+                "then": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "reason"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "says"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "else": {
+                  "required": [
+                    "reason",
+                    "says"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "flows"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

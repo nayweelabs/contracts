@@ -1,0 +1,15 @@
+apiVersion: naywee/designer/design/v7
+kind: Definitions
+metadata:
+  id: definitions
+spec:
+  rules:
+    # stands in for the built-in rule of this id, which is read before every file
+    - id: overdue-books
+      description: A book past its due date draws as overdue.
+      given: Book
+      when: always
+      then:
+        look: warning
+    - id: overdue-books
+      enabled: false

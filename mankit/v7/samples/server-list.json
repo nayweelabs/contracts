@@ -1,0 +1,32 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "ServerList",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "5.0.0",
+    "contract": "v4"
+  },
+  "data": [
+    {
+      "answering": true,
+      "record": {
+        "apiVersion": "naywee/mankit/server/v2",
+        "kind": "Server",
+        "metadata": {
+          "addr": "127.0.0.1:7480",
+          "app": "acme-app",
+          "pid": 4242
+        },
+        "spec": {
+          "detached": true,
+          "log": "/home/user/.local/share/naywee/acme-app/servers/127.0.0.1-7480.log",
+          "name": "shop",
+          "startedAt": "2026-11-11T13:00:00Z",
+          "version": "5.0.0"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

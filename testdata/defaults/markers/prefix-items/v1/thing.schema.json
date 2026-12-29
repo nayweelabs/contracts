@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/prefix-items/v1/thing.schema.json",
+  "description": "A pair whose first entry has an unmarked optional field: prefixItems entries are walked too.",
+  "type": "array",
+  "prefixItems": [
+    { "type": "object", "properties": { "note": { "type": "string" } } },
+    { "type": "string" }
+  ]
+}

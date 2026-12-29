@@ -8,8 +8,10 @@ import (
 	"io"
 	"io/fs"
 	"net/url"
+	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"unicode"
 )
 
@@ -177,6 +179,192 @@ func UpgradeRuleKitRule(v1 []byte) ([]byte, error) {
 	}
 	doc["apiVersion"] = "naywee/rule-kit/rule/v2"
 	return encodeChecked(doc, "rule-kit/v2/rule.schema.json")
+}
+
+// ruleV3Codes is UpgradeRuleKitRuleV3's own code list: each reason code it refuses a rule with, and what rule-kit/v3 cannot say.
+// Comparing as text (N2) also changes what no code can catch, as it is in the event, not the rule: a rule's 7 no longer matches an event's 7.0, and a rule's false now matches an event's text "false", which v2 kept apart.
+var ruleV3Codes = map[string]string{
+	"null_data":    "a when.data value null: v2 matches only a field that is null, a v3 condition with no value holds when the field is there at all",
+	"not_value":    "a when.data text that starts with !: v3 reads it as not this value",
+	"star_value":   `a when.data text "*": v3 reads it as every value`,
+	"event_id":     "a placeholder {id}: the Event kind has no id fact (rule-kit/v3 defs eventFacts)",
+	"notify_word":  "a notify.as word that is not one of the meanings in rule-kit/v3 defs meaning",
+	"bad_template": "a text in an event action's data that is not a v2 template, so its placeholders cannot be moved",
+	"number_form":  "a when.data number not in its plain form (7.0, 1e3, -0): v2 matches it by value, v3 compares it as text, as written (N2), so it would stop matching the plain number",
+}
+
+// ruleV3Plain is a JSON number in its plain form: no exponent, no fraction ending in 0, no leading zero and no -0, so its text is the one v3 compares an event's number by.
+var ruleV3Plain = regexp.MustCompile(`^-?(0|[1-9][0-9]*)(\.[0-9]*[1-9])?$`)
+
+// RuleRefused is a rule UpgradeRuleKitRuleV3 cannot say in rule-kit/v3, with its reason code from the step's code list, so a reader skips that rule alone and logs the code (D417).
+type RuleRefused struct {
+	Code   string
+	Detail string
+}
+
+func (e *RuleRefused) Error() string {
+	return "rule-kit/v3 cannot say this rule (" + e.Code + "): " + e.Detail
+}
+
+func refuseRule(code, detail string) error {
+	return &RuleRefused{Code: code, Detail: detail + "; " + ruleV3Codes[code]}
+}
+
+// UpgradeRuleKitRuleV3 is the step from a rule file of naywee/rule-kit/rule/v2 to v3, by the design's 7.3 row for rule-kit: the thing is the event itself, so given.source becomes the given item Event.source and each when.data field the given item Event.data.<field>, in the order of their paths, and when.event becomes when: [ onEvent: <type> ].
+// A v1 file goes v1 to v2 (UpgradeRuleKitRule) to v3. Every placeholder becomes its Event path ({subject} is {Event.subject}, {data.number} is {Event.data.number}), in notify.text, run's args and env, and the texts of an event action's data. Values are kept as written; a when.data number is kept only in its plain form, as v3 compares it as text.
+// v2's defaults are written where v3's differ (CT-RULE-7): an event action with no data sends an empty object in v2, so it gets data: {}. A notify with no as keeps none, as v2's fallback is the product's and v3's is info.
+// A rule v3 cannot say is refused with a RuleRefused, its code one of ruleV3Codes.
+func UpgradeRuleKitRuleV3(old []byte) ([]byte, error) {
+	var head struct {
+		APIVersion string `json:"apiVersion"`
+	}
+	if json.Unmarshal(old, &head) == nil && head.APIVersion == "naywee/rule-kit/rule/v1" {
+		v2, err := UpgradeRuleKitRule(old)
+		if err != nil {
+			return nil, err
+		}
+		old = v2
+	}
+	if err := Validate("rule-kit/v2/rule.schema.json", old); err != nil {
+		return nil, fmt.Errorf("not a naywee/rule-kit/rule/v2 file: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(old, &doc); err != nil {
+		return nil, err
+	}
+	spec := doc["spec"].(map[string]any)
+	given := []any{map[string]any{"Event.source": spec["given"].(map[string]any)["source"]}}
+	when := spec["when"].(map[string]any)
+	data, _ := when["data"].(map[string]any)
+	fields := make([]string, 0, len(data))
+	for field := range data {
+		fields = append(fields, field)
+	}
+	sort.Strings(fields)
+	for _, field := range fields {
+		value := data[field]
+		text, isText := value.(string)
+		switch {
+		case value == nil:
+			return nil, refuseRule("null_data", "when.data."+field)
+		case isText && strings.HasPrefix(text, "!"):
+			return nil, refuseRule("not_value", "when.data."+field)
+		case isText && text == "*":
+			return nil, refuseRule("star_value", "when.data."+field)
+		}
+		if n, ok := value.(json.Number); ok && (!ruleV3Plain.MatchString(n.String()) || n.String() == "-0") {
+			return nil, refuseRule("number_form", "when.data."+field+" "+n.String())
+		}
+		given = append(given, map[string]any{"Event.data." + field: value})
+	}
+	spec["given"] = given
+	spec["when"] = []any{map[string]any{"onEvent": when["event"]}}
+	for _, item := range spec["then"].([]any) {
+		if err := ruleV3Action(item.(map[string]any)); err != nil {
+			return nil, err
+		}
+	}
+	doc["apiVersion"] = "naywee/rule-kit/rule/v3"
+	return encodeChecked(doc, "rule-kit/v3/rule.schema.json")
+}
+
+// ruleV3Action moves one v2 then item: its texts' placeholders to Event paths, notify.as kept only as a v3 meaning, and an event's missing data written as the empty object v2 sends.
+func ruleV3Action(item map[string]any) error {
+	if notify, ok := item["notify"].(map[string]any); ok {
+		if as, ok := notify["as"]; ok {
+			meaning, err := schemaAt("rule-kit/v3/defs.schema.json#/$defs/meaning")
+			if err != nil {
+				return err
+			}
+			if meaning.Validate(as) != nil {
+				return refuseRule("notify_word", fmt.Sprintf("notify.as %v", as))
+			}
+		}
+		text, err := ruleV3Template(notify["text"].(string))
+		if err != nil {
+			return err
+		}
+		notify["text"] = text
+	}
+	if run, ok := item["run"].(map[string]any); ok {
+		for _, key := range []string{"args", "env"} {
+			if values, ok := run[key]; ok {
+				moved, err := ruleV3Texts(values)
+				if err != nil {
+					return err
+				}
+				run[key] = moved
+			}
+		}
+	}
+	if event, ok := item["event"].(map[string]any); ok {
+		data, ok := event["data"]
+		if !ok {
+			data = map[string]any{}
+		}
+		moved, err := ruleV3Texts(data)
+		if err != nil {
+			return err
+		}
+		event["data"] = moved
+	}
+	return nil
+}
+
+// ruleV3Texts moves the placeholders of every text in v, at any depth.
+func ruleV3Texts(v any) (any, error) {
+	switch v := v.(type) {
+	case string:
+		return ruleV3Template(v)
+	case []any:
+		for i, item := range v {
+			moved, err := ruleV3Texts(item)
+			if err != nil {
+				return nil, err
+			}
+			v[i] = moved
+		}
+	case map[string]any:
+		for key, item := range v {
+			moved, err := ruleV3Texts(item)
+			if err != nil {
+				return nil, err
+			}
+			v[key] = moved
+		}
+	}
+	return v, nil
+}
+
+// ruleV3Template is a v2 template with each placeholder as its Event path; {{ and }} stay as written. The text is checked against rule-kit/v2 defs template first, so every { that is not {{ opens a v2 placeholder.
+func ruleV3Template(text string) (string, error) {
+	template, err := schemaAt("rule-kit/v2/rule.schema.json#/$defs/template")
+	if err != nil {
+		return "", err
+	}
+	if template.Validate(text) != nil {
+		return "", refuseRule("bad_template", fmt.Sprintf("%q", text))
+	}
+	var b strings.Builder
+	for i := 0; i < len(text); {
+		switch rest := text[i:]; {
+		case strings.HasPrefix(rest, "{{"), strings.HasPrefix(rest, "}}"):
+			b.WriteString(rest[:2])
+			i += 2
+		case rest[0] == '{':
+			end := strings.IndexByte(rest, '}')
+			name := rest[1:end]
+			if name == "id" {
+				return "", refuseRule("event_id", fmt.Sprintf("%q", text))
+			}
+			b.WriteString("{Event." + name + "}")
+			i += end + 1
+		default:
+			b.WriteByte(rest[0])
+			i++
+		}
+	}
+	return b.String(), nil
 }
 
 // The words mankit/v3's LicenseShow gives for v2's, by field: a state and where a feature is unlocked from. Only the words of an answer that lists no license are here, as the step refuses the others.
@@ -418,6 +606,8 @@ const (
 	designFormV3 = "naywee/designer/design/v3"
 	designFormV4 = "naywee/designer/design/v4"
 	designFormV5 = "naywee/designer/design/v5"
+	designFormV6 = "naywee/designer/design/v6"
+	designFormV7 = "naywee/designer/design/v7"
 )
 
 // UpgradeDesigner is the step from designer/app/v1 to v2: the envelope steps to envelope/v3, then the app's own form and contract, the design files' form inside the data (design/v2 to design/v3), and for Config the readings v2 keeps and the styles, colours, kind and label styles, rules and kinds v1 never had, given empty. A ConfigPath and a ConfigConfirm are refused, as v2 has neither (mankit answers them), and so is a Board, as v2's resolved board and components are e-designer's to work out.
@@ -794,14 +984,14 @@ func renameKeys(m map[string]any, to map[string]string) map[string]any {
 }
 
 // mankitOf is the mankit versions whose answers each designer version gives, newest first: designer/app/v1 is on mankit/v1's envelope, designer/app/v2, v3 and v4 on envelope/v3 with mankit/v4's answers,
-// and designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none.
-var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}}
+// designer/app/v5, v6 and v7 with mankit/v5's, or mankit/v4's where v5 has none, and designer/app/v8 and v9 with mankit/v6's ConfigList and the rest as v7 gives them.
+var mankitOf = map[string][]string{"v1": {"v1"}, "v2": {"v4"}, "v3": {"v4"}, "v4": {"v4"}, "v5": {"v5", "v4"}, "v6": {"v5", "v4"}, "v7": {"v5", "v4"}, "v8": {"v6", "v5", "v4"}, "v9": {"v6", "v5", "v4"}}
 
 const designerV5 = "naywee/designer/app/v5"
 
 // UpgradeDesignerV5 is the step from designer/app/v4 to v5: both are on envelope/v3, so each answer keeps its data and takes v5's form and contract;
 // every problem a v5 answer carries says its level, which a v4 problem never did: the step gives each one warning, as v4 never weighed a problem and none stopped its answer (v5 defs' level); a target it cannot know, so it adds none.
-// mankit's own answers move to mankit/v5, a FeatureList, LicenseShow, LicenseList, License or ConfigList by UpgradeMankitV5's step, the rest as mankit/v4 gives them (v5 has none of its own).
+// mankit's own answers move to mankit/v5, a FeatureList, LicenseShow, LicenseList, License, ConfigList or LocationList by UpgradeMankitV5's step, the rest as mankit/v4 gives them (v5 has none of its own).
 // v5 came so Designer could list a pro feature, such as the page's console (owner, 18 Dec 2026): a pro tier is mankit/v5's alone.
 func UpgradeDesignerV5(v4 []byte) ([]byte, error) {
 	var doc map[string]any
@@ -894,7 +1084,7 @@ func UpgradeDesignerV6(v5 []byte) ([]byte, error) {
 const designerV7 = "naywee/designer/app/v7"
 
 // UpgradeDesignerV7 is the step from designer/app/v6 to v7: both are on envelope/v3 with mankit/v5's answers and on the design form design/v5, so each answer keeps its data and takes v7's form and contract.
-// v7 adds only optional fields (animate, the resolved animation, a Config look's name, a Link's type) and new kinds (LookList, Look, LookDraft, RuleTry, the Animation file) and events, none of which a v6 answer says, so the step adds nothing; v6's pulse stays as written, as nw-designer project migrate rewrites it.
+// v7 adds only optional fields (animate, the resolved animation, a Config look's name, a Link's type) and new kinds (LookList, Look, LookDraft, RuleTry, the Animation file), events and the upgrade route's body (project-upgrade-report, project-migrate-step), none of which a v6 answer says, so the step adds nothing; v6's pulse stays as written, as nw-designer project migrate rewrites it.
 func UpgradeDesignerV7(v6 []byte) ([]byte, error) {
 	var doc map[string]any
 	if err := decodeAsWritten(v6, &doc); err != nil {
@@ -914,6 +1104,337 @@ func UpgradeDesignerV7(v6 []byte) ([]byte, error) {
 	}
 	source["contract"] = "v7"
 	return encodeChecked(doc, DesignerSchema("v7", kind))
+}
+
+const designerV8 = "naywee/designer/app/v8"
+
+// UpgradeDesignerV8 is the step from designer/app/v7 to v8: v8 is v7 written after CT-RULE-7, each optional field saying what a reader uses when it is missing, so each answer keeps its data and takes v8's form and contract.
+// Designer's own answers move from envelope/v3 to envelope/v4, so each Problem in errors becomes problem/v3; mankit's ConfigList moves to mankit/v6 by UpgradeMankitV6's step, and mankit's other answers stay as v7 gives them, on envelope/v3.
+// The design form inside the data (every design file an answer carries, and a Config's apiVersion) moves from design/v5 to design/v6; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV6Folded.
+// The one default v8 changes is an untyped Link's type, about at a finding (link-type-by-ends, defs link.type). The limit: an answer's Link holds no from, and the step cannot see a design's features.edges, so it cannot write out the type a v7 label gave; a Link the step moves keeps no type, as written. The file step, which reads the design whole, writes it out.
+// A look's mark (v8 defs originMark) says overridden where v7 said custom, replaces built-in, so the step writes each LookList row's, a Look's and a LookDraft's look's mark anew.
+// A v8 look says nothing about motion (D671, D672): the step drops pulse and animate from a look's properties (a Config's styles, a Look's and a LookDraft's look, own and resolved), and rest from each resolved animation (a Board's and a LookDraft's drawn styles, a Config's kindStyles). A resolved animation of kind idle, flow or dot goes whole, as idle already means still and flow and dot are no motion until the Flow redesign (D679, D712). These answers are views a v8 Designer works out again, so nothing is lost; the files are moved by nw-designer project migrate. A v8 thing moves only by naming an animation, so the step also drops pulse from every inline style (a rule's then.looks, a thing's ui-design.styles, a board overlay) and from a box style, and writes no animation in its place (D709, D736). The step moves nothing else.
+func UpgradeDesignerV8(v7 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := decodeAsWritten(v7, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV7 {
+		return nil, fmt.Errorf("not a designer/app/v7 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v7", kind), v7); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v7 %s: %w", kind, err)
+	}
+	switch {
+	case mankitAnswerIn("v6", kind):
+		moved, err := UpgradeMankitV6(v7)
+		if err != nil {
+			return nil, err
+		}
+		doc = nil
+		if err := decodeAsWritten(moved, &doc); err != nil {
+			return nil, err
+		}
+	case !mankitAnswerIn("v5", kind) && !mankitAnswerIn("v4", kind):
+		errs, _ := doc["errors"].([]any)
+		for _, p := range errs {
+			if problem, ok := p.(map[string]any); ok {
+				problem["apiVersion"] = problemV3
+			}
+		}
+		doc["data"] = swapForm(doc["data"], problemV2, problemV3)
+	}
+	doc["data"] = swapForm(doc["data"], designFormV5, designFormV6)
+	upLookMarks(kind, doc["data"])
+	upLookMotion(kind, doc["data"])
+	upInlinePulse(kind, doc["data"])
+	doc["apiVersion"] = designerV8
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v7 %s has no source", kind)
+	}
+	source["contract"] = "v8"
+	return encodeChecked(doc, DesignerSchema("v8", kind))
+}
+
+const designerV9 = "naywee/designer/app/v9"
+
+// UpgradeDesignerV9 is the step from designer/app/v8 to v9: each answer keeps its data and takes v9's form and contract, and the design form inside it moves from design/v6 to design/v7, which adds only optional fields (metadata created and changed, a new event type).
+// The rules an answer carries move to rule-kit/v3's given, when and then by the design's 7.3 table (DesignerRulesV9): a Config's rules in use, and the rules of each definitions.yml an answer carries whole. A finding's linkedBy reads about links only (7.3), so the step must know which kinds are findings: a Config says it in its kinds (finding); in another answer each carried definitions.yml says it with its kinds and designer/v8's built-in kinds (definitionsFindingsV8), such as the Blocker of the rule blocker-linked migrate writes into every design. A linkedBy kind neither says is refused (linked_kind).
+// A look's mark, a style's parts and ruleLook, and a look with no motion beside its own animation file are v8's in v9, so the step keeps them as written; so are a Look's givenBy and a LookDraft's contrast (#368), and a thing's own ui-design.animation and a rule's then.animation (#370), which stays then.animation, the key rule-kit/v3 writes (D763).
+// A rule the table cannot move refuses the answer with a RuleRefused, its code one of designerRuleV9Codes; text, the file as it is on disk, stays as it is until nw-designer project migrate moves it with reader.UpgradeDesignFileV7.
+func UpgradeDesignerV9(v8 []byte) ([]byte, error) {
+	var doc map[string]any
+	if err := decodeAsWritten(v8, &doc); err != nil {
+		return nil, err
+	}
+	kind, _ := doc["kind"].(string)
+	if doc["apiVersion"] != designerV8 {
+		return nil, fmt.Errorf("not a designer/app/v8 answer: apiVersion is %q", doc["apiVersion"])
+	}
+	if err := Validate(DesignerSchema("v8", kind), v8); err != nil {
+		return nil, fmt.Errorf("not a designer/app/v8 %s: %w", kind, err)
+	}
+	data, _ := doc["data"].(map[string]any)
+	var isFinding func(string) (bool, bool)
+	if kind == "Config" && data != nil {
+		kinds, _ := data["kinds"].(map[string]any)
+		isFinding = func(k string) (bool, bool) {
+			resolved, ok := kinds[k].(map[string]any)
+			finding, _ := resolved["finding"].(bool)
+			return finding, ok
+		}
+		if rules, ok := data["rules"].([]any); ok {
+			if err := DesignerRulesV9(rules, isFinding); err != nil {
+				return nil, err
+			}
+		}
+	}
+	if err := carriedRulesV9(doc["data"], isFinding); err != nil {
+		return nil, err
+	}
+	doc["data"] = swapForm(doc["data"], designFormV6, designFormV7)
+	doc["apiVersion"] = designerV9
+	source, ok := doc["source"].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("a designer/app/v8 %s has no source", kind)
+	}
+	source["contract"] = "v9"
+	return encodeChecked(doc, DesignerSchema("v9", kind))
+}
+
+// carriedRulesV9 moves the rules of every design/v6 definitions.yml inside v, as an answer carries a design's files whole; isFinding nil, each file's finding kinds are its own (definitionsFindingsV8).
+func carriedRulesV9(v any, isFinding func(string) (bool, bool)) error {
+	switch t := v.(type) {
+	case map[string]any:
+		if t["apiVersion"] == designFormV6 && t["kind"] == "Definitions" {
+			if spec, ok := t["spec"].(map[string]any); ok {
+				if rules, ok := spec["rules"].([]any); ok {
+					find := isFinding
+					if find == nil {
+						find = definitionsFindingsV8(spec)
+					}
+					if err := DesignerRulesV9(rules, find); err != nil {
+						return err
+					}
+				}
+			}
+		}
+		for _, x := range t {
+			if err := carriedRulesV9(x, isFinding); err != nil {
+				return err
+			}
+		}
+	case []any:
+		for _, x := range t {
+			if err := carriedRulesV9(x, isFinding); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// definitionsFindingsV8 says which kinds are findings for the design whose definitions.yml spec is spec: a finding is a kind of the document class (designer/v8 defs, finding). A kind whose schema writes its class is that whole kind; one whose schema leaves it out amends the built-in kind of its name, as does a kind spec does not name, and designer/v8's built-in tables (builtins.json, class) give that kind's class. A kind that is neither is unknown.
+func definitionsFindingsV8(spec map[string]any) func(string) (bool, bool) {
+	schemas, _ := spec["schemas"].(map[string]any)
+	return func(k string) (bool, bool) {
+		if entry, ok := schemas[k].(map[string]any); ok {
+			if class, ok := entry["class"].(string); ok {
+				return class == "document", true
+			}
+		}
+		class, ok := builtinClassesV8()[k]
+		return class == "document", ok
+	}
+}
+
+// builtinClassesV8 is the class of each of designer/v8's built-in kinds, from designer/v8/builtins.json. The file is embedded in FS, so a read or parse failure, or a missing class table, is a broken build, not a design's fault: it panics rather than leave every kind unknown.
+var builtinClassesV8 = sync.OnceValue(func() map[string]string {
+	text, err := FS.ReadFile("designer/v8/builtins.json")
+	if err != nil {
+		panic("contracts: embedded designer/v8/builtins.json: " + err.Error())
+	}
+	var tables struct {
+		Class map[string]string `json:"class"`
+	}
+	if err := json.Unmarshal(text, &tables); err != nil {
+		panic("contracts: embedded designer/v8/builtins.json: " + err.Error())
+	}
+	if len(tables.Class) == 0 {
+		panic("contracts: embedded designer/v8/builtins.json: no class table")
+	}
+	return tables.Class
+})
+
+// upLookMarks writes v7's mark custom, replaces built-in as v8's overridden in each look a LookList, Look or LookDraft carries.
+func upLookMarks(kind string, data any) {
+	d, _ := data.(map[string]any)
+	var looks []any
+	switch kind {
+	case "LookList":
+		looks, _ = d["looks"].([]any)
+	case "Look":
+		looks = []any{d}
+	case "LookDraft":
+		looks = []any{d["look"]}
+	}
+	for _, l := range looks {
+		if look, ok := l.(map[string]any); ok && look["mark"] == "custom, replaces built-in" {
+			look["mark"] = "overridden"
+		}
+	}
+}
+
+// upLookMotion drops pulse and animate from each look's properties a Config, Look or LookDraft carries, and rest from each resolved animation of a Board's, a LookDraft's and a Config's styles, or the whole animation when its kind is idle, flow or dot.
+func upLookMotion(kind string, data any) {
+	d, _ := data.(map[string]any)
+	dropMotion := func(v any) {
+		if parts, ok := v.(map[string]any); ok {
+			delete(parts, "pulse")
+			delete(parts, "animate")
+		}
+	}
+	dropRest := func(v any) {
+		if style, ok := v.(map[string]any); ok {
+			if animate, ok := style["animate"].(map[string]any); ok {
+				switch animate["kind"] {
+				case "idle", "flow", "dot":
+					delete(style, "animate")
+				default:
+					delete(animate, "rest")
+				}
+			}
+		}
+	}
+	dropDrawnRest := func(v any) {
+		views, _ := v.(map[string]any)
+		for _, things := range views {
+			byID, _ := things.(map[string]any)
+			for _, t := range byID {
+				if element, ok := t.(map[string]any); ok {
+					dropRest(element["style"])
+				}
+			}
+		}
+	}
+	look := func(v any) {
+		if l, ok := v.(map[string]any); ok {
+			dropMotion(l["own"])
+			dropMotion(l["resolved"])
+		}
+	}
+	switch kind {
+	case "Config":
+		styles, _ := d["styles"].(map[string]any)
+		for _, s := range styles {
+			if style, ok := s.(map[string]any); ok {
+				dropMotion(style["properties"])
+			}
+		}
+		kindStyles, _ := d["kindStyles"].(map[string]any)
+		for _, s := range kindStyles {
+			dropRest(s)
+		}
+	case "Look":
+		look(d)
+	case "LookDraft":
+		look(d["look"])
+		dropDrawnRest(d["wears"])
+	case "Board":
+		dropDrawnRest(d["styles"])
+	}
+}
+
+// upInlinePulse drops pulse from each inline style a v7 answer carries, as a v8 thing moves only by naming an animation (D709, D736): a rule's then.looks (a Config's rules and a carried definitions.yml's), a thing's own ui-design.styles (a carried design file's and each drawn style's own step), a drawn style's rule steps and overlays, and the box style itself (a Board's and a LookDraft's drawn styles, a Config's kindStyles). It writes no animation in its place: these answers are views a v8 Designer works out again.
+func upInlinePulse(kind string, data any) {
+	d, _ := data.(map[string]any)
+	dropPulse := func(v any) {
+		if style, ok := v.(map[string]any); ok {
+			delete(style, "pulse")
+		}
+	}
+	dropEach := func(v any) {
+		if list, ok := v.([]any); ok {
+			for _, item := range list {
+				dropPulse(item)
+			}
+			return
+		}
+		dropPulse(v)
+	}
+	dropRules := func(v any) {
+		rules, _ := v.([]any)
+		for _, r := range rules {
+			if rule, ok := r.(map[string]any); ok {
+				if then, ok := rule["then"].(map[string]any); ok {
+					dropEach(then["looks"])
+				}
+			}
+		}
+	}
+	dropDrawn := func(v any) {
+		views, _ := v.(map[string]any)
+		for _, things := range views {
+			byID, _ := things.(map[string]any)
+			for _, t := range byID {
+				element, ok := t.(map[string]any)
+				if !ok {
+					continue
+				}
+				dropPulse(element["style"])
+				applied, _ := element["applied"].([]any)
+				for _, a := range applied {
+					if step, ok := a.(map[string]any); ok {
+						dropEach(step["styles"])
+					}
+				}
+				overlays, _ := element["rules"].([]any)
+				for _, o := range overlays {
+					if overlay, ok := o.(map[string]any); ok {
+						dropPulse(overlay["style"])
+					}
+				}
+			}
+		}
+	}
+	var dropFiles func(v any)
+	dropFiles = func(v any) {
+		switch t := v.(type) {
+		case map[string]any:
+			if t["apiVersion"] == designFormV6 {
+				if spec, ok := t["spec"].(map[string]any); ok {
+					if ui, ok := spec["ui-design"].(map[string]any); ok {
+						dropEach(ui["styles"])
+					}
+					if t["kind"] == "Definitions" {
+						dropRules(spec["rules"])
+					}
+				}
+			}
+			for _, x := range t {
+				dropFiles(x)
+			}
+		case []any:
+			for _, x := range t {
+				dropFiles(x)
+			}
+		}
+	}
+	dropFiles(d)
+	switch kind {
+	case "Config":
+		dropRules(d["rules"])
+		kindStyles, _ := d["kindStyles"].(map[string]any)
+		for _, s := range kindStyles {
+			dropPulse(s)
+		}
+	case "LookDraft":
+		dropDrawn(d["wears"])
+	case "Board":
+		dropDrawn(d["styles"])
+	}
 }
 
 // upBoardAir drops a v5 Board's old dials, gives it the built-in unit, and gives each box in every view its built-in air, a group (by data.groups) its padding.
@@ -1215,12 +1736,14 @@ func encodeChecked(doc any, schema string) ([]byte, error) {
 // The B6 forms: each released elderlygate form and its naywee next version, the same shape under the org word naywee (CT-RULE-1).
 const (
 	problemV2  = "naywee/contracts/problem/v2"
+	problemV3  = "naywee/contracts/problem/v3"
 	questionV1 = "elderlygate/contracts/question/v1"
 	questionV2 = "naywee/contracts/question/v2"
 	versionV1  = "elderlygate/contracts/version/v1"
 	versionV2  = "naywee/contracts/version/v2"
 	formsV1    = "elderlygate/contracts/app/v1"
 	formsV2    = "naywee/contracts/forms/v2"
+	formsV3    = "naywee/contracts/forms/v3"
 )
 
 // mankitFileV2 is the naywee next version of each mankit file form private to one app, and mankitFileHome the schema set its released kinds are in. The queue's files and the store's unfinished mark are shared by app versions in a served folder, so they keep their released forms (ADR-S15) and have no step.
@@ -1248,6 +1771,21 @@ func UpgradeEnvelopeV3(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, "envelope/v3/envelope.schema.json")
 }
 
+// UpgradeEnvelopeV4 is the step from envelope/v3 to envelope/v4: v4 is v3 written after CT-RULE-7, every field of its own required, so no default changes; each Problem in errors becomes problem/v3, problem/v2 with its markers. The app's own apiVersion, kind, source and data are untouched: they name its contract, not the envelope.
+func UpgradeEnvelopeV4(v3 []byte) ([]byte, error) {
+	if err := Validate("envelope/v3/envelope.schema.json", v3); err != nil {
+		return nil, fmt.Errorf("not an envelope/v3 answer: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v3, &doc); err != nil {
+		return nil, err
+	}
+	for _, p := range doc["errors"].([]any) {
+		p.(map[string]any)["apiVersion"] = problemV3
+	}
+	return encodeChecked(doc, "envelope/v4/envelope.schema.json")
+}
+
 // UpgradeProblem is the step from problem/v1 to problem/v2 for a Problem on its own: only its apiVersion changes.
 func UpgradeProblem(v1 []byte) ([]byte, error) {
 	if err := Validate("problem/v1/problem.schema.json", v1); err != nil {
@@ -1271,6 +1809,31 @@ func UpgradeEvent(v1 []byte) ([]byte, error) {
 		return nil, err
 	}
 	return encodeChecked(doc, "event/v2/event.schema.json")
+}
+
+// UpgradeProblemV3 is the step from problem/v2 to problem/v3 for a Problem on its own: only its apiVersion changes, as v3's title, reason, at and a place's fields each read as none when missing, as v2's readers read them.
+func UpgradeProblemV3(v2 []byte) ([]byte, error) {
+	if err := Validate("problem/v2/problem.schema.json", v2); err != nil {
+		return nil, fmt.Errorf("not a problem/v2 Problem: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v2, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = problemV3
+	return encodeChecked(doc, "problem/v3/problem.schema.json")
+}
+
+// UpgradeEventV3 is the step from event/v2 to event/v3: v3 is v2 with CT-RULE-7's markers, and its optional tracestate, actor and actorsource each read as none when missing, as v2's readers read them, so the event stays as it is.
+func UpgradeEventV3(v2 []byte) ([]byte, error) {
+	if err := Validate("event/v2/event.schema.json", v2); err != nil {
+		return nil, fmt.Errorf("not an event/v2 event: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v2, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, "event/v3/event.schema.json")
 }
 
 // UpgradeQuestion is the step from question/v1, on envelope/v1 or v2, to question/v2 on envelope/v3: the envelope steps, then the question's own form. The data is the same in both.
@@ -1426,7 +1989,7 @@ func UpgradeLicenseFile(v2 []byte) ([]byte, error) {
 	return encodeChecked(doc, "mankit/v4/license-file.schema.json")
 }
 
-// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License, ConfigList): v5 only adds the tier pro, a license row's products and a config row's source, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, a LicenseShow's counts take pro, 0 as v4 has no pro feature, and a ConfigList row's source is file when the file sets it, else default, as v4 read no flag or variable, and a secret v4 showed as <hidden> is redacted, its value left out. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+// UpgradeMankitV5 is the step from mankit/v4 to mankit/v5 for an answer mankit/v5 holds (FeatureList, LicenseShow, LicenseList, License, ConfigList, LocationList): v5 only adds the tier pro, a license row's products, a config row's source and a place's used and cap sizes, so a v4 answer keeps its data, a license row stays without products as v4 never gave them, a LicenseShow's counts take pro, 0 as v4 has no pro feature, and a ConfigList row's source is file when the file sets it, else default, as v4 read no flag or variable, and a secret v4 showed as <hidden> is redacted, its value left out. A LocationList keeps its rows as they are, with no sizes, as v4 measured none. Every other kind stays mankit/v4's and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
 func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 	var head struct {
 		Kind string `json:"kind"`
@@ -1462,6 +2025,62 @@ func UpgradeMankitV5(v4 []byte) ([]byte, error) {
 		}
 	}
 	return encodeChecked(doc, MankitSchema("v5", head.Kind))
+}
+
+// UpgradeMankitV6 is the step from mankit/v5 to mankit/v6 for an answer mankit/v6 holds (ConfigList): v6 only adds a config row's group, which v5 never named and only mankit works out from the key, so a v5 ConfigList keeps its data and rows, each with no group. Every other kind stays mankit/v5's, or mankit/v4's where v5 has none, and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+func UpgradeMankitV6(v5 []byte) ([]byte, error) {
+	var head struct {
+		Kind string `json:"kind"`
+	}
+	if err := json.Unmarshal(v5, &head); err != nil {
+		return nil, err
+	}
+	if !mankitAnswerIn("v6", head.Kind) || !mankitAnswerIn("v5", head.Kind) {
+		return nil, fmt.Errorf("no mankit/v6 answer: kind %q is not an answer mankit/v6 changes", head.Kind)
+	}
+	if err := Validate(MankitSchema("v5", head.Kind), v5); err != nil {
+		return nil, fmt.Errorf("not a mankit/v5 %s: %w", head.Kind, err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v5, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, MankitSchema("v6", head.Kind))
+}
+
+// UpgradeMankitV7 is the step to mankit/v7 for an answer mankit/v7 holds, from the version before that holds it: a mankit/v6 ConfigList; a mankit/v5 FeatureList, LicenseShow, LicenseList, License, LocationList or NoticeList; or a mankit/v4 CommandList, ConfirmList, ConfigFile, DocumentSchema, DocumentCheck, CommandSchema, Help, QueueSettings, ServerList, StoppedList, Link, StoreUnfinishedList or StoreUnfinishedCleared, whose mankit/v4 schema is the one mankit/v4 names (a CommandList's is commands.schema.json, after its route). v7 is that answer written after CT-RULE-7, each optional field saying what a reader uses when it is missing, each value the one mankit's own code reads, so no default changes and the data stays as it is. v7's answers are on envelope/v4, so each Problem in errors becomes problem/v3, as UpgradeEnvelopeV4 moves it. A v5 ConfigList is a v6 one, as v6 only adds a row's optional group, so it moves the same way; every other kind stays mankit/v5's, or mankit/v4's where v5 has none, such as FileSchema, FileCheck and QueueList, and is refused. The app's own apiVersion and contract are untouched, as with UpgradeMankit.
+func UpgradeMankitV7(old []byte) ([]byte, error) {
+	var head struct {
+		Kind string `json:"kind"`
+	}
+	if err := json.Unmarshal(old, &head); err != nil {
+		return nil, err
+	}
+	from, schema := "v4", MankitSchema("v4", head.Kind)
+	if head.Kind == "CommandList" {
+		schema = "mankit/v4/commands.schema.json"
+	}
+	for _, m := range []string{"v6", "v5"} {
+		if mankitAnswerIn(m, head.Kind) {
+			from, schema = m, MankitSchema(m, head.Kind)
+			break
+		}
+	}
+	if !mankitAnswerIn("v7", head.Kind) || !inFS(schema) {
+		return nil, fmt.Errorf("no mankit/v7 answer: kind %q is not an answer mankit/v7 changes", head.Kind)
+	}
+	if err := Validate(schema, old); err != nil {
+		return nil, fmt.Errorf("not a mankit/%s %s: %w", from, head.Kind, err)
+	}
+	moved, err := UpgradeEnvelopeV4(old)
+	if err != nil {
+		return nil, err
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(moved, &doc); err != nil {
+		return nil, err
+	}
+	return encodeChecked(doc, MankitSchema("v7", head.Kind))
 }
 
 // licenseFileV3 is the license file's naywee form (mankit/v4 license-file).
@@ -1507,6 +2126,22 @@ func UpgradeForms(v1 []byte) ([]byte, error) {
 		}
 	}
 	return encodeChecked(doc, "apiversion/v2/forms.schema.json")
+}
+
+// UpgradeFormsV3 is the step from the apiVersion forms table apiversion/v2 to v3: its own apiVersion takes forms/v3; every row is the same, as v3 only marks a row's old and upgrade as none when missing (CT-RULE-7), which is how v2's readers read them.
+func UpgradeFormsV3(v2 []byte) ([]byte, error) {
+	if err := Validate("apiversion/v2/forms.schema.json", v2); err != nil {
+		return nil, fmt.Errorf("not an apiversion/v2 table: %w", err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v2, &doc); err != nil {
+		return nil, err
+	}
+	if doc["apiVersion"] != formsV2 {
+		return nil, fmt.Errorf("not an apiversion/v2 table: apiVersion is %q", doc["apiVersion"])
+	}
+	doc["apiVersion"] = formsV3
+	return encodeChecked(doc, "apiversion/v3/forms.schema.json")
 }
 
 // swapForms changes every apiVersion in v that names a form in next to its next version.

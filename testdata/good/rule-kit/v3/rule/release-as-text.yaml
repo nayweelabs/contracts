@@ -1,0 +1,12 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: release-blocker
+spec:
+  description: Tell the owner when a new Blocker is about a card of release 1.10.
+  given:
+    - Blocker
+    - Blocker.links.about.Card.release: 1.10
+  when: onCreate
+  then:
+    - notify: { to: owner, as: error, text: "New Blocker {Blocker.title} on release 1.10" }

@@ -1,0 +1,9 @@
+{
+  "event": "step",
+  "text": "shop: design files: 2 file(s): refused",
+  "design": "shop",
+  "step": "design files",
+  "files": 2,
+  "state": "refused",
+  "tookMs": 3
+}

@@ -1,0 +1,26 @@
+{
+  "apiVersion": "naywee/designer/design/v6",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "id": "r",
+        "description": "d",
+        "given": "*",
+        "when": {
+          "event": "designer.board.changed"
+        },
+        "then": {
+          "looks": {
+            "padding": "wide"
+          },
+          "animation": "pulse",
+          "for": "3s"
+        }
+      }
+    ]
+  }
+}
