@@ -8,7 +8,7 @@ metadata:
 spec:
   column: done
   order: 0.5
-  tags: [feature, 'product:contracts', 'epic:notifications']
+  tags: ['product:contracts', 'epic:notifications', fix]
   work:
     agent: claude-opus-5-5
     branch: feat/notifications/undo-not-fallback
