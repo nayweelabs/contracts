@@ -15,7 +15,7 @@ import (
 	"go.naywee.com/contracts/v2"
 )
 
-// Rule works out a missing field's value from the rest of its thing (CT-RULE-7 x-default): holder is a copy of the object the field is missing from, as written with its fixed defaults filled but no field another rule gives, and around what the product knows of the things around it. Only the holder is read as written: the objects holding it (around's up) are the thing as filled so far, so an earlier sibling or list entry may already hold rule values. ok is false when the rule gives no value, so the field stays missing.
+// Rule works out a missing field's value from the rest of its thing (CT-RULE-7 x-nw-default): holder is a copy of the object the field is missing from, as written with its fixed defaults filled but no field another rule gives, and around what the product knows of the things around it. Only the holder is read as written: the objects holding it (around's up) are the thing as filled so far, so an earlier sibling or list entry may already hold rule values. ok is false when the rule gives no value, so the field stays missing.
 type Rule func(holder map[string]any, around Around) (value any, ok bool)
 
 // LinkTypeByEnds is the rule an untyped Link's type is read by in Designer's first version with markers: about when a finding is at either end, else no value.
@@ -63,7 +63,7 @@ const (
 	NotifyShowByFallback = "notify-show-by-fallback"
 )
 
-// ruleOf is every rule an x-default may name, by its name, the one home of each.
+// ruleOf is every rule an x-nw-default may name, by its name, the one home of each.
 var ruleOf = map[string]Rule{
 	LinkTypeByEnds:        linkTypeByEnds,
 	NameOfEntry:           nameOfEntry,
@@ -84,7 +84,7 @@ var ruleOf = map[string]Rule{
 	NotifyShowByFallback:    notifyShowByFallback,
 }
 
-// Rules is the name of every rule an x-default may name, sorted.
+// Rules is the name of every rule an x-nw-default may name, sorted.
 func Rules() []string {
 	names := make([]string, 0, len(ruleOf))
 	for name := range ruleOf {

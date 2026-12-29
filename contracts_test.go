@@ -18,13 +18,15 @@ import (
 
 const schemaSuffix = ".schema.json"
 
-// versionDirs lists every <dir>/<version>/ folder that holds schemas.
+// versionDirs lists every <dir>/<version>/ folder that holds schemas, an app's settings folder <app>/config/<version>/ among them.
 func versionDirs(t *testing.T) []string {
 	t.Helper()
 	files, err := filepath.Glob("*/*/*" + schemaSuffix)
 	if err != nil {
 		t.Fatal(err)
 	}
+	settings, _ := filepath.Glob("*/config/*/*" + schemaSuffix)
+	files = append(files, settings...)
 	seen := map[string]bool{}
 	var dirs []string
 	for _, f := range files {
@@ -365,7 +367,7 @@ func sortedKeys(set map[string]bool) []string {
 
 func TestEveryEventIsListedWithItsSchemaAndSample(t *testing.T) {
 	c := compiler(t)
-	// A released catalog takes no new message (CT-RULE-1), so a folder may add a catalog file that refers to it.
+	// A new message in a folder's catalog is a minor, in place (CT-RULE-1); a folder may also add a catalog file that refers to another, as designer/v7 did.
 	catalogs, _ := filepath.Glob("*/*/*.asyncapi.yaml")
 	if len(catalogs) == 0 {
 		t.Fatal("no events catalog found")
@@ -610,7 +612,8 @@ func TestNoSamplesWithoutSchemas(t *testing.T) {
 		known[dir] = true
 	}
 	samples, _ := filepath.Glob("*/*/samples/*.json")
-	for _, path := range samples {
+	settings, _ := filepath.Glob("*/config/*/samples/*.json")
+	for _, path := range append(samples, settings...) {
 		if dir := filepath.Dir(filepath.Dir(path)); !known[dir] {
 			t.Errorf("%s is in a folder with no schemas", path)
 		}
@@ -945,7 +948,7 @@ func withoutLetter(class string, c byte) string {
 	return strings.Replace(class, "a-z", part('a', c-1)+part(c+1, 'z'), 1)
 }
 
-// sampleCases is every .json and .yaml file in testdata/<class>/<dir>/<version>/<kind>/.
+// sampleCases is every .json and .yaml file in testdata/<class>/<dir>/<version>/<kind>/, and in testdata/<class>/<app>/config/<version>/<kind>/ for an app's settings folder.
 func sampleCases(class string) ([]string, error) {
 	var cases []string
 	for _, ext := range []string{".json", ".yaml"} {
@@ -953,7 +956,12 @@ func sampleCases(class string) ([]string, error) {
 		if err != nil {
 			return nil, err
 		}
+		settings, err := filepath.Glob(filepath.Join("testdata", class, "*", "config", "*", "*", "*"+ext))
+		if err != nil {
+			return nil, err
+		}
 		cases = append(cases, found...)
+		cases = append(cases, settings...)
 	}
 	return cases, nil
 }

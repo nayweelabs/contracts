@@ -1,0 +1,1 @@
+{"apiVersion": "naywee/designer/config/v1", "kind": "Config", "metadata": {"id": "designer"}, "spec": {"retention.events.days": 30, "retention.events.size-mb": 200, "retention.logs.days": 90, "retention.logs.size-mb": 500}}
