@@ -53,19 +53,76 @@
               "type": "boolean"
             },
             "style": {
-              "description": "How this change asks, as the command worked it out from the user's choice: type_name (type the name) or yes_no (y/N).",
+              "description": "How this change asks, as the command worked it out from the user's choice: type_name (type the name), yes_no (y/N) or choose (pick one of the options).",
               "enum": [
                 "type_name",
-                "yes_no"
+                "yes_no",
+                "choose"
               ]
             },
             "detail": {
               "description": "What will change, in plain words for a person, with no CLI wording such as pass --yes, so the page and the terminal show the same question.",
               "type": "string",
               "minLength": 1
+            },
+            "key": {
+              "description": "The settings key the question is about, so a reader shows which setting the options decide. Only a choose question has it.",
+              "type": "string",
+              "minLength": 1,
+              "x-nw-missing": "none"
+            },
+            "options": {
+              "description": "The answers to pick from, each an id the answer sends back and the label a person reads. Only a choose question has them.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "description": "One answer to pick.",
+                "type": "object",
+                "required": [
+                  "id",
+                  "label"
+                ],
+                "properties": {
+                  "id": {
+                    "description": "What the answer sends back to pick this option.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "description": "What a person reads for this option.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              "x-nw-missing": "none"
+            },
+            "suggested": {
+              "description": "The id of the option taken when the user presses Enter or passes --yes. Only a choose question has it.",
+              "type": "string",
+              "minLength": 1,
+              "x-nw-missing": "none"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "style": {
+                "const": "choose"
+              }
+            },
+            "required": [
+              "style"
+            ]
+          },
+          "then": {
+            "required": [
+              "key",
+              "options",
+              "suggested"
+            ]
+          }
         },
         "errors": {
           "description": "Always empty: a change waiting for a yes is not a problem (ADR-S21).",
