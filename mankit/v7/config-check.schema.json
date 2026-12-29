@@ -24,7 +24,7 @@
               "pattern": "^/"
             },
             "upToDate": {
-              "description": "True when migrate would change nothing, not even metadata.contracts, so a page says settings up to date; every list is then empty. A key the file sets whose default changed is no work, as migrate never touches it.",
+              "description": "True when migrate would change nothing, not even metadata.contracts, so a page says settings up to date; every list is then empty. from and to may still differ: a file at an older release with nothing to move is up to date, and migrate leaves it as it is, metadata.contracts too. A key the file sets whose default changed is no work, as migrate never touches it.",
               "type": "boolean"
             },
             "from": {

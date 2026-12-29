@@ -21,7 +21,7 @@
               "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/config-list.schema.json#/allOf/1/properties/data/properties/file"
             },
             "upToDate": {
-              "description": "True when migrate would change nothing, not even metadata.contracts, so a page says settings up to date; every list is then empty. A key the file sets whose default changed is no work, as migrate never touches it.",
+              "description": "True when migrate would change nothing, not even metadata.contracts, so a page says settings up to date; every list is then empty. from and to may still differ: a file at an older release with nothing to move is up to date, and migrate leaves it as it is, metadata.contracts too. A key the file sets whose default changed is no work, as migrate never touches it.",
               "type": "boolean"
             },
             "from": {
@@ -114,7 +114,7 @@
                   "byValue": {
                     "description": "The value the file also sets at by, shown as value is; left out when the file does not set by, or sets it to an empty text.",
                     "type": "string",
-                    "x-nw-missing": "none"
+                    "x-missing": "none"
                   },
                   "conflict": {
                     "description": "True when the file sets by to another value than key's, so migrate asks which one to keep; false when the value moves with no question.",
