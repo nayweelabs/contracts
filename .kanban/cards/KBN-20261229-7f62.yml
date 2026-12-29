@@ -1,0 +1,15 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261229-7f62
+  title: The ConfigCheck answer has a schema
+  created_at: 2026-12-29T17:48:04.096Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: refined
+  order: 0.5
+  tags: [feature, 'product:contracts', 'epic:app-settings', 'feature:config-check']
+  work:
+    agent: claude-opus-5-5
+  description: "## Why\n\nmankit's new `<app> config check` (mankit card 8608, mankit#265 on mankit's epic/app-settings) answers `-o json` with an envelope of kind `ConfigCheck`. The schema is where the field truth lives, and ConfigList already has one (mankit/v5/config-list.schema.json), but ConfigCheck has none, so nothing checks its fields. Decided by jarvis, 29 Dec: this card is Done before mankit's app-settings epic goes to main.\n\nThe answer's data, as mankit#265 writes it: `{file, upToDate, from, to, defaults[{key, old, new}], asked[{key, value, suggested}], renames[{key, by, value, byValue?, conflict}], removals[{key, by, in, value}]}`. Every list is always present. A secret value is `<hidden>`.\n\n## Done when\n\n- [x] mankit/v5/config-check.schema.json describes the ConfigCheck answer on envelope/v3, written the way config-list.schema.json is, with every field described.\n- [x] A good and a bad sample pass and fail it in the samples test, and the file lists and the README folder line name it.\n- [ ] mankit#265's JSON output passes it (checked in mankit after the pin).\n"
+  summary: mankit's config check answer (ConfigCheck) gets its schema, before mankit's app-settings epic goes to main
