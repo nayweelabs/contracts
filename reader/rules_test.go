@@ -1,6 +1,7 @@
 package reader_test
 
 import (
+	"bytes"
 	"encoding/json"
 	"reflect"
 	"slices"
@@ -192,8 +193,8 @@ func TestValueByMankitNotifyPattern(t *testing.T) {
 		{"another word's show written is kept", `{"spec":{"notify.as.dog.show":"question"}}`, "/spec/notify.as.dog.show", "question", true},
 		{"a key no pattern and no properties names reads as none", `{"spec":{}}`, "/spec/notify.dog", nil, false},
 		{"a key inside a missing object reads as none", `{}`, "/spec/notify.as.dog.show", nil, false},
-		{"another word's show written null is kept as null", `{"spec":{"notify.as.dog.show":null}}`, "/spec/notify.as.dog.show", nil, true},
-		{"a named word's show written null is kept as null", `{"spec":{"notify.as.info.show":null}}`, "/spec/notify.as.info.show", nil, true},
+		{"another word's show written null reads as missing, so as warning is", `{"spec":{"notify.as.dog.show":null}}`, "/spec/notify.as.dog.show", "standard", true},
+		{"a named word's show written null reads as its own default", `{"spec":{"notify.as.info.show":null}}`, "/spec/notify.as.info.show", "toast", true},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			got, ok, err := appConfig.Value([]byte(c.thing), nil, c.pointer, reader.Around{})
@@ -346,8 +347,8 @@ func TestFillByDesignerV9RulesUseANewRuleWithoutWhen(t *testing.T) {
 	}
 }
 
-// Fill gives only a missing key its value, so a notify.arrange.undo.place written null stays null, as NotifyUndoPlaceByKind says.
-func TestFillLeavesANullNotifyUndoPlace(t *testing.T) {
+// A notify.arrange.undo.place written null reads as missing, as mankit/v7 app-config says, so Fill gives it NotifyUndoPlaceByKind's value: a toast's place.
+func TestFillGivesANullNotifyUndoPlaceItsRule(t *testing.T) {
 	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
 	if err != nil {
 		t.Fatal(err)
@@ -362,8 +363,89 @@ func TestFillLeavesANullNotifyUndoPlace(t *testing.T) {
 	if err := json.Unmarshal(got, &doc); err != nil {
 		t.Fatal(err)
 	}
-	if v, ok := doc.Spec["notify.arrange.undo.place"]; !ok || v != nil {
-		t.Errorf("notify.arrange.undo.place: got %v (there %v), want null", v, ok)
+	if v := doc.Spec["notify.arrange.undo.place"]; v != "bottom-right" {
+		t.Errorf("notify.arrange.undo.place: got %v, want bottom-right", v)
+	}
+}
+
+// A key written null in mankit/v7 app-config reads as missing: Fill and Value give its default, and Full gives the default to write in the null's place.
+func TestNullKeyReadsAsMissingInMankitV7(t *testing.T) {
+	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	thing := []byte(`{"spec":{"notify.toast.time":null}}`)
+	got, err := appConfig.Fill(thing, nil, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct {
+		Spec map[string]any `json:"spec"`
+	}
+	if err := json.Unmarshal(got, &doc); err != nil {
+		t.Fatal(err)
+	}
+	if v := doc.Spec["notify.toast.time"]; v != "10s" {
+		t.Errorf("Fill: notify.toast.time got %v, want 10s", v)
+	}
+	if v, ok, err := appConfig.Value(thing, nil, "/spec/notify.toast.time", reader.Around{}); err != nil || !ok || v != "10s" {
+		t.Errorf("Value: got %v (ok %v, err %v), want 10s", v, ok, err)
+	}
+	fields, err := appConfig.Full(thing, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	i := slices.IndexFunc(fields, func(f reader.Field) bool { return f.Pointer == "/spec/notify.toast.time" })
+	if i < 0 || fields[i].Value != "10s" {
+		t.Errorf("Full: got %v, want /spec/notify.toast.time 10s", fields)
+	}
+}
+
+// designer/v9 app-config reads an empty (null) projects, and a project's empty sample, as left out: projects reads as none, and no null is kept.
+func TestNullProjectsReadsAsMissingInDesignerV9(t *testing.T) {
+	appConfig, err := reader.Load("designer/v9/app-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct{ name, thing, pointer string }{
+		{"projects", `{"spec":{"projects":null}}`, "/spec/projects"},
+		{"a project's sample", `{"spec":{"projects":[{"name":"shop","path":"/home/ada/src/shop","sample":null}]}}`, "/spec/projects/0/sample"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			if v, ok, err := appConfig.Value([]byte(c.thing), nil, c.pointer, reader.Around{}); err != nil || ok {
+				t.Errorf("Value: got %v (ok %v, err %v), want none", v, ok, err)
+			}
+			got, err := appConfig.Fill([]byte(c.thing), nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if bytes.Contains(got, []byte("null")) {
+				t.Errorf("Fill kept a null: %s", got)
+			}
+		})
+	}
+}
+
+// A schema that gives null its own meaning keeps a null as written: in designer/v9 defs' written, a before of null says the file was not there.
+func TestNullIsKeptWhereTheSchemaGivesItAMeaning(t *testing.T) {
+	written, err := reader.Load("designer/v9/defs.schema.json#/$defs/written")
+	if err != nil {
+		t.Fatal(err)
+	}
+	thing := []byte(`{"event":"created","file":"design.yml","before":null,"after":"` + strings.Repeat("a", 64) + `"}`)
+	if v, ok, err := written.Value(thing, nil, "/before", reader.Around{}); err != nil || !ok || v != nil {
+		t.Errorf("Value: got %v (ok %v, err %v), want null", v, ok, err)
+	}
+	got, err := written.Fill(thing, nil, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(got, &doc); err != nil {
+		t.Fatal(err)
+	}
+	if v, ok := doc["before"]; !ok || v != nil {
+		t.Errorf("Fill: before got %v (there %v), want null: %s", v, ok, got)
 	}
 }
 
