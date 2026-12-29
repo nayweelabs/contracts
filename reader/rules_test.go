@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"go.naywee.com/contracts/v2"
 	"go.naywee.com/contracts/v2/reader"
 )
 
@@ -171,6 +172,136 @@ func TestFillByMankitNotifyRules(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// Value gives a key a patternProperties entry names with that entry's marker, as mankit reads notify.as.<word>.show for any word (card KBN-20261228-d079); a key properties names takes its own marker first, a written value is kept, and a key nothing names reads as none.
+func TestValueByMankitNotifyPattern(t *testing.T) {
+	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		name, thing, pointer string
+		want                 any
+		ok                   bool
+	}{
+		{"another word's show with nothing set is shown as warning is, standard", `{"spec":{}}`, "/spec/notify.as.dog.show", "standard", true},
+		{"another word's show takes the fallback word's default show", `{"spec":{"notify.as.fallback":"info"}}`, "/spec/notify.as.dog.show", "toast", true},
+		{"a named word's show takes its own default, not the fallback's", `{"spec":{"notify.as.fallback":"question"}}`, "/spec/notify.as.info.show", "toast", true},
+		{"another word's show written is kept", `{"spec":{"notify.as.dog.show":"question"}}`, "/spec/notify.as.dog.show", "question", true},
+		{"a key no pattern and no properties names reads as none", `{"spec":{}}`, "/spec/notify.dog", nil, false},
+		{"a key inside a missing object reads as none", `{}`, "/spec/notify.as.dog.show", nil, false},
+		{"another word's show written null is kept as null", `{"spec":{"notify.as.dog.show":null}}`, "/spec/notify.as.dog.show", nil, true},
+		{"a named word's show written null is kept as null", `{"spec":{"notify.as.info.show":null}}`, "/spec/notify.as.info.show", nil, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, ok, err := appConfig.Value([]byte(c.thing), nil, c.pointer, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(got, c.want) || ok != c.ok {
+				t.Errorf("%s: got %v (ok %v), want %v (ok %v)", c.pointer, got, ok, c.want, c.ok)
+			}
+		})
+	}
+	if _, _, err := appConfig.Value([]byte(`{"spec":{}}`), nil, "spec/notify.as.dog.show", reader.Around{}); err == nil {
+		t.Error("a pointer that does not start with / gives no error")
+	}
+}
+
+// Value reads a pattern key in a list entry and in a nested object, a key the pointer writes escaped, and an older thing through its step; a list index with a leading zero is a malformed pointer (RFC 6901).
+func TestValueByPointer(t *testing.T) {
+	s := testSchema(t, "pattern", "https://example.test/reader/pattern/pattern.schema.json")
+	for _, c := range []struct {
+		name, thing, pointer string
+		want                 any
+		ok                   bool
+	}{
+		{"a pattern key in a list entry takes its default", `{"rows":[{"name":"a"},{"name":"b"}]}`, "/rows/1/size.wide", "small", true},
+		{"a pattern key in a missing list entry reads as none", `{"rows":[{"name":"a"}]}`, "/rows/1/size.wide", nil, false},
+		{"a key with / is asked as ~1", `{"paths":{}}`, "/paths/a~1b", "open", true},
+		{"a key with ~ is asked as ~0", `{"paths":{}}`, "/paths/x~0y", "open", true},
+		{"a key with / written is kept", `{"paths":{"a/b":"shut"}}`, "/paths/a~1b", "shut", true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			got, ok, err := s.Value([]byte(c.thing), nil, c.pointer, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(got, c.want) || ok != c.ok {
+				t.Errorf("%s: got %v (ok %v), want %v (ok %v)", c.pointer, got, ok, c.want, c.ok)
+			}
+		})
+	}
+	for _, pointer := range []string{"/rows/01/size.wide", "/rows/-1/size.wide", "/rows/+0/size.wide"} {
+		if _, _, err := s.Value([]byte(`{"rows":[{"name":"a"},{"name":"b"}]}`), nil, pointer, reader.Around{}); err == nil {
+			t.Errorf("%s: a list index that is no canonical number gives no error", pointer)
+		}
+	}
+
+	t.Run("an older thing is read through its step", func(t *testing.T) {
+		problem, err := reader.Load("problem/v3/problem.schema.json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		old, err := contracts.FS.ReadFile("problem/v2/samples/problem.json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, c := range []struct {
+			pointer string
+			want    any
+			ok      bool
+		}{
+			{"/apiVersion", "naywee/contracts/problem/v3", true},
+			{"/at/0/line", json.Number("3"), true},
+		} {
+			got, ok, err := problem.Value(old, contracts.UpgradeProblemV3, c.pointer, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(got, c.want) || ok != c.ok {
+				t.Errorf("%s: got %#v (ok %v), want %#v (ok %v)", c.pointer, got, ok, c.want, c.ok)
+			}
+		}
+	})
+}
+
+// Fill and Full make no key from a patternProperties entry, as no one asked for one: mankit/v7 app-config's notify.as.<word>.show is filled for its five named words only.
+func TestFillMakesNoPatternKey(t *testing.T) {
+	appConfig, err := reader.Load("mankit/v7/app-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	named := []string{"notify.as.error.show", "notify.as.info.show", "notify.as.question.show", "notify.as.success.show", "notify.as.warning.show"}
+	thing := []byte(`{"spec":{"notify.as.fallback":"info"}}`)
+	filled, err := appConfig.Fill(thing, nil, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct{ Spec map[string]any }
+	if err := json.Unmarshal(filled, &doc); err != nil {
+		t.Fatal(err)
+	}
+	var shows []string
+	for key := range doc.Spec {
+		if strings.HasPrefix(key, "notify.as.") && strings.HasSuffix(key, ".show") {
+			shows = append(shows, key)
+		}
+	}
+	slices.Sort(shows)
+	if !slices.Equal(shows, named) {
+		t.Errorf("Fill gives the shows %v, want %v", shows, named)
+	}
+	fields, err := appConfig.Full(thing, reader.Around{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range fields {
+		if key := strings.TrimPrefix(f.Pointer, "/spec/"); strings.HasPrefix(key, "notify.as.") && strings.HasSuffix(key, ".show") && !slices.Contains(named, key) {
+			t.Errorf("Full gives %s, which no one asked for", f.Pointer)
+		}
 	}
 }
 

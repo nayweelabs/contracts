@@ -10,9 +10,9 @@
 //
 // Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a filled field is left out where a not of the schemas holding for its object refuses it, but no other keyword is judged, nor a not on an object holding it, so a field such a not refuses is still filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else; a $dynamicAnchor is taken from the root's file, else where its $dynamicRef names it, never from a file between them, and New refuses one in a file between them, as it would be read nowhere; a plain $ref names an $anchor, never a $dynamicAnchor; no anchor is looked for in an enum, const, examples or default value.
 //
-// Inputs: what Fill, Full, Changes and MoveUp give depends only on the thing, its schema, the up Step that Fill, Changes and MoveUp take, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. The Step is contracts' own upgrade steps (such as UpgradeDesignerV8), run in turn for an older thing, never product logic. Around holds data only, never a func, and Readings holds JSON values only, what encoding/json decodes into an any (map[string]any, []any, string, float64 or json.Number, bool, nil), never a Go type of a product, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
+// Inputs: what Fill, Full, Changes, MoveUp and Value give depends only on the thing, its schema, the up Step that Fill, Changes, MoveUp and Value take, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. The Step is contracts' own upgrade steps (such as UpgradeDesignerV8), run in turn for an older thing, never product logic. Around holds data only, never a func, and Readings holds JSON values only, what encoding/json decodes into an any (map[string]any, []any, string, float64 or json.Number, bool, nil), never a Go type of a product, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
 //
-// Three calls: Fill reads a thing as its newest version means it, Full gives the fields a command writes into a thing it changed, and MoveUp moves an old thing a command changes to the newest version. Changes says whether setting a field changes what the thing reads as, as a set to the value it already reads as writes nothing.
+// The calls: Fill reads a thing as its newest version means it, Full gives the fields a command writes into a thing it changed, and MoveUp moves an old thing a command changes to the newest version. Changes says whether setting a field changes what the thing reads as, as a set to the value it already reads as writes nothing. Value gives one field by its pointer as Fill reads it, a field a patternProperties entry gives too, as Fill and Full fill only the fields properties name.
 package reader
 
 import (
@@ -122,7 +122,7 @@ func (s *Schema) Fill(thing []byte, up Step, around Around) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if v, err = s.fill(v, []place{s.root}, "", nil, false, around); err != nil {
+	if v, err = s.fill(v, []place{s.root}, "", "", nil, false, around); err != nil {
 		return nil, err
 	}
 	return json.Marshal(v)
@@ -135,7 +135,7 @@ func (s *Schema) Full(thing []byte, around Around) ([]Field, error) {
 		return nil, fmt.Errorf("read thing: %w", err)
 	}
 	var add []Field
-	_, err = s.fill(v, []place{s.root}, "", func(how string, f Field) {
+	_, err = s.fill(v, []place{s.root}, "", "", func(how string, f Field) {
 		if how != byNone {
 			add = append(add, f)
 		}
@@ -166,6 +166,21 @@ func (s *Schema) MoveUp(old []byte, up Step, around Around) (moved []byte, add [
 		return nil, nil, err
 	}
 	return moved, add, nil
+}
+
+// Value is the value the field at pointer, a JSON pointer from the thing's root, reads as, as Fill reads the thing with up and around. A field written is given as written, null too, as Fill keeps it. A missing field takes its properties marker first, as Fill gives it. A missing field no properties names takes the marker of each patternProperties entry whose pattern matches its key, else the additionalProperties one, so a product asks for a key such as mankit/v7's notify.as.<word>.show without the schema listing every word. Its rule runs with the holder and around, as Fill runs it. ok is false when the field reads as none: no marker gives it a value, or it is inside an object or list that is missing, as defaults inside a value apply only where it is present. Only the asked field is made from a pattern: Fill and Full never make a key that no one asked for. A malformed pointer is an error, and so is a list index written with a leading zero, such as /parts/01, as RFC 6901 forbids it.
+func (s *Schema) Value(thing []byte, up Step, pointer string, around Around) (value any, ok bool, err error) {
+	if _, err := jsonptr.Tokens(pointer); err != nil {
+		return nil, false, err
+	}
+	v, err := s.read(thing, up)
+	if err != nil {
+		return nil, false, err
+	}
+	if v, err = s.fill(v, []place{s.root}, "", pointer, nil, false, around); err != nil {
+		return nil, false, err
+	}
+	return jsonptr.At(v, pointer)
 }
 
 // Changes is whether setting the field at pointer to value changes what thing reads as, as Fill reads it with up: the thing as Fill reads it before the set against the thing as Fill reads it after, as Same compares them. A set to the value the field already reads as, written or by its default, writes nothing, so the file stays still. A nil value stands for taking the field out, so taking out a missing field, or one written with its default's value, changes nothing; setting a field x-missing: none marks to none (an empty list or map) changes nothing where it reads as none already. A set inside a missing object or list makes it. A malformed pointer is an error.
@@ -222,7 +237,7 @@ func (s *Schema) Same(a, b []byte, around Around) (bool, error) {
 
 // reading is v as Fill reads it, with each field x-missing: none marks taken out where it is none, so missing and none read as one.
 func (s *Schema) reading(v any, around Around) (any, error) {
-	return s.fill(clone(v), []place{s.root}, "", nil, true, around)
+	return s.fill(clone(v), []place{s.root}, "", "", nil, true, around)
 }
 
 // put is doc with value set at the pointer's tokens, or the field taken out when remove; a missing object on the way is made, and "-" or the length adds to a list.
@@ -354,8 +369,10 @@ const (
 
 // fill gives v, read at the schemas ps, each missing field its default, inside every value it holds; ptr is v's pointer, and record, when not nil, is told each missing field and by which marker it reads, with the value it is given after the defaults inside it are filled, but no field inside a value given.
 //
+// ask is the pointer of one field Value asks for, "" for none: missing and named by no properties, it is filled as a field its holder's patternProperties or additionalProperties give, so only an asked key is ever made from them.
+//
 // With bare, a present field x-missing: none marks is taken out where it is none, as Same reads it.
-func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f Field), bare bool, around Around) (any, error) {
+func (s *Schema) fill(v any, ps []place, ptr, ask string, record func(how string, f Field), bare bool, around Around) (any, error) {
 	set, err := s.together(ps, v, true)
 	if err != nil {
 		return nil, err
@@ -368,12 +385,22 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				fields[name] = append(fields[name], sc.at("properties", name))
 			}
 		}
+		// properties come first: an asked key a properties entry names is read there alone, as Fill reads it
+		if name, ok := strings.CutPrefix(ask, ptr+"/"); ok && !strings.Contains(name, "/") {
+			name = jsonptr.Unescape(name)
+			_, named := fields[name]
+			if _, written := t[name]; !named && !written {
+				if fields[name], err = s.keyed(set, name); err != nil {
+					return nil, err
+				}
+			}
+		}
 		for _, name := range sortedNames(t) {
 			below, err := s.keyed(set, name)
 			if err != nil {
 				return nil, err
 			}
-			if t[name], err = s.fill(t[name], below, ptr+"/"+jsonptr.Escape(name), record, bare, around.inside(t, name)); err != nil {
+			if t[name], err = s.fill(t[name], below, ptr+"/"+jsonptr.Escape(name), ask, record, bare, around.inside(t, name)); err != nil {
 				return nil, err
 			}
 			if bare && isNone(t[name]) {
@@ -413,7 +440,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 				if !ok {
 					continue
 				}
-				if t[name], err = s.fill(clone(value), fields[name], at, nil, bare, around.inside(t, name)); err != nil {
+				if t[name], err = s.fill(clone(value), fields[name], at, ask, nil, bare, around.inside(t, name)); err != nil {
 					return nil, err
 				}
 				// fields are filled in sorted order, so where a not refuses several together, such as not: {required: [a, b]}, the last of them in that order is the one left out
@@ -440,7 +467,7 @@ func (s *Schema) fill(v any, ps []place, ptr string, record func(how string, f F
 			}
 			item := around
 			item.key = ""
-			if t[i], err = s.fill(t[i], below, ptr+"/"+strconv.Itoa(i), record, bare, item); err != nil {
+			if t[i], err = s.fill(t[i], below, ptr+"/"+strconv.Itoa(i), ask, record, bare, item); err != nil {
 				return nil, err
 			}
 		}
