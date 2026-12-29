@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v6/config-list.schema.json",
+  "title": "config list",
+  "description": "The ConfigList answer on envelope/v3 from mankit/v6 on. What it answers is mankit/v3's config-list.schema.json; its data is mankit/v5's, each row also naming the group it sits under, so a page shows the keys grouped as config list prints them without working the groups out itself (G-STACK-7). mankit/v5's ConfigList is the answer before it; contracts UpgradeMankitV6 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always ConfigList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ConfigList"
+        },
+        "data": {
+          "description": "The app's config file and one row per key.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The app's config.yaml, absolute, so a person knows which file the values come from and a change goes to.",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^/"
+            },
+            "rows": {
+              "description": "One row per key, in the order to show them, as config list prints them: each group's rows together, General's first; config set gives the one key it set.",
+              "type": "array",
+              "items": {
+                "description": "One key.",
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "description": "The key's name as config set takes it, dotted for a key inside a section, such as confirm.delete.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "group": {
+                    "description": "The heading the row sits under, as config list and --help Environment print it, such as General, Queue or Retention › Events: a subgroup is its top group and its own name joined by ' › '. mankit makes it from the key's name (its settings package), so a page shows it as given and never works it out. Absent in a row moved from mankit/v5, which named no group; a page then shows the row under no heading.",
+                    "type": "string",
+                    "minLength": 1,
+                    "x-missing": "none"
+                  },
+                  "value": {
+                    "description": "The value in use, from the source the row names; left out when redacted. A block such as commands is shown in short.",
+                    "type": "string",
+                    "x-missing": "none"
+                  },
+                  "redacted": {
+                    "description": "True when the key is secret, so its value is left out whether anything sets it or not, as the diagnostics report leaves out a secret setting's; false when value is given. From mankit/v5 on a redacted row has no value (it is left out, never the string [redacted]); redacted: true is the sign. A row is redacted when its key is secret or its name looks like a secret's. A secret key should have no default, since the default is shown as is.",
+                    "type": "boolean"
+                  },
+                  "set": {
+                    "description": "Whether the file sets the key, whichever source is in use, so a page shows which ones the user changed in the file.",
+                    "type": "boolean"
+                  },
+                  "source": {
+                    "description": "Where the value in use came from, the strongest first as G-STACK-19 orders them: flag, the command line; environment, the variable NW_{PRODUCT}_{KEY} (G-STACK-20); file, config.yaml; default, the key's built-in value. A read-only key is file or default, as no flag or variable sets it.",
+                    "enum": [
+                      "flag",
+                      "environment",
+                      "file",
+                      "default"
+                    ]
+                  },
+                  "default": {
+                    "description": "The value the key takes when nothing sets it; empty when it has none.",
+                    "type": "string"
+                  },
+                  "values": {
+                    "description": "The values the key takes, when it takes a fixed few, so a page offers a choice; absent for free text.",
+                    "type": "array",
+                    "items": {
+                      "description": "One value the key takes.",
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "x-missing": "none"
+                  },
+                  "readOnly": {
+                    "description": "Whether config set leaves the key alone, as it is changed elsewhere, such as commands with <app> command edit; the row's help says where.",
+                    "type": "boolean"
+                  },
+                  "help": {
+                    "description": "What the key does, for people.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "redacted",
+                  "set",
+                  "source",
+                  "default",
+                  "readOnly",
+                  "help"
+                ],
+                "additionalProperties": false,
+                "if": {
+                  "properties": {
+                    "redacted": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "redacted"
+                  ]
+                },
+                "then": {
+                  "not": {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                },
+                "else": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "file",
+            "rows"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

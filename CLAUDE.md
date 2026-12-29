@@ -2,4 +2,4 @@ READ THE ORG CONSTITUTION FIRST. It is git@github.com:nayweelabs/constitution.gi
 
 WORK FROM THE CARDS ON THE BOARD. ARCHIVED CARDS ARE IGNORED.
 
-This repo is `contracts`: the schemas and samples of every app's answers. Run `go test ./...` before every commit. What may change in a released version is CT-RULE-1's to say.
+This repo is `contracts`: the schemas and samples of every app's answers. Tests run on CI, as the org rule G-TEST-7 chooses; locally run only `gofmt`, `go vet`, `go build` and the tests you name. What may change in a released version is CT-RULE-1's to say.

@@ -1,0 +1,27 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "kind": "RoundtripReport",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.18.0",
+    "contract": "v8"
+  },
+  "data": {
+    "flows": [
+      {
+        "id": "32556cd899089c4ccaa04e5833ec3b4d",
+        "name": "drop-a-parcel",
+        "ok": true
+      },
+      {
+        "id": "55af1d35ab23adc10d2c79d4797ddb7e",
+        "name": "pick-up",
+        "ok": false,
+        "says": "came back different from what was written",
+        "reason": "changed"
+      }
+    ]
+  },
+  "errors": []
+}

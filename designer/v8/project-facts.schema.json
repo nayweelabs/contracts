@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/project-facts.schema.json",
+  "title": "project facts",
+  "description": "The projects added on this machine with what each holds, from project list --facts and GET /api/projects/facts: the facts a person picks a project by, such as the board's start page shows on each project's card. It is a kind of its own beside ProjectList, which stays as released (CT-RULE-1); the rows are the same projects in the same order. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always ProjectFacts, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ProjectFacts"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's project facts answer (designer/v6/project-facts.schema.json).",
+          "type": "array",
+          "items": {
+            "description": "One project and what it holds. A project that cannot be read is still a row, saying why, so a reader shows every project and the rest carry on.",
+            "type": "object",
+            "required": [
+              "name",
+              "path"
+            ],
+            "properties": {
+              "name": {
+                "description": "The project's name on this machine, as project list names it (project-list.schema.json, its row's name).",
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "description": "The project's folder on this machine, as project list gives it (project-list.schema.json, its row's path).",
+                "type": "string",
+                "pattern": "^/"
+              },
+              "designs": {
+                "description": "How many designs the project has: every design folder, a design whose design.yml cannot be read included; the length of ProjectList's designs for the same row (project-list.schema.json).",
+                "type": "integer",
+                "minimum": 0,
+                "x-missing": "none"
+              },
+              "components": {
+                "description": "How many components all its designs hold together, each counted as design list counts its components (design-list.schema.json). Left out, never 0, when it is unknown: a design's folder cannot be listed, its definitions.yml does not read, or its components cannot be counted.",
+                "type": "integer",
+                "minimum": 0,
+                "x-missing": "none"
+              },
+              "openFindings": {
+                "description": "How many findings of all its designs are open: a finding whose status the design's definitions do not mark settled, compared without regard to case; a finding with no status counts as open. Left out, never 0, when it is unknown: a design's folder cannot be listed or its definitions.yml does not read.",
+                "type": "integer",
+                "minimum": 0,
+                "x-missing": "none"
+              },
+              "problems": {
+                "description": "How many problems all its designs have: each unreadable file in DesignContents data.broken (design-contents.schema.json), each problem of the design's definitions, one for a design in an old form, and one for a design whose components cannot be counted. A design whose folder cannot be listed counts as one problem only, without its definitions problems.",
+                "type": "integer",
+                "minimum": 0,
+                "x-missing": "none"
+              },
+              "lastChange": {
+                "description": "When a file of the project's .designer/ last changed, the newest of their modification times, in RFC 3339, so a reader says how fresh the project is. Left out, never a guess, when .designer/ holds no file or cannot be fully walked.",
+                "type": "string",
+                "format": "date-time",
+                "x-missing": "none"
+              },
+              "unreadable": {
+                "description": "Why the project cannot be read, as project list says it (project-list.schema.json, its row's unreadable); present only then, and such a row gives no counts, since a zero would claim what nobody knows.",
+                "type": "string",
+                "minLength": 1,
+                "x-missing": "none"
+              }
+            },
+            "additionalProperties": false,
+            "if": {
+              "required": [
+                "unreadable"
+              ]
+            },
+            "then": {
+              "properties": {
+                "designs": false,
+                "components": false,
+                "openFindings": false,
+                "problems": false,
+                "lastChange": false
+              }
+            },
+            "else": {
+              "required": [
+                "designs",
+                "problems"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

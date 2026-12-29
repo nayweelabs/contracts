@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/old-ref/v2/thing.schema.json",
+  "description": "A new version that still points into its own older version.",
+  "type": "object",
+  "properties": {
+    "size": { "$ref": "../v1/defs.schema.json#/$defs/size", "default": "medium" }
+  }
+}

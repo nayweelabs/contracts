@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/event/v3/event.schema.json",
+  "title": "event",
+  "description": "A product event: event/v1's CloudEvents 1.0 envelope with who caused it, as two CloudEvents extension attributes, actor and actorsource, so a reader shows who did what (G-STACK-20). CloudEvents allows only flat attributes beside data, which is why they are two strings and not one object. Version 3 is event/v2 with CT-RULE-7's markers: tracestate, actor and actorsource each read as none when missing (x-missing: none). event/v2 is the envelope before it; the step from it is UpgradeEventV3.",
+  "type": "object",
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "subject",
+    "time",
+    "datacontenttype",
+    "data",
+    "traceparent"
+  ],
+  "properties": {
+    "specversion": {
+      "description": "The CloudEvents version, always 1.0, so a CloudEvents reader knows how to read the rest (ADR-E1).",
+      "const": "1.0"
+    },
+    "id": {
+      "description": "The event's id, unique within its source. A client whose stream dropped sends the last id it had as Last-Event-ID, and the server resumes after it (ADR-E3).",
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "description": "Where the event comes from, as /<product-id>/<thing>. It names the product and the served thing, so a reader listening to many products (control-room) knows where the change happened (ADR-E2).",
+      "type": "string",
+      "pattern": "^/[a-z][a-z0-9-]*/[A-Za-z0-9._-]+$"
+    },
+    "type": {
+      "description": "What happened, as <product-id>.<thing>.<verb>, the verb in the past tense. A reader picks the events it handles by type, and each type has its own schema listed in its product's events.asyncapi.yaml (ADR-E2, ADR-E4).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$"
+    },
+    "subject": {
+      "description": "The id of the thing the event is about, inside the source, so a reader knows which one changed (ADR-E2).",
+      "type": "string",
+      "minLength": 1
+    },
+    "time": {
+      "description": "When it happened, as an RFC 3339 time, so a reader can order events and show when a change took place (ADR-E1).",
+      "type": "string",
+      "format": "date-time"
+    },
+    "datacontenttype": {
+      "description": "Always application/json: data is JSON, so a reader parses it without asking (ADR-E1).",
+      "const": "application/json"
+    },
+    "data": {
+      "description": "What happened; its shape is the event's own schema. The envelope leaves it open, so every event shares one envelope and adds only its own data (ADR-E4)."
+    },
+    "traceparent": {
+      "description": "W3C trace context: the request that caused the event. It links the event to its trace in OpenTelemetry, so a person can follow an event back to what caused it (ADR-E5, ADR-E6).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+      "allOf": [
+        {
+          "not": {
+            "pattern": "^ff-"
+          }
+        },
+        {
+          "not": {
+            "pattern": "^[0-9a-f]{2}-0{32}-"
+          }
+        },
+        {
+          "not": {
+            "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-0{16}-"
+          }
+        }
+      ]
+    },
+    "tracestate": {
+      "description": "W3C trace state, vendor data that travels with the trace. It rides beside traceparent so a tracing system keeps its own data across the event (ADR-E6).",
+      "type": "string",
+      "x-missing": "none"
+    },
+    "actor": {
+      "description": "Who caused the event: the actor of the change it reports, as the store recorded it (mankit/v5 store-changes) or as the request that made it named it; else who runs the server. An actor is the name in NW_ACTOR of the shell that ran the writer (an agent's name), else the git user (user.name), else the user the system knows, or the NW-Actor header of a signed-in request. A reader shows it beside what happened, so a person sees who did what. Left out only on an event upgraded from event/v1, which did not say.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "x-missing": "none"
+    },
+    "actorsource": {
+      "description": "Where actor was read: env (NW_ACTOR), git (git's user.name), os (the system's user name) or header (the NW-Actor header of a request that passed the server's token guard). A reader tells a name someone set on purpose from one taken from the machine.",
+      "enum": [
+        "env",
+        "git",
+        "os",
+        "header"
+      ],
+      "x-missing": "none"
+    }
+  },
+  "additionalProperties": false,
+  "dependentRequired": {
+    "actor": [
+      "actorsource"
+    ],
+    "actorsource": [
+      "actor"
+    ]
+  }
+}

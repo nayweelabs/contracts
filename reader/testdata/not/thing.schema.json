@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/reader/not/thing.schema.json",
+  "description": "A thing whose metadata gives label a default, which a not refuses on the kind Design.",
+  "type": "object",
+  "properties": {
+    "kind": { "type": "string" },
+    "metadata": {
+      "type": "object",
+      "properties": { "label": { "type": "string", "default": "plain" } }
+    }
+  },
+  "if": { "properties": { "kind": { "const": "Design" } }, "required": ["kind"] },
+  "then": { "properties": { "metadata": { "not": { "required": ["label"] } } } }
+}

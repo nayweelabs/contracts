@@ -1,0 +1,12 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: new-card-many-questions
+spec:
+  given: Card
+  when:
+    - onCreate
+    - nwfn.count(links.about.Question[status=open]): { over: 3 }
+  then:
+    - animation: blink
+      for: 5s

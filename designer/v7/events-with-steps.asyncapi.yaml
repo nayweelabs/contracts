@@ -1,0 +1,42 @@
+asyncapi: 3.0.0
+info:
+  title: designer events with upgrade steps
+  version: v7
+  description: >-
+    Designer contract v7's whole events catalog: every message of events.asyncapi.yaml, by $ref to the same message it refers to, and designer.upgrade.stepped, one step of the upgrade designer.project.upgraded reports at its end. events.asyncapi.yaml stays as released (CT-RULE-1).
+channels:
+  events:
+    address: /api/events
+    messages:
+      boardChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/boardChanged'
+      layoutChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/layoutChanged'
+      featuresChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/featuresChanged'
+      metaChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/metaChanged'
+      runsChanged:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/runsChanged'
+      streamGapped:
+        $ref: '../v5/events.asyncapi.yaml#/components/messages/streamGapped'
+      projectUpgraded:
+        $ref: 'events.asyncapi.yaml#/components/messages/projectUpgraded'
+      noticeShown:
+        $ref: 'events.asyncapi.yaml#/components/messages/noticeShown'
+      upgradeStepped:
+        $ref: '#/components/messages/upgradeStepped'
+operations:
+  sendEvents:
+    action: send
+    channel:
+      $ref: '#/channels/events'
+components:
+  messages:
+    upgradeStepped:
+      name: designer.upgrade.stepped
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.upgrade.stepped.schema.json

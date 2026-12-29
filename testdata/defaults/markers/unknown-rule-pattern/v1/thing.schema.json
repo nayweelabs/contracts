@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/unknown-rule-pattern/v1/thing.schema.json",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string" }
+  },
+  "patternProperties": {
+    "^colour\\.[a-z]+$": { "type": "string", "x-default": "colour-by-label" },
+    "^size\\.[a-z]+$": { "type": "string", "x-default": "notify-show-by-fallback" }
+  }
+}

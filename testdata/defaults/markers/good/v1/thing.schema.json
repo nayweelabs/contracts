@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/good/v1/thing.schema.json",
+  "description": "An answer on another folder's envelope, with every optional field of its own marked once.",
+  "allOf": [
+    { "$ref": "../../shared/v1/envelope.schema.json" },
+    {
+      "properties": {
+        "kind": { "const": "Thing" },
+        "data": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string" },
+            "status": { "enum": ["open", "settled"], "default": "open" },
+            "labels": { "type": "array", "items": { "type": "string" }, "x-missing": "none" },
+            "links": { "type": "array", "items": { "$ref": "defs.schema.json#/$defs/link" }, "x-missing": "none" },
+            "size": { "$ref": "defs.schema.json#/$defs/size" },
+            "from": { "$ref": "../../shared/v1/envelope.schema.json" , "x-missing": "none" }
+          },
+          "oneOf": [
+            { "properties": { "status": { "const": "open" }, "owner": { "type": "string", "x-missing": "none" } } },
+            { "properties": { "status": { "const": "settled" }, "settledAt": { "type": "string" } }, "required": ["settledAt"] }
+          ]
+        }
+      }
+    }
+  ]
+}

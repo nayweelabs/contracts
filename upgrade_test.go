@@ -3,6 +3,7 @@ package contracts_test
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -11,6 +12,7 @@ import (
 	"testing"
 
 	"go.naywee.com/contracts/v2"
+	"go.naywee.com/contracts/v2/reader"
 )
 
 // steps is every upgrade step by its folder in testdata/upgrade, with the schema of the version it reads and the version it makes, each by the answer's kind.
@@ -18,16 +20,24 @@ var steps = map[string]struct {
 	step     func([]byte) ([]byte, error)
 	from, to func(kind string) string
 }{
-	"envelope/v1-v2":       {contracts.UpgradeEnvelope, fixed("envelope/v1/envelope.schema.json"), fixed("envelope/v2/envelope.schema.json")},
-	"designer/v1-v2":       {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
-	"designer/v2-v3":       {contracts.UpgradeDesignerV3, designerSchema("v2"), designerSchema("v3")},
-	"designer/v3-v4":       {contracts.UpgradeDesignerV4, designerSchema("v3"), designerSchema("v4")},
-	"designer/v4-v5":       {contracts.UpgradeDesignerV5, designerSchema("v4"), designerSchema("v5")},
-	"designer/v5-v6":       {contracts.UpgradeDesignerV6, designerSchema("v5"), designerSchema("v6")},
-	"designer/v6-v7":       {contracts.UpgradeDesignerV7, designerSchema("v6"), designerSchema("v7")},
+	"envelope/v1-v2": {contracts.UpgradeEnvelope, fixed("envelope/v1/envelope.schema.json"), fixed("envelope/v2/envelope.schema.json")},
+	"designer/v1-v2": {contracts.UpgradeDesigner, designerSchema("v1"), designerSchema("v2")},
+	"designer/v2-v3": {contracts.UpgradeDesignerV3, designerSchema("v2"), designerSchema("v3")},
+	"designer/v3-v4": {contracts.UpgradeDesignerV4, designerSchema("v3"), designerSchema("v4")},
+	"designer/v4-v5": {contracts.UpgradeDesignerV5, designerSchema("v4"), designerSchema("v5")},
+	"designer/v5-v6": {contracts.UpgradeDesignerV6, designerSchema("v5"), designerSchema("v6")},
+	"designer/v6-v7": {contracts.UpgradeDesignerV7, designerSchema("v6"), designerSchema("v7")},
+	"designer/v7-v8": {contracts.UpgradeDesignerV8, designerSchema("v7"), designerSchema("v8")},
+	"designer/v8-v9": {contracts.UpgradeDesignerV9, designerSchema("v8"), designerSchema("v9")},
+	// One file of a design, read with Designer's built-in features.edges: calls traverses, related annotates.
+	"design-file/v5-v6": {reader.UpgradeDesignFileV6(strings.ToLower, map[string]bool{"related": true}, map[string]bool{"calls": true}), designFile(0), designFile(1)},
+	// One file of a design, read with Blocker and Risk as finding kinds and Book, Block and Group as plain ones.
+	"design-file/v6-v7":    {reader.UpgradeDesignFileV7(reader.Findings{"Blocker": true, "Risk": true}, map[string]bool{"Book": true, "Block": true, "Group": true}), designFileV7(0), designFileV7(1)},
 	"mankit/v1-v2":         {contracts.UpgradeMankit, mankitSchema("v1"), mankitSchema("v2")},
 	"mankit/v2-v3":         {contracts.UpgradeLicenseShow, mankitSchema("v2"), mankitSchema("v3")},
 	"rule-kit/v1-v2":       {contracts.UpgradeRuleKitRule, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v2/rule.schema.json")},
+	"rule-kit/v2-v3":       {contracts.UpgradeRuleKitRuleV3, fixed("rule-kit/v2/rule.schema.json"), fixed("rule-kit/v3/rule.schema.json")},
+	"rule-kit/v1-v3":       {contracts.UpgradeRuleKitRuleV3, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v3/rule.schema.json")}, // a v1 rule goes v1 to v2 to v3 in the same step
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
 	"licenser/v2-v3":       {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
 	"licenser/v3-v4":       {contracts.UpgradeLicenserV4, licenserSchema("v3"), licenserSchema("v4")},
@@ -35,17 +45,45 @@ var steps = map[string]struct {
 	"hubman-catalog/v1-v2": {contracts.UpgradeHubmanCatalog, fixed("hubman/v1/catalog.schema.json"), fixed("hubman/v2/catalog.schema.json")},
 	"license-file/v2-v3":   {contracts.UpgradeLicenseFile, fixed("mankit/v3/license-file.schema.json"), fixed("mankit/v4/license-file.schema.json")},
 	"envelope/v2-v3":       {contracts.UpgradeEnvelopeV3, fixed("envelope/v2/envelope.schema.json"), fixed("envelope/v3/envelope.schema.json")},
+	"envelope/v3-v4":       {contracts.UpgradeEnvelopeV4, fixed("envelope/v3/envelope.schema.json"), fixed("envelope/v4/envelope.schema.json")},
 	"problem/v1-v2":        {contracts.UpgradeProblem, fixed("problem/v1/problem.schema.json"), fixed("problem/v2/problem.schema.json")},
+	"problem/v2-v3":        {contracts.UpgradeProblemV3, fixed("problem/v2/problem.schema.json"), fixed("problem/v3/problem.schema.json")},
 	"event/v1-v2":          {contracts.UpgradeEvent, fixed("event/v1/event.schema.json"), fixed("event/v2/event.schema.json")},
+	"event/v2-v3":          {contracts.UpgradeEventV3, fixed("event/v2/event.schema.json"), fixed("event/v3/event.schema.json")},
 	"question/v1-v2":       {contracts.UpgradeQuestion, fixed("question/v1/question.schema.json"), fixed("question/v2/question.schema.json")},
 	"version/v1-v2":        {contracts.UpgradeVersion, fixed("version/v1/version.schema.json"), fixed("version/v2/version.schema.json")},
 	"mankit/v3-v4":         {contracts.UpgradeMankitV4, contracts.MankitV3Schema, mankitSchema("v4")},
 	"mankit/v4-v5":         {contracts.UpgradeMankitV5, mankitSchema("v4"), mankitSchema("v5")},
+	"mankit/v5-v6":         {contracts.UpgradeMankitV6, mankitSchema("v5"), mankitSchema("v6")},
+	"mankit/v4-v7":         {contracts.UpgradeMankitV7, mankitV4Answer, mankitSchema("v7")},
+	"mankit/v5-v7":         {contracts.UpgradeMankitV7, mankitSchema("v5"), mankitSchema("v7")},
+	"mankit/v6-v7":         {contracts.UpgradeMankitV7, mankitSchema("v6"), mankitSchema("v7")},
 	// A released mankit file form and its naywee next version, each kind in the set it was released in.
 	"mankit-file/v1-v2": {contracts.UpgradeMankitFile, contracts.MankitFileSchema, mankitSchema("v4")},
 	"apiversion/v1-v2":  {contracts.UpgradeForms, fixed("apiversion/v1/forms.schema.json"), fixed("apiversion/v2/forms.schema.json")},
+	"apiversion/v2-v3":  {contracts.UpgradeFormsV3, fixed("apiversion/v2/forms.schema.json"), fixed("apiversion/v3/forms.schema.json")},
+	// A mankit file kept on disk, config.yaml or a diagnostics report, read at mankit/v7: its form stays, as v7 only says what a reader uses for each missing field, so the step takes the file as it is.
+	"mankit-file/v5-v7": {func(b []byte) ([]byte, error) { return b, nil }, mankitFile("v5"), mankitFile("v7")},
+	// The server record a detached serve writes, read at mankit/v7: its form naywee/mankit/server/v2 stays, as with config.yaml, so the step takes the record as it is.
+	"mankit-file/v4-v7": {func(b []byte) ([]byte, error) { return b, nil }, mankitFile("v4"), mankitFile("v7")},
 	// A license payload, moved for nw-licenser to sign again, as a signed file cannot be.
 	"license-payload/v3-v4": {contracts.UpgradeLicensePayload, fixed("mankit/v3/license-payload.schema.json"), fixed("mankit/v5/license-payload.schema.json")},
+}
+
+// designFile is the schema of a design file kind at design/v5 (0) or design/v6 (1).
+func designFile(form int) func(string) string {
+	return func(kind string) string {
+		from, to := reader.DesignFileSchemas(kind)
+		return []string{from, to}[form]
+	}
+}
+
+// designFileV7 is the schema of a design file kind at design/v6 (0) or design/v7 (1).
+func designFileV7(form int) func(string) string {
+	return func(kind string) string {
+		from, to := reader.DesignFileSchemasV7(kind)
+		return []string{from, to}[form]
+	}
 }
 
 func fixed(schema string) func(string) string { return func(string) string { return schema } }
@@ -56,6 +94,24 @@ func designerSchema(version string) func(string) string {
 
 func mankitSchema(version string) func(string) string {
 	return func(kind string) string { return contracts.MankitSchema(version, kind) }
+}
+
+// mankitV4Answer is the schema of a mankit/v4 answer kind; mankit/v4 names its CommandList's after the route, commands.schema.json.
+func mankitV4Answer(kind string) string {
+	if kind == "CommandList" {
+		return "mankit/v4/commands.schema.json"
+	}
+	return contracts.MankitSchema("v4", kind)
+}
+
+// mankitFile is the schema of a mankit file kept on disk at a mankit version: an app's config.yaml (Config) or a diagnostics report.
+func mankitFile(version string) func(string) string {
+	return func(kind string) string {
+		if kind == "Config" {
+			return "mankit/" + version + "/app-config.schema.json"
+		}
+		return contracts.MankitSchema(version, kind)
+	}
 }
 
 func licenserSchema(version string) func(string) string {
@@ -202,6 +258,96 @@ func TestUpgradeStepsRefuseWhatIsNotTheirs(t *testing.T) {
 			}
 			if !strings.Contains(err.Error(), want) {
 				t.Fatalf("refused for another reason: %v\nwant it to say %q", err, want)
+			}
+		})
+	}
+}
+
+// Every code of UpgradeRuleKitRuleV3's list has a refused sample, refused with a RuleRefused that carries that code, so a reader can log it.
+func TestEveryRuleV3CodeHasARefusedSample(t *testing.T) {
+	seen := map[string]bool{}
+	refused, _ := filepath.Glob("testdata/upgrade/rule-kit/v2-v3/*.refused.json")
+	for _, path := range refused {
+		code := strings.TrimSpace(string(readFile(t, strings.TrimSuffix(path, ".json")+".txt")))
+		if _, ok := contracts.RuleV3Codes[code]; !ok {
+			continue
+		}
+		_, err := contracts.UpgradeRuleKitRuleV3(readFile(t, path))
+		var refusal *contracts.RuleRefused
+		if !errors.As(err, &refusal) || refusal.Code != code {
+			t.Errorf("%s: refused with %v, want a RuleRefused with code %s", path, err, code)
+		}
+		seen[code] = true
+	}
+	for code := range contracts.RuleV3Codes {
+		if !seen[code] {
+			t.Errorf("code %s has no refused sample in testdata/upgrade/rule-kit/v2-v3", code)
+		}
+	}
+}
+
+// Each code DesignerRulesV9 refuses a designer/v8 rule with has a refused sample, a design file or an answer whose step refuses it with that code (CT-RULE-3).
+func TestEveryDesignerRuleV9CodeHasARefusedSample(t *testing.T) {
+	seen := map[string]bool{}
+	for _, folder := range []string{"design-file/v6-v7", "designer/v8-v9"} {
+		refused, _ := filepath.Glob(filepath.Join("testdata", "upgrade", folder, "*.refused.json"))
+		for _, path := range refused {
+			code := strings.TrimSpace(string(readFile(t, strings.TrimSuffix(path, ".json")+".txt")))
+			if _, ok := contracts.DesignerRuleV9Codes[code]; !ok {
+				continue
+			}
+			_, err := steps[folder].step(readFile(t, path))
+			var refusal *contracts.RuleRefused
+			if !errors.As(err, &refusal) || refusal.Code != code {
+				t.Errorf("%s: refused with %v, want a RuleRefused with code %s", path, err, code)
+			}
+			seen[code] = true
+		}
+	}
+	for code := range contracts.DesignerRuleV9Codes {
+		if !seen[code] {
+			t.Errorf("code %s has no refused sample in testdata/upgrade/design-file/v6-v7 or designer/v8-v9", code)
+		}
+	}
+}
+
+// A designer/v8 rule's then.animation, beside a when, a look, looks for Designer or a for, stays then.animation as written through both steps (D763), where design/v7 once refused it as an additional property; the answer made meets designer/v9, and each rule it makes with none of Designer's own actions (then.product, which only designer/v9's schema knows) is a rule-kit/v3 rule alone.
+func TestThenAnimationIsCarried(t *testing.T) {
+	for path, rulesOf := range map[string]func(map[string]any) []any{
+		"testdata/upgrade/design-file/v6-v7/a-rule-animation.v6.json":   func(d map[string]any) []any { return d["spec"].(map[string]any)["rules"].([]any) },
+		"testdata/upgrade/designer/v8-v9/config-then-animation.v8.json": func(d map[string]any) []any { return d["data"].(map[string]any)["rules"].([]any) },
+	} {
+		t.Run(path, func(t *testing.T) {
+			step, _, toSchema := stepOf(t, path)
+			got, err := step(readFile(t, path))
+			if err != nil {
+				t.Fatalf("the step refused a then.animation: %v", err)
+			}
+			if err := contracts.Validate(toSchema(kindOf(t, got)), got); err != nil {
+				t.Fatalf("the answer made does not meet %s: %v", toSchema(kindOf(t, got)), err)
+			}
+			var doc map[string]any
+			if err := json.Unmarshal(got, &doc); err != nil {
+				t.Fatal(err)
+			}
+			animated := 0
+			for _, r := range rulesOf(doc) {
+				rule := r.(map[string]any)
+				then, _ := rule["then"].(map[string]any)
+				if then["animation"] == "pulse" {
+					animated++
+				}
+				if _, own := then["product"]; own {
+					continue
+				}
+				spec := map[string]any{"description": rule["description"], "given": rule["given"], "when": rule["when"], "then": rule["then"]}
+				one, _ := json.Marshal(map[string]any{"apiVersion": "naywee/rule-kit/rule/v3", "kind": "Rule", "metadata": map[string]any{"id": rule["id"]}, "spec": spec})
+				if err := contracts.Validate("rule-kit/v3/rule.schema.json", one); err != nil {
+					t.Errorf("rule %v is no rule-kit/v3 rule: %v\n%s", rule["id"], err, one)
+				}
+			}
+			if animated != 3 {
+				t.Errorf("%d rules keep then.animation: pulse, want 3:\n%s", animated, got)
 			}
 		})
 	}

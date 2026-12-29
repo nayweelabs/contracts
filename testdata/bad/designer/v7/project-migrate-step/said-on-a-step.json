@@ -1,0 +1,15 @@
+{
+  "event": "step",
+  "text": "shop: styles: 1 file(s): done",
+  "design": "shop",
+  "step": "styles",
+  "files": 1,
+  "state": "done",
+  "said": [
+    {
+      "code": "aliases_written_out",
+      "count": 2,
+      "sentence": "2 YAML aliases in definitions.yml are written out in full, so every copy holds its value."
+    }
+  ]
+}

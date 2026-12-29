@@ -1,0 +1,34 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "data": {
+    "icons": [
+      {
+        "name": "database",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source": "built-in"
+      },
+      {
+        "file": "icons/queue.svg",
+        "name": "queue",
+        "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "source": "design"
+      }
+    ],
+    "refused": [
+      {
+        "at": "icons/kiosk.svg",
+        "code": "icon_unread",
+        "level": "warning",
+        "says": "icons/kiosk.svg holds a script, which an icon may not, so no box draws it"
+      }
+    ]
+  },
+  "errors": [],
+  "kind": "IconList",
+  "source": {
+    "app": "designer",
+    "contract": "v8",
+    "name": "shop",
+    "version": "12.0.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "event": "step",
+  "text": "shop: checked",
+  "design": "shop",
+  "step": "check",
+  "state": "checked"
+}

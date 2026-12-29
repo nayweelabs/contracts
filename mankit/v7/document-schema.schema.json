@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/document-schema.schema.json",
+  "title": "document schema",
+  "description": "The DocumentSchema answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v4's DocumentSchema, each field as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. What GET /api/schemas and <app> schema show --kind answer, on envelope/v4: the schema one kind of document the app reads must meet, named by the document's apiVersion and kind as its header names it, with every schema it reaches by $ref, so an editor opens any document by its header and suggests fields and explains them without asking contracts. It names the document as mankit/v4's file-schema.schema.json names a file by the app's word; that answer stays as released (CT-RULE-1). The server, not the editor, decides whether a text is good (document-check.schema.json). mankit/v4's DocumentSchema is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always DocumentSchema, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "DocumentSchema"
+        },
+        "data": {
+          "description": "One document kind's schema and all it reaches, so a reader holds everything it needs in one answer.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "apiVersion",
+            "kind",
+            "schema",
+            "schemas"
+          ],
+          "properties": {
+            "apiVersion": {
+              "description": "The document's form, as its header's apiVersion writes it, such as <org>/<app>/<family>/v<n> (older documents write fewer parts, such as <app>/<family>/v<n>, and are named as written); with kind it names the document, and it is the version the app writes when the question named the kind alone.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)*/v[0-9]+$"
+            },
+            "kind": {
+              "description": "The document's kind, as its header's kind writes it, such as Design; with apiVersion it names the document.",
+              "type": "string",
+              "pattern": "^[A-Z][A-Za-z0-9]*$"
+            },
+            "schema": {
+              "description": "The address of the schema the document meets: a schema's $id, with a JSON pointer fragment when the document meets one part of it, such as an entry of its $defs. Its address without the fragment is a key of schemas.",
+              "type": "string",
+              "format": "uri"
+            },
+            "schemas": {
+              "description": "Every schema the document's schema reaches by $ref, itself included, keyed by its $id, as mankit/v4's file-schema.schema.json's data.schemas holds them.",
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "format": "uri"
+              },
+              "additionalProperties": {
+                "description": "One schema, a JSON Schema draft 2020-12 document with its $id.",
+                "type": "object",
+                "required": [
+                  "$id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

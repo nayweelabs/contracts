@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/resource.schema.json",
+  "title": "resource",
+  "description": "One resource in full, from describe, for any kind but Block, which has its own schema: where it is, the file as written and the resource as read, so a reader can show the resource or the file it comes from. The answer's kind is always Resource and data.kind says which kind the resource is, so a design kind named like an answer never points a reader to the wrong schema. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Resource, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Resource"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's resource answer (designer/v6/resource.schema.json).",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "description": "The resource's kind, a built-in kind or one the design declares; never Block, which block.schema.json answers.",
+              "type": "string",
+              "pattern": "^[A-Z][A-Za-z0-9]*$",
+              "not": {
+                "const": "Block"
+              }
+            },
+            "id": {
+              "description": "The resource's id, unique in the design, so the id alone names it (ADR-ID-1).",
+              "$ref": "defs.schema.json#/$defs/resourceId"
+            },
+            "name": {
+              "description": "The resource's name, shown and typed instead of its id.",
+              "$ref": "defs.schema.json#/$defs/resourceName"
+            },
+            "path": {
+              "description": "The file, relative to the design, so a reader can open it or point to it.",
+              "type": "string"
+            },
+            "text": {
+              "description": "The whole file as it is on disk, every document in it, since writing back one document of a file would drop the rest. It is never rewritten by a contract step, so a file in an older form (design/v3) stays as it is until nw-designer project migrate moves it; document is the file read in the current form.",
+              "type": "string"
+            },
+            "document": {
+              "description": "The resource as read from its file, the same shape describe design gives for each document, so a reader draws it without parsing text.",
+              "$ref": "defs.schema.json#/$defs/document"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "name",
+            "path",
+            "text",
+            "document"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

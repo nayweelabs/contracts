@@ -1,0 +1,19 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "Apply",
+  "source": {
+    "name": "releases",
+    "app": "designer",
+    "version": "6.10.0",
+    "contract": "v7"
+  },
+  "data": [],
+  "errors": [
+    {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "kind": "Problem",
+      "type": "refused",
+      "detail": "The token was refused; ask the server for a new link."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/designer.project.upgraded.schema.json",
+  "title": "project upgraded",
+  "description": "One project's designs were brought up to the design form this build writes: by nw-designer project migrate, by the board's upgrade, or by an upgrade the app made itself. Sent once per upgrade, so the Console and any reader listening to the project see that it happened and what changed, each thing said with its code, how many times and its plain sentence. On event/v2, it names who ran the upgrade (actor) when that is known. A reader that knows only designer/v5's catalog does not know this type; a reader ignores any event type it does not know. In designer/v8 the same event on event/v3, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../event/v3/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the project e-designer serves, /designer/<project>.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always designer.project.upgraded (ADR-E2).",
+          "const": "designer.project.upgraded"
+        },
+        "subject": {
+          "description": "The name of the project that was upgraded, the same as data's project, since the event is about the project as a whole and not one design in it.",
+          "$ref": "defs.schema.json#/$defs/projectName"
+        },
+        "data": {
+          "description": "The upgrade: which project, from which design forms to which, and each thing said (ADR-S16).",
+          "type": "object",
+          "required": [
+            "project",
+            "from",
+            "to",
+            "said"
+          ],
+          "properties": {
+            "project": {
+              "description": "The name of the project that was upgraded, so a reader names it without reading the source.",
+              "$ref": "defs.schema.json#/$defs/projectName"
+            },
+            "from": {
+              "description": "Each older design form the project's designs held before the upgrade, such as elderlygate/designer/design/v2, once each, as the forms table names an old form (apiversion/v2/forms.yaml): a design form, not a designer contract version, since a project's designs may be on different forms and the upgrade brings them all to one. Empty when the old files named no form (no apiVersion), or only the styles step wrote files already on the current form.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "description": "One older design form, as a design file's apiVersion named it.",
+                "$ref": "../../apiversion/v3/forms.schema.json#/properties/forms/items/properties/old/items"
+              }
+            },
+            "to": {
+              "description": "The design form the project's designs are in now, the one this contract writes (naywee/designer/design/v6): a design form, not a designer contract version.",
+              "const": "naywee/designer/design/v6"
+            },
+            "said": {
+              "description": "Each thing the upgrade said, one entry per code, in the order first said, so the Console builds its line from it and a program learns it too; empty when there was nothing to say.",
+              "type": "array",
+              "items": {
+                "description": "One code, how many times it was said, and its plain sentence.",
+                "type": "object",
+                "required": [
+                  "code",
+                  "count",
+                  "sentence"
+                ],
+                "properties": {
+                  "code": {
+                    "description": "What kind of thing changed, an open word (G-STACK-15): each word the project migrate answer's design files and styles steps say under said code (designer/v6/project-migrate.schema.json, which designer/v7's refers to), meaning what it means there.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z_]*$"
+                  },
+                  "count": {
+                    "description": "How many times the upgrade said this code, across every design and file.",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sentence": {
+                    "description": "What changed, as one plain sentence in the words a person reads, so the Console shows it without knowing any code.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

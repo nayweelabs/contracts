@@ -1,0 +1,41 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v3",
+  "kind": "Rule",
+  "metadata": {
+    "id": "tell-on-a-blocked-card"
+  },
+  "spec": {
+    "description": "Tell the owner when a card on the shop board is blocked.",
+    "given": [
+      {
+        "Event.source": "/designer/shop-*"
+      },
+      {
+        "Event.data.to": "blocked"
+      }
+    ],
+    "when": [
+      {
+        "onEvent": "designer.card.moved"
+      }
+    ],
+    "then": [
+      {
+        "run": {
+          "program": "nw-kanban",
+          "args": [
+            "card",
+            "show",
+            "{Event.subject}"
+          ]
+        }
+      },
+      {
+        "notify": {
+          "to": "owner",
+          "text": "Card {Event.subject} is blocked"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/hole-then/v1/thing.schema.json",
+  "description": "An unmarked note that a then with no else declares again with a marker: where the if fails, the note is unmarked.",
+  "type": "object",
+  "properties": {
+    "kind": { "enum": ["Box", "Note"], "x-missing": "none" },
+    "note": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "Box" } }, "required": ["kind"] },
+      "then": { "properties": { "note": { "x-missing": "none" } } }
+    }
+  ]
+}

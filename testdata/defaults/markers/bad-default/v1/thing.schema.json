@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/bad-default/v1/thing.schema.json",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string" },
+    "size": { "type": "integer", "default": "big" },
+    "status": { "enum": ["open", "settled"], "default": "closed" }
+  }
+}

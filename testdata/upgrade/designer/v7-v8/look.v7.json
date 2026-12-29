@@ -1,0 +1,28 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "Look",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v7"
+  },
+  "data": {
+    "key": "8b41f07c2d9e4a3b6c5d1e0f9a8b7c6d",
+    "name": "kind-blocker",
+    "mark": "custom, replaces built-in",
+    "for": "box",
+    "path": "look/8b41f07c2d9e4a3b6c5d1e0f9a8b7c6d.yml",
+    "own": {
+      "fill": "warn-soft",
+      "border-color": "caution",
+      "icon": "lock"
+    },
+    "resolved": {
+      "fill": "warn-soft",
+      "border-color": "caution",
+      "icon": "lock"
+    }
+  },
+  "errors": []
+}

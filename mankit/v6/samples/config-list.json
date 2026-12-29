@@ -1,0 +1,105 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "ConfigList",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "file": "/home/ada/.config/naywee/acme-app/config.yaml",
+    "rows": [
+      {
+        "key": "theme",
+        "group": "General",
+        "value": "nord",
+        "redacted": false,
+        "set": true,
+        "source": "environment",
+        "default": "default",
+        "values": [
+          "default",
+          "nord",
+          "gruvbox",
+          "solarized",
+          "high-contrast",
+          "mono"
+        ],
+        "readOnly": false,
+        "help": "the colours (--theme wins)"
+      },
+      {
+        "key": "background",
+        "group": "General",
+        "value": "dark",
+        "redacted": false,
+        "set": false,
+        "source": "flag",
+        "default": "auto",
+        "values": [
+          "auto",
+          "dark",
+          "light"
+        ],
+        "readOnly": false,
+        "help": "which variant of the theme"
+      },
+      {
+        "key": "commands",
+        "group": "General",
+        "value": "2 commands",
+        "redacted": false,
+        "set": true,
+        "source": "file",
+        "default": "",
+        "readOnly": true,
+        "help": "edit with `acme-app command edit`"
+      },
+      {
+        "key": "token",
+        "group": "General",
+        "redacted": true,
+        "set": false,
+        "source": "default",
+        "default": "",
+        "readOnly": false,
+        "help": "the sync token"
+      },
+      {
+        "key": "queue.wait",
+        "group": "Queue",
+        "value": "30s",
+        "redacted": false,
+        "set": false,
+        "source": "default",
+        "default": "30s",
+        "readOnly": false,
+        "help": "how long a change waits for its turn"
+      },
+      {
+        "key": "retention.events.days",
+        "group": "Retention › Events",
+        "value": "14",
+        "redacted": false,
+        "set": true,
+        "source": "file",
+        "default": "30",
+        "readOnly": false,
+        "help": "how many days of events to keep"
+      },
+      {
+        "key": "retention.logs.size-mb",
+        "group": "Retention › Logs",
+        "value": "50",
+        "redacted": false,
+        "set": false,
+        "source": "default",
+        "default": "50",
+        "readOnly": false,
+        "help": "how many megabytes of log to keep"
+      }
+    ]
+  },
+  "errors": []
+}

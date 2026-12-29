@@ -1,0 +1,23 @@
+{
+  "apiVersion": "naywee/rule-kit/rule/v2",
+  "kind": "Rule",
+  "metadata": {
+    "id": "run-on-shipped-orders"
+  },
+  "spec": {
+    "description": "Run the board program for every shipped order.",
+    "given": {
+      "source": "/shop/*"
+    },
+    "when": {
+      "event": "shop.order.shipped"
+    },
+    "then": [
+      {
+        "run": {
+          "program": "nw-kanban"
+        }
+      }
+    ]
+  }
+}

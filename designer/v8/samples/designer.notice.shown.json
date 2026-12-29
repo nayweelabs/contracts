@@ -1,0 +1,22 @@
+{
+  "specversion": "1.0",
+  "id": "4f1c2a9e7b3d5c60-52",
+  "source": "/designer/shop",
+  "type": "designer.notice.shown",
+  "subject": "notice",
+  "time": "2026-11-11T12:00:30Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "text": "The project shop is upgraded.",
+    "meaning": "success",
+    "details": {
+      "detail": "Moved 2 designs from design/v4 to design/v5."
+    },
+    "kind": "toast",
+    "place": "bottom-right",
+    "time": "10s"
+  },
+  "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b9c7c989f97918e1-01",
+  "actor": "ada",
+  "actorsource": "os"
+}

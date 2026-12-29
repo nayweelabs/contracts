@@ -1,0 +1,78 @@
+{
+  "apiVersion": "naywee/designer/app/v7",
+  "kind": "DesignContents",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.3.0",
+    "contract": "v7"
+  },
+  "data": {
+    "kinds": {
+      "Flow": [
+        {
+          "kind": "Flow",
+          "id": "32556cd899089c4ccaa04e5833ec3b4d",
+          "path": "flow/32556cd899089c4ccaa04e5833ec3b4d.yml",
+          "changedAt": 1794556277962,
+          "document": {
+            "apiVersion": "naywee/designer/design/v5",
+            "kind": "Flow",
+            "metadata": {
+              "id": "32556cd899089c4ccaa04e5833ec3b4d",
+              "name": "drop-a-parcel"
+            },
+            "spec": {
+              "entry": {
+                "method": "POST",
+                "path": "/v1/parcels"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "broken": [],
+    "board": {
+      "section": {
+        "views": {
+          "structure": {
+            "title": "Parts",
+            "question": "What calls what?",
+            "draws": [
+              "Block",
+              "Group"
+            ]
+          },
+          "runtime": {
+            "title": "Flows",
+            "draws": "Flow"
+          }
+        }
+      },
+      "problems": [
+        {
+          "at": "spec.board.views.sketch.draws",
+          "says": "must be a kind or a list of kinds, so this view is dropped",
+          "level": "error"
+        },
+        {
+          "at": "spec.board.views.broken",
+          "says": "must be a map with title, question and draws",
+          "level": "error"
+        }
+      ]
+    },
+    "focus": {
+      "items": [],
+      "problems": []
+    },
+    "purpose": {
+      "purpose": "reference",
+      "set": false,
+      "label": "reference (not set)"
+    },
+    "storage": "distributed"
+  },
+  "errors": []
+}

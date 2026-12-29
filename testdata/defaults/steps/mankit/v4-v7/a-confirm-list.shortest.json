@@ -1,0 +1,40 @@
+{
+  "apiVersion": "naywee/acme-app/app/v3",
+  "kind": "ConfirmList",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "/home/ada/.config/naywee/acme-app/config.yaml",
+    "rows": [
+      {
+        "type": "create",
+        "style": "yes-no",
+        "source": "default",
+        "default": "yes-no"
+      },
+      {
+        "type": "edit",
+        "style": "never",
+        "source": "product",
+        "default": "yes-no"
+      },
+      {
+        "type": "delete",
+        "style": "yes-no",
+        "source": "default",
+        "default": "yes-no"
+      },
+      {
+        "type": "settings",
+        "style": "name",
+        "source": "product",
+        "default": "yes-no"
+      }
+    ]
+  },
+  "errors": []
+}

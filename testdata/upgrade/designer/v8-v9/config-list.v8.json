@@ -1,0 +1,68 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "data": {
+    "file": "/home/ada/.config/naywee/designer/config.yaml",
+    "rows": [
+      {
+        "default": "default",
+        "help": "the colours (--theme wins)",
+        "key": "theme",
+        "readOnly": false,
+        "redacted": false,
+        "set": true,
+        "source": "file",
+        "value": "nord",
+        "values": [
+          "default",
+          "nord",
+          "gruvbox",
+          "solarized",
+          "high-contrast",
+          "mono"
+        ]
+      },
+      {
+        "default": "auto",
+        "help": "which variant of the theme",
+        "key": "background",
+        "readOnly": false,
+        "redacted": false,
+        "set": false,
+        "source": "default",
+        "value": "auto",
+        "values": [
+          "auto",
+          "dark",
+          "light"
+        ]
+      },
+      {
+        "default": "",
+        "help": "edit with `example command edit`",
+        "key": "commands",
+        "readOnly": true,
+        "redacted": false,
+        "set": true,
+        "source": "file",
+        "value": "2 commands"
+      },
+      {
+        "default": "",
+        "help": "the sync token",
+        "key": "token",
+        "readOnly": false,
+        "redacted": true,
+        "set": true,
+        "source": "file"
+      }
+    ]
+  },
+  "errors": [],
+  "kind": "ConfigList",
+  "source": {
+    "app": "designer",
+    "contract": "v8",
+    "name": "e-designer",
+    "version": "11.4.0"
+  }
+}

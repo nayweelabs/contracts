@@ -1,0 +1,22 @@
+{
+  "apiVersion": "naywee/designer/design/v7",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "description": "A thing the pointer is over stands out.",
+        "given": [
+          "Thing.hovered"
+        ],
+        "id": "hovered-stands-out",
+        "then": {
+          "look": "ticked"
+        },
+        "when": "always"
+      }
+    ]
+  }
+}

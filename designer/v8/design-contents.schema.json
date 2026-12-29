@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/design-contents.schema.json",
+  "title": "design contents",
+  "description": "The whole design as read, from describe design: every document grouped by kind, the files that could not be read, the board section as taken, the focus, the purpose and how the design is kept, so a reader can draw the design from one answer. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always DesignContents, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "DesignContents"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's design contents answer (designer/v6/design-contents.schema.json).",
+          "type": "object",
+          "properties": {
+            "kinds": {
+              "description": "Every kind the design holds, with its documents, design.yml, definitions.yml and layout.yml included.",
+              "type": "object",
+              "additionalProperties": {
+                "description": "The kind's documents, in id order.",
+                "type": "array",
+                "items": {
+                  "description": "One document.",
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "description": "The document's kind, so a reader can group and draw it without opening the document.",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "The document's id: a resource's id, design.yml's the design's id, definitions.yml's the word definitions, and empty for layout.yml, so a reader can find the document by its id.",
+                      "type": "string"
+                    },
+                    "name": {
+                      "description": "The resource's name, so a reader lists it without opening the document; absent for design.yml, definitions.yml and layout.yml.",
+                      "$ref": "defs.schema.json#/$defs/resourceName",
+                      "x-missing": "none"
+                    },
+                    "path": {
+                      "description": "The file it is in, relative to the design.",
+                      "type": "string"
+                    },
+                    "changedAt": {
+                      "description": "The file's last change, in Unix milliseconds, 0 when it could not be read, so a reader can tell what changed since it last looked.",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "document": {
+                      "description": "The document as its file holds it: a resource, or for the kind Layout, layout.yml, as the layout/v2 Resource or the bare form layout/v1 before it.",
+                      "oneOf": [
+                        {
+                          "$ref": "defs.schema.json#/$defs/document"
+                        },
+                        {
+                          "$ref": "layout-file.schema.json"
+                        },
+                        {
+                          "description": "layout.yml as read in the form layout/v1 (apiversion/v2/forms.yaml names it and its upgrade): where the boxes and lines of each view sit, which may leave boxes without a place.",
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "description": "The form of layout.yml, so a reader knows how to read views: 2; 3, which adds each line's sides in the view; or 4, which adds each line's label place.",
+                              "type": "integer",
+                              "enum": [
+                                2,
+                                3,
+                                4
+                              ]
+                            },
+                            "views": {
+                              "description": "Each view's boxes, lines and hexagon, keyed by view name, as apply --help describes them; the board writes them, so their inner shape is the layout program's.",
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "views"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id",
+                    "path",
+                    "changedAt",
+                    "document"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "broken": {
+              "description": "Every file e-designer could not read, and why, so a reader shows it instead of drawing a design with a hole in it (G-CODE-6).",
+              "type": "array",
+              "items": {
+                "description": "One file.",
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "description": "The file, relative to the design.",
+                    "type": "string"
+                  },
+                  "message": {
+                    "description": "Why it could not be read, for people.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "board": {
+              "description": "designer/v5 design contents' board, each field referred to there, but its problems are designer/v6's.",
+              "type": "object",
+              "properties": {
+                "section": {
+                  "description": "The section with every entry e-designer refuses left out. Written by the design's user, so it stays open.",
+                  "type": "object"
+                },
+                "problems": {
+                  "description": "designer/v5 design contents' board problems, as their description says, each a designer/v6 problem.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "defs.schema.json#/$defs/problem"
+                  }
+                }
+              },
+              "required": [
+                "section",
+                "problems"
+              ],
+              "additionalProperties": false
+            },
+            "focus": {
+              "description": "What the design is focused on now, as designer/v6 defs' focus, whose problems may name their undeclared key.",
+              "$ref": "defs.schema.json#/$defs/focus"
+            },
+            "purpose": {
+              "description": "What the design counts as, read as get design reads it; null when design.yml cannot be read.",
+              "oneOf": [
+                {
+                  "type": "null",
+                  "description": "design.yml cannot be read, so the purpose is not known."
+                },
+                {
+                  "description": "The purpose.",
+                  "type": "object",
+                  "properties": {
+                    "purpose": {
+                      "description": "The word of the purpose list.",
+                      "type": "string"
+                    },
+                    "set": {
+                      "description": "True when design.yml states it; false when it is the default.",
+                      "type": "boolean"
+                    },
+                    "label": {
+                      "description": "How get design names it, such as reference (not set).",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "purpose",
+                    "set",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "storage": {
+              "description": "How the design is kept: distributed, one file per resource, or single, one file (design storage).",
+              "enum": [
+                "distributed",
+                "single"
+              ]
+            }
+          },
+          "required": [
+            "kinds",
+            "broken",
+            "board",
+            "focus",
+            "purpose",
+            "storage"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: has-risk
+spec:
+  given:
+    - Card
+    - links.about[kind=Risk]
+  then:
+    - looks: warning

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/hole-oneof/v1/thing.schema.json",
+  "description": "An unmarked note that one oneOf branch declares again with a marker: the branch that does not declare it leaves it unmarked on its path.",
+  "type": "object",
+  "properties": {
+    "note": { "type": "string" }
+  },
+  "oneOf": [
+    { "properties": { "note": { "x-missing": "none" } } },
+    { "properties": { "size": { "type": "integer", "default": 1 } } }
+  ]
+}
