@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/license-list.schema.json",
+  "title": "license list",
+  "description": "The LicenseList answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v5's LicenseList, each field as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. Each license row names what it opens per product, a tier, features or both, so a person sees which tier a license gives. Its licenses come from license files of naywee/mankit/license/v4, naywee/mankit/license/v3 and elderlygate/mankit/license/v2 alike (mankit/v7 license-file). mankit/v5's LicenseList is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always LicenseList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "LicenseList"
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "data": {
+      "description": "The data of mankit/v3's license list, each field as it says, with each license row mankit/v7's.",
+      "type": "object",
+      "required": [
+        "licenses",
+        "refused"
+      ],
+      "properties": {
+        "licenses": {
+          "description": "mankit/v3's licenses, as it says, each row mankit/v7's license; at most one of them active.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/license"
+          },
+          "contains": {
+            "properties": {
+              "active": {
+                "const": true
+              }
+            },
+            "required": [
+              "active"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        "refused": {
+          "description": "Every license file the app read but did not take, so a refused file never shows as a license and a person sees why (ADR-L1, L5, L6, L8, L9). Its reason is one of signature, untrusted_key, other_build, unreadable, wrong_place, id_mismatch and retired_kind, each meaning what problem/v1's reason says. Empty when none was refused.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/refusedV3"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "license": {
+      "description": "One license file the app read and took, a row of license list and the one shape license show and license show <id> give a license in: mankit/v3's license, each field as it says, with what it opens per product.",
+      "type": "object",
+      "required": [
+        "id",
+        "place",
+        "for",
+        "issued",
+        "ended",
+        "keyId",
+        "active"
+      ],
+      "properties": {
+        "id": {
+          "description": "The license's id, as its signed payload says: the one a user names in license use <id> and license remove <id> (ADR-L8).",
+          "type": "string",
+          "pattern": "^\\S+$"
+        },
+        "place": {
+          "description": "Where the license file sits (ADR-L8; the paths: the mankit README). org: the org's licenses folder, shared by every app; app: this app's own licenses folder. So a reader shows whose a license is, and license remove knows which file it removes.",
+          "enum": [
+            "org",
+            "app"
+          ]
+        },
+        "for": {
+          "description": "Whom the license names, as its signed payload says.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "products": {
+          "$ref": "license-payload.schema.json#/properties/products",
+          "description": "What the license opens, per product id, as its signed payload says, so a reader shows the tier and features it gives each product. A license/v3 or license/v2 file gives them as UpgradeLicensePayload moves its payload. Absent only in an answer moved up from mankit/v4, whose row did not give it.",
+          "x-missing": "none"
+        },
+        "lines": {
+          "description": "The product lines it opens, as its signed payload says, so a reader shows a license that never ends by what it opens. Absent when the payload names none.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "defs.schema.json#/$defs/productIdV3"
+          },
+          "additionalProperties": {
+            "description": "The product's line numbers, each once.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "x-missing": "none"
+        },
+        "issued": {
+          "description": "The license's first day, as its signed payload says, so a reader shows a license not begun yet.",
+          "type": "string",
+          "format": "date"
+        },
+        "until": {
+          "description": "The license's last day, as its signed payload says.",
+          "type": "string",
+          "format": "date",
+          "x-missing": "none"
+        },
+        "daysLeft": {
+          "description": "The days left until the license's last day, until, 0 once it has ended. Absent when the license never ends. license check gives only this; when to warn is the threshold's to say (ADR-L3).",
+          "type": "integer",
+          "minimum": 0,
+          "x-missing": "none"
+        },
+        "ended": {
+          "description": "True once the license's last day, until, has passed: its features are locked again, and what they made stays readable (ADR-L3). Always false for a license that never ends.",
+          "type": "boolean"
+        },
+        "keyId": {
+          "description": "The key that signed the license, as its signed payload says, so a reader sees which of the keys this build trusts it rests on.",
+          "type": "string",
+          "minLength": 1
+        },
+        "window": {
+          "$ref": "defs.schema.json#/$defs/windowV3",
+          "x-missing": "none"
+        },
+        "active": {
+          "description": "True on the app's active license, the one its features and state rest on, and on at most one license (ADR-L8). It is the one license use or license add chose in this app; with no choice made, it is the newest license that names the app (ADR-L8); other apps keep their own choice. Still true when it has ended or does not name this build's line, as the app never switches to another license by itself. When the chosen file is refused, none here is true and license show's sentence says why.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "An ended license has no days left.",
+          "if": {
+            "properties": {
+              "ended": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "daysLeft": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "description": "A license meets its payload's rule: it either runs until a day or names the lines it opens, never both (license-payload.schema.json).",
+          "oneOf": [
+            {
+              "required": [
+                "until"
+              ]
+            },
+            {
+              "required": [
+                "lines"
+              ]
+            }
+          ]
+        },
+        {
+          "description": "A license with a last day counts its days left to it; one that never ends has none and never ends.",
+          "if": {
+            "required": [
+              "until"
+            ]
+          },
+          "then": {
+            "required": [
+              "daysLeft"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "daysLeft"
+              ]
+            },
+            "properties": {
+              "ended": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/required-by-user/v1/thing.schema.json",
+  "type": "object",
+  "required": ["colour"],
+  "allOf": [
+    { "$ref": "#/$defs/box" },
+    {
+      "if": { "properties": { "kind": { "const": "round" } }, "required": ["kind"] },
+      "then": { "required": ["size"] }
+    }
+  ],
+  "properties": {
+    "kind": { "enum": ["round", "square"], "x-missing": "none" }
+  },
+  "oneOf": [
+    { "required": ["note"] },
+    { "properties": { "note": false } }
+  ],
+  "$defs": {
+    "box": {
+      "type": "object",
+      "properties": {
+        "colour": { "type": "string", "default": "red" },
+        "size": { "type": "integer", "default": 1 },
+        "note": { "type": "string", "x-missing": "none" }
+      }
+    }
+  }
+}

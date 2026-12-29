@@ -1,0 +1,19 @@
+{
+  "apiVersion": "naywee/example/app/v1",
+  "kind": "Greeting",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v1"
+  },
+  "data": null,
+  "errors": [
+    {
+      "apiVersion": "naywee/contracts/problem/v2",
+      "kind": "Problem",
+      "type": "failed",
+      "detail": "The app could not read its own settings."
+    }
+  ]
+}

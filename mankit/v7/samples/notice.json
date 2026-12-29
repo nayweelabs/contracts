@@ -1,0 +1,13 @@
+{
+  "text": "Card Login page is blocked",
+  "meaning": "warning",
+  "details": {
+    "detail": "rule tell-when-blocked, on event shop.card.moved",
+    "at": [
+      {
+        "file": "cards/3f9a.yml",
+        "path": "status"
+      }
+    ]
+  }
+}

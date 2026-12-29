@@ -1,0 +1,756 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/defs.schema.json",
+  "title": "shared shapes",
+  "description": "The shapes mankit/v7 gives every Go app, written once and referenced with $ref: mankit/v5 defs' shapes, and those it takes from mankit/v1, v3 and v4, copied in and written after CT-RULE-7, each optional field saying what a reader uses when it is missing. The document itself takes one of each, so its sample shows them.",
+  "type": "object",
+  "properties": {
+    "featureState": {
+      "$ref": "#/$defs/featureState",
+      "x-missing": "none"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "featureState": {
+      "description": "One feature an app can switch, and whether it is on on this machine: mankit/v4 defs' featureState, each field as it says, but its tier may be pro.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The feature's id, which the app's enable feature and disable feature take.",
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "description": "The feature's name for people.",
+          "type": "string"
+        },
+        "covers": {
+          "description": "What the feature covers, in words for people, so a reader says what switching it off closes.",
+          "type": "string"
+        },
+        "needs": {
+          "description": "The values the feature needs to run, so switching it on can name each one missing; absent when it needs none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/featureValueV1"
+          },
+          "x-missing": "none"
+        },
+        "startsOff": {
+          "description": "True for a feature that is off until switched on, so a reader says why it is off on a new machine; absent when it starts on.",
+          "const": true,
+          "x-missing": "none"
+        },
+        "tier": {
+          "$ref": "#/$defs/tier",
+          "default": "free"
+        },
+        "on": {
+          "description": "True when nothing closes the feature, so its routes and controls are open.",
+          "type": "boolean"
+        },
+        "by": {
+          "description": "mankit/v1's by, but the word license now also covers a pro feature: a pro or enterprise feature the active license does not open, while no trial runs (ADR-L2, L9).",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "x-missing": "none"
+        },
+        "missing": {
+          "description": "The values the feature needs that are not set, so a feature that is on but cannot run says why; absent when none is missing.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/featureValueV1"
+          },
+          "x-missing": "none"
+        },
+        "variable": {
+          "description": "The variable this machine switched the feature off with, NW_{PRODUCT}_FEATURE_{FEATURE}_OFF, as the app builds it from its command and the feature's id (ADR-E9): the app is its one home, so a page names it as given and never builds it. Given exactly when by is env.",
+          "type": "string",
+          "pattern": "^NW_[A-Z0-9_]+_FEATURE_[A-Z0-9_]+_OFF$",
+          "x-missing": "none"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "covers",
+        "on"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/lockedHasTier"
+        },
+        {
+          "$ref": "#/$defs/variableWithEnvV4"
+        }
+      ]
+    },
+    "tier": {
+      "description": "The feature's tier, so a reader knows whether a license can lock it (ADR-L2). The order of the tiers and what a tier opens are mankit/v7 license-payload's tier's to say (license-payload.schema.json#/$defs/product/properties/tier). free: it never needs a license; pro and enterprise: it is locked unless the active license opens it or the trial runs (ADR-L9). Absent means free, so an answer made before tiers stays valid.",
+      "enum": [
+        "free",
+        "pro",
+        "enterprise"
+      ]
+    },
+    "lockedHasTier": {
+      "description": "Only a pro or enterprise feature can be locked (ADR-L2), so a feature a license closes names its tier, pro or enterprise.",
+      "if": {
+        "required": [
+          "by"
+        ],
+        "properties": {
+          "by": {
+            "const": "license"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tier"
+        ],
+        "properties": {
+          "tier": {
+            "enum": [
+              "pro",
+              "enterprise"
+            ]
+          }
+        }
+      }
+    },
+    "featureValueV1": {
+      "description": "One value a feature needs, such as an environment variable or a settings row: mankit's features.Value.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The value's name, as it is set.",
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "description": "What the feature needs it for, in words for people.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "variableWithEnvV4": {
+      "description": "A feature closed by env names its variable, and no other names one, so a page shows the variable exactly when the machine holds the feature off.",
+      "if": {
+        "required": [
+          "by"
+        ],
+        "properties": {
+          "by": {
+            "const": "env"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "variable"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "variable"
+          ]
+        }
+      }
+    },
+    "productIdV3": {
+      "description": "A product id, the name the hubman catalog and every answer's source.app give the product (G-PLAN-12).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "refusedV3": {
+      "description": "One license file the app read but did not take, and why, in the words of the Problem shape (ADR-S21), so a person sees why and license remove <id> can name it.",
+      "type": "object",
+      "required": [
+        "file",
+        "type",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "description": "The name license show <id> and license remove <id> take for the file, always present. For a file in a licenses folder, it is the file name less .license, as <id>.license names it (ADR-L8), never the file's own metadata.id, which is not signed and which a junk file could fake. For an old single license file it is that metadata.id. If that cannot be read, as in an old single file too broken to give an id, it is old-org for the org's old file or old-app for the app's old file, by its place.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "file": {
+          "description": "The file's path on this machine, so a person finds it to replace or remove it. A machine path, shown to a person only.",
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "description": "What happened, a Problem type: refused, as the whole file was not taken.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "const": "refused"
+        },
+        "reason": {
+          "description": "Why it was refused, a Problem reason, so a program decides by it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "windowV3": {
+      "description": "The countdown the License group's bar shows, present only while one shows: a running trial (ADR-L9), or a license in the warning the threshold of ADR-L3 sets. Its days left are daysLeft beside it.",
+      "type": "object",
+      "required": [
+        "of"
+      ],
+      "properties": {
+        "of": {
+          "description": "The countdown's whole length in days: ADR-L9's trial length, or the warning window mankit reads from the threshold (ADR-L3), so the bar shows daysLeft out of it.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "featureIdV3": {
+      "description": "A product feature id, as the product's feature list names it, which is the one home of its ids (G-STACK-17): lowercase words joined by a hyphen, starting with a letter, at most 32 characters, like events, live-tracing or pdf-export. A license and a switch name a feature by it, so one form holds everywhere. A noun for what the feature is, never a tier or price word such as pro or premium; unique within its product; once released it never changes its meaning and is never reused. Only the form is this schema's to check.",
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "licenseShowKindV1": {
+      "description": "Always LicenseShow, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "LicenseShow"
+    },
+    "dayV3": {
+      "description": "A day, an RFC 3339 date in UTC: the one form every day in this answer takes.",
+      "type": "string",
+      "format": "date"
+    },
+    "trialV3": {
+      "description": "The app's trial, a rule in mankit and not a license: every enterprise feature of the app for ADR-L9's trial length from its first start, for the product line stamped in its build, with nothing signed (ADR-L9). When it started is the trial note's to say (trial-started.schema.json). Absent when the app has no trial, as on its first start it held a license and wrote no note.",
+      "type": "object",
+      "required": [
+        "until",
+        "daysLeft",
+        "ended"
+      ],
+      "properties": {
+        "until": {
+          "$ref": "#/$defs/dayV3",
+          "description": "The trial's last day: the note's day plus ADR-L9's trial length, less one, as the first day counts, so a reader shows when it ends."
+        },
+        "daysLeft": {
+          "description": "The days left until the trial's last day, 0 once it has ended. license check gives only this; when to warn is the threshold's to say (ADR-L3).",
+          "type": "integer",
+          "minimum": 0
+        },
+        "ended": {
+          "description": "True once the trial's last day has passed: the features it opened are locked again, and what they made stays readable (ADR-L3).",
+          "type": "boolean"
+        },
+        "window": {
+          "$ref": "#/$defs/windowV3",
+          "description": "The trial's countdown; its shape is license list's window, which is its one home (license-list.schema.json).",
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "An ended trial has no days left.",
+          "if": {
+            "properties": {
+              "ended": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "daysLeft": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "storeKeyV1": {
+      "description": "A thing's key in mankit's store: a slash path inside the store's scope, never a machine path (ADR-S21, S22), so nothing named by a key reaches outside the scope. Each thing has one key: the store normalises a key before using it, so a key it writes is never in another form, with no . or .. step, no empty step (no leading, trailing or doubled slash) and no backslash; and no drive letter or scheme such as file:, no leading ~ and no leading space, which would read as a machine path; so a key's first step holds no colon after its leading letters, as C:shop or file:shop would name a place outside the scope.",
+      "type": "string",
+      "pattern": "^[^/\\\\\\x00-\\x1f]+(/[^/\\\\\\x00-\\x1f]+)*$",
+      "not": {
+        "anyOf": [
+          {
+            "pattern": "(^|/)\\.\\.?(/|$)"
+          },
+          {
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+          },
+          {
+            "pattern": "^~"
+          },
+          {
+            "pattern": "^\\s"
+          }
+        ]
+      }
+    },
+    "confirmStyleV3": {
+      "description": "How a change of this type asks: name (type the name of what changes), yes-no (answer y/N) or never (does not ask), the words G-STACK-13 gives every product.",
+      "enum": [
+        "name",
+        "yes-no",
+        "never"
+      ]
+    },
+    "helpKindV1": {
+      "description": "Always Help, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "Help"
+    },
+    "helpDataV1": {
+      "description": "The app's help: what it is, how to start it, its commands and flags, and its old forms.",
+      "type": "object",
+      "required": [
+        "name",
+        "what",
+        "start",
+        "commands",
+        "flags",
+        "more",
+        "old"
+      ],
+      "properties": {
+        "name": {
+          "description": "The app's command, the first word of every command line, so a reader builds each full form from it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "what": {
+          "description": "One line: what the app is, as the layout's first line says it. Empty when the app says nothing.",
+          "type": "string"
+        },
+        "start": {
+          "description": "How to start the app and where to run it, one line each, as the layout's Start section. Empty when the app says nothing.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "commands": {
+          "description": "The commands people see, the ones the layout lists, in its order: each thing with its own verbs and things, each command that has no thing. A hidden command is left out; an old form is only in old.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/commandV1"
+          }
+        },
+        "flags": {
+          "description": "The app's own flags, those the layout's Flags section lists. Empty when it has none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flagV1"
+          }
+        },
+        "more": {
+          "description": "The repository URL, as the layout's More line gives it, so a person finds the source and the docs. Empty when the app names none.",
+          "type": "string"
+        },
+        "old": {
+          "description": "The hidden old forms of renamed commands, each with the full form it runs: an old form still runs for one release and says the new name on stderr (G-STACK-5). Listed here, and never in the layout, so a reader moves a script to the full form. Empty when there is none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/oldFormV1"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "commandV1": {
+      "description": "One command: a thing, which holds verbs and things of its own, or a verb, which runs.",
+      "type": "object",
+      "required": [
+        "name",
+        "summary",
+        "usage",
+        "commands",
+        "flags"
+      ],
+      "properties": {
+        "name": {
+          "description": "The command's own word; its full form is the words of the commands it sits in, then this one.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "summary": {
+          "description": "The command's one-line help, as the layout lists it, so a reader shows what it does without running it.",
+          "type": "string"
+        },
+        "usage": {
+          "description": "The command's line as it is typed after the app's name, with its arguments, such as server stop [addr|name], so a reader knows what it takes before it runs it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "commands": {
+          "description": "A thing's own verbs and things, in the layout's order; empty for a verb.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/commandV1"
+          }
+        },
+        "flags": {
+          "description": "The command's own flags, not those it takes from the commands it sits in. Empty when it has none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flagV1"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "flagV1": {
+      "description": "One flag a command takes.",
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "usage"
+      ],
+      "properties": {
+        "name": {
+          "description": "The flag's long name, without the dashes: --output is output.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "shorthand": {
+          "description": "The flag's one-letter form, without the dash, when it has one: -o is o.",
+          "type": "string",
+          "pattern": "^[a-zA-Z]$",
+          "x-missing": "none"
+        },
+        "type": {
+          "description": "The kind of value it takes, as the flag library names it (bool, string, int, duration, stringSlice …), so a reader knows whether it takes a value.",
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {
+          "description": "The value it has when not given, as text, when that is not the type's zero value, so a reader knows what leaving the flag out gives.",
+          "type": "string",
+          "x-missing": "none"
+        },
+        "usage": {
+          "description": "The flag's one-line help, so a reader shows what the flag does.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "oldFormV1": {
+      "description": "One old form of a renamed command and the full form it runs.",
+      "type": "object",
+      "required": [
+        "words",
+        "now"
+      ],
+      "properties": {
+        "words": {
+          "description": "The old words after the app's name, such as servers stop.",
+          "type": "string",
+          "minLength": 1
+        },
+        "now": {
+          "description": "The full form's words after the app's name, such as server stop: the command the old form runs.",
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "description": "The arguments the old form stands for, given first after the full form's words, when it stood for a verb with an argument: config queue wait runs queue set wait. Left out when it stands for none.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "queueSettingsKindV1": {
+      "description": "Always QueueSettings, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "QueueSettings"
+    },
+    "queueSettingsDataV1": {
+      "description": "The two settings of the app's change queue.",
+      "type": "object",
+      "required": [
+        "wait",
+        "limit"
+      ],
+      "properties": {
+        "wait": {
+          "description": "How long a change waits for its turn before it gives up, as the app takes it now.",
+          "type": "object",
+          "required": [
+            "value",
+            "default",
+            "set"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^([0-9]+(\\.[0-9]+)?(h|m|s))+$",
+              "description": "The duration in effect, as a Go duration of hours, minutes and seconds such as 45s or 2m0s, never zero or in units below a second: the config's value when it sets one, else the default.",
+              "not": {
+                "pattern": "^(0+(\\.0+)?(h|m|s))+$"
+              }
+            },
+            "default": {
+              "type": "string",
+              "pattern": "^([0-9]+(\\.[0-9]+)?(h|m|s))+$",
+              "description": "The duration, in the same form, mankit takes when the config sets none, so a person sees what removing the row would give.",
+              "not": {
+                "pattern": "^(0+(\\.0+)?(h|m|s))+$"
+              }
+            },
+            "set": {
+              "description": "True when the app's config.yaml sets the row, so a person knows the value is chosen, not the default.",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "limit": {
+          "description": "How long a change may hold its turn before it is stopped, as the app takes it now.",
+          "type": "object",
+          "required": [
+            "value",
+            "default",
+            "set"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^([0-9]+(\\.[0-9]+)?(h|m|s))+$",
+              "description": "The duration in effect, as a Go duration of hours, minutes and seconds such as 45s or 2m0s, never zero or in units below a second: the config's value when it sets one, else the default.",
+              "not": {
+                "pattern": "^(0+(\\.0+)?(h|m|s))+$"
+              }
+            },
+            "default": {
+              "type": "string",
+              "pattern": "^([0-9]+(\\.[0-9]+)?(h|m|s))+$",
+              "description": "The duration, in the same form, mankit takes when the config sets none, so a person sees what removing the row would give.",
+              "not": {
+                "pattern": "^(0+(\\.0+)?(h|m|s))+$"
+              }
+            },
+            "set": {
+              "description": "True when the app's config.yaml sets the row, so a person knows the value is chosen, not the default.",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "serverListKindV1": {
+      "description": "Always ServerList, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "ServerList"
+    },
+    "stoppedListKindV1": {
+      "description": "Always StoppedList, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "StoppedList"
+    },
+    "stoppedListDataV1": {
+      "description": "One row per server that servers stop tried to stop.",
+      "type": "array",
+      "items": {
+        "description": "What stopping one server did.",
+        "type": "object",
+        "required": [
+          "addr"
+        ],
+        "properties": {
+          "addr": {
+            "description": "The server's address from its record, which names the server the row is about.",
+            "type": "string",
+            "minLength": 1
+          },
+          "pid": {
+            "description": "The server's process from its record, the one servers stop signals.",
+            "type": "integer",
+            "minimum": 1,
+            "x-missing": "none"
+          },
+          "stale": {
+            "description": "The server was already gone; only its record went, and nothing was signalled.",
+            "type": "boolean",
+            "default": false
+          },
+          "stopped": {
+            "description": "The server was signalled and stopped listening, and its record went. When neither this nor stale is set, the server was not stopped.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "storeUnfinishedListKindV1": {
+      "description": "Always StoreUnfinishedList, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "StoreUnfinishedList"
+    },
+    "storeUnfinishedListDataV1": {
+      "description": "The changes cut short in the scope, or in the one thing asked for.",
+      "type": "object",
+      "required": [
+        "changes"
+      ],
+      "properties": {
+        "changes": {
+          "description": "Each change cut short: first those whose marks are there, then this user's left journals. Empty when none is, so a reader tells nothing left from a failure.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/storeUnfinishedChangeV1"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "storeUnfinishedChangeV1": {
+      "description": "One change cut short, as <app> store unfinished list and clear show it: mankit's store.Unfinished. A change with a mark holds its keys back until its user's next run puts it back or a person clears the mark; a left journal is this user's journal whose marks are gone, kept as the only copy of what was there (ADR-S22, store-unfinished.schema.json).",
+      "type": "object",
+      "required": [
+        "id",
+        "user",
+        "host",
+        "journal",
+        "keys"
+      ],
+      "properties": {
+        "id": {
+          "description": "The mark's id, the same in every .queue/ folder the change marked, so a person names one change whichever thing they look at.",
+          "type": "string",
+          "pattern": "^[0-9]{20}$"
+        },
+        "user": {
+          "description": "The user whose journal holds the change, so a person knows who must run the app again to put it back.",
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "description": "The machine the journal is on, so a person knows where that run must be.",
+          "type": "string",
+          "minLength": 1
+        },
+        "journal": {
+          "description": "The id of the journal that holds the change (a StoreJournal's metadata.id).",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "folder": {
+          "description": "true when the change also holds the served folder's own turn: a change to the scope itself, or one that adds a thing, or moves or removes the thing itself, so changes to the folder itself wait too. Left out when false.",
+          "const": true,
+          "x-missing": "none"
+        },
+        "keys": {
+          "description": "Every key the change writes, so a person sees what it holds back; never empty for a change whose mark is there. A left journal names the keys of its lines, none when it was cut short before its first line was written: it still shows, as a file a person may look at and remove.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/storeKeyV1"
+          }
+        },
+        "file": {
+          "description": "The journal's file on this machine, only when it is this user's and still there, so a person can look at what was there before clearing the mark or putting it back by hand; always there for a left journal, which is one of this user's files. A machine path, shown to a person only, never a key.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "left": {
+          "description": "true for a journal of this user's whose marks are gone, cleared or lost: it holds nothing back and puts nothing back by itself, and stays as the only copy of what was there. Left out for a change whose mark is there.",
+          "const": true,
+          "x-missing": "none"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "A left journal is this user's file on this machine, so it always names it.",
+          "if": {
+            "required": [
+              "left"
+            ]
+          },
+          "then": {
+            "required": [
+              "file"
+            ]
+          }
+        },
+        {
+          "description": "A change whose mark is there holds at least one key, as its mark does (store-unfinished.schema.json).",
+          "if": {
+            "not": {
+              "required": [
+                "left"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "keys": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "storeUnfinishedClearedKindV1": {
+      "description": "Always StoreUnfinishedCleared, the kind of this answer, so a reader knows which schema its data meets.",
+      "const": "StoreUnfinishedCleared"
+    },
+    "storeUnfinishedClearedDataV1": {
+      "description": "The thing asked for and the changes whose marks were removed.",
+      "type": "object",
+      "required": [
+        "thing",
+        "cleared"
+      ],
+      "properties": {
+        "thing": {
+          "description": "The thing whose changes cut short were cleared: a key's first step, as the unfinished_change refusal names it.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/storeKeyV1"
+            },
+            {
+              "pattern": "^[^/]+$"
+            }
+          ]
+        },
+        "cleared": {
+          "description": "Each change whose marks were removed, as it was before; file names this user's journal, which stays. Never empty: clearing a thing no mark holds is not_found, so nothing is cleared by a typo.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/storeUnfinishedChangeV1"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

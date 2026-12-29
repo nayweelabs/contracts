@@ -1,0 +1,48 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "kind": "Coverage",
+  "source": {
+    "name": "default",
+    "app": "designer",
+    "version": "6.18.0",
+    "contract": "v8"
+  },
+  "data": {
+    "blocks": [
+      {
+        "id": "1684a71719b86a3f63ec6a9006ac0f27",
+        "name": "CMP-API",
+        "title": "API",
+        "group": "Service",
+        "bucket": "visited",
+        "visitedBy": [
+          "32556cd899089c4ccaa04e5833ec3b4d"
+        ],
+        "touchedBy": [],
+        "unclaimed": false,
+        "actor": false
+      },
+      {
+        "id": "c892102d0be51baa2414e4ea502ade04",
+        "name": "CMP-LOG",
+        "title": "Log",
+        "bucket": "dark",
+        "visitedBy": [],
+        "touchedBy": [],
+        "unclaimed": true,
+        "actor": false
+      }
+    ],
+    "counts": {
+      "total": 2,
+      "visited": 1,
+      "touched": 0,
+      "dark": 1,
+      "unclaimed": 1
+    },
+    "flows": [
+      "32556cd899089c4ccaa04e5833ec3b4d"
+    ]
+  },
+  "errors": []
+}

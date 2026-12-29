@@ -1,0 +1,8 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: bad-badge
+spec:
+  given: Card
+  then:
+    - badge: { text: "!", for: soon }

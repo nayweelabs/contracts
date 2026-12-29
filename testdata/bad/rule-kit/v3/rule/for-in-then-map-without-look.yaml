@@ -1,0 +1,8 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: for-in-then-map-without-look
+spec:
+  given: Card
+  when: onCreate
+  then: { warning: "{title} is new", for: 3s }

@@ -1,0 +1,8 @@
+{
+  "event": "step",
+  "text": "writing: 5 file(s): done",
+  "step": "writing",
+  "files": 5,
+  "state": "done",
+  "tookMs": 12
+}

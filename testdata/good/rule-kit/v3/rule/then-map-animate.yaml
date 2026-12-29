@@ -1,0 +1,8 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: new-risk
+spec:
+  given: Risk
+  when: onDelete
+  then: { look: warning, animate: blink, for: 3s }

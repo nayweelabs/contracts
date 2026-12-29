@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/views.schema.json",
+  "title": "views",
+  "description": "The views design.yml declares, from describe views, as a form edits them, so a reader can change a view and write back only what it changed. In contract v8 (designer/app/v8), its data as designer/v7's, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always Views, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "Views"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's views answer (designer/v6/views.schema.json).",
+          "type": "object",
+          "properties": {
+            "declared": {
+              "description": "True when design.yml declares views as a map; false when it says nothing or cannot be read, so the board draws its own and a reader must not write those down without the user's decision.",
+              "type": "boolean"
+            },
+            "viewsUnreadable": {
+              "description": "True when design.yml's spec.board.views is there but is not a map, so a reader shows it and never writes over it; absent otherwise.",
+              "const": true,
+              "x-missing": "none"
+            },
+            "views": {
+              "description": "The views in the file's order, each as written, unreadable ones too, so a view that cannot be read is shown to be fixed.",
+              "type": "array",
+              "items": {
+                "description": "One view, by its key in design.yml, with what the file says of it: designer/v4's view, each field as it says, and its default filter.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "Its key in design.yml, which layout.yml files the view's positions under.",
+                    "type": "string"
+                  },
+                  "unreadable": {
+                    "description": "True when the view's entry is not a map, so its title, question and draws are not read and a reader never writes over it; absent otherwise.",
+                    "const": true,
+                    "x-missing": "none"
+                  },
+                  "title": {
+                    "description": "Its title, empty when it has none, so a view with a blank title is still shown to be fixed.",
+                    "type": "string"
+                  },
+                  "question": {
+                    "description": "The question the view answers; absent when the file says none, kept apart from empty so writing back changes nothing.",
+                    "type": "string",
+                    "x-missing": "none"
+                  },
+                  "draws": {
+                    "description": "The kinds the view draws: one kind or a list as written, blank names left out; absent when the file says none, so the view draws every kind; empty draws nothing. Left out, every kind, the ones to come too, which no list written out says (src/cli/internal/design/board.go:406-413, drawsOf).",
+                    "type": "array",
+                    "items": {
+                      "description": "One kind the view draws, by its name.",
+                      "type": "string"
+                    },
+                    "x-default": "all-when-absent"
+                  },
+                  "drawsUnreadable": {
+                    "description": "True when the view's draws is neither a kind nor a list, so a reader shows it and never writes over it.",
+                    "const": true,
+                    "x-missing": "none"
+                  },
+                  "filter": {
+                    "description": "The view's default filter, what the view opens with (D178), so each view can start on the work it is about. Left out, the view opens unfiltered; absent when the view is unreadable, as its entry is not read.",
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "description": "Which items the view opens showing, as defs filterQuery writes it.",
+                        "$ref": "defs.schema.json#/$defs/filterQuery"
+                      },
+                      "dim": {
+                        "description": "Whether the filter dims or hides what does not match (defs filterDim): left out, false, it is hidden; true draws it faded in its place.",
+                        "$ref": "defs.schema.json#/$defs/filterDim",
+                        "default": false
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ],
+                    "additionalProperties": false,
+                    "x-missing": "none"
+                  }
+                },
+                "required": [
+                  "name",
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "filters": {
+              "description": "The design's saved filters, in the file's order, each kept under a name so a person can pick it again on any view instead of typing its query. Each name is used once in the list; JSON Schema refuses only two filters that are the same throughout, so a name used twice is for the writer to refuse. Left out when the design saves none.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "description": "One saved filter: its name, its query and whether it dims or hides.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "What the filter is called, the one way a person picks it and the key that tells it apart from the design's other saved filters. Never empty or blank.",
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "query": {
+                    "description": "Which items the filter keeps, as defs filterQuery writes it.",
+                    "$ref": "defs.schema.json#/$defs/filterQuery"
+                  },
+                  "dim": {
+                    "description": "Whether the filter dims or hides what does not match (defs filterDim): left out, false, it is hidden; true draws it faded in its place.",
+                    "$ref": "defs.schema.json#/$defs/filterDim",
+                    "default": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "x-missing": "none"
+            },
+            "defaultViews": {
+              "description": "The views the board draws while declared is false, as defs defaultViews describes, so a form shows what the board draws without a list of its own; always given.",
+              "$ref": "defs.schema.json#/$defs/defaultViews",
+              "x-missing": "none"
+            },
+            "namePattern": {
+              "description": "What a view's name may be, as a regular expression, so a form can say so while it is typed.",
+              "type": "string"
+            },
+            "nameRule": {
+              "description": "namePattern in words, for people.",
+              "type": "string"
+            },
+            "sha256": {
+              "description": "The sha256 of design.yml's bytes as read, in hex, the views' file; a write of the views names it with --replaces, so a design.yml that changed meanwhile is not written over.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "declared",
+            "views",
+            "namePattern",
+            "nameRule",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

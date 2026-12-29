@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/license-show.schema.json",
+  "title": "license show",
+  "description": "The LicenseShow answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v5's LicenseShow, each field as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. A feature's tier may be pro, so its counts count pro features and its trial and features say what opens a pro one, and its license is mankit/v7 license list's row, which names what it opens per product. Its licenses come from license files of naywee/mankit/license/v4, naywee/mankit/license/v3 and elderlygate/mankit/license/v2 alike (mankit/v7 license-file). mankit/v5's LicenseShow is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "$ref": "defs.schema.json#/$defs/licenseShowKindV1"
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "data": {
+      "description": "The data of mankit/v4's license show, each field as it says, with its license, counts, trial and features mankit/v7's.",
+      "type": "object",
+      "required": [
+        "state",
+        "build",
+        "counts",
+        "features"
+      ],
+      "properties": {
+        "state": {
+          "description": "What the badge and the License group say, one word for the license state of the whole app (ADR-L3), worked out here once; whether the build is a release is build's alone to say. The first of these that holds decides it. licensed: the active license has not ended, has begun and, when it names lines, names this build's line (ADR-L10, V-10). trial: the trial runs (trial, ADR-L9). free: anything else, so use is free (ADR-L3): no active license, or one not begun yet, ended, broken or not naming this build's line, and no trial, or one ended. The app never takes another license by itself when the active one does not run (ADR-L8).",
+          "enum": [
+            "free",
+            "trial",
+            "licensed"
+          ]
+        },
+        "endedOn": {
+          "$ref": "defs.schema.json#/$defs/dayV3",
+          "description": "The active license's last day, when state is free and that license has ended, so ADR-L3's notice names the day and a page never picks a license. Absent otherwise.",
+          "x-missing": "none"
+        },
+        "sentence": {
+          "description": "The one sentence a reader shows for the app's license state, made by mankit's license check and shown word for word: readers never build or change it, so the CLI, the web badge and panel and the TUI say the same. Present when the state has one: a running trial, with its days left and last day; an ended trial; licensed, naming whom the active license is for; and an active license that has ended or is broken, saying why the app runs on its trial or free (ADR-L8). Absent otherwise. Its words are the license check's to choose.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "warn": {
+          "description": "True when a reader shows the license state in its warn colour; the answer decides and readers never do (ADR-L3). True when state is licensed and the active license is in the warning ADR-L3's built-in threshold license-expiring sets; when state is trial and the trial is in its last days, as that threshold counts them; and when state is free and the trial or the active license has ended, until it is replaced or removed (ADR-L3). Absent or false otherwise, so a license that never ends never warns.",
+          "type": "boolean",
+          "default": false
+        },
+        "build": {
+          "description": "This build, so a reader knows which keys' licenses it accepts (ADR-L5).",
+          "type": "object",
+          "required": [
+            "release"
+          ],
+          "properties": {
+            "release": {
+              "description": "True for a release from a tag, which accepts prod-key licenses only; false for every other build, which accepts dev-key licenses only (ADR-L5). Set by the build, never by a flag, setting or environment variable.",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "license": {
+          "description": "mankit/v3's active license, as it says, but as mankit/v7 license list's row gives it, so it names what it opens per product.",
+          "allOf": [
+            {
+              "$ref": "license-list.schema.json#/$defs/license"
+            },
+            {
+              "properties": {
+                "active": {
+                  "const": true
+                }
+              }
+            }
+          ],
+          "x-missing": "none"
+        },
+        "trial": {
+          "$ref": "defs.schema.json#/$defs/trialV3",
+          "description": "The app's trial: mankit/v3's trial, each field as it says, but it opens every pro and enterprise feature of the app (ADR-L9).",
+          "x-missing": "none"
+        },
+        "counts": {
+          "$ref": "#/$defs/counts"
+        },
+        "features": {
+          "description": "Every feature of the app, as mankit/v3's features say, each row mankit/v7's feature.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/feature"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "A day a license ended is named only while use is free, and it always warns.",
+          "if": {
+            "required": [
+              "endedOn"
+            ]
+          },
+          "then": {
+            "required": [
+              "warn"
+            ],
+            "properties": {
+              "state": {
+                "const": "free"
+              },
+              "warn": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "description": "Licensed means an active license is given and has not ended.",
+          "if": {
+            "properties": {
+              "state": {
+                "const": "licensed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "license"
+            ],
+            "properties": {
+              "license": {
+                "properties": {
+                  "ended": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A trial state means the trial is listed and has not ended.",
+          "if": {
+            "properties": {
+              "state": {
+                "const": "trial"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "trial"
+            ],
+            "properties": {
+              "trial": {
+                "properties": {
+                  "ended": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A running trial means the state is trial, never free.",
+          "if": {
+            "required": [
+              "trial"
+            ],
+            "properties": {
+              "trial": {
+                "required": [
+                  "ended"
+                ],
+                "properties": {
+                  "ended": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "not": {
+                  "const": "free"
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A day a license ended names the active license, which has ended.",
+          "if": {
+            "required": [
+              "endedOn"
+            ]
+          },
+          "then": {
+            "required": [
+              "license"
+            ],
+            "properties": {
+              "license": {
+                "properties": {
+                  "ended": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "feature": {
+      "description": "One feature of the app: mankit/v4's feature, each field as it says, but its tier and by are mankit/v7 defs' featureState's, so it may be pro.",
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "covers",
+        "tier",
+        "on",
+        "from"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "defs.schema.json#/$defs/featureIdV3"
+        },
+        "title": {
+          "description": "The feature's name for people.",
+          "type": "string"
+        },
+        "covers": {
+          "description": "What the feature covers, in words for people, so a reader says what switching it off closes.",
+          "type": "string"
+        },
+        "needs": {
+          "description": "The values the feature needs to run, so switching it on can name each one missing; absent when it needs none.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/featureValueV1"
+          },
+          "x-missing": "none"
+        },
+        "startsOff": {
+          "description": "True for a feature that is off until switched on, so a reader says why it is off on a new machine; absent when it starts on.",
+          "const": true,
+          "x-missing": "none"
+        },
+        "tier": {
+          "$ref": "defs.schema.json#/$defs/tier",
+          "description": "Always written here, so the License group marks which features are pro or enterprise (ADR-L2, L9)."
+        },
+        "on": {
+          "description": "True when nothing closes the feature, so its routes and controls are open.",
+          "type": "boolean"
+        },
+        "by": {
+          "$ref": "defs.schema.json#/$defs/featureState/properties/by"
+        },
+        "missing": {
+          "description": "The values the feature needs that are not set, so a feature that is on but cannot run says why; absent when none is missing.",
+          "type": "array",
+          "items": {
+            "$ref": "defs.schema.json#/$defs/featureValueV1"
+          },
+          "x-missing": "none"
+        },
+        "from": {
+          "description": "mankit/v3's from, but a pro feature, like an enterprise one, is opened by a license or the trial and is locked with none (ADR-L8, L9).",
+          "enum": [
+            "license",
+            "trial",
+            "none"
+          ]
+        },
+        "until": {
+          "$ref": "defs.schema.json#/$defs/dayV3",
+          "description": "The last day the feature stays open, an RFC 3339 date: the last day of what unlocks it, the active license's until or the trial's until. Absent when from is none, and when an active license that never ends opens it.",
+          "x-missing": "none"
+        },
+        "variable": {
+          "$ref": "defs.schema.json#/$defs/featureState/properties/variable"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "defs.schema.json#/$defs/lockedHasTier"
+        },
+        {
+          "description": "A feature nothing opens has no last day.",
+          "if": {
+            "properties": {
+              "from": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "until"
+              ]
+            }
+          }
+        },
+        {
+          "description": "A feature a trial opens stays open until the trial ends.",
+          "if": {
+            "properties": {
+              "from": {
+                "const": "trial"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "until"
+            ]
+          }
+        },
+        {
+          "description": "mankit/v3's rule that a free feature is never unlocked from a license or the trial; a license or the trial now opens pro features too (ADR-L2, L9).",
+          "if": {
+            "required": [
+              "tier"
+            ],
+            "properties": {
+              "tier": {
+                "const": "free"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "from": {
+                "const": "none"
+              }
+            }
+          }
+        },
+        {
+          "$ref": "defs.schema.json#/$defs/featureState/allOf/1"
+        }
+      ]
+    },
+    "counts": {
+      "description": "How many features there are of each tier, how many are on and how many are locked, so the License group shows them without counting (ADR-L2): mankit/v1's counts, with pro.",
+      "type": "object",
+      "required": [
+        "free",
+        "pro",
+        "enterprise",
+        "on",
+        "locked"
+      ],
+      "properties": {
+        "free": {
+          "description": "The features whose tier is free.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "pro": {
+          "description": "The features whose tier is pro.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "enterprise": {
+          "description": "The features whose tier is enterprise.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "on": {
+          "description": "The features that are on.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "locked": {
+          "description": "mankit/v1's locked, but it counts the pro features a license closes too.",
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

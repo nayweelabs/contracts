@@ -1,0 +1,6 @@
+{
+  "event": "refused",
+  "text": "nothing was changed; next: fix what the next line names, then run `nw-designer project migrate shop` again",
+  "code": "invalid",
+  "next": "fix"
+}

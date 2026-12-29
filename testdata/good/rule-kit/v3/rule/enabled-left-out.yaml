@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: shelf-full
+spec:
+  given: Shelf
+  when: always
+  then:
+    - notify:
+        to: owner
+        text: '{Shelf.name} is full'

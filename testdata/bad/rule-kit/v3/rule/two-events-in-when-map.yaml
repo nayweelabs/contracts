@@ -1,0 +1,11 @@
+apiVersion: naywee/rule-kit/rule/v3
+kind: Rule
+metadata:
+  id: two-events-in-when-map
+spec:
+  given: Card
+  when:
+    onCreate:
+    onIdleFor: 3d
+  then:
+    - notify: { text: "{title} waits" }

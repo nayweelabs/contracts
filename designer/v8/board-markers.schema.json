@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/board-markers.schema.json",
+  "title": "board-markers",
+  "description": "The markers each box of a design draws, from GET …/designs/{design}/board/markers, worked out by Go from the design's markers.yml (designer/v6 markers-file.schema.json). In contract v7 (designer/app/v7), its data as designer/v6's, but a rule without via counts the items a Link whose type is about ties to the box, or a Link with no type whose label annotates, as before (designer/v7 defs link). In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, designer/v7's answers on envelope/v4 and the design form naywee/designer/design/v6, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v8"
+        },
+        "kind": {
+          "description": "Always BoardMarkers, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "BoardMarkers"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        },
+        "data": {
+          "description": "The same data as designer/v6's board-markers answer (designer/v6/board-markers.schema.json).",
+          "allOf": [
+            {
+              "description": "The markers, by block.",
+              "type": "object",
+              "properties": {
+                "markers": {
+                  "description": "Each block that draws at least one marker, by its id; a block that draws none is left out.",
+                  "type": "object",
+                  "propertyNames": {
+                    "description": "A block's id.",
+                    "$ref": "defs.schema.json#/$defs/resourceId"
+                  },
+                  "additionalProperties": {
+                    "description": "The block's markers, in the order of the marker rules in markers.yml.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "description": "One marker the block draws.",
+                      "type": "object",
+                      "properties": {
+                        "rule": {
+                          "description": "The id of the marker rule in markers.yml that gave the marker, so a person finds the rule to change it.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                        },
+                        "count": {
+                          "description": "How many of the block's linked items the rule picks; a rule that picks none gives no marker, so it is never 0.",
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "icon": {
+                          "description": "The icon the marker draws beside its count, as the rule names it; left out when the rule names none.",
+                          "$ref": "defs.schema.json#/$defs/iconName",
+                          "x-missing": "none"
+                        },
+                        "color": {
+                          "description": "The colour the marker draws in, as the rule names it; left out when the rule names none.",
+                          "$ref": "defs.schema.json#/$defs/colorName",
+                          "x-missing": "none"
+                        },
+                        "place": {
+                          "description": "Where on the block the marker draws, as the rule says: inside the box, or on its border.",
+                          "enum": [
+                            "inside",
+                            "border"
+                          ]
+                        },
+                        "title": {
+                          "description": "What the marker says on hover: the count, what it counts and the rule that gave it, in words made by Go, so the page makes no words of its own.",
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "rule",
+                        "count",
+                        "place",
+                        "title"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "required": [
+                "markers"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "properties": {
+                "markers": {
+                  "additionalProperties": {
+                    "items": {
+                      "properties": {
+                        "icon": {
+                          "$ref": "defs.schema.json#/$defs/iconNameV6"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "description": "A marker's icon is a designer/v6 iconName."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

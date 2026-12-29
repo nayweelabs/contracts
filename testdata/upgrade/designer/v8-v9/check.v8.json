@@ -1,0 +1,23 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "data": [
+    {
+      "check": "contract",
+      "exit": 0,
+      "ok": true
+    },
+    {
+      "check": "edges",
+      "exit": 1,
+      "ok": false
+    }
+  ],
+  "errors": [],
+  "kind": "Check",
+  "source": {
+    "app": "designer",
+    "contract": "v8",
+    "name": "default",
+    "version": "6.18.0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "apiVersion": "naywee/designer/design/v7",
+  "kind": "Definitions",
+  "metadata": {
+    "id": "definitions"
+  },
+  "spec": {
+    "rules": [
+      {
+        "description": "d",
+        "given": [
+          "Book",
+          {
+            "Thing.status": "open"
+          }
+        ],
+        "id": "r",
+        "then": {
+          "product": {
+            "onBlock": "hidden"
+          }
+        },
+        "when": "always"
+      },
+      {
+        "given": [
+          "Book",
+          {
+            "Thing.status": "done"
+          }
+        ],
+        "id": "r",
+        "when": "always"
+      }
+    ]
+  }
+}
