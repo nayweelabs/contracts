@@ -9,7 +9,7 @@ spec:
   column: done
   order: 0.5
   summary: 'D900: CT-RULE-1, 3 and 7 new; README read-by lines; x-nw- marker names in the checker.'
-  tags: [fix, 'product:contracts']
+  tags: [fix, 'product:contracts', 'epic:upkeep', 'feature:schema-change-rule']
   work:
     agent: claude-opus-5-5
   description: |
