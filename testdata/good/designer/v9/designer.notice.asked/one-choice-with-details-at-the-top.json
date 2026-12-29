@@ -1,0 +1,27 @@
+{
+  "specversion": "1.0",
+  "id": "4f1c2a9e7b3d5c60-54",
+  "source": "/designer/shop",
+  "type": "designer.notice.asked",
+  "subject": "notice",
+  "time": "2026-12-29T12:01:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "text": "The server stopped answering",
+    "meaning": "question",
+    "details": {
+      "detail": "GET /api/events closed after 3 tries"
+    },
+    "choices": [
+      {
+        "value": "retry",
+        "label": "Try again"
+      }
+    ],
+    "kind": "question",
+    "place": "top-center"
+  },
+  "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b9c7c989f97918e1-01",
+  "actor": "ada",
+  "actorsource": "os"
+}
