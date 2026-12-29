@@ -1,0 +1,14 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261229-f46d
+  title: A page may leave a notice's meaning out
+  created_at: 2026-12-29T18:25:02.597Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999999990905
+  tags: [feature, 'product:contracts', 'epic:notifications']
+  work:
+    agent: claude-opus-5-5
+  description: "Backlog: a question for later, not part of the Settings or Notifications MVPs.\n\nWhat: mankit/v5 and v7 `notice` require `meaning` (`^[a-z][a-z0-9-]*$`), so a page that posts to mankit's `POST /api/notices` must send one. Inside Go, mankit#267 (on mankit epic/notifications, e2e4ddce) already reads an empty meaning as \"none given\" and uses the fallback meaning in effect: `notify.as.fallback` when it names a mapped word, else that key's default.\n\nQuestion for the owner: should the contract make `meaning` optional, saying that a notice without one takes the fallback meaning? By CT-RULE-1 that is a new optional field with its marker, a minor in place, in mankit/v5, v7 and config/v1 alike.\n\nDone when:\n- [ ] The owner has decided: optional with the fallback, or required as today.\n- [ ] If optional: `meaning` leaves `required` in mankit/v5 and v7 notice, with its missing marker naming the fallback, plus good testdata for a notice without a meaning. designer's notice.shown and notice.asked follow by `$ref`.\n- [ ] If required: mankit's Go answers an empty meaning the same way, or the card says why it does not.\n"
