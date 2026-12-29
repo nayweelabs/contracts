@@ -29,11 +29,7 @@ var (
 // Every x-nw-default-history entry names a released contracts version, and one added since the latest tag names that tag (D884), so on main before the release is tagged no entry names a version that was never released or one older than the release it came after.
 // It reads the repository's tags, so the checkout keeps them (fetch-depth: 0 in ci.yml and release.yml).
 func TestDefaultHistoryNamesTheLatestTag(t *testing.T) {
-	released := releasedVersions(gitLines(t, "tag", "--list", "v*"))
-	if len(released) == 0 {
-		t.Fatal("no release tags vX.Y.Z in this checkout; it needs every tag (fetch-depth: 0)")
-	}
-	latest := "v" + released[0]
+	var released []string
 	for _, dir := range versionDirs(t) {
 		files, _ := filepath.Glob(filepath.Join(dir, "*"+schemaSuffix))
 		for _, path := range files {
@@ -41,6 +37,13 @@ func TestDefaultHistoryNamesTheLatestTag(t *testing.T) {
 			if !holdsHistory(doc) {
 				continue
 			}
+			// The tags are read once a file holds a history, so a checkout without them fails only when there is a history to check.
+			if released == nil {
+				if released = releasedVersions(gitLines(t, "tag", "--list", "v*")); len(released) == 0 {
+					t.Fatal("no release tags vX.Y.Z in this checkout; it needs every tag (fetch-depth: 0)")
+				}
+			}
+			latest := "v" + released[0]
 			for _, p := range historyProblems(path, doc, docAtTag(t, latest, path), released) {
 				t.Error(p)
 			}
