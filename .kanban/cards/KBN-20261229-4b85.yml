@@ -1,0 +1,37 @@
+apiVersion: app/kanban/v1
+kind: Task
+metadata:
+  id: KBN-20261229-4b85
+  title: Rule try in v8 and main into the epic (4b85)
+  created_at: 2026-12-29T09:53:07.827Z
+  created_by: ElderlyGate AI <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999962747097
+  summary: designer/v8 rule-try (new files only) and ai/main merged into epic/rule-engine-ui
+  tags: ['mvp:rule-engine-ui', 'product:contracts', 'feature:rule-try-answer', 'epic:contracts-rule-ui']
+  work:
+    agent: claude-opus-5-5
+    branch: chore/rule-try/main-sync-v8
+  description: |
+    ## Why
+
+    Designer main now answers designer/v8 (Animations). The 571c designer epic's RuleTry tests check contracts' designer/v5 and v7 rule-try, which exist only on this contracts epic. Designer's sync moves its rule-try paths to v8, so contracts needs designer/v8/rule-try first, and this epic needs main (v2.43.1 or later). CT-RULE-1 allows a new schema file in a released version.
+
+    ## What
+
+    - `git merge ai/main` into epic/rule-engine-ui (a merge commit): keep everything main has and everything the epic has, nothing lost, nothing twice.
+    - designer/v8/rule-try.schema.json, made from designer/v7's, pointing to designer/v8's own board and defs; its sample, good and bad testdata, and its forms entry. New files only: no v8 schema already released changes (CT-RULE-1). v7's rule-try stays as it is.
+
+    ## Done when
+
+    - [ ] main is merged into the epic with a merge commit, and both sides' versions are kept.
+    - [ ] designer/v8 has rule-try with sample and testdata; `git diff --stat ai/main -- designer/v8` lists only new files.
+    - [ ] gofmt, go vet, go build and the named sample, forms, upgrade and marker tests pass locally.
+    - [ ] CI green + independent review.
+
+    ## Open
+
+    none
+  links:
+    parent: KBN-20261223-1dc9
