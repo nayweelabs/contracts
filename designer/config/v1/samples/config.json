@@ -1,0 +1,33 @@
+{
+  "apiVersion": "naywee/designer/config/v1",
+  "kind": "Config",
+  "metadata": {
+    "id": "designer",
+    "contracts": "2.43.1"
+  },
+  "spec": {
+    "confirm": null,
+    "features": {
+      "off": [
+        "export"
+      ],
+      "on": null
+    },
+    "queue.wait": null,
+    "projects_home": "/home/sam/designs",
+    "projects": [
+      {
+        "name": "shop",
+        "path": "/home/ada/src/shop"
+      },
+      {
+        "name": "garden",
+        "path": "/home/ada/src/garden",
+        "sample": null
+      }
+    ],
+    "retention.events.days": 60,
+    "retention.logs.size-mb": null,
+    "notify.toast.place": "top-right"
+  }
+}
