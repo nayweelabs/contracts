@@ -41,6 +41,8 @@ var defaultsOn = []struct {
 	{"mankit/v7", "mankit-file/v5-v7", nil},
 	{"mankit/v7", "mankit/v4-v7", nil},
 	{"mankit/v7", "mankit-file/v4-v7", nil},
+	{"mankit/config/v1", "", nil},
+	{"designer/config/v1", "", nil},
 }
 
 // ruleOn is rule-kit/v3's spec.enabled, which no rule-kit/v1 or v2 rule has, every one being on.
