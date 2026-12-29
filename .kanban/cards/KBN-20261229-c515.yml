@@ -1,0 +1,18 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261229-c515
+  title: A page's notices name their project
+  created_at: 2026-12-29T19:45:40.721Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: in-progress
+  order: 0.5
+  tags: [feature, 'product:contracts', 'epic:notifications']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/notifications/project-notice-route
+  description: "What: a page's notices name their project, so their events' source is /designer/<project>, as designer/v9's eventSource promises (jarvis's decision, asked by scotty). Designer takes what a page sends at POST /api/projects/{project}/notices, the same shape as its other routes, with mankit's notice-send body. mankit/v5 and v7 notice-send describe the body and say each app names its own route; they no longer fix POST /api/notices. No released contracts version has notice-send or that POST (v2.45.0 has only GET /api/notices, NoticeList), so the route moves in place and no old route is kept. GET /api/notices is released and stays: a page filters the history on source.\n\nDone when:\n- [ ] designer/v9 names POST /api/projects/{project}/notices with the mankit/v5 notice-send body, in a schema of its own with good and bad tests.\n- [ ] mankit/v5 and v7 notice-send, the README and the open cards no longer name POST /api/notices as the send route.\n- [ ] Reviewed, CI is green, merged into epic/notifications.\n"
+  lifecycle:
+    active_at: 2026-12-29T19:46:09.578Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
