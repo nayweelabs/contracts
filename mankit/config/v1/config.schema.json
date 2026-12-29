@@ -298,7 +298,7 @@
           "default": "toast"
         },
         "notify.arrange.undo.place": {
-          "description": "Where the Undo after Arrange is shown; the default is the place of its kind (notify.<kind>.place), its kind notify.arrange.undo.kind, toast when empty, and that place its own default when empty. A place word ($defs.placeWord).",
+          "description": "Where the message of meaning undo is shown, Arrange, Tidy or a group alike; the default is the place of its kind (notify.<kind>.place), its kind notify.arrange.undo.kind, toast when empty, and that place its own default when empty. A place word ($defs.placeWord).",
           "type": [
             "string",
             "null"
@@ -307,7 +307,7 @@
           "x-nw-default": "notify-undo-place-by-kind"
         },
         "notify.arrange.undo.time": {
-          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time (10s when empty), when its kind (notify.arrange.undo.kind, toast when empty) is toast. With question or standard it has no time, as the message stays until it is answered or closed.",
+          "description": "How long the message of meaning undo, Arrange, Tidy or a group alike, stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time (10s when empty), when its kind (notify.arrange.undo.kind, toast when empty) is toast. With question or standard it has no time, as the message stays until it is answered or closed.",
           "anyOf": [
             {
               "type": "null"
