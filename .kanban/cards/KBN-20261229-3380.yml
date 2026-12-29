@@ -1,0 +1,27 @@
+apiVersion: app/kanban/v1
+kind: Bug
+metadata:
+  id: KBN-20261229-3380
+  title: Reader loads schemas with refs across versions
+  created_at: 2026-12-29T06:41:51.757Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999981373549
+  tags: [fix, 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+
+    While building the null fix (contracts#376), the reader could not load some released schemas. reader.Load on designer/v5 layout-view-change and on gitman/v1 commit fails before any reading, with "no schema https://schemas.naywee.com/designer/v4/defs.schema.json" and "no schema https://github.com/ElderlyGate/contracts/mankit/v3/app-config.schema.json". Their $refs reach files in other released versions, which the reader's compiler is not given. This is older than #376.
+
+    ## What
+
+    - Find why the closure the reader compiles misses those files: the $id forms differ (schemas.naywee.com and the old github.com/ElderlyGate address), or the closure stops at a version boundary.
+    - Make reader.Load load every released schema, in the one place the closure is built.
+
+    ## Done when
+
+    - A test loads every *.schema.json in contracts.FS through reader.Load, and each loads.
+    - No released schema file changes (CT-RULE-1).
