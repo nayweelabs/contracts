@@ -25,9 +25,9 @@ spec:
 
     ## Done when
 
-    - [ ] main is merged into the epic with a merge commit, and both sides' versions are kept.
-    - [ ] designer/v8 has rule-try with sample and testdata; `git diff --stat ai/main -- designer/v8` lists only new files.
-    - [ ] gofmt, go vet, go build and the named sample, forms, upgrade and marker tests pass locally.
+    - [x] main is merged into the epic with a merge commit, and both sides' versions are kept.
+    - [x] designer/v8 has rule-try with sample and testdata; `git diff --stat ai/main -- designer/v8` lists only new files.
+    - [x] gofmt, go vet, go build and the named sample, forms, upgrade and marker tests pass locally.
     - [ ] CI green + independent review.
 
     ## Open
