@@ -10,7 +10,7 @@
     {
       "properties": {
         "source": {
-          "description": "Where the event comes from: the project e-designer serves, /designer/<project>.",
+          "description": "Where the event comes from: the project e-designer serves, /designer/<project>. The app's settings belong to every served project, so each project's stream gets the event under its own source.",
           "$ref": "defs.schema.json#/$defs/eventSource"
         },
         "type": {

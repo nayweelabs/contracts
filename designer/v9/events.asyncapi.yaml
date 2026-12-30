@@ -3,7 +3,7 @@ info:
   title: designer events
   version: v9
   description: >-
-    Designer contract v9's events, sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v8's events.asyncapi.yaml, each schema copied into designer/v9 unchanged but its form, and one new: designer.thing.changed, one thing changed with each value before and after, what a rule-kit/v3 rule's onChange reads. designer.notice.asked (mankit/v5 notice.asked, on event/v2), a page's question with choices Designer asked a person, is added in place (CT-RULE-1, a new message in the catalog). designer.config.changed, the app's settings file (config.yaml) changed so a page reads its settings again, with empty data, is added in place too. Their names are in designer/v9 defs eventType.
+    Designer contract v9's events, sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v8's events.asyncapi.yaml, each schema copied into designer/v9 unchanged but its form, and one new: designer.thing.changed, one thing changed with each value before and after, what a rule-kit/v3 rule's onChange reads. designer.notice.asked (mankit/v5 notice.asked, on event/v2), a page's question with choices Designer asked a person, is added in place (CT-RULE-1, a new message in the catalog). designer.config.changed, the app's settings file (config.yaml) changed so a page reads its settings again, with empty data, is added in place too; it is a page's signal, not in defs eventType. The other names are in designer/v9 defs eventType.
 channels:
   events:
     address: /api/events
