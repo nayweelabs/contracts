@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/mankit/v7/migrate-report.schema.json",
   "title": "migrate report",
-  "description": "The MigrateReport answer of mankit/v7, on envelope/v4 with problem/v3: one saved config migrate report, what `<app> config migrate -o json` answers when it wrote one and what GET /api/config/reports/{name} and a finished POST /api/config/migrate answer. A migrate with nothing to say saves no report. Each value is as config.yaml writes it, a secret's <hidden>, as config check shows it. A report that is not there fails with a problem of type not_found, and one that cannot be read with a problem of type failed. The report.json in the report's folder is mankit's own file, not this answer. mankit/v7 is its first version, so it has no step.",
+  "description": "The MigrateReport answer of mankit/v7, on envelope/v4 with problem/v3: one saved config migrate report, what `<app> config migrate -o json` answers when it wrote one and what GET /api/config/reports/{name} and a finished POST /api/config/migrate answer. A migrate with nothing to say saves no report. Each value is as config.yaml writes it, a secret's <hidden>, as config check shows it. A report that is not there fails with a problem of type not_found, one that cannot be read with a problem of type failed, and a name that is not one folder with a problem of type refused. The report.json in the report's folder is mankit's own file, not this answer. mankit/v7 is its first version, so it has no step.",
   "allOf": [
     {
       "$ref": "../../envelope/v4/envelope.schema.json"
@@ -179,7 +179,7 @@
             "type": "object",
             "properties": {
               "key": {
-                "description": "The dotted name of the key it refused; left out when it refused the whole file, such as a file a newer app moved.",
+                "description": "The dotted name of the key it refused; left out when it refused the whole file.",
                 "type": "string",
                 "minLength": 1,
                 "x-missing": "none"
