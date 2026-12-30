@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/migrate-report.schema.json",
+  "title": "migrate report",
+  "description": "The MigrateReport answer of mankit/v7, on envelope/v4 with problem/v3: one saved config migrate report, what `<app> config migrate -o json` answers when it wrote one and what GET /api/config/reports/{name} and a finished POST /api/config/migrate answer. A migrate with nothing to say saves no report. Each value is as config.yaml writes it, a secret's <hidden>, as config check shows it. A report that is not there fails with a problem of type not_found, and one that cannot be read with a problem of type failed. The report.json in the report's folder is mankit's own file, not this answer. mankit/v7 is its first version, so it has no step.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always MigrateReport, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "MigrateReport"
+        },
+        "data": {
+          "$ref": "#/$defs/report"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "report": {
+      "description": "One saved config migrate report: its folder's name and what that migrate did to the app's config.yaml, as its report.json holds it, every list always given, empty when it has nothing.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "app": {
+          "description": "The app's product ID, whose config.yaml migrate moved.",
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "description": "The contracts release the file was at before, its metadata.contracts then; left out when the file had none, as every file written before migrate, which is read as the oldest.",
+          "type": "string",
+          "minLength": 1,
+          "x-missing": "none"
+        },
+        "to": {
+          "description": "The contracts release migrate moved the file to, the metadata.contracts it wrote.",
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "description": "When the migrate ran, RFC 3339 in UTC, the time in the report's name.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "moved": {
+          "description": "Each key migrate moved to its new name, its value kept, so a person finds a setting under the name it has now.",
+          "type": "array",
+          "items": {
+            "description": "One key moved to its new name.",
+            "type": "object",
+            "properties": {
+              "from": {
+                "description": "The key's old dotted name, as config set took it, such as serve.open.",
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "description": "The key's new dotted name, where its value is now.",
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "description": "The value moved with it, as config.yaml writes a value (a list or an object as JSON, none for no value); <hidden> for a secret key's, as config check shows it.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "defaults": {
+          "description": "Each key the file never set whose default changed: whether migrate took the new default or kept the old one, written in the file, so a person sees which value the app now uses.",
+          "type": "array",
+          "items": {
+            "description": "One key whose default changed.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "description": "The key's dotted name, as config set takes it, such as retention.events.days.",
+                "type": "string",
+                "minLength": 1
+              },
+              "old": {
+                "description": "The old default, as config.yaml writes a value (a list or an object as JSON, none for no value); <hidden> for a secret key's, as config check shows it.",
+                "type": "string"
+              },
+              "new": {
+                "description": "The new default, shown as old is.",
+                "type": "string"
+              },
+              "taken": {
+                "description": "True when the file now follows new, false when old was kept and written in the file.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "key",
+              "old",
+              "new",
+              "taken"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "setByYou": {
+          "description": "Each key migrate left as it is because the file set it, so a person sees what migrate never touches.",
+          "type": "array",
+          "items": {
+            "description": "One key the file set.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "description": "The key's dotted name, as in defaults.",
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "description": "The value the file sets, as config.yaml writes a value (a list or an object as JSON, none for no value); <hidden> for a secret key's, as config check shows it.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "changedForYou": {
+          "description": "Each value migrate changed with no answer from you, such as the suggested one with --yes, and why, so a person checks it.",
+          "type": "array",
+          "items": {
+            "description": "One value migrate chose.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "description": "The key's dotted name, as in defaults.",
+                "type": "string",
+                "minLength": 1
+              },
+              "from": {
+                "description": "The value the file had, as config.yaml writes a value (a list or an object as JSON, none for no value); <hidden> for a secret key's, as config check shows it.",
+                "type": "string"
+              },
+              "to": {
+                "description": "The value migrate wrote, shown as from is.",
+                "type": "string"
+              },
+              "why": {
+                "description": "Why migrate chose it, in words for a person.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "from",
+              "to",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "refused": {
+          "description": "What migrate would not do, and what to do next, so a person can finish it by hand.",
+          "type": "array",
+          "items": {
+            "description": "One thing migrate refused.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "description": "The dotted name of the key it refused; left out when it refused the whole file, such as a file a newer app moved.",
+                "type": "string",
+                "minLength": 1,
+                "x-missing": "none"
+              },
+              "why": {
+                "description": "Why migrate refused it, in words for a person.",
+                "type": "string",
+                "minLength": 1
+              },
+              "next": {
+                "description": "What to do next, in words for a person.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "why",
+              "next"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "name",
+        "app",
+        "to",
+        "at",
+        "moved",
+        "defaults",
+        "setByYou",
+        "changedForYou",
+        "refused"
+      ],
+      "additionalProperties": false
+    },
+    "name": {
+      "description": "The report's folder name in the app's data folder, migrate/<name>/: <time>-<from>-<to>, the time UTC and fixed width (such as 20261230-101500.000000000) so names sort oldest first, and from none when the file had no metadata.contracts. It is what GET /api/config/reports/{name} takes. One folder, so it holds no /.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/]+$"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "MigrateReport",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "name": "20261230-120000.000000000-2.50.0-2.44.0",
+    "app": "acme-app",
+    "from": "2.50.0",
+    "to": "2.44.0",
+    "at": "2026-12-30T12:00:00Z",
+    "moved": [],
+    "defaults": [],
+    "setByYou": [],
+    "changedForYou": [],
+    "refused": [
+      {
+        "why": "the file was moved by a newer acme-app, at contracts 2.50.0",
+        "next": "run a newer acme-app, or restore the file from its migrate report"
+      }
+    ]
+  },
+  "errors": []
+}
