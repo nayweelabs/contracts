@@ -3,6 +3,7 @@ package contracts_test
 import (
 	"encoding/json"
 	"errors"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -61,9 +62,36 @@ func TestValidateInTakesAClosureWithAReleasedAddress(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if !slices.ContainsFunc(slices.Collect(maps.Keys(files)), func(key string) bool { return ownID(t, files[key]) != key }) {
+		t.Fatal("the closure holds no alias, so this test covers none")
+	}
 	if err := contracts.ValidateIn(root, files, doc); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func TestValidateInTakesAnAliasNextToItsOwnID(t *testing.T) {
+	const root, alias, own = "https://example.com/test/palette.schema.json", "https://example.com/old/colour.schema.json", "https://example.com/test/colour.schema.json"
+	files := map[string]json.RawMessage{
+		root:  json.RawMessage(`{"$id": "` + root + `", "properties": {"colour": {"$ref": "` + alias + `"}}}`),
+		alias: twoFiles[own],
+		own:   twoFiles[own],
+	}
+	if err := contracts.ValidateIn(root, files, []byte(`{"colour":"teal"}`)); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// ownID is the $id a schema file's text gives itself.
+func ownID(t *testing.T, text json.RawMessage) string {
+	t.Helper()
+	var head struct {
+		ID string `json:"$id"`
+	}
+	if err := json.Unmarshal(text, &head); err != nil {
+		t.Fatal(err)
+	}
+	return head.ID
 }
 
 func TestValidateInReadsARefItIsNotGivenFromContracts(t *testing.T) {

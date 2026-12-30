@@ -105,7 +105,8 @@ func Validate(p string, doc []byte) error {
 
 // ValidateIn checks doc against the schema files a caller gives, as Validate checks its own.
 // root is the $id of one of files, with an optional JSON pointer fragment.
-// files is each schema file's text by its absolute $id, as Closure gives them; a key that differs from its text's own $id is refused, unless that $id is a key too, as Closure gives a released address.
+// files is each schema file's text by its absolute $id, as Closure gives them.
+// A key is the file's own $id, or an alias Closure gives next to it, such as a released address; any other key is refused.
 // A $ref that files do not hold is read from the schemas contracts embeds.
 // A given file with the $id of an embedded one is used in its place, for this call only.
 // A document the schema refuses gives an *Invalid; each call compiles anew, so many goroutines may call it at once.
@@ -122,7 +123,7 @@ func ValidateIn(root string, files map[string]json.RawMessage, doc []byte) error
 		}
 		if own, _ := value.(map[string]any)["$id"].(string); own != "" && own != id {
 			if _, given := files[own]; !given {
-				return fmt.Errorf("schema %s: its $id is %s", id, own)
+				return fmt.Errorf("schema %s: a key is the file's own $id, %s, or an alias given next to it", id, own)
 			}
 		}
 		if err := c.AddResource(id, value); err != nil {
