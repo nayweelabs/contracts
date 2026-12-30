@@ -52,6 +52,39 @@ func TestValidateInGivesTheFailuresValidateGives(t *testing.T) {
 	}
 }
 
+func TestValidateInTakesAClosureWithAReleasedAddress(t *testing.T) {
+	root, files, err := contracts.Closure("hubman/v2/catalog.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := os.ReadFile("hubman/v2/samples/catalog.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := contracts.ValidateIn(root, files, doc); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestValidateInReadsARefItIsNotGivenFromContracts(t *testing.T) {
+	const root = "https://example.com/test/app-config.schema.json"
+	files := map[string]json.RawMessage{root: json.RawMessage(`{"$id": "` + root + `", "$ref": "https://schemas.naywee.com/mankit/config/v1/config.schema.json"}`)}
+	doc, err := os.ReadFile("testdata/bad/mankit/config/v1/config/a-typo-in-a-retention-key.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var want, got *contracts.Invalid
+	if !errors.As(contracts.Validate("mankit/config/v1/config.schema.json", doc), &want) {
+		t.Fatal("Validate gave no *Invalid")
+	}
+	if !errors.As(contracts.ValidateIn(root, files, doc), &got) {
+		t.Fatal("ValidateIn gave no *Invalid")
+	}
+	if !slices.Equal(got.Failures, want.Failures) {
+		t.Errorf("got %+v, want %+v", got.Failures, want.Failures)
+	}
+}
+
 func TestValidateInFollowsARefToAnotherGivenFile(t *testing.T) {
 	err := contracts.ValidateIn("https://example.com/test/settings.schema.json", twoFiles, []byte(`{"colour":"Not Lowercase"}`))
 	var invalid *contracts.Invalid
@@ -63,13 +96,15 @@ func TestValidateInFollowsARefToAnotherGivenFile(t *testing.T) {
 	}
 }
 
-func TestValidateInRefusesABadSchemaOrAMissingRoot(t *testing.T) {
+func TestValidateInRefusesABadSchemaABadKeyOrAMissingRoot(t *testing.T) {
 	for name, c := range map[string]struct {
 		root  string
 		files map[string]json.RawMessage
 	}{
-		"not JSON":     {"https://example.com/test/broken.schema.json", map[string]json.RawMessage{"https://example.com/test/broken.schema.json": json.RawMessage(`{"type":`)}},
-		"missing root": {"https://example.com/test/nowhere.schema.json", twoFiles},
+		"not JSON":        {"https://example.com/test/broken.schema.json", map[string]json.RawMessage{"https://example.com/test/broken.schema.json": json.RawMessage(`{"type":`)}},
+		"missing root":    {"https://example.com/test/nowhere.schema.json", twoFiles},
+		"relative key":    {"settings.schema.json", map[string]json.RawMessage{"settings.schema.json": json.RawMessage(`{"type": "object"}`)}},
+		"key not its $id": {"https://example.com/test/other.schema.json", map[string]json.RawMessage{"https://example.com/test/other.schema.json": twoFiles["https://example.com/test/settings.schema.json"]}},
 	} {
 		err := contracts.ValidateIn(c.root, c.files, []byte(`{}`))
 		var invalid *contracts.Invalid

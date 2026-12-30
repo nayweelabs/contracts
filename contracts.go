@@ -103,17 +103,30 @@ func Validate(p string, doc []byte) error {
 	})
 }
 
-// ValidateIn checks doc against root, the $id of one of files with an optional JSON pointer fragment, where files is each schema file's text by its $id, as Closure gives them, so a schema contracts does not hold is checked as Validate checks its own. A $ref files do not hold is read from contracts. A document the schema refuses gives an *Invalid; many goroutines may call it at once.
+// ValidateIn checks doc against the schema files a caller gives, as Validate checks its own.
+// root is the $id of one of files, with an optional JSON pointer fragment.
+// files is each schema file's text by its absolute $id, as Closure gives them; a key that differs from its text's own $id is refused, unless that $id is a key too, as Closure gives a released address.
+// A $ref that files do not hold is read from the schemas contracts embeds.
+// A given file with the $id of an embedded one is used in its place, for this call only.
+// A document the schema refuses gives an *Invalid; each call compiles anew, so many goroutines may call it at once.
 func ValidateIn(root string, files map[string]json.RawMessage, doc []byte) error {
 	c := newCompiler()
 	parsed := make(map[string]any, len(files))
 	for id, text := range files {
+		if u, err := url.Parse(id); err != nil || !u.IsAbs() || u.Fragment != "" {
+			return fmt.Errorf("schema %s: the key is not an absolute $id", id)
+		}
 		value, err := jsonschema.UnmarshalJSON(bytes.NewReader(text))
 		if err != nil {
 			return fmt.Errorf("schema %s: %w", id, err)
 		}
+		if own, _ := value.(map[string]any)["$id"].(string); own != "" && own != id {
+			if _, given := files[own]; !given {
+				return fmt.Errorf("schema %s: its $id is %s", id, own)
+			}
+		}
 		if err := c.AddResource(id, value); err != nil {
-			return err
+			return fmt.Errorf("schema %s: %w", id, err)
 		}
 		parsed[id] = value
 	}
