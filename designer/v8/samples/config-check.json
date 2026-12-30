@@ -1,0 +1,34 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "kind": "ConfigCheck",
+  "source": {
+    "name": "e-designer",
+    "app": "designer",
+    "version": "11.30.0",
+    "contract": "v8"
+  },
+  "data": {
+    "file": "/home/ada/.config/naywee/designer/config.yaml",
+    "upToDate": false,
+    "from": "",
+    "to": "2.49.0",
+    "defaults": [
+      {
+        "key": "retention.events.days",
+        "old": "30",
+        "new": "90"
+      }
+    ],
+    "asked": [],
+    "renames": [
+      {
+        "key": "serve.open",
+        "by": "serve.browser",
+        "value": "true",
+        "conflict": false
+      }
+    ],
+    "removals": []
+  },
+  "errors": []
+}

@@ -1,0 +1,40 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "kind": "MigrateReport",
+  "source": {
+    "name": "e-designer",
+    "app": "designer",
+    "version": "11.30.0",
+    "contract": "v8"
+  },
+  "data": {
+    "name": "20261230-101500.000000000-none-2.49.0",
+    "app": "designer",
+    "to": "2.49.0",
+    "at": "2026-12-30T10:15:00Z",
+    "moved": [
+      {
+        "from": "serve.open",
+        "to": "serve.browser",
+        "value": "true"
+      }
+    ],
+    "defaults": [
+      {
+        "key": "retention.events.days",
+        "old": "30",
+        "new": "90",
+        "taken": true
+      }
+    ],
+    "setByYou": [
+      {
+        "key": "projects_home",
+        "value": "/home/ada/designs"
+      }
+    ],
+    "changedForYou": [],
+    "refused": []
+  },
+  "errors": []
+}

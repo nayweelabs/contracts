@@ -368,6 +368,20 @@ func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 	}
 }
 
+// designer/app/v8 holds mankit/v7's config check and migrate answers in files of its own (D1081), as mankit/v7 is no version v8 takes mankit's answers from; mankit's ConfigList stays mankit/v6's.
+func TestDesignerV8HoldsTheConfigCheckAndMigrateAnswers(t *testing.T) {
+	for kind, want := range map[string]string{
+		"ConfigCheck":       "designer/v8/config-check.schema.json",
+		"MigrateReport":     "designer/v8/migrate-report.schema.json",
+		"MigrateReportList": "designer/v8/migrate-report-list.schema.json",
+		"ConfigList":        "mankit/v6/config-list.schema.json",
+	} {
+		if got := contracts.DesignerSchema("v8", kind); got != want {
+			t.Errorf("%s: %s, want %s", kind, got, want)
+		}
+	}
+}
+
 // A released mankit file kind private to one app is read by the set it was released in: the trial note by mankit/v3, the server record and store journal by mankit/v1; the shared queue files and the license are none.
 func TestMankitFileKindsAreReadInTheirReleasedSet(t *testing.T) {
 	for kind, want := range map[string]string{
