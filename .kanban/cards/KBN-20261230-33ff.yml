@@ -12,7 +12,7 @@ spec:
   work:
     agent: claude-opus-5-5
     branch: fix/app-settings/logs-size-default
-  description: "What: the mankit/v6 and v7 ConfigList samples show retention.logs.size-mb with value and default \"50\", but its default is 500 (mankit/v7 app-config.schema.json: \"Empty is the default, 500\"). A sample is read as the truth of a field, so this row gives the wrong default. Found in the contracts#413 review. The row now says \"500\" for both value and default; it stays unset, at its default.\n\nDone when:\n- [x] Both samples say \"500\" for retention.logs.size-mb, and the contracts checks are green.\n\nOpen: the v7 migrate-report samples and fixtures say \"the new minimum of 1\", but the v7 schema minimum is 10. That is not changed here; jarvis was told.\n"
+  description: "What: the mankit/v6 and v7 ConfigList samples show retention.logs.size-mb with value and default \"50\", but its default is 500 (mankit/v7 app-config.schema.json: \"Empty is the default, 500\"). A sample is read as the truth of a field, so this row gives the wrong default. Found in the contracts#413 review. The row now says \"500\" for both value and default; it stays unset, at its default.\n\nDone when:\n- [x] Both samples, and the fixtures that copy the row, say \"500\" for retention.logs.size-mb, and the contracts checks are green.\n\nThe fixtures that copy this row say \"500\" too. The wrong minimum in the migrate-report samples is card b9c0.\n"
   lifecycle:
     done_at: 2026-12-30T21:57:18.457Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
