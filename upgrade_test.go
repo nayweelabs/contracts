@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -368,16 +369,33 @@ func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 	}
 }
 
-// designer/app/v8 holds mankit/v7's migrate answers in files of its own (D1081, D1084), as mankit/v7 is no version v8 takes mankit's answers from; mankit's ConfigCheck stays mankit/v5's and its ConfigList mankit/v6's.
+// designer/app/v8 holds mankit/v7's migrate answers in files of its own (D1081, D1084), as mankit/v7 is no version v8 takes mankit's answers from; mankit's ConfigCheck stays mankit/v5's and its ConfigList mankit/v6's. DesignerSchema names designer/v8's path even for a file that is not there, so each file named must be in FS, and each migrate kind's designer/v8 sample must meet it.
 func TestDesignerV8HoldsTheMigrateAnswers(t *testing.T) {
-	for kind, want := range map[string]string{
-		"MigrateReport":     "designer/v8/migrate-report.schema.json",
-		"MigrateReportList": "designer/v8/migrate-report-list.schema.json",
-		"ConfigCheck":       "mankit/v5/config-check.schema.json",
-		"ConfigList":        "mankit/v6/config-list.schema.json",
+	for kind, c := range map[string]struct{ schema, sample string }{
+		"MigrateReport":     {"designer/v8/migrate-report.schema.json", "designer/v8/samples/migrate-report.json"},
+		"MigrateReportList": {"designer/v8/migrate-report-list.schema.json", "designer/v8/samples/migrate-report-list.json"},
+		"ConfigCheck":       {"mankit/v5/config-check.schema.json", ""},
+		"ConfigList":        {"mankit/v6/config-list.schema.json", ""},
 	} {
-		if got := contracts.DesignerSchema("v8", kind); got != want {
-			t.Errorf("%s: %s, want %s", kind, got, want)
+		got := contracts.DesignerSchema("v8", kind)
+		if got != c.schema {
+			t.Errorf("%s: %s, want %s", kind, got, c.schema)
+			continue
+		}
+		if _, err := fs.Stat(contracts.FS, got); err != nil {
+			t.Errorf("%s: %s is not in contracts: %v", kind, got, err)
+			continue
+		}
+		if c.sample == "" {
+			continue
+		}
+		sample, err := fs.ReadFile(contracts.FS, c.sample)
+		if err != nil {
+			t.Errorf("%s: no sample %s: %v", kind, c.sample, err)
+			continue
+		}
+		if err := contracts.Validate(got, sample); err != nil {
+			t.Errorf("%s: %s does not meet %s: %v", kind, c.sample, got, err)
 		}
 	}
 }
