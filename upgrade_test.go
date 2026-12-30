@@ -368,12 +368,12 @@ func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 	}
 }
 
-// designer/app/v8 holds mankit/v7's config check and migrate answers in files of its own (D1081), as mankit/v7 is no version v8 takes mankit's answers from; mankit's ConfigList stays mankit/v6's.
-func TestDesignerV8HoldsTheConfigCheckAndMigrateAnswers(t *testing.T) {
+// designer/app/v8 holds mankit/v7's migrate answers in files of its own (D1081, D1084), as mankit/v7 is no version v8 takes mankit's answers from; mankit's ConfigCheck stays mankit/v5's and its ConfigList mankit/v6's.
+func TestDesignerV8HoldsTheMigrateAnswers(t *testing.T) {
 	for kind, want := range map[string]string{
-		"ConfigCheck":       "designer/v8/config-check.schema.json",
 		"MigrateReport":     "designer/v8/migrate-report.schema.json",
 		"MigrateReportList": "designer/v8/migrate-report-list.schema.json",
+		"ConfigCheck":       "mankit/v5/config-check.schema.json",
 		"ConfigList":        "mankit/v6/config-list.schema.json",
 	} {
 		if got := contracts.DesignerSchema("v8", kind); got != want {
