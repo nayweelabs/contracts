@@ -3,7 +3,7 @@ info:
   title: designer events
   version: v8
   description: >-
-    Designer contract v8's events, sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v7's events-with-steps.asyncapi.yaml, each schema copied into designer/v8 with a marker on each optional field (CT-RULE-7) and Designer's own events on event/v3: board, layout, features, meta and runs changed, stream gapped (mankit/v5 stream.gapped, on event/v2), designer.project.upgraded, designer.notice.shown (mankit/v5 notice.shown, on event/v2) and designer.upgrade.stepped, one step of the upgrade designer.project.upgraded reports at its end. designer.notice.asked (mankit/v5 notice.asked, on event/v2), a page's question with choices Designer asked a person, is added in place (CT-RULE-1, a new message in the catalog). Their names are in designer/v8 defs eventType.
+    Designer contract v8's events, sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v7's events-with-steps.asyncapi.yaml, each schema copied into designer/v8 with a marker on each optional field (CT-RULE-7) and Designer's own events on event/v3: board, layout, features, meta and runs changed, stream gapped (mankit/v5 stream.gapped, on event/v2), designer.project.upgraded, designer.notice.shown (mankit/v5 notice.shown, on event/v2) and designer.upgrade.stepped, one step of the upgrade designer.project.upgraded reports at its end. designer.notice.asked (mankit/v5 notice.asked, on event/v2), a page's question with choices Designer asked a person, is added in place (CT-RULE-1, a new message in the catalog). designer.config.changed, the app's settings file (config.yaml) changed so a page reads its settings again, with empty data, is added in place too; it is a page's signal, not in defs eventType. The other names are in designer/v8 defs eventType.
 channels:
   events:
     address: /api/events
@@ -14,6 +14,8 @@ channels:
         $ref: '#/components/messages/layoutChanged'
       featuresChanged:
         $ref: '#/components/messages/featuresChanged'
+      configChanged:
+        $ref: '#/components/messages/configChanged'
       metaChanged:
         $ref: '#/components/messages/metaChanged'
       runsChanged:
@@ -56,6 +58,13 @@ components:
         schemaFormat: application/schema+json;version=draft-2020-12
         schema:
           $ref: designer.features.changed.schema.json
+    configChanged:
+      name: designer.config.changed
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.config.changed.schema.json
     metaChanged:
       name: designer.meta.changed
       contentType: application/cloudevents+json
