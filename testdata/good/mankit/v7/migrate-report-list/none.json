@@ -1,0 +1,14 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "MigrateReportList",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "items": []
+  },
+  "errors": []
+}

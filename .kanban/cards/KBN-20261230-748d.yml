@@ -1,0 +1,21 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261230-748d
+  title: 'mankit v7: the saved migrate reports'
+  created_at: 2026-12-30T00:05:53.969Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [feature, 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/mankit-v7/migrate-report
+  description: "What: mankit/v7 gains the shapes of the saved config migrate reports, so `<app> config migrate -o json` and the page's routes answer a contract (G-STACK-4, D1038). `MigrateReport` is one saved report: its folder's name and what migrate did (app, from, to, at, moved, defaults, setByYou, changedForYou, refused), a secret's value `<hidden>`. `MigrateReportList` is every report of the app, oldest first, where one that cannot be read gives its name and its problem. Each is on envelope/v4, written after CT-RULE-7, with samples and the README's mankit/v7 line. report.json on disk stays mankit's own file (not a form here).\n\nDone when:\n- [x] Both schemas have good and bad samples, and CI is green.\n- [x] The README's mankit/v7 line names them.\n"
+  summary: MigrateReport and MigrateReportList, the saved config migrate reports
+  lifecycle:
+    active_at: 2026-12-30T00:06:07.346Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-30T00:19:51.378Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
