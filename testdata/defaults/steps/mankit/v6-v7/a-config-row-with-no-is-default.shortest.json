@@ -1,0 +1,27 @@
+{
+  "apiVersion": "naywee/acme-app/app/v3",
+  "kind": "ConfigList",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v3"
+  },
+  "data": {
+    "file": "/home/ada/.config/naywee/acme-app/config.yaml",
+    "rows": [
+      {
+        "key": "queue.wait",
+        "group": "Queue",
+        "value": "45s",
+        "redacted": false,
+        "set": true,
+        "source": "file",
+        "default": "30s",
+        "readOnly": false,
+        "help": "how long a change waits for its turn"
+      }
+    ]
+  },
+  "errors": []
+}

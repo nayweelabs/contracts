@@ -83,10 +83,23 @@
         "value": "14",
         "redacted": false,
         "set": true,
+        "isDefault": false,
         "source": "file",
         "default": "30",
         "readOnly": false,
         "help": "how many days of events to keep"
+      },
+      {
+        "key": "retention.events.size-mb",
+        "group": "Retention › Events",
+        "value": "200",
+        "redacted": false,
+        "set": true,
+        "isDefault": true,
+        "source": "file",
+        "default": "200",
+        "readOnly": false,
+        "help": "how many megabytes of events to keep"
       },
       {
         "key": "retention.logs.size-mb",

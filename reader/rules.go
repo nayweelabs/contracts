@@ -61,6 +61,8 @@ const (
 	NotifyUndoTimeFromToast = "notify-undo-time-from-toast"
 	// NotifyShowByFallback: a missing notify.as.<word>.show for a word mankit gives no default is the show of notify.as.fallback's word, warning when missing; when that word maps to no kind, the show of warning, standard when missing; when even that maps to none, standard. Only the kind: the Technical details and log line of a message that fell back stay with the app (notice/shown.go:231-253, display).
 	NotifyShowByFallback = "notify-show-by-fallback"
+	// IsDefaultFromSet: a ConfigList row's missing isDefault is the opposite of the row's own set, as a key the file does not hold is at its default (mankit/v6 and v7 config-list, owner D1113, D1135).
+	IsDefaultFromSet = "is-default-from-set"
 )
 
 // ruleOf is every rule an x-nw-default may name, by its name, the one home of each.
@@ -82,6 +84,7 @@ var ruleOf = map[string]Rule{
 	NotifyUndoPlaceByKind:   notifyUndoPlaceByKind,
 	NotifyUndoTimeFromToast: notifyUndoTimeFromToast,
 	NotifyShowByFallback:    notifyShowByFallback,
+	IsDefaultFromSet:        isDefaultFromSet,
 }
 
 // Rules is the name of every rule an x-nw-default may name, sorted.
@@ -420,6 +423,12 @@ func notifyShowByFallback(holder map[string]any, _ Around) (any, bool) {
 		}
 	}
 	return "standard", true
+}
+
+// isDefaultFromSet is the opposite of the row's set; no value when the row gives none, which the schema refuses, as set is required.
+func isDefaultFromSet(holder map[string]any, _ Around) (any, bool) {
+	set, ok := holder["set"].(bool)
+	return !set, ok
 }
 
 // The two link types (designer/v7 defs link.type): about says one thing is about another and has no direction; flow is a hop from one thing to the next.
