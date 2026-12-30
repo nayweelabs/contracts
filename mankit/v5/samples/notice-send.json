@@ -1,0 +1,18 @@
+{
+  "text": "You have unsaved changes",
+  "meaning": "question",
+  "choices": [
+    {
+      "value": "save",
+      "label": "Save"
+    },
+    {
+      "value": "discard",
+      "label": "Discard"
+    },
+    {
+      "value": "stay",
+      "label": "Stay"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261230-251f
+  title: Undo texts compatible in released shapes
+  created_at: 2026-12-29T23:19:19.057Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: owner M-1 B, D1034
+  tags: [fix, 'product:contracts', 'epic:notifications']
+  work:
+    agent: claude-opus-5-5
+    branch: fix/notifications/undo-compatible
+  description: |
+    ## What
+
+    The released shapes mankit/v5 and v7 app-config and mankit/config/v1 config, and mankit/v5 and v7 notice meaning, narrow in words values a released major accepts (CT-RULE-1; owner M-1 B, D1034, no exception). Descriptions and testdata only:
+
+    - notify.as.fallback: undo given as the fallback is read as warning, with its display and a log line, and is never refused.
+    - notify.as.<word>.show pattern, notify.arrange.undo.kind and notice meaning: a message of meaning undo is shown by notify.arrange.undo.*, so notify.as.undo.show has no effect on how it is shown; the key stays valid.
+    - One good case with notify.as.fallback: undo for each of the three app-config shapes.
+
+    ## Done when
+
+    - [x] No "refuses", "never a fallback" or "not read" wording for undo in the three app-config shapes or the two notice schemas
+    - [x] A good case with notify.as.fallback: undo validates in mankit/v5, mankit/v7 and mankit/config/v1
+    - [x] Only descriptions and testdata change: no type, pattern, enum or default (git diff)
+    - [x] go vet, go build, go test ./... and gofmt -l pass locally
+  lifecycle:
+    active_at: 2026-12-29T23:19:24.680Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-29T23:20:10.678Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

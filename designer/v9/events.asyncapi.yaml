@@ -3,7 +3,7 @@ info:
   title: designer events
   version: v9
   description: >-
-    Designer contract v9's events, sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v8's events.asyncapi.yaml, each schema copied into designer/v9 unchanged but its form, and one new: designer.thing.changed, one thing changed with each value before and after, what a rule-kit/v3 rule's onChange reads. Their names are in designer/v9 defs eventType.
+    Designer contract v9's events, sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v8's events.asyncapi.yaml, each schema copied into designer/v9 unchanged but its form, and one new: designer.thing.changed, one thing changed with each value before and after, what a rule-kit/v3 rule's onChange reads. designer.notice.asked (mankit/v5 notice.asked, on event/v2), a page's question with choices Designer asked a person, is added in place (CT-RULE-1, a new message in the catalog). Their names are in designer/v9 defs eventType.
 channels:
   events:
     address: /api/events
@@ -26,6 +26,8 @@ channels:
         $ref: '#/components/messages/projectUpgraded'
       noticeShown:
         $ref: '#/components/messages/noticeShown'
+      noticeAsked:
+        $ref: '#/components/messages/noticeAsked'
       upgradeStepped:
         $ref: '#/components/messages/upgradeStepped'
 operations:
@@ -98,6 +100,13 @@ components:
         schemaFormat: application/schema+json;version=draft-2020-12
         schema:
           $ref: designer.notice.shown.schema.json
+    noticeAsked:
+      name: designer.notice.asked
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.notice.asked.schema.json
     upgradeStepped:
       name: designer.upgrade.stepped
       contentType: application/cloudevents+json

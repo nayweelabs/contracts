@@ -240,7 +240,7 @@
           "default": "standard"
         },
         "notify.as.fallback": {
-          "description": "The meaning a message takes when its sender gives none, or one no notify.as.<word>.show maps, so it is still shown; its log line says it was shown so. An open word, the meaning words' form; the app refuses a meaning it cannot show, by its code, when it reads the settings, and keeps the last good value. Known words: question, success, info, warning, error. Empty is the default, warning.",
+          "description": "The meaning a message takes when its sender gives none, or one no notify.as.<word>.show maps, so it is still shown; its log line says it was shown so. An open word, the meaning words' form; the app refuses a meaning it cannot show, by its code, when it reads the settings, and keeps the last good value. undo given here is read as warning, so the message takes warning's display, and its log line says so; it is never refused. Known words: question, success, info, warning, error. Empty is the default, warning.",
           "type": [
             "string",
             "null"
@@ -288,7 +288,7 @@
           "default": "bottom-right"
         },
         "notify.arrange.undo.kind": {
-          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast.",
+          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast. It is the display of every message of meaning undo (mankit/v7 notice meaning), Arrange, Tidy or a group alike; notify.as.undo.show has no effect on how it is shown.",
           "enum": [
             "question",
             "toast",
@@ -298,7 +298,7 @@
           "default": "toast"
         },
         "notify.arrange.undo.place": {
-          "description": "Where the Undo after Arrange is shown; the default is the place of its kind (notify.<kind>.place), its kind notify.arrange.undo.kind, toast when empty, and that place its own default when empty. A place word ($defs.placeWord).",
+          "description": "Where the message of meaning undo is shown, Arrange, Tidy or a group alike; the default is the place of its kind (notify.<kind>.place), its kind notify.arrange.undo.kind, toast when empty, and that place its own default when empty. A place word ($defs.placeWord).",
           "type": [
             "string",
             "null"
@@ -307,7 +307,7 @@
           "x-nw-default": "notify-undo-place-by-kind"
         },
         "notify.arrange.undo.time": {
-          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time (10s when empty), when its kind (notify.arrange.undo.kind, toast when empty) is toast. With question or standard it has no time, as the message stays until it is answered or closed.",
+          "description": "How long the message of meaning undo, Arrange, Tidy or a group alike, stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time (10s when empty), when its kind (notify.arrange.undo.kind, toast when empty) is toast. With question or standard it has no time, as the message stays until it is answered or closed.",
           "anyOf": [
             {
               "type": "null"
@@ -361,7 +361,7 @@
       },
       "patternProperties": {
         "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
-          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning. Empty, a meaning no key maps is shown as notify.as.fallback's word is (warning when empty); when that word maps to no kind, as warning is (standard when empty); when even that maps to none, as standard. Only the kind is given so: the app's log line says the message fell back. The five named keys, notify.as.question.show, notify.as.success.show, notify.as.info.show, notify.as.warning.show and notify.as.error.show, also match this pattern but take their own default, as a key's properties entry comes first.",
+          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning. Empty, a meaning no key maps is shown as notify.as.fallback's word is (warning when empty); when that word maps to no kind, as warning is (standard when empty); when even that maps to none, as standard. Only the kind is given so: the app's log line says the message fell back. The five named keys, notify.as.question.show, notify.as.success.show, notify.as.info.show, notify.as.warning.show and notify.as.error.show, also match this pattern but take their own default, as a key's properties entry comes first. notify.as.undo.show matches too and is a valid key; a message of meaning undo is shown as notify.arrange.undo.* say, so notify.as.undo.show has no effect on how it is shown.",
           "$ref": "#/$defs/displayKind",
           "x-nw-default": "notify-show-by-fallback"
         }
