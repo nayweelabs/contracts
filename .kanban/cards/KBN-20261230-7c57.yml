@@ -1,0 +1,18 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261230-7c57
+  title: 'designer v9 notice-send: name POST /api/notices'
+  created_at: 2026-12-30T21:58:22.667Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [feature]
+  work:
+    agent: claude-opus-5-5
+    branch: fix/app-settings/logs-size-default
+  description: "What: the description of designer/v9 notice-send.schema.json names only POST /api/projects/{project}/notices. The owner chose (D1144, designer#872 option A) that a page with no project open, such as the Start page, sends the same body to POST /api/notices, the app-notice address of the same notice centre. The description now names it, and says its event carries the app's own source. Description only, no shape change.\n\nDone when:\n- [x] The v9 notice-send description names POST /api/notices for app notices, and the contracts checks are green.\n"
+  lifecycle:
+    done_at: 2026-12-30T21:58:30.487Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
