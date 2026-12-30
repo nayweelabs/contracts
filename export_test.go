@@ -1,11 +1,6 @@
 package contracts
 
-import (
-	"bytes"
-	"strings"
-
-	"github.com/santhosh-tekuri/jsonschema/v6"
-)
+import "encoding/json"
 
 // Loader lets the tests compile and look up schemas the way Validate does.
 var Loader = loader
@@ -15,24 +10,8 @@ var DecodeAsWritten = decodeAsWritten
 
 // ValidateInline checks doc against an inline schema the way Validate does, for shapes no released schema has, such as unevaluatedItems or two unevaluated levels.
 func ValidateInline(schema string, doc []byte) error {
-	value, err := jsonschema.UnmarshalJSON(strings.NewReader(schema))
-	if err != nil {
-		return err
-	}
-	c := jsonschema.NewCompiler()
-	c.DefaultDraft(jsonschema.Draft2020)
-	if err := c.AddResource("inline.schema.json", value); err != nil {
-		return err
-	}
-	s, err := c.Compile("inline.schema.json")
-	if err != nil {
-		return err
-	}
-	parsed, err := jsonschema.UnmarshalJSON(bytes.NewReader(doc))
-	if err != nil {
-		return err
-	}
-	return invalidOf(s.Validate(parsed), func(string) any { return value })
+	const id = "https://example.com/inline.schema.json"
+	return ValidateIn(id, map[string]json.RawMessage{id: json.RawMessage(schema)}, doc)
 }
 
 // ProblemListsIn lets the tests ask where a designer/app/v5 answer keeps problems with a level.

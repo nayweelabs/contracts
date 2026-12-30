@@ -97,14 +97,60 @@ func Validate(p string, doc []byte) error {
 	if err != nil {
 		return err
 	}
+	return validated(s, doc, func(base string) any {
+		doc, _ := loader.Load(base)
+		return doc
+	})
+}
+
+// ValidateIn checks doc against the schema files a caller gives, as Validate checks its own.
+// root is the $id of one of files, with an optional JSON pointer fragment.
+// files is each schema file's text by its absolute $id, as Closure gives them.
+// A key is the file's own $id, or an alias Closure gives next to it, such as a released address; any other key is refused.
+// A $ref that files do not hold is read from the schemas contracts embeds.
+// A given file with the $id of an embedded one is used in its place, for this call only.
+// A document the schema refuses gives an *Invalid; each call compiles anew, so many goroutines may call it at once.
+func ValidateIn(root string, files map[string]json.RawMessage, doc []byte) error {
+	c := newCompiler()
+	parsed := make(map[string]any, len(files))
+	for id, text := range files {
+		if u, err := url.Parse(id); err != nil || !u.IsAbs() || u.Fragment != "" {
+			return fmt.Errorf("schema %s: the key is not an absolute $id", id)
+		}
+		value, err := jsonschema.UnmarshalJSON(bytes.NewReader(text))
+		if err != nil {
+			return fmt.Errorf("schema %s: %w", id, err)
+		}
+		if own, _ := value.(map[string]any)["$id"].(string); own != "" && own != id {
+			if _, given := files[own]; !given {
+				return fmt.Errorf("schema %s: a key is the file's own $id, %s, or an alias given next to it", id, own)
+			}
+		}
+		if err := c.AddResource(id, value); err != nil {
+			return fmt.Errorf("schema %s: %w", id, err)
+		}
+		parsed[id] = value
+	}
+	s, err := c.Compile(root)
+	if err != nil {
+		return fmt.Errorf("%s: %w", root, err)
+	}
+	return validated(s, doc, func(base string) any {
+		if doc, ok := parsed[base]; ok {
+			return doc
+		}
+		doc, _ := loader.Load(base)
+		return doc
+	})
+}
+
+// validated checks doc, JSON text, against s; docOf is as invalidOf takes it.
+func validated(s *jsonschema.Schema, doc []byte, docOf func(base string) any) error {
 	value, err := jsonschema.UnmarshalJSON(bytes.NewReader(doc))
 	if err != nil {
 		return fmt.Errorf("the document is not JSON: %w", err)
 	}
-	return invalidOf(s.Validate(value), func(base string) any {
-		doc, _ := loader.Load(base)
-		return doc
-	})
+	return invalidOf(s.Validate(value), docOf)
 }
 
 // invalidOf turns the validator's error into an *Invalid; any other error, or nil, passes through. docOf is the parsed schema file at an address, nil when unknown; a failure's words come from its titles.
@@ -457,13 +503,16 @@ func schemaAt(p string) (*jsonschema.Schema, error) {
 }
 
 // compiler is Validate's one compiler, so a schema shared by many is compiled once; it reads a file through loader only when a schema needs it.
-var compiler = sync.OnceValue(func() *jsonschema.Compiler {
+var compiler = sync.OnceValue(newCompiler)
+
+// newCompiler compiles as Validate does: draft 2020-12 unless a schema says, formats asserted, and a schema it was not given read from contracts.
+func newCompiler() *jsonschema.Compiler {
 	c := jsonschema.NewCompiler()
 	c.DefaultDraft(jsonschema.Draft2020)
 	c.AssertFormat()
 	c.UseLoader(loader)
 	return c
-})
+}
 
 // indexedSchema is one schema file of FS: its path, its $id, its text and that text parsed, the first time it is needed.
 type indexedSchema struct {
