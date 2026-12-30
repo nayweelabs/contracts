@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/notice.asked.schema.json",
+  "title": "notice asked",
+  "description": "The event mankit's notice module sends, on the event/v2 envelope, when the server asks a person a page's question (mankit/v5 notice-send question): the page's question with the display the settings gave it, kind question and its place, so the page draws it as it is and holds no map (G-STACK-7). It is notice.shown's twin for a question with choices, which notice.shown's data cannot carry (CT-RULE-1). Its traceparent is the trace the page's request carried, the same id the message's log line and Technical details show. Each app lists it in its own events.asyncapi.yaml.",
+  "allOf": [
+    {
+      "$ref": "../../event/v2/event.schema.json"
+    },
+    {
+      "properties": {
+        "type": {
+          "description": "<product>.notice.asked: one name for every app, only the product differs, so a page handles a question the same way for every app and a rule can skip the module's own events (ADR-E2).",
+          "pattern": "^[a-z][a-z0-9-]*\\.notice\\.asked$"
+        },
+        "subject": {
+          "$ref": "notice.shown.schema.json#/allOf/1/properties/subject"
+        },
+        "data": {
+          "description": "The question as the page shows it: the page's question and its display.",
+          "type": "object",
+          "required": [
+            "text",
+            "meaning",
+            "choices",
+            "kind",
+            "place"
+          ],
+          "properties": {
+            "text": {
+              "$ref": "notice-send.schema.json#/$defs/question/properties/text"
+            },
+            "meaning": {
+              "$ref": "notice-send.schema.json#/$defs/question/properties/meaning"
+            },
+            "details": {
+              "$ref": "notice-send.schema.json#/$defs/question/properties/details"
+            },
+            "choices": {
+              "$ref": "notice-send.schema.json#/$defs/question/properties/choices"
+            },
+            "kind": {
+              "description": "Always question: the module's display that waits in a dialog for the answer (mankit/v5 notice.shown kind).",
+              "const": "question"
+            },
+            "place": {
+              "$ref": "notice.shown.schema.json#/allOf/1/properties/data/properties/place"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

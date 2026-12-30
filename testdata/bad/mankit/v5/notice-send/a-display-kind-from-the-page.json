@@ -1,0 +1,11 @@
+{
+  "text": "You have unsaved changes",
+  "meaning": "question",
+  "kind": "question",
+  "choices": [
+    {
+      "value": "save",
+      "label": "Save"
+    }
+  ]
+}
