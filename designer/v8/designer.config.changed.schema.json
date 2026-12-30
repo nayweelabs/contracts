@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/designer.config.changed.schema.json",
+  "title": "config changed",
+  "description": "The app's settings file (config.yaml) changed on disk, by the CLI, by hand or by the server's own write, so a page reads config check and the config values again. It carries no values and no file path: an event tells, the page reads (ADR-E). Sent while live events are on, on event/v3, naming who made the change (actor) when that is known.",
+  "allOf": [
+    {
+      "$ref": "../../event/v3/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the project e-designer serves, /designer/<project>.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always designer.config.changed (ADR-E2).",
+          "const": "designer.config.changed"
+        },
+        "subject": {
+          "description": "Always config, the app's settings, since the change is about the app and not one design.",
+          "const": "config"
+        },
+        "data": {
+          "description": "Empty: the event says only that the settings changed, and the page reads them again.",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
