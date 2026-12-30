@@ -16,7 +16,7 @@
         "value": "45s",
         "redacted": false,
         "set": true,
-        "setByYou": true,
+        "isDefault": false,
         "source": "file",
         "default": "30s",
         "readOnly": false,

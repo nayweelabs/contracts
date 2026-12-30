@@ -16,7 +16,7 @@ import (
 
 // The rules an x-default may name, the one list the marker check reads too (defaults_test.go).
 func TestRules(t *testing.T) {
-	want := []string{reader.AllWhenAbsent, reader.AmendsBuiltinKind, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.LinkTypeByEnds, reader.NameOfEntry, reader.NotifyShowByFallback, reader.NotifyUndoPlaceByKind, reader.NotifyUndoTimeFromToast, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial, reader.SetByYouFromSet}
+	want := []string{reader.AllWhenAbsent, reader.AmendsBuiltinKind, reader.BandsFromReadings, reader.BoxTextColor, reader.BuiltinOfKind, reader.EarlierRuleValue, reader.ImplementationRoot, reader.IsDefaultFromSet, reader.LinkTypeByEnds, reader.NameOfEntry, reader.NotifyShowByFallback, reader.NotifyUndoPlaceByKind, reader.NotifyUndoTimeFromToast, reader.OutputFromClass, reader.ProjectsInDataFolder, reader.ReasonFromRequires, reader.SendMethodFromInitial}
 	if got := reader.Rules(); !slices.Equal(got, want) {
 		t.Errorf("rules %v", got)
 	}
@@ -177,8 +177,8 @@ func TestFillByMankitNotifyRules(t *testing.T) {
 	}
 }
 
-// A ConfigList row's missing setByYou is its own set (set-by-you-from-set), in mankit/v6 and v7, and a setByYou written is kept: a full write's row that holds its default says set true and setByYou false.
-func TestFillBySetByYouFromSet(t *testing.T) {
+// A ConfigList row's missing isDefault is the opposite of its own set (is-default-from-set), in mankit/v6 and v7, and an isDefault written is kept: a full write's row that holds its default says set true and isDefault true.
+func TestFillByIsDefaultFromSet(t *testing.T) {
 	const list = `{"apiVersion":"naywee/example/app/v3","kind":"ConfigList","source":{"name":"example","app":"example","version":"1.0.0","contract":"v3"},"data":{"file":"/home/ada/.config/naywee/example/config.yaml","rows":[%s]},"errors":[]}`
 	const row = `{"key":"queue.wait","value":"30s","redacted":false,"set":%s,"source":"%s","default":"30s","readOnly":false,"help":"how long a change waits"%s}`
 	for _, file := range []string{"mankit/v6/config-list.schema.json", "mankit/v7/config-list.schema.json"} {
@@ -187,16 +187,16 @@ func TestFillBySetByYouFromSet(t *testing.T) {
 			t.Fatal(err)
 		}
 		for _, c := range []struct {
-			name, set, source, setByYou string
-			want                        bool
+			name, set, source, isDefault string
+			want                         bool
 		}{
-			{"a row the file sets with no setByYou is set by you", "true", "file", "", true},
-			{"a row the file does not set with no setByYou is not", "false", "default", "", false},
-			{"a full write's row at its default keeps setByYou false", "true", "file", `,"setByYou":false`, false},
-			{"a row set away from its default keeps setByYou true", "true", "file", `,"setByYou":true`, true},
+			{"a row the file sets with no isDefault is not at its default", "true", "file", "", false},
+			{"a row the file does not set with no isDefault is at its default", "false", "default", "", true},
+			{"a full write's row at its default keeps isDefault true", "true", "file", `,"isDefault":true`, true},
+			{"a row set away from its default keeps isDefault false", "true", "file", `,"isDefault":false`, false},
 		} {
 			t.Run(file+"/"+c.name, func(t *testing.T) {
-				got, err := s.Fill([]byte(fmt.Sprintf(list, fmt.Sprintf(row, c.set, c.source, c.setByYou))), nil, reader.Around{})
+				got, err := s.Fill([]byte(fmt.Sprintf(list, fmt.Sprintf(row, c.set, c.source, c.isDefault))), nil, reader.Around{})
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -211,8 +211,8 @@ func TestFillBySetByYouFromSet(t *testing.T) {
 				if len(doc.Data.Rows) != 1 {
 					t.Fatalf("rows: %s", got)
 				}
-				if v, ok := doc.Data.Rows[0]["setByYou"]; !ok || v != c.want {
-					t.Errorf("setByYou: got %v (there %v), want %v", v, ok, c.want)
+				if v, ok := doc.Data.Rows[0]["isDefault"]; !ok || v != c.want {
+					t.Errorf("isDefault: got %v (there %v), want %v", v, ok, c.want)
 				}
 			})
 		}
