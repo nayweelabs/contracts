@@ -1,0 +1,26 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261231-e9f5
+  title: RuleTry in designer/v9
+  created_at: 2026-12-31T22:02:37.002Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [feature]
+  work:
+    agent: claude-opus-5-5
+    branch: feat/rule-engine-ui/v9-rule-try
+  description: |
+    designer/v9 was made as a copy of v8 before the epic added RuleTry to v8. So v9 dropped a kind v8 has, and UpgradeDesignerV9 on a v8 RuleTry answer fails at v9's check. v9 is frozen (D1249) and grows by adding, so it gets RuleTry (jarvis, 31 Dec).
+
+    Done when:
+    - [x] designer/v9/rule-try.schema.json, its sample, good and bad cases
+    - [x] v8-v9 upgrade pair for RuleTry
+    - [x] RuleTry in the app/v9 forms kinds and note, and in the README v9 line
+    - [x] build and vet pass locally; tests and marker checks run on CI
+  summary: designer/v9 answers RuleTry as v8 does
+  lifecycle:
+    done_at: 2026-12-31T22:02:37.247Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
