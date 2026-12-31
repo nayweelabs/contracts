@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/rule-kit/v1/rule-saved.schema.json",
   "title": "rule saved",
-  "description": "What rule create and rule edit answer once the rule is written: the rule as saved and its file. Each takes a whole rule-kit/v1 rule, over the route as the rule file's text (rule-save.schema.json), and refuses one that fails rule check, writing nothing, with an Error.",
+  "description": "What rule create and rule edit answer once the rule is written: the rule as saved and its file. Each takes a whole rule-kit/v2 rule, or a rule/v1, which it saves as written and answers as its upgrade, over the route as the rule file's text (rule-save.schema.json), and refuses one that fails rule check, writing nothing, with an Error.",
   "allOf": [
     {
       "$ref": "../../envelope/v3/envelope.schema.json"
@@ -35,8 +35,8 @@
           ],
           "properties": {
             "rule": {
-              "description": "The rule as written, rule-kit/v1 rule, so a page shows what was saved without reading it again.",
-              "$ref": "rule.schema.json"
+              "description": "The rule as saved, as rule-kit reads it, rule-kit/v2 rule, so a page shows what was saved without reading it again. A rule/v1 file answers as its upgrade (UpgradeRuleKitRule), as rule-kit reads every rule as rule/v2.",
+              "$ref": "../v2/rule.schema.json"
             },
             "file": {
               "description": "The file it was written to, as a path inside the product's config folder, such as rules/card-done-on-merge.yaml.",
