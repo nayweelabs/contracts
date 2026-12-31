@@ -1,0 +1,19 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261231-42a9
+  title: 'contracts README: mankit/v7 and config/v1 are read'
+  created_at: 2026-12-31T14:31:01.027Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [fix, 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: docs/readme-read-since
+  description: "What: the README said mankit/v7's isDefault is not yet given, and that its migrate reports and mankit/config/v1 are not yet read by a release. The mankit tags show otherwise: config/v1 and MigrateReport are read since mankit v5.22.0, and isDefault is given since v5.26.0 (found by scotty). README only.\nDone when:\n- [x] The three phrases in README.md name the release that reads or gives each."
+  summary: README says which mankit release reads mankit/v7 and config/v1
+  lifecycle:
+    done_at: 2026-12-31T14:31:28.321Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
