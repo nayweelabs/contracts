@@ -91,11 +91,11 @@
       {
         "key": "retention.logs.size-mb",
         "group": "Retention › Logs",
-        "value": "50",
+        "value": "500",
         "redacted": false,
         "set": false,
         "source": "default",
-        "default": "50",
+        "default": "500",
         "readOnly": false,
         "help": "how many megabytes of log to keep"
       }

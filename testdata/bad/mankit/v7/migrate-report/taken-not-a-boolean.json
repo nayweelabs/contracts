@@ -56,7 +56,7 @@
     "refused": [
       {
         "key": "retention.logs.size-mb",
-        "why": "the value 0 is below the new minimum of 1",
+        "why": "the value 0 is below the new minimum of 10",
         "next": "set it with acme-app config set retention.logs.size-mb 50"
       }
     ]
