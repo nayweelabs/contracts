@@ -1,0 +1,55 @@
+{
+  "apiVersion": "naywee/designer/app/v8",
+  "kind": "MigrateReportList",
+  "source": {
+    "name": "e-designer",
+    "app": "designer",
+    "version": "11.30.0",
+    "contract": "v8"
+  },
+  "data": {
+    "items": [
+      {
+        "name": "20261201-080000.000000000-none-2.48.0",
+        "app": "designer",
+        "to": "2.48.0",
+        "at": "2026-12-01T08:00:00Z",
+        "moved": [],
+        "defaults": [],
+        "setByYou": [],
+        "changedForYou": [],
+        "refused": []
+      },
+      {
+        "name": "20261230-101500.000000000-2.48.0-2.49.0",
+        "app": "designer",
+        "from": "2.48.0",
+        "to": "2.49.0",
+        "at": "2026-12-30T10:15:00Z",
+        "moved": [
+          {
+            "from": "serve.open",
+            "to": "serve.browser",
+            "value": "true"
+          }
+        ],
+        "defaults": [
+          {
+            "key": "retention.events.days",
+            "old": "30",
+            "new": "90",
+            "taken": false
+          }
+        ],
+        "setByYou": [],
+        "changedForYou": [],
+        "refused": []
+      },
+      {
+        "name": "20261230-111500.000000000-2.49.0-2.50.0",
+        "problem": "report.json is not JSON: unexpected end of input"
+      }
+    ]
+  },
+  "errors": []
+}

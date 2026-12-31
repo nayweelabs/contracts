@@ -1,0 +1,1 @@
+{"apiVersion": "naywee/garden/config/v1", "kind": "Config", "metadata": {"id": "garden", "contracts": "v2.43.1"}, "spec": null}

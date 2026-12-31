@@ -1,0 +1,23 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261230-f782
+  title: 'README: designer.notice.asked is on event/v2'
+  created_at: 2026-12-29T23:00:48.577Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: audit NF-015
+  tags: [fix, 'product:contracts', 'epic:notifications']
+  work:
+    agent: claude-opus-5-5
+    branch: fix/notifications/readme-event-v2
+  description: |
+    What: README designer/v8 line said designer.notice.asked is on event/v3, but its catalog puts it on event/v2 as mankit/v5 notice.asked (audit NF-015).
+
+    Done when:
+    - [x] The line names designer.notice.asked under event/v2, as designer/v8 events.asyncapi.yaml has it.
+  lifecycle:
+    done_at: 2026-12-29T23:00:48.745Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

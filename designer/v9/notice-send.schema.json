@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v9/notice-send.schema.json",
+  "title": "notice send",
+  "description": "The body of POST /api/projects/{project}/notices, what a page sends Designer's notice module to tell a person something itself about the project it shows: the shared shape of mankit/v5 notice-send, the same on the wire, so a page sends Designer's notices the same way as every other app's. The project comes from the route's {project}, never from the body, so Designer sends what it shows with source /designer/<project> (defs eventSource): designer.notice.shown for a notice and designer.notice.asked for a page question. With no project open, such as on the Start page, a page sends the same body to POST /api/notices, the app-notice address of the same notice centre, and its event carries the app's own source, not a project's (owner D1144). The bell's history stays GET /api/notices, each item a notice.shown event with its source, so a page picks its project's notices by their source. It refuses on envelope/v3 with designer's codes not_found, for a project it does not serve, as every {project} route does, and bad_request, for a body not of this shape, one that names a project for example, as problem/v2 answers them (contracts ReasonOf). Its trace id comes with the request's traceparent header, never in here. No apiVersion: it is a request body, and the path names its form.",
+  "allOf": [
+    {
+      "$ref": "../../mankit/v5/notice-send.schema.json"
+    }
+  ]
+}

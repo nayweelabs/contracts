@@ -67,7 +67,7 @@
           "$ref": "#/$defs/displayKind"
         },
         "notify.as.fallback": {
-          "description": "The meaning a message takes when its sender gives none, or one no notify.as.<word>.show maps, so it is still shown; its log line says it was shown so. An open word, the meaning words' form; the app refuses a meaning it cannot show, by its code, when it reads the settings, and keeps the last good value. Known words: question, success, info, warning, error. Empty is the default, warning.",
+          "description": "The meaning a message takes when its sender gives none, or one no notify.as.<word>.show maps, so it is still shown; its log line says it was shown so. An open word, the meaning words' form; the app refuses a meaning it cannot show, by its code, when it reads the settings, and keeps the last good value. undo given here is read as warning, so the message takes warning's display, and its log line says so; it is never refused. Known words: question, success, info, warning, error. Empty is the default, warning.",
           "type": [
             "string",
             "null"
@@ -98,15 +98,15 @@
           "$ref": "#/$defs/placeWord"
         },
         "notify.arrange.undo.kind": {
-          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast.",
+          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast. It is the display of every message of meaning undo (mankit/v5 notice meaning), Arrange, Tidy or a group alike; notify.as.undo.show has no effect on how it is shown.",
           "$ref": "#/$defs/displayKind"
         },
         "notify.arrange.undo.place": {
-          "description": "Where the Undo after Arrange is shown; the default is the place of its kind (notify.<kind>.place). A place word ($defs.placeWord).",
+          "description": "Where the message of meaning undo is shown, Arrange, Tidy or a group alike; the default is the place of its kind (notify.<kind>.place). A place word ($defs.placeWord).",
           "$ref": "#/$defs/placeWord"
         },
         "notify.arrange.undo.time": {
-          "description": "How long the Undo after Arrange stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time.",
+          "description": "How long the message of meaning undo, Arrange, Tidy or a group alike, stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time.",
           "anyOf": [
             {
               "type": "null"
@@ -159,7 +159,7 @@
       },
       "patternProperties": {
         "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
-          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning; a meaning no key maps takes notify.as.fallback.",
+          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning; a meaning no key maps takes notify.as.fallback. notify.as.undo.show matches too and is a valid key; a message of meaning undo is shown as notify.arrange.undo.* say, so notify.as.undo.show has no effect on how it is shown.",
           "$ref": "#/$defs/displayKind"
         }
       },

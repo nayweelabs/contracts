@@ -1,0 +1,20 @@
+apiVersion: app/kanban/v1
+kind: Feature
+metadata:
+  id: KBN-20261230-3c7e
+  title: 'mankit config list: isDefault field'
+  created_at: 2026-12-30T20:14:26.213Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [feature, 'mvp:app-settings']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/app-settings/set-by-you-field
+  description: "What: each ConfigList row gets an optional boolean `isDefault` (owner D1113 and D1135, Settings MVP; mankit card 3703 needs it). It is true when the file holds no value for the key, or holds that key's default for the file's version (the schema default, or the x-nw-default-history entry for the file's metadata.contracts, D884), as a full write leaves it (G-CODE-9), and false when the value differs from that default; `set` keeps its meaning, the file holds the key. A missing isDefault is read as the opposite of the row's own `set` (rule `is-default-from-set` in the shared reader): a key the file does not hold is at its default. It goes in mankit/v7's ConfigList and in mankit/v6's, the one Designer's app/v8 and v9 serve, as a CT-RULE-1 minor, so a page shows \"default\" or \"changed\" without working it out itself (G-STACK-7).\n\nDone when:\n- [x] ConfigList rows may say isDefault, with its marker and a sample, where mankit and Designer shape it, and the contracts checks are green.\n\n"
+  lifecycle:
+    active_at: 2026-12-30T20:14:34.148Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2026-12-30T20:16:32.732Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

@@ -1,0 +1,34 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261229-176b
+  title: CT-RULE-1 is the one rule for schema changes
+  created_at: 2026-12-29T13:46:04.213Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  summary: 'D900: CT-RULE-1, 3 and 7 new; README read-by lines; x-nw- marker names in the checker.'
+  tags: [fix, 'product:contracts', 'epic:upkeep', 'feature:schema-change-rule']
+  work:
+    agent: claude-opus-5-5
+  description: |
+    #fix #product:contracts
+
+    ## Why
+    The owner approved the settings rule texts (D900, via jarvis, 29 Dec 2026). How a schema may change gets one home, CT-RULE-1, and the markers take their x-nw- names. Page: https://claude.ai/artifact/5kLxctwTH6Jkhv3WtUPGck (version 1798550733-9fe7, sections 3 and 5).
+
+    ## What
+    - CT-RULE-1, CT-RULE-3 and CT-RULE-7 take the approved texts word for word.
+    - The README lines for the six open folders say "Not yet read by a release."
+    - The marker list in defaults_test takes the x-nw- names next to the old ones. The catalog test's comment says a new message is a minor.
+
+    ## Done when
+    - [x] The three rule texts match the page word for word.
+    - [x] The README and test lines are changed as section 5 says.
+
+    ## Open
+    - The shared reader reading x-nw- names, migrate and the Settings button come in the settings MVP.
+  lifecycle:
+    done_at: 2026-12-29T13:46:04.423Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

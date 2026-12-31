@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v8/migrate-report.schema.json",
+  "title": "migrate report",
+  "description": "Designer's MigrateReport in contract v8 (designer/app/v8), one saved config migrate report: what `nw-designer config migrate -o json` answers when it wrote one, a finished POST /api/config/migrate and GET /api/config/reports/{name}, since Designer pins mankit v5.24.0. mankit/v7's MigrateReport, its fields as that schema says (one place per fact), on designer's envelope, its apiVersion and source fixed to designer's contract v8. A kind designer/app/v7 never gave, so it has no step.",
+  "allOf": [
+    {
+      "$ref": "../../mankit/v7/migrate-report.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v8: the form of nw-designer's answers in contract v8, where mankit's MigrateReport is mankit/v7's, on envelope/v4 with problem/v3.",
+          "const": "naywee/designer/app/v8"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since this schema holds e-designer's answer of this kind.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v8, the contract version this schema belongs to.",
+              "const": "v8"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

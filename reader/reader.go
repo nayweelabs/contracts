@@ -8,11 +8,13 @@
 //
 // Dynamic anchors: a $dynamicRef is read as a $ref to the anchor it names, and each $dynamicAnchor the root's file holds is the one read in every file the root reaches, branches and their checks included, as JSON Schema reads the outermost resource in the dynamic scope, and evaluation starts at the root. So a product's schema that holds an anchor and refers to a shared schema by $ref fills its own shape where the shared schema's $dynamicRef stands (rule-kit/v3's productActions, D638).
 //
-// Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a filled field is left out where a not of the schemas holding for its object refuses it, but no other keyword is judged, nor a not on an object holding it, so a field such a not refuses is still filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else; a $dynamicAnchor is taken from the root's file, else where its $dynamicRef names it, never from a file between them, and New refuses one in a file between them, as it would be read nowhere; a plain $ref names an $anchor, never a $dynamicAnchor; no anchor is looked for in an enum, const, examples or default value.
+// Limits: unevaluatedProperties, unevaluatedItems and dependentSchemas are not followed, so no default inside them is filled; a filled field is left out where a not of the schemas holding for its object refuses it, but no other keyword is judged, nor a not on an object holding it, so a field such a not refuses is still filled; a $ref is read against its file's root $id only, as contracts' schemas set $id nowhere else; a $dynamicAnchor is taken from the root's file, else where its $dynamicRef names it, never from a file between them, and New refuses one in a file between them, as it would be read nowhere; a plain $ref names an $anchor, never a $dynamicAnchor; no anchor is looked for in an enum, const, examples or default value, nor in an x-nw- note (x-nw-default-history, x-nw-replaced, x-nw-removed).
 //
 // Empty keys: a schema on emptyIsMissing says its files' keys may be written empty (null), as a YAML key with nothing under it is, and read as left out (an app's config.yaml, mankit/v4 app-config and the ones built on it). For such a schema the reader takes out every key written null, at any depth, inside list entries too, before it reads the thing, so Fill, Full, Value, Changes and Same read the key as missing and its rule sees it missing too. A null list entry is no key and is kept. Every other schema gives null its own meaning, so a null there is read as written. A schema is matched by its root's file address, as New is given it, against the listed $ids: Load of a listed file matches, with a fragment too, while another file, or a listed file given to New at another address, does not. Any depth holds while no listed schema gives a null below its top a meaning of its own; one that does needs its own reading before it is listed.
 //
 // Inputs: what Fill, Full, Changes, MoveUp and Value give depends only on the thing, its schema, the up Step that Fill, Changes, MoveUp and Value take, and Around's plain values: the ids of the findings, the readings answer, the data folder, the project folder and what NW_IMPL_ROOT says. The Step is contracts' own upgrade steps (such as UpgradeDesignerV8), run in turn for an older thing, never product logic. Around holds data only, never a func, and Readings holds JSON values only, what encoding/json decodes into an any (map[string]any, []any, string, float64 or json.Number, bool, nil), never a Go type of a product, so the reader calls back into no product. The caller builds the findings and the readings from the same design as the thing.
+//
+// Marker names: x-nw-missing and x-nw-default are read, and so are x-missing and x-default, their names in major versions written before them, the same way (CT-RULE-7). The notes x-nw-default-history, x-nw-replaced and x-nw-removed are taken as data and change no reading: config migrate (mankit) reads them, and no call here gives a field's marker.
 //
 // The calls: Fill reads a thing as its newest version means it, Full gives the fields a command writes into a thing it changed, and MoveUp moves an old thing a command changes to the newest version. Changes says whether setting a field changes what the thing reads as, as a set to the value it already reads as writes nothing. Value gives one field by its pointer as Fill reads it, a field a patternProperties entry gives too, as Fill and Full fill only the fields properties name.
 package reader
@@ -84,6 +86,7 @@ type Schema struct {
 
 // emptyIsMissing is the schema files, by their $id, whose descriptions say a key written empty (null) reads the same as left out; the one home of that list, which TestEmptyIsMissingMatchesTheDescriptions ties to the descriptions both ways.
 var emptyIsMissing = []string{
+	"https://schemas.naywee.com/designer/config/v1/config.schema.json",
 	"https://schemas.naywee.com/designer/v4/app-config.schema.json",
 	"https://schemas.naywee.com/designer/v7/app-config.schema.json",
 	"https://schemas.naywee.com/designer/v8/app-config.schema.json",
@@ -91,6 +94,7 @@ var emptyIsMissing = []string{
 	"https://schemas.naywee.com/mankit/v4/app-config.schema.json",
 	"https://schemas.naywee.com/mankit/v5/app-config.schema.json",
 	"https://schemas.naywee.com/mankit/v7/app-config.schema.json",
+	"https://schemas.naywee.com/mankit/config/v1/config.schema.json",
 }
 
 // Load is the schema at p in contracts, a path with an optional JSON pointer fragment as contracts.Closure takes it, such as designer/v7/defs.schema.json#/$defs/link.
@@ -132,7 +136,7 @@ func New(root string, schemas map[string]json.RawMessage) (*Schema, error) {
 }
 
 // Fill is thing as the newest version reads it: each missing field given its default, by its schema's marker, a key written null counting as missing where the schema says so (Empty keys above). A thing of an older version names its step up, and goes through it first, so it reads with its own version's defaults; up is nil for a thing of the newest version. Nothing is written: the file stays as it is.
-// A default value is given as written; a field x-missing: none marks stays missing, as missing and none mean the same, so no object is built from its children's defaults; an x-default gives what its rule works out, or leaves the field missing when the rule gives nothing. A value a not of the schemas holding at that point refuses is never given: the field stays missing. Defaults inside a value apply only where that object or list entry is present, or was given as a default.
+// A default value is given as written; a field x-nw-missing: none marks stays missing, as missing and none mean the same, so no object is built from its children's defaults; an x-nw-default gives what its rule works out, or leaves the field missing when the rule gives nothing. A value a not of the schemas holding at that point refuses is never given: the field stays missing. Defaults inside a value apply only where that object or list entry is present, or was given as a default.
 func (s *Schema) Fill(thing []byte, up Step, around Around) ([]byte, error) {
 	v, err := s.read(thing, up)
 	if err != nil {
@@ -144,7 +148,7 @@ func (s *Schema) Fill(thing []byte, up Step, around Around) ([]byte, error) {
 	return json.Marshal(v)
 }
 
-// Full is the fields a command writes into a thing of the newest version it changed (D490, G-CODE-9 bullet 3), each missing field that has a value: a default, or what an x-default's rule works out. A field x-missing: none leaves out stays out, as it reads as none either way. A key written null that reads as missing (Empty keys above) is given its default too, so the command writes the default in the null's place and the whole thing is written with its defaults; one x-missing: none marks keeps its null, as null and none read the same. Only missing fields are given, so a field already written is never touched; a given value comes with the defaults inside it filled, so Full of a thing with its fields written gives nothing.
+// Full is the fields a command writes into a thing of the newest version it changed (D490, G-CODE-9 bullet 3), each missing field that has a value: a default, or what an x-nw-default's rule works out. A field x-nw-missing: none leaves out stays out, as it reads as none either way. A key written null that reads as missing (Empty keys above) is given its default too, so the command writes the default in the null's place and the whole thing is written with its defaults; one x-nw-missing: none marks keeps its null, as null and none read the same. Only missing fields are given, so a field already written is never touched; a given value comes with the defaults inside it filled, so Full of a thing with its fields written gives nothing.
 func (s *Schema) Full(thing []byte, around Around) ([]Field, error) {
 	v, err := s.decode(thing)
 	if err != nil {
@@ -199,7 +203,7 @@ func (s *Schema) Value(thing []byte, up Step, pointer string, around Around) (va
 	return jsonptr.At(v, pointer)
 }
 
-// Changes is whether setting the field at pointer to value changes what thing reads as, as Fill reads it with up: the thing as Fill reads it before the set against the thing as Fill reads it after, as Same compares them. A set to the value the field already reads as, written or by its default, writes nothing, so the file stays still. A nil value stands for taking the field out, so taking out a missing field, or one written with its default's value, changes nothing; where a key written null reads as missing (Empty keys above), a value that is JSON null takes the field out too, and a key written null inside the value is taken out of it, as Fill would read it; setting a field x-missing: none marks to none (an empty list or map) changes nothing where it reads as none already. A set inside a missing object or list makes it. A malformed pointer is an error.
+// Changes is whether setting the field at pointer to value changes what thing reads as, as Fill reads it with up: the thing as Fill reads it before the set against the thing as Fill reads it after, as Same compares them. A set to the value the field already reads as, written or by its default, writes nothing, so the file stays still. A nil value stands for taking the field out, so taking out a missing field, or one written with its default's value, changes nothing; where a key written null reads as missing (Empty keys above), a value that is JSON null takes the field out too, and a key written null inside the value is taken out of it, as Fill would read it; setting a field x-nw-missing: none marks to none (an empty list or map) changes nothing where it reads as none already. A set inside a missing object or list makes it. A malformed pointer is an error.
 func (s *Schema) Changes(thing []byte, up Step, pointer string, value any, around Around) (bool, error) {
 	tokens, err := jsonptr.Tokens(pointer)
 	if err != nil {
@@ -232,7 +236,7 @@ func (s *Schema) Changes(thing []byte, up Step, pointer string, value any, aroun
 	return !same(a, b), nil
 }
 
-// Same is whether two things of the newest version read the same: each as Fill reads it, numbers by value, and a field x-missing: none marks read as none, whether missing or written as none (no value, an empty list or an empty map, CT-RULE-7).
+// Same is whether two things of the newest version read the same: each as Fill reads it, numbers by value, and a field x-nw-missing: none marks read as none, whether missing or written as none (no value, an empty list or an empty map, CT-RULE-7).
 func (s *Schema) Same(a, b []byte, around Around) (bool, error) {
 	x, err := s.decode(a)
 	if err != nil {
@@ -251,7 +255,7 @@ func (s *Schema) Same(a, b []byte, around Around) (bool, error) {
 	return same(x, y), nil
 }
 
-// reading is v as Fill reads it, with each field x-missing: none marks taken out where it is none, so missing and none read as one.
+// reading is v as Fill reads it, with each field x-nw-missing: none marks taken out where it is none, so missing and none read as one.
 func (s *Schema) reading(v any, around Around) (any, error) {
 	return s.fill(clone(v), []place{s.root}, "", "", nil, true, around)
 }
@@ -404,18 +408,37 @@ func leaveOutEmpty(v any) {
 	}
 }
 
-// The three ways a marker gives a missing field its value (CT-RULE-7).
+// The three ways a marker gives a missing field its value (CT-RULE-7), by their x-nw- names.
 const (
 	byDefault = "default"
-	byNone    = "x-missing"
-	byRule    = "x-default"
+	byNone    = "x-nw-missing"
+	byRule    = "x-nw-default"
 )
+
+// oldName is the name each x-nw- marker has in the major versions written before it (CT-RULE-7), read the same way, so a released folder reads as before.
+var oldName = map[string]string{byNone: "x-missing", byRule: "x-default"}
+
+// marker is the value of the marker how in the schema n and the name it is written under: its x-nw- name, else its old one.
+func marker(n map[string]any, how string) (value any, name string, ok bool) {
+	for _, name := range []string{how, oldName[how]} {
+		if v, ok := n[name]; ok {
+			return v, name, true
+		}
+	}
+	return nil, "", false
+}
+
+// marksNone is whether the schema n says a missing field reads as none.
+func marksNone(n map[string]any) bool {
+	v, _, _ := marker(n, byNone)
+	return v == "none"
+}
 
 // fill gives v, read at the schemas ps, each missing field its default, inside every value it holds; ptr is v's pointer, and record, when not nil, is told each missing field and by which marker it reads, with the value it is given after the defaults inside it are filled, but no field inside a value given.
 //
 // ask is the pointer of one field Value asks for, "" for none: missing and named by no properties, it is filled as a field its holder's patternProperties or additionalProperties give, so only an asked key is ever made from them.
 //
-// With bare, a present field x-missing: none marks is taken out where it is none, as Same reads it.
+// With bare, a present field x-nw-missing: none marks is taken out where it is none, as Same reads it.
 func (s *Schema) fill(v any, ps []place, ptr, ask string, record func(how string, f Field), bare bool, around Around) (any, error) {
 	set, err := s.together(ps, v, true)
 	if err != nil {
@@ -452,7 +475,7 @@ func (s *Schema) fill(v any, ps []place, ptr, ask string, record func(how string
 				if err != nil {
 					return nil, err
 				}
-				if slices.ContainsFunc(marked, func(sc schema) bool { return sc.node[byNone] == "none" }) {
+				if slices.ContainsFunc(marked, func(sc schema) bool { return marksNone(sc.node) }) {
 					delete(t, name)
 				}
 			}
@@ -584,25 +607,25 @@ func (s *Schema) pattern(text string) (*regexp.Regexp, error) {
 	return re, nil
 }
 
-// missing is what a missing field read at set is given, and by which marker; with rules, only an x-default is asked, else only a default and x-missing: none. holder is the object the field is missing from.
+// missing is what a missing field read at set is given, and by which marker; with rules, only an x-nw-default is asked, else only a default and x-nw-missing: none. holder is the object the field is missing from.
 func missing(set []schema, holder map[string]any, around Around, rules bool) (how string, value any, ok bool, err error) {
 	for _, sc := range set {
 		switch {
 		case rules:
-			name, has := sc.node[byRule]
+			name, written, has := marker(sc.node, byRule)
 			if !has {
 				continue
 			}
 			rule, known := ruleOf[fmt.Sprint(name)]
 			if !known {
-				return "", nil, false, fmt.Errorf("x-default names %v, which is no rule in contracts (%s)", name, strings.Join(Rules(), ", "))
+				return "", nil, false, fmt.Errorf("%s names %v, which is no rule in contracts (%s)", written, name, strings.Join(Rules(), ", "))
 			}
 			around.schema = sc.file
 			value, ok := rule(holder, around)
 			return byRule, value, ok, nil
 		case hasKey(sc.node, byDefault):
 			return byDefault, sc.node[byDefault], true, nil
-		case sc.node[byNone] == "none":
+		case marksNone(sc.node):
 			// missing means none: the field stays missing, and no value is built from its children's defaults
 			return byNone, nil, false, nil
 		}
@@ -808,7 +831,7 @@ func (s *Schema) bind() error {
 }
 
 // dataKeywords are the keywords whose values are data, never schemas, so no anchor is looked for in them: a value written there that looks like a schema is not one.
-var dataKeywords = map[string]bool{"enum": true, "const": true, "examples": true, "default": true}
+var dataKeywords = map[string]bool{"enum": true, "const": true, "examples": true, "default": true, "x-nw-default-history": true, "x-nw-replaced": true, "x-nw-removed": true}
 
 // nameKeywords are the keywords whose values map names to schemas, so a key there is a name, never a keyword, and a property called default is still a schema.
 var nameKeywords = map[string]bool{"properties": true, "patternProperties": true, "$defs": true, "definitions": true, "dependentSchemas": true}

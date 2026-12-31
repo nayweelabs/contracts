@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/reader/nw-names/thing.schema.json",
+  "description": "The x-nw- markers and notes (CT-RULE-7): size has a default changed once, colour is none when missing, label is replaced by name, a link's type comes from a rule, and shape was removed, its note in the root's x-nw-removed map (D887). An old note's value that looks like a schema is data.",
+  "type": "object",
+  "properties": {
+    "size": {
+      "enum": ["small", "medium"],
+      "default": "medium",
+      "x-nw-default-history": [{ "version": "2.40.0", "value": "small" }]
+    },
+    "colours": {
+      "type": "array",
+      "items": { "type": "string" },
+      "x-nw-missing": "none"
+    },
+    "box": {
+      "type": "object",
+      "x-nw-missing": "none",
+      "properties": { "width": { "type": "integer", "default": 3 } }
+    },
+    "label": {
+      "type": "string",
+      "deprecated": true,
+      "x-nw-replaced": { "by": "name" }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "type": { "enum": ["about", "flow"], "x-nw-default": "link-type-by-ends" }
+        }
+      }
+    }
+  },
+  "x-nw-removed": {
+    "shape": { "by": "size", "in": "config/v3", "$dynamicAnchor": "shape" }
+  }
+}

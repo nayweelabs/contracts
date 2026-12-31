@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v7/migrate-report-list.schema.json",
+  "title": "migrate report list",
+  "description": "The MigrateReportList answer of mankit/v7, on envelope/v4 with problem/v3, GET /api/config/reports: every saved config migrate report of the app, oldest first, each as MigrateReport gives it, so a page lists what each migrate did. A report that cannot be read is listed by its name and its problem, and the others as usual. mankit/v7 is its first version, so it has no step.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always MigrateReportList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "MigrateReportList"
+        },
+        "data": {
+          "description": "The app's saved migrate reports.",
+          "type": "object",
+          "properties": {
+            "items": {
+              "description": "Every saved report, oldest first, by its name; empty when migrate saved none. Each is a report, or one that could not be read.",
+              "type": "array",
+              "items": {
+                "description": "One saved report: MigrateReport's data when it was read, or its name and its problem when it could not be.",
+                "oneOf": [
+                  {
+                    "$ref": "migrate-report.schema.json#/$defs/report"
+                  },
+                  {
+                    "description": "A report whose report.json could not be read, such as a broken file: its name and why, with no report fields, so a page still lists it.",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "$ref": "migrate-report.schema.json#/$defs/name"
+                      },
+                      "problem": {
+                        "description": "Why the report could not be read, one line for a person.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "problem"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/history/bad-entry/config.schema.json",
+  "description": "An invented settings file whose theme default changed.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "theme": {
+      "description": "The page's colours.",
+      "enum": ["light", "dark", "dusk"],
+      "default": "dusk",
+      "x-nw-default-history": [{ "version": "2.43.2" }, { "version": "2.43.2", "value": "dark", "by": "someone" }, { "version": "v2.43.2", "value": "light" }]
+    },
+    "size": {
+      "description": "How big each box is drawn.",
+      "enum": ["small", "large"],
+      "default": "large",
+      "x-nw-default-history": { "version": "2.43.2", "value": "small" }
+    }
+  }
+}

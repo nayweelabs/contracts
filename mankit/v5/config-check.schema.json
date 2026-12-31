@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/v5/config-check.schema.json",
+  "title": "config check",
+  "description": "The ConfigCheck answer on envelope/v3, what `<app> config check -o json` answers: what `<app> config migrate` would ask or move in the app's config.yaml to bring it to this build's contracts release, only said, as nothing is written. Every list is always given, empty when it has nothing; a secret key's value, a key of the app's marked secret or one whose name looks like a secret's, as config list hides it, is shown as <hidden>. A file a newer app moved is no answer of this kind: the command fails with a problem of type refused.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "kind": {
+          "description": "Always ConfigCheck, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "ConfigCheck"
+        },
+        "data": {
+          "description": "The app's config file, whether it is up to date, the contracts releases migrate would move it from and to, and each thing migrate would ask or move.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "$ref": "https://github.com/ElderlyGate/contracts/mankit/v3/config-list.schema.json#/allOf/1/properties/data/properties/file"
+            },
+            "upToDate": {
+              "description": "True when migrate would change nothing, not even metadata.contracts, so a page says settings up to date; every list is then empty. from and to may still differ: a file at an older release with nothing to move is up to date, and migrate leaves it as it is, metadata.contracts too. A key the file sets whose default changed is no work, as migrate never touches it.",
+              "type": "boolean"
+            },
+            "from": {
+              "description": "The contracts release the file was last moved to, its metadata.contracts; empty when the file names none, as such a file is read as the oldest.",
+              "type": "string"
+            },
+            "to": {
+              "description": "The contracts release migrate would write, this build's; empty when this build is not a release, such as a pseudo-version, and so cannot migrate.",
+              "type": "string"
+            },
+            "defaults": {
+              "description": "Each key the file never sets whose default changed since from: migrate asks whether to keep the old default or take today's.",
+              "type": "array",
+              "items": {
+                "description": "One key whose default changed.",
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "description": "The key's name as config set takes it, dotted for a key inside a section, such as retention.events.days.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "old": {
+                    "description": "The default the file reads as now, in the version it was last moved to, as config.yaml shows a value (a list or an object as JSON, none for no value); <hidden> for a secret's.",
+                    "type": "string"
+                  },
+                  "new": {
+                    "description": "Today's default, shown as old is.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "old",
+                  "new"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "asked": {
+              "description": "Each key the file sets whose value a new major's upgrade step would change: migrate asks, the step's suggestion preselected.",
+              "type": "array",
+              "items": {
+                "description": "One key migrate asks about.",
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "description": "The key's dotted name, as in defaults.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "description": "The value the file sets, as config.yaml shows a value (a list or an object as JSON, none for no value); <hidden> for a secret's.",
+                    "type": "string"
+                  },
+                  "suggested": {
+                    "description": "The value the upgrade step suggests, which migrate preselects, shown as value is.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "value",
+                  "suggested"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "renames": {
+              "description": "Each key the file sets that its schema marks x-nw-replaced: migrate moves it to the key in its place, its value kept, with no question, unless the file sets that key too to another value.",
+              "type": "array",
+              "items": {
+                "description": "One key that moves.",
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "description": "The key's dotted name, as in defaults: the old name the file sets.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "by": {
+                    "description": "The dotted name of the key in its place, where migrate moves the value.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "description": "The value the file sets at key, which migrate keeps, as config.yaml shows a value (a list or an object as JSON, none for no value); <hidden> when key or by is secret.",
+                    "type": "string"
+                  },
+                  "byValue": {
+                    "description": "The value the file also sets at by, shown as value is; left out when the file does not set by, or sets it to an empty text.",
+                    "type": "string",
+                    "x-missing": "none"
+                  },
+                  "conflict": {
+                    "description": "True when the file sets by to another value than key's, so migrate asks which one to keep; false when the value moves with no question.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "key",
+                  "by",
+                  "value",
+                  "conflict"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "removals": {
+              "description": "Each key the file sets that a major of the config's form drops, as its x-nw-removed note says: migrate drops it.",
+              "type": "array",
+              "items": {
+                "description": "One key that is dropped.",
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "description": "The key's dotted name, as in defaults: the one the file sets and the major drops.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "by": {
+                    "description": "The dotted name of the key that takes its place, as the x-nw-removed note names it.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "in": {
+                    "description": "The major of the config's form that drops the key, such as config/v2.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "description": "The value the file sets, which migrate drops, as config.yaml shows a value (a list or an object as JSON, none for no value); <hidden> when key or by is secret.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "by",
+                  "in",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "file",
+            "upToDate",
+            "from",
+            "to",
+            "defaults",
+            "asked",
+            "renames",
+            "removals"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "upToDate": {
+                "const": true
+              }
+            },
+            "required": [
+              "upToDate"
+            ]
+          },
+          "then": {
+            "properties": {
+              "defaults": {
+                "maxItems": 0
+              },
+              "asked": {
+                "maxItems": 0
+              },
+              "renames": {
+                "maxItems": 0
+              },
+              "removals": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"apiVersion": "naywee/garden/config/v1", "kind": "Config", "metadata": {"id": "garden"}, "spec": {"notify.toast.time": null, "notify.as.fallback": null, "notify.arrange.undo.kind": null, "notify.toast.place": null}}

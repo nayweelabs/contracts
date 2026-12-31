@@ -15,7 +15,7 @@ import (
 	"go.naywee.com/contracts/v2"
 )
 
-// Rule works out a missing field's value from the rest of its thing (CT-RULE-7 x-default): holder is a copy of the object the field is missing from, as written with its fixed defaults filled but no field another rule gives, and around what the product knows of the things around it. Only the holder is read as written: the objects holding it (around's up) are the thing as filled so far, so an earlier sibling or list entry may already hold rule values. ok is false when the rule gives no value, so the field stays missing.
+// Rule works out a missing field's value from the rest of its thing (CT-RULE-7 x-nw-default): holder is a copy of the object the field is missing from, as written with its fixed defaults filled but no field another rule gives, and around what the product knows of the things around it. Only the holder is read as written: the objects holding it (around's up) are the thing as filled so far, so an earlier sibling or list entry may already hold rule values. ok is false when the rule gives no value, so the field stays missing.
 type Rule func(holder map[string]any, around Around) (value any, ok bool)
 
 // LinkTypeByEnds is the rule an untyped Link's type is read by in Designer's first version with markers: about when a finding is at either end, else no value.
@@ -61,9 +61,11 @@ const (
 	NotifyUndoTimeFromToast = "notify-undo-time-from-toast"
 	// NotifyShowByFallback: a missing notify.as.<word>.show for a word mankit gives no default is the show of notify.as.fallback's word, warning when missing; when that word maps to no kind, the show of warning, standard when missing; when even that maps to none, standard. Only the kind: the Technical details and log line of a message that fell back stay with the app (notice/shown.go:231-253, display).
 	NotifyShowByFallback = "notify-show-by-fallback"
+	// IsDefaultFromSet: a ConfigList row's missing isDefault is the opposite of the row's own set, as a key the file does not hold is at its default (mankit/v6 and v7 config-list, owner D1113, D1135).
+	IsDefaultFromSet = "is-default-from-set"
 )
 
-// ruleOf is every rule an x-default may name, by its name, the one home of each.
+// ruleOf is every rule an x-nw-default may name, by its name, the one home of each.
 var ruleOf = map[string]Rule{
 	LinkTypeByEnds:        linkTypeByEnds,
 	NameOfEntry:           nameOfEntry,
@@ -82,9 +84,10 @@ var ruleOf = map[string]Rule{
 	NotifyUndoPlaceByKind:   notifyUndoPlaceByKind,
 	NotifyUndoTimeFromToast: notifyUndoTimeFromToast,
 	NotifyShowByFallback:    notifyShowByFallback,
+	IsDefaultFromSet:        isDefaultFromSet,
 }
 
-// Rules is the name of every rule an x-default may name, sorted.
+// Rules is the name of every rule an x-nw-default may name, sorted.
 func Rules() []string {
 	names := make([]string, 0, len(ruleOf))
 	for name := range ruleOf {
@@ -420,6 +423,12 @@ func notifyShowByFallback(holder map[string]any, _ Around) (any, bool) {
 		}
 	}
 	return "standard", true
+}
+
+// isDefaultFromSet is the opposite of the row's set; no value when the row gives none, which the schema refuses, as set is required.
+func isDefaultFromSet(holder map[string]any, _ Around) (any, bool) {
+	set, ok := holder["set"].(bool)
+	return !set, ok
 }
 
 // The two link types (designer/v7 defs link.type): about says one thing is about another and has no direction; flow is a hop from one thing to the next.
