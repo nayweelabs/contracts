@@ -1,0 +1,492 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/mankit/config/v1/config.schema.json",
+  "title": "app config",
+  "description": "The part of every app's config.yaml that all apps share, in its form <org>/<app>/config/v1: mankit/v7 app-config's keys and shapes, taken whole with the same names, types, defaults and refusals, so every file mankit/v7 app-config accepts meets this one and needs no step. One file per major, changed in place within it as CT-RULE-1 allows, with the x-nw- marker names (CT-RULE-7). Every key is optional and may be empty (null), which reads the same as missing. A notify or retention key this schema does not name is refused, so a typo is caught. Each app's own schema refs this file and $defs.spec, naming this major folder only, and closes spec with its keys.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "The form the file is in, naywee/<app>/config/v1, one per app so each app versions its own keys (apiversion/v2/forms.yaml), so a reader knows which schema it meets.",
+      "type": "string",
+      "pattern": "^naywee/[a-z][a-z0-9-]*/config/v1$"
+    },
+    "kind": {
+      "description": "Always Config, the kind of this file.",
+      "const": "Config"
+    },
+    "metadata": {
+      "description": "What names the file, its id, and the contracts release migrate last moved it to; never empty, as it names whose config it is.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "The product ID of the app whose config it is, such as designer, so a config copied into another app's folder is refused rather than read as that app's.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "contracts": {
+          "description": "The contracts release this file was last moved to by config migrate, such as 2.43.1, so migrate knows which changed defaults the file still has the old value of: a default whose x-nw-default-history entry is this version or later is still the old one here. Only migrate writes it. Left out, as in every file written before migrate, is the oldest: every changed default is asked about.",
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "x-nw-missing": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spec": {
+      "$ref": "#/$defs/spec"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "spec": {
+      "description": "mankit's own keys, which every app has (theme, background, confirm, commands, queue.wait, queue.limit and features, as mankit/v4 app-config gave them), its notify keys and its retention keys, each written flat, dot and all, as config set takes it, like queue.wait. A meaning is the word a sender gives a message (question, success, info, warning, error, or a new word); a display kind is how the notification module shows it. The order is G-STACK-19's: the environment (NW_<PRODUCT>_NOTIFY_..., G-STACK-20), then this file, then the default. Every key may be left out or left empty (null): such a key takes its default. An empty spec holds no key. For each kept stream (events, logs) the limit reached first wins: the oldest records go once they are older than its days or once its files pass its size. There is no 0 for off: a stream is turned off by its feature (streaming-events, streaming-logs).",
+      "allOf": [
+        {
+          "propertyNames": {
+            "description": "A retention key is one this schema names; any other key that starts with retention, such as a typo, a nested retention map or the reserved retention.notifications.days and retention.notifications.size-mb (kept for a notifications stream that does not exist yet), is refused. Keys that do not start with retention are the app's to close. propertyNames marks no key as evaluated, so an app that closes spec with unevaluatedProperties still refuses a typo. The enum lists exactly the retention keys of properties; a test keeps the two lists the same.",
+            "anyOf": [
+              {
+                "not": {
+                  "pattern": "^retention(\\.|$)"
+                }
+              },
+              {
+                "enum": [
+                  "retention.events.days",
+                  "retention.events.size-mb",
+                  "retention.logs.days",
+                  "retention.logs.size-mb"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "theme": {
+          "description": "The colour theme of the app's terminal views, an open word as palettes may be added; --theme overrides it and NO_COLOR forces mono; empty is the default. Known words: default, nord, gruvbox, solarized, high-contrast, mono.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "default": "default"
+        },
+        "background": {
+          "description": "Which variant of the theme: auto asks the terminal, dark or light picks one; empty is auto.",
+          "enum": [
+            "auto",
+            "dark",
+            "light",
+            null
+          ],
+          "default": "auto"
+        },
+        "confirm": {
+          "description": "How each type of change asks on this machine, a style per type; a type not listed asks in its default way (G-STACK-13), and confirm list shows them (mankit/v3 confirm-list). Empty lists none.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "propertyNames": {
+            "description": "A type of change, an open word as types may be added. Known words: create, edit, move, focus, archive, close, delete, settings, connect, run.",
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/confirmStyle"
+          },
+          "x-nw-missing": "none"
+        },
+        "commands": {
+          "description": "The person's own palette commands, each with a palette entry, a key when it is free, and a shell line run with the selection filled in; <app> command check says what each adds. Empty holds none.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/command"
+          },
+          "x-nw-missing": "none"
+        },
+        "queue.wait": {
+          "description": "How long a change to a served thing waits for its turn before it gives up (ADR-S14), a key written flat, dot and all, as config set queue.wait takes it: a Go duration such as 45s or 2m0s, never zero; mankit takes whole seconds of at least one and refuses the rest. Empty is the default. mankit/v1 queue-settings shows the value in use.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "not": {
+            "type": "string",
+            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
+          },
+          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$",
+          "default": "30s"
+        },
+        "queue.limit": {
+          "description": "How long a change may hold its turn before it is stopped, written flat like queue.wait and in the same form, never zero; empty is the default.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "not": {
+            "type": "string",
+            "pattern": "^(0+(\\.0+)?(ns|us|µs|ms|s|m|h))+$"
+          },
+          "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$",
+          "default": "2m0s"
+        },
+        "features": {
+          "description": "The features switched on this machine, each by its id as feature list shows it (mankit/v3 feature-list): a feature not named is as it starts. mankit's features package keeps it for every app. Empty switches none.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "off": {
+              "description": "The features switched off here; empty is none.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "x-nw-missing": "none"
+            },
+            "on": {
+              "description": "The features that start off and were switched on here; empty is none.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "description": "A feature's id.",
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "x-nw-missing": "none"
+            }
+          },
+          "additionalProperties": false,
+          "x-nw-missing": "none"
+        },
+        "notify.as.question.show": {
+          "description": "How a message a sender means as question is shown, a display kind; empty is the default, question.",
+          "enum": [
+            "question",
+            "toast",
+            "standard",
+            null
+          ],
+          "default": "question"
+        },
+        "notify.as.success.show": {
+          "description": "How a message a sender means as success is shown, a display kind; empty is the default, toast.",
+          "enum": [
+            "question",
+            "toast",
+            "standard",
+            null
+          ],
+          "default": "toast"
+        },
+        "notify.as.info.show": {
+          "description": "How a message a sender means as info is shown, a display kind; empty is the default, toast.",
+          "enum": [
+            "question",
+            "toast",
+            "standard",
+            null
+          ],
+          "default": "toast"
+        },
+        "notify.as.warning.show": {
+          "description": "How a message a sender means as warning is shown, a display kind; empty is the default, standard.",
+          "enum": [
+            "question",
+            "toast",
+            "standard",
+            null
+          ],
+          "default": "standard"
+        },
+        "notify.as.error.show": {
+          "description": "How a message a sender means as error is shown, a display kind; empty is the default, standard.",
+          "enum": [
+            "question",
+            "toast",
+            "standard",
+            null
+          ],
+          "default": "standard"
+        },
+        "notify.as.fallback": {
+          "description": "The meaning a message takes when its sender gives none, or one no notify.as.<word>.show maps, so it is still shown; its log line says it was shown so. An open word, the meaning words' form; the app refuses a meaning it cannot show, by its code, when it reads the settings, and keeps the last good value. undo given here is read as warning, so the message takes warning's display, and its log line says so; it is never refused. Known words: question, success, info, warning, error. Empty is the default, warning.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "default": "warning"
+        },
+        "notify.question.place": {
+          "description": "Where a question is shown on the page; the default is center. A place word ($defs.placeWord).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "default": "center"
+        },
+        "notify.toast.place": {
+          "description": "Where a toast is shown on the page; the default is bottom-right. A place word ($defs.placeWord).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "default": "bottom-right"
+        },
+        "notify.toast.time": {
+          "description": "How long a toast stays before it leaves, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, such as 10s or 1m0s, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, 10s.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/duration"
+            }
+          ],
+          "default": "10s"
+        },
+        "notify.standard.place": {
+          "description": "Where a standard message, which stays until it is closed, is shown on the page; the default is bottom-right. A place word ($defs.placeWord).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "default": "bottom-right"
+        },
+        "notify.arrange.undo.kind": {
+          "description": "How the Undo after Arrange is shown, a display kind; empty is the default, toast. It is the display of every message of meaning undo (mankit/v7 notice meaning), Arrange, Tidy or a group alike; notify.as.undo.show has no effect on how it is shown.",
+          "enum": [
+            "question",
+            "toast",
+            "standard",
+            null
+          ],
+          "default": "toast"
+        },
+        "notify.arrange.undo.place": {
+          "description": "Where the message of meaning undo is shown, Arrange, Tidy or a group alike; the default is the place of its kind (notify.<kind>.place), its kind notify.arrange.undo.kind, toast when empty, and that place its own default when empty. A place word ($defs.placeWord).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "x-nw-default": "notify-undo-place-by-kind"
+        },
+        "notify.arrange.undo.time": {
+          "description": "How long the message of meaning undo, Arrange, Tidy or a group alike, stays when it is a toast, a Go duration in the form of mankit/v1 queue-settings' wait.value: hours, minutes and seconds, a fraction such as 1.5s taken, never zero or in units below a second; empty is the default, notify.toast.time (10s when empty), when its kind (notify.arrange.undo.kind, toast when empty) is toast. With question or standard it has no time, as the message stays until it is answered or closed.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/duration"
+            }
+          ],
+          "x-nw-default": "notify-undo-time-from-toast"
+        },
+        "retention.events.days": {
+          "description": "How many days of the app's events are kept on disk, for a page that resumes after a restart and for GET /api/events/history (mankit/v7 event-history), written flat like queue.wait: a whole number of days from 1 to 3650. Empty is the default, 30.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3650,
+          "default": 30
+        },
+        "retention.events.size-mb": {
+          "description": "How many megabytes the app's kept events may take on disk, all its servers' files together as the folder is per app, so a busy app never fills the disk before its days run out: a whole number from 10 to 100000. Empty is the default, 200.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 10,
+          "maximum": 100000,
+          "default": 200
+        },
+        "retention.logs.days": {
+          "description": "How many days of the app's log are kept on disk, the rotated files GET /api/logs replays from and GET /api/logs/history reads (mankit/v7 log-history): a whole number of days from 1 to 3650. Empty is the default, 90.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3650,
+          "default": 90
+        },
+        "retention.logs.size-mb": {
+          "description": "How many megabytes the app's kept log files may take on disk, all its servers' files together, so a noisy server never fills the disk before its days run out: a whole number from 10 to 100000. Empty is the default, 500.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 10,
+          "maximum": 100000,
+          "default": 500
+        }
+      },
+      "patternProperties": {
+        "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$": {
+          "description": "How a message of the meaning <word> is shown, a display kind, so one settings line maps a new meaning. Empty, a meaning no key maps is shown as notify.as.fallback's word is (warning when empty); when that word maps to no kind, as warning is (standard when empty); when even that maps to none, as standard. Only the kind is given so: the app's log line says the message fell back. The five named keys, notify.as.question.show, notify.as.success.show, notify.as.info.show, notify.as.warning.show and notify.as.error.show, also match this pattern but take their own default, as a key's properties entry comes first. notify.as.undo.show matches too and is a valid key; a message of meaning undo is shown as notify.arrange.undo.* say, so notify.as.undo.show has no effect on how it is shown.",
+          "$ref": "#/$defs/displayKind",
+          "x-nw-default": "notify-show-by-fallback"
+        }
+      },
+      "propertyNames": {
+        "description": "A notify key is one this schema names or notify.as.<word>.show; any other key that starts with notify, such as a typo, is refused, and so is notify.as.fallback.show, as fallback is not a meaning word. Keys that do not start with notify are the app's to close. propertyNames marks no key as evaluated, so an app that closes spec with unevaluatedProperties still refuses a typo in its own keys or in mankit's. The enum lists exactly the notify keys of properties, and the pattern is the patternProperties key, which JSON Schema cannot $ref; a test keeps each pair the same.",
+        "not": {
+          "const": "notify.as.fallback.show"
+        },
+        "anyOf": [
+          {
+            "not": {
+              "pattern": "^notify(\\.|$)"
+            }
+          },
+          {
+            "enum": [
+              "notify.arrange.undo.kind",
+              "notify.arrange.undo.place",
+              "notify.arrange.undo.time",
+              "notify.as.error.show",
+              "notify.as.fallback",
+              "notify.as.info.show",
+              "notify.as.question.show",
+              "notify.as.success.show",
+              "notify.as.warning.show",
+              "notify.question.place",
+              "notify.standard.place",
+              "notify.toast.place",
+              "notify.toast.time"
+            ]
+          },
+          {
+            "pattern": "^notify\\.as\\.[a-z][a-z0-9-]*\\.show$"
+          }
+        ]
+      }
+    },
+    "command": {
+      "description": "One palette command.",
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "run"
+      ],
+      "properties": {
+        "id": {
+          "description": "The command's id, unique in the file, with no space; the favorites file names it by this.",
+          "type": "string",
+          "pattern": "^\\S+$"
+        },
+        "key": {
+          "description": "The key that runs it in a view, when it is free there: one character, ctrl+<letter>, alt+<character> or a named key (f1 to f12, home, end, pgup and the like). Keys the terminal or the app keeps (ctrl+c, ctrl+i, ctrl+m, ctrl+[, ctrl+s, ctrl+q, ctrl+b, and a built-in command's key in that view) are refused, and the command stays in the palette only.",
+          "type": "string",
+          "minLength": 1,
+          "x-nw-missing": "none"
+        },
+        "label": {
+          "description": "What the palette and the footer show for it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "description": "Where it works: all, or one view of the app, as the app names its views; left out is all.",
+          "type": "string",
+          "minLength": 1,
+          "default": "all"
+        },
+        "run": {
+          "description": "The shell line it runs; {name} placeholders the app lists are filled with shell-quoted values, so they are written unquoted; {input} is the answer to ask.",
+          "type": "string",
+          "minLength": 1
+        },
+        "ask": {
+          "description": "A question asked before it runs, whose answer fills {input}.",
+          "type": "string",
+          "minLength": 1,
+          "x-nw-missing": "none"
+        },
+        "confirm": {
+          "description": "Whether it asks 'run …?' before running; left out is false.",
+          "type": "boolean",
+          "default": false
+        },
+        "terminal": {
+          "description": "Whether it is handed the terminal, for an interactive command; left out is false.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "confirmStyle": {
+      "description": "How a change of this type asks: name (type the name of what changes), yes-no (answer y/N) or never (does not ask), the words G-STACK-13 gives every product.",
+      "enum": [
+        "name",
+        "yes-no",
+        "never"
+      ]
+    },
+    "duration": {
+      "type": "string",
+      "pattern": "^([0-9]+(\\.[0-9]+)?(h|m|s))+$",
+      "description": "The duration in effect, as a Go duration of hours, minutes and seconds such as 45s or 2m0s, never zero or in units below a second: the config's value when it sets one, else the default.",
+      "not": {
+        "pattern": "^(0+(\\.0+)?(h|m|s))+$"
+      }
+    },
+    "placeWord": {
+      "description": "A place on the page, an open word, as places may be added; the app refuses a word it does not know, by its code, when it reads the settings, and keeps the last good value. Known words: center, top-center, top-right, bottom-right, bottom-left. Empty is the key's default.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "displayKind": {
+      "description": "A display kind, the notification module's own word for how a message is shown; no sender names one. question waits in a dialog for an answer, toast leaves after its time, standard stays until it is closed. Empty is the key's default.",
+      "enum": [
+        "question",
+        "toast",
+        "standard",
+        null
+      ]
+    }
+  }
+}

@@ -497,3 +497,86 @@ func TestRefNamesOnlyAPlainAnchor(t *testing.T) {
 	}
 	sameJSON(t, got, `{"size":"plain"}`)
 }
+
+// Load gets every schema a fragment $ref's file needs: mankit's notice refers to a part of question/v2, whose file refers to envelope/v3, and Fill compiles the notice's branches with them.
+func TestLoadFillsANoticeThroughAFragmentRef(t *testing.T) {
+	for _, version := range []string{"v5", "v7"} {
+		t.Run(version, func(t *testing.T) {
+			s, err := reader.Load("mankit/" + version + "/notice.schema.json")
+			if err != nil {
+				t.Fatal(err)
+			}
+			sample, err := os.ReadFile(filepath.Join("..", "mankit", version, "samples", "notice.json"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := s.Fill(sample, nil, reader.Around{}); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+}
+
+// The x-nw- markers read as their old names do, and the x-nw- notes change no reading: a note's value is data, so an anchor written in it is none.
+func TestFillReadsTheNwNames(t *testing.T) {
+	s := testSchema(t, "nw-names", "https://example.test/reader/nw-names/thing.schema.json")
+	got, err := s.Fill([]byte(`{"links":[{"from":"r1","to":"b"}]}`), nil, findingR1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sameJSON(t, got, `{"size":"medium","links":[{"from":"r1","to":"b","type":"about"}]}`)
+}
+
+// The config/v1 settings files carry the x-nw- names only (D900): each sample reads with its defaults, its rules' values and its none fields left out, a key written null read as missing.
+func TestFillConfigV1Samples(t *testing.T) {
+	for _, c := range []struct {
+		app  string
+		want map[string]any
+	}{
+		{"mankit", map[string]any{
+			"theme": "nord", "background": "auto", "confirm": nil, "commands": nil, "features": nil,
+			"queue.wait": "45s", "queue.limit": "2m0s",
+			"notify.as.info.show": "standard", "notify.as.harvest.show": "toast",
+			"notify.arrange.undo.place": "top-center", "notify.arrange.undo.time": "15s",
+			"retention.events.days": float64(14), "retention.logs.days": float64(90), "retention.logs.size-mb": float64(1000),
+		}},
+		{"designer", map[string]any{
+			"theme": nil, "background": nil, "commands": nil, "confirm": nil,
+			"features":   map[string]any{"off": []any{"export"}},
+			"queue.wait": "30s", "queue.limit": "2m0s",
+			"projects_home": "/home/sam/designs",
+			"projects": []any{
+				map[string]any{"name": "shop", "path": "/home/ada/src/shop"},
+				map[string]any{"name": "garden", "path": "/home/ada/src/garden"},
+			},
+			"retention.events.days": float64(60), "retention.events.size-mb": float64(200),
+			"retention.logs.days": float64(90), "retention.logs.size-mb": float64(500),
+			"notify.as.question.show": "question", "notify.as.success.show": "toast", "notify.as.info.show": "toast",
+			"notify.as.warning.show": "standard", "notify.as.error.show": "standard", "notify.as.fallback": "warning",
+			"notify.question.place": "center", "notify.standard.place": "bottom-right",
+			"notify.toast.place": "top-right", "notify.toast.time": "10s",
+			"notify.arrange.undo.kind": "toast", "notify.arrange.undo.place": "top-right", "notify.arrange.undo.time": "10s",
+		}},
+	} {
+		t.Run(c.app, func(t *testing.T) {
+			s, err := reader.Load(c.app + "/config/v1/config.schema.json")
+			if err != nil {
+				t.Fatal(err)
+			}
+			sample, err := os.ReadFile(filepath.Join("..", c.app, "config", "v1", "samples", "config.json"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := s.Fill(sample, nil, reader.Around{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			// a nil want is a key left out, as every key written null is taken out first
+			for key, want := range c.want {
+				if v := valueAt(t, got, "spec", key); !reflect.DeepEqual(v, want) {
+					t.Errorf("%s: got %v, want %v", key, v, want)
+				}
+			}
+		})
+	}
+}

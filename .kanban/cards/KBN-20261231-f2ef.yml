@@ -1,0 +1,36 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20261231-f2ef
+  title: 'Notices file: list shipped libraries and licenses (G-STACK-23)'
+  created_at: 2026-12-31T14:41:06.375Z
+  created_by: Tugbay Atilla <16705175+tugbayatilla@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999999995453
+  summary: One notices file of shipped libraries and licenses, built at release (G-STACK-23)
+  tags: [feature]
+  work:
+    agent: claude-opus-5-5
+  description: |
+    ## Why
+
+    G-STACK-23 (constitution#335, merged): each product lists the libraries it ships and their licenses in one notices file, built at release.
+
+    ## What it ships today
+
+    The license check of 31 Dec (jarvis D1245), on main, counted 3 libraries: 3 from outside and 0 of the org's own. 3 are permissive and OK; none is GPL, LGPL or AGPL, none is MPL or EPL, and no library is changed or patched.
+
+    A library (no main package): it ships inside other products' binaries, so its libraries also show in their notices files.
+
+    Go rows come from go.mod's requires, without a build, so the file is made from what the built binary really holds.
+
+    ## What
+
+    - One notices file in the product: each shipped library, its version and license, and its notice text.
+    - Made at release from what ships (the built binary and the web bundle), not by hand.
+
+
+    ## Open
+
+    - none

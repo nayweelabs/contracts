@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/mankit/v7/config-list.schema.json",
   "title": "config list",
-  "description": "The ConfigList answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v6's ConfigList, each field as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. What it answers is mankit/v3's config-list.schema.json; its data is mankit/v5's, each row also naming the group it sits under, so a page shows the keys grouped as config list prints them without working the groups out itself (G-STACK-7). mankit/v6's ConfigList is the answer before it; contracts UpgradeMankitV7 is the step from it.",
+  "description": "The ConfigList answer of mankit/v7, on envelope/v4 with problem/v3: mankit/v6's ConfigList, each field as it says, written after CT-RULE-7, each optional field saying what a reader uses when it is missing. What it answers is mankit/v3's config-list.schema.json; its data is mankit/v5's, each row also naming the group it sits under, so a page shows the keys grouped as config list prints them without working the groups out itself (G-STACK-7), and each row may say whether the key holds its default (isDefault), so a page shows default or changed without comparing values itself. mankit/v6's ConfigList is the answer before it; contracts UpgradeMankitV7 is the step from it.",
   "allOf": [
     {
       "$ref": "../../envelope/v4/envelope.schema.json"
@@ -53,6 +53,11 @@
                   "set": {
                     "description": "Whether the file sets the key, whichever source is in use, so a page shows which ones the user changed in the file.",
                     "type": "boolean"
+                  },
+                  "isDefault": {
+                    "description": "Whether the key holds its default: true when the file holds no value for the key, or holds the default of the file's version, the schema's default or, for an older file, the x-nw-default-history entry of the version its metadata.contracts names (D884), as a full write leaves every key's default in the file (G-CODE-9); false when the file's value differs from that default. set still says only whether the file holds the key. mankit works it out, so a page shows default or changed as given and never compares the values itself (G-STACK-7). Absent in a row from a mankit that gave no isDefault; a reader then takes the opposite of the row's own set (is-default-from-set), as a key the file does not hold is at its default.",
+                    "type": "boolean",
+                    "x-default": "is-default-from-set"
                   },
                   "source": {
                     "description": "Where the value in use came from, the strongest first as G-STACK-19 orders them: flag, the command line; environment, the variable NW_{PRODUCT}_{KEY} (G-STACK-20); file, config.yaml; default, the key's built-in value. A read-only key is file or default, as no flag or variable sets it.",

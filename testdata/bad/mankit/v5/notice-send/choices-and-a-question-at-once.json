@@ -1,0 +1,17 @@
+{
+  "text": "Delete the box Login page?",
+  "meaning": "question",
+  "question": {
+    "id": "q7Hc2LmXv9TpRw4kZs1N",
+    "action": "delete",
+    "system": false,
+    "style": "yes_no",
+    "detail": "Delete the box Login page and its 2 lines."
+  },
+  "choices": [
+    {
+      "value": "delete",
+      "label": "Delete"
+    }
+  ]
+}

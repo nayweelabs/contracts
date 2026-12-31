@@ -1,0 +1,66 @@
+{
+  "apiVersion": "naywee/acme-app/app/v4",
+  "kind": "MigrateReport",
+  "source": {
+    "name": "acme-app",
+    "app": "acme-app",
+    "version": "1.0.0",
+    "contract": "v4"
+  },
+  "data": {
+    "name": "20261230-101500.000000000-2.40.0-2.44.0",
+    "app": "acme-app",
+    "from": "2.40.0",
+    "to": "2.44.0",
+    "at": "2026-12-30T10:15:00Z",
+    "moved": [
+      {
+        "from": "serve.open",
+        "to": "serve.browser",
+        "value": "true"
+      },
+      {
+        "from": "sync.token",
+        "to": "sync.secret",
+        "value": "<hidden>"
+      }
+    ],
+    "defaults": [
+      {
+        "key": "retention.events.days",
+        "old": "30",
+        "new": "90",
+        "taken": true
+      },
+      {
+        "key": "background",
+        "old": "dark",
+        "new": "auto",
+        "taken": false
+      }
+    ],
+    "setByYou": [
+      {
+        "key": "theme",
+        "value": "solarized"
+      }
+    ],
+    "changedForYou": [
+      {
+        "key": "notify.as.question.show",
+        "from": "none",
+        "to": "true",
+        "why": "the upgrade step's suggestion, taken with --yes"
+      }
+    ],
+    "refused": [
+      {
+        "key": "retention.logs.size-mb",
+        "why": "the value 0 is below the new minimum of 10",
+        "next": "set it with acme-app config set retention.logs.size-mb 50"
+      }
+    ],
+    "before": "theme: solarized"
+  },
+  "errors": []
+}
