@@ -1,0 +1,30 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20270101-2d22
+  title: 'designer/v9 rule-try: rule id description names rule-kit/v3'
+  created_at: 2027-01-01T16:30:19.012Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [bug, 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+    branch: fix/rule-try/v9-rule-id
+  description: |
+    ## Why
+
+    The contracts#302 audit, LOW 3: designer/v9 rule-try calls the tried rule's id "rule-kit/v1 rule's metadata.id", but v9's rules are rule-kit/v3.
+
+    ## What
+
+    Only the description changes, a patch (CT-RULE-1). The `$ref` stays on rule-kit/v1's id. Its pattern is the same in v1 to v3, and moving it to v3 would be a $ref to another version, which is not a fix.
+
+    ## Done when
+
+    - [x] The description names rule-kit/v3 and says why the id is held to v1's.
+  summary: designer/v9 rule-try's rule id description names rule-kit/v3
+  lifecycle:
+    done_at: 2027-01-01T16:30:26.055Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

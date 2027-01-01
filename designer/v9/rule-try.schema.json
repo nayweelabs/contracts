@@ -42,7 +42,7 @@
           ],
           "properties": {
             "rule": {
-              "description": "The id of the rule that was tried, rule-kit/v1 rule's metadata.id, so a reader names the rule without opening a run.",
+              "description": "The id of the rule that was tried, the rule's metadata.id (v9's rules are rule-kit/v3; the id's pattern is the same in rule-kit/v1 to v3, and it is held to v1's here), so a reader names the rule without opening a run.",
               "$ref": "../../rule-kit/v1/rule.schema.json#/properties/metadata/properties/id"
             },
             "project": {
