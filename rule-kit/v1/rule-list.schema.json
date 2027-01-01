@@ -62,8 +62,8 @@
       ],
       "properties": {
         "rule": {
-          "description": "The rule as its file holds it, rule-kit/v1 rule.",
-          "$ref": "rule.schema.json"
+          "description": "The rule as rule-kit reads it from its file, rule-kit/v2 rule. A rule/v1 file answers as its upgrade (UpgradeRuleKitRule), as rule-kit reads every rule as rule/v2.",
+          "$ref": "../v2/rule.schema.json"
         },
         "file": {
           "description": "The rule's file, as a path inside the product's config folder, such as rules/card-done-on-merge.yaml, so a page opens that file in its text editor.",
