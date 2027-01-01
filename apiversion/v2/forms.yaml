@@ -148,7 +148,7 @@ forms:
   - new: naywee/rule-kit/app/v2
     app: rule-kit
     kinds: [RuleList, RuleShow, RuleSaved]
-    note: "Answers of rule-kit's rule routes and commands that carry a rule, contract v2, on envelope/v3 with problem/v2 (rule-kit/v2): RuleList, RuleShow and RuleSaved as naywee/rule-kit/app/v1 gives them, each field the same, but the rule each carries is a rule-kit/v2 rule, a rule/v1 file answering as its upgrade (UpgradeRuleKitRule); the body of rule create and rule edit is rule-kit/v2 rule-save.schema.json, the same { text } as v1's. RuleRunList, RuleDeleted, Menu and Error hold no rule and stay naywee/rule-kit/app/v1 answers, so app/v1 stays its own row. The step from an app/v1 RuleList, RuleShow or RuleSaved is contracts UpgradeRuleKitAnswerV2."
+    note: "Answers of rule-kit's rule routes and commands that carry a rule, contract v2, on envelope/v3 with problem/v2 (rule-kit/v2): RuleList, RuleShow and RuleSaved as naywee/rule-kit/app/v1 gives them, each field the same, but the rule each carries is a rule-kit/v2 rule, a rule/v1 file answering as its upgrade (UpgradeRuleKitRule); the body of rule create and rule edit is rule-kit/v2 rule-save.schema.json, the same { text } as v1's. RuleRunList, RuleDeleted, Menu and Error hold no rule and stay naywee/rule-kit/app/v1 answers, so app/v1 stays its own row. An answer is not stored, so there is no step from app/v1: a reader asks for the version it reads, and rule-kit answers every version a reader still pins."
   - new: elderlygate/work-records/log/v1
     old: [org/work-record/v1]
     app: work-records

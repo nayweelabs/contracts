@@ -13,8 +13,8 @@ spec:
     agent: claude-opus-5-5
     branch: feat/rule-engine-ui/rule-kit-v2-answers
   description: |
-    The versioned way (owner via jarvis): rule-kit/v1's rule-list, rule-show and rule-saved go back to rule/v1, exactly as before contracts#419, so the epic's rule-kit code is green against them. A rule-kit/v2 folder beside it holds rule-list, rule-show, rule-saved and rule-save carrying rule/v2, under the new form naywee/rule-kit/app/v2, with samples (CT-RULE-2) and the step UpgradeRuleKitAnswerV2 from app/v1, tested with pairs (CT-RULE-3). #420's bad cases and the named-place test cover both folders. rule-run stays in v1.
-  summary: rule-kit/v1 answers back to rule/v1; rule-kit/v2 answers with rule/v2, app/v2 form and its step
+    The versioned way (owner via jarvis, Lean versioning plan): rule-kit/v1's rule-list, rule-show and rule-saved go back to rule/v1, exactly as before contracts#419, so the epic's rule-kit code is green against them. A rule-kit/v2 folder beside it holds rule-list, rule-show, rule-saved and rule-save carrying rule/v2, under the new form naywee/rule-kit/app/v2, with samples (CT-RULE-2). No upgrade step, as an answer is not stored (plan). #420's bad cases and the named-place test cover both folders. rule-run stays in v1.
+  summary: rule-kit/v1 answers back to rule/v1; rule-kit/v2 answers with rule/v2 and the app/v2 form, no step
   lifecycle:
     done_at: 2027-01-01T08:22:04.033Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

@@ -39,7 +39,6 @@ var steps = map[string]struct {
 	"rule-kit/v1-v2":       {contracts.UpgradeRuleKitRule, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v2/rule.schema.json")},
 	"rule-kit/v2-v3":       {contracts.UpgradeRuleKitRuleV3, fixed("rule-kit/v2/rule.schema.json"), fixed("rule-kit/v3/rule.schema.json")},
 	"rule-kit/v1-v3":       {contracts.UpgradeRuleKitRuleV3, fixed("rule-kit/v1/rule.schema.json"), fixed("rule-kit/v3/rule.schema.json")}, // a v1 rule goes v1 to v2 to v3 in the same step
-	"rule-kit-app/v1-v2":   {contracts.UpgradeRuleKitAnswerV2, ruleKitAnswer("v1"), ruleKitAnswer("v2")},
 	"licenser/v1-v2":       {contracts.UpgradeLicenser, licenserSchema("v1"), licenserSchema("v2")},
 	"licenser/v2-v3":       {contracts.UpgradeLicenserV3, licenserSchema("v2"), licenserSchema("v3")},
 	"licenser/v3-v4":       {contracts.UpgradeLicenserV4, licenserSchema("v3"), licenserSchema("v4")},
@@ -89,12 +88,6 @@ func designFileV7(form int) func(string) string {
 }
 
 func fixed(schema string) func(string) string { return func(string) string { return schema } }
-
-// ruleKitAnswer is the rule-kit schema of an answer kind at a version: RuleList is rule-list.schema.json.
-func ruleKitAnswer(version string) func(string) string {
-	files := map[string]string{"RuleList": "rule-list", "RuleShow": "rule-show", "RuleSaved": "rule-saved"}
-	return func(kind string) string { return "rule-kit/" + version + "/" + files[kind] + ".schema.json" }
-}
 
 func designerSchema(version string) func(string) string {
 	return func(kind string) string { return contracts.DesignerSchema(version, kind) }
