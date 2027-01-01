@@ -10,7 +10,7 @@
     {
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/rule-kit/app/v2: the form of the answers of rule-kit's rule and menu routes (apiversion/v2/forms.yaml). It is rule-kit's own form, not the carrying product's, so one reader, such as ui-kit's RulesPanel, reads the same answer from every product that carries rule-kit, whatever that product's own contract version is.",
+          "description": "Always naywee/rule-kit/app/v2: the form of rule-kit's answers that carry a rule (apiversion/v2/forms.yaml). It is rule-kit's own form, not the carrying product's, so one reader, such as ui-kit's RulesPanel, reads the same answer from every product that carries rule-kit, whatever that product's own contract version is.",
           "const": "naywee/rule-kit/app/v2"
         },
         "kind": {
@@ -18,7 +18,7 @@
           "const": "RuleSaved"
         },
         "source": {
-          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it. contract is rule-kit's contract version, never the product's own, read together with apiVersion: designer with contract v2 under naywee/rule-kit/app/v2 is rule-kit's contract v1, not designer's; this contract fixes only the contract version.",
+          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it. contract is rule-kit's contract version, never the product's own, read together with apiVersion: designer with contract v2 under naywee/rule-kit/app/v2 is rule-kit's contract v2, not designer's; this contract fixes only the contract version.",
           "properties": {
             "contract": {
               "description": "Always v2, the version of rule-kit's contract this schema belongs to (rule-kit/v2), not the carrying product's contract version.",

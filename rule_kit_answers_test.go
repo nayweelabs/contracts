@@ -12,7 +12,7 @@ import (
 // failsAt is where a broken answer fails and the schema keyword that refuses it.
 type failsAt struct{ location, keyword string }
 
-// brokenRuleKitAnswers is the place each broken rule-kit rule-list and rule-show answer fails at, by version: the v1 answers carry a rule/v1, the v2 answers a rule/v2, so only v2 refuses a rule not upgraded.
+// brokenRuleKitAnswers is the place each broken rule-kit rule-list, rule-show and rule-saved answer fails at, by version: the v1 answers carry a rule/v1, the v2 answers a rule/v2, so only v2 refuses a rule not upgraded.
 var brokenRuleKitAnswers = map[string]map[string]failsAt{
 	"v1": {
 		"rule-list/data-as-array.json":          {"/data", "type"},
@@ -26,6 +26,7 @@ var brokenRuleKitAnswers = map[string]map[string]failsAt{
 		"rule-show/file-on-the-machine.json":    {"/data/file", "not"},
 		"rule-show/rule-without-then.json":      {"/data/rule/spec", "required"},
 		"rule-show/without-text.json":           {"/data", "required"},
+		"rule-saved/extra-field.json":           {"/data/created", "additionalProperties"},
 	},
 	"v2": {
 		"rule-list/data-as-array.json":          {"/data", "type"},
@@ -41,15 +42,17 @@ var brokenRuleKitAnswers = map[string]map[string]failsAt{
 		"rule-show/rule-not-upgraded.json":      {"/data/rule/apiVersion", "const"},
 		"rule-show/rule-without-then.json":      {"/data/rule/spec", "required"},
 		"rule-show/without-text.json":           {"/data", "required"},
+		"rule-saved/extra-field.json":           {"/data/created", "additionalProperties"},
+		"rule-saved/rule-not-upgraded.json":     {"/data/rule/apiVersion", "const"},
 	},
 }
 
-// Each broken rule-kit/v1 and rule-kit/v2 rule-list and rule-show answer fails once, at the place its name gives, and for nothing else: a case that also failed somewhere else would not prove its own reason. A new case there needs its place here.
+// Each broken rule-kit/v1 and rule-kit/v2 rule-list, rule-show and rule-saved answer fails once, at the place its name gives, and for nothing else: a case that also failed somewhere else would not prove its own reason. A new case there needs its place here.
 func TestEachBrokenRuleKitAnswerFailsAtItsNamedPlace(t *testing.T) {
 	for version, want := range brokenRuleKitAnswers {
 		dir := filepath.Join("testdata", "bad", "rule-kit", version)
 		seen := 0
-		for _, kind := range []string{"rule-list", "rule-show"} {
+		for _, kind := range []string{"rule-list", "rule-show", "rule-saved"} {
 			files, err := filepath.Glob(filepath.Join(dir, kind, "*.json"))
 			if err != nil {
 				t.Fatal(err)
