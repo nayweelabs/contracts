@@ -181,6 +181,56 @@ func UpgradeRuleKitRule(v1 []byte) ([]byte, error) {
 	return encodeChecked(doc, "rule-kit/v2/rule.schema.json")
 }
 
+// ruleKitAnswerV2 is the rule-kit/v2 schema file of each answer kind of naywee/rule-kit/app/v2; the other kinds of app/v1 hold no rule and stay app/v1 answers.
+var ruleKitAnswerV2 = map[string]string{"RuleList": "rule-list", "RuleShow": "rule-show", "RuleSaved": "rule-saved"}
+
+// UpgradeRuleKitAnswerV2 is the step from a naywee/rule-kit/app/v1 answer to app/v2, for RuleList, RuleShow and RuleSaved, the answers that carry a rule: apiVersion becomes app/v2, source.contract v2, and each rule it carries, data.rule or each of data.rows' rule, moves by UpgradeRuleKitRule. Every other field is kept as written; a kind with no app/v2 form is refused.
+func UpgradeRuleKitAnswerV2(v1 []byte) ([]byte, error) {
+	var head struct {
+		Kind string `json:"kind"`
+	}
+	if err := json.Unmarshal(v1, &head); err != nil {
+		return nil, err
+	}
+	file, ok := ruleKitAnswerV2[head.Kind]
+	if !ok {
+		return nil, fmt.Errorf("kind %q has no naywee/rule-kit/app/v2 form, it stays an app/v1 answer", head.Kind)
+	}
+	if err := Validate("rule-kit/v1/"+file+".schema.json", v1); err != nil {
+		return nil, fmt.Errorf("not a naywee/rule-kit/app/v1 %s answer: %w", head.Kind, err)
+	}
+	var doc map[string]any
+	if err := decodeAsWritten(v1, &doc); err != nil {
+		return nil, err
+	}
+	doc["apiVersion"] = "naywee/rule-kit/app/v2"
+	doc["source"].(map[string]any)["contract"] = "v2"
+	data := doc["data"].(map[string]any)
+	holders := []map[string]any{data}
+	if head.Kind == "RuleList" {
+		holders = nil
+		for _, row := range data["rows"].([]any) {
+			holders = append(holders, row.(map[string]any))
+		}
+	}
+	for _, h := range holders {
+		rule, err := json.Marshal(h["rule"])
+		if err != nil {
+			return nil, err
+		}
+		moved, err := UpgradeRuleKitRule(rule)
+		if err != nil {
+			return nil, err
+		}
+		var v2 any
+		if err := decodeAsWritten(moved, &v2); err != nil {
+			return nil, err
+		}
+		h["rule"] = v2
+	}
+	return encodeChecked(doc, "rule-kit/v2/"+file+".schema.json")
+}
+
 // ruleV3Codes is UpgradeRuleKitRuleV3's own code list: each reason code it refuses a rule with, and what rule-kit/v3 cannot say.
 // Comparing as text (N2) also changes what no code can catch, as it is in the event, not the rule: a rule's 7 no longer matches an event's 7.0, and a rule's false now matches an event's text "false", which v2 kept apart.
 var ruleV3Codes = map[string]string{

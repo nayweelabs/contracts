@@ -10,7 +10,7 @@
   "data": [
     {
       "rule": {
-        "apiVersion": "naywee/rule-kit/rule/v2",
+        "apiVersion": "naywee/rule-kit/rule/v1",
         "kind": "Rule",
         "metadata": {
           "id": "card-done-on-merge"
@@ -67,7 +67,7 @@
     },
     {
       "rule": {
-        "apiVersion": "naywee/rule-kit/rule/v2",
+        "apiVersion": "naywee/rule-kit/rule/v1",
         "kind": "Rule",
         "metadata": {
           "id": "tell-owner"
