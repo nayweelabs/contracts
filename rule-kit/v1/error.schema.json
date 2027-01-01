@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/error.schema.json",
+  "title": "error",
+  "description": "What any rule or menu route, and its command, answers when it failed: no data, and why in errors, such as a rule that is not there (not_found) or one that fails rule check (refused); rule check that refuses rule files answers this, one Problem per refused file naming it, so a reader tells a failed call from a good one by kind alone.",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v3/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/rule-kit/app/v1: the form of the answers of rule-kit's rule and menu routes (apiversion/v2/forms.yaml). It is rule-kit's own form, not the carrying product's, so one reader, such as ui-kit's RulesPanel, reads the same answer from every product that carries rule-kit, whatever that product's own contract version is.",
+          "const": "naywee/rule-kit/app/v1"
+        },
+        "kind": {
+          "description": "Always Error, the kind of a failed call's answer, so a reader knows there is no data to read.",
+          "const": "Error"
+        },
+        "source": {
+          "description": "Where the answer came from. rule-kit is a library a product carries and mounts, so the product answers: app is that product, never rule-kit, as servers tells its own app on a port by it. contract is rule-kit's contract version, never the product's own, read together with apiVersion: designer with contract v1 under naywee/rule-kit/app/v1 is rule-kit's contract v1, not designer's; this contract fixes only the contract version.",
+          "properties": {
+            "contract": {
+              "description": "Always v1, the version of rule-kit's contract this schema belongs to (rule-kit/v1), not the carrying product's contract version.",
+              "const": "v1"
+            }
+          }
+        },
+        "data": {
+          "description": "Always null: a failed call has no answer to give.",
+          "type": "null"
+        },
+        "errors": {
+          "description": "Why the call failed, at least one Problem (problem/v2), so a reader decides by each one's type and reason.",
+          "minItems": 1
+        }
+      }
+    }
+  ]
+}

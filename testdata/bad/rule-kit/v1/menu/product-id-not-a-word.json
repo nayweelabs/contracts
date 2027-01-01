@@ -1,0 +1,62 @@
+{
+  "apiVersion": "naywee/rule-kit/app/v1",
+  "kind": "Menu",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.15.0",
+    "contract": "v1"
+  },
+  "data": {
+    "Designer": {
+      "noun": "project",
+      "things": [
+        {
+          "name": "shop",
+          "title": "The shop"
+        },
+        {
+          "name": "parcel-locker",
+          "title": "A parcel locker"
+        }
+      ],
+      "events": [
+        {
+          "type": "designer.board.changed",
+          "name": "a board changed",
+          "data": [
+            {
+              "name": "view",
+              "type": "string",
+              "description": "The view that changed."
+            },
+            {
+              "name": "change.count",
+              "type": "integer",
+              "description": "How many boxes and lines changed."
+            }
+          ]
+        },
+        {
+          "type": "designer.stream.gapped",
+          "name": "events were missed",
+          "data": []
+        }
+      ],
+      "commands": [
+        {
+          "program": "nw-designer",
+          "name": "check a design",
+          "args": "check <project>"
+        }
+      ],
+      "notifyTo": [
+        {
+          "to": "terminal",
+          "name": "the terminal serve runs in"
+        }
+      ]
+    }
+  },
+  "errors": []
+}

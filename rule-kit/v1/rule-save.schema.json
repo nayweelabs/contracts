@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/rule-kit/v1/rule-save.schema.json",
+  "title": "rule save",
+  "description": "The body of POST /api/rules and PUT /api/rules/{id}, the HTTP doors of rule create and rule edit: the rule file's whole text, in the { text } form the config door's body has (mankit/v3 config-file-put), so a rule keeps its YAML, comments and order over the route as from a file. It is rule-kit's own, as the config door's body also carries the version the file was read at, which a rule does not. Only this field, so a misspelt one is refused, never left out. The text is checked as rule check checks a rule file, a broken rule is refused with an Error and nothing is written; a good one is written as given and answered with RuleSaved (rule-saved.schema.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "text"
+  ],
+  "properties": {
+    "text": {
+      "description": "The whole text of the rule file, YAML or JSON, a rule-kit/v1 rule. It is written as given, so the file holds what the person wrote; a new rule from it is saved under its id as a .yaml file, and PUT keeps the file it changes. PUT refuses a text whose id is not the one in its address, as an id never changes once written.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
