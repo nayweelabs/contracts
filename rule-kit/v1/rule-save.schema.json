@@ -10,7 +10,7 @@
   ],
   "properties": {
     "text": {
-      "description": "The whole text of the rule file, YAML or JSON, a rule-kit/v2 rule, or a rule-kit/v1 rule, which rule-kit reads as its upgrade (UpgradeRuleKitRule). It is written as given, so the file holds what the person wrote; a new rule from it is saved under its id as a .yaml file, and PUT keeps the file it changes. PUT refuses a text whose id is not the one in its address, as an id never changes once written.",
+      "description": "The whole text of the rule file, YAML or JSON, a rule-kit/v1 rule. It is written as given, so the file holds what the person wrote; a new rule from it is saved under its id as a .yaml file, and PUT keeps the file it changes. PUT refuses a text whose id is not the one in its address, as an id never changes once written.",
       "type": "string",
       "minLength": 1
     }

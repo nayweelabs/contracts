@@ -1,11 +1,11 @@
 {
-  "apiVersion": "naywee/rule-kit/app/v1",
+  "apiVersion": "naywee/rule-kit/app/v2",
   "kind": "RuleSaved",
   "source": {
     "name": "shop",
     "app": "designer",
     "version": "11.15.0",
-    "contract": "v1"
+    "contract": "v2"
   },
   "data": {
     "rule": {
