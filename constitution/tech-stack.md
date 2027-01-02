@@ -62,7 +62,7 @@ apiversion/v1/      every apiVersion form, the old forms it replaces and its kin
   - `x-nw-default: <rule-name>`: the value is worked out by a rule written once in contracts' shared reader; the name must name a rule that exists there.
   - A shape it points to in another folder gets its markers in that folder.
   - A changed default keeps its old values in `x-nw-default-history`, each `{ version, value }`: the latest contracts release when the pull request was written, and the old default. It keeps at most 3.
-  - Contract versions written before this rule may still carry the old names (`x-missing`, `x-default`) or no marker. A file gets the `x-nw-` names the next time it changes, never in a mass rewrite; until then the shared reader reads both names.
+  - Contract versions written before this rule keep their markers (`x-missing`, `x-default`, or none), and their files are never changed for it; new fields and new versions use the `x-nw-` names; the shared reader reads both names.
   - How a marker may change: CT-RULE-1.
 - **CT-RULE-8** 2027-01-02 · A contract moves from one version to the next only in four steps, each green on its own (each pull request moves one pin), usually in this order: contracts first, then its readers, then the writer.
   - **Add**: contracts adds the new version beside the old one. Every contracts release only adds to its finished versions, so a pin moved alone stays green.
