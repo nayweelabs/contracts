@@ -369,6 +369,23 @@ func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 	}
 }
 
+// designer/app/v10alpha1 takes mankit's answers as v9 does: its ConfigCheck is mankit/v5's and its ConfigList mankit/v6's, so DesignerSchema names a file that is in FS for each (Leonardo's review of contracts#427).
+func TestDesignerV10alpha1TakesMankitsAnswersAsV9(t *testing.T) {
+	for kind, want := range map[string]string{
+		"ConfigCheck": "mankit/v5/config-check.schema.json",
+		"ConfigList":  "mankit/v6/config-list.schema.json",
+	} {
+		got := contracts.DesignerSchema("v10alpha1", kind)
+		if got != want {
+			t.Errorf("%s: %s, want %s", kind, got, want)
+			continue
+		}
+		if _, err := fs.Stat(contracts.FS, got); err != nil {
+			t.Errorf("%s: %s is not in contracts: %v", kind, got, err)
+		}
+	}
+}
+
 // designer/app/v8 holds mankit/v7's migrate answers in files of its own (D1081, D1084), as mankit/v7 is no version v8 takes mankit's answers from; mankit's ConfigCheck stays mankit/v5's and its ConfigList mankit/v6's. DesignerSchema names designer/v8's path even for a file that is not there, so each file named must be in FS, and each migrate kind's designer/v8 sample must meet it.
 func TestDesignerV8HoldsTheMigrateAnswers(t *testing.T) {
 	for kind, c := range map[string]struct{ schema, sample string }{
