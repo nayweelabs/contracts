@@ -55,7 +55,7 @@
                     "name": {
                       "description": "The resource's name, so a reader lists it without opening the document; absent for design.yml, definitions.yml and layout.yml.",
                       "$ref": "defs.schema.json#/$defs/resourceName",
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "path": {
                       "description": "The file it is in, relative to the design.",

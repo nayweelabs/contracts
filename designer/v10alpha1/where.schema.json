@@ -41,7 +41,7 @@
             "root": {
               "description": "The root folder of designs the design was found in; absent when --dir named the design's folder outright, as no root was looked at.",
               "type": "string",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "project": {
               "description": "The project around the root: the folder holding it and that folder's name, which a board names in its header; absent with root.",
@@ -61,7 +61,7 @@
                 "folder"
               ],
               "additionalProperties": false,
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "design": {
               "description": "The design's id, its folder's name.",

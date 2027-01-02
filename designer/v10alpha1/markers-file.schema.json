@@ -47,7 +47,7 @@
                 "description": "What the marker rule is for, in words for people.",
                 "type": "string",
                 "minLength": 1,
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "on": {
                 "description": "Which boxes wear the marker: those of one look or those of one kind, never both. Without it every box wears it, so a box linked to the counted items shows their count wherever it sits. designer/v4 markers-file's on, but a look is named by designer/v6 defs lookId and a kind may be any kind the design draws as a box, not Block alone.",
@@ -82,7 +82,7 @@
                     "additionalProperties": false
                   }
                 ],
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "linked": {
                 "description": "designer/v4 markers-file's linked, but a look is named by designer/v6 defs lookId, and the linked items are those tied by an annotating link, or, when the rule has via, by a link of one of those labels.",
@@ -129,7 +129,7 @@
                   "minLength": 1,
                   "pattern": "\\S"
                 },
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "marker": {
                 "description": "designer/v4 markers-file's marker, drawn on the box, of whatever kind, that wears it, but its icon is a designer/v6 iconName.",
@@ -141,12 +141,12 @@
                       "icon": {
                         "description": "The icon drawn beside the count, one the design may name; none draws the count alone.",
                         "$ref": "defs.schema.json#/$defs/iconName",
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       },
                       "color": {
                         "description": "The colour the marker draws in, one the design has; left out, the marker takes no colour of its own.",
                         "$ref": "defs.schema.json#/$defs/colorName",
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       },
                       "place": {
                         "description": "Where on the block the marker draws: inside the box, or on its border.",
@@ -178,7 +178,7 @@
             ],
             "additionalProperties": false
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       }
     }

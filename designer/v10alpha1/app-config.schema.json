@@ -33,22 +33,22 @@
         "theme": {
           "description": "Not a Designer key: Designer has no terminal theme, so apply refuses it, empty or not.",
           "not": {},
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "background": {
           "description": "Not a Designer key: it goes with theme, which Designer does not read, so apply refuses it, empty or not.",
           "not": {},
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "commands": {
           "description": "Not a Designer key: Designer has no palette commands of the person's own, so apply refuses it, empty or not.",
           "not": {},
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "projects": {
           "description": "The projects added on this machine, as designer/v4 app-config's projects.",
           "$ref": "defs.schema.json#/$defs/projects",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "projects_home": {
           "description": "The folder new projects go in, as designer/v4 app-config's projects_home. Left out, projects/ in the app's data folder (G-STACK-8), which the reader is given (src/cli/internal/appconfig/appconfig.go:62-70).",
@@ -57,7 +57,7 @@
             "null"
           ],
           "pattern": "^/",
-          "x-default": "projects-in-data-folder"
+          "x-nw-default": "projects-in-data-folder"
         }
       },
       "unevaluatedProperties": false

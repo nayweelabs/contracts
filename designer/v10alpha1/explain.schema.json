@@ -82,17 +82,17 @@
                     "file": {
                       "description": "The file that declares it, relative to the design, such as icons/queue.svg for the design's own icon; absent for a built-in definition.",
                       "type": "string",
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "section": {
                       "description": "The definitions section it sits in; absent for a resource.",
                       "type": "string",
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "source": {
                       "description": "Where the definition in use came from: built-in, or design for the design's definitions.yml; absent for a resource.",
                       "type": "string",
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "selected": {
                       "description": "Whether this is the name asked about, so a reader marks it.",
@@ -101,13 +101,13 @@
                     "via": {
                       "description": "The field by which this definition reaches the next one towards the marked one; absent on the marked one.",
                       "type": "string",
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "meaning": {
                       "description": "What a style property or an icon means: the whole description this contract's schema gives that thing, as written, never cut or reworded (for a style property its entry in defs styleProperties, for an icon defs iconName), so the CLI and the board's hover say the same text and neither keeps its own; absent for every other namespace.",
                       "type": "string",
                       "minLength": 1,
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     }
                   },
                   "required": [

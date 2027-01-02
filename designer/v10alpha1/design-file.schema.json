@@ -27,7 +27,7 @@
         "description": {
           "description": "What the design is about, in words for people.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "implementation": {
           "description": "Where the design's code lives.",
@@ -36,10 +36,10 @@
             "root": {
               "description": "The folder the code sits in, relative to the design's project, which code fields such as code.implements are read against. Left out, what NW_IMPL_ROOT says, else the design's project folder, which the reader is given; NW_IMPL_ROOT goes over a written root too (src/cli/internal/checks/conformance.go:53-66).",
               "type": "string",
-              "x-default": "implementation-root"
+              "x-nw-default": "implementation-root"
             }
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "focus": {
           "description": "What the design is focused on now, as written: the board marks each item with a star. e-designer refuses any other key here. The answer form, with names and titles, is defs focus.",
@@ -55,13 +55,13 @@
             "note": {
               "description": "Why the design is focused so, in the user's words.",
               "type": "string",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "since": {
               "description": "Since when, as a date written year-month-day, such as 2026-03-01.",
               "type": "string",
               "format": "date",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             }
           }
         },
@@ -76,7 +76,7 @@
                 "background": {
                   "description": "The canvas colour, written as text, used only while the board shows the design's own theme.",
                   "type": "string",
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 },
                 "theme": {
                   "description": "The theme the design is drawn in: light or dark.",
@@ -114,10 +114,10 @@
                   "description": "Which request axis a traced request token wears, as the design names it; left out, none, as only the design knows its axes.",
                   "type": "string",
                   "minLength": 1,
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 }
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "display": {
               "description": "How the board opens: opinions that travel with the design, each still a toggle afterwards. e-designer refuses a key it does not read, and asks containersOpen to be renamed groupsOpen.",
@@ -165,7 +165,7 @@
                       },
                       "roles": {
                         "description": "The roles that stand in the band: one role word, or a list of them. Left out, the band stands with no role in it, as Designer draws it (src/cli/internal/design/resolved.go:299-311, bandsOf).",
-                        "x-missing": "none",
+                        "x-nw-missing": "none",
                         "oneOf": [
                           {
                             "description": "One role word.",
@@ -195,7 +195,7 @@
                       "label"
                     ]
                   },
-                  "x-default": "bands-from-readings"
+                  "x-nw-default": "bands-from-readings"
                 },
                 "spacing": {
                   "description": "How far apart the board puts what margin and padding do not: each dial multiplies one gap of the spacing unit and is never a pixel count; a dial left out is the built-in one. The air around and inside each box is its style's margin and padding (designer/v6 defs spaceStep); the dials members, groups and components of design/v4 went into them, and nw-designer project migrate moves them.",
@@ -214,10 +214,10 @@
                       "default": 1
                     }
                   },
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 }
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "views": {
               "description": "The design's views, by name, the key layout.yml files each view's positions under. Left out, the board draws the default views (defs defaultViews); written as {}, it draws none.",
@@ -235,7 +235,7 @@
                     "description": "The question the view answers.",
                     "type": "string",
                     "minLength": 1,
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "draws": {
                     "description": "The kinds the view draws: one kind, or a list of them; left out, every kind, including kinds a design adds later; empty draws nothing until a component names the view in place.views. Left out, every kind, the ones to come too, which no list written out says (src/cli/internal/design/board.go:406-413, drawsOf).",
@@ -255,7 +255,7 @@
                         }
                       }
                     ],
-                    "x-default": "all-when-absent"
+                    "x-nw-default": "all-when-absent"
                   },
                   "filter": {
                     "description": "The view's default filter, what the view opens with (D178), so each view can start on the work it is about. Left out, the view opens unfiltered.",
@@ -275,7 +275,7 @@
                       "query"
                     ],
                     "additionalProperties": false,
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   }
                 },
                 "required": [
@@ -337,7 +337,7 @@
                 "additionalProperties": false
               },
               "minItems": 1,
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "ui": {
               "description": "What each kind's box and inspector show, only what is shown, never behaviour.",
@@ -371,11 +371,11 @@
                             "labels"
                           ]
                         },
-                        "x-default": "builtin-of-kind"
+                        "x-nw-default": "builtin-of-kind"
                       }
                     }
                   },
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 },
                 "inspector": {
                   "description": "Each kind's inspector sections, by kind, read in any case, or default: as one list, or in the tabs Properties shows.",
@@ -399,7 +399,7 @@
                             "items": {
                               "$ref": "defs.schema.json#/$defs/inspectorSection"
                             },
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           },
                           "links": {
                             "description": "The Links tab: what the thing is joined to.",
@@ -407,7 +407,7 @@
                             "items": {
                               "$ref": "defs.schema.json#/$defs/inspectorSection"
                             },
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           },
                           "flows": {
                             "description": "The Flows tab: the flows that walk through the thing.",
@@ -415,7 +415,7 @@
                             "items": {
                               "$ref": "defs.schema.json#/$defs/inspectorSection"
                             },
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           },
                           "drawn": {
                             "description": "The Drawn tab: how the board draws the thing.",
@@ -423,20 +423,20 @@
                             "items": {
                               "$ref": "defs.schema.json#/$defs/inspectorSection"
                             },
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           }
                         },
                         "additionalProperties": false
                       }
                     ]
                   },
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 }
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             }
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       }
     }

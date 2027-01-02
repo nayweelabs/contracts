@@ -59,13 +59,13 @@
                   "type": "string",
                   "minLength": 1
                 },
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "unreadable": {
                 "description": "Why the project cannot be read, such as its folder being gone or holding no .designer/; present only then. Such a row names no designs, since an empty list would claim the project holds none, so a reader still lists the project and shows why it is unavailable.",
                 "type": "string",
                 "minLength": 1,
-                "x-missing": "none"
+                "x-nw-missing": "none"
               }
             },
             "additionalProperties": false,

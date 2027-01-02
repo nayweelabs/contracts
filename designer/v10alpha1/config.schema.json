@@ -56,7 +56,7 @@
                   "design": {
                     "description": "The design's definitions file, by its path in the design, where an entry marked design comes from, so a reader can open it; relative, so an answer over HTTP gives no folder of the serving machine away. Absent when no design was read.",
                     "type": "string",
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "entries": {
                     "description": "Every entry of the section by name, and where the one in use came from.",
@@ -84,7 +84,7 @@
                 "design": {
                   "description": "The design's definitions file, by its path in the design, where a setting marked design comes from, so a reader can open it; relative, so an answer over HTTP gives no folder of the serving machine away. Absent when no design was read.",
                   "type": "string",
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 },
                 "entries": {
                   "description": "Every setting by name, and where the one in use came from.",
@@ -100,7 +100,7 @@
                 "exportTo": {
                   "description": "Where the register export writes; absent means no export.",
                   "type": "string",
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 },
                 "register": {
                   "description": "The headings, markers and columns of the exported register, one table per kind; absent means the built-in ones.",
@@ -139,7 +139,7 @@
                             "strip": {
                               "description": "Text taken off the value before it is written; absent takes nothing off.",
                               "type": "string",
-                              "x-missing": "none"
+                              "x-nw-missing": "none"
                             }
                           },
                           "required": [
@@ -158,12 +158,12 @@
                     ],
                     "additionalProperties": false
                   },
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 },
                 "whereDocument": {
                   "description": "Which document a component's where[] points into; absent means the export target's own file name.",
                   "type": "string",
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 },
                 "diagrams": {
                   "description": "The headings component diagrams are read under; absent means the built-in ones.",
@@ -172,7 +172,7 @@
                     "description": "One heading, under which a diagram is read.",
                     "type": "string"
                   },
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 },
                 "spacingUnit": {
                   "description": "The spacing unit in use, in pixels (designer/v6 defs spacingUnit); entries says whether it is built in or the design's.",
@@ -184,7 +184,7 @@
                 "spacingUnit"
               ],
               "additionalProperties": false,
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "definitions": {
               "description": "The definitions in use after every layer: classes, properties, sections, presentations, schemas, features and vocabulary. Their entries are the design's own words, written by its user, so they stay open (CT-RULE-4); config's sections say where each came from. The vocabulary says what words mean (a status's value, settled and note; a link label's value and note); how things look is styles, colours and rules, given below.",
@@ -260,7 +260,7 @@
                         "description": "What the status means, in words for people, as the vocabulary gives it. Given only when it gives one.",
                         "type": "string",
                         "minLength": 1,
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       }
                     },
                     "required": [
@@ -340,7 +340,7 @@
                 "notACall"
               ],
               "additionalProperties": false,
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "styles": {
               "description": "designer/v6 config's styles, as their description says, each look's properties on designer/v10alpha1 defs styleProperties, which say nothing about motion, and a look with a name says it (name), so a page shows a person the name and not a custom look's id.",
@@ -367,7 +367,7 @@
                     "description": "The look's own name, the metadata.name of its Look, for a person to read: a page shows it, in a board's legend for one, where the look's key alone would be a custom look's 32-hex id. Leave it out when the look has no name of its own, as a built-in look usually has not; a page then shows the key.",
                     "type": "string",
                     "minLength": 1,
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   }
                 },
                 "required": [
@@ -530,7 +530,7 @@
                       "note": {
                         "description": "What the purpose means, for people; absent when the list says nothing.",
                         "type": "string",
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       }
                     },
                     "required": [

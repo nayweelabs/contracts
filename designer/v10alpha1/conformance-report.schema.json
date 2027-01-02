@@ -38,7 +38,7 @@
               "description": "The code's root as configured; absent when none is.",
               "type": "string",
               "minLength": 1,
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "source": {
               "description": "Where the root came from, an open word. Known words: env: NW_IMPL_ROOT; file: the design's implementation setting; checkout: the checkout around the design; none: nowhere.",
@@ -49,19 +49,19 @@
               "description": "The root, absolute, once resolved. A path on the machine running e-designer, served only behind the token; a reader elsewhere cannot open it.",
               "type": "string",
               "pattern": "^/",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "reason": {
               "description": "Why no block could be checked, an open word programs decide by (G-STACK-15); absent when the check ran. Known words: no_root: nothing says where the code is; root_missing: the root is not there; root_not_a_folder: the root is a file.",
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]*$",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "says": {
               "description": "The same for people, with what would fix it; present exactly when reason is. Programs never decide by it.",
               "type": "string",
               "minLength": 1,
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "at": {
               "description": "When it was checked, in milliseconds since the epoch.",
@@ -101,19 +101,19 @@
                     "description": "The binding as written on the block.",
                     "type": "string",
                     "minLength": 1,
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "file": {
                     "description": "The file checked, absolute. A path on the machine running e-designer, served only behind the token; a reader elsewhere cannot open it.",
                     "type": "string",
                     "pattern": "^/",
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "symbol": {
                     "description": "The symbol checked in it.",
                     "type": "string",
                     "minLength": 1,
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "method": {
                     "description": "How the members were found, which says how much the state means. Known words: structural: from the code's own blocks; text: by searching its text; none: not at all.",
@@ -127,7 +127,7 @@
                       "type": "string",
                       "minLength": 1
                     },
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "extraMembers": {
                     "description": "Members the code has and the board does not register.",
@@ -136,7 +136,7 @@
                       "type": "string",
                       "minLength": 1
                     },
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "found": {
                     "description": "Every member the code exposes, so a mismatch can be read.",
@@ -145,7 +145,7 @@
                       "type": "string",
                       "minLength": 1
                     },
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   }
                 },
                 "required": [

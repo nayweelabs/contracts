@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v10alpha1/builtins.schema.json",
   "title": "builtins",
-  "description": "The form of designer/v10alpha1/builtins.json: Designer's built-in tables, each keyed and ordered as Designer's own Go table, so a reader's rules fill from it (CT-RULE-7 x-default) and a Designer test loads it and compares it to its tables one to one. Every field is required but an output's wide, which says what is missing.",
+  "description": "The form of designer/v10alpha1/builtins.json: Designer's built-in tables, each keyed and ordered as Designer's own Go table, so a reader's rules fill from it (CT-RULE-7 x-nw-default) and a Designer test loads it and compares it to its tables one to one. Every field is required but an output's wide, which says what is missing.",
   "type": "object",
   "required": ["$schema", "description", "kinds", "class", "label", "order", "output", "namePrefix", "meaning", "sections", "properties", "icon", "parts", "hexagon"],
   "additionalProperties": false,
@@ -53,7 +53,7 @@
           },
           "wide": {
             "description": "The columns added after them for -o wide; missing where the kind adds none (Output.Wide is omitempty).",
-            "x-missing": "none",
+            "x-nw-missing": "none",
             "type": "array",
             "items": {"type": "string", "minLength": 1}
           }
@@ -91,7 +91,7 @@
             "presentation": {"description": "The presentation's name.", "type": "string", "minLength": 1},
             "required": {
               "description": "true where Designer's entry says the value is required; missing where it says nothing (SchemaProperty.Required is a pointer, omitempty).",
-              "x-missing": "none",
+              "x-nw-missing": "none",
               "type": "boolean"
             }
           }

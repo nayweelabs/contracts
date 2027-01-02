@@ -49,7 +49,7 @@
                   "link": {
                     "description": "The link's id; absent for unread, which is about a label.",
                     "$ref": "defs.schema.json#/$defs/resourceId",
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "end": {
                     "description": "Which end: from or to; absent for unread.",
@@ -57,7 +57,7 @@
                       "from",
                       "to"
                     ],
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "id": {
                     "description": "What the end names, or the unread label.",

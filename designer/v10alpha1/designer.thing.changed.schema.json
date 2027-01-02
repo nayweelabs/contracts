@@ -51,11 +51,11 @@
                   },
                   "before": {
                     "description": "What the path held just before the write, as the file wrote it. Left out: the path held no value before, as when the write added it.",
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "after": {
                     "description": "What the path holds just after the write, as the file writes it. Left out: the path holds no value after, as when the write removed it.",
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   }
                 },
                 "required": [

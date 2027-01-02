@@ -57,7 +57,7 @@
                     "description": "The title of the group it sits in, else the group's name; absent outside any group.",
                     "type": "string",
                     "minLength": 1,
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "bucket": {
                     "description": "What the flows do with it: visited when a flow visits it (see defs visitedBy), touched when flows only touch it (see defs touchedBy), dark when no flow names it.",

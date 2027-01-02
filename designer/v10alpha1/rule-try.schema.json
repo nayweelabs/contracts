@@ -57,7 +57,7 @@
             "board": {
               "description": "The project name the practice copy is served under while it lives, so a page opens the practice board by it; only on a practice try that serve holds, never on a try on the real project.",
               "$ref": "defs.schema.json#/$defs/projectName",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "runs": {
               "description": "The runs the try made, each a rule-kit/v1 rule-run, in the order they ended; empty when the rule fired for no event.",

@@ -60,7 +60,7 @@
                 ],
                 "additionalProperties": false
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             }
           },
           "required": [

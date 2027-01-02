@@ -53,7 +53,7 @@
                   "name": {
                     "description": "The block's name; absent when no block carries the id.",
                     "$ref": "defs.schema.json#/$defs/resourceName",
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "title": {
                     "description": "The block's title; (no block) for unknown.",

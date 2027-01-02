@@ -65,12 +65,12 @@
                         "icon": {
                           "description": "The icon the marker draws beside its count, as the rule names it; left out when the rule names none.",
                           "$ref": "defs.schema.json#/$defs/iconName",
-                          "x-missing": "none"
+                          "x-nw-missing": "none"
                         },
                         "color": {
                           "description": "The colour the marker draws in, as the rule names it; left out when the rule names none.",
                           "$ref": "defs.schema.json#/$defs/colorName",
-                          "x-missing": "none"
+                          "x-nw-missing": "none"
                         },
                         "place": {
                           "description": "Where on the block the marker draws, as the rule says: inside the box, or on its border.",

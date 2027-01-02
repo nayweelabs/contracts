@@ -59,7 +59,7 @@
                         "name": {
                           "description": "The resource's name, so a reader lists it without opening the document; absent for design.yml, definitions.yml and layout.yml.",
                           "$ref": "defs.schema.json#/$defs/resourceName",
-                          "x-missing": "none"
+                          "x-nw-missing": "none"
                         },
                         "path": {
                           "description": "The file it is in, relative to the design.",
@@ -247,12 +247,12 @@
               "description": "The sha256 of layout.yml's bytes on disk, in lower-case hex, or of no bytes when the design has no layout.yml, the sum --replaces takes, so a layout write names the file it changes and one changed since is refused. Absent only when layout.yml is in contents.broken, version 1 or unreadable, and then no layout write is allowed.",
               "type": "string",
               "pattern": "^[0-9a-f]{64}$",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "defaultViews": {
               "description": "The views the board draws when design.yml says nothing about views, as defs defaultViews describes; always given, so a reader never keeps its own list.",
               "$ref": "defs.schema.json#/$defs/defaultViews",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "openView": {
               "description": "The view the board opens on, and the one a layout request naming no view is filed under: the first view design.yml declares; when design.yml says nothing about views, the first of defaultViews; empty when it declares an empty views list, a design with no views. Always given, so a reader with no view chosen, or one whose choice the design no longer declares, opens this one and decides no default of its own.",
@@ -312,7 +312,7 @@
                   "description": "Each icon's name is a designer/v6 iconName."
                 }
               ],
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "groupMembers": {
               "description": "Which blocks each group holds, at any depth, per view and per flow walked ('' for none), by the view's name, the flow's id and the group's id, worked out by e-designer, so the page counts nothing.",
@@ -382,7 +382,7 @@
                 ],
                 "additionalProperties": false
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "journeys": {
               "description": "Where each id first comes in each flow, so a view can be laid along the request.",
@@ -404,7 +404,7 @@
                   "minimum": 0
                 }
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "legs": {
               "description": "designer/v6 board's legs, as their description says, each on designer/v7 defs leg, so a leg rides a Link whose type is flow, or one with no type whose label traverses.",
@@ -420,7 +420,7 @@
                   "$ref": "defs.schema.json#/$defs/leg"
                 }
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "requests": {
               "description": "The saved requests the board takes, in id order; a request it refuses is in refused instead.",

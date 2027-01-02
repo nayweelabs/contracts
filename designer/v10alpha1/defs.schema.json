@@ -7,23 +7,23 @@
   "properties": {
     "lookParts": {
       "$ref": "#/$defs/lookParts",
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "styleProperties": {
       "$ref": "#/$defs/styleProperties",
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "elementStyle": {
       "$ref": "#/$defs/elementStyle",
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "eventType": {
       "$ref": "#/$defs/eventType",
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "link": {
       "$ref": "#/$defs/link",
-      "x-missing": "none"
+      "x-nw-missing": "none"
     }
   },
   "additionalProperties": false,
@@ -126,13 +126,13 @@
         "base": {
           "description": "The look this one starts from (designer/v6 defs lookId), a copy for the list of what the look says itself: its spec.base, which look show gives as own.base and which is the truth where the two differ; absent when it starts from nothing.",
           "$ref": "#/$defs/lookId",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "path": {
           "description": "The overridden or custom look's file, relative to the design, look/<id>.yml, its one home: the same path a Resource answer gives as path; absent for a built-in look.",
           "type": "string",
           "pattern": "^look/[0-9a-f]{32}\\.yml$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -208,7 +208,7 @@
         "description": {
           "description": "What the look means, its own or the nearest base's (designer/v6 defs lookParts description).",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "unevaluatedProperties": false,
@@ -296,30 +296,30 @@
         "edge-color": {
           "description": "The colour of the bar down the box's left edge; given only when something says one: absent draws no bar.",
           "$ref": "#/$defs/colorName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "icon": {
           "description": "The mark drawn before the box's name (styleIcon); given only when something says one: absent draws none.",
           "$ref": "#/$defs/styleIcon",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "icon-color": {
           "description": "The colour of the box's role icon; given only when something says one: absent draws the icon in the colour of the text.",
           "$ref": "#/$defs/colorName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "mark": {
           "description": "One character drawn beside the box, such as a tick; given only when something says one.",
           "type": "string",
           "minLength": 1,
           "maxLength": 1,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "badge": {
           "description": "One letter on the thing's badge, such as D for decided.",
           "type": "string",
           "pattern": "^\\S$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "labels": {
           "description": "The style labels drawn beside the box's title, in the order they are drawn; given only when something gives one: absent draws none. Each is designer/v6 defs' drawnLabel; at most one of them marks the label that shows the box's state, and e-designer keeps it to one per box in all, overlays included.",
@@ -335,7 +335,7 @@
           "items": {
             "$ref": "#/$defs/drawnLabel"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "fade": {
           "description": "How far the thing steps back: none, aside (set aside, drawn quieter) or gone (faded hardest).",
@@ -356,7 +356,7 @@
         "animate": {
           "description": "How the box moves, resolved (animationResolved). Given only when the box wears an animation: absent, the box stands still.",
           "$ref": "#/$defs/animationResolved",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -394,7 +394,7 @@
         "text": {
           "description": "A short text drawn on a line, its label as the picture shows it, such as SQL.",
           "$ref": "#/$defs/lineText",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "fade": {
           "description": "How far the thing steps back: none, aside (set aside, drawn quieter) or gone (faded hardest).",
@@ -407,7 +407,7 @@
         "animate": {
           "description": "How the line moves, resolved (animationResolved). Given only when the line wears an animation: absent, the line stands still.",
           "$ref": "#/$defs/animationResolved",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -498,7 +498,7 @@
           "additionalProperties": {
             "$ref": "#/$defs/partSource"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "ruleLook": {
           "description": "The look the rules would give this thing if it had no own pick, Go's answer, so a look picker shows what removing the own pick leaves; the page shows it and never works it out. It is the last rule step, in Go's order (applied), that names a look: that step's rule and look. When that step names several looks, or looks beside inline maps, look is the last look it names. Absent when no rule step names a look.",
@@ -519,7 +519,7 @@
             "look"
           ],
           "additionalProperties": false,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "lookFrom": {
           "description": "The look a box wears as a whole and what put it there, Go's answer, so Properties shows \"In effect: <look> \u00b7 from <source>\" from it and works nothing out (owner D1121, D1130). Go gives it by the same walk as applied and ruleLook: the last step in Go's order that names a look, a rule step or the own step. Given for a box, never for a line. Absent when no step names a look: the box wears no look, only the base box.",
@@ -610,13 +610,13 @@
           "description": "The box's margin in pixels, on each side: its style's margin step times the spacing unit (spaceStep), worked out by e-designer so the page lays the board out and decides nothing. Given for a box, never for a line.",
           "type": "number",
           "minimum": 0,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "paddingPx": {
           "description": "The box's padding in pixels, on each side: its style's padding step times the spacing unit (spaceStep), worked out by e-designer so the page lays the board out and decides nothing. Given for a box, never for a line.",
           "type": "number",
           "minimum": 0,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -683,22 +683,22 @@
         "look": {
           "description": "The look the part comes from, the one a rule or the thing's own pick names: a built-in look's kebab word or a custom look's id (lookId), the one named even when the part came to it from that look's base.",
           "$ref": "#/$defs/lookId",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "rule": {
           "description": "The id of the rule that picked the look, or, without look, gave the part as an inline value: the last rule step in applied to say the part.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "own": {
           "description": "Always true: with look, the thing's own ui-design.styles picked the look; without look, the part is an old inline value of the thing's own, such as a box's own colour.",
           "const": true,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "animation": {
           "$ref": "#/$defs/animationSource",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "oneOf": [
@@ -785,12 +785,12 @@
           "description": "The id of the rule that picked the animation.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "own": {
           "description": "Always true: the thing's own ui-design.styles picked the animation.",
           "const": true,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -857,18 +857,18 @@
           "type": "string"
         },
         "type": {
-          "description": "What the Link is, as its file says it, so the board reads it the same however it is labelled. about: this is about that, such as a finding on a card or a note on a block; it has no direction, so its from and to stay as written but mean nothing, and the board draws no arrow; a Link whose type is about reaches both its ends, each from the other, so for either end the other end is its from-resource, and a rule's path through about links (rule-kit/v3 defs path, links.about) finds it at either end. flow: a hop in a flow, such as calls or sends to, from its from to its to, drawn with an arrow; a flow Link reaches only its to, whose from-resource is its from. Once a Link says a type, its type decides what it is, and features.edges annotates and traverses no longer do: a block's calls (component calls) and the Link a leg rides (designer/v7 defs leg) are flow Links, and a block's findings (designer/v7 defs blockFindings) and the items a marker rule without via counts (markers.yml, designer/v6 markers-file) are tied by about Links. Optional: a Link that says no type takes the type the shared reader's rule link-type-by-ends gives (x-default; contracts reader, LinkTypeOf): about when either of its ends is a finding, written nowhere (D480); at no finding the rule gives none, and the Link is read by its label as in designer/app/v7: features.edges traverses and annotates decide what it is, and it reaches only its to, so a rule's path through flow links (links.flow.in) finds it at its to end only, even when its label is in annotates. In an answer the Link sits under the component or group it leaves, which is its from end; the rule reads its to and that end. The step from designer/v7 (contracts UpgradeDesignFileV6 for a design's files) writes out the type a v7 Link's label gives, so a Link it moved says its type, and one whose label gives none says none. A Link file whose spec.type is neither about nor flow is read as one that says none, and the Link in the answer says no type; the Board's problems and check's answer say it as a notice, code link_type_unread, its target the Link and its field spec.type.",
+          "description": "What the Link is, as its file says it, so the board reads it the same however it is labelled. about: this is about that, such as a finding on a card or a note on a block; it has no direction, so its from and to stay as written but mean nothing, and the board draws no arrow; a Link whose type is about reaches both its ends, each from the other, so for either end the other end is its from-resource, and a rule's path through about links (rule-kit/v3 defs path, links.about) finds it at either end. flow: a hop in a flow, such as calls or sends to, from its from to its to, drawn with an arrow; a flow Link reaches only its to, whose from-resource is its from. Once a Link says a type, its type decides what it is, and features.edges annotates and traverses no longer do: a block's calls (component calls) and the Link a leg rides (designer/v7 defs leg) are flow Links, and a block's findings (designer/v7 defs blockFindings) and the items a marker rule without via counts (markers.yml, designer/v6 markers-file) are tied by about Links. Optional: a Link that says no type takes the type the shared reader's rule link-type-by-ends gives (x-nw-default; contracts reader, LinkTypeOf): about when either of its ends is a finding, written nowhere (D480); at no finding the rule gives none, and the Link is read by its label as in designer/app/v7: features.edges traverses and annotates decide what it is, and it reaches only its to, so a rule's path through flow links (links.flow.in) finds it at its to end only, even when its label is in annotates. In an answer the Link sits under the component or group it leaves, which is its from end; the rule reads its to and that end. The step from designer/v7 (contracts UpgradeDesignFileV6 for a design's files) writes out the type a v7 Link's label gives, so a Link it moved says its type, and one whose label gives none says none. A Link file whose spec.type is neither about nor flow is read as one that says none, and the Link in the answer says no type; the Board's problems and check's answer say it as a notice, code link_type_unread, its target the Link and its field spec.type.",
           "enum": [
             "about",
             "flow"
           ],
-          "x-default": "link-type-by-ends"
+          "x-nw-default": "link-type-by-ends"
         },
         "sides": {
           "description": "The sides it leaves and reaches its boxes by, as <from>-<to>, when someone set them.",
           "type": "string",
           "pattern": "^[lrtb]-[lrtb]$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "badge": {
           "description": "The Link's badge, when its file writes one with text.",
@@ -882,14 +882,14 @@
             "description": {
               "description": "What the badge means, for people.",
               "type": "string",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             }
           },
           "required": [
             "text"
           ],
           "additionalProperties": false,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -924,17 +924,17 @@
         "role": {
           "description": "A block's role, its place.role, as written; absent when unstated.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "severity": {
           "description": "Its state.severity; absent when unstated.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "status": {
           "description": "Its state.status; absent when unstated, as unstated differs from open.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "tags": {
           "description": "Its metadata.tags.",
@@ -951,7 +951,7 @@
             "description": "One line.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "views": {
           "description": "The views it is drawn in, its place.views; absent when unstated, which draws it in every view that draws its kind.",
@@ -960,7 +960,7 @@
             "description": "One view's name.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "where": {
           "description": "Where it is described, its source.where.",
@@ -973,22 +973,22 @@
         "group": {
           "description": "The id of the group it sits in, whose title board groups gives (defs group label); absent outside any group.",
           "$ref": "#/$defs/resourceId",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "release": {
           "description": "A block's release, its place.release; absent when unstated.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "start": {
           "description": "Present and true on a block where reading begins.",
           "const": true,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "implements": {
           "description": "Where its code is, its code.implements.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "operations": {
           "description": "What a block must expose, its contract.operations.",
@@ -997,7 +997,7 @@
             "description": "One operation.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "reads": {
           "description": "The fields a handler consumes, its contract.reads.",
@@ -1006,7 +1006,7 @@
             "description": "One field.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "writes": {
           "description": "The fields a handler changes, its contract.writes.",
@@ -1015,17 +1015,17 @@
             "description": "One field.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "probe": {
           "description": "A command that proves the block works, its code.probe; run only when asked.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "service": {
           "description": "The service name matched against a trace's spans, its code.service.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "body": {
           "description": "Its description, as written; empty when it has none.",
@@ -1072,7 +1072,7 @@
             "in"
           ],
           "additionalProperties": false,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "notes": {
           "description": "What the reader could not place on it, in words for people, so an unknown value is said and not dropped; absent when nothing.",
@@ -1081,7 +1081,7 @@
             "description": "One note.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -1118,12 +1118,12 @@
         "order": {
           "description": "Where the group sorts among the groups, its spec.order when written as a number; the Group schema types order as text, so a number is not always whole and anything else is unstated, which sorts the group by name after the ordered ones.",
           "type": "number",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "parent": {
           "description": "The id of the group it sits in, its spec.place.group; absent at the top level.",
           "$ref": "#/$defs/resourceId",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "links": {
           "description": "The Links that leave the group, each with where it goes and, when its file says one, its type (designer/v7 defs link), so a line can be drawn from a container.",
@@ -1131,7 +1131,7 @@
           "items": {
             "$ref": "#/$defs/link"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -1168,18 +1168,18 @@
           "description": "The kind of resource the file holds, such as Block, Link, Design, Definitions or Layout, by where it lies in the design; absent when its place says nothing.",
           "type": "string",
           "minLength": 1,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "id": {
           "description": "The id of the resource the file holds, or the design's id for design.yml, definitions.yml and layout.yml; absent with kind.",
           "type": "string",
           "minLength": 1,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "name": {
           "description": "The name of the resource the file holds, so a person reads which one, and a create says the name it gave; absent for design.yml, definitions.yml and layout.yml, and with kind.",
           "$ref": "#/$defs/resourceName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "before": {
           "description": "The sha256 of the file before, 64 lower-case hex characters; null when it was not there.",
@@ -1200,7 +1200,7 @@
         "component": {
           "description": "The component the file would hold, read as the board reads it (designer/v7 defs component), its Links with their types; given only by apply on a dry run, as designer/v4 defs' written says.",
           "$ref": "#/$defs/component",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "warnings": {
           "description": "Each warning the write raised for this file, in the one shape design check prints too, so a script reading the JSON sees what the text form prints on stderr: warning: , the file, then :line when the line is known, then : and the message (warning: file:line: message, or warning: file: message when no line maps). A warning stops nothing, so it sits here and not with the errors. Left out when there is none.",
@@ -1210,7 +1210,7 @@
             "type": "string",
             "pattern": "^warning: .+: .+$"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "dependentRequired": {
@@ -1389,26 +1389,26 @@
             "name": {
               "description": "A resource's name (resourceName), shown and typed instead of its id; design.yml and definitions.yml have none. A resource's file always gives it, as no reader can work it out: a name nobody gives is a counter per kind, handed out when the resource is made.",
               "$ref": "#/$defs/resourceName",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "title": {
               "description": "The resource's title for people, shown on its card on the board: free text that may repeat and never finds a resource (ADR-ID-1).",
               "type": "string",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "tags": {
               "$ref": "../../metadata/v1/tags.schema.json",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "created": {
               "description": "When and by whom the thing was made (stamp), written by the command that creates it (D544). Left out: not known.",
               "$ref": "#/$defs/stamp",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "changed": {
               "description": "When and by whom the thing was last changed (stamp), written by every command that changes it (D542, D544); a rule's idle fact and onIdleFor read its at. Left out: not known, so the thing is never idle.",
               "$ref": "#/$defs/stamp",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             }
           },
           "required": [
@@ -1419,7 +1419,7 @@
         "spec": {
           "description": "What the resource says. Written by the design's user, so it stays open: a design's fields are its own (CT-RULE-4). Every field that points at another resource holds its id (ADR-ID-2), and this contract checks each; this is the one list of them: a Link's from and to; place.group; a Flow step's at, each emission leg's at, and the keys of its before, throughout, components and findings; a Suite step's request; design.yml's focus.items; and, in its own shape, layout.yml's keys (layout-file.schema.json). A rule's given condition on group (<Kind>.group or Thing.group, rule) also holds a group's id, but as a rule-kit/v3 value it is plain text here, so Designer's check alone holds it to a group.",
           "type": "object",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -1505,7 +1505,7 @@
                   "type": {
                     "description": "What the Link is, about or flow, as designer/v10alpha1 defs link.type says it: the type the Link in an answer gives. Optional: a Link file that says none takes the type the shared reader's rule link-type-by-ends gives from its from and to (about when either is a finding), else it is read by its label as in designer/v7. design/v6 is the form that reads it so; nw-designer's step from design/v5 writes out the type a v5 Link's label gives (contracts UpgradeDesignFileV6). Any other value is read as none, and the Board's problems say it as a notice, code link_type_unread; the step writes over it what the label gives, as v7 read it so.",
                     "type": "string",
-                    "x-default": "link-type-by-ends"
+                    "x-nw-default": "link-type-by-ends"
                   }
                 }
               }
@@ -1524,10 +1524,10 @@
                       "description": "Why a finding has its status, in the person's words: for a question its answer, for a risk how it is handled, for a contradiction how it was settled. A finding of any kind the definitions give the document class has one, the built-in Question, Risk, Open, Contradiction, Suggestion, Adr and Blocker too. A finding moved to a status the definitions mark settled needs a note, given with the move or kept from before, on the page and in the CLI; a move that would leave it without one is refused as note_needed (problem/v2), and so is taking the note from a settled finding. A finding written new, as an import writes it, is no move. An open finding may have none. It is one text: a new note replaces the old one, a status change without one keeps it, and git keeps the history. A settled finding stays in the design with its note.",
                       "type": "string",
                       "minLength": 1,
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     }
                   },
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 }
               }
             }
@@ -1543,11 +1543,11 @@
                     "group": {
                       "description": "The id of the Group the resource sits in.",
                       "$ref": "#/$defs/resourceId",
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     }
                   },
                   "description": "Where the resource sits: its group, role, release, views and start; written by the design's user, so only group is checked here.",
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 }
               }
             }
@@ -1605,15 +1605,15 @@
                           }
                         }
                       },
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "animation": {
                       "description": "The animation the thing wears, beside its looks: a built-in animation's word or a custom animation's id (animationId), laid over its look. Left out, the thing names none of its own.",
                       "$ref": "#/$defs/animationId",
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     }
                   },
-                  "x-missing": "none"
+                  "x-nw-missing": "none"
                 }
               }
             }
@@ -1642,7 +1642,7 @@
                       "description": "A block's id.",
                       "$ref": "#/$defs/resourceId"
                     },
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "throughout": {
                     "description": "The blocks that run with the steps rather than as one of them, keyed by block id (ADR-ID-2).",
@@ -1651,7 +1651,7 @@
                       "description": "A block's id.",
                       "$ref": "#/$defs/resourceId"
                     },
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "steps": {
                     "description": "The steps, in order.",
@@ -1671,7 +1671,7 @@
                             "description": "A block's id.",
                             "$ref": "#/$defs/resourceId"
                           },
-                          "x-missing": "none"
+                          "x-nw-missing": "none"
                         },
                         "findings": {
                           "description": "The findings on this step, keyed by the finding's id (ADR-ID-2).",
@@ -1680,7 +1680,7 @@
                             "description": "A finding's id.",
                             "$ref": "#/$defs/resourceId"
                           },
-                          "x-missing": "none"
+                          "x-nw-missing": "none"
                         },
                         "emits": {
                           "description": "Work forked here that does not hold the request.",
@@ -1711,7 +1711,7 @@
                               "to"
                             ]
                           },
-                          "x-missing": "none"
+                          "x-nw-missing": "none"
                         }
                       },
                       "required": [
@@ -1795,10 +1795,10 @@
                           "description": "A block's or group's id.",
                           "$ref": "#/$defs/resourceId"
                         },
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       }
                     },
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   }
                 }
               }
@@ -1881,7 +1881,7 @@
           "description": "What is wrong, as a stable word a program decides by, never says; an open word, so the CLI can report a new one without a new contract, and a reader matches the codes it knows and shows the words for any other (G-STACK-15). Known codes: old_link_word: a line still goes by a word from before Link, so it is not drawn until nw-designer project migrate moves it; group_size_left: a Group file still holds a size, which only layout.yml holds now, and nw-designer project migrate takes it out; suite_step_unread: a suite step names no request, so the suite runs without it; expectation_unread: a suite step's expectation is not one the runner reads, so the step is checked without it; emission_unread: part of a step's emission cannot be read, so the step is kept without that part; request_field_unread: a request field cannot be read, so the request is kept without it; flow_field_unread: a flow's name or source, or a step's source, is not text, so the flow is kept without it; suite_field_unread: a suite's label or note is not text, or a step's capture or one of its entries cannot be read, so the suite is kept without it; old_layout_version: layout.yml is older than layout/v1 (no version key), which nw-designer does not read, so the board places nothing from it and names hubman product migrate designer <folder>, which brings it up; contents.broken says the same file. layout_form_old: layout.yml is in the form before layout/v2 (apiversion/v2/forms.yaml names it and its upgrade), or is empty or missing beside components, so boxes without a place are drawn at their group's place. undeclared_style: a rule or an element names a style nothing declares, so it is drawn without it; reserved_style: a design's definitions.yml declares a style named base-box or base-line, the built-in base every box and line starts from, so it is not read; style_field_unread: a style says a property or a value the board does not draw, so the style is used without it; rule_field_unread: a rule writes a part or a condition that cannot be read, so the rule is used without it; undeclared_<thing>: a rule names a kind, group, role, view, status, label, severity or release the design does not have (such as undeclared_status), so that condition matches nothing; old_style_field: a design/v3 file still writes a look the way design/v2 did (a look, border-style or line-style list, a status mark, color, recede or badge, spec.board.links, an element's ui-design look, background, border, borderStyle, color or style, a kind's glyph in its schema, a box's id style or colorByRole in spec.board.ui.node, a design's severity colours in spec.board.severityBar, the part severityBar); it is not read, and the problem says its new home, as nw-designer project migrate would have moved it, except for these, which have none and are only reported: a group's own ui-design background, border and borderStyle (design/v2's page never drew them, so the upgrade leaves them out), and a design's severity colours in spec.board.severityBar and the part severityBar (the upgrade says each value it takes out). matches_nothing: a rule names only values the design has, yet nothing in it has them all, so the rule draws nothing (a rule switched off with then: {} is not one); undeclared_<thing> is for a value the design does not have at all. link_sides_unread: a Link's sides are not <from>-<to> with l, r, t or b at each end, so its line takes the sides the board works out; badge_unread: a Link's badge has no text, or is not a mapping, so the line is drawn without it; inspector_section_unknown: design.yml's board ui.inspector names a section the inspector does not draw, so the kind's inspector goes without it. icon_unread: a style names an icon whose file in the design's icons folder cannot be drawn (iconName says when), so the box draws no icon and the problem names the file and why; label_unbound: a style label is bound to a property nothing in the definitions declares (styleLabel text), so no box draws it. definitions_unread: definitions.yml cannot be read, so the built-in definitions are used and the board names the file as unreadable.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "at": {
           "description": "Where the problem is: a file and a path in it, such as spec.board.display.layout.",
@@ -1897,14 +1897,14 @@
         "target": {
           "description": "The one resource the problem is about, by its id, so a reader jumps to it; absent when the problem is about no single resource, such as a rule, a style or the design's own settings.",
           "$ref": "#/$defs/resourceId",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "field": {
           "description": "The path of the undeclared key the problem is about, its parts from the document's top joined by dots, such as spec.x, so a reader shows the key, and can point at it, instead of parsing at. Absent when the problem is not about one undeclared key.",
           "type": "string",
           "minLength": 1,
           "pattern": "\\S",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -1960,12 +1960,12 @@
         "note": {
           "description": "Why the design is focused so, in the user's words; absent when nothing is said.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "since": {
           "description": "Since when, as the user wrote it; absent when nothing is said.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "problems": {
           "description": "designer/v5 defs' focus problems, as their description says, each a designer/v6 problem.",
@@ -2110,7 +2110,7 @@
               "description": "Which request axis a traced request's token wears; absent when the design names none, as only the design knows its axes.",
               "type": "string",
               "minLength": 1,
-              "x-missing": "none"
+              "x-nw-missing": "none"
             }
           },
           "required": [
@@ -2182,7 +2182,7 @@
                         "items": {
                           "$ref": "#/$defs/inspectorSection"
                         },
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       },
                       "links": {
                         "description": "The Links tab: what the thing is joined to.",
@@ -2190,7 +2190,7 @@
                         "items": {
                           "$ref": "#/$defs/inspectorSection"
                         },
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       },
                       "flows": {
                         "description": "The Flows tab: the flows that walk through the thing.",
@@ -2198,7 +2198,7 @@
                         "items": {
                           "$ref": "#/$defs/inspectorSection"
                         },
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       },
                       "drawn": {
                         "description": "The Drawn tab: how the board draws the thing.",
@@ -2206,7 +2206,7 @@
                         "items": {
                           "$ref": "#/$defs/inspectorSection"
                         },
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       }
                     },
                     "additionalProperties": false
@@ -2259,7 +2259,7 @@
               "type": "string",
               "minLength": 1
             },
-            "x-default": "all-when-absent"
+            "x-nw-default": "all-when-absent"
           }
         },
         "required": [
@@ -2376,11 +2376,11 @@
             "description": "A block's id.",
             "$ref": "#/$defs/resourceId"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "example": {
           "$ref": "#/$defs/example",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "throughout": {
           "description": "Blocks that run with the steps rather than as one of them, by block id.",
@@ -2419,7 +2419,7 @@
             "description": "A block's id.",
             "$ref": "#/$defs/resourceId"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "steps": {
           "description": "The steps, in order.",
@@ -2444,7 +2444,7 @@
               "label": {
                 "description": "What happens, in the user's words.",
                 "type": "string",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "request": {
                 "description": "What the step writes onto the request, by field.",
@@ -2452,7 +2452,7 @@
                 "additionalProperties": {
                   "$ref": "#/$defs/scalar"
                 },
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "components": {
                 "description": "What the step writes into each block's own state, by block id; a block listed here is touched by the step.",
@@ -2469,17 +2469,17 @@
                   "description": "A block's id.",
                   "$ref": "#/$defs/resourceId"
                 },
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "example": {
                 "$ref": "#/$defs/example",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "budgetMs": {
                 "description": "The step's latency target in milliseconds; absent means not costed.",
                 "type": "number",
                 "minimum": 0,
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "emits": {
                 "description": "Work forked here that does not hold the request. A part of an emission the board cannot read is left out and reported as the problem emission_unread, never dropped in silence; the flow itself is kept.",
@@ -2501,7 +2501,7 @@
                         "metric",
                         "stream"
                       ],
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "carries": {
                       "description": "What the object carries, by field name.",
@@ -2509,7 +2509,7 @@
                       "additionalProperties": {
                         "$ref": "#/$defs/scalar"
                       },
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "example": {
                       "description": "Which of carries are invented.",
@@ -2518,7 +2518,7 @@
                         "description": "One field of carries.",
                         "type": "string"
                       },
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "to": {
                       "description": "Where it travels, in order; the first leg is where it lands.",
@@ -2535,7 +2535,7 @@
                           "state": {
                             "description": "The object's own state once it arrives; absent when the flow does not say.",
                             "type": "string",
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           },
                           "sets": {
                             "description": "Fields the object gains or changes on arrival.",
@@ -2543,7 +2543,7 @@
                             "additionalProperties": {
                               "$ref": "#/$defs/scalar"
                             },
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           },
                           "example": {
                             "description": "Which of sets are invented.",
@@ -2552,22 +2552,22 @@
                               "description": "One field of sets.",
                               "type": "string"
                             },
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           },
                           "source": {
                             "description": "Where this leg is described, as the flow names it.",
                             "type": "string",
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           },
                           "note": {
                             "description": "The user's words on this leg.",
                             "type": "string",
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           },
                           "deadEnd": {
                             "description": "Set when the path stops because the design does not say what happens next, so a reader tells a gap from an arrival.",
                             "type": "string",
-                            "x-missing": "none"
+                            "x-nw-missing": "none"
                           }
                         },
                         "required": [
@@ -2579,12 +2579,12 @@
                     "source": {
                       "description": "Where this event is described, as the flow names it.",
                       "type": "string",
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     },
                     "note": {
                       "description": "The user's words on this event.",
                       "type": "string",
-                      "x-missing": "none"
+                      "x-nw-missing": "none"
                     }
                   },
                   "required": [
@@ -2593,7 +2593,7 @@
                   ],
                   "additionalProperties": false
                 },
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "findings": {
                 "description": "The findings that sit on this step, by finding id, each with what this flow adds, or null when it adds nothing.",
@@ -2609,12 +2609,12 @@
                   "description": "A finding's id.",
                   "$ref": "#/$defs/resourceId"
                 },
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "onFail": {
                 "description": "What happens when the step does not continue.",
                 "type": "string",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "source": {
                 "description": "Where in the design's documents the step comes from; empty when the flow names none.",
@@ -2623,7 +2623,7 @@
               "note": {
                 "description": "The user's words on this step.",
                 "type": "string",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               }
             },
             "required": [
@@ -2682,17 +2682,17 @@
         "note": {
           "description": "Why the scenario is the way it is, in the user's words.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "group": {
           "description": "Which part of the request list it belongs to, a flat name.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "default": {
           "description": "Present and true on the one request the tracer starts with; the first of several that say so wins.",
           "const": true,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "type": {
           "description": "One value per axis the design declares, by axis, so the board can place it.",
@@ -2720,12 +2720,12 @@
               "observed"
             ]
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "capturedFrom": {
           "description": "What the scenario was captured from, as the file says.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "send": {
           "description": "The HTTP request to send, written out by the user so the board never invents traffic; absent means it is only walked.",
@@ -2734,7 +2734,7 @@
             "method": {
               "description": "The HTTP method, in upper case. Left out, the request's initial method; with none, Designer reads the request as unsendable (src/cli/internal/taken/taken.go:288-305, bindingOf).",
               "type": "string",
-              "x-default": "send-method-from-initial"
+              "x-nw-default": "send-method-from-initial"
             },
             "path": {
               "description": "The path to send to.",
@@ -2748,18 +2748,18 @@
                 "description": "The header's value.",
                 "type": "string"
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "body": {
               "description": "The body to send, as the file holds it.",
-              "x-missing": "none"
+              "x-nw-missing": "none"
             }
           },
           "required": [
             "path"
           ],
           "additionalProperties": false,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -2790,7 +2790,7 @@
         "note": {
           "description": "What the suite checks, in the user's words.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "steps": {
           "description": "The steps, in order; a suite with none is refused.",
@@ -2815,7 +2815,7 @@
                   "type": "string",
                   "minLength": 1
                 },
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "expect": {
                 "description": "What must be true of the response. An expectation the board cannot read, a decimal status among them, is left out and reported as the problem expectation_unread; the step is kept.",
@@ -2858,7 +2858,7 @@
                         "equals": {
                           "description": "The value found there must equal; absent means the path must be present at all.",
                           "$ref": "#/$defs/scalar",
-                          "x-missing": "none"
+                          "x-nw-missing": "none"
                         }
                       },
                       "required": [
@@ -2913,7 +2913,7 @@
                     }
                   ]
                 },
-                "x-missing": "none"
+                "x-nw-missing": "none"
               }
             },
             "required": [
@@ -3076,14 +3076,14 @@
         "target": {
           "description": "The one resource the problem is about, by its id, so a reader jumps to it; absent when the problem is about no single resource, such as a rule, a style or the design's own settings.",
           "$ref": "#/$defs/resourceId",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "field": {
           "description": "The path of the undeclared key the problem is about, its parts from the document's top joined by dots, such as spec.x, so a reader shows the key, and can point at it, instead of parsing at. Absent when the problem is not about one undeclared key.",
           "type": "string",
           "minLength": 1,
           "pattern": "\\S",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -3126,18 +3126,18 @@
           "description": "The kind of resource the file holds, such as Block, Link, Design, Definitions or Layout, by where it lies in the design; absent when its place says nothing.",
           "type": "string",
           "minLength": 1,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "id": {
           "description": "The id of the resource the file holds, or the design's id for design.yml, definitions.yml and layout.yml; absent with kind.",
           "type": "string",
           "minLength": 1,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "name": {
           "description": "The name of the resource the file holds, so a person reads which one, and a create says the name it gave; absent for design.yml, definitions.yml and layout.yml, and with kind.",
           "$ref": "#/$defs/resourceName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "before": {
           "description": "The sha256 of the file before, 64 lower-case hex characters; null when it was not there.",
@@ -3158,7 +3158,7 @@
         "component": {
           "description": "The component the file would hold, read as the board reads it (defs component), so a reader draws a draft before it is saved and reads no document itself; given only by apply on a dry run, for a file of a kind the board draws as a component.",
           "$ref": "#/$defs/componentV4",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "dependentRequired": {
@@ -3283,7 +3283,7 @@
         "text": {
           "description": "A short text drawn on a line, its label as the picture shows it, such as SQL.",
           "$ref": "#/$defs/lineText",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "fade": {
           "description": "How far the thing steps back: none, aside (set aside, drawn quieter) or gone (faded hardest).",
@@ -3314,7 +3314,7 @@
           "description": "The prefix of the names generated for the kind, such as BLK in BLK-7 (ADR-ID-1): the namePrefix the kind's schema in the definitions names. Every kind a design declares names one, and check refuses a kind without it, as no name could be generated for it; only the built-in Design has none, as design.yml is its one document and takes no name (document), so it is absent there. A generated name is the prefix, a dash and the next number above the highest such name of the kind still in the design, so the name of a deleted resource may come back: what points at a resource holds its id, never its name.",
           "type": "string",
           "pattern": "^[A-Z][A-Z0-9]*$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "order": {
           "description": "Where the kind sorts among the kinds, its schema's order else its place in the declarations.",
@@ -3379,27 +3379,27 @@
               "hint": {
                 "description": "What the value is for, in words for people; absent when the property says nothing.",
                 "type": "string",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "section": {
                 "description": "The definitions section the value is read under; absent when the property names none.",
                 "type": "string",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "sectionLabel": {
                 "description": "That section's label; absent when the section names nothing.",
                 "type": "string",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "sectionIcon": {
                 "description": "That section's icon, drawn on its card in Properties: the definitions section entry's icon, a styleIcon, else the built-in one for the section; absent when neither names one.",
                 "$ref": "#/$defs/styleIconV4",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "sectionColor": {
                 "description": "That section's colour, the tile its icon is drawn on: the definitions section entry's color; absent when it names none.",
                 "$ref": "#/$defs/colorName",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "values": {
                 "description": "The words an enum or list may take, resolved from the vocabulary; absent when the property names no list.",
@@ -3408,22 +3408,22 @@
                   "description": "One word.",
                   "type": "string"
                 },
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "empty": {
                 "description": "How absence reads on screen; it never supplies a value.",
                 "type": "string",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "required": {
                 "description": "Whether a resource of the kind must write it; absent stays absent.",
                 "type": "boolean",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "suggestFrom": {
                 "description": "Where values already used in the design are offered from; a suggestion, never a check.",
                 "type": "string",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               }
             },
             "required": [
@@ -3466,37 +3466,37 @@
         "fill": {
           "description": "The colour inside a box.",
           "$ref": "#/$defs/colorName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "border-color": {
           "description": "The colour of a box's border.",
           "$ref": "#/$defs/colorName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "text-color": {
           "description": "The colour of the text.",
           "$ref": "#/$defs/colorName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "edge-color": {
           "description": "The colour of the bar down a box's left edge, such as a finding's severity; a box no style gives one draws no bar.",
           "$ref": "#/$defs/colorName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "icon": {
           "description": "The mark drawn before a box's name, such as a finding kind's mark; the status mark beside the box is separate, so the two never replace each other.",
           "$ref": "#/$defs/styleIcon",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "icon-color": {
           "description": "The colour of a box's role icon, the icon this style gives it; a box no style gives one draws its icon in the colour of its text.",
           "$ref": "#/$defs/colorName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "line-color": {
           "description": "The colour of a line between two things.",
           "$ref": "#/$defs/colorName",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "border-style": {
           "description": "How a box's border is drawn; none draws no border.",
@@ -3507,7 +3507,7 @@
             "double",
             "none"
           ],
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "border-width": {
           "description": "How heavy a box's border is.",
@@ -3516,12 +3516,12 @@
             "normal",
             "thick"
           ],
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "line-width": {
           "description": "How heavy a line is.",
           "$ref": "#/$defs/lineWidth",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "line-style": {
           "description": "How a line is drawn.",
@@ -3530,24 +3530,24 @@
             "dashed",
             "dotted"
           ],
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "mark": {
           "description": "One character drawn beside the thing, such as a tick; empty draws none.",
           "type": "string",
           "maxLength": 1,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "badge": {
           "description": "One letter on the thing's badge, such as D for decided. A design that writes it keeps working: e-designer draws it as the style label of that letter (label with text \"D\"), so a box has one kind of rounded word, and nw-designer project migrate rewrites it to label.",
           "type": "string",
           "pattern": "^\\S$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "label": {
           "description": "The style label this style gives a box (styleLabel).",
           "$ref": "#/$defs/styleLabel",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "fade": {
           "description": "How far the thing steps back: none, aside (set aside, drawn quieter) or gone (faded hardest).",
@@ -3556,22 +3556,22 @@
             "aside",
             "gone"
           ],
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "text": {
           "description": "A short text drawn on a line, its label as the picture shows it, such as SQL.",
           "$ref": "#/$defs/lineText",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "margin": {
           "description": "The air outside a box's border, on each side, as a step of the spacing unit (spaceStep).",
           "$ref": "#/$defs/spaceStep",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "padding": {
           "description": "The air inside a box's border, on each side, between its wall and what it holds, as a step of the spacing unit (spaceStep).",
           "$ref": "#/$defs/spaceStep",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       }
     },
@@ -3588,12 +3588,12 @@
         "base": {
           "description": "The look this one starts from: a built-in look's kebab word or a custom look's id of the same project (ADR-LOOK-2); left out, it starts from nothing, as a style does.",
           "$ref": "#/$defs/lookId",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "description": {
           "description": "What the look means, in markdown, written by the design's user: the sense a reader takes from a thing that wears it, such as \"waiting on another team\". Like the other parts it is left to the base when left out, and a look that sets its own replaces the base's. The Legend shows it as the look's meaning, so the board explains itself without a note beside it; left out here and by every base, the look says only how it draws. It sits in the spec, not in metadata, which is designer/v4's and closed.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "$ref": "#/$defs/stylePartsV6"
@@ -3615,12 +3615,12 @@
           "description": "The id of the rule whose style gave the label, so an inspector says why it shows; absent when the box's own styles gave it.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "state": {
           "description": "True on the one label of a box that shows the box's state, worked out by e-designer, so the reader draws it in the box's fixed state spot and never has to name the field it came from. Left out on every other label; it is never false.",
           "const": true,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -3682,12 +3682,12 @@
         "action": {
           "description": "The action that lays it on, for a rule about an action.",
           "$ref": "#/$defs/action",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "event": {
           "description": "The event that lays it on, for a rule about an event; it reaches this thing only when the event names it among its changed ids.",
           "$ref": "#/$defs/eventType",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "style": {
           "description": "What it adds over the final style; the style labels it lays on are given bound, in labels, never as a label here.",
@@ -3718,13 +3718,13 @@
           "items": {
             "$ref": "#/$defs/drawnLabel"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "for": {
           "description": "How long an event overlay shows, as the rule says, such as 3s.",
           "type": "string",
           "pattern": "^[0-9]+(ms|s)$",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "waits": {
           "description": "True when live events are off, so this event overlay is never laid on; the board says so in a notice and never fakes it.",
@@ -3990,27 +3990,27 @@
           "description": "What the rule is for, in words for people. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it is not used, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636).",
           "type": "string",
           "minLength": 1,
-          "x-default": "earlier-rule-value"
+          "x-nw-default": "earlier-rule-value"
         },
         "enabled": {
           "description": "Whether the rule is on, as rule-kit/v3 rule's spec.enabled says it (design 5.8): false, it is off, still read and checked but never acting; true, it is on. Merged by id like every other part, the latest entry of the id that writes it winning, the built-in rules, when there are any, counting as earlier than every file: an entry with the id of a built-in rule or of an earlier one that writes only enabled: false switches that rule off and keeps its given, when and then. A switch must come after the rule it names; written above it, it is a new rule that is not used, and the rule below stays on. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it, and an override of a rule no entry switched, is on, as rule-kit/v3 reads a missing enabled (design 5.8).",
           "type": "boolean",
-          "x-default": "earlier-rule-value"
+          "x-nw-default": "earlier-rule-value"
         },
         "given": {
           "description": "Which things the rule is about, as rule-kit/v3 given says it. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it is not used, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636).",
           "$ref": "../../rule-kit/v3/defs.schema.json#/$defs/given",
-          "x-default": "earlier-rule-value"
+          "x-nw-default": "earlier-rule-value"
         },
         "when": {
           "description": "The moment the rule acts, as rule-kit/v3 when says it; always is a state, on as long as given holds. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order (src/cli/internal/definitions/styles.go:563-636); a new rule without it holds always, the same as always written out (design 5.3).",
           "$ref": "../../rule-kit/v3/defs.schema.json#/$defs/when",
-          "x-default": "earlier-rule-value"
+          "x-nw-default": "earlier-rule-value"
         },
         "then": {
           "description": "What the rule does, as rule-kit/v3 then says it; looks naming a look by word or id is rule-kit's, and a look given as properties of the rule's own, or onBlock, is Designer's own action under product (actions). An empty then switches the rule off. Left out, a rule overriding one of the same id earlier in the same rules list keeps that one's, the earlier entries of the id merged in order; a new rule without it is not used, so a later entry of its id is a new rule again (src/cli/internal/definitions/styles.go:563-636).",
           "$ref": "../../rule-kit/v3/defs.schema.json#/$defs/then",
-          "x-default": "earlier-rule-value"
+          "x-nw-default": "earlier-rule-value"
         }
       },
       "required": [
@@ -4044,7 +4044,7 @@
             "description": "A resource's id.",
             "$ref": "#/$defs/resourceId"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -4077,7 +4077,7 @@
             "null"
           ],
           "minLength": 1,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "additionalProperties": false
@@ -4120,7 +4120,7 @@
                 "description": "One request field.",
                 "type": "string"
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             },
             "components": {
               "description": "Per block id, the fields whose values are invented.",
@@ -4137,7 +4137,7 @@
                 "description": "A block's id.",
                 "$ref": "#/$defs/resourceId"
               },
-              "x-missing": "none"
+              "x-nw-missing": "none"
             }
           },
           "additionalProperties": false
@@ -4176,17 +4176,17 @@
         "role": {
           "description": "A block's role, its place.role, as written; absent when unstated.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "severity": {
           "description": "Its state.severity; absent when unstated.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "status": {
           "description": "Its state.status; absent when unstated, as unstated differs from open.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "tags": {
           "description": "Its metadata.tags.",
@@ -4203,7 +4203,7 @@
             "description": "One line.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "views": {
           "description": "The views it is drawn in, its place.views; absent when unstated, which draws it in every view that draws its kind.",
@@ -4212,7 +4212,7 @@
             "description": "One view's name.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "where": {
           "description": "Where it is described, its source.where.",
@@ -4225,22 +4225,22 @@
         "group": {
           "description": "The id of the group it sits in, whose title board groups gives (defs group label); absent outside any group.",
           "$ref": "#/$defs/resourceId",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "release": {
           "description": "A block's release, its place.release; absent when unstated.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "start": {
           "description": "Present and true on a block where reading begins.",
           "const": true,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "implements": {
           "description": "Where its code is, its code.implements.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "operations": {
           "description": "What a block must expose, its contract.operations.",
@@ -4249,7 +4249,7 @@
             "description": "One operation.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "reads": {
           "description": "The fields a handler consumes, its contract.reads.",
@@ -4258,7 +4258,7 @@
             "description": "One field.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "writes": {
           "description": "The fields a handler changes, its contract.writes.",
@@ -4267,17 +4267,17 @@
             "description": "One field.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "probe": {
           "description": "A command that proves the block works, its code.probe; run only when asked.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "service": {
           "description": "The service name matched against a trace's spans, its code.service.",
           "type": "string",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "body": {
           "description": "Its description, as written; empty when it has none.",
@@ -4310,7 +4310,7 @@
                 "description": "The sides it leaves and reaches its boxes by, as <from>-<to>, when someone set them.",
                 "type": "string",
                 "pattern": "^[lrtb]-[lrtb]$",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "badge": {
                 "description": "The Link's badge, when its file writes one with text.",
@@ -4324,14 +4324,14 @@
                   "description": {
                     "description": "What the badge means, for people.",
                     "type": "string",
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   }
                 },
                 "required": [
                   "text"
                 ],
                 "additionalProperties": false,
-                "x-missing": "none"
+                "x-nw-missing": "none"
               }
             },
             "required": [
@@ -4377,7 +4377,7 @@
             "in"
           ],
           "additionalProperties": false,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "notes": {
           "description": "What the reader could not place on it, in words for people, so an unknown value is said and not dropped; absent when nothing.",
@@ -4386,7 +4386,7 @@
             "description": "One note.",
             "type": "string"
           },
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "required": [
@@ -4433,7 +4433,7 @@
         "color": {
           "description": "The label's colour, drawn as its fill with the text in contrast. Left out, it inherits the colour of the text of whichever box wears it (text-color), which no colour written out says, so a reader fills nothing here on purpose: missing reads as inherit, the same as another missing colour and never as a colour written out (src/cli/internal/definitions/resolve.go:230-236, drawnLabels).",
           "$ref": "#/$defs/colorName",
-          "x-default": "box-text-color"
+          "x-nw-default": "box-text-color"
         }
       },
       "required": [
@@ -4499,12 +4499,12 @@
         "width": {
           "description": "The box's width; present only when its size changed (what is size).",
           "type": "number",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "height": {
           "description": "The box's height; present only when its size changed (what is size).",
           "type": "number",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "additionalProperties": false
@@ -4531,7 +4531,7 @@
               "$ref": "#/$defs/elementStyles"
             }
           ],
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "onBlock": {
           "description": "Whether what the rule matches shows on the blocks it is attached to: shown or hidden, the last rule to say it winning, shown when none does; it exists so which findings a block shows is the design's own rule, not code (blockFindings). It is read for the board as a whole, not per view, so a rule whose given names a view, or whose when names a page fact or an event, does not decide it. Left out: the rule says nothing of it.",
@@ -4539,7 +4539,7 @@
             "shown",
             "hidden"
           ],
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "additionalProperties": false
@@ -4552,13 +4552,13 @@
           "description": "When, as an RFC 3339 time. Left out: not known.",
           "type": "string",
           "format": "date-time",
-          "x-missing": "none"
+          "x-nw-missing": "none"
         },
         "by": {
           "description": "Who, as Designer names them (the actor its change log keeps). Left out: no one is named.",
           "type": "string",
           "minLength": 1,
-          "x-missing": "none"
+          "x-nw-missing": "none"
         }
       },
       "additionalProperties": false

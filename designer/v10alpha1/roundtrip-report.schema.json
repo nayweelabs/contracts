@@ -57,13 +57,13 @@
                     "description": "Why not, an open word programs decide by (G-STACK-15); present exactly when ok is false. Known words: refused: e-designer would not write it again, or could not read it back; changed: it came back different from what was written.",
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9_]*$",
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "says": {
                     "description": "The same for people; present exactly when reason is. Programs never decide by it.",
                     "type": "string",
                     "minLength": 1,
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   }
                 },
                 "required": [

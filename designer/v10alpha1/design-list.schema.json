@@ -49,7 +49,7 @@
               "purpose": {
                 "description": "What the design counts as, a word of the purpose list: the one design.yml states, or the default (reference) when it states none, so a reader can treat every design by its purpose. Present exactly when the design reads, since only then is the purpose known.",
                 "type": "string",
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "purpose_set": {
                 "description": "True when design.yml states the purpose; false when it is only the default. A reader can show it as not set, as get design does with reference (not set). Present exactly when the design reads.",
@@ -72,13 +72,13 @@
                   "distributed",
                   "single"
                 ],
-                "x-missing": "none"
+                "x-nw-missing": "none"
               },
               "unreadable": {
                 "description": "Why the design's design.yml cannot be read, or why the design cannot be read at all; present only then. Such a row names no purpose, since a default would claim what nobody knows, so a reader still lists the design and shows why it is unavailable.",
                 "type": "string",
                 "minLength": 1,
-                "x-missing": "none"
+                "x-nw-missing": "none"
               }
             },
             "additionalProperties": false,

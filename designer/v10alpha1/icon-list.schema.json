@@ -63,7 +63,7 @@
                         "description": "The design's file, relative to the design, such as icons/queue.svg; absent for a built-in icon.",
                         "type": "string",
                         "pattern": "^icons/[a-z][a-z0-9-]*\\.(svg|png)$",
-                        "x-missing": "none"
+                        "x-nw-missing": "none"
                       }
                     },
                     "required": [

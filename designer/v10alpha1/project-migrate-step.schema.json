@@ -28,13 +28,13 @@
       "description": "The id of the design the step or refusal is about; left out for the run's one write and for what is about the whole run.",
       "type": "string",
       "minLength": 1,
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "step": {
       "description": "Always on a step: the step's name inside its design, an open word a page draws by: check, each design's check and plan; links, layout, design files, styles and rules, the steps each planned design runs, in this order, rules (since designer/v9) moving definitions.yml's rules and every other file from design/v6 to design/v7 after styles has written its rules in design/v6's form; writing, the one write of the whole run. On a refusal, the step that was being worked when the run stopped.",
       "type": "string",
       "minLength": 1,
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "files": {
       "description": "How many files the step has to write, said before it runs and again once it has; on done, how many files the run wrote, a file two steps write counted once. Left out when none.",
@@ -53,7 +53,7 @@
         "waits",
         "checked"
       ],
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "tookMs": {
       "description": "How long a finished step took, in milliseconds, so a page shows a slow step as the terminal does. Left out when it took less than one.",
@@ -70,19 +70,19 @@
     "code": {
       "description": "Always on refused, and only there: the code a program decides by (G-STACK-15), designer's own outcome code the refusal carries (codes.json), the word contracts ReasonOf maps to its problem/v2 type and reason, such as unsupported_form, a file in a form newer than this nw-designer reads, or invalid. An open word, never the text.",
       "$ref": "../../problem/v3/problem.schema.json#/properties/reason",
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "file": {
       "description": "On refused, the file the problem names, by its path inside its design, when it names one.",
       "type": "string",
       "minLength": 1,
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "why": {
       "description": "On refused, the words of the problem that stopped the step, for a person, when it has them.",
       "type": "string",
       "minLength": 1,
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "next": {
       "description": "Always on refused: what the refusal asks of the person: update, a newer nw-designer reads the design (the code is unsupported_form); fix, the file the refusal names.",
@@ -91,7 +91,7 @@
         "update",
         "fix"
       ],
-      "x-missing": "none"
+      "x-nw-missing": "none"
     },
     "said": {
       "description": "Only on done: every code the run said, in every design, one entry per code with how many times it was said and its plain sentence, as the page shows them; the same entries as the upgrade's report says (designer/v7 designer.project.upgraded). Left out when nothing was said.",
@@ -99,7 +99,7 @@
       "items": {
         "$ref": "designer.project.upgraded.schema.json#/allOf/1/properties/data/properties/said/items"
       },
-      "x-missing": "none"
+      "x-nw-missing": "none"
     }
   },
   "allOf": [

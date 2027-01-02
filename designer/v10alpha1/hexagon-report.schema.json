@@ -49,13 +49,13 @@
                   "flow": {
                     "description": "The id of the flow it was found in; absent when it is about the declaration.",
                     "$ref": "defs.schema.json#/$defs/resourceId",
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "step": {
                     "description": "The step that carries it, when one does.",
                     "type": "string",
                     "minLength": 1,
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   },
                   "blocks": {
                     "description": "The blocks involved, so a board can light them.",
@@ -74,7 +74,7 @@
                     "description": "Present only on a rule that did not run: the declaration that would let it.",
                     "type": "string",
                     "minLength": 1,
-                    "x-missing": "none"
+                    "x-nw-missing": "none"
                   }
                 },
                 "required": [
