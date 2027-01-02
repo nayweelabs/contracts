@@ -369,7 +369,7 @@ func TestDesignerV2TakesMankitsAnswers(t *testing.T) {
 	}
 }
 
-// designer/app/v10alpha1 takes mankit's answers as v9 does: its ConfigCheck is mankit/v5's and its ConfigList mankit/v6's, so DesignerSchema names a file that is in FS for each (Leonardo's review of contracts#427).
+// designer/app/v10alpha1 takes mankit's answers as v9 does: its ConfigCheck is mankit/v5's and its ConfigList mankit/v6's, so DesignerSchema names a file that is in FS for each (D1506).
 func TestDesignerV10alpha1TakesMankitsAnswersAsV9(t *testing.T) {
 	for kind, want := range map[string]string{
 		"ConfigCheck": "mankit/v5/config-check.schema.json",
