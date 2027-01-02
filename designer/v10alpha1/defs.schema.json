@@ -1472,14 +1472,47 @@
                   "description": "How the thing asks to be drawn, beside what the rules give it: its own looks (styles) and its own animation (animation); written by the design's user, so only these two are checked here.",
                   "properties": {
                     "styles": {
-                      "description": "The thing's own looks and properties, as elementStyles says; an item of properties of its own never says pulse, as a thing moves by naming an animation.",
+                      "description": "The thing's own looks and properties, as elementStyles says; an item of properties of its own never says pulse, as a thing moves by naming an animation, and since designer/v10alpha1 never says fill, border-color or border-style, which moved into the box's look: the look the box wears as its own pick, an item of this list by built-in word or custom id (owner D1128).",
                       "items": {
-                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse.",
+                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse, fill, border-color or border-style. pulse is gone as a thing moves by naming an animation (D671, D672). fill, border-color and border-style moved into the box's look (owner D1128): nw-designer project migrate makes a look of them and the box wears it as its own pick, a look item of this list; the other own parts stay as designer/v9 has them. Each of the three keeps its x-nw-removed note (CT-RULE-1): by look, the look the box wears as its own pick, in designer/v10alpha1. Alpha data needs no upgrade step (CT-RULE-3), so contracts has none.",
                         "not": {
                           "type": "object",
-                          "required": [
-                            "pulse"
+                          "anyOf": [
+                            {
+                              "required": [
+                                "pulse"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "fill"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "border-color"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "border-style"
+                              ]
+                            }
                           ]
+                        },
+                        "x-nw-removed": {
+                          "fill": {
+                            "by": "look",
+                            "in": "designer/v10alpha1"
+                          },
+                          "border-color": {
+                            "by": "look",
+                            "in": "designer/v10alpha1"
+                          },
+                          "border-style": {
+                            "by": "look",
+                            "in": "designer/v10alpha1"
+                          }
                         }
                       },
                       "x-missing": "none"
