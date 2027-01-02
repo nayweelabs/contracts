@@ -1,5 +1,5 @@
 {
-  "apiVersion": "naywee/designer/design/v7",
+  "apiVersion": "naywee/designer/design/v8alpha1",
   "kind": "Definitions",
   "metadata": {"id": "definitions"},
   "spec": {

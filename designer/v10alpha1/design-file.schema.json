@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/designer/v10alpha1/design-file.schema.json",
   "title": "DesignFile",
-  "description": "A design's design.yml in the form naywee/designer/design/v7: designer/v4's design-file (designer/v4/design-file.schema.json), its kind and each spec field referred to there, on the design/v5 document (designer/v6 defs.schema.json), but its board's spacing describes only the dials rings and tidy, as margin and padding took the others. layout.yml stays designer/v4's layout-file (layout/v2). In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7). In designer/v9 the form naywee/designer/design/v7: its metadata may say created and changed (defs stamp), and the rules the design reads say given, when and then as rule-kit/v3 does (definitions-file).",
+  "description": "A design's design.yml in the form naywee/designer/design/v8alpha1: designer/v4's design-file (designer/v4/design-file.schema.json), its kind and each spec field referred to there, on the design/v5 document (designer/v6 defs.schema.json), but its board's spacing describes only the dials rings and tidy, as margin and padding took the others. layout.yml stays designer/v4's layout-file (layout/v2). In designer/v8 the same shape, each optional field saying what a reader uses when it is missing (CT-RULE-7). In designer/v9 the form naywee/designer/design/v7: its metadata may say created and changed (defs stamp), and the rules the design reads say given, when and then as rule-kit/v3 does (definitions-file).",
   "allOf": [
     {
       "$ref": "defs.schema.json#/$defs/document"

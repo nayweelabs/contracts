@@ -468,8 +468,30 @@
                     "const": true
                   },
                   "styles": {
-                    "description": "The styles the thing names itself. Left open: designer/v10alpha1 refuses no own part yet, stored or answered (D1516, CT-RULE-8). A box not yet migrated draws its own fill, border-color and border-style as before (owner D-LOOK-9), so the answer still says them and the page can offer Make a look of them or Remove them.",
-                    "$ref": "#/$defs/elementStyles"
+                    "description": "The styles the thing names itself, as its own ui-design.styles says them: since designer/v10alpha1 an item of properties of its own never says fill, border-color or border-style, as the stored design form design/v8alpha1 never does. Each version expects its own schema, so a design is migrated before use: nw-designer project migrate makes one look for each distinct set of own colours, based on the look the box wears, and the box wears it as its own pick (owner D1128, D1136).",
+                    "$ref": "#/$defs/elementStyles",
+                    "items": {
+                      "not": {
+                        "type": "object",
+                        "anyOf": [
+                          {
+                            "required": [
+                              "fill"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "border-color"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "border-style"
+                            ]
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 "required": [
@@ -1370,8 +1392,8 @@
       "type": "object",
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/design/v7, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
-          "const": "naywee/designer/design/v7"
+          "description": "Always naywee/designer/design/v8alpha1, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+          "const": "naywee/designer/design/v8alpha1"
         },
         "kind": {
           "description": "The resource's kind, a built-in kind or one the design declares.",
@@ -1562,39 +1584,46 @@
                   "description": "How the thing asks to be drawn, beside what the rules give it: its own looks (styles) and its own animation (animation); written by the design's user, so only these two are checked here.",
                   "properties": {
                     "styles": {
-                      "description": "The thing's own looks and properties, as elementStyles says; an item of properties of its own never says pulse, as a thing moves by naming an animation. Its own fill, border-color and border-style are going, to be moved into the box's look: the look the box wears as its own pick, an item of this list by built-in word or custom id (owner D1128). designer/v10alpha1 still reads and draws them and refuses none of them; a later version refuses them once boxes have moved (CT-RULE-8, D1516).",
+                      "description": "The thing's own looks and properties, as elementStyles says; an item of properties of its own never says pulse, as a thing moves by naming an animation, and since designer/v10alpha1 never says fill, border-color or border-style, which moved into the box's look: the look the box wears as its own pick, an item of this list by built-in word or custom id (owner D1128).",
                       "items": {
-                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse, as a thing moves by naming an animation (D671, D672). fill, border-color and border-style of its own are going (owner D1128, D1516): designer/v10alpha1 still reads and draws them, nw-designer project migrate makes a look of them and the box wears it as its own pick, a look item of this list, and a later version refuses them once boxes have moved (CT-RULE-8). The other own parts stay as designer/v9 has them. Each of the three is marked deprecated with x-nw-replaced by look: its value moves into a look, not into one key, and x-nw-removed goes on them only in the later version that refuses them (CT-RULE-1, D1517). The design files stay design/v7's, so there is no upgrade step (CT-RULE-3).",
+                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse, fill, border-color or border-style. pulse is gone as a thing moves by naming an animation (D671, D672). fill, border-color and border-style moved into the box's look (owner D1128): nw-designer project migrate makes one look for each distinct set of own colours, based on the look the box wears, and the box wears it as its own pick (D1136), a look item of this list; the other own parts stay as designer/v9 has them. Each of the three keeps its x-nw-removed note (CT-RULE-1): by look, the look the box wears as its own pick, in designer/v10alpha1. Alpha data needs no upgrade step (CT-RULE-3), so contracts has none.",
                         "not": {
                           "type": "object",
-                          "required": [
-                            "pulse"
+                          "anyOf": [
+                            {
+                              "required": [
+                                "pulse"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "fill"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "border-color"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "border-style"
+                              ]
+                            }
                           ]
                         },
-                        "properties": {
+                        "x-nw-removed": {
                           "fill": {
-                            "description": "Going (deprecated, CT-RULE-1): still read and drawn in designer/v10alpha1; its value moves into the box's look, the look the box wears as its own pick, which nw-designer project migrate makes of it (owner D1128, D1517).",
-                            "deprecated": true,
-                            "x-nw-missing": "none",
-                            "x-nw-replaced": {
-                              "by": "look"
-                            }
+                            "by": "look",
+                            "in": "designer/v10alpha1"
                           },
                           "border-color": {
-                            "description": "Going (deprecated, CT-RULE-1): still read and drawn in designer/v10alpha1; its value moves into the box's look, the look the box wears as its own pick, which nw-designer project migrate makes of it (owner D1128, D1517).",
-                            "deprecated": true,
-                            "x-nw-missing": "none",
-                            "x-nw-replaced": {
-                              "by": "look"
-                            }
+                            "by": "look",
+                            "in": "designer/v10alpha1"
                           },
                           "border-style": {
-                            "description": "Going (deprecated, CT-RULE-1): still read and drawn in designer/v10alpha1; its value moves into the box's look, the look the box wears as its own pick, which nw-designer project migrate makes of it (owner D1128, D1517).",
-                            "deprecated": true,
-                            "x-nw-missing": "none",
-                            "x-nw-replaced": {
-                              "by": "look"
-                            }
+                            "by": "look",
+                            "in": "designer/v10alpha1"
                           }
                         }
                       },

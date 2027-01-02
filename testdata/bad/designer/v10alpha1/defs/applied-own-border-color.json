@@ -1,9 +1,9 @@
 {
   "elementStyle": {
     "style": {
-      "fill": "good",
+      "fill": "panel",
       "border-color": "warn",
-      "border-style": "solid",
+      "border-style": "dashed",
       "border-width": "normal",
       "text-color": "ink",
       "fade": "none",
@@ -11,6 +11,12 @@
       "padding": "none"
     },
     "applied": [
+      {
+        "rule": "blocks-plain",
+        "styles": [
+          "plain"
+        ]
+      },
       {
         "rule": "risks-stand-out",
         "styles": [
@@ -20,10 +26,9 @@
       {
         "own": true,
         "styles": [
+          "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
           {
-            "fill": "good",
-            "border-color": "warn",
-            "border-style": "solid"
+            "border-color": "warn"
           }
         ]
       }
@@ -34,20 +39,25 @@
         "own": true
       },
       "border-color": {
-        "own": true
+        "look": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+        "own": true,
+        "animation": {
+          "id": "glow",
+          "rule": "risks-stand-out"
+        }
       },
       "border-style": {
-        "own": true
+        "look": "kind-risk",
+        "rule": "risks-stand-out"
+      },
+      "text-color": {
+        "look": "kind-risk",
+        "rule": "risks-stand-out"
       }
     },
     "ruleLook": {
       "rule": "risks-stand-out",
       "look": "kind-risk"
-    },
-    "lookFrom": {
-      "look": "kind-risk",
-      "source": "rule",
-      "rule": "risks-stand-out"
     },
     "marginPx": 21,
     "paddingPx": 0

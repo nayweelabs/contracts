@@ -1,7 +1,7 @@
 {
   "apiVersion": "naywee/designer/app/v10alpha1",
   "data": {
-    "apiVersion": "naywee/designer/design/v7",
+    "apiVersion": "naywee/designer/design/v8alpha1",
     "colors": {
       "ink": {
         "dark": "#e8ecf2",

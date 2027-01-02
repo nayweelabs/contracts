@@ -45,8 +45,8 @@
               }
             },
             "to": {
-              "description": "The design form the project's designs are in now, the one this contract writes (naywee/designer/design/v7): a design form, not a designer contract version.",
-              "const": "naywee/designer/design/v7"
+              "description": "The design form the project's designs are in now, the one this contract writes (naywee/designer/design/v8alpha1): a design form, not a designer contract version.",
+              "const": "naywee/designer/design/v8alpha1"
             },
             "said": {
               "description": "Each thing the upgrade said, one entry per code, in the order first said, so the Console builds its line from it and a program learns it too; empty when there was nothing to say.",
