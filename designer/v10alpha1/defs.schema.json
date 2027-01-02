@@ -1564,25 +1564,37 @@
                     "styles": {
                       "description": "The thing's own looks and properties, as elementStyles says; an item of properties of its own never says pulse, as a thing moves by naming an animation. Its own fill, border-color and border-style are going, to be moved into the box's look: the look the box wears as its own pick, an item of this list by built-in word or custom id (owner D1128). designer/v10alpha1 still reads and draws them and refuses none of them; a later version refuses them once boxes have moved (CT-RULE-8, D1516).",
                       "items": {
-                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse, as a thing moves by naming an animation (D671, D672). fill, border-color and border-style of its own are going (owner D1128, D1516): designer/v10alpha1 still reads and draws them, nw-designer project migrate makes a look of them and the box wears it as its own pick, a look item of this list, and a later version refuses them once boxes have moved (CT-RULE-8). The other own parts stay as designer/v9 has them. Each of the three has its x-nw-removed note: by look, the look the box wears as its own pick. The design files stay design/v7's, so there is no upgrade step (CT-RULE-3).",
+                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse, as a thing moves by naming an animation (D671, D672). fill, border-color and border-style of its own are going (owner D1128, D1516): designer/v10alpha1 still reads and draws them, nw-designer project migrate makes a look of them and the box wears it as its own pick, a look item of this list, and a later version refuses them once boxes have moved (CT-RULE-8). The other own parts stay as designer/v9 has them. Each of the three is marked deprecated with x-nw-replaced by look: its value moves into a look, not into one key, and x-nw-removed goes on them only in the later version that refuses them (CT-RULE-1, D1517). The design files stay design/v7's, so there is no upgrade step (CT-RULE-3).",
                         "not": {
                           "type": "object",
                           "required": [
                             "pulse"
                           ]
                         },
-                        "x-nw-removed": {
+                        "properties": {
                           "fill": {
-                            "by": "look",
-                            "in": "designer/v10alpha1"
+                            "description": "Going (deprecated, CT-RULE-1): still read and drawn in designer/v10alpha1; its value moves into the box's look, the look the box wears as its own pick, which nw-designer project migrate makes of it (owner D1128, D1517).",
+                            "deprecated": true,
+                            "x-nw-missing": "none",
+                            "x-nw-replaced": {
+                              "by": "look"
+                            }
                           },
                           "border-color": {
-                            "by": "look",
-                            "in": "designer/v10alpha1"
+                            "description": "Going (deprecated, CT-RULE-1): still read and drawn in designer/v10alpha1; its value moves into the box's look, the look the box wears as its own pick, which nw-designer project migrate makes of it (owner D1128, D1517).",
+                            "deprecated": true,
+                            "x-nw-missing": "none",
+                            "x-nw-replaced": {
+                              "by": "look"
+                            }
                           },
                           "border-style": {
-                            "by": "look",
-                            "in": "designer/v10alpha1"
+                            "description": "Going (deprecated, CT-RULE-1): still read and drawn in designer/v10alpha1; its value moves into the box's look, the look the box wears as its own pick, which nw-designer project migrate makes of it (owner D1128, D1517).",
+                            "deprecated": true,
+                            "x-nw-missing": "none",
+                            "x-nw-replaced": {
+                              "by": "look"
+                            }
                           }
                         }
                       },
