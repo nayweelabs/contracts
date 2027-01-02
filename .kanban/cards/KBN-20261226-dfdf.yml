@@ -6,7 +6,7 @@ metadata:
   created_at: 2026-12-25T23:34:36.901Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: done
+  column: in-progress
   order: 0.5
   summary: 'MVP Rules: given / when / then, the contracts steps'
   tags: [epic, 'mvp:rules-gwt', 'product:contracts']
@@ -32,10 +32,14 @@ spec:
     - 1.3 Designer v9: rules point to rule-kit/v3, metadata and change event (KBN-20261226-a774)
     - 1.4 Release contracts with 1.1 to 1.3, 1.1b to 1.1e included (KBN-20261226-52cd)
 
+    Reopened 2 Jan 2027 (jarvis D1542, D1543): the first epic went to main through contracts#337 and was deleted. The epic branch is made again from main (afd007d9) for one more step:
+    - The rule files: designer/v10alpha2 + design/v8alpha2, rules and markers in rule/<id>.yml, and designer/v10alpha1 dropped (D1165, D1531, D1542). Its step card comes with its step PR.
+
     The epic branch is `epic/rules-gwt`. A step PR merges into it after an independent review and green CI. The epic goes to main with the owner.
 
     ## Done when
 
+    - [ ] The v10alpha2 step card is Done, and the epic merges to main again with the owner.
     - [x] Every card of the steps above is Done, and the epic merges to main with the owner through contracts#337; the release workflow cuts v2.38.0 when it merges. No new major.
 
   features:
@@ -63,6 +67,10 @@ spec:
       what: 'Step 1.1h: v9 upgrade knows carried findings'
     - id: rule-v9-audit
       what: 'Step 1.1i: audit fixes before 1.4'
+    - id: designer-v10alpha2
+      what: 'The rule files: designer/v10alpha2 + design/v8alpha2'
   lifecycle:
     done_at: 2026-12-28T15:00:09.798Z
     done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    active_at: 2027-01-02T19:48:17.880Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
