@@ -29,8 +29,7 @@
               "type": "array",
               "items": {
                 "description": "One contract version the app serves, such as v1.",
-                "type": "string",
-                "pattern": "^v[0-9]+$"
+                "$ref": "../../apiversion/v3/version.schema.json#/$defs/version"
               },
               "minItems": 1,
               "uniqueItems": true

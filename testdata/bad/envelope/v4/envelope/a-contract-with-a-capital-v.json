@@ -1,0 +1,14 @@
+{
+  "apiVersion": "naywee/designer/app/v3",
+  "kind": "Greeting",
+  "source": {
+    "name": "example",
+    "app": "example",
+    "version": "2.0.0",
+    "contract": "V3"
+  },
+  "data": {
+    "text": "hello"
+  },
+  "errors": []
+}

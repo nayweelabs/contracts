@@ -47,6 +47,7 @@ The rules and the layout of the folders are in `constitution/tech-stack.md`; the
 - `upgrade.go`: the steps that upgrade an answer from one version to the next (CT-RULE-3), one Go function `Upgrade<Kind>` per step, such as `UpgradeEnvelope` from envelope/v1 to envelope/v2. Each is tested by pairs in `testdata/upgrade/<dir>/<from>-<to>/`. Go only for now, as the readers that mix versions are Go.
 - `apiversion/v2/`: the one live table of every apiVersion form; what a row means is its schema, `forms.schema.json`.
 - `apiversion/v1/`: the table as released in v2.7.0, kept and never updated.
+- `apiversion/v3/version.schema.json`: the one home of a contract version's name, such as `v3`, `v3alpha1` or `v3beta2` (CT-RULE-1), and of the apiVersion forms built on it; every schema field that holds one points to it by `$ref`, and the Go exports `VersionForm` and `ApiVersionForm` are tested against it.
 
 An answer has five fields: `apiVersion`, `kind`, `ran`, `data` and `errors`. `ran` says where it came from: the name, the app, its version and the contract version. A reader asks for a version with `--contract v1` or the `Accept-Contract: v1` header. An app that cannot answer it gives the error `unsupported_contract` and lists the versions it supports. In envelope/v2, `ran` is `source`, and that error is a Problem of type `unsupported_contract`; the app's version answer lists the versions it serves.
 
@@ -100,7 +101,8 @@ The tests check that:
 - every file in `testdata/good/` meets its schema: the shapes a schema takes beyond its one sample;
 - every upgrade pair in `testdata/upgrade/<dir>/<from>-<to>/` (`<case>.<from>.json` and `<case>.<to>.json`) is a sample of the older version and the sample of the newer one its upgrade step makes, no file is without its partner, and every `<case>.refused.json` is refused by the step;
 - the apiVersion table lists each form once, and each old form in one row only; a row with old forms has its upgrade command;
-- the closure of every schema holds every schema its `$ref`s name.
+- the closure of every schema holds every schema its `$ref`s name;
+- no schema but `apiversion/v3/version.schema.json` writes a contract version's name by its own pattern, and `VersionForm` and `ApiVersionForm` equal its definitions.
 
 ## License
 

@@ -1,0 +1,14 @@
+{
+  "apiVersion": "elderlygate/example/app/v2alpha1",
+  "kind": "Greeting",
+  "ran": {
+    "name": "example",
+    "app": "example",
+    "version": "1.0.0",
+    "contract": "v2alpha1"
+  },
+  "data": {
+    "text": "hello"
+  },
+  "errors": []
+}

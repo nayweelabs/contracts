@@ -13,8 +13,7 @@
   "properties": {
     "apiVersion": {
       "description": "The form the error is in, as <org>/<app>/<family>/v<n>. An error carries its own version like everything an app answers, so it can be read even on its own (ADR-S15).",
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+      "$ref": "../../apiversion/v3/version.schema.json#/$defs/apiVersion"
     },
     "kind": {
       "description": "Always Error, so an error is told apart from every other kind, even outside an answer (ADR-S15).",
@@ -58,8 +57,7 @@
       "type": "array",
       "items": {
         "description": "One contract version the app answers, such as v1.",
-        "type": "string",
-        "pattern": "^v[0-9]+$"
+        "$ref": "../../apiversion/v3/version.schema.json#/$defs/version"
       },
       "minItems": 1,
       "uniqueItems": true

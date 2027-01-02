@@ -14,8 +14,7 @@
   "properties": {
     "apiVersion": {
       "description": "The form the answer is in, as <org>/<app>/<family>/v<n>. Everything an app answers carries a version, so a reader knows which schema to read it by before reading anything else (ADR-S15).",
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+      "$ref": "../../apiversion/v3/version.schema.json#/$defs/apiVersion"
     },
     "kind": {
       "description": "The kind of answer, such as BlockList or Version. With apiVersion it names the schema the data meets, so a reader never guesses the data's shape (ADR-S15).",
@@ -49,8 +48,7 @@
         },
         "contract": {
           "description": "The contract version the answer is in.",
-          "type": "string",
-          "pattern": "^v[0-9]+$"
+          "$ref": "../../apiversion/v3/version.schema.json#/$defs/version"
         }
       },
       "additionalProperties": false
