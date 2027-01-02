@@ -38,6 +38,9 @@
     ],
     "rules": [],
     "parts": {
+      "fade": {
+        "own": true
+      },
       "fill": {
         "look": "kind-risk",
         "rule": "risks-stand-out",

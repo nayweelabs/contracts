@@ -38,6 +38,9 @@
     ],
     "rules": [],
     "parts": {
+      "fade": {
+        "own": true
+      },
       "fill": {
         "own": false
       },

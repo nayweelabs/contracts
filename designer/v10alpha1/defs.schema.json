@@ -6,15 +6,15 @@
   "x-nw-removed": {
     "spec.ui-design.styles.fill": {
       "by": "spec.ui-design.styles",
-      "in": "designer/v10alpha1"
+      "in": "v10alpha1"
     },
     "spec.ui-design.styles.border-color": {
       "by": "spec.ui-design.styles",
-      "in": "designer/v10alpha1"
+      "in": "v10alpha1"
     },
     "spec.ui-design.styles.border-style": {
       "by": "spec.ui-design.styles",
-      "in": "designer/v10alpha1"
+      "in": "v10alpha1"
     }
   },
   "type": "object",
@@ -1601,7 +1601,7 @@
                     "styles": {
                       "description": "The thing's own looks and properties, as elementStyles says; an item of properties of its own never says pulse, as a thing moves by naming an animation, and since designer/v10alpha1 never says fill, border-color or border-style, which moved into the box's look: the look the box wears as its own pick, an item of this list by built-in word or custom id (owner D1128).",
                       "items": {
-                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse, fill, border-color or border-style. pulse is gone as a thing moves by naming an animation (D671, D672). fill, border-color and border-style moved into the box's look (owner D1128): nw-designer project migrate makes one look for each distinct set of own colours, based on the look the box wears, and the box wears it as its own pick (D1136), a look item of this list; the other own parts stay as designer/v9 has them. Each of the three keeps an x-nw-removed note in this document's root map (CT-RULE-1), by its dotted name spec.ui-design.styles.<part>: by spec.ui-design.styles, the list whose look item, the box's own pick, takes its place, in designer/v10alpha1. Alpha data needs no upgrade step (CT-RULE-3), so contracts has none.",
+                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse, fill, border-color or border-style. pulse is gone as a thing moves by naming an animation (D671, D672). fill, border-color and border-style moved into the box's look (owner D1128): nw-designer project migrate makes one look for each distinct set of own colours, based on the look the box wears, and the box wears it as its own pick (D1136), a look item of this list; the other own parts stay as designer/v9 has them. Each of the three keeps an x-nw-removed note in defs.schema.json's root x-nw-removed map (CT-RULE-1), by its dotted name spec.ui-design.styles.<part>: by spec.ui-design.styles, the list whose look item, the box's own pick, takes its place, in v10alpha1. Alpha data needs no upgrade step (CT-RULE-3), so contracts has none.",
                         "not": {
                           "type": "object",
                           "anyOf": [

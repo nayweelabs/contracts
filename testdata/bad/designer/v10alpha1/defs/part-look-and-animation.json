@@ -35,6 +35,9 @@
     ],
     "rules": [],
     "parts": {
+      "fade": {
+        "own": true
+      },
       "fill": {
         "look": "kind-block",
         "animation": {
