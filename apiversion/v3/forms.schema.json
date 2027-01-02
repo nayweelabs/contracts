@@ -12,8 +12,7 @@
   "properties": {
     "apiVersion": {
       "description": "The form the table is in, as <org>/<app>/<family>/v<n>. The table carries a version like everything written down (ADR-S15).",
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+      "$ref": "version.schema.json#/$defs/apiVersion"
     },
     "kind": {
       "description": "Always ApiVersionForms, the kind of this table.",
@@ -35,8 +34,7 @@
         "properties": {
           "new": {
             "description": "The form an app writes now, as <org>/<app>/<family>/v<n>: the family names what holds the files, usually the folder or collection they live in (design, board, queue, log); the kind names one item in it. An app's answers keep the family app.",
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+            "$ref": "version.schema.json#/$defs/apiVersion"
           },
           "old": {
             "description": "The old forms this one replaces: three parts as written before the org form, like core/design/v2, or an earlier version of the org form, like elderlygate/designer/design/v2. A reader that meets an old form finds the row whose old list holds it.",
@@ -45,8 +43,7 @@
             "uniqueItems": true,
             "items": {
               "description": "One old form, three parts as written before the org form, or four parts as <org>/<app>/<family>/v<n>.",
-              "type": "string",
-              "pattern": "^([a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+              "$ref": "version.schema.json#/$defs/apiVersionOrOld"
             },
             "x-missing": "none"
           },

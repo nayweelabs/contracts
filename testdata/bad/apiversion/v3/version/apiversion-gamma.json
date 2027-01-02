@@ -1,0 +1,6 @@
+{
+  "version": "v3alpha1",
+  "apiVersion": "naywee/designer/design/v8gamma1",
+  "apiVersionOrOld": "app/kanban/v1",
+  "headerApiVersion": "naywee/designer/design/v6"
+}

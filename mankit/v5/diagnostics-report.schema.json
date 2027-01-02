@@ -434,9 +434,8 @@
             ],
             "properties": {
               "form": {
-                "description": "The form of this product's facts, as <org>/<app>/<family>/v<n>, such as naywee/acme-app/diagnose-facts/v1, so a reader knows which fields to expect and the product can change them in a new form.",
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+                "description": "The form of this product's facts, as <org>/<app>/<family>/v<n>, such as naywee/acme-app/diagnose-facts/v1 or a draft /v1alpha1 (apiversion/v3 version), so a reader knows which fields to expect and the product can change them in a new form.",
+                "$ref": "../../apiversion/v3/version.schema.json#/$defs/apiVersion"
               }
             }
           }

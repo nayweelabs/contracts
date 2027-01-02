@@ -1,0 +1,39 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20270102-8a1d
+  title: 'Versioning S2: version names in one place'
+  created_at: 2027-01-02T07:13:28.583Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: done
+  order: 0.5
+  tags: [feature, 'mvp:versioning']
+  work:
+    agent: claude-opus-5-5
+    branch: feat/versioning/version-names
+  description: |
+    ## Why
+
+    This is MVP Versioning (card KBN-20270101-a366 on the constitution board), step S2, the contracts half. It follows plan D1420 (https://claude.ai/artifact/FLBdHYgohkoJJPAHMLYR5s) and the rules CT-RULE-1 and CT-RULE-8 (contracts#424). Contract versions get drafts named `vNalphaM` and `vNbetaM`, and the rule for a version name lives in one place: contracts.
+
+    ## What
+
+    - One schema definition of a contract version name, `v[0-9]+((alpha|beta)[0-9]+)?`, in a new schema file in `apiversion/v3/`. The pattern only widens, so every name that was valid before stays valid.
+    - That definition also holds the apiVersion form `<org>/<app>/<family>/<version>`.
+    - Every schema field that holds a contract version, or an apiVersion, points to it: the envelopes, error, version, the apiversion forms and the rest. Release tags (`vX.Y.Z`) are not touched.
+    - One Go export, `contracts.VersionForm`, and the apiVersion form `contracts.APIVersionForm` built from it. A test checks both against the schema definition.
+    - Samples and test data, good and bad, for alpha and beta names.
+
+    ## Out
+
+    - mankit drops its copies and builds from these exports: mike's S2 half, on mankit's board.
+
+    ## Done when
+
+    - [x] contracts pull request into epic/versioning: independent review passed, CI green
+  lifecycle:
+    active_at: 2027-01-02T07:13:29.171Z
+    active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2027-01-02T07:21:56.049Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>

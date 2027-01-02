@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/apiversion/v3/version.schema.json",
+  "title": "contract version names",
+  "description": "The one place a contract version's name and the apiVersion forms built on it are written (CT-RULE-1), so every schema field that holds one points here by $ref and no copy of the rule can drift. contracts' Go package gives the same two forms as VersionForm and APIVersionForm, and its tests check they equal these definitions. A pattern here may only widen, so a name that was good stays good. The document itself takes one of each, so its sample shows them.",
+  "type": "object",
+  "required": [
+    "version",
+    "apiVersion",
+    "apiVersionOrOld",
+    "headerApiVersion"
+  ],
+  "properties": {
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "apiVersion": {
+      "$ref": "#/$defs/apiVersion"
+    },
+    "apiVersionOrOld": {
+      "$ref": "#/$defs/apiVersionOrOld"
+    },
+    "headerApiVersion": {
+      "$ref": "#/$defs/headerApiVersion"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "version": {
+      "description": "A contract version's name, such as v3, v3alpha1 or v3beta2: v and its number, then for a draft alpha or beta and the draft's number. The name says the version's stage (CT-RULE-1), so a reader knows what it may rely on: an alpha may break, each break taking the next number (v3alpha2); a beta rarely breaks; a bare v3 is finished and never breaks. It is not a release tag such as v1.2.3 (V-4, V-8).",
+      "type": "string",
+      "pattern": "^v[0-9]+((alpha|beta)[0-9]+)?$"
+    },
+    "apiVersion": {
+      "description": "An apiVersion, the form a thing is written in, as <org>/<app>/<family>/<version>, such as naywee/designer/design/v8alpha1, where <version> is a contract version's name (version above), so a reader knows which schema to read a thing by and at what stage that schema is (ADR-S15, CT-RULE-1).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+((alpha|beta)[0-9]+)?$"
+    },
+    "apiVersionOrOld": {
+      "description": "An apiVersion (apiVersion above), or an old form of three parts as written before the org form, <app>/<family>/<version> such as app/kanban/v1, so a reader that meets either finds its row in the apiVersion table (ADR-S15, ADR-S16).",
+      "type": "string",
+      "pattern": "^([a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+((alpha|beta)[0-9]+)?$"
+    },
+    "headerApiVersion": {
+      "description": "A form as a document's header writes it, of any number of parts before its version: an apiVersion (apiVersion above), or an older form with fewer parts, named as written, so a reader names any document by its header without parsing it.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)*/v[0-9]+((alpha|beta)[0-9]+)?$"
+    }
+  }
+}

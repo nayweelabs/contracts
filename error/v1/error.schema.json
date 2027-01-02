@@ -12,9 +12,8 @@
   ],
   "properties": {
     "apiVersion": {
-      "description": "The form the error is in, as <org>/<app>/<family>/v<n>. An error carries its own version like everything an app answers, so it can be read even on its own (ADR-S15).",
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+      "description": "The form the error is in, as <org>/<app>/<family>/v<n>, or a draft such as .../v2alpha1 (apiversion/v3 version). An error carries its own version like everything an app answers, so it can be read even on its own (ADR-S15).",
+      "$ref": "../../apiversion/v3/version.schema.json#/$defs/apiVersion"
     },
     "kind": {
       "description": "Always Error, so an error is told apart from every other kind, even outside an answer (ADR-S15).",
@@ -57,9 +56,8 @@
       "description": "For unsupported_contract: the contract versions the app answers. A reader that asked for a version the app cannot give picks one from this list that it also speaks and asks again (ADR-S03, ADR-S06).",
       "type": "array",
       "items": {
-        "description": "One contract version the app answers, such as v1.",
-        "type": "string",
-        "pattern": "^v[0-9]+$"
+        "description": "One contract version the app answers, such as v1, or a draft such as v2alpha1 (apiversion/v3 version).",
+        "$ref": "../../apiversion/v3/version.schema.json#/$defs/version"
       },
       "minItems": 1,
       "uniqueItems": true

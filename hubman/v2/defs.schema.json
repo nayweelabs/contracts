@@ -423,9 +423,8 @@
       "additionalProperties": false
     },
     "form": {
-      "description": "An apiVersion form as a file or answer names its own: <org>/<app>/<family>/v<n>, or an old form of three parts as written before the org form, such as app/kanban/v1 (apiversion/v2/forms.yaml), so a reader finds its row and schema without parsing it.",
-      "type": "string",
-      "pattern": "^([a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/v[0-9]+$"
+      "description": "An apiVersion form as a file or answer names its own: <org>/<app>/<family>/v<n> (or a draft such as .../v2alpha1, apiversion/v3 version), or an old form of three parts as written before the org form, such as app/kanban/v1 (apiversion/v2/forms.yaml), so a reader finds its row and schema without parsing it.",
+      "$ref": "../../apiversion/v3/version.schema.json#/$defs/apiVersionOrOld"
     },
     "supportedFrom": {
       "description": "The first release of the product that hubman v2 supports, as the catalog gives it (hubman/v2 catalog.schema.json, supported_from, where its meaning is written), so a reader can say which release to move to; left out when the catalog gives none.",

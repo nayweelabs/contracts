@@ -28,9 +28,8 @@
               "description": "Every contract version the app serves, so a reader picks one it also speaks and asks again with it (ADR-S03, ADR-S06). It includes ran.contract; each app's tests check that.",
               "type": "array",
               "items": {
-                "description": "One contract version the app serves, such as v1.",
-                "type": "string",
-                "pattern": "^v[0-9]+$"
+                "description": "One contract version the app serves, such as v1, or a draft such as v2alpha1 (apiversion/v3 version).",
+                "$ref": "../../apiversion/v3/version.schema.json#/$defs/version"
               },
               "minItems": 1,
               "uniqueItems": true

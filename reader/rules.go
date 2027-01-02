@@ -7,6 +7,7 @@ import (
 	"path"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -124,6 +125,12 @@ var ruleParts = []string{"description", "given", "when", "then"}
 // ruleMerged is every part the entries of an id merge in order: ruleParts, and from designer/v9 enabled, which no new rule needs to write (design 5.8).
 var ruleMerged = append(slices.Clone(ruleParts), "enabled")
 
+// versionName is a contract version's name, as contracts.VersionForm writes it, and versionNumber the number it starts with after its v, so designer/v10alpha1 is read as v10.
+var (
+	versionName   = regexp.MustCompile(`^` + contracts.VersionForm + `$`)
+	versionNumber = regexp.MustCompile(`^[0-9]+`)
+)
+
 // ruleWritten is the parts a new rule must write for Designer to use it, by the designer/vN its schema at address is in: from designer/v9 a new rule without when holds always (design 5.3), so it is used without one; before, every part of ruleParts.
 func ruleWritten(address string) []string {
 	u, err := url.Parse(address)
@@ -132,10 +139,10 @@ func ruleWritten(address string) []string {
 	}
 	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
 	for i := 0; i+1 < len(parts); i++ {
-		if parts[i] != "designer" || !strings.HasPrefix(parts[i+1], "v") {
+		if parts[i] != "designer" || !versionName.MatchString(parts[i+1]) {
 			continue
 		}
-		if n, err := strconv.Atoi(parts[i+1][1:]); err == nil && n >= 9 {
+		if n, err := strconv.Atoi(versionNumber.FindString(parts[i+1][1:])); err == nil && n >= 9 {
 			return []string{"description", "given", "then"}
 		}
 	}
