@@ -117,3 +117,19 @@ func describes(v any, re *regexp.Regexp) bool {
 	}
 	return false
 }
+
+// A draft of a version reads as its number: designer/v10alpha1 is v10, so a new rule may leave when out, and designer/v8beta1 is v8, so it may not.
+func TestRuleWrittenReadsADraftByItsNumber(t *testing.T) {
+	for address, want := range map[string][]string{
+		"designer/v9/definitions-file.schema.json":        {"description", "given", "then"},
+		"designer/v10alpha1/definitions-file.schema.json": {"description", "given", "then"},
+		"designer/v9beta2/definitions-file.schema.json":   {"description", "given", "then"},
+		"designer/v8/definitions-file.schema.json":        ruleParts,
+		"designer/v8beta1/definitions-file.schema.json":   ruleParts,
+		"designer/v8gamma1/definitions-file.schema.json":  ruleParts,
+	} {
+		if got := ruleWritten(address); !slices.Equal(got, want) {
+			t.Errorf("%s: ruleWritten is %v, want %v", address, got, want)
+		}
+	}
+}

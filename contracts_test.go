@@ -1026,9 +1026,7 @@ func formsListEveryFormOnce(t *testing.T, v string) {
 	if err := schema.Validate(doc); err != nil {
 		t.Fatal(err)
 	}
-	envelope := readJSON(t, "envelope/v1/envelope.schema.json").(map[string]any)
-	pattern := envelope["properties"].(map[string]any)["apiVersion"].(map[string]any)["pattern"].(string)
-	newForm := regexp.MustCompile(pattern)
+	newForm := regexp.MustCompile("^" + contracts.APIVersionForm + "$")
 	current := map[string]bool{}
 	oldIn := map[string]string{}
 	for _, row := range table.Forms {
