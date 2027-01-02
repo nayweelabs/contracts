@@ -57,7 +57,7 @@
               "description": "Every contract version the app answers, so a reader picks one it also speaks (ADR-S03, ADR-S06).",
               "type": "array",
               "items": {
-                "description": "One contract version the app answers, such as v1.",
+                "description": "One contract version the app answers, such as v1, or a draft such as v2alpha1 (apiversion/v3 version).",
                 "$ref": "../../apiversion/v3/version.schema.json#/$defs/version"
               },
               "minItems": 1,

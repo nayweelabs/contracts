@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.naywee.com/apiversion/v3/version.schema.json",
   "title": "contract version names",
-  "description": "The one place a contract version's name and the apiVersion forms built on it are written (CT-RULE-1), so every schema field that holds one points here by $ref and no copy of the rule can drift. contracts' Go package gives the same two forms as VersionForm and ApiVersionForm, and its tests check they equal these definitions. A pattern here may only widen, so a name that was good stays good. The document itself takes one of each, so its sample shows them.",
+  "description": "The one place a contract version's name and the apiVersion forms built on it are written (CT-RULE-1), so every schema field that holds one points here by $ref and no copy of the rule can drift. contracts' Go package gives the same two forms as VersionForm and APIVersionForm, and its tests check they equal these definitions. A pattern here may only widen, so a name that was good stays good. The document itself takes one of each, so its sample shows them.",
   "type": "object",
   "required": [
     "version",

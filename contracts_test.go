@@ -1026,7 +1026,7 @@ func formsListEveryFormOnce(t *testing.T, v string) {
 	if err := schema.Validate(doc); err != nil {
 		t.Fatal(err)
 	}
-	newForm := regexp.MustCompile("^" + contracts.ApiVersionForm + "$")
+	newForm := regexp.MustCompile("^" + contracts.APIVersionForm + "$")
 	current := map[string]bool{}
 	oldIn := map[string]string{}
 	for _, row := range table.Forms {

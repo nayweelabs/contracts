@@ -13,7 +13,7 @@
   ],
   "properties": {
     "apiVersion": {
-      "description": "The form the answer is in, as <org>/<app>/<family>/v<n>. Everything an app answers carries a version, so a reader knows which schema to read it by before reading anything else (ADR-S15).",
+      "description": "The form the answer is in, as <org>/<app>/<family>/v<n>, or a draft such as .../v2alpha1 (apiversion/v3 version). Everything an app answers carries a version, so a reader knows which schema to read it by before reading anything else (ADR-S15).",
       "$ref": "../../apiversion/v3/version.schema.json#/$defs/apiVersion"
     },
     "kind": {

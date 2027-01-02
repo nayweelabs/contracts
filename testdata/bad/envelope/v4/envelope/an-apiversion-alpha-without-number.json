@@ -1,11 +1,11 @@
 {
-  "apiVersion": "naywee/designer/design/v8alpha",
+  "apiVersion": "naywee/example/app/v2alpha",
   "kind": "Greeting",
   "source": {
     "name": "example",
     "app": "example",
     "version": "2.0.0",
-    "contract": "v8"
+    "contract": "v2"
   },
   "data": {
     "text": "hello"
