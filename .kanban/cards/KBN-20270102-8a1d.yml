@@ -22,7 +22,7 @@ spec:
     - One schema definition of a contract version name, `v[0-9]+((alpha|beta)[0-9]+)?`, in a new schema file in `apiversion/v3/`. The pattern only widens, so every name that was valid before stays valid.
     - That definition also holds the apiVersion form `<org>/<app>/<family>/<version>`.
     - Every schema field that holds a contract version, or an apiVersion, points to it: the envelopes, error, version, the apiversion forms and the rest. Release tags (`vX.Y.Z`) are not touched.
-    - One Go export, `contracts.VersionForm`, and the apiVersion form `contracts.ApiVersionForm` built from it. A test checks both against the schema definition.
+    - One Go export, `contracts.VersionForm`, and the apiVersion form `contracts.APIVersionForm` built from it. A test checks both against the schema definition.
     - Samples and test data, good and bad, for alpha and beta names.
 
     ## Out
