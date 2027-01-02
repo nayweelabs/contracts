@@ -1,0 +1,12 @@
+{
+  "apiVersion": "naywee/designer/design/v8alpha1",
+  "kind": "Look",
+  "metadata": {
+    "id": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+    "title": "Calm card"
+  },
+  "spec": {
+    "base": "kind-risk",
+    "fill": "warn-soft"
+  }
+}

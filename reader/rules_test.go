@@ -696,7 +696,7 @@ func TestFillByDesignerV8V9Builtins(t *testing.T) {
 			map[string]string{"/spec/projects_home": ``},
 		},
 	}
-	for _, v := range []string{"v8", "v9"} {
+	for _, v := range []string{"v8", "v9", "v10alpha1"} {
 		for _, c := range cases {
 			t.Run(v+"/"+c.name, func(t *testing.T) {
 				s, err := reader.Load(strings.Replace(c.schema, "designer/v8/", "designer/"+v+"/", 1))

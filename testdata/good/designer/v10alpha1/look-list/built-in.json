@@ -1,0 +1,21 @@
+{
+  "apiVersion": "naywee/designer/app/v10alpha1",
+  "kind": "LookList",
+  "source": {
+    "name": "shop",
+    "app": "designer",
+    "version": "11.0.0",
+    "contract": "v10alpha1"
+  },
+  "data": {
+    "looks": [
+      {
+        "key": "kind-risk",
+        "name": "kind-risk",
+        "mark": "built-in",
+        "for": "box"
+      }
+    ]
+  },
+  "errors": []
+}

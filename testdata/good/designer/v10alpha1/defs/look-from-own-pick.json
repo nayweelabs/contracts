@@ -1,0 +1,53 @@
+{
+  "elementStyle": {
+    "style": {
+      "fill": "panel",
+      "border-color": "warn",
+      "border-style": "dashed",
+      "border-width": "normal",
+      "text-color": "ink",
+      "fade": "none",
+      "margin": "normal",
+      "padding": "none"
+    },
+    "applied": [
+      {
+        "rule": "risks-stand-out",
+        "styles": [
+          "kind-risk"
+        ]
+      },
+      {
+        "own": true,
+        "styles": [
+          "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"
+        ]
+      }
+    ],
+    "rules": [],
+    "parts": {
+      "fill": {
+        "look": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+        "own": true
+      },
+      "border-color": {
+        "look": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+        "own": true
+      },
+      "border-style": {
+        "look": "kind-risk",
+        "rule": "risks-stand-out"
+      }
+    },
+    "ruleLook": {
+      "rule": "risks-stand-out",
+      "look": "kind-risk"
+    },
+    "lookFrom": {
+      "look": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+      "source": "pick"
+    },
+    "marginPx": 21,
+    "paddingPx": 0
+  }
+}

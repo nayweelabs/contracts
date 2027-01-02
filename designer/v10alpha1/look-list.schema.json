@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v10alpha1/look-list.schema.json",
+  "title": "look list",
+  "description": "The looks a design may wear, from look list (GET …/designs/{design}/looks): every built-in look and every look file of the design, each marked built-in, overridden or custom (defs originMark), so a person picks one for a box or a line. --custom keeps the custom looks (new names), --overridden the overridden ones, --builtin the built-in looks, --for box or line keeps what may wear it. New in contract v7 (designer/app/v7); in contract v8 (designer/app/v8) the same but for the mark: a look file that replaces a built-in is marked overridden, which v7 marked custom, replaces built-in; and --custom no longer keeps overridden looks, which the new --overridden keeps; each optional field saying what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../envelope/v4/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "apiVersion": {
+          "description": "Always naywee/designer/app/v10alpha1: the form of nw-designer's answers in contract v10alpha1, an alpha (CT-RULE-1), designer/v9's answers on envelope/v4 and the design form naywee/designer/design/v8alpha1, each optional field saying what a reader uses when it is missing (CT-RULE-7), and mankit's own answers on mankit/v5, a ConfigList on mankit/v6.",
+          "const": "naywee/designer/app/v10alpha1"
+        },
+        "kind": {
+          "description": "Always LookList, the kind of this answer, so a reader knows which schema its data meets.",
+          "const": "LookList"
+        },
+        "source": {
+          "description": "Where the answer came from; this contract fixes the app and the contract version, so an answer from anything else fails here.",
+          "properties": {
+            "app": {
+              "description": "Always designer, e-designer's product ID, since only e-designer gives this answer.",
+              "const": "designer"
+            },
+            "contract": {
+              "description": "Always v10alpha1, the contract version this schema belongs to.",
+              "const": "v10alpha1"
+            }
+          }
+        },
+        "data": {
+          "description": "The looks, each one row.",
+          "type": "object",
+          "properties": {
+            "looks": {
+              "description": "Every look the question keeps, each once; where a look file overrides a built-in (ADR-LOOK-6), only the file's look, marked overridden.",
+              "type": "array",
+              "items": {
+                "description": "One look (designer/v10alpha1 defs lookRow).",
+                "unevaluatedProperties": false,
+                "$ref": "defs.schema.json#/$defs/lookRow"
+              }
+            }
+          },
+          "required": [
+            "looks"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
