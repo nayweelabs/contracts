@@ -468,7 +468,7 @@
                     "const": true
                   },
                   "styles": {
-                    "description": "The styles the thing names itself. Left open on purpose: a box in a design not yet migrated still has its own fill, border-color or border-style and draws as before (owner D-LOOK-9), so the answer still says them and the page can offer Make a look of them or Remove them. Only the stored design form, design/v8alpha1, refuses them.",
+                    "description": "The styles the thing names itself. Left open: designer/v10alpha1 refuses no own part yet, stored or answered (D1516, CT-RULE-8). A box not yet migrated draws its own fill, border-color and border-style as before (owner D-LOOK-9), so the answer still says them and the page can offer Make a look of them or Remove them.",
                     "$ref": "#/$defs/elementStyles"
                   }
                 },
@@ -1370,8 +1370,8 @@
       "type": "object",
       "properties": {
         "apiVersion": {
-          "description": "Always naywee/designer/design/v8alpha1, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
-          "const": "naywee/designer/design/v8alpha1"
+          "description": "Always naywee/designer/design/v7, the form a design's files are written in at this contract (apiversion/v2/forms.yaml).",
+          "const": "naywee/designer/design/v7"
         },
         "kind": {
           "description": "The resource's kind, a built-in kind or one the design declares.",
@@ -1562,32 +1562,13 @@
                   "description": "How the thing asks to be drawn, beside what the rules give it: its own looks (styles) and its own animation (animation); written by the design's user, so only these two are checked here.",
                   "properties": {
                     "styles": {
-                      "description": "The thing's own looks and properties, as elementStyles says; an item of properties of its own never says pulse, as a thing moves by naming an animation, and since designer/v10alpha1 never says fill, border-color or border-style, which moved into the box's look: the look the box wears as its own pick, an item of this list by built-in word or custom id (owner D1128).",
+                      "description": "The thing's own looks and properties, as elementStyles says; an item of properties of its own never says pulse, as a thing moves by naming an animation. Its own fill, border-color and border-style are going, to be moved into the box's look: the look the box wears as its own pick, an item of this list by built-in word or custom id (owner D1128). designer/v10alpha1 still reads and draws them and refuses none of them; a later version refuses them once boxes have moved (CT-RULE-8, D1516).",
                       "items": {
-                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse, fill, border-color or border-style. pulse is gone as a thing moves by naming an animation (D671, D672). fill, border-color and border-style moved into the box's look (owner D1128): nw-designer project migrate makes a look of them and the box wears it as its own pick, a look item of this list; the other own parts stay as designer/v9 has them. Each of the three keeps its x-nw-removed note (CT-RULE-1): by look, the look the box wears as its own pick, in designer/v10alpha1. Alpha data needs no upgrade step (CT-RULE-3), so contracts has none.",
+                        "description": "A look by built-in word or custom id, or properties of its own, which never say pulse, as a thing moves by naming an animation (D671, D672). fill, border-color and border-style of its own are going (owner D1128, D1516): designer/v10alpha1 still reads and draws them, nw-designer project migrate makes a look of them and the box wears it as its own pick, a look item of this list, and a later version refuses them once boxes have moved (CT-RULE-8). The other own parts stay as designer/v9 has them. Each of the three has its x-nw-removed note: by look, the look the box wears as its own pick. The design files stay design/v7's, so there is no upgrade step (CT-RULE-3).",
                         "not": {
                           "type": "object",
-                          "anyOf": [
-                            {
-                              "required": [
-                                "pulse"
-                              ]
-                            },
-                            {
-                              "required": [
-                                "fill"
-                              ]
-                            },
-                            {
-                              "required": [
-                                "border-color"
-                              ]
-                            },
-                            {
-                              "required": [
-                                "border-style"
-                              ]
-                            }
+                          "required": [
+                            "pulse"
                           ]
                         },
                         "x-nw-removed": {

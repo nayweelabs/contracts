@@ -1,0 +1,55 @@
+{
+  "elementStyle": {
+    "style": {
+      "fill": "good",
+      "border-color": "warn",
+      "border-style": "solid",
+      "border-width": "normal",
+      "text-color": "ink",
+      "fade": "none",
+      "margin": "normal",
+      "padding": "none"
+    },
+    "applied": [
+      {
+        "rule": "risks-stand-out",
+        "styles": [
+          "kind-risk"
+        ]
+      },
+      {
+        "own": true,
+        "styles": [
+          {
+            "fill": "good",
+            "border-color": "warn",
+            "border-style": "solid"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "parts": {
+      "fill": {
+        "own": true
+      },
+      "border-color": {
+        "own": true
+      },
+      "border-style": {
+        "own": true
+      }
+    },
+    "ruleLook": {
+      "rule": "risks-stand-out",
+      "look": "kind-risk"
+    },
+    "lookFrom": {
+      "look": "kind-risk",
+      "source": "rule",
+      "rule": "risks-stand-out"
+    },
+    "marginPx": 21,
+    "paddingPx": 0
+  }
+}
