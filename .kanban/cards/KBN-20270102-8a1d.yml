@@ -6,7 +6,7 @@ metadata:
   created_at: 2027-01-02T07:13:28.583Z
   created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
 spec:
-  column: in-progress
+  column: done
   order: 0.5
   tags: [feature, 'mvp:versioning']
   work:
@@ -31,7 +31,9 @@ spec:
 
     ## Done when
 
-    - [ ] contracts pull request into epic/versioning: independent review passed, CI green
+    - [x] contracts pull request into epic/versioning: independent review passed, CI green
   lifecycle:
     active_at: 2027-01-02T07:13:29.171Z
     active_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+    done_at: 2027-01-02T07:21:56.049Z
+    done_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
