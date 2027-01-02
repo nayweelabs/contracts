@@ -468,7 +468,7 @@
                     "const": true
                   },
                   "styles": {
-                    "description": "The styles the thing names itself.",
+                    "description": "The styles the thing names itself. Left open on purpose: a box in a design not yet migrated still has its own fill, border-color or border-style and draws as before (owner D-LOOK-9), so the answer still says them and the page can offer Make a look of them or Remove them. Only the stored design form, design/v8alpha1, refuses them.",
                     "$ref": "#/$defs/elementStyles"
                   }
                 },
