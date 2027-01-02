@@ -1463,7 +1463,7 @@
           ],
           "style": {
             "border-color": "ink",
-            "border-style": "dashed",
+            "border-style": "solid",
             "border-width": "normal",
             "fade": "aside",
             "fill": "panel",

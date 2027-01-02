@@ -471,6 +471,7 @@
                     "description": "The styles the thing names itself, as its own ui-design.styles says them: since designer/v10alpha1 an item of properties of its own never says fill, border-color or border-style, as the stored design form design/v8alpha1 never does. Each version expects its own schema, so a design is migrated before use: nw-designer project migrate makes one look for each distinct set of own colours, based on the look the box wears, and the box wears it as its own pick (owner D1128, D1136).",
                     "$ref": "#/$defs/elementStyles",
                     "items": {
+                      "description": "A look, or properties of its own, which never say fill, border-color or border-style.",
                       "not": {
                         "type": "object",
                         "anyOf": [
