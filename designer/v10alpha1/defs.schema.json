@@ -540,12 +540,14 @@
             "rule": {
               "description": "The id of the rule whose step names the look: the design rule for rule, the kind's rule for kind. Given for rule and kind, never for pick.",
               "type": "string",
-              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+              "x-nw-missing": "none"
             },
             "kind": {
               "description": "The kind whose rule gives the look, such as Group for kind-group. Given for kind only.",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "x-nw-missing": "none"
             }
           },
           "required": [
