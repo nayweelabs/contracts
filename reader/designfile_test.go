@@ -327,7 +327,7 @@ func TestDesignFileV7RulesTakeDesignersOwnActions(t *testing.T) {
 			t.Errorf("%s: got %v, want accepted %v", c.name, err, c.ok)
 		}
 	}
-	for _, root := range []string{"designer/v9/definitions-file.schema.json", "designer/v9/config.schema.json"} {
+	for _, root := range []string{"designer/v9/definitions-file.schema.json", "designer/v9/config.schema.json", "designer/v10alpha1/definitions-file.schema.json", "designer/v10alpha1/config.schema.json"} {
 		if _, err := reader.Load(root); err != nil {
 			t.Errorf("%s: %v", root, err)
 		}

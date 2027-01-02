@@ -396,8 +396,8 @@ func TestDesignerV8V9NameHasNoDefault(t *testing.T) {
 		{"a block", "designer/v8/defs.schema.json#/$defs/document", `{"apiVersion":"naywee/designer/design/v6","kind":"Block","metadata":{"id":"0e26162d7dca515e3238f80e7eea946f"}}`, false},
 		{"a look", "designer/v8/look-file.schema.json", `{"apiVersion":"naywee/designer/design/v6","kind":"Look","metadata":{"id":"5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c"},"spec":{"base":"kind-risk"}}`, false},
 	}
-	form := map[string]string{"v8": "design/v6", "v9": "design/v7"}
-	for _, v := range []string{"v8", "v9"} {
+	form := map[string]string{"v8": "design/v6", "v9": "design/v7", "v10alpha1": "design/v8alpha1"}
+	for _, v := range []string{"v8", "v9", "v10alpha1"} {
 		for _, c := range cases {
 			t.Run(v+"/"+c.name, func(t *testing.T) {
 				schema := strings.Replace(c.schema, "designer/v8/", "designer/"+v+"/", 1)

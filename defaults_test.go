@@ -20,7 +20,7 @@ import (
 	"go.naywee.com/contracts/v2/reader"
 )
 
-// defaultsOn is each new version the default marker checks hold for (CT-RULE-7, G-CODE-9), the one place they are turned on: its folder, such as designer/v8, and the key in steps of its upgrade step from the version before, "" for a product's first version; a version with two steps, as designer/v8 has one for its answers and one for the design files it reads, is listed for each. A version is listed once it is in, so contracts' CI stays green until then.
+// defaultsOn is each new version the default marker checks hold for (CT-RULE-7, G-CODE-9), the one place they are turned on: its folder, such as designer/v8, and the key in steps of its upgrade step from the version before, "" for a product's first version or an alpha, whose data needs no step (CT-RULE-3); a version with two steps, as designer/v8 has one for its answers and one for the design files it reads, is listed for each. A version is listed once it is in, so contracts' CI stays green until then.
 // added is each field, by its dotted path, that the new version adds with a default saying what the old version did with no field at all, so the new version reads it into a moved file the old one read as none: rule-kit/v3's spec.enabled, true, as every rule-kit/v1 and v2 rule is on (design 5.8).
 var defaultsOn = []struct {
 	version, step string
@@ -34,6 +34,7 @@ var defaultsOn = []struct {
 	{"designer/v8", "design-file/v5-v6", nil},
 	{"designer/v9", "designer/v8-v9", nil},
 	{"designer/v9", "design-file/v6-v7", nil},
+	{"designer/v10alpha1", "", nil},
 	{"rule-kit/v3", "rule-kit/v2-v3", ruleOn},
 	{"rule-kit/v3", "rule-kit/v1-v3", ruleOn},
 	{"mankit/v7", "mankit/v5-v7", nil},

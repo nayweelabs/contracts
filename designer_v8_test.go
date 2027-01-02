@@ -10,9 +10,9 @@ import (
 	"testing"
 )
 
-// A designer/v8 elementStyle's parts are keyed by the parts its style draws (defs elementStyle parts), a check the schema cannot make, so every v8 sample and good case is held to it, and v9's, which takes v8's elementStyle.
+// A designer/v8 elementStyle's parts are keyed by the parts its style draws (defs elementStyle parts), a check the schema cannot make, so every v8 sample and good case is held to it, and v9's and v10alpha1's, which take v8's elementStyle.
 func TestV8StylePartsAreDrawnParts(t *testing.T) {
-	for _, v := range []string{"v8", "v9"} {
+	for _, v := range []string{"v8", "v9", "v10alpha1"} {
 		t.Run(v, func(t *testing.T) { stylePartsAreDrawnParts(t, v) })
 	}
 }
@@ -56,9 +56,9 @@ var (
 	v8AnimationOnly = []string{"base", "description", "motion", "speed", "strength", "repeat"}
 )
 
-// A designer/v8 Animation's spec takes the look properties from the one list a Look's spec takes (defs styleParts, D671), so the two lists cannot drift: their own fields aside, both reach the same properties. designer/v9 takes v8's look and animation files, so it is held to the same.
+// A designer/v8 Animation's spec takes the look properties from the one list a Look's spec takes (defs styleParts, D671), so the two lists cannot drift: their own fields aside, both reach the same properties. designer/v9 and v10alpha1 take v8's look and animation files, so they are held to the same.
 func TestV8AnimationTakesTheLookProperties(t *testing.T) {
-	for _, v := range []string{"v8", "v9"} {
+	for _, v := range []string{"v8", "v9", "v10alpha1"} {
 		t.Run(v, func(t *testing.T) { animationTakesTheLookProperties(t, v) })
 	}
 }

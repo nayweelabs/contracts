@@ -91,6 +91,7 @@ var emptyIsMissing = []string{
 	"https://schemas.naywee.com/designer/v7/app-config.schema.json",
 	"https://schemas.naywee.com/designer/v8/app-config.schema.json",
 	"https://schemas.naywee.com/designer/v9/app-config.schema.json",
+	"https://schemas.naywee.com/designer/v10alpha1/app-config.schema.json",
 	"https://schemas.naywee.com/mankit/v4/app-config.schema.json",
 	"https://schemas.naywee.com/mankit/v5/app-config.schema.json",
 	"https://schemas.naywee.com/mankit/v7/app-config.schema.json",
