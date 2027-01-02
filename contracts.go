@@ -33,6 +33,12 @@ const schemaSuffix = ".schema.json"
 // releasedBase is the address base of the versions released before schemas.naywee.com. A released schema's relative $ref keeps its released text (CT-RULE-1), so it can name a file of a later version by this base: designer/v1 agent-instructions-show names designer/v2's agent-instructions so.
 const releasedBase = "https://github.com/ElderlyGate/contracts/"
 
+// VersionForm is a contract version's name, such as v3, v3alpha1 or v3beta2, as a regular expression without anchors, so an app builds its own matches from it; apiversion/v3/version.schema.json's version definition is its one home and says what it means (CT-RULE-1).
+const VersionForm = `v[0-9]+((alpha|beta)[0-9]+)?`
+
+// ApiVersionForm is an apiVersion, <org>/<app>/<family>/<version> such as naywee/designer/design/v8alpha1, built from VersionForm, as a regular expression without anchors; apiversion/v3/version.schema.json's apiVersion definition is its one home.
+const ApiVersionForm = `[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/[a-z][a-z0-9-]*/` + VersionForm
+
 // loader reads a schema a compiler did not get by its $id (locate). A compiler that adds FS's schemas by their $id uses it (UseLoader), so every released $ref resolves.
 var loader jsonschema.URLLoader = releasedLoader{}
 

@@ -1,0 +1,6 @@
+{
+  "version": "v12alpha10",
+  "apiVersion": "naywee/acme-app/diagnose-facts/v12",
+  "apiVersionOrOld": "app/kanban/v1",
+  "headerApiVersion": "naywee/designer/design/v6"
+}
