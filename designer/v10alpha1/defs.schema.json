@@ -419,7 +419,7 @@
       "additionalProperties": false
     },
     "elementStyle": {
-      "description": "designer/v6 defs' elementStyle, each field as it says, its style on the v7 boxStyle and lineStyle, which say how the thing moves: how one block, group or line is drawn in one view. New in designer/v8: where each drawn part came from (parts) and the look the rules alone would give (ruleLook), both Go's answers.",
+      "description": "designer/v6 defs' elementStyle, each field as it says, its style on the v7 boxStyle and lineStyle, which say how the thing moves: how one block, group or line is drawn in one view. New in designer/v8: where each drawn part came from (parts) and the look the rules alone would give (ruleLook), both Go's answers. New in designer/v10alpha1: the look a box wears as a whole and what put it there (lookFrom), Go's answer too.",
       "type": "object",
       "properties": {
         "style": {
@@ -521,6 +521,89 @@
           "additionalProperties": false,
           "x-missing": "none"
         },
+        "lookFrom": {
+          "description": "The look a box wears as a whole and what put it there, Go's answer, so Properties shows \"In effect: <look> \u00b7 from <source>\" from it and works nothing out (owner D1121, D1130). Go gives it by the same walk as applied and ruleLook: the last step in Go's order that names a look, a rule step or the own step. Given for a box, never for a line. Absent when no step names a look: the box wears no look, only the base box.",
+          "type": "object",
+          "properties": {
+            "look": {
+              "description": "The look in effect: a built-in look's kebab word or a custom look's id (lookId), the one named even when parts come from its base.",
+              "$ref": "#/$defs/lookId"
+            },
+            "source": {
+              "description": "What put the look there: pick, the thing's own ui-design.styles picked it; rule, a design rule did; kind, the rule given for the thing's kind did (Go's CarriedRule.GivenKind, such as kind-group).",
+              "enum": [
+                "pick",
+                "rule",
+                "kind"
+              ]
+            },
+            "rule": {
+              "description": "The id of the rule whose step names the look: the design rule for rule, the kind's rule for kind. Given for rule and kind, never for pick.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "kind": {
+              "description": "The kind whose rule gives the look, such as Group for kind-group. Given for kind only.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "look",
+            "source"
+          ],
+          "allOf": [
+            {
+              "description": "A rule or a kind names its rule.",
+              "if": {
+                "properties": {
+                  "source": {
+                    "enum": [
+                      "rule",
+                      "kind"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "rule"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            },
+            {
+              "description": "Only a kind names its kind.",
+              "if": {
+                "properties": {
+                  "source": {
+                    "const": "kind"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "kind"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "kind"
+                  ]
+                }
+              }
+            }
+          ],
+          "additionalProperties": false,
+          "x-nw-missing": "none"
+        },
         "marginPx": {
           "description": "The box's margin in pixels, on each side: its style's margin step times the spacing unit (spaceStep), worked out by e-designer so the page lays the board out and decides nothing. Given for a box, never for a line.",
           "type": "number",
@@ -557,7 +640,7 @@
           ]
         },
         {
-          "description": "A line: no air.",
+          "description": "A line: no air, and no look it wears as a whole (lookFrom).",
           "properties": {
             "style": {
               "description": "A line style, which has no margin.",
@@ -578,6 +661,11 @@
               {
                 "required": [
                   "paddingPx"
+                ]
+              },
+              {
+                "required": [
+                  "lookFrom"
                 ]
               }
             ]
