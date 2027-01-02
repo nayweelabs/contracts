@@ -1,0 +1,44 @@
+{
+  "elementStyle": {
+    "style": {
+      "fill": "panel",
+      "border-color": "warn",
+      "border-style": "dashed",
+      "border-width": "normal",
+      "text-color": "ink",
+      "fade": "none",
+      "margin": "normal",
+      "padding": "none"
+    },
+    "applied": [
+      {
+        "rule": "kind-group",
+        "styles": [
+          "kind-group"
+        ]
+      }
+    ],
+    "rules": [],
+    "parts": {
+      "fill": {
+        "look": "kind-group",
+        "rule": "kind-group"
+      },
+      "border-style": {
+        "look": "kind-group",
+        "rule": "kind-group"
+      }
+    },
+    "ruleLook": {
+      "rule": "kind-group",
+      "look": "kind-group"
+    },
+    "lookFrom": {
+      "look": "kind-group",
+      "source": "kind",
+      "rule": "kind-group"
+    },
+    "marginPx": 21,
+    "paddingPx": 0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "elementStyle": {
+    "style": {
+      "fade": "none",
+      "line-color": "muted",
+      "line-style": "dashed",
+      "line-width": "normal"
+    },
+    "applied": [
+      {
+        "rule": "lines-plain",
+        "styles": [
+          "plain-line"
+        ]
+      },
+      {
+        "own": true,
+        "styles": [
+          {
+            "line-color": "muted",
+            "line-style": "dashed"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "parts": {
+      "line-color": {
+        "own": true
+      },
+      "line-style": {
+        "own": true
+      },
+      "line-width": {
+        "look": "plain-line",
+        "rule": "lines-plain",
+        "animation": {
+          "id": "5d2a8c1e7f3b4a6d9e0c2b4f6a8d1e3c",
+          "own": true
+        }
+      }
+    },
+    "ruleLook": {
+      "rule": "lines-plain",
+      "look": "plain-line"
+    },
+    "lookFrom": {
+      "look": "plain-line",
+      "source": "rule",
+      "rule": "lines-plain"
+    }
+  }
+}

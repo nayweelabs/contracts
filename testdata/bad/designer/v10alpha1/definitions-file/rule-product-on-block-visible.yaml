@@ -1,0 +1,12 @@
+apiVersion: naywee/designer/design/v8alpha1
+kind: Definitions
+metadata:
+  id: definitions
+spec:
+  rules:
+    - id: settled-off-shelf
+      description: A settled thing is off the shelves it is attached to.
+      given: [Thing.settled]
+      then:
+        product:
+          onBlock: visible

@@ -1,0 +1,14 @@
+apiVersion: naywee/designer/design/v8alpha1
+kind: Definitions
+metadata:
+  id: definitions
+spec:
+  rules:
+    - id: books-pulse
+      description: An inline look says no pulse; the rule names an animation instead.
+      given: Block
+      then:
+        product:
+          looks:
+            border-color: bad
+            pulse: true

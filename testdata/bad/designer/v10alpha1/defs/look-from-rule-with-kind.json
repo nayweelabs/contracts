@@ -1,0 +1,49 @@
+{
+  "elementStyle": {
+    "style": {
+      "fill": "panel",
+      "border-color": "warn",
+      "border-style": "dashed",
+      "border-width": "normal",
+      "text-color": "ink",
+      "fade": "none",
+      "margin": "normal",
+      "padding": "none"
+    },
+    "applied": [
+      {
+        "rule": "risks-stand-out",
+        "styles": [
+          "kind-risk"
+        ]
+      }
+    ],
+    "rules": [],
+    "parts": {
+      "fill": {
+        "look": "kind-risk",
+        "rule": "risks-stand-out"
+      },
+      "border-color": {
+        "look": "kind-risk",
+        "rule": "risks-stand-out"
+      },
+      "border-style": {
+        "look": "kind-risk",
+        "rule": "risks-stand-out"
+      }
+    },
+    "ruleLook": {
+      "rule": "risks-stand-out",
+      "look": "kind-risk"
+    },
+    "lookFrom": {
+      "look": "kind-risk",
+      "source": "rule",
+      "rule": "risks-stand-out",
+      "kind": "Risk"
+    },
+    "marginPx": 21,
+    "paddingPx": 0
+  }
+}

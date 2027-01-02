@@ -1,0 +1,19 @@
+{
+  "elementStyle": {
+    "style": {
+      "fill": "panel",
+      "border-color": "warn",
+      "border-style": "dashed",
+      "border-width": "normal",
+      "text-color": "ink",
+      "fade": "none",
+      "margin": "normal",
+      "padding": "none"
+    },
+    "applied": [],
+    "rules": [],
+    "parts": {},
+    "marginPx": 21,
+    "paddingPx": 0
+  }
+}

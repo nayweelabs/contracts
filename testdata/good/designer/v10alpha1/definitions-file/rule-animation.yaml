@@ -1,0 +1,17 @@
+apiVersion: naywee/designer/design/v8alpha1
+kind: Definitions
+metadata:
+  id: definitions
+spec:
+  rules:
+    - id: held-books
+      description: A book a Blocker holds up stays red and pulses.
+      given: Block
+      then:
+        look: held-up
+        animation: blocked
+    - id: new-shelves-glow
+      description: A shelf added this week glows in its own animation.
+      given: Group
+      then:
+        animation: 3f7a9c2e5b8d4f1a6c0e2d4b7a9f1c3e
