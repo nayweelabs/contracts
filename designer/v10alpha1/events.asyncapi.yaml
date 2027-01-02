@@ -1,0 +1,125 @@
+asyncapi: 3.0.0
+info:
+  title: designer events
+  version: v10alpha1
+  description: >-
+    Designer contract v10alpha1's events, an alpha (CT-RULE-1), sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v9's, each schema copied into designer/v10alpha1 unchanged but its form; designer/v9's were every event of designer/v8's events.asyncapi.yaml, each schema copied into designer/v9 unchanged but its form, and one new: designer.thing.changed, one thing changed with each value before and after, what a rule-kit/v3 rule's onChange reads. designer.notice.asked (mankit/v5 notice.asked, on event/v2), a page's question with choices Designer asked a person, is added in place (CT-RULE-1, a new message in the catalog). designer.config.changed, the app's settings file (config.yaml) changed so a page reads its settings again, with empty data, is added in place too; it is a page's signal, not in defs eventType. The other names are in designer/v10alpha1 defs eventType.
+channels:
+  events:
+    address: /api/events
+    messages:
+      boardChanged:
+        $ref: '#/components/messages/boardChanged'
+      layoutChanged:
+        $ref: '#/components/messages/layoutChanged'
+      thingChanged:
+        $ref: '#/components/messages/thingChanged'
+      featuresChanged:
+        $ref: '#/components/messages/featuresChanged'
+      configChanged:
+        $ref: '#/components/messages/configChanged'
+      metaChanged:
+        $ref: '#/components/messages/metaChanged'
+      runsChanged:
+        $ref: '#/components/messages/runsChanged'
+      streamGapped:
+        $ref: '#/components/messages/streamGapped'
+      projectUpgraded:
+        $ref: '#/components/messages/projectUpgraded'
+      noticeShown:
+        $ref: '#/components/messages/noticeShown'
+      noticeAsked:
+        $ref: '#/components/messages/noticeAsked'
+      upgradeStepped:
+        $ref: '#/components/messages/upgradeStepped'
+operations:
+  sendEvents:
+    action: send
+    channel:
+      $ref: '#/channels/events'
+components:
+  messages:
+    boardChanged:
+      name: designer.board.changed
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.board.changed.schema.json
+    layoutChanged:
+      name: designer.layout.changed
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.layout.changed.schema.json
+    thingChanged:
+      name: designer.thing.changed
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.thing.changed.schema.json
+    featuresChanged:
+      name: designer.features.changed
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.features.changed.schema.json
+    configChanged:
+      name: designer.config.changed
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.config.changed.schema.json
+    metaChanged:
+      name: designer.meta.changed
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.meta.changed.schema.json
+    runsChanged:
+      name: designer.runs.changed
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.runs.changed.schema.json
+    streamGapped:
+      name: designer.stream.gapped
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.stream.gapped.schema.json
+    projectUpgraded:
+      name: designer.project.upgraded
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.project.upgraded.schema.json
+    noticeShown:
+      name: designer.notice.shown
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.notice.shown.schema.json
+    noticeAsked:
+      name: designer.notice.asked
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.notice.asked.schema.json
+    upgradeStepped:
+      name: designer.upgrade.stepped
+      contentType: application/cloudevents+json
+      payload:
+        schemaFormat: application/schema+json;version=draft-2020-12
+        schema:
+          $ref: designer.upgrade.stepped.schema.json

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.naywee.com/designer/v10alpha1/designer.thing.changed.schema.json",
+  "title": "thing changed",
+  "description": "One thing of a design changed: a write moved one or more of its values, each sent with what it held before and holds after, so a rule-kit/v3 rule's onChange (rule-kit/v3 defs onChange) reads the change itself and never guesses the value before from a later read. Sent while live events are on, once per thing a write changed. New in designer/v9, on event/v3; each optional field says what a reader uses when it is missing (CT-RULE-7).",
+  "allOf": [
+    {
+      "$ref": "../../event/v3/event.schema.json"
+    },
+    {
+      "properties": {
+        "source": {
+          "description": "Where the event comes from: the project e-designer serves.",
+          "$ref": "defs.schema.json#/$defs/eventSource"
+        },
+        "type": {
+          "description": "Always designer.thing.changed (ADR-E2).",
+          "const": "designer.thing.changed"
+        },
+        "subject": {
+          "description": "The id of the thing that changed (ADR-ID-1), so a reader acts only on the things it shows.",
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "The thing that changed and each value the write moved, before and after.",
+          "type": "object",
+          "properties": {
+            "design": {
+              "description": "The id of the design the thing is in, so a board acts only when it shows that design.",
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "description": "The thing's kind, such as Block or Risk, the kind a rule's given names.",
+              "type": "string",
+              "minLength": 1
+            },
+            "changes": {
+              "description": "Each value the write moved, once, in the order of its path.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "description": "One value that moved: its path and what it held and holds.",
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "description": "Where the value is, as a short rule-kit/v3 path from the thing (rule-kit/v3 defs path), such as status or spec.severity, the same key a rule's onChange names.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "before": {
+                    "description": "What the path held just before the write, as the file wrote it. Left out: the path held no value before, as when the write added it.",
+                    "x-missing": "none"
+                  },
+                  "after": {
+                    "description": "What the path holds just after the write, as the file writes it. Left out: the path holds no value after, as when the write removed it.",
+                    "x-missing": "none"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "design",
+            "kind",
+            "changes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "subject"
+      ]
+    }
+  ]
+}
