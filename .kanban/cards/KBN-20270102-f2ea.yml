@@ -1,0 +1,14 @@
+apiVersion: app/kanban/v1
+kind: Card
+metadata:
+  id: KBN-20270102-f2ea
+  title: open mankit notice-send
+  created_at: 2027-01-02T19:31:26.893Z
+  created_by: elderlygate-ai <311350033+elderlygate-ai@users.noreply.github.com>
+spec:
+  column: backlog
+  order: 0.9999999999999432
+  tags: [feature, 'product:contracts']
+  work:
+    agent: claude-opus-5-5
+  description: "- Why: mankit/v5 and v7 notice-send.schema.json (the body a page sends to its app's notice route) say additionalProperties false twice: on the page question's choice item and on the body itself. A reader must ignore fields it does not know, so a body with a newer field is refused.\n- What: mankit's next version of the form takes unknown fields; mankit moves to it in its own card. A finished version only grows (CT-RULE-1): whether opening it is growth in place or a new version is settled when this card is pulled.\n- Not in the Versioning MVP (constitution board, KBN-20270101-a366): mankit's notice hub stays closed in that MVP against mankit/v5 (jarvis D1530, mankit card e430).\n"
