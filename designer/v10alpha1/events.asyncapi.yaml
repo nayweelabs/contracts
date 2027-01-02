@@ -3,7 +3,7 @@ info:
   title: designer events
   version: v10alpha1
   description: >-
-    Designer contract v10alpha1's events, an alpha (CT-RULE-1), sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v9's catalog, each schema copied unchanged but its form; no new event., what a rule-kit/v3 rule's onChange reads. designer.notice.asked (mankit/v5 notice.asked, on event/v2), a page's question with choices Designer asked a person, is added in place (CT-RULE-1, a new message in the catalog). designer.config.changed, the app's settings file (config.yaml) changed so a page reads its settings again, with empty data, is added in place too; it is a page's signal, not in defs eventType. The other names are in designer/v10alpha1 defs eventType.
+    Designer contract v10alpha1's events, an alpha (CT-RULE-1), sent on GET /api/events as CloudEvents, each naming who caused it (actor) when that is known; source /designer/<project>. Every event of designer/v9's catalog (designer.thing.changed, designer.notice.asked and designer.config.changed among them), each schema copied unchanged but its form; no new event. designer.config.changed is a page's signal, not in defs eventType. The other names are in designer/v10alpha1 defs eventType.
 channels:
   events:
     address: /api/events

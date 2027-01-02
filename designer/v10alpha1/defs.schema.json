@@ -729,7 +729,7 @@
           "x-nw-missing": "none"
         },
         "own": {
-          "description": "Always true: with look, the thing's own ui-design.styles picked the look; without look, the part is an old inline value of the thing's own, such as a box's own colour.",
+          "description": "Always true: with look, the thing's own ui-design.styles picked the look; without look, the part is an old inline value of the thing's own, such as a box's own text colour or fade.",
           "const": true,
           "x-nw-missing": "none"
         },
